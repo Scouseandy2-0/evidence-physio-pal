@@ -258,7 +258,7 @@ test('a new invalid edit arriving during corrected-backup recovery blocks the ol
 });
 
 test('all six supplied pack copies save, reload and preserve their own source and review snapshots',async()=>{
- const {learningPacks,teachingFromPack}=await import('../web/learning-packs.js');const env={DB:database()};
+ const {learningPacks,teachingFromPack}=await import('../web/learning-packs.js');const env={DB:database(),PLUS_OWNER_EMAILS:'pack-reader@example.invalid'};
  const plans=learningPacks.map(pack=>teachingFromPack(pack,`source-${pack.id}`));assert.equal(plans.length,6);
  assert.equal((await workspaceAPI(req('pack-reader','PUT',{revision:0,workspace:{...emptyWorkspace(),teachingPlans:plans}}),env)).status,200);
  const loaded=await(await workspaceAPI(req('pack-reader'),env)).json();assert.deepEqual(loaded.workspace.teachingPlans,plans);

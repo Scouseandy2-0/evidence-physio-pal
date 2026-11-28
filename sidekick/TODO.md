@@ -182,3 +182,14 @@ Andrew explicitly authorised the next five recommendations. Anatomy remains park
 198 tests and syntax/build/diff checks pass. Rendered Chromium confirmation, retained text/focus, export guard and skip-link checks passed. Evidence: docs/next-five-draft-protection-2026-11-28.md. Candidate release 2026-11-28-draft-protection; deployment outcome must be confirmed separately. Anatomy remains parked.
 
 Publication confirmed: version 40, source 6bab5cf6f7ecc4c531f602479eef5ef9f889a04f, deployment appgdep_6b0b076078b8819197d75e9ef34264d3 succeeded on 28 November 2026.
+
+## PhysioSidekick+ — 28 November 2026
+
+- [x] Build Free/+ comparison, quotas, contextual upgrades and the signed-in no-card 14-day trial.
+- [x] Enforce quotas and premium anatomy/learning access on the server; preserve existing records/exports after downgrade.
+- [x] Add disabled-by-default Checkout/portal and signed subscription/risk webhook adapter with Stripe SDK 23.2.0.
+- [x] Pass 209 automated tests and syntax/build checks; do not claim fresh rendered or physical-iPhone verification.
+- [ ] Connect the Stripe account for theconfidentphysio@gmail.com, run/accept the requested connector integration plan, review against it, then configure isolated sandbox credentials/catalog/webhook and test end to end.
+- [ ] Confirm merchant/support/refund/tax setup before enabling real subscriptions. Current production runtime keeps PLUS_BILLING_ENABLED=false.
+
+Implementation, boundaries and activation details: docs/PHYSIOSIDEKICK-PLUS.md. Anatomy content and independent-review gates remain open.

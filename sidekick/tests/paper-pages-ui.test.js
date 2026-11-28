@@ -8,16 +8,16 @@ import {WorkspaceSync} from '../web/sync.js';
 const tick=()=>new Promise(r=>setImmediate(r));
 const payload=ids=>({hitCount:ids.length,resultList:{result:ids.map(id=>({source:'MED',id,title:`Fictional paper ${id}`,authorString:'QA Author'}))}});
 let serial=0;
-async function app(hash,publicationFetch,run){
+async function app(hash,publicationFetch,run,options={}){
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8'));
  const keys=['window','document','location','localStorage','fetch','FormData','requestAnimationFrame'],old=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
- let currentHash=hash,focus=null,scrolled=null,accountWorkspace=emptyWorkspace(),revision=0,workspaceWrites=0;const calls=[];
+ let currentHash=hash,focus=null,scrolled=null,accountWorkspace=structuredClone(options.workspace||emptyWorkspace()),revision=0,workspaceWrites=0;const calls=[];
  const location={get hash(){return currentHash;},set hash(value){currentHash=value.startsWith('#')?value:'#'+value;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
  Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
  const selected=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selected.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(v){selected.set(this,String(v));}});
  const dialog=document.querySelector('dialog');dialog.open=false;dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
- globalThis.fetch=async(url,options={})=>{if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}return Response.json({account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
+ globalThis.fetch=async(url,options={})=>{if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}return Response.json({membership:options.membership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
  const follow=async link=>{link.click();location.hash=link.getAttribute('href');await tick();await new Promise(r=>setTimeout(r,5));};
  try{await import(`../web/app.js?paper-pages-${serial++}`);await tick();await tick();await run({window,document,location,calls,follow,get focus(){return focus;},get scrolled(){return scrolled;},get workspaceWrites(){return workspaceWrites;},get stored(){return accountWorkspace;}});}
  finally{for(const key of keys){if(old[key]===undefined)delete globalThis[key];else globalThis[key]=old[key];}}
@@ -130,4 +130,18 @@ test('revision Markdown and deletion cannot silently omit or erase a dirty card 
   ctx.document.querySelector('#cancel-study-card').click();assert.ok(ctx.document.querySelector('#keep-draft'));ctx.document.querySelector('#keep-draft').click();assert.equal(ctx.document.querySelector('#revision-question').value,'Fictional question?');
   ctx.document.querySelector('#cancel-study-card').click();ctx.document.querySelector('#discard-draft').click();assert.equal(ctx.document.querySelector('#revision-card-form'),null);await flush(ctx);assert.equal(ctx.stored.studySets[0].cards.length,0);
  });
+});
+
+test('Free anatomy and premium learning are gated, while plans preserve accessibility and existing-work exports',async()=>{
+ await app('#learn',async()=>{throw Error('No publication request expected');},async ctx=>{
+  const {document}=ctx;document.querySelector('[data-learn-tab="anatomy"]').click();assert.equal(document.querySelector('#load-anatomy'),null);assert.match(document.querySelector('#learning-content').textContent,/Unlock with PhysioSidekick/);
+  document.querySelector('[data-learn-tab="units"]').click();document.querySelectorAll('[data-open-unit]')[1].click();assert.match(document.querySelector('#dialog-title').textContent,/Make room/);assert.equal(ctx.calls.length,0);document.querySelector('.dialog-close').click();
+  ctx.location.hash='#plans';await tick();assert.match(document.querySelector('main').textContent,/£7.99/);assert.match(document.querySelector('main').textContent,/£79/);assert.match(document.querySelector('main').textContent,/No card needed/);assert.match(document.querySelector('main').textContent,/Paid subscriptions are not open yet/);assert.equal(document.querySelector('[data-checkout]'),null);assert.match(document.querySelector('.plan-table').textContent,/Always accessible/);assert.match(document.querySelector('.plan-table').textContent,/All included/);
+ });
+});
+test('Free creation limits open an upgrade without changing or uploading existing records',async()=>{
+ const reflection=i=>({id:String(i),title:`Fictional reflection ${i}`,date:'2026-11-28',minutes:5,kind:'Teaching',learning:'QA learning',action:'QA action',source:''});
+ await app('#cpd',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('#new-reflection').click();assert.equal(ctx.document.querySelector('#reflection-form'),null);assert.match(ctx.document.querySelector('#dialog-content').textContent,/3 CPD reflections/);assert.equal(ctx.stored.reflections.length,3);assert.equal(ctx.workspaceWrites,0);
+ },{workspace:{...emptyWorkspace(),reflections:[0,1,2].map(reflection)}});
 });

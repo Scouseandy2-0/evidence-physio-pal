@@ -1,3 +1,4 @@
+import {freeWorkspaceViolation} from './plans.js';
 import { WorkspaceSync } from './sync.js';
 import { emptyWorkspace, validateWorkspace } from './workspace-data.js';
 
@@ -28,6 +29,7 @@ export class TrialWorkspaceSync extends WorkspaceSync {
       throw error;
     }
     const workspace = validateWorkspace(body.workspace);
+    const violation=freeWorkspaceViolation(workspace,row.workspace);if(violation)throw new Error(violation);
     const next = { workspace, revision: row.revision + 1, updatedAt: new Date().toISOString() };
     if (new TextEncoder().encode(JSON.stringify(workspace)).length > 2 * 1024 * 1024) throw new Error('The trial exceeds 2 MB. Export a backup before reducing saved records.');
     try { this.storage.setItem(trialRecordsKey, JSON.stringify(next)); }

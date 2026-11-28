@@ -1,3 +1,5 @@
+import {membershipFor} from './membership.js';
+import {freeWorkspaceViolation,plusAccess} from '../web/plans.js';
 import { validateWorkspace, emptyWorkspace } from '../web/workspace-data.js';
 const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, private', 'x-content-type-options': 'nosniff', 'vary': 'Cookie' };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
@@ -13,7 +15,7 @@ export async function workspaceAPI(request, env) {
       const row = await env.DB.prepare('SELECT data, revision, updated_at FROM workspaces WHERE owner_id = ?').bind(owner).first();
       let name = request.headers.get('oai-authenticated-user-full-name') || 'Your workspace';
       if (request.headers.get('oai-authenticated-user-full-name-encoding') === 'percent-encoded-utf-8') { try { name = decodeURIComponent(name); } catch { name = 'Your workspace'; } }
-      return json({ account: { id: owner, name }, workspace: row ? JSON.parse(row.data) : emptyWorkspace(), revision: row?.revision || 0, updatedAt: row?.updated_at || null });
+      return json({ membership: await membershipFor(request,env), account: { id: owner, name }, workspace: row ? JSON.parse(row.data) : emptyWorkspace(), revision: row?.revision || 0, updatedAt: row?.updated_at || null });
     }
     if (request.headers.get('origin') !== url.origin || request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Request origin does not match.' }, 403);
     if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Expected JSON.' }, 415);
@@ -30,6 +32,9 @@ export async function workspaceAPI(request, env) {
     // Older tabs must not silently remove newer appraisal or abstract provenance.
     const current = await env.DB.prepare('SELECT data FROM workspaces WHERE owner_id = ?').bind(owner).first();
     const prior = current ? JSON.parse(current.data) : null;
+    const membership=await membershipFor(request,env);
+    const violation=plusAccess(membership)?'':freeWorkspaceViolation(workspace,prior||{});
+    if(violation)return json({error:violation,code:'PLUS_REQUIRED'},402);
     if (!Array.isArray(body.workspace.appraisals) && prior?.appraisals?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving appraisal records.' }, 409);
     if (!Array.isArray(body.workspace.teachingPlans) && prior?.teachingPlans?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving teaching plans.' }, 409);
     if (!Array.isArray(body.workspace.studySets) && prior?.studySets?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving revision cards.' }, 409);

@@ -1,0 +1,10 @@
+import {writeFileSync,readFileSync} from 'node:fs';
+import {studentUnits,studentSources,studentUnitCounts,studentUnitMarkdown,studentRevisionPrompt} from '../web/student-units.js';
+import {learningPacks,learningPackCounts,teachingFromPack,learningPackMarkdown} from '../web/learning-packs.js';
+const units=studentUnits.map(({id,title,objective,version,review,questions})=>({id,title,objective,version,review,questions:questions.map(q=>({id:q.id}))}));
+const packs=learningPacks.map(({id,title,summary,status,version,minutes,review})=>({id,title,summary,status,version,minutes,review}));
+const unitExport=studentUnitMarkdown.toString().replace('studentUnitMarkdown(id)','studentUnitMarkdown(u)').replace(" const u=studentUnits.find(u=>u.id===id); if(!u) throw new Error('Unknown learning unit.');",'');
+const prompt=studentRevisionPrompt.toString().replace('studentRevisionPrompt(id)','studentRevisionPrompt(u)').replace(" const u=studentUnits.find(u=>u.id===id); if(!u) throw new Error('Unknown learning unit.');",'');
+const teaching=teachingFromPack.toString().replace(" if(!learningPacks.includes(pack))throw new Error('Choose a supplied learning pack.');",'');
+const source=readFileSync('web/learning-packs.js','utf8'),start=source.indexOf('function packCheckText('),end=source.indexOf('export function learningPackCounts',start);
+writeFileSync('web/learning-library.js',`// Generated public summaries, free samples and local formatters. Premium text is fetched with server authorization.\nimport {newTeachingPlan} from './teaching.js';\nexport const studentUnits=${JSON.stringify(units)};\nexport const learningPacks=${JSON.stringify(packs)};\nexport const studentSources=${JSON.stringify(studentSources)};\nexport const sampleUnit=${JSON.stringify(studentUnits[0])};\nexport const samplePack=${JSON.stringify(learningPacks[0])};\nexport ${studentUnitCounts.toString()}\nexport ${learningPackCounts.toString()}\nexport ${unitExport}\nexport ${prompt}\nexport ${teaching}\nexport ${learningPackMarkdown.toString()}\n${source.slice(start,end)}`);

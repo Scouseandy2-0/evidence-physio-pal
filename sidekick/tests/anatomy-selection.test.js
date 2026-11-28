@@ -13,7 +13,7 @@ test('real application pickers show reference fields, keep gaps visible, and ope
  // Linkedom has no layout/focus engine and omits the native select-value setter.
  const selectValues=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selectValues.get(this)||'';},set(v){selectValues.set(this,String(v));}});
  window.HTMLElement.prototype.focus=function(){};window.scrollTo=()=>{};window.matchMedia=()=>({matches:true});
- globalThis.fetch=async()=>new Response(JSON.stringify({account:{id:'selection-test'},revision:0,workspace:emptyWorkspace()}),{headers:{'content-type':'application/json'}});
+ globalThis.fetch=async()=>new Response(JSON.stringify({membership:{kind:'owner'},account:{id:'selection-test'},revision:0,workspace:emptyWorkspace()}),{headers:{'content-type':'application/json'}});
  const change=(selector,value)=>{const node=document.querySelector(selector);node.value=value;node.dispatchEvent(new window.Event('change',{bubbles:true}));};
  try{
   await import('../web/app.js?anatomy-selection-regression');await new Promise(resolve=>setImmediate(resolve));

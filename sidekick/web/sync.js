@@ -26,7 +26,7 @@ export class WorkspaceSync {
       const data = await this.request();
       if (!data.account?.id || !Number.isSafeInteger(data.revision) || data.revision < 0) throw new Error('Unexpected account response.');
       const remote = validateWorkspace(data.workspace);
-      this.account = data.account; this.revision = data.revision; this.updatedAt = data.updatedAt;
+      this.membership = data.membership || {kind:'free'}; this.account = data.account; this.revision = data.revision; this.updatedAt = data.updatedAt;
       let rawCache = null, cached = null;
       try { rawCache = this.storage.getItem(this.key); } catch { this.cacheFailed = true; }
       try {
@@ -113,6 +113,7 @@ export class WorkspaceSync {
     this.refreshing = true; this.emit('loading');
     try {
       const data = await this.request();
+      this.membership=data.membership||{kind:'free'};
       if (data.account?.id !== this.account?.id) { this.account = null; this.onData(emptyWorkspace()); this.emit('unavailable', 'The signed-in account changed. Reload to continue.'); return; }
       if (!Number.isSafeInteger(data.revision) || data.revision < revision) throw new Error('The account refresh could not be verified. Your device version is unchanged.');
       const remote = validateWorkspace(data.workspace);
@@ -135,6 +136,7 @@ export class WorkspaceSync {
     this.emit('loading');
     try {
       const data = await this.request();
+      this.membership=data.membership||{kind:'free'};
       if (data.account?.id !== this.account.id) throw new Error('The signed-in account changed. Reload before continuing.');
       if (this.sequence !== sequence || this.invalidPending !== invalidBefore) throw new Error('This device changed during recovery. Your new changes are kept here. Review recovery options again.');
       if (invalidBefore && !importing) throw new Error('Export and correct the invalid device version, then import that corrected backup.');

@@ -275,3 +275,7 @@ Andrew now reports that iPhone VoiceOver seems to work as intended. The reported
 ## Draft protection — 28 November 2026
 
 198 tests pass, including new/edited reflection and revision queue-refusal rollback/retry, draft discard/keep, export/removal guards and route-preserving skip focus. Rendered Chromium checks and limits: docs/next-five-draft-protection-2026-11-28.md.
+
+## PhysioSidekick+ — 28 November 2026
+
+209 tests pass, including durable trial/account boundaries, server-enforced Free quotas and premium learning/anatomy checks, downgrade record preservation, Checkout/portal ownership, signed/tampered webhooks, cancellation/failure, refunds and fraud/dispute holds. Billing remains disabled pending correct-account connection and real sandbox tests. Cloud browser renderer failure prevented fresh rendered QA. See docs/PHYSIOSIDEKICK-PLUS.md.
