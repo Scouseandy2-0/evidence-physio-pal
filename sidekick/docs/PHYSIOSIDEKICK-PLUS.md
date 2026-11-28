@@ -60,3 +60,7 @@ Public Stripe references: https://docs.stripe.com/billing/subscriptions/webhooks
 ## Publication outcome
 
 Sites version 41 succeeded on 28 November 2026 at https://physiosidekick-workspace.andrew-lockhart.chatgpt.site. Source `34a6b05fdc002acb176f8539ca72e1c014c73fb4`, deployment `appgdep_6b0b0e5e066c81918524c316a334fb04`, runtime revision 1. Billing remains disabled. This publication evidence was appended after packaging and does not change runtime behavior.
+
+## Correct Stripe connection verified
+
+The account for theconfidentphysio@gmail.com is now connected and verified: acct_1Ugp82Jl2oQBmppi. A period-end cancellation/invoice/payment-update portal configuration was created: bpc_1Ugpj7Jl2oQBmppit9in84ui. The preferred planner guide iguide_61VqDfF1dtRHfax7B41Jl2oQBmppi is draft pending merchant tax confirmation; it has not been accepted. This supersedes the earlier connection-pending status. Details and next steps: docs/stripe-review-2026-11-28.md. Live app billing remains disabled.

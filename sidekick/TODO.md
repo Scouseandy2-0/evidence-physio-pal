@@ -195,3 +195,13 @@ Publication confirmed: version 40, source 6bab5cf6f7ecc4c531f602479eef5ef9f889a0
 Implementation, boundaries and activation details: docs/PHYSIOSIDEKICK-PLUS.md. Anatomy content and independent-review gates remain open.
 
 PhysioSidekick+ publication confirmed: version 41, source 34a6b05fdc002acb176f8539ca72e1c014c73fb4, deployment appgdep_6b0b0e5e066c81918524c316a334fb04 succeeded, runtime revision 1. Paid billing disabled.
+
+## Stripe connection/review update — 28 November 2026
+
+- [x] Verify the PhysioSidekick+ account for theconfidentphysio@gmail.com; charges/payouts ready, no current requirements returned.
+- [x] Create a customer portal with invoice history, payment updates and cancellation at paid-period end.
+- [x] Generate the requested Stripe integration-planner draft and review existing adapter against its guidance.
+- [ ] Confirm whether the merchant collects VAT/sales tax/GST before creating product/prices or accepting the tax branch of the guide. The Stripe product tool requires this answer; missing registrations alone do not answer it.
+- [ ] Finalize the plan, add flexible billing explicitly, configure catalog/recovery, supply secure runtime credentials and complete isolated sandbox end-to-end checks before live activation.
+
+Evidence: docs/stripe-review-2026-11-28.md. No live customer charges or app payment activation occurred.
