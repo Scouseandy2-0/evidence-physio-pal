@@ -5,7 +5,7 @@ Updated 28 November 2026. Finish the defined product before adding more major fe
 ## Saved checkpoint
 
 - GitHub repository: Scouseandy2-0/evidence-physio-pal; development branch: codex/physiosidekick-prototype; app source: sidekick/; draft PR #3. The original Lovable app remains separate.
-- Latest confirmed published application source: 6bab5cf6f7ecc4c531f602479eef5ef9f889a04f (version 40, draft-protection); deployment confirmed succeeded on 28 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
+- Latest confirmed published application source: 34a6b05fdc002acb176f8539ca72e1c014c73fb4 (version 41, physiosidekick-plus); deployment confirmed succeeded on 28 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
 - Last confirmed published changes: protected invalid/malformed cache recovery, retained source warnings, local date defaults, pagination retries/Stop search, focus/reflow and dated backups. The review-date-link iPhone retest remains open.
 - Latest developer baseline: 193 automated tests passed; production build and targeted rendered workflow/layout checks passed. Actual iPhone/Mac/VoiceOver gates remain separate.
 - Binary skeleton/muscle assets are included with source attribution/licences; checksum-verified pinned download scripts remain available for restoration. Generated bundles, dependency directories, credentials, local databases and user files are not source-control backups.
@@ -193,3 +193,5 @@ Publication confirmed: version 40, source 6bab5cf6f7ecc4c531f602479eef5ef9f889a0
 - [ ] Confirm merchant/support/refund/tax setup before enabling real subscriptions. Current production runtime keeps PLUS_BILLING_ENABLED=false.
 
 Implementation, boundaries and activation details: docs/PHYSIOSIDEKICK-PLUS.md. Anatomy content and independent-review gates remain open.
+
+PhysioSidekick+ publication confirmed: version 41, source 34a6b05fdc002acb176f8539ca72e1c014c73fb4, deployment appgdep_6b0b0e5e066c81918524c316a334fb04 succeeded, runtime revision 1. Paid billing disabled.

@@ -56,3 +56,7 @@ An earlier CLI planner attempt was blocked by automatic approval review because 
 Cloud Chromium suffered renderer failures and browser-control timeouts during this pass; fresh rendered visual/mobile checks could not be completed. Application DOM/event and server tests are not a substitute for physical-iPhone/VoiceOver or live Stripe sandbox verification. Publication state must be recorded from Sites separately.
 
 Public Stripe references: https://docs.stripe.com/billing/subscriptions/webhooks, https://docs.stripe.com/api/checkout/sessions/create, https://docs.stripe.com/customer-management/integrate-customer-portal, https://docs.stripe.com/events/manage-webhook-endpoints.
+
+## Publication outcome
+
+Sites version 41 succeeded on 28 November 2026 at https://physiosidekick-workspace.andrew-lockhart.chatgpt.site. Source `34a6b05fdc002acb176f8539ca72e1c014c73fb4`, deployment `appgdep_6b0b0e5e066c81918524c316a334fb04`, runtime revision 1. Billing remains disabled. This publication evidence was appended after packaging and does not change runtime behavior.
