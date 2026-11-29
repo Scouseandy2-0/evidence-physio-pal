@@ -42,3 +42,7 @@ Candidate release: 2026-11-29-billing-reliability. Publication result must be re
 2. Connect an isolated Stripe sandbox with its own keys/catalog/portal/webhook and exercise Checkout, paid upgrade after the no-card evaluation, renewal/failure, period-end cancellation, price switch, refund/dispute and downgrade record retention. Only the live merchant account is currently exposed by the connector; no sandbox was fabricated from a live account ID and no test card was used in live mode.
 3. Verify retry/email recovery settings and final merchant/support/refund/privacy arrangements. Tax collection remains off; revisit registrations and product tax classification before changing that policy.
 4. Enable the verified webhook and explicitly turn on paid sales only after the full configuration and end-to-end checks pass. Existing trial/Free use remains available meanwhile.
+
+## Publication result
+
+Sites version 42 succeeded on 29 November 2026: source `3fd096159138a61995e0bdc0064ba51f00af4b36`, deployment `appgdep_6b0ca7da79f88191bdd60f7cfcd3c6c1`, runtime revision 2. URL: https://physiosidekick-workspace.andrew-lockhart.chatgpt.site. This note was added after packaging and does not alter runtime code.

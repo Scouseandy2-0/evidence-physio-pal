@@ -5,7 +5,7 @@ Updated 28 November 2026. Finish the defined product before adding more major fe
 ## Saved checkpoint
 
 - GitHub repository: Scouseandy2-0/evidence-physio-pal; development branch: codex/physiosidekick-prototype; app source: sidekick/; draft PR #3. The original Lovable app remains separate.
-- Latest confirmed published application source: 34a6b05fdc002acb176f8539ca72e1c014c73fb4 (version 41, physiosidekick-plus); deployment confirmed succeeded on 28 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
+- Latest confirmed published application source: 3fd096159138a61995e0bdc0064ba51f00af4b36 (version 42, billing-reliability); deployment confirmed succeeded on 29 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
 - Last confirmed published changes: protected invalid/malformed cache recovery, retained source warnings, local date defaults, pagination retries/Stop search, focus/reflow and dated backups. The review-date-link iPhone retest remains open.
 - Latest developer baseline: 193 automated tests passed; production build and targeted rendered workflow/layout checks passed. Actual iPhone/Mac/VoiceOver gates remain separate.
 - Binary skeleton/muscle assets are included with source attribution/licences; checksum-verified pinned download scripts remain available for restoration. Generated bundles, dependency directories, credentials, local databases and user files are not source-control backups.
@@ -217,3 +217,5 @@ Evidence: docs/stripe-review-2026-11-28.md. No live customer charges or app paym
 - [ ] Verify retry/email recovery, final merchant/support/privacy/refund setup, then enable webhook/paid sales.
 
 Current evidence superseding earlier Stripe-pending notes: docs/stripe-billing-2026-11-29.md. Candidate release 2026-11-29-billing-reliability; publication must be confirmed separately.
+
+Publication confirmed: version 42, source 3fd096159138a61995e0bdc0064ba51f00af4b36, deployment appgdep_6b0ca7da79f88191bdd60f7cfcd3c6c1 succeeded with runtime revision 2. Paid sales remain disabled; live webhook paused pending credentials/testing.
