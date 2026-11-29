@@ -279,3 +279,7 @@ Andrew now reports that iPhone VoiceOver seems to work as intended. The reported
 ## PhysioSidekick+ — 28 November 2026
 
 209 tests pass, including durable trial/account boundaries, server-enforced Free quotas and premium learning/anatomy checks, downgrade record preservation, Checkout/portal ownership, signed/tampered webhooks, cancellation/failure, refunds and fraud/dispute holds. Billing remains disabled pending correct-account connection and real sandbox tests. Cloud browser renderer failure prevented fresh rendered QA. See docs/PHYSIOSIDEKICK-PLUS.md.
+
+## Billing reliability — 29 November 2026
+
+214 tests pass after restoring locked dependencies and checksum-pinned model assets. Added account/key-mode checks, explicit flexible billing, duplicate-subscription guards across trial/retry states, and cancellation/webhook/UI continuity when new sales close. Syntax/build/diff checks pass. Real Stripe sandbox and physical-iPhone validation remain open. Evidence: docs/stripe-billing-2026-11-29.md.

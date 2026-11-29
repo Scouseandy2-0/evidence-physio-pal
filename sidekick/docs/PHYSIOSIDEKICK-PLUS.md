@@ -64,3 +64,7 @@ Sites version 41 succeeded on 28 November 2026 at https://physiosidekick-workspa
 ## Correct Stripe connection verified
 
 The account for theconfidentphysio@gmail.com is now connected and verified: acct_1Ugp82Jl2oQBmppi. A period-end cancellation/invoice/payment-update portal configuration was created: bpc_1Ugpj7Jl2oQBmppit9in84ui. The preferred planner guide iguide_61VqDfF1dtRHfax7B41Jl2oQBmppi is draft pending merchant tax confirmation; it has not been accepted. This supersedes the earlier connection-pending status. Details and next steps: docs/stripe-review-2026-11-28.md. Live app billing remains disabled.
+
+## Latest billing checkpoint — 29 November 2026
+
+The plan is now accepted and the GBP 7.99/month and GBP 79/year catalog exists. Merchant confirmed not VAT registered; VAT collection remains off. The existing webhook is paused pending secure runtime credentials and real sandbox testing. Billing code now pins account/mode, uses flexible billing, prevents duplicate subscriptions during trials/retries and preserves cancellation/events when sales close. 214 tests pass. See docs/stripe-billing-2026-11-29.md for the authoritative current billing state; historical pending notes above remain as history.

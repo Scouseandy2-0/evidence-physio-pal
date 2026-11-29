@@ -205,3 +205,15 @@ PhysioSidekick+ publication confirmed: version 41, source 34a6b05fdc002acb176f85
 - [ ] Finalize the plan, add flexible billing explicitly, configure catalog/recovery, supply secure runtime credentials and complete isolated sandbox end-to-end checks before live activation.
 
 Evidence: docs/stripe-review-2026-11-28.md. No live customer charges or app payment activation occurred.
+
+## Stripe continuation — 29 November 2026
+
+- [x] Record merchant not VAT registered and accepted Stripe integration plan; reverify created GBP monthly/annual prices and portal.
+- [x] Pin billing to the PhysioSidekick account/mode, explicitly use flexible billing, prevent duplicate trial/retry subscriptions and keep cancellation/events available when new sales close.
+- [x] Configure non-secret runtime catalog/account IDs while retaining paid-sales/merchant-ready flags false.
+- [x] Pause the unfinished live webhook until server credentials are installed.
+- [x] Pass 214 tests, syntax/build and diff checks.
+- [ ] Securely configure the restricted server API key and existing endpoint signing secret, connect an isolated sandbox and complete real end-to-end billing tests.
+- [ ] Verify retry/email recovery, final merchant/support/privacy/refund setup, then enable webhook/paid sales.
+
+Current evidence superseding earlier Stripe-pending notes: docs/stripe-billing-2026-11-29.md. Candidate release 2026-11-29-billing-reliability; publication must be confirmed separately.

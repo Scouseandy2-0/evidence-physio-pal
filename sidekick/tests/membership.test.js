@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-import {membershipAPI,membershipFor,anatomyAccess,billingReady} from '../worker/membership.js';
+import {membershipAPI,membershipFor,anatomyAccess,billingReady,billingConfigured} from '../worker/membership.js';
 import {billingAPI,processBillingEvent,reconcileCustomer} from '../worker/billing.js';
 import {workspaceAPI} from '../worker/api.js';
 import {emptyWorkspace} from '../web/workspace-data.js';
@@ -14,7 +14,7 @@ import {learningPacks} from '../web/learning-packs.js';
 function db(){const sqlite=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sqlite.exec(readFileSync(`drizzle/${f}`,'utf8'));return {prepare(sql){return {bind(...args){return {async first(){return sqlite.prepare(sql).get(...args)||null;}};}};}};}
 function req(path='/api/membership',owner='a',method='GET',body,extra={}){return new Request(`https://app.example${path}`,{method,headers:{...(owner?{'oai-authenticated-user-id':owner,'oai-authenticated-user-email':`${owner}@example.invalid`}:{}),origin:'https://app.example','content-type':'application/json',...extra},...(body?{body:JSON.stringify(body)}:{})});}
 const paper=i=>({id:`MED:${i+1}`,pmid:String(i+1),title:`Fictional paper ${i+1}`});
-const ready=DB=>({DB,PLUS_BILLING_ENABLED:'true',PLUS_MERCHANT_READY:'true',STRIPE_SECRET_KEY:'rk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_PLUS_MONTHLY_PRICE:'price_month',STRIPE_PLUS_ANNUAL_PRICE:'price_year',STRIPE_PORTAL_CONFIGURATION:'bpc_fixture',STRIPE_MODE:'test'});
+const ready=DB=>({DB,PLUS_BILLING_ENABLED:'true',PLUS_MERCHANT_READY:'true',STRIPE_SECRET_KEY:'rk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_PLUS_MONTHLY_PRICE:'price_month',STRIPE_PLUS_ANNUAL_PRICE:'price_year',STRIPE_PORTAL_CONFIGURATION:'bpc_fixture',STRIPE_MODE:'test',STRIPE_ACCOUNT_ID:'acct_test_sidekick'});
 async function setCustomer(env,owner='a',customer='cus_a'){await env.DB.prepare('INSERT INTO memberships (owner_id, stripe_customer_id) VALUES (?, ?) RETURNING owner_id').bind(owner,customer).first();}
 test('membership identity is required for trial and a durable account trial cannot be restarted or extended',async()=>{
  const env={DB:db()};assert.equal((await membershipAPI(req('/api/membership/trial',null,'POST'),env)).status,401);
@@ -53,10 +53,10 @@ test('billing is disabled until all merchant settings exist and rejects unsigned
  assert.equal((await billingAPI(req('/api/billing/checkout','a','POST',null,{origin:'https://other.example'}),env,()=>({}))).status,403);
  assert.equal((await billingAPI(req('/api/billing/checkout','a','POST',{interval:'hacked',price:'price_fake'}),env,()=>({}))).status,400);
 });
-function fakeStripe(){const calls=[];return {calls,prices:{async retrieve(id){return {id,active:true,currency:'gbp',unit_amount:id==='price_month'?799:7900,recurring:{interval:id==='price_month'?'month':'year',interval_count:1},tax_behavior:'inclusive',livemode:false};}},customers:{async create(...args){calls.push(['customer',...args]);return {id:'cus_a'};}},subscriptions:{async list(){return {data:[],has_more:false};}},checkout:{sessions:{async create(data,options){calls.push(['checkout',data,options]);return {id:'cs_a',url:'https://checkout.stripe.com/c/pay/cs_a',expires_at:Math.floor(Date.now()/1000)+1800};},async retrieve(){return {status:'open',url:'https://checkout.stripe.com/c/pay/cs_a'};}}},billingPortal:{sessions:{async create(data){calls.push(['portal',data]);return {url:'https://billing.stripe.com/p/session/a'};}}}};}
+function fakeStripe(){const calls=[];return {calls,accounts:{async retrieve(){return {id:'acct_test_sidekick'};}},prices:{async retrieve(id){return {id,active:true,currency:'gbp',unit_amount:id==='price_month'?799:7900,recurring:{interval:id==='price_month'?'month':'year',interval_count:1},tax_behavior:'inclusive',livemode:false};}},customers:{async create(...args){calls.push(['customer',...args]);return {id:'cus_a'};}},subscriptions:{async list(){return {data:[],has_more:false};}},checkout:{sessions:{async create(data,options){calls.push(['checkout',data,options]);return {id:'cs_a',url:'https://checkout.stripe.com/c/pay/cs_a',expires_at:Math.floor(Date.now()/1000)+1800};},async retrieve(){return {status:'open',url:'https://checkout.stripe.com/c/pay/cs_a'};}}},billingPortal:{sessions:{async create(data){calls.push(['portal',data]);return {url:'https://billing.stripe.com/p/session/a'};}}}};}
 test('Checkout locks GBP prices and customer ownership, reuses open checkout and never grants access on return',async()=>{
  const env=ready(db()),stripe=fakeStripe();const first=await billingAPI(req('/api/billing/checkout','a','POST',{interval:'monthly',customer:'cus_someone_else',price:'free'}),env,()=>stripe);assert.equal(first.status,200);
- const call=stripe.calls.find(c=>c[0]==='checkout')[1];assert.equal(call.customer,'cus_a');assert.deepEqual(call.line_items,[{price:'price_month',quantity:1}]);assert.equal(call.payment_method_types,undefined);assert.match(call.success_url,/app.example\/#plans/);assert.match(call.integration_identifier,/_[a-z]{8}$/);
+ const call=stripe.calls.find(c=>c[0]==='checkout')[1];assert.equal(call.customer,'cus_a');assert.deepEqual(call.line_items,[{price:'price_month',quantity:1}]);assert.equal(call.payment_method_types,undefined);assert.deepEqual(call.subscription_data.billing_mode,{type:'flexible'});assert.match(call.success_url,/app.example\/#plans/);assert.match(call.integration_identifier,/_[a-z]{8}$/);
  assert.equal((await membershipFor(req(),env)).kind,'free');await billingAPI(req('/api/billing/checkout','a','POST',{interval:'annual'}),env,()=>stripe);assert.equal(stripe.calls.filter(c=>c[0]==='checkout').length,1);
  assert.equal((await billingAPI(req('/api/billing/portal','b','POST'),env,()=>stripe)).status,409);
  await billingAPI(req('/api/billing/portal','a','POST',{customer:'cus_someone_else'}),env,()=>stripe);assert.equal(stripe.calls.find(c=>c[0]==='portal')[1].customer,'cus_a');
@@ -89,4 +89,30 @@ test('refund and early fraud signals revoke entitlement without allowing a later
   await env.DB.prepare('UPDATE memberships SET paid_until = ? WHERE owner_id = ? RETURNING owner_id').bind(Date.now()+86400000,'a').first();
   await processBillingEvent({id:`evt_${type}`,type,data:{object:{customer:'cus_a',charge:'ch_a',refunded:true}}},stripe,env);assert.equal((await membershipFor(req(),env)).kind,'free');assert.equal((await env.DB.prepare('SELECT risk_hold FROM memberships WHERE owner_id = ?').bind('a').first()).risk_hold,1);
  }
+});
+
+test('a Stripe key for a different account cannot create a customer or billing session',async()=>{
+ const env=ready(db()),stripe=fakeStripe();stripe.accounts.retrieve=async()=>({id:'acct_other_project'});
+ const response=await billingAPI(req('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>stripe);assert.equal(response.status,503);assert.equal(stripe.calls.length,0);
+});
+test('existing subscription states cannot start a second subscription after Checkout caching expires',async()=>{
+ for(const status of ['trialing','active','incomplete','past_due','unpaid','paused']){
+  const env=ready(db());await setCustomer(env);const stripe=fakeStripe();stripe.subscriptions.list=async()=>({data:[{status,latest_invoice:{status:'open'},items:{data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]}}]});
+  const response=await billingAPI(req('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>stripe);assert.equal(response.status,409,status);assert.equal(stripe.calls.filter(x=>x[0]==='checkout').length,0,status);
+ }
+});
+test('closing new subscriptions keeps the cancellation portal and signed lifecycle processing available',async()=>{
+ const env={...ready(db()),PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false'};await setCustomer(env);const stripe=fakeStripe();stripe.webhooks=Stripe.webhooks;
+ assert.equal((await billingAPI(req('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>stripe)).status,503);
+ assert.equal((await billingAPI(req('/api/billing/portal','a','POST'),env,()=>stripe)).status,200);
+ const m=await membershipFor(req(),env);assert.equal(m.billingEnabled,false);assert.equal(m.billingManageable,true);
+ const raw=JSON.stringify({id:'evt_closed_sales',type:'customer.subscription.deleted',livemode:false,data:{object:{customer:'cus_a'}}}),signature=Stripe.webhooks.generateTestHeaderString({payload:raw,secret:env.STRIPE_WEBHOOK_SECRET});
+ const webhook=new Request('https://app.example/api/billing/webhook',{method:'POST',headers:{'stripe-signature':signature},body:raw});assert.equal((await billingAPI(webhook,env,()=>stripe)).status,200);
+});
+
+test('billing configuration rejects publishable keys and mismatched test/live key prefixes',()=>{
+ const env=ready(db());assert.equal(billingConfigured(env),true);
+ assert.equal(billingConfigured({...env,STRIPE_SECRET_KEY:'pk_test_fixture'}),false);
+ assert.equal(billingConfigured({...env,STRIPE_SECRET_KEY:'rk_live_fixture'}),false);
+ assert.equal(billingConfigured({...env,STRIPE_ACCOUNT_ID:''}),false);
 });

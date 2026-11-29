@@ -4,7 +4,8 @@ export const memberJSON=(data,status=200)=>new Response(JSON.stringify(data),{st
 export const signedOwner=request=>request.headers.get('oai-authenticated-user-id')&&request.headers.get('oai-authenticated-user-email')?request.headers.get('oai-authenticated-user-id'):null;
 export const sameOrigin=request=>request.headers.get('origin')===new URL(request.url).origin&&request.headers.get('sec-fetch-site')!=='cross-site';
 export async function memberRow(env,owner){return owner&&env.DB?env.DB.prepare('SELECT * FROM memberships WHERE owner_id = ?').bind(owner).first():null;}
-export function billingReady(env){return ['test','live'].includes(env.STRIPE_MODE)&&env.PLUS_BILLING_ENABLED==='true'&&!!env.STRIPE_SECRET_KEY&&!!env.STRIPE_WEBHOOK_SECRET&&!!env.STRIPE_PLUS_MONTHLY_PRICE&&!!env.STRIPE_PLUS_ANNUAL_PRICE&&!!env.STRIPE_PORTAL_CONFIGURATION&&env.PLUS_MERCHANT_READY==='true';}
+export function billingConfigured(env){return ['test','live'].includes(env.STRIPE_MODE)&&!!env.STRIPE_ACCOUNT_ID&&['rk_','sk_'].some(prefix=>env.STRIPE_SECRET_KEY?.startsWith(`${prefix}${env.STRIPE_MODE}_`))&&!!env.STRIPE_WEBHOOK_SECRET&&!!env.STRIPE_PLUS_MONTHLY_PRICE&&!!env.STRIPE_PLUS_ANNUAL_PRICE&&!!env.STRIPE_PORTAL_CONFIGURATION;}
+export function billingReady(env){return billingConfigured(env)&&env.PLUS_BILLING_ENABLED==='true'&&env.PLUS_MERCHANT_READY==='true';}
 export async function membershipFor(request,env,now=Date.now()){
  const owner=signedOwner(request),email=request.headers.get('oai-authenticated-user-email')?.toLowerCase();
  const admin=(env.PLUS_OWNER_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
@@ -15,7 +16,7 @@ export async function membershipFor(request,env,now=Date.now()){
   if(Number(row?.paid_until)>now)membership={kind:'paid',expiresAt:Number(row.paid_until)};
   else if(Number(row?.trial_ends_at)>now)membership={kind:'trial',expiresAt:Number(row.trial_ends_at)};
  }
- return {...membership,canStartTrial:!!owner&&!row?.trial_started_at&&!row?.stripe_customer_id&&!row?.risk_hold&&membership.kind==='free',trialUsed:!!row?.trial_started_at,billingEnabled:billingReady(env),hasBillingAccount:!!row?.stripe_customer_id};
+ return {...membership,canStartTrial:!!owner&&!row?.trial_started_at&&!row?.stripe_customer_id&&!row?.risk_hold&&membership.kind==='free',trialUsed:!!row?.trial_started_at,billingEnabled:billingReady(env),billingManageable:billingConfigured(env),hasBillingAccount:!!row?.stripe_customer_id};
 }
 export async function membershipAPI(request,env){
  const url=new URL(request.url),owner=signedOwner(request);

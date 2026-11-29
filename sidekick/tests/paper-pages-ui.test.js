@@ -17,7 +17,8 @@ async function app(hash,publicationFetch,run,options={}){
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
  const selected=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selected.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(v){selected.set(this,String(v));}});
  const dialog=document.querySelector('dialog');dialog.open=false;dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
- globalThis.fetch=async(url,options={})=>{if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}return Response.json({membership:options.membership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
+ const fixtureMembership=options.membership;
+ globalThis.fetch=async(url,options={})=>{if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}return Response.json({membership:fixtureMembership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
  const follow=async link=>{link.click();location.hash=link.getAttribute('href');await tick();await new Promise(r=>setTimeout(r,5));};
  try{await import(`../web/app.js?paper-pages-${serial++}`);await tick();await tick();await run({window,document,location,calls,follow,get focus(){return focus;},get scrolled(){return scrolled;},get workspaceWrites(){return workspaceWrites;},get stored(){return accountWorkspace;}});}
  finally{for(const key of keys){if(old[key]===undefined)delete globalThis[key];else globalThis[key]=old[key];}}
@@ -144,4 +145,10 @@ test('Free creation limits open an upgrade without changing or uploading existin
  await app('#cpd',async()=>Response.json(payload([])),async ctx=>{
   ctx.document.querySelector('#new-reflection').click();assert.equal(ctx.document.querySelector('#reflection-form'),null);assert.match(ctx.document.querySelector('#dialog-content').textContent,/3 CPD reflections/);assert.equal(ctx.stored.reflections.length,3);assert.equal(ctx.workspaceWrites,0);
  },{workspace:{...emptyWorkspace(),reflections:[0,1,2].map(reflection)}});
+});
+
+test('existing subscribers can reach Manage subscription when new sales are closed',async()=>{
+ await app('#plans',async()=>{throw Error('No research request expected');},async ctx=>{
+  assert.ok(ctx.document.querySelector('#manage-subscription'));assert.equal(ctx.document.querySelector('[data-checkout]'),null);await new Promise(resolve=>setTimeout(resolve,70));
+ },{membership:{kind:'paid',expiresAt:Date.now()+50,billingEnabled:false,billingManageable:true,hasBillingAccount:true}});
 });
