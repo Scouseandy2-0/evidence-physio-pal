@@ -40,3 +40,8 @@ These observations do not establish physical iPhone/Mac, Safari, large-text-at-e
 | Distribution and branding | Any paid name/licence clearance; Apple signing/TestFlight/App Store route if selected | Requires owner/vendor/Apple action and physical-device evidence. Current app is a web app. |
 
 No new invitations, customer charges, purchases, supplier contracts or patient-use approval occurred. No further optional feature expansion is treated as a substitute for these gates.
+
+
+## Publication confirmation
+
+Sites version 45 succeeded on 29 November 2026 at 23:26 UTC. Source: b4b5e395d535b5182f7f983ba0a59ae6dddfc406. Deployment: appgdep_6b0cb4abb978819192680938d2d36a90. Runtime revision 6; paid sales remain off. GitHub implementation commit: deffdb1dd59eecff176c2022638187c36c644c3a.
