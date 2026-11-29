@@ -1,6 +1,6 @@
-# PhysioSidekick — independent completion pass
+# PhysioSidekick — current completion status
 
-Updated 29 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Release: `2026-11-29-completion-pass`.
+Updated 29 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Release: `2026-11-29-completion-pass`.
 
 ## Completed independently
 
@@ -35,7 +35,7 @@ These observations do not establish physical iPhone/Mac, Safari, large-text-at-e
 | Physical devices | Same-account iPhone/Mac persistence, actual Safari/VoiceOver/reflow/export/recovery scenarios | Must be observed on the intended devices. Andrew's earlier VoiceOver working-as-intended observation remains recorded separately. |
 | Independent content review | Five student units, six FCP packs, anatomical notes | No named independent reviewer has supplied version/scope/date/corrections. Draft labels remain. |
 | Full anatomy | Licensed comprehensive atlas, named side/head coverage, useful reference records and integrated mobile review | Existing grouped assets and partial references do not meet the fixed V1 commitment. BioDigital offer/licensing decision remains external; anatomy stays parked. |
-| Operator/public launch | Confirm responsible business identity, final terms/refund/privacy text, supplier retention/backups/erasure arrangements and managed support expectations | These business/supplier facts are not established by app code. Published support describes the present prototype honestly. |
+| Operator/public launch | Current prototype notices/terms, selected launch refund policy, support targets, retention procedures and verified rights-request inbox are implemented. Formal paid seller/address, ICO status and per-Site backup/log and business-email contract facts remain open. | See BUSINESS-AND-PRIVACY.md for completed arrangements and exact remaining dependencies. No paid-launch or full legal-certification claim. |
 | Reference-manager/device import | Actual Zotero/EndNote application import and iPhone download/open | Independent RIS parsing passed; application/device evidence is separate. |
 | Distribution and branding | Any paid name/licence clearance; Apple signing/TestFlight/App Store route if selected | Requires owner/vendor/Apple action and physical-device evidence. Current app is a web app. |
 

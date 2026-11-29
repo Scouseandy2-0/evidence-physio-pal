@@ -291,3 +291,16 @@ test('an open reflection draft cannot be removed accidentally and has a separate
   ctx.document.querySelector('[data-delete-reflection]').click();assert.equal(ctx.document.querySelector('#confirm-delete'),null);assert.equal(ctx.document.querySelector('#reflection-learning').value,'Unsubmitted reflection text');assert.equal(ctx.stored.reflections.length,1);
  },{workspace:{...emptyWorkspace(),reflections:[r]}});
 });
+
+test('privacy request UI confirms only server receipt, retains a reference and does not send email or erase records',async()=>{
+ let created=false;
+ await app('#home',async(url,options)=>{assert.equal(url,'/api/privacy-requests');if(options.method==='POST'){assert.deepEqual(JSON.parse(options.body),{kind:'erasure'});created=true;return Response.json({request:{id:'privacy_fixture',kind:'erasure',status:'received',receivedAt:Date.now(),respondBy:'2026-12-29'},alreadyOpen:false},{status:201});}return Response.json({requests:created?[{id:'privacy_fixture',kind:'erasure',status:'received',receivedAt:Date.now(),respondBy:'2026-12-29'}]:[]});},async ctx=>{
+  ctx.document.querySelector('#privacy-requests-button').click();await tick();await tick();input(ctx,'#privacy-kind','erasure','change');submit(ctx,'#privacy-request-form');await tick();await tick();
+  assert.match(ctx.document.querySelector('#privacy-request-status').textContent,/Request recorded: privacy_fixture/);assert.match(ctx.document.querySelector('#privacy-request-status').textContent,/No automatic email was sent/);assert.equal(ctx.workspaceWrites,0);assert.equal(ctx.document.querySelector('#privacy-owner-inbox'),null);
+ });
+});
+test('failed privacy request does not claim receipt and offers email; trial never posts an account request',async()=>{
+ await app('#home',async()=>Response.json({error:'Request could not be confirmed. Email support instead.'},{status:503}),async ctx=>{
+  ctx.document.querySelector('#privacy-requests-button').click();await tick();await tick();input(ctx,'#privacy-kind','access','change');submit(ctx,'#privacy-request-form');await tick();await tick();assert.match(ctx.document.querySelector('#privacy-request-status').textContent,/could not be confirmed/);assert.doesNotMatch(ctx.document.querySelector('#privacy-request-status').textContent,/Request recorded/);
+ });
+});

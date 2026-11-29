@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import {membershipAPI,anatomyAccess,protectedAnatomyAssets} from '../worker/membership.js';
 import {billingAPI} from '../worker/billing.js';
 import { workspaceAPI } from '../worker/api.js';
+import { privacyAPI } from '../worker/privacy.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
 mkdirSync('.sites-runtime', { recursive: true });
@@ -27,7 +28,7 @@ createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) {
       const chunks = []; for await (const part of req) chunks.push(part);
       const headers = new Headers(req.headers); const anonymous = new URL(req.headers.referer || url, url).searchParams.get('trial') === '1'; if (!anonymous) headers.set('oai-authenticated-user-id', 'local-preview-user'); headers.set('oai-authenticated-user-email', 'preview@example.invalid'); headers.set('oai-authenticated-user-full-name', 'Local preview');
-      const response = await (url.pathname.startsWith('/api/learning/') ? learningLibraryAPI : url.pathname.startsWith('/api/billing/') ? billingAPI : url.pathname.startsWith('/api/membership') ? membershipAPI : url.pathname === '/api/paper' ? paperAPI : url.pathname === '/api/research' ? researchAPI : workspaceAPI)(new Request(url, { method: req.method, headers, ...(['PUT', 'POST'].includes(req.method) ? { body: Buffer.concat(chunks) } : {}) }), { DB: adapter, PLUS_OWNER_EMAILS: 'preview@example.invalid' });
+      const response = await (['/api/privacy-requests','/api/privacy-admin'].includes(url.pathname)?privacyAPI:url.pathname.startsWith('/api/learning/') ? learningLibraryAPI : url.pathname.startsWith('/api/billing/') ? billingAPI : url.pathname.startsWith('/api/membership') ? membershipAPI : url.pathname === '/api/paper' ? paperAPI : url.pathname === '/api/research' ? researchAPI : workspaceAPI)(new Request(url, { method: req.method, headers, ...(['PUT', 'POST'].includes(req.method) ? { body: Buffer.concat(chunks) } : {}) }), { DB: adapter, PLUS_OWNER_EMAILS: 'preview@example.invalid' });
       res.writeHead(response.status, {...securityHeaders,...Object.fromEntries(response.headers)}); res.end(await response.text()); return;
     }
     if(protectedAnatomyAssets.has(url.pathname)){const headers=new Headers(req.headers);const anon=new URL(req.headers.referer||url,url).searchParams.get('trial')==='1';if(!anon){headers.set('oai-authenticated-user-id','local-preview-user');headers.set('oai-authenticated-user-email','preview@example.invalid');}const denied=await anatomyAccess(new Request(url,{headers}),{DB:adapter,PLUS_OWNER_EMAILS:'preview@example.invalid'});if(denied){res.writeHead(denied.status,Object.fromEntries(denied.headers));res.end(await denied.text());return;}}

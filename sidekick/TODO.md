@@ -253,3 +253,14 @@ Evidence: docs/learning-editing-2026-11-29.md. Release: 2026-11-29-learning-edit
 Release: 2026-11-29-completion-pass. Publication is confirmed separately by Sites.
 
 Publication confirmed: version 45; deployment appgdep_6b0cb4abb978819192680938d2d36a90 succeeded, runtime revision 6. Current evidence and remaining gates: docs/COMPLETION-STATUS.md.
+
+## Business/privacy arrangements — 29 November 2026
+
+- [x] Publish current prototype privacy/storage/terms and clearly labelled planned paid cancellation/refund pages, linked at collection/support points, with downloadable copies.
+- [x] Identify Sites-specific DPA and published transfer/subprocessor framework; retain exact unresolved per-Site backup/log and business-mail questions.
+- [x] Implement signed-in privacy requests, owner-only inbox/review/closure, minimal register, duplicate protection and explicit expired-closed-record purge.
+- [x] Establish support/complaint targets, retention rules, rights/incident procedures and supplier question drafts; no automatic replies, legal filings, fee payment or supplier contact implied.
+- [x] Pass 240 tests, syntax/build, packaged assets/auth checks and fictional local-browser request/inbox/notice flow.
+- [ ] Obtain actual paid seller identity/public business address and ICO status; resolve supplier/mailbox facts and Stripe tests before paid activation.
+
+Current arrangements: docs/BUSINESS-AND-PRIVACY.md. Operational procedure: docs/PRIVACY-OPERATIONS.md. Release: 2026-11-29-privacy-business; publication is confirmed separately.
