@@ -63,3 +63,8 @@ The live notices are specific to the implemented prototype; no claim of regulato
 ## Verification
 
 240 automated tests, syntax/build and packaged-Worker asset/auth checks passed. In local Chromium using a fictional identity, the form recorded a reference and initial response target, the owner inbox displayed it and changed its status to In review, and the privacy notice rendered with a downloadable copy and no inspected desktop horizontal overflow. No real privacy request, support email, legal registration, fee payment or production data deletion was made. Publication is confirmed separately by Sites.
+
+
+## Publication confirmation
+
+Sites version 46 succeeded on 29 November 2026 at 23:43 UTC, source 2d027490761d4fc876e4d96db055bb2ede1bf4e9, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b, runtime revision 6. Production database overview confirms privacy_requests alongside the existing three tables. Public notices returned 200 and anonymous privacy request/admin endpoints returned 401. No production request or personal-data row was created/read/deleted for testing. Paid sales remain off.

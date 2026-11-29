@@ -5,7 +5,7 @@ Updated 29 November 2026. Current independent completion status: [docs/COMPLETIO
 ## Saved checkpoint
 
 - GitHub repository: Scouseandy2-0/evidence-physio-pal; development branch: codex/physiosidekick-prototype; app source: sidekick/; draft PR #3. The original Lovable app remains separate.
-- Latest confirmed published application source: b4b5e395d535b5182f7f983ba0a59ae6dddfc406 (version 45, completion-pass); deployment confirmed succeeded on 29 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
+- Latest confirmed published application source: 2d027490761d4fc876e4d96db055bb2ede1bf4e9 (version 46, privacy-business); deployment confirmed succeeded on 29 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
 - Last confirmed published changes: protected invalid/malformed cache recovery, retained source warnings, local date defaults, pagination retries/Stop search, focus/reflow and dated backups. The review-date-link iPhone retest remains open.
 - Latest developer baseline: 193 automated tests passed; production build and targeted rendered workflow/layout checks passed. Actual iPhone/Mac/VoiceOver gates remain separate.
 - Binary skeleton/muscle assets are included with source attribution/licences; checksum-verified pinned download scripts remain available for restoration. Generated bundles, dependency directories, credentials, local databases and user files are not source-control backups.
@@ -264,3 +264,5 @@ Publication confirmed: version 45; deployment appgdep_6b0cb4abb978819192680938d2
 - [ ] Obtain actual paid seller identity/public business address and ICO status; resolve supplier/mailbox facts and Stripe tests before paid activation.
 
 Current arrangements: docs/BUSINESS-AND-PRIVACY.md. Operational procedure: docs/PRIVACY-OPERATIONS.md. Release: 2026-11-29-privacy-business; publication is confirmed separately.
+
+Publication confirmed: version 46, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b succeeded. New privacy_requests table verified; current business/privacy arrangements in docs/BUSINESS-AND-PRIVACY.md.

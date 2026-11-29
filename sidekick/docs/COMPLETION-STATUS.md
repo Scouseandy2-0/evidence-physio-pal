@@ -45,3 +45,8 @@ No new invitations, customer charges, purchases, supplier contracts or patient-u
 ## Publication confirmation
 
 Sites version 45 succeeded on 29 November 2026 at 23:26 UTC. Source: b4b5e395d535b5182f7f983ba0a59ae6dddfc406. Deployment: appgdep_6b0cb4abb978819192680938d2d36a90. Runtime revision 6; paid sales remain off. GitHub implementation commit: deffdb1dd59eecff176c2022638187c36c644c3a.
+
+
+## Publication confirmation
+
+Sites version 46 succeeded on 29 November 2026 at 23:43 UTC, source 2d027490761d4fc876e4d96db055bb2ede1bf4e9, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b, runtime revision 6. Production database overview confirms privacy_requests alongside the existing three tables. Public notices returned 200 and anonymous privacy request/admin endpoints returned 401. No production request or personal-data row was created/read/deleted for testing. Paid sales remain off.
