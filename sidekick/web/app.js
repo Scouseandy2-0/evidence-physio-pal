@@ -124,6 +124,14 @@ function persist() {
   if (!sync?.account) { toast('Connect to your account before saving.'); return false; }
   return sync.queue(workspace);
 }
+function queueRecordChanges(changes) {
+  const previous = Object.fromEntries(Object.keys(changes).map(key => [key, workspace[key]]));
+  Object.assign(workspace, changes);
+  if (persist()) return true;
+  Object.assign(workspace, previous);
+  toast('The change could not be queued. Your existing records are unchanged. Check the save status and retry.');
+  return false;
+}
 function toast(message) {
   clearTimeout(toastTimer); const el = document.querySelector('#toast'); el.textContent = message; el.classList.add('toast-show');
   toastTimer = setTimeout(() => el.classList.remove('toast-show'), 4500);
@@ -439,13 +447,13 @@ function toggleSave(id) {
     const old = workspace.saved[at];
     if (old.notes || old.collection) {
       openDialog(`<h2 id="dialog-title">Remove this saved paper?</h2><p>Your collection assignment and paper notes will also be removed from your account workspace. Appraisals and linked CPD reflections are kept separately.</p><button class="button" id="confirm-unsave">Remove saved paper and notes</button>`);
-      document.querySelector('#confirm-unsave').onclick = () => { workspace.saved = workspace.saved.filter(s => s.id !== id); finishSave('Paper removed'); dialog.close(); }; return;
+      document.querySelector('#confirm-unsave').onclick = () => { if(!queueRecordChanges({saved:workspace.saved.filter(s => s.id !== id)}))return; finishSave('Paper removal queued for saving',true); dialog.close(); }; return;
     }
-    workspace.saved.splice(at, 1); finishSave('Paper removed');
-  } else { workspace.saved.unshift({ ...p, collection: '', notes: '', savedAt: new Date().toISOString() }); finishSave('Paper saved to your library'); }
+    if(!queueRecordChanges({saved:workspace.saved.filter(s=>s.id!==id)}))return; finishSave('Paper removal queued for saving',true);
+  } else { if(!canCreate('saved'))return; if(!queueRecordChanges({saved:[{ ...p, collection: '', notes: '', savedAt: new Date().toISOString() },...workspace.saved]}))return; finishSave('Paper queued for saving to your library',true); }
 }
-function finishSave(message) {
-  const ok=persist();if(route==='paper'){document.querySelectorAll('.nav-item .count').forEach(el=>el.textContent=workspace.saved.length);updatePaperSaveControl();}else{updateNav();if(route==='library')library();else if(route==='research')renderResults();}if(ok)toast(message);
+function finishSave(message,queued=false) {
+  const ok=queued||persist();if(route==='paper'){document.querySelectorAll('.nav-item .count').forEach(el=>el.textContent=workspace.saved.length);updatePaperSaveControl();}else{updateNav();if(route==='library')library();else if(route==='research')renderResults();}if(ok)toast(message);
 }
 function library() {
   const collections = [...new Set(workspace.saved.map(p => p.collection).filter(Boolean))].sort();
@@ -493,7 +501,7 @@ function renderAnatomy(area) {
     document.querySelector('#guide-export').onclick=()=>download(`physiosidekick-anatomy-${g.id}.md`,regionMarkdown(g.id),'text/markdown');
     document.querySelector('#guide-research').onclick=()=>startSearch(`${g.title.replace('&','')} anatomy`);
     document.querySelector('#guide-student').onclick=()=>openStudentUnit('anatomy-evidence');
-    document.querySelector('#guide-revision').onclick=()=>{if(!sync?.account||sync.combining||sync.status==='loading'){toast('Wait for the account connection before creating a draft.');return;}if(studyDraft?.dirty){activeStudy=studyDraft.setId;navigate('study');toast('Save or cancel your current revision card first.');return;}if(!canCreate('studySets'))return;const set=newStudySet();set.title=`${g.title}: anatomy and evidence`;workspace.studySets.unshift(set);activeStudy=set.id;studyPractice=null;learnTab='revision';studyDraft={setId:set.id,question:`Which ${g.title.toLowerCase()} structures are relevant to this paper, and what does its evidence establish beyond an anatomical explanation?\n\nPrompt from PhysioSidekick ${g.title} guide ${g.version}; anatomical review pending.`,answer:'',sourceId:'',dirty:true};persist();navigate('study');};
+    document.querySelector('#guide-revision').onclick=()=>{if(!sync?.account||sync.combining||sync.status==='loading'){toast('Wait for the account connection before creating a draft.');return;}if(studyDraft?.dirty){activeStudy=studyDraft.setId;navigate('study');toast('Save or cancel your current revision card first.');return;}if(!canCreate('studySets'))return;const set=newStudySet();set.title=`${g.title}: anatomy and evidence`;if(!queueRecordChanges({studySets:[set,...workspace.studySets]}))return;activeStudy=set.id;studyPractice=null;learnTab='revision';studyDraft={setId:set.id,question:`Which ${g.title.toLowerCase()} structures are relevant to this paper, and what does its evidence establish beyond an anatomical explanation?\n\nPrompt from PhysioSidekick ${g.title} guide ${g.version}; anatomical review pending.`,answer:'',sourceId:'',dirty:true};navigate('study');};
   }
   function chooseGuide(id){anatomyGuideId=regionalGuides.some(g=>g.id===id)?id:'';anatomyRegion='';anatomyTerm='';anatomySelected=null;document.querySelector('#anatomy-clinical-region').value=anatomyGuideId;document.querySelector('#anatomy-region').value='';document.querySelector('#anatomy-query').value='';applyFilters();drawGuide();}
   const bench=document.querySelector('#anatomy-workbench'),expand=document.querySelector('#expand-anatomy'),exit=document.querySelector('#close-expanded-anatomy');let expanded=false,previousOverflow='',inertNodes=[];
@@ -552,8 +560,10 @@ async function openStudentUnit(id) {
     if(!sync?.account || sync.combining || sync.status==='loading'){toast('Wait for the account connection before creating a draft.');return;}
     if(studyDraft?.dirty){dialog.close();activeStudy=studyDraft.setId;navigate('study');toast('Save or cancel your current revision card first.');return;}
     if(!canCreate('studySets'))return;
-    const prompt=studentRevisionPrompt(u),set=newStudySet();set.title=prompt.title;workspace.studySets.unshift(set);activeStudy=set.id;studyPractice=null;learnTab='revision';
-    studyDraft={setId:set.id,question:prompt.question,answer:'',sourceId:'',dirty:true};persist();dialog.close();navigate('study');
+    const prompt=studentRevisionPrompt(u),set=newStudySet();set.title=prompt.title;
+    if(!queueRecordChanges({studySets:[set,...workspace.studySets]}))return;
+    activeStudy=set.id;studyPractice=null;learnTab='revision';
+    studyDraft={setId:set.id,question:prompt.question,answer:'',sourceId:'',dirty:true};dialog.close();navigate('study');
   };
 }
 function renderStudySets(area) {
@@ -584,13 +594,13 @@ function studyEditor() {
     if (!editable()) return;
     if(studyDraft?.dirty){toast('Save or cancel your card draft before removing cards.');return;}
     openDialog('<h2 id="dialog-title">Remove this revision card?</h2><p>The card and its recall rating will be removed. Its saved paper and appraisal remain.</p><button class="button" id="confirm-card-remove">Remove card</button>');
-    document.querySelector('#confirm-card-remove').onclick = () => { if (!editable()) return; set.cards = set.cards.filter(c => c.id !== button.dataset.removeCard); set.updatedAt = new Date().toISOString(); persist(); dialog.close(); studyDraft = null; studyEditor(); };
+    document.querySelector('#confirm-card-remove').onclick = () => { if (!editable()) return; const next={...set,cards:set.cards.filter(c=>c.id!==button.dataset.removeCard),updatedAt:new Date().toISOString()}; if(!queueRecordChanges({studySets:workspace.studySets.map(s=>s.id===set.id?next:s)}))return; dialog.close(); studyDraft = null; studyEditor(); };
   });
   document.querySelector('#remove-study').onclick = () => {
     if (!editable()) return;
     if(studyDraft?.dirty){toast('Save or cancel your card draft before removing the set.');return;}
     openDialog('<h2 id="dialog-title">Remove this study set?</h2><p>This removes its cards and recall ratings from your account workspace. Export it first to keep a copy. Papers, appraisals and CPD records remain.</p><button class="button" id="confirm-study-remove">Remove study set</button>');
-    document.querySelector('#confirm-study-remove').onclick = () => { if (!editable()) return; workspace.studySets = workspace.studySets.filter(s => s.id !== set.id); activeStudy = null; studyDraft = null; persist(); dialog.close(); learnTab = 'revision'; navigate('learn'); };
+    document.querySelector('#confirm-study-remove').onclick = () => { if (!editable()) return; if(!queueRecordChanges({studySets:workspace.studySets.filter(s=>s.id!==set.id)}))return; activeStudy = null; studyDraft = null; dialog.close(); learnTab = 'revision'; navigate('learn'); };
   };
   if (studyDraft?.setId === set.id) renderStudyCardForm(set);
 }
@@ -633,7 +643,9 @@ function renderStudyPractice(set) {
   document.querySelector('#reveal-study-answer')?.addEventListener('click', () => { session.revealed = true; renderStudyPractice(set); });
   const rate = rating => {
     if (!session.revealed || !card || !sync?.account || sync.combining || sync.status === 'loading') return;
-    set.cards = set.cards.map(c => c.id === card.id ? rateStudyCard(c, rating) : c); set.updatedAt = new Date().toISOString(); persist(); session.at++; session.revealed = false; renderStudyPractice(set);
+    const next={...set,cards:set.cards.map(c=>c.id===card.id?rateStudyCard(c,rating):c),updatedAt:new Date().toISOString()};
+    if(!queueRecordChanges({studySets:workspace.studySets.map(s=>s.id===set.id?next:s)}))return;
+    session.at++; session.revealed = false; renderStudyPractice(next);
   };
   document.querySelector('#rate-again')?.addEventListener('click', () => rate('again'));
   document.querySelector('#rate-recalled')?.addEventListener('click', () => rate('recalled'));
@@ -652,9 +664,11 @@ function beginAppraisal(paperId) {
   if (!sync?.account || sync.combining) { toast('Connect to your account before starting an appraisal.'); return; }
   let a = workspace.appraisals.filter(a => a.paperId === paperId).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
   if (!a) {
-    a = newAppraisal(p); workspace.appraisals.unshift(a);
-    if (!workspace.saved.some(saved => saved.id === paperId)) workspace.saved.unshift({ ...p, notes: '', collection: '', savedAt: new Date().toISOString() });
-    persist();
+    if (!canCreate('appraisals')) return;
+    const needsPaper = !workspace.saved.some(saved => saved.id === paperId);
+    if (needsPaper && !canCreate('saved')) return;
+    a = newAppraisal(p);
+    if (!queueRecordChanges({appraisals:[a,...workspace.appraisals], ...(needsPaper ? {saved:[{...p,notes:'',collection:'',savedAt:new Date().toISOString()},...workspace.saved]} : {})})) return;
   }
   if (p.retracted && !a.sourceRetracted) { a.sourceRetracted = true; persist(); }
   activeAppraisal = a.id; if (dialog.open) dialog.close(); navigate('appraisal');
@@ -679,9 +693,9 @@ function appraisal() {
   document.querySelector('#export-appraisal').onclick = () => download(`physiosidekick-appraisal-${a.pmid}.md`, appraisalMarkdown(a), 'text/markdown');
   document.querySelector('#appraisal-reflect').onclick = () => {
     if(cpdFormOpen){navigate('cpd');toast('Save or cancel your existing reflection draft first.');return;}
-    if(!canCreate('reflections'))return;
     try {
       const existing = workspace.reflections.find(r => r.appraisalId === a.id);
+      if(!existing&&!canCreate('reflections'))return;
       reflectionDraft = existing ? null : reflectionFromAppraisal(a); reflectionEditing = existing?.id || null;
       cpdFormOpen = true; navigate('cpd');
     } catch (e) { toast(e.message); }
@@ -807,7 +821,8 @@ async function openLearningPack(id) {
     if(!sync?.account||sync.combining||sync.status==='loading'){toast('Connect to your account before saving a session.');return;}
     if(!canCreate('teachingPlans'))return;
     const plan=teachingFromPack(pack);try{validateWorkspace({...workspace,teachingPlans:[...workspace.teachingPlans,plan]});}catch(error){toast(error.message);return;}
-    workspace.teachingPlans.unshift(plan);activeTeaching=plan.id;persist();dialog.close();navigate('teaching');
+    if(!queueRecordChanges({teachingPlans:[plan,...workspace.teachingPlans]}))return;
+    activeTeaching=plan.id;dialog.close();navigate('teaching');
   };
 }
 function teaching(index) {
@@ -817,7 +832,9 @@ function teaching(index) {
 function createTeaching(topic) {
   if (!sync?.account || sync.combining || sync.status === 'loading') { toast('Connect to your account before creating a session.'); return; }
   if(!canCreate('teachingPlans'))return;
-  const plan = newTeachingPlan(topic); workspace.teachingPlans.unshift(plan); activeTeaching = plan.id; persist(); navigate('teaching');
+  const plan = newTeachingPlan(topic);
+  if(!queueRecordChanges({teachingPlans:[plan,...workspace.teachingPlans]}))return;
+  activeTeaching = plan.id; navigate('teaching');
 }
 function teachingEditor() {
   const t = workspace.teachingPlans.find(t => t.id === activeTeaching);
@@ -853,7 +870,8 @@ function teachingEditor() {
     openDialog('<h2 id="dialog-title">Remove this teaching session?</h2><p>The session plan and its attached reference snapshots will be removed from your account workspace. Saved papers, appraisals and CPD reflections remain. Export a copy first if you want to keep it.</p><button class="button" id="confirm-remove-teaching">Remove session</button>');
     document.querySelector('#confirm-remove-teaching').onclick = () => {
       if (!sync?.account || sync.combining || sync.status === 'loading') return;
-      workspace.teachingPlans = workspace.teachingPlans.filter(p => p.id !== t.id); activeTeaching = null; persist(); dialog.close(); navigate('fcp');
+      if(!queueRecordChanges({teachingPlans:workspace.teachingPlans.filter(p => p.id !== t.id)}))return;
+      activeTeaching = null; dialog.close(); navigate('fcp');
     };
   };
   renderTeachingSources(t);
@@ -1067,13 +1085,13 @@ document.addEventListener('click', e => {
   if ('workspaceSearch' in target.dataset) navigate('workspace-search');
   if ('startGuide' in target.dataset) gettingStarted();
   if ('readingSetup' in target.dataset) readingAndInstall();
-  if ('newStudy' in target.dataset) { const set = newStudySet(); workspace.studySets.unshift(set); activeStudy = set.id; studyPractice = null; studyDraft = null; persist(); navigate('study'); }
+  if ('newStudy' in target.dataset) { if(!canCreate('studySets'))return; const set = newStudySet(); if(!queueRecordChanges({studySets:[set,...workspace.studySets]}))return; activeStudy = set.id; studyPractice = null; studyDraft = null; navigate('study'); }
   if (target.dataset.openStudy) { activeStudy = target.dataset.openStudy; studyPractice = null; studyDraft = null; navigate('study'); }
   if ('newTeaching' in target.dataset) createTeaching();
   if (target.dataset.openTeaching) { activeTeaching = target.dataset.openTeaching; navigate('teaching'); }
   if (target.dataset.copyTeaching) {
     const source = workspace.teachingPlans.find(t => t.id === target.dataset.copyTeaching);
-    if (source) { const copy = structuredClone(source); copy.id = crypto.randomUUID(); copy.title = (source.title + ' (copy)').slice(0,180); copy.updatedAt = new Date().toISOString(); workspace.teachingPlans.unshift(copy); activeTeaching = copy.id; persist(); navigate('teaching'); }
+    if (source) { if(!canCreate('teachingPlans'))return; const copy = structuredClone(source); copy.id = crypto.randomUUID(); copy.title = (source.title + ' (copy)').slice(0,180); copy.updatedAt = new Date().toISOString(); if(!queueRecordChanges({teachingPlans:[copy,...workspace.teachingPlans]}))return; activeTeaching = copy.id; navigate('teaching'); }
   }
   if (target.dataset.loadAbstract) retrieveAbstract(target.dataset.loadAbstract);
   if (target.dataset.appraise) beginAppraisal(target.dataset.appraise);
@@ -1084,7 +1102,7 @@ document.addEventListener('click', e => {
     if (entry) { filters = { ...defaultFilters, ...entry.filters }; searchState.term = entry.term; research(); runSearch(entry.term); }
   }
   if ('removeSearch' in target.dataset) {
-    workspace.searches.splice(Number(target.dataset.removeSearch), 1); persist(); renderSavedSearches();
+    if(!queueRecordChanges({searches:workspace.searches.filter((_,i)=>i!==Number(target.dataset.removeSearch))}))return; renderSavedSearches();
   }
   if (target.dataset.openPack) openLearningPack(target.dataset.openPack);
   if (target.dataset.detail) paperDetail(target.dataset.detail, target);
@@ -1113,7 +1131,7 @@ document.addEventListener('click', e => {
   if (target.dataset.editReflection) { reflectionDraft = null; reflectionEditing = target.dataset.editReflection; cpdFormOpen = true; renderReflectionForm(); }
   if (target.dataset.deleteReflection) {
     const id = target.dataset.deleteReflection; openDialog('<h2 id="dialog-title">Remove this reflection?</h2><p>This removes the reflection from your account workspace. Export a copy first if you want to keep it.</p><button class="button" id="confirm-delete">Remove reflection</button>');
-    document.querySelector('#confirm-delete').onclick = () => { workspace.reflections = workspace.reflections.filter(r => r.id !== id); const ok = persist(); dialog.close(); cpd(); if (ok) toast('Reflection removed'); };
+    document.querySelector('#confirm-delete').onclick = () => { if(!queueRecordChanges({reflections:workspace.reflections.filter(r => r.id !== id)}))return; dialog.close(); cpd(); toast('Reflection removal queued for saving'); };
   }
 });
 document.addEventListener('input', e => {

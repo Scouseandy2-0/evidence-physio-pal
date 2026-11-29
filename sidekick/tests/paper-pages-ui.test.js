@@ -5,9 +5,12 @@ import {parseHTML} from 'linkedom';
 import {readFileSync} from 'node:fs';
 import {emptyWorkspace} from '../web/workspace-data.js';
 import {WorkspaceSync} from '../web/sync.js';
+import {newAppraisal} from '../web/appraisal.js';
+import {newTeachingPlan} from '../web/teaching.js';
 const tick=()=>new Promise(r=>setImmediate(r));
 const payload=ids=>({hitCount:ids.length,resultList:{result:ids.map(id=>({source:'MED',id,title:`Fictional paper ${id}`,authorString:'QA Author'}))}});
 let serial=0;
+function refuseQueue(action){const original=WorkspaceSync.prototype.queue;try{WorkspaceSync.prototype.queue=()=>false;action();}finally{WorkspaceSync.prototype.queue=original;}}
 async function app(hash,publicationFetch,run,options={}){
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8'));
  const keys=['window','document','location','localStorage','fetch','FormData','requestAnimationFrame'],old=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
@@ -151,4 +154,49 @@ test('existing subscribers can reach Manage subscription when new sales are clos
  await app('#plans',async()=>{throw Error('No research request expected');},async ctx=>{
   assert.ok(ctx.document.querySelector('#manage-subscription'));assert.equal(ctx.document.querySelector('[data-checkout]'),null);await new Promise(resolve=>setTimeout(resolve,70));
  },{membership:{kind:'paid',expiresAt:Date.now()+50,billingEnabled:false,billingManageable:true,hasBillingAccount:true}});
+});
+
+test('refused appraisal creation rolls back both records and retry creates one appraisal and paper',async()=>{
+ await app('#paper/456',async()=>Response.json(payload(['456'])),async ctx=>{
+  refuseQueue(()=>ctx.document.querySelector('[data-appraise]').click());await tick();
+  assert.equal(ctx.location.hash,'#paper/456');assert.equal(ctx.stored.appraisals.length,0);assert.equal(ctx.stored.saved.length,0);
+  ctx.document.querySelector('[data-appraise]').click();await tick();await flush(ctx);
+  assert.equal(ctx.stored.appraisals.length,1);assert.equal(ctx.stored.saved.length,1);
+ });
+});
+test('refused teaching creation and duplication leave the list intact and retry creates one copy',async()=>{
+ await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
+  refuseQueue(()=>ctx.document.querySelector('[data-new-teaching]').click());await tick();assert.equal(ctx.location.hash,'#fcp');
+  ctx.document.querySelector('[data-new-teaching]').click();await tick();await flush(ctx);assert.equal(ctx.stored.teachingPlans.length,1);
+  ctx.location.hash='#fcp';await tick();refuseQueue(()=>ctx.document.querySelector('[data-copy-teaching]').click());await tick();assert.equal(ctx.location.hash,'#fcp');assert.equal(ctx.stored.teachingPlans.length,1);
+  ctx.document.querySelector('[data-copy-teaching]').click();await tick();await flush(ctx);assert.equal(ctx.stored.teachingPlans.length,2);
+ },{membership:{kind:'owner'}});
+});
+test('refused revision-set creation and recall rating remain on the same step until retry',async()=>{
+ await app('#paper/456',async()=>Response.json(payload(['456'])),async ctx=>{
+  ctx.document.querySelector('[data-save]').click();await flush(ctx);ctx.location.hash='#learn';await tick();ctx.document.querySelector('[data-learn-tab="revision"]').click();
+  refuseQueue(()=>ctx.document.querySelector('[data-new-study]').click());await tick();assert.equal(ctx.location.hash,'#learn');assert.equal(ctx.stored.studySets.length,0);
+  ctx.document.querySelector('[data-new-study]').click();await tick();ctx.document.querySelector('#new-study-card').click();input(ctx,'#revision-source','MED:456','change');input(ctx,'#revision-question','Question');input(ctx,'#revision-answer','Answer');submit(ctx,'#revision-card-form');await flush(ctx);
+  ctx.document.querySelector('#practise-study').click();ctx.document.querySelector('#reveal-study-answer').click();
+  refuseQueue(()=>ctx.document.querySelector('#rate-recalled').click());assert.ok(ctx.document.querySelector('#rate-recalled'));assert.equal(ctx.stored.studySets[0].cards[0].reviews,0);
+  ctx.document.querySelector('#rate-recalled').click();await flush(ctx);assert.match(ctx.document.querySelector('main').textContent,/round is complete/);assert.equal(ctx.stored.studySets[0].cards[0].reviews,1);
+ });
+});
+test('refused reflection and teaching removals retain confirmation and survive navigating away',async()=>{
+ const reflection={id:'r',title:'Keep reflection',date:'2026-11-28',minutes:5,kind:'Teaching',learning:'QA',action:'QA'};
+ const teaching=newTeachingPlan({},'t');
+ await app('#cpd',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-delete-reflection]').click();refuseQueue(()=>ctx.document.querySelector('#confirm-delete').click());assert.equal(ctx.document.querySelector('dialog').open,true);ctx.document.querySelector('.dialog-close').click();
+  ctx.location.hash='#home';await tick();ctx.location.hash='#cpd';await tick();assert.ok(ctx.document.querySelector('[data-delete-reflection]'));assert.equal(ctx.stored.reflections.length,1);
+  ctx.location.hash='#fcp';await tick();ctx.document.querySelector('[data-open-teaching]').click();await tick();ctx.document.querySelector('#remove-teaching').click();refuseQueue(()=>ctx.document.querySelector('#confirm-remove-teaching').click());assert.equal(ctx.document.querySelector('dialog').open,true);ctx.document.querySelector('.dialog-close').click();
+  ctx.location.hash='#fcp';await tick();assert.ok(ctx.document.querySelector('[data-open-teaching]'));assert.equal(ctx.stored.teachingPlans.length,1);
+ },{workspace:{...emptyWorkspace(),reflections:[reflection],teachingPlans:[teaching]}});
+});
+test('an existing linked reflection opens on Free even at its creation quota',async()=>{
+ const a=newAppraisal({id:'MED:456',pmid:'456',title:'Fictional paper'},'a');
+ const reflections=[0,1,2].map(i=>({id:'r'+i,title:'Reflection '+i,date:'2026-11-28',minutes:5,kind:'Teaching',learning:'QA',action:'QA',...(i===0?{appraisalId:a.id,paperId:a.paperId,basis:'abstract'}:{})}));
+ await app('#appraisal',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-open-appraisal]').click();await tick();ctx.document.querySelector('#appraisal-reflect').click();await tick();
+  assert.equal(ctx.location.hash,'#cpd');assert.equal(ctx.document.querySelector('#reflection-title').value,'Reflection 0');assert.equal(ctx.workspaceWrites,0);assert.equal(ctx.document.querySelector('dialog').open,false);
+ },{workspace:{...emptyWorkspace(),appraisals:[a],reflections}});
 });

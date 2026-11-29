@@ -219,3 +219,13 @@ Evidence: docs/stripe-review-2026-11-28.md. No live customer charges or app paym
 Current evidence superseding earlier Stripe-pending notes: docs/stripe-billing-2026-11-29.md. Candidate release 2026-11-29-billing-reliability; publication must be confirmed separately.
 
 Publication confirmed: version 42, source 3fd096159138a61995e0bdc0064ba51f00af4b36, deployment appgdep_6b0ca7da79f88191bdd60f7cfcd3c6c1 succeeded with runtime revision 2. Paid sales remain disabled; live webhook paused pending credentials/testing.
+
+## Next-five record-safety pass — 29 November 2026
+
+1. [x] Queue appraisal and associated paper creation together; rollback refused creation and allow a single-record retry.
+2. [x] Protect blank/framework/pack/duplicate teaching creation from refused saves.
+3. [x] Protect all revision-set creation entry points and retain the same practice card when rating queueing fails.
+4. [x] Preserve existing records when removal cannot be queued; retain confirmation for retry.
+5. [x] Open an existing linked reflection at Free quota; apply the limit only to new reflection creation.
+
+Evidence: docs/record-safety-2026-11-29.md. Release: 2026-11-29-record-safety. Both Stripe secrets are now saved as secrets and applied in runtime revision 6; validity/sandbox tests remain outstanding. Live paid sales stay off. Earlier missing-secret notes are historical. No physical-device or independent-content review is closed by this pass.
