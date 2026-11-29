@@ -229,3 +229,13 @@ Publication confirmed: version 42, source 3fd096159138a61995e0bdc0064ba51f00af4b
 5. [x] Open an existing linked reflection at Free quota; apply the limit only to new reflection creation.
 
 Evidence: docs/record-safety-2026-11-29.md. Release: 2026-11-29-record-safety. Both Stripe secrets are now saved as secrets and applied in runtime revision 6; validity/sandbox tests remain outstanding. Live paid sales stay off. Earlier missing-secret notes are historical. No physical-device or independent-content review is closed by this pass.
+
+## Next-five learning-editing pass — 29 November 2026
+
+1. [x] Roll back refused saved-search creation and allow retry.
+2. [x] Preserve teaching reference snapshots when attachment/detachment is refused.
+3. [x] Restore reference reading-basis selections after refused saves.
+4. [x] Retain invalid teaching-duration drafts across same-visit navigation, add inline validation and restore-saved-duration action, guard exports/unload.
+5. [x] Add confirmed individual appraisal removal while preserving saved papers and linked learning; explain removed source appraisals in CPD.
+
+Evidence: docs/learning-editing-2026-11-29.md. Release: 2026-11-29-learning-editing. Publication must be confirmed separately. Stripe remains off; sandbox and physical-device/content-review gates remain open.

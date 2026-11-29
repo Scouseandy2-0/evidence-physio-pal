@@ -18,6 +18,7 @@ async function app(hash,publicationFetch,run,options={}){
  const location={get hash(){return currentHash;},set hash(value){currentHash=value.startsWith('#')?value:'#'+value;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
  Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
+ window.HTMLInputElement.prototype.setCustomValidity=function(message){this.validationMessage=message;};window.HTMLInputElement.prototype.reportValidity=function(){return !this.validationMessage;};
  const selected=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selected.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(v){selected.set(this,String(v));}});
  const dialog=document.querySelector('dialog');dialog.open=false;dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
  const fixtureMembership=options.membership;
@@ -199,4 +200,50 @@ test('an existing linked reflection opens on Free even at its creation quota',as
   ctx.document.querySelector('[data-open-appraisal]').click();await tick();ctx.document.querySelector('#appraisal-reflect').click();await tick();
   assert.equal(ctx.location.hash,'#cpd');assert.equal(ctx.document.querySelector('#reflection-title').value,'Reflection 0');assert.equal(ctx.workspaceWrites,0);assert.equal(ctx.document.querySelector('dialog').open,false);
  },{workspace:{...emptyWorkspace(),appraisals:[a],reflections}});
+});
+
+test('refused saved-search creation remains retryable without a ghost duplicate',async()=>{
+ await app('#research',async()=>Response.json(payload(['456'])),async ctx=>{
+  input(ctx,'#research-search input','fictional topic');submit(ctx,'#research-search');await tick();await tick();
+  refuseQueue(()=>ctx.document.querySelector('#save-search').click());assert.equal(ctx.stored.searches.length,0);assert.match(ctx.document.querySelector('#toast').textContent,/could not be queued/);
+  ctx.document.querySelector('#save-search').click();await flush(ctx);assert.equal(ctx.stored.searches.length,1);
+  ctx.document.querySelector('#save-search').click();await flush(ctx);assert.equal(ctx.stored.searches.length,1);
+ });
+});
+const teachingPaper={id:'MED:456',pmid:'456',title:'Fictional source',authors:'QA Author',notes:'',collection:''};
+async function openFixtureTeaching(ctx){ctx.document.querySelector('[data-open-teaching]').click();await tick();}
+test('teaching references are unchanged on refused attach or detach and each operation can be retried',async()=>{
+ await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
+  await openFixtureTeaching(ctx);input(ctx,'#session-paper','MED:456','change');
+  refuseQueue(()=>ctx.document.querySelector('#attach-session-paper').click());assert.equal(ctx.document.querySelector('[data-remove-source]'),null);
+  ctx.document.querySelector('#attach-session-paper').click();await flush(ctx);assert.equal(ctx.stored.teachingPlans[0].sources.length,1);
+  refuseQueue(()=>ctx.document.querySelector('[data-remove-source]').click());assert.ok(ctx.document.querySelector('[data-remove-source]'));assert.equal(ctx.stored.teachingPlans[0].sources.length,1);
+  ctx.document.querySelector('[data-remove-source]').click();await flush(ctx);assert.equal(ctx.stored.teachingPlans[0].sources.length,0);assert.equal(ctx.focus.id,'session-paper');
+ },{workspace:{...emptyWorkspace(),saved:[teachingPaper],teachingPlans:[newTeachingPlan({},'t')]}});
+});
+test('refused reading-basis edit restores the visible selection and saved snapshot',async()=>{
+ const t=newTeachingPlan({},'t');t.sources=[{pmid:'456',title:'Fictional source',citation:'QA citation',readingBasis:'abstract',attachedAt:new Date().toISOString()}];
+ await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
+  await openFixtureTeaching(ctx);refuseQueue(()=>input(ctx,'[data-session-basis]','fullText','change'));assert.equal(ctx.document.querySelector('[data-session-basis]').value,'abstract');assert.equal(ctx.stored.teachingPlans[0].sources[0].readingBasis,'abstract');
+  input(ctx,'[data-session-basis]','fullText','change');await flush(ctx);assert.equal(ctx.stored.teachingPlans[0].sources[0].readingBasis,'fullText');
+ },{workspace:{...emptyWorkspace(),teachingPlans:[t]}});
+});
+test('invalid teaching duration survives navigation, blocks exports and can restore the saved value',async()=>{
+ await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
+  await openFixtureTeaching(ctx);input(ctx,'#session-minutes','');assert.equal(ctx.document.querySelector('#session-minutes').getAttribute('aria-invalid'),'true');
+  ctx.document.querySelector('#export-teaching').click();assert.ok(ctx.document.querySelector('#session-duration-status'));assert.equal(ctx.stored.teachingPlans[0].minutes,15);
+  ctx.location.hash='#fcp';await tick();await openFixtureTeaching(ctx);assert.equal(ctx.document.querySelector('#session-minutes').value,'');assert.match(ctx.document.querySelector('#session-duration-status').textContent,/has not been saved/);
+  const event=new ctx.window.Event('beforeunload',{cancelable:true});ctx.window.dispatchEvent(event);assert.equal(event.defaultPrevented,true);
+  ctx.document.querySelector('#restore-session-duration').click();assert.equal(ctx.document.querySelector('#session-minutes').value,'15');assert.equal(ctx.document.querySelector('#session-minutes').getAttribute('aria-invalid'),'false');
+  input(ctx,'#session-minutes','30');await flush(ctx);assert.equal(ctx.stored.teachingPlans[0].minutes,30);assert.match(ctx.stored.teachingPlans[0].agenda,/min:/);
+ },{workspace:{...emptyWorkspace(),teachingPlans:[newTeachingPlan({},'t')]}});
+});
+test('confirmed appraisal removal preserves linked learning records and refused removal can be retried',async()=>{
+ const a=newAppraisal(teachingPaper,'a');const reflection={id:'r',title:'Keep linked learning',date:'2026-11-28',minutes:5,kind:'Research reading',learning:'Saved learning',action:'Next step',appraisalId:'a',paperId:'MED:456',basis:'abstract'};
+ await app('#appraisal',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-open-appraisal]').click();await tick();ctx.document.querySelector('#remove-appraisal').click();ctx.document.querySelector('#cancel-remove-appraisal').click();assert.ok(ctx.document.querySelector('#appraisal-form'));
+  ctx.document.querySelector('#remove-appraisal').click();refuseQueue(()=>ctx.document.querySelector('#confirm-remove-appraisal').click());assert.equal(ctx.document.querySelector('dialog').open,true);assert.equal(ctx.stored.appraisals.length,1);
+  ctx.document.querySelector('#confirm-remove-appraisal').click();await flush(ctx);assert.equal(ctx.stored.appraisals.length,0);assert.equal(ctx.stored.reflections[0].learning,'Saved learning');assert.equal(ctx.stored.saved.length,1);assert.equal(ctx.stored.teachingPlans.length,1);
+  ctx.location.hash='#cpd';await tick();assert.match(ctx.document.querySelector('main').textContent,/Original appraisal removed/);assert.equal(ctx.document.querySelector('[data-open-appraisal]'),null);
+ },{workspace:{...emptyWorkspace(),saved:[teachingPaper],appraisals:[a],reflections:[reflection],teachingPlans:[newTeachingPlan({},'t')]}});
 });

@@ -9,6 +9,7 @@ import {newAppraisal} from '../web/appraisal.js';
 import {newTeachingPlan,teachingSource} from '../web/teaching.js';
 test('learning screens expose real PDF/Word actions, card filters/practice work, and due-date actions select only due records',async()=>{
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8')),keys=['window','document','location','localStorage','fetch','requestAnimationFrame'],prior=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
+ window.HTMLInputElement.prototype.setCustomValidity=function(message){this.validationMessage=message;};window.HTMLInputElement.prototype.reportValidity=function(){return !this.validationMessage;};
  const paper={id:'MED:123',pmid:'123',title:'Fixture paper',authors:'Example Author'},set=newStudySet('s');set.cards=[saveStudyCard({question:'First question',answer:'My answer',paper,id:'c1'}),rateStudyCard(saveStudyCard({question:'Second question',answer:'Another answer',paper,id:'c2'}),'again')];
  const teaching=newTeachingPlan({},'t');teaching.sources=[teachingSource(paper)];
  const day=new Date(),today=`${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}`;
