@@ -150,3 +150,15 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 
 /* Plan comparison stays readable with large text and a narrow phone viewport. */
 .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.25rem 0}.plus-card{border:2px solid #24638e;background:#f0f7fc}.plan-price{font-size:2.2rem;font-weight:750;color:#123c67;margin:.8rem 0}.plan-price span{font-size:1rem;font-weight:400}.plan-status{margin-bottom:1.25rem}.plan-table-wrap{overflow-x:auto}.plan-table{border-collapse:collapse;width:100%;font-size:1rem}.plan-table th,.plan-table td{text-align:left;padding:.85rem .5rem;border-bottom:1px solid #ccd6df;overflow-wrap:anywhere}.plan-table th{font-weight:650}.plan-table th:first-child{width:38%}.plan-grid .button-row{align-items:stretch}.plan-grid .button{white-space:normal}.app-footer #plans-button{font-size:1rem}@media(max-width:700px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-table th,.plan-table td{padding:.7rem .3rem}.plan-table{font-size:.9rem}}
+
+/* Recovery controls and keyboard-visible overflow remain usable at large text sizes. */
+[hidden]{display:none!important}
+#unsubmitted-drafts{margin:1rem;overflow-wrap:anywhere}
+#unsubmitted-drafts .text-button,[data-edit-draft] button{min-height:44px}
+[data-edit-draft]{margin-top:1rem;overflow-wrap:anywhere}
+[data-edit-draft] .button-row{flex-wrap:wrap}
+.plan-table-wrap:focus-visible{outline:3px solid #4e729d;outline-offset:3px}
+.support-page{max-width:54rem;margin:0 auto;padding:2rem 1.25rem 4rem;overflow-wrap:anywhere}
+.support-page section{margin-block:1.5rem}
+.support-page li{line-height:1.6;margin-bottom:.5rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

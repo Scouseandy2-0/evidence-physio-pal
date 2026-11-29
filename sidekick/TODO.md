@@ -1,6 +1,6 @@
 # PhysioSidekick — Version 1 to-do list
 
-Updated 28 November 2026. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
+Updated 29 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
 
 ## Saved checkpoint
 
@@ -239,3 +239,15 @@ Evidence: docs/record-safety-2026-11-29.md. Release: 2026-11-29-record-safety. B
 5. [x] Add confirmed individual appraisal removal while preserving saved papers and linked learning; explain removed source appraisals in CPD.
 
 Evidence: docs/learning-editing-2026-11-29.md. Release: 2026-11-29-learning-editing. Publication must be confirmed separately. Stripe remains off; sandbox and physical-device/content-review gates remain open.
+
+## Independent completion pass — 29 November 2026
+
+- [x] Protect all four autosave text editors with separate same-visit rejected-edit recovery, retry, text download, confirmed discard and stale-field protection.
+- [x] Add global unsaved-text visibility and backup/export/refresh/clear/import/unload safeguards.
+- [x] Add explicit reflection/card draft downloads and protect open reflection drafts from removal.
+- [x] Publish a usable prototype support route, user-controlled email drafting and accurate backup/privacy/limits guidance.
+- [x] Audit packaged assets/security/auth failures, independent RIS parsing, live research and current source-link availability; regenerate anatomy coverage inventory.
+- [x] Verify primary navigation/control labels, teaching-duration recovery and Word export preparation in developer Chromium.
+- [x] Consolidate remaining external gates in docs/COMPLETION-STATUS.md, keeping anatomy/content/device/Stripe/public-launch decisions open.
+
+Release: 2026-11-29-completion-pass. Publication is confirmed separately by Sites.

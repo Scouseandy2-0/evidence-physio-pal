@@ -247,3 +247,47 @@ test('confirmed appraisal removal preserves linked learning records and refused 
   ctx.location.hash='#cpd';await tick();assert.match(ctx.document.querySelector('main').textContent,/Original appraisal removed/);assert.equal(ctx.document.querySelector('[data-open-appraisal]'),null);
  },{workspace:{...emptyWorkspace(),saved:[teachingPaper],appraisals:[a],reflections:[reflection],teachingPlans:[newTeachingPlan({},'t')]}});
 });
+
+test('refused appraisal text stays separate from accepted notes, survives navigation and retry saves once',async()=>{
+ const a=newAppraisal(teachingPaper,'a');a.findings='Accepted finding';
+ await app('#appraisal',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-open-appraisal]').click();await tick();refuseQueue(()=>input(ctx,'#appraisal-findings','Unqueued finding'));
+  assert.equal(ctx.stored.appraisals[0].findings,'Accepted finding');assert.equal(ctx.document.querySelector('#unsubmitted-drafts').hidden,false);
+  ctx.location.hash='#home';await tick();ctx.location.hash='#appraisal';await tick();assert.equal(ctx.document.querySelector('#appraisal-findings').value,'Unqueued finding');
+  ctx.document.querySelector('#export-appraisal').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
+  const panel=ctx.document.querySelector('[data-edit-draft]');panel.querySelector('button').click();await flush(ctx);assert.equal(ctx.stored.appraisals[0].findings,'Unqueued finding');assert.equal(ctx.document.querySelector('#unsubmitted-drafts').hidden,true);
+ },{workspace:{...emptyWorkspace(),appraisals:[a]}});
+});
+test('teaching autosave refusal retains title, agenda and duration together until retry',async()=>{
+ await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
+  await openFixtureTeaching(ctx);refuseQueue(()=>input(ctx,'#session-title','Unqueued title'));refuseQueue(()=>input(ctx,'#session-minutes','30'));
+  assert.equal(ctx.stored.teachingPlans[0].minutes,15);ctx.location.hash='#fcp';await tick();await openFixtureTeaching(ctx);
+  assert.equal(ctx.document.querySelector('#session-title').value,'Unqueued title');assert.equal(ctx.document.querySelector('#session-minutes').value,'30');
+  ctx.document.querySelector('[data-edit-draft] button').click();await flush(ctx);assert.equal(ctx.stored.teachingPlans[0].title,'Unqueued title');assert.equal(ctx.stored.teachingPlans[0].minutes,30);
+ },{workspace:{...emptyWorkspace(),teachingPlans:[newTeachingPlan({},'t')]}});
+});
+test('paper notes and collections stay recoverable after a refused autosave and discard keeps accepted records',async()=>{
+ await app('#library',async()=>Response.json(payload([])),async ctx=>{
+  refuseQueue(()=>input(ctx,'[data-note]','Unqueued paper note'));refuseQueue(()=>input(ctx,'[data-collection]','Unqueued collection'));
+  assert.equal(ctx.stored.saved[0].notes,'');ctx.location.hash='#home';await tick();ctx.location.hash='#library';await tick();
+  assert.equal(ctx.document.querySelector('[data-note]').value,'Unqueued paper note');assert.equal(ctx.document.querySelector('[data-collection]').value,'Unqueued collection');
+  const buttons=ctx.document.querySelector('[data-edit-draft]').querySelectorAll('button');buttons[2].click();ctx.document.querySelector('#keep-draft').click();assert.equal(ctx.document.querySelector('[data-note]').value,'Unqueued paper note');
+  buttons[2].click();ctx.document.querySelector('#discard-draft').click();assert.equal(ctx.document.querySelector('[data-note]').value,'');assert.equal(ctx.stored.saved[0].notes,'');assert.equal(ctx.document.querySelector('#unsubmitted-drafts').hidden,true);
+ },{workspace:{...emptyWorkspace(),saved:[teachingPaper]}});
+});
+test('revision title autosave refusal cannot disappear on navigation or record export',async()=>{
+ await app('#learn',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-learn-tab="revision"]').click();ctx.document.querySelector('[data-new-study]').click();await tick();await flush(ctx);
+  refuseQueue(()=>input(ctx,'#study-title','Unqueued revision title'));ctx.location.hash='#home';await tick();ctx.location.hash='#study';await tick();assert.equal(ctx.document.querySelector('#study-title').value,'Unqueued revision title');
+  ctx.document.querySelector('#export-study').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
+  ctx.document.querySelector('[data-edit-draft] button').click();await flush(ctx);assert.equal(ctx.stored.studySets[0].title,'Unqueued revision title');
+ });
+});
+
+test('an open reflection draft cannot be removed accidentally and has a separate draft download',async()=>{
+ const r={id:'r',title:'Original reflection',date:'2026-11-28',minutes:5,kind:'Teaching',learning:'Original learning',action:'Next step'};
+ await app('#cpd',async()=>Response.json(payload([])),async ctx=>{
+  ctx.document.querySelector('[data-edit-reflection]').click();input(ctx,'#reflection-learning','Unsubmitted reflection text');assert.ok(ctx.document.querySelector('#download-reflection-draft'));
+  ctx.document.querySelector('[data-delete-reflection]').click();assert.equal(ctx.document.querySelector('#confirm-delete'),null);assert.equal(ctx.document.querySelector('#reflection-learning').value,'Unsubmitted reflection text');assert.equal(ctx.stored.reflections.length,1);
+ },{workspace:{...emptyWorkspace(),reflections:[r]}});
+});

@@ -1,0 +1,42 @@
+# PhysioSidekick — independent completion pass
+
+Updated 29 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Release: `2026-11-29-completion-pass`.
+
+## Completed independently
+
+- Audited record creation/removal and autosaved text throughout research, saved papers, appraisals, teaching, revision and CPD. Queue refusal preserves accepted records. Autosaved text has separate recoverable same-visit drafts, visible status, retry, local text download and explicit discard; stale drafts cannot silently overwrite a newer field.
+- Draft recovery covers paper notes/collections, appraisal fields, teaching fields/valid durations, and revision-set titles. Reflection and revision-card forms have separate draft downloads. Open reflection drafts block accidental reflection removal. Invalid teaching durations remain separate unsaved drafts, with restore/validation/export guards.
+- Recovery, refresh, import, clear and unload paths recognise unqueued editor drafts. Workspace backup wording distinguishes queued/accepted records from open drafts. Account changes clear private in-memory drafts rather than showing them under another account.
+- Help & support is available in the footer and at `/support.html`. Reports can be reviewed, copied/downloaded and sent through a user-controlled email draft to the business account. No email was sent by this pass. No response-time guarantee or final supplier-erasure arrangement is invented.
+- Keyboard focus can reach the horizontal Free/+ comparison. Recovery buttons have 44px minimum targets, hidden elements remain hidden, notices wrap long text, and reduced-motion preferences suppress nonessential animation/scrolling.
+- Built-Worker checks exercise real packaged root/app/draft/support/manifest assets, expected API/auth/protected-asset failures, security headers, closed billing and rejected unsupported methods, without credentials or production data.
+- Live research audit: all 10 scenarios passed; four original-publication records match identifiers/title/authors/year/DOI. See research-audit-2026-11-29.json.
+- Source availability: 20 of 21 links reachable. PubMed's help page timed out; retained as connection-unverified, not falsely declared broken or reviewed. The public app's anatomy-coverage resource is now actually checked instead of blindly marked private. See content-link-audit-2026-11-29.json.
+- RIS interoperability: four exported audited publications parsed with independent rispy 0.10.0, preserving title, ordered authors, PMID and DOI. This is not a Zotero/EndNote application-import claim. See ris-interop-2026-11-29.json.
+- Anatomy inventory regenerated: 242 skeletal entries (50 draft references, 192 absent) and 177 muscle groups (46 draft references, 131 absent); no independently reviewed records. This documents the gap rather than filling it with unverified material. See anatomy-selection-inventory-2026-11-29.json/csv.
+
+Verification: all 232 automated tests, syntax checks, production build and built-Worker deployment checks passed. Git whitespace checks passed. Publication is confirmed separately by Sites.
+
+## Developer browser observations
+
+Cloud Chromium on local preview, fictional account only:
+
+- Teaching title saved, blank duration retained after leaving/reopening, saved duration restored explicitly, Word export reached an actual Save file link with focus on that link.
+- All eight main navigation destinations rendered headings with no duplicate IDs or document-wide horizontal overflow at the inspected desktop size. Visible form/control names were checked; the open-access checkbox has a native wrapping label.
+- Support page and email-draft destination render correctly. No message was sent.
+
+These observations do not establish physical iPhone/Mac, Safari, large-text-at-every-width or VoiceOver compliance. Rejected-save behaviour is verified by actual application DOM/event tests and independent draft-unit tests, not claimed as a browser network-outage test.
+
+## Remaining gates requiring external access, evidence or decisions
+
+| Gate | What remains | Why this pass cannot close it |
+| --- | --- | --- |
+| Stripe | Isolated sandbox Checkout/renewal/failure/cancellation/price-switch/refund/dispute tests; verify real server-key permissions and webhook signature; final activation | Only live connector exposed; cloud verification blocked. No real-money substitute; sales remain disabled and existing live webhook paused. |
+| Physical devices | Same-account iPhone/Mac persistence, actual Safari/VoiceOver/reflow/export/recovery scenarios | Must be observed on the intended devices. Andrew's earlier VoiceOver working-as-intended observation remains recorded separately. |
+| Independent content review | Five student units, six FCP packs, anatomical notes | No named independent reviewer has supplied version/scope/date/corrections. Draft labels remain. |
+| Full anatomy | Licensed comprehensive atlas, named side/head coverage, useful reference records and integrated mobile review | Existing grouped assets and partial references do not meet the fixed V1 commitment. BioDigital offer/licensing decision remains external; anatomy stays parked. |
+| Operator/public launch | Confirm responsible business identity, final terms/refund/privacy text, supplier retention/backups/erasure arrangements and managed support expectations | These business/supplier facts are not established by app code. Published support describes the present prototype honestly. |
+| Reference-manager/device import | Actual Zotero/EndNote application import and iPhone download/open | Independent RIS parsing passed; application/device evidence is separate. |
+| Distribution and branding | Any paid name/licence clearance; Apple signing/TestFlight/App Store route if selected | Requires owner/vendor/Apple action and physical-device evidence. Current app is a web app. |
+
+No new invitations, customer charges, purchases, supplier contracts or patient-use approval occurred. No further optional feature expansion is treated as a substitute for these gates.
