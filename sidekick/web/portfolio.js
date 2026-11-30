@@ -48,3 +48,10 @@ export function assignReviewDate(reflections,id,date) {
   if(date<record.date)throw new Error('The review date must be on or after the learning date.');
   return reflections.map(r=>r.id===id?{...r,followUpDate:date}:r);
 }
+
+// Removing a scheduled review must never remove the reflection or its outcome.
+export function clearReviewDate(reflections,id) {
+  const record=reflections.find(r=>r.id===id);
+  if(!record)throw new Error('Choose a saved reflection.');
+  return reflections.map(r=>r.id===id?{...r,followUpDate:''}:r);
+}
