@@ -2,6 +2,13 @@
 
 Updated 29 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
 
+## Governance checkpoint — 30 November 2026
+
+- [x] Standalone [PhysioSidekick governance pack](docs/GOVERNANCE-PACK.md) drafted and committed; keep separate from Project Sherlock.
+- [x] ICO trading-name amendment submitted, retaining Project Sherlock and adding PhysioSidekick.
+- [ ] Verify ICO confirmation and registration reference/status privately; obtain complete authorised public trader address.
+- [ ] Close G03–G10 in governance pack with actual supplier, retention, complaints, security, content/device, sandbox and release evidence. Update public notices and verify deployed versions before wider/paid launch. No automatic go-live.
+
 ## Saved checkpoint
 
 - GitHub repository: Scouseandy2-0/evidence-physio-pal; development branch: codex/physiosidekick-prototype; app source: sidekick/; draft PR #3. The original Lovable app remains separate.
