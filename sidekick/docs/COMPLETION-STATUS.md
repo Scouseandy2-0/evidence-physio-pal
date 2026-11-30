@@ -1,6 +1,6 @@
 # PhysioSidekick — current completion status
 
-Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current development source: `2026-11-30-audit-pass` (not deployed). Last confirmed live preview: Sites version 46, `2026-11-29-completion-pass`.
+Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current development head: 30 November 2026 audit/workflow pass (not deployed). Last confirmed live preview: Sites version 46, `2026-11-29-completion-pass`.
 
 ## Governance update — 30 November 2026
 
