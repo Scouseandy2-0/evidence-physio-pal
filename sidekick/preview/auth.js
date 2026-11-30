@@ -105,8 +105,7 @@ export function safeNext(value, origin) {
   }
 }
 
-function loginPage({ error = '', next = '/' } = {}) {
-  const status = error ? 401 : 200;
+function loginPage({ error = '', next = '/', status = error ? 401 : 200 } = {}) {
   return new Response(`<!doctype html>
 <html lang="en-GB">
 <head>
@@ -150,9 +149,53 @@ ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store, private',
       'x-robots-tag': 'noindex, nofollow',
-      'referrer-policy': 'no-referrer'
+      'referrer-policy': 'no-referrer',
+      ...(status === 429 || status === 503 ? { 'retry-after': '60' } : {})
     }
   });
+}
+
+// The Cloudflare binding is deliberately required: a misconfigured limiter
+// must not silently expose an unlimited password endpoint.
+async function loginLimit(request, env) {
+  if (typeof env.PREVIEW_LOGIN_LIMITER?.limit !== 'function') return 503;
+  try {
+    // Cloudflare supplies this header on inbound requests to the public Worker.
+    // Missing addresses share a bucket; never trust X-Forwarded-For.
+    const address = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const key = 'physiosidekick-preview-login:' + base64url(await digest(address));
+    const result = await env.PREVIEW_LOGIN_LIMITER.limit({ key });
+    if (result?.success === true) return 200;
+    return result?.success === false ? 429 : 503;
+  } catch {
+    return 503;
+  }
+}
+
+async function boundedLoginBody(request) {
+  const declared = request.headers.get('content-length');
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > MAX_FORM_BYTES)) return null;
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let bytes = 0, body = '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return body + decoder.decode();
+      bytes += value.byteLength;
+      if (bytes > MAX_FORM_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      body += decoder.decode(value, { stream: true });
+    }
+  } catch {
+    try { await reader.cancel(); } catch {}
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 async function handleLogin(request, env, url) {
@@ -162,13 +205,20 @@ async function handleLogin(request, env, url) {
   if (request.method !== 'POST') {
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST', 'cache-control': 'no-store' } });
   }
+  const origin = request.headers.get('origin');
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if ((origin !== null && origin !== url.origin) || (fetchSite && !['same-origin', 'none'].includes(fetchSite))) {
+    return loginPage({ error: 'Open the sign-in page directly and try again.', status: 403 });
+  }
+  const limit = await loginLimit(request, env);
+  if (limit !== 200) {
+    return loginPage({ error: limit === 429 ? 'Too many sign-in attempts. Try again in a minute.' : 'Sign-in is temporarily unavailable. Try again in a minute.', status: limit });
+  }
   if (!(request.headers.get('content-type') || '').startsWith('application/x-www-form-urlencoded')) {
     return loginPage({ error: 'Use the sign-in form.', next: '/' });
   }
-  const declared = Number(request.headers.get('content-length') || 0);
-  if (declared > MAX_FORM_BYTES) return loginPage({ error: 'The sign-in request was too large.', next: '/' });
-  const body = await request.text();
-  if (body.length > MAX_FORM_BYTES) return loginPage({ error: 'The sign-in request was too large.', next: '/' });
+  const body = await boundedLoginBody(request);
+  if (body === null) return loginPage({ error: 'The sign-in request was too large or invalid.', status: 400 });
   const form = new URLSearchParams(body);
   const next = safeNext(form.get('next'), url.origin);
   if (!(await passwordMatches(form.get('password'), env.PREVIEW_PASSWORD))) {
