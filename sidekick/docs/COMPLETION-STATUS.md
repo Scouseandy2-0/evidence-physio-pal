@@ -2,6 +2,19 @@
 
 Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current development head: 30 November 2026 audit/workflow pass (not deployed). Last confirmed live preview: Sites version 46, `2026-11-29-completion-pass`.
 
+## OpenCode recovery and independent preview review — 30 November 2026
+
+The original OpenCode snapshot is preserved on `recovery/opencode-2026-11-30` at `780fe2d`, one commit ahead of the original development baseline `3db075c`. Further review changes are isolated on `review/opencode-2026-11-30`; neither the original development branch nor the deployed Sites application has been updated by this review.
+
+- Recovered changes add a private single-owner Cloudflare Worker/D1 configuration, static-asset routing, a password gate with HMAC-signed expiring cookies, preview build tooling and authentication tests. They also add keyboard focus trapping, mobile scroll offsets and plan-table layout adjustments. The Cloudflare resource configuration is not proof of provisioning or deployment.
+- Review found that same-origin URL normalization could produce a network-path redirect. Commit `775ab56` rejects normalized network-path targets, forces authenticated responses to be private/no-store and preserves existing Vary dimensions.
+- Commit `eb817d0` adds regression cases for those changes and makes the signature-tampering test deterministic. These tests are written but not executed in this review session.
+- The preview injects one fixed identity. It must not be used for multi-user or paid access, actual customer data, or identifiable patient information. Keep billing disabled and do not attach the production database.
+- Before relying on the remote preview, verify the separate D1 database and migration state, rate-limit login attempts (or place the preview behind independently enforced Cloudflare Access), confirm no unprotected asset or alternate hostname bypasses the gate, review session revocation and logout, and verify the actual Worker build, login and authenticated API/asset routing. A separate production-grade identity and account-isolation design remains necessary. Do not enable Stripe webhooks or payments in this owner-only preview.
+- Accessibility changes need browser verification, especially Tab/Shift+Tab wrapping, disabled/hidden and inert controls, restoration of focus when dialogs close, visibility under fixed navigation, and mobile plan-table scrolling. Automated accessibility results from the previous baseline do not verify these new changes.
+
+Next verification from a clean checkout of the review branch in `sidekick/`: `npm ci`, `npm run check`, `node --test tests/preview-auth.test.js`, `npm test`, `npm run build`, `npm run build:preview`, and `npm run verify:deployment` (the last checks the existing Sites build, not the separate preview Worker). No deployment or live billing command is authorised by this checkpoint. Retain the recovery branch; merge only after reviewing the actual test and build results.
+
 ## Governance update — 30 November 2026
 
 The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adopted as the working internal baseline under the owner's delegated instruction. Separate from Project Sherlock: ROPA, LIA, DPIA, supplier/transfer assessment, retention, security/recovery, rights, complaints, breaches, AI/content/accessibility and subscription gates. ICO trading-name amendment submitted; confirmation pending. Seller personal identity and non-VAT status confirmed; business address confirmed and policy source updated; deployment pending. Open supplier evidence, privacy-complaint exercises, physical devices, independent review, billing and final residual-risk/release approval remain open. No live activation, policy deployment or regulatory approval is claimed.
