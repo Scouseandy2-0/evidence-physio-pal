@@ -34,3 +34,10 @@ jobs:
         run: npm run build:preview
       - name: Packaged Sites Worker verification
         run: npm run verify:deployment
+      - name: Packaged independent Worker verification
+        run: node scripts/check-built-preview.mjs
+      - name: Dependency advisories (block high or critical)
+        run: npm audit --audit-level=high
+      - name: Public hosted preview checks (existing deployment, no credentials)
+        run: node scripts/check-hosted-preview.mjs
+        continue-on-error: true
