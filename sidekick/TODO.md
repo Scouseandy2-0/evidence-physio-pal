@@ -6,7 +6,8 @@ Updated 29 November 2026. Current independent completion status: [docs/COMPLETIO
 
 - [x] Standalone [PhysioSidekick governance pack](docs/GOVERNANCE-PACK.md) drafted and committed; keep separate from Project Sherlock.
 - [x] ICO trading-name amendment submitted, retaining Project Sherlock and adding PhysioSidekick.
-- [ ] Verify ICO confirmation and registration reference/status privately; obtain complete authorised public trader address.
+- [x] Confirm authorised business address (same as Project Sherlock) and PhysioSidekick contact mailbox; update privacy/terms/cancellation source and separate GitHub/Cloudflare supplier record.
+- [ ] Verify ICO confirmation and registration reference/status privately; verify live deployment of revised notices.
 - [ ] Close G03–G10 in governance pack with actual supplier, retention, complaints, security, content/device, sandbox and release evidence. Update public notices and verify deployed versions before wider/paid launch. No automatic go-live.
 
 ## Saved checkpoint
