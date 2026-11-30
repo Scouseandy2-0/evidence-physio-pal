@@ -68,3 +68,8 @@ The live notices are specific to the implemented prototype; no claim of regulato
 ## Publication confirmation
 
 Sites version 46 succeeded on 29 November 2026 at 23:43 UTC, source 2d027490761d4fc876e4d96db055bb2ede1bf4e9, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b, runtime revision 6. Production database overview confirms privacy_requests alongside the existing three tables. Public notices returned 200 and anonymous privacy request/admin endpoints returned 401. No production request or personal-data row was created/read/deleted for testing. Paid sales remain off.
+
+
+## Governance update — 30 November 2026
+
+See [GOVERNANCE-PACK.md](GOVERNANCE-PACK.md) for the standalone PhysioSidekick ROPA, LIA, precautionary DPIA, supplier and transfer register, retention, security, continuity, rights and complaints, educational safety and paid-launch gates. Owner confirmed personal trading identity and non-VAT status; ICO amendment to retain Project Sherlock and add PhysioSidekick was submitted 30 November; confirmation pending. Full authorised public trader address and actual ICO status/reference remain private evidence tasks. This supersedes earlier unknown seller-identity wording, not the historical publication record. Do not publish a partial or unverified address. No supplier, residual-risk, live payment or final release gate has been closed by drafting the pack.
