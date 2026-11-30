@@ -13,6 +13,26 @@ test('keyword operators cannot escape the PubMed-only search scope', () => {
 test('DOI lookup preserves punctuation and still limits to indexed PubMed records', () => {
   assert.equal(buildQuery('https://doi.org/10.1136/bmj.l418'), 'DOI:"10.1136/bmj.l418" AND SRC:MED');
 });
+test('exact PMID lookups accept the formats people copy from PubMed and citation lists', () => {
+  for (const term of ['31316228', 'PMID 31316228', 'PMID: 31316228', 'PMID:31316228', 'pmid 31316228']) {
+    assert.deepEqual(identifyPaper(term), { kind: 'PMID', value: '31316228' }, term);
+    assert.equal(buildQuery(term, { type: 'review', years: '2' }), 'EXT_ID:31316228 AND SRC:MED', term);
+  }
+  assert.equal(identifyPaper('PMID 1234567890'), null);
+  assert.equal(identifyPaper('PMID 0'), null);
+  assert.equal(identifyPaper('PMID:'), null);
+  assert.equal(identifyPaper('PMID knee'), null);
+});
+test('exact DOI lookups accept label and bare formats', () => {
+  for (const term of ['10.1136/bmj.l418', 'DOI: 10.1136/bmj.l418', 'DOI 10.1136/bmj.l418', 'https://doi.org/10.1136/bmj.l418']) {
+    assert.deepEqual(identifyPaper(term), { kind: 'DOI', value: '10.1136/bmj.l418' }, term);
+  }
+});
+test('malformed identifier prefixes fail visibly instead of becoming keyword searches', () => {
+  assert.throws(() => buildQuery('PMID 1234567890', {}), /complete DOI, PMID/);
+  assert.throws(() => buildQuery('PMID:', {}), /complete DOI, PMID/);
+  assert.throws(() => buildQuery('DOI 10.1136', {}), /complete DOI, PMID/);
+});
 test('date filter uses the current date and publication-type filters remain explicit', () => {
   assert.equal(buildQuery('shoulder', { years: '2', type: 'trial', sort: 'newest' }, new Date('2026-11-27T12:00:00Z')), '(TITLE_ABS:"shoulder") AND SRC:MED AND PUB_TYPE:"randomized controlled trial" AND FIRST_PDATE:[2024-11-27 TO 2026-11-27] sort_date:y');
 });

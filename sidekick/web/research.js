@@ -8,9 +8,9 @@ export function safeURL(value) {
 }
 export function identifyPaper(term = '') {
   const text = term.trim();
-  const pmid = text.match(/^(?:PMID\s*:\s*)?(\d{1,9})$/i);
+  const pmid = text.match(/^(?:PMID\s*:?\s*)?([1-9]\d{0,8})$/i);
   if (pmid) return { kind: 'PMID', value: pmid[1] };
-  const doi = text.match(/^(?:DOI\s*:\s*|https:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^\s"<>\\]+)$/i);
+  const doi = text.match(/^(?:DOI\s*:?\s*|https:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^\s"<>\\]+)$/i);
   if (doi) return { kind: 'DOI', value: doi[1] };
   try {
     const u = new URL(text);
@@ -25,7 +25,7 @@ export function buildQuery(term, filters = {}, now = new Date()) {
   const identifier = identifyPaper(term);
   // Exact lookups intentionally bypass discovery filters so a known paper is not hidden.
   if (identifier) return identifier.kind === 'PMID' ? `EXT_ID:${identifier.value} AND SRC:MED` : `DOI:"${identifier.value}" AND SRC:MED`;
-  if (/^(https?:\/\/|doi\s*:|pmid\s*:|10\.\d{4,9}\/)/i.test(term.trim())) throw new Error('Enter a complete DOI, PMID or HTTPS PubMed link. For topics, use keywords instead of a website address.');
+  if (/^(https?:\/\/|doi\s*(?::|\s|$)|pmid\s*(?::|\s|$)|10\.\d{4,9}\/)/i.test(term.trim())) throw new Error('Enter a complete DOI, PMID or HTTPS PubMed link. For topics, use keywords instead of a website address.');
   const words = wordsFor(term);
   const author = wordsFor(filters.author || '').join(' ');
   if (!words.length && !author) throw new Error('Enter a topic, paper title, author, DOI or PMID.');

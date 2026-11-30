@@ -10,6 +10,7 @@ import { workspaceAPI } from '../worker/api.js';
 import { privacyAPI } from '../worker/privacy.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
+import { localRequestURL } from './local-origin.mjs';
 mkdirSync('.sites-runtime', { recursive: true });
 const db = new DatabaseSync('.sites-runtime/preview.sqlite');
 db.exec('CREATE TABLE IF NOT EXISTS preview_migrations (name TEXT PRIMARY KEY)');
@@ -24,7 +25,7 @@ const port = Number(process.env.PORT || 4173);
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', glb: 'model/gltf-binary', md: 'text/plain', txt: 'text/plain' };
 createServer(async (req, res) => {
   try {
-    const url = new URL(req.url, `http://127.0.0.1:${port}`);
+    const url = localRequestURL(req, port);
     if (url.pathname.startsWith('/api/')) {
       const chunks = []; for await (const part of req) chunks.push(part);
       const headers = new Headers(req.headers); const anonymous = new URL(req.headers.referer || url, url).searchParams.get('trial') === '1'; if (!anonymous) headers.set('oai-authenticated-user-id', 'local-preview-user'); headers.set('oai-authenticated-user-email', 'preview@example.invalid'); headers.set('oai-authenticated-user-full-name', 'Local preview');
