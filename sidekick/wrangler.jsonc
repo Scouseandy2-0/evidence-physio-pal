@@ -3,6 +3,14 @@
   "name": "physiosidekick-preview",
   "main": "dist-preview/server/index.js",
   "compatibility_date": "2026-11-30",
+  "preview_urls": false,
+  "ratelimits": [
+    {
+      "name": "PREVIEW_LOGIN_LIMITER",
+      "namespace_id": "76030191",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "assets": {
     "directory": "web",
     "binding": "ASSETS",
