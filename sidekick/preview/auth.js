@@ -96,6 +96,9 @@ export function safeNext(value, origin) {
     const target = new URL(value, origin);
     if (target.origin !== origin) return '/';
     if (target.pathname.startsWith('/__preview')) return '/';
+    // A same-origin URL can normalize to a network-path reference (//host).
+    // Never emit that as a relative Location header.
+    if (target.pathname.startsWith('//') || target.pathname.startsWith('/\\')) return '/';
     return `${target.pathname}${target.search}${target.hash}`;
   } catch {
     return '/';
@@ -249,6 +252,11 @@ export async function handlePreviewRequest(request, env, ctx, app) {
   const response = await app(new Request(request, { headers }), env, ctx);
   const responseHeaders = new Headers(response.headers);
   responseHeaders.set('x-robots-tag', 'noindex, nofollow');
-  responseHeaders.set('vary', 'Cookie');
+  responseHeaders.set('cache-control', 'no-store, private');
+  const vary = responseHeaders.get('vary');
+  if (!vary) responseHeaders.set('vary', 'Cookie');
+  else if (!vary.split(',').some(name => ['cookie', '*'].includes(name.trim().toLowerCase()))) {
+    responseHeaders.set('vary', `${vary}, Cookie`);
+  }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers: responseHeaders });
 }
