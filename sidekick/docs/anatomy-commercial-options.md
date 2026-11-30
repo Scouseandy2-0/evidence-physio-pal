@@ -17,3 +17,18 @@ The current 177 grouped entries are not an accepted substitute for whole-body in
 The official Z-Anatomy repository was inspected: https://github.com/Z-Anatomy/Models-of-human-anatomy/blob/master/Readme.md and https://github.com/Z-Anatomy/Models-of-human-anatomy/blob/master/License.txt . It supplies a Blender atlas/template derived from BodyParts3D under stated share-alike terms, with definitions relying heavily on Wikipedia. Its attribution also lists separately licensed noncommercial inner-ear/kidney assets and warns about translation errors. Therefore it is a candidate for a carefully audited MSK subset, not a blanket-cleared commercial package or a verified source for a complete attachment database. No models or definitions from it were incorporated in this repair.
 
 BioDigital remains a candidate for commercial atlas integration, with terms and exact coverage still requiring a written quote/technical evaluation. An authorised enquiry was sent on 27 November 2026 from theconfidentphysio@gmail.com to developers@biodigital.com, requesting technical suitability, comprehensive coverage, mobile interaction, commercial rights, startup pricing and a guided evaluation, with referral to sales as appropriate. Gmail confirmed the message as SENT. A reply and quote are pending; no paid commitment has been made. Neither this record nor a UI repair claims that a comprehensive replacement atlas is now integrated.
+
+
+## Supplier outreach — 30 November 2026
+
+Owner authorised four additional enquiries sent from the Confident Physio Gmail account; Gmail confirmed SENT for each. BioDigital enquiry from 27 November remains open. Responses, delivery/bounce status, demonstrations, written licensing and quotes are not yet verified.
+
+| Supplier | Route | Enquiry status |
+|---|---|---|
+| BioDigital | Hosted atlas / SDK | Sent 27 November; no reply at last check |
+| VOKA | Embeddable interactive atlas | Sent 30 November |
+| Primal Pictures | Anatomy.tv commercial/OEM embedding | Sent 30 November |
+| Plasticboy | Downloadable assets; professional-grade sister-company referral | Sent 30 November |
+| Zygote | OEM viewer or licensed MSK assets | Sent 30 November |
+
+Compare actual named structure coverage, professional validation, anatomical reference metadata, stable IDs and selection API, mobile performance, commercial authenticated browser delivery, data-processing arrangements, full costs and exit/portability. Do not buy a consumer licence, assume downloadable assets permit subscriber browser delivery, or adopt entry-level unvalidated anatomy as a professional atlas. No financial commitment made. May 2027 is earliest launch, not a reason to reduce V1-A.
