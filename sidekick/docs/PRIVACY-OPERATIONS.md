@@ -16,6 +16,12 @@ Check the support mailbox and app footer → Privacy requests → Open owner pri
 6. Send the substantive response through the support mailbox after checking the recipient and minimising content. The app's status buttons do not send it. Explain what was done, any retained categories/reason, next review and the ICO complaint route. Only then use Review closing request → Response completed — close request.
 7. Monthly, review routine support correspondence due for deletion and closed privacy-register records older than three years. The owner inbox's explicit purge deletes only expired closed register rows. It does not purge emails, learning data or platform backups. Keep open cases and justified restricted exceptions, with a documented review date.
 
+## Data protection complaints — effective operating rule, 30 November 2026
+
+The separate data protection complaint procedure in [GOVERNANCE-PACK.md](GOVERNANCE-PACK.md#9-rights-complaints-and-breaches) applies now. Accept complaints in plain language through email without mandatory sign-in; accept authorised representatives following proportionate verification. Record receipt immediately, acknowledge within the five-working-day target and no later than 30 calendar days starting the day after receipt, begin investigation promptly, provide updates where necessary and communicate the reasoned outcome without undue delay, including the ICO route. Track a concurrent rights request on its own legal clock. Maintain a restricted private complaint register and review/delete minimum evidence three years after closure unless a justified exception applies. The owner inbox is manual, and no automatic complaint monitoring or email is claimed.
+
+ICO guidance: https://ico.org.uk/for-organisations/how-to-deal-with-data-protection-complaints/what-do-we-do-when-we-receive-a-complaint/
+
 ## Register and evidence
 
 Keep a minimal private operating log outside public source control: reference, receipt date, verified identity method, type, initial/revised deadline, action/outcome, response date, retained exception/review date, closure date. Do not put real request/email contents, account IDs, screenshots, database extracts or identity documents in GitHub. The app register intentionally stores status rather than free-text patient/portfolio information.
