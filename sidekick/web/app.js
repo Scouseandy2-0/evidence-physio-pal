@@ -44,6 +44,21 @@ const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
+// Native modal dialogs make the page inert, but WebKit can still move Tab
+// focus to the document body at the ends of the dialog. Keep keyboard focus
+// inside the open dialog in every engine.
+dialog.addEventListener('keydown', event => {
+  if (event.key !== 'Tab' || !dialog.open || event.ctrlKey || event.metaKey) return;
+  const nodes = [...dialog.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')]
+    .filter(node => !node.disabled && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden');
+  if (!nodes.length) { event.preventDefault(); return; }
+  event.preventDefault();
+  const index = nodes.indexOf(document.activeElement);
+  const next = index === -1
+    ? (event.shiftKey ? nodes.length - 1 : 0)
+    : (index + (event.shiftKey ? -1 : 1) + nodes.length) % nodes.length;
+  nodes[next].focus();
+});
 let guideHiddenForVisit=null;
 let readingSettings = {...readingDefaults};
 try { readingSettings = loadReading(localStorage); } catch {}

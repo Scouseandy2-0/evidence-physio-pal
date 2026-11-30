@@ -5,6 +5,7 @@ node_modules/
 .sites-runtime/
 .DS_Store
 dist/
+dist-preview/
 
 # Rebuilt from src/anatomy-viewer.js
 web/anatomy-viewer.js

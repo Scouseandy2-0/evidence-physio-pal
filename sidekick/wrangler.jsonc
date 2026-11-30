@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "physiosidekick-preview",
+  "main": "dist-preview/server/index.js",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "web",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "physiosidekick-preview-db",
+      "database_id": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "vars": {
+    "PREVIEW_OWNER_ID": "preview-owner",
+    "PREVIEW_OWNER_EMAIL": "preview@example.invalid",
+    "PREVIEW_OWNER_NAME": "PhysioSidekick preview",
+    "PLUS_OWNER_EMAILS": "preview@example.invalid",
+    "PLUS_BILLING_ENABLED": "false",
+    "PLUS_MERCHANT_READY": "false"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

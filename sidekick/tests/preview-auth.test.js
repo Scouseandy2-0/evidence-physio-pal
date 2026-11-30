@@ -1,0 +1,172 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  createSession,
+  verifySession,
+  passwordMatches,
+  safeNext,
+  sessionCookie,
+  clearSessionCookie,
+  handlePreviewRequest
+} from '../preview/auth.js';
+
+const env = {
+  PREVIEW_PASSWORD: 'correct horse battery staple',
+  PREVIEW_SESSION_SECRET: 'preview-session-secret-that-is-long-enough-123',
+  PREVIEW_OWNER_ID: 'preview-owner',
+  PREVIEW_OWNER_EMAIL: 'preview@example.invalid',
+  PREVIEW_OWNER_NAME: 'PhysioSidekick preview'
+};
+const origin = 'https://preview.example';
+
+async function fakeApp(request) {
+  return new Response(JSON.stringify({
+    owner: request.headers.get('oai-authenticated-user-id'),
+    email: request.headers.get('oai-authenticated-user-email'),
+    name: request.headers.get('oai-authenticated-user-full-name'),
+    method: request.method,
+    body: request.method === 'POST' ? await request.text() : ''
+  }), { headers: { 'content-type': 'application/json' } });
+}
+
+function loginRequest(password, next = '/', extra = {}) {
+  return new Request(`${origin}/__preview/login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', ...extra },
+    body: new URLSearchParams({ password, next }).toString()
+  });
+}
+
+async function validToken() {
+  return createSession(env.PREVIEW_SESSION_SECRET);
+}
+
+function cookie(token) {
+  return `__Host-psk_preview=${token}`;
+}
+
+test('preview sessions are signed, expire and reject tampering', async () => {
+  const now = 1_800_000_000_000;
+  const token = await createSession(env.PREVIEW_SESSION_SECRET, now);
+  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, token, now + 1000), true);
+  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, token, now + 12 * 60 * 60 * 1000), false);
+  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, `${token.slice(0, -1)}x`, now + 1000), false);
+  assert.equal(await verifySession('short', token, now + 1000), false);
+  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, null, now + 1000), false);
+});
+
+test('preview passwords compare in constant-time form and reject weak configuration', async () => {
+  assert.equal(await passwordMatches('correct horse battery staple', env.PREVIEW_PASSWORD), true);
+  assert.equal(await passwordMatches('wrong password', env.PREVIEW_PASSWORD), false);
+  assert.equal(await passwordMatches('anything', 'short'), false);
+  assert.equal(await passwordMatches(null, env.PREVIEW_PASSWORD), false);
+});
+
+test('preview next URLs stay on the same origin and avoid the gate routes', () => {
+  assert.equal(safeNext('/#research', origin), '/#research');
+  assert.equal(safeNext('/api/workspace?x=1', origin), '/api/workspace?x=1');
+  assert.equal(safeNext('https://evil.example/', origin), '/');
+  assert.equal(safeNext('//evil.example/', origin), '/');
+  assert.equal(safeNext('/\\evil.example/', origin), '/');
+  assert.equal(safeNext('/__preview/logout', origin), '/');
+  assert.equal(safeNext(null, origin), '/');
+});
+
+test('preview session cookies are HttpOnly, Secure and SameSite=Strict', () => {
+  const value = sessionCookie('token-value');
+  assert.match(value, /^__Host-psk_preview=token-value;/);
+  assert.match(value, /HttpOnly/);
+  assert.match(value, /Secure/);
+  assert.match(value, /SameSite=Strict/);
+  assert.match(value, /Path=\//);
+  assert.match(clearSessionCookie(), /Max-Age=0/);
+});
+
+test('preview gate fails closed when secrets are missing', async () => {
+  const response = await handlePreviewRequest(new Request(`${origin}/`), {}, {}, fakeApp);
+  assert.equal(response.status, 503);
+  assert.match(await response.text(), /not configured/);
+});
+
+test('unauthenticated HTML requests are redirected to the private sign-in page', async () => {
+  const response = await handlePreviewRequest(new Request(`${origin}/#research`, { headers: { accept: 'text/html' } }), env, {}, fakeApp);
+  assert.equal(response.status, 302);
+  assert.match(response.headers.get('location'), /^https:\/\/preview\.example\/__preview\/login\?next=/);
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
+});
+
+test('unauthenticated API requests fail with JSON rather than app data', async () => {
+  const response = await handlePreviewRequest(new Request(`${origin}/api/workspace`, { headers: { accept: 'application/json' } }), env, {}, fakeApp);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: 'Preview sign-in required.' });
+});
+
+test('the sign-in page is available and does not expose workspace data', async () => {
+  const response = await handlePreviewRequest(new Request(`${origin}/__preview/login`), env, {}, fakeApp);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Preview password/);
+  assert.match(html, /form method="post" action="\/__preview\/login"/);
+  assert.doesNotMatch(html, /PhysioSidekick\+|workspace|saved papers/i);
+});
+
+test('a wrong password is rejected without setting a session', async () => {
+  const response = await handlePreviewRequest(loginRequest('wrong password'), env, {}, fakeApp);
+  assert.equal(response.status, 401);
+  assert.equal(response.headers.get('set-cookie'), null);
+  assert.match(await response.text(), /did not match/);
+});
+
+test('the correct password sets a session and redirects only to a safe same-origin path', async () => {
+  const response = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD, '/#plans'), env, {}, fakeApp);
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('location'), '/#plans');
+  const setCookie = response.headers.get('set-cookie');
+  assert.match(setCookie, /^__Host-psk_preview=/);
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /Secure/);
+  const crossOrigin = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD, 'https://evil.example/'), env, {}, fakeApp);
+  assert.equal(crossOrigin.headers.get('location'), '/');
+});
+
+test('an authenticated request injects only the fixed preview identity and preserves the body', async () => {
+  const token = await validToken();
+  const request = new Request(`${origin}/api/workspace`, {
+    method: 'POST',
+    headers: {
+      cookie: cookie(token),
+      'content-type': 'application/json',
+      'oai-authenticated-user-id': 'attacker',
+      'oai-authenticated-user-email': 'attacker@example.invalid',
+      'oai-authenticated-user-full-name': 'Attacker'
+    },
+    body: JSON.stringify({ ok: true })
+  });
+  const response = await handlePreviewRequest(request, env, {}, fakeApp);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    owner: 'preview-owner',
+    email: 'preview@example.invalid',
+    name: 'PhysioSidekick preview',
+    method: 'POST',
+    body: '{"ok":true}'
+  });
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.equal(response.headers.get('vary'), 'Cookie');
+});
+
+test('a tampered or expired session is rejected', async () => {
+  const token = await validToken();
+  const tampered = await handlePreviewRequest(new Request(`${origin}/api/workspace`, { headers: { cookie: cookie(`${token}x`) } }), env, {}, fakeApp);
+  assert.equal(tampered.status, 401);
+  const expiredToken = await createSession(env.PREVIEW_SESSION_SECRET, Date.now() - 13 * 60 * 60 * 1000);
+  const expired = await handlePreviewRequest(new Request(`${origin}/api/workspace`, { headers: { cookie: cookie(expiredToken) } }), env, {}, fakeApp);
+  assert.equal(expired.status, 401);
+});
+
+test('logout clears the session and returns to the sign-in page', async () => {
+  const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`), env, {}, fakeApp);
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('location'), '/__preview/login');
+  assert.match(response.headers.get('set-cookie'), /Max-Age=0/);
+});

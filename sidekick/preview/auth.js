@@ -1,0 +1,254 @@
+// Owner-only access gate for the independent Cloudflare preview.
+//
+// This is deliberately not a production authentication system. It protects a
+// private, single-account preview of the app while the ChatGPT Sites identity
+// integration remains the production sign-in path. It must not be reused for
+// multiple users, paid access or identifiable patient information.
+const COOKIE_NAME = '__Host-psk_preview';
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const MAX_FORM_BYTES = 4096;
+const encoder = new TextEncoder();
+
+const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[character]));
+
+function base64url(bytes) {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64url(value) {
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) return null;
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (value.length % 4)) % 4);
+  try {
+    return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
+  } catch {
+    return null;
+  }
+}
+
+async function hmacKey(secret) {
+  return crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+
+export async function createSession(secret, now = Date.now(), ttl = SESSION_TTL_MS) {
+  const expires = now + ttl;
+  const payload = String(expires);
+  const signature = await crypto.subtle.sign('HMAC', await hmacKey(secret), encoder.encode(payload));
+  return `${payload}.${base64url(new Uint8Array(signature))}`;
+}
+
+export async function verifySession(secret, value, now = Date.now(), ttl = SESSION_TTL_MS) {
+  if (typeof secret !== 'string' || secret.length < 32 || typeof value !== 'string') return false;
+  const dot = value.indexOf('.');
+  if (dot < 1 || dot === value.length - 1) return false;
+  const payload = value.slice(0, dot), signature = value.slice(dot + 1);
+  if (!/^\d+$/.test(payload)) return false;
+  const expires = Number(payload);
+  if (!Number.isSafeInteger(expires) || expires <= now || expires > now + ttl + 60_000) return false;
+  const decoded = fromBase64url(signature);
+  if (!decoded || decoded.length !== 32) return false;
+  return crypto.subtle.verify('HMAC', await hmacKey(secret), decoded, encoder.encode(payload));
+}
+
+async function digest(value) {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
+}
+
+export async function passwordMatches(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string' || expected.length < 16) return false;
+  const [left, right] = await Promise.all([digest(provided), digest(expected)]);
+  let difference = left.length ^ right.length;
+  for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+    difference |= (left[index] || 0) ^ (right[index] || 0);
+  }
+  return difference === 0;
+}
+
+export function sessionCookie(value, { secure = true, maxAge = SESSION_TTL_MS / 1000 } = {}) {
+  return `${COOKIE_NAME}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(maxAge)}${secure ? '; Secure' : ''}`;
+}
+
+export function clearSessionCookie() {
+  return `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0; Secure`;
+}
+
+export function readCookie(request) {
+  const header = request.headers.get('cookie') || '';
+  for (const part of header.split(';')) {
+    const trimmed = part.trim();
+    const equals = trimmed.indexOf('=');
+    if (equals > 0 && trimmed.slice(0, equals) === COOKIE_NAME) return trimmed.slice(equals + 1);
+  }
+  return null;
+}
+
+export function safeNext(value, origin) {
+  if (typeof value !== 'string' || !value) return '/';
+  if (value.startsWith('//') || value.startsWith('/\\')) return '/';
+  try {
+    const target = new URL(value, origin);
+    if (target.origin !== origin) return '/';
+    if (target.pathname.startsWith('/__preview')) return '/';
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return '/';
+  }
+}
+
+function loginPage({ error = '', next = '/' } = {}) {
+  const status = error ? 401 : 200;
+  return new Response(`<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PhysioSidekick owner preview</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#173653;background:#f1f6fc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:430px;background:#fff;border:1px solid #dce6f1;border-radius:16px;padding:32px;box-shadow:0 20px 60px #17273b14}
+h1{font-size:1.55rem;line-height:1.25;margin:0 0 12px}
+p{line-height:1.6;margin:0 0 18px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;min-height:48px;border:1px solid #b9c7d6;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:#173653}
+input:focus-visible,button:focus-visible{outline:3px solid #4e729d;outline-offset:3px}
+button{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:8px;background:#1767ad;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#123c67}
+.error{padding:11px 13px;border:1px solid #e3b9ac;border-radius:8px;background:#fff0eb;color:#84351f;margin:0 0 16px}
+.small{font-size:.8125rem;color:#526579;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>PhysioSidekick owner preview</h1>
+<p>This is a private preview. Enter the preview password to continue. Do not enter identifiable patient information.</p>
+${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
+<form method="post" action="/__preview/login">
+<input type="hidden" name="next" value="${escapeHTML(next)}">
+<label for="preview-password">Preview password</label>
+<input id="preview-password" name="password" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">Sign in</button>
+</form>
+<p class="small">PhysioSidekick is educational software, not patient-specific advice or accredited training. Paid subscriptions remain closed.</p>
+</main>
+</body>
+</html>`, {
+    status,
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store, private',
+      'x-robots-tag': 'noindex, nofollow',
+      'referrer-policy': 'no-referrer'
+    }
+  });
+}
+
+async function handleLogin(request, env, url) {
+  if (request.method === 'GET') {
+    return loginPage({ next: safeNext(url.searchParams.get('next'), url.origin) });
+  }
+  if (request.method !== 'POST') {
+    return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST', 'cache-control': 'no-store' } });
+  }
+  if (!(request.headers.get('content-type') || '').startsWith('application/x-www-form-urlencoded')) {
+    return loginPage({ error: 'Use the sign-in form.', next: '/' });
+  }
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > MAX_FORM_BYTES) return loginPage({ error: 'The sign-in request was too large.', next: '/' });
+  const body = await request.text();
+  if (body.length > MAX_FORM_BYTES) return loginPage({ error: 'The sign-in request was too large.', next: '/' });
+  const form = new URLSearchParams(body);
+  const next = safeNext(form.get('next'), url.origin);
+  if (!(await passwordMatches(form.get('password'), env.PREVIEW_PASSWORD))) {
+    return loginPage({ error: 'That password did not match. Try again.', next });
+  }
+  const token = await createSession(env.PREVIEW_SESSION_SECRET);
+  return new Response(null, {
+    status: 303,
+    headers: {
+      location: next,
+      'set-cookie': sessionCookie(token),
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex, nofollow',
+      'referrer-policy': 'no-referrer'
+    }
+  });
+}
+
+function logout() {
+  return new Response(null, {
+    status: 303,
+    headers: {
+      location: '/__preview/login',
+      'set-cookie': clearSessionCookie(),
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex, nofollow'
+    }
+  });
+}
+
+function unauthorized() {
+  return new Response(JSON.stringify({ error: 'Preview sign-in required.' }), {
+    status: 401,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store, private',
+      'x-robots-tag': 'noindex, nofollow'
+    }
+  });
+}
+
+export async function handlePreviewRequest(request, env, ctx, app) {
+  if (!env.PREVIEW_PASSWORD || env.PREVIEW_PASSWORD.length < 16 || !env.PREVIEW_SESSION_SECRET || env.PREVIEW_SESSION_SECRET.length < 32) {
+    return new Response('Preview access is not configured.', {
+      status: 503,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '300' }
+    });
+  }
+  const url = new URL(request.url);
+  if (url.pathname === '/__preview/login') return handleLogin(request, env, url);
+  if (url.pathname === '/__preview/logout') return logout();
+
+  const token = readCookie(request);
+  if (!(await verifySession(env.PREVIEW_SESSION_SECRET, token))) {
+    const acceptsHTML = (request.headers.get('accept') || '').includes('text/html');
+    if ((request.method === 'GET' || request.method === 'HEAD') && acceptsHTML) {
+      const next = `${url.pathname}${url.search}`;
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: `${url.origin}/__preview/login?next=${encodeURIComponent(next)}`,
+          'cache-control': 'no-store',
+          'x-robots-tag': 'noindex, nofollow'
+        }
+      });
+    }
+    return unauthorized();
+  }
+
+  const headers = new Headers(request.headers);
+  for (const name of [
+    'oai-authenticated-user-id',
+    'oai-authenticated-user-email',
+    'oai-authenticated-user-full-name',
+    'oai-authenticated-user-full-name-encoding'
+  ]) headers.delete(name);
+  headers.set('oai-authenticated-user-id', env.PREVIEW_OWNER_ID || 'preview-owner');
+  headers.set('oai-authenticated-user-email', env.PREVIEW_OWNER_EMAIL || 'preview@example.invalid');
+  headers.set('oai-authenticated-user-full-name', env.PREVIEW_OWNER_NAME || 'PhysioSidekick preview');
+
+  const response = await app(new Request(request, { headers }), env, ctx);
+  const responseHeaders = new Headers(response.headers);
+  responseHeaders.set('x-robots-tag', 'noindex, nofollow');
+  responseHeaders.set('vary', 'Cookie');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers: responseHeaders });
+}
