@@ -1,20 +1,20 @@
 # PhysioSidekick | Governance and data protection pack
-Document PSK-GOV-001 • v1.0 • 30 November 2026  
+Document PSK-GOV-001 • v1.1 • 30 November 2026  
 Accountable owner: Andrew Lockhart, trading personally as PhysioSidekick.  
 Status: internal governance baseline adopted under delegated owner instruction; evidence gaps and launch holds remain. This is not legal certification, a signed owner risk acceptance, or authority to charge customers. Public-safe policy text only; retain personal evidence and credentials outside this public repository.
 
 ## 1. Scope, authority and document control
 UK-focused adult educational workspace for physiotherapists and students. Research discovery, personal appraisals, CPD, teaching and revision tools, and incomplete anatomy preview. No patient consultations, clinical decision support, diagnosis, treatment, prescribing, assessment of competence or accredited qualifications. No identifiable patient information or confidential clinical records, including pseudonymised cases that remain identifiable. No runtime AI generation from learning notes in the reviewed release. No under-18 recruitment. No sharing with Project Sherlock. Separate processing registers, notices, systems, Stripe account, support records and evidence folders; shared controller/ICO registration does not authorise combining data. Review quarterly, annually in full and before a material feature, supplier, jurisdiction, data-category, pricing or audience change. Owner accountable for all decisions, with external specialist advice where necessary; no formal DPO appointment evidenced, review Art 37 criteria if scope changes.
 
-ICO trading-name amendment submitted 30 November 2026; confirmation and controller registration reference/status to verify privately. No second fee assumed. Seller is Andrew personally; not VAT registered per owner. Full authorised geographical trader address, trading eligibility and accounting arrangements must be recorded privately and displayed where legally required before paid sales; no address inferred from postcode or disclosed in GitHub. Maintain separate business bookkeeping.
+ICO trading-name amendment submitted 30 November 2026; confirmation and controller registration reference/status to verify privately. No second fee assumed. Seller is Andrew personally; not VAT registered per owner. Owner confirmed the same business correspondence address as Project Sherlock: 7 Bowfell Close, Davenham, Northwich, Cheshire, CW9 8XE, United Kingdom, verified against Sherlock's published service terms (https://projectsherlock.co.uk/terms/). Authorised for PhysioSidekick trader/notice use; public source updated 30 November, deployment not verified. Trading eligibility and accounting arrangements remain private evidence tasks. Maintain separate business bookkeeping.
 
 ## 2. Controlled document register
 | ID | Policy/assessment | Source/status |
 |---|---|---|
-| PSK-POL-01 | Privacy notice | ../web/privacy.html, v2026-11-29.1 published prototype; v2026-11-30.1 complaint wording committed, deployment pending; revise for paid launch and confirmed suppliers |
+| PSK-POL-01 | Privacy notice | ../web/privacy.html, v2026-11-29.1 published prototype; v2026-11-30.2 complaint wording and address committed, deployment pending; revise for paid launch and confirmed suppliers |
 | PSK-POL-02 | Device storage/cookies | ../web/storage.html; published; verify platform cookies |
-| PSK-POL-03 | Terms | ../web/terms.html; free prototype only |
-| PSK-POL-04 | Refund/cancellation | ../web/cancellation.html; planned policy, paid off |
+| PSK-POL-03 | Terms | ../web/terms.html; free prototype only; trader address committed, deployment pending |
+| PSK-POL-04 | Refund/cancellation | ../web/cancellation.html; planned policy, paid off; address committed, deployment pending |
 | PSK-POL-05 | Support/complaints | ../web/support.html and section 9; complaint wording committed 30 Nov, deployment pending |
 | PSK-GOV-02 | ROPA & lawful basis | sections 3–4 |
 | PSK-GOV-03 | DPIA screening and full precautionary assessment | section 5 |
@@ -76,7 +76,8 @@ Roles are processing-specific, not blanket labels. UK restricted transfer assess
 | OpenAI ChatGPT Sites | hosting/identity/service operation; processor for hosted data under Sites DPA, platform account uses separately assessed | Sites terms and DPA identified 29 Nov; obtain applicability/account evidence, region, subprocessors, logs/backups, erasure/restore, support escalation; UK safeguards identified but effectiveness review outstanding | conditional prototype, wider/paid HOLD |
 | Cloudflare via Sites | Workers/D1 infrastructure through hosting chain | verify actual subprocessor/service, region, retention and restore; do not substitute Sherlock direct contract | covered only to extent Sites chain confirmed; HOLD wider |
 | Stripe PhysioSidekick+ | payment processing/subscriptions; controller or processor according to function and contract | live catalog, portal verified; obtain applicable terms/DPA, privacy, transfer, retention/exit and PCI responsibilities; sandbox and webhook pending | paid HOLD |
-| Google consumer Gmail | voluntary support, rights communications | no verified business processor arrangement; obtain suitable business service/contract, security, retention and transfers or migrate | minimise prototype correspondence; wider/paid HOLD |
+| GitHub | source/version control, repository and administrator metadata; not an approved user-data store | owner confirms use; public repository, no real user records or secrets; verify applicable GitHub terms, access/MFA, private security evidence, transfer arrangements for admin metadata and recovery | source-only use; separate from hosting of user records |
+| Google consumer Gmail | owner-selected contact theconfidentphysio@gmail.com; voluntary support, rights communications | no verified business processor arrangement; obtain suitable business service/contract, security, retention and transfers or migrate | minimise prototype correspondence; wider/paid HOLD |
 | Europe PMC / EMBL-EBI | public literature query service, likely independent recipient for its own processing | confirm terms/privacy, query handling and direct fallback; no identity or private notes sent | limited public queries only |
 | NCBI/PubMed | public literature lookup, likely independent recipient | US processing possible; assess actual query data and roles, terms, minimise to public identifiers | limited public queries only |
 | External publishers/source sites | independent destinations when user follows link | user choice; no portfolio data; check links/license | no automatic private transfer |
@@ -118,7 +119,7 @@ Stripe: separate account, catalog and portal verified; no need for standalone pa
 | Gate | Owner / evidence required | Status 30 Nov |
 |---|---|---|
 | G01 separate governance pack and public policy inventory | owner / this pack and existing sources | drafted/adopted baseline |
-| G02 ICO/controller and trader disclosures | owner / registration confirmation, authorised full address, business eligibility | ICO submitted; open |
+| G02 ICO/controller and trader disclosures | owner / registration confirmation, deployment of confirmed trader address, business eligibility | address confirmed; ICO submitted; other evidence open |
 | G03 Sites supplier/transfer/deletion | owner / account-specific evidence and documented conclusion | open |
 | G04 business mailbox | owner / appropriate contract, MFA, retention and transfer evidence | open |
 | G05 DPIA/LIA/ROPA and retention approval | owner / completed evidence, consultation and residual risk decision | drafted; approval of residual risks open |
