@@ -1,6 +1,6 @@
 # PhysioSidekick — Version 1 to-do list
 
-Updated 29 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
+Updated 30 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
 
 ## Launch timing — owner decision, 30 November 2026
 
@@ -17,12 +17,22 @@ Updated 29 November 2026. Current independent completion status: [docs/COMPLETIO
 - [ ] Verify ICO confirmation and registration reference/status privately; verify live deployment of revised notices.
 - [ ] Close G03–G10 in governance pack with actual supplier, retention, complaints, security, content/device, sandbox and release evidence. Update public notices and verify deployed versions before wider/paid launch. No automatic go-live.
 
+## Developer audit pass — 30 November 2026
+
+- [x] Re-audit research, exact identifier handling, saving, library persistence and paper details against live Europe PMC/PubMed responses. Fixed `PMID 123` input handling and a local-preview `localhost`/`127.0.0.1` origin mismatch; added regression tests.
+- [x] Harden Worker security headers (framing, HSTS, COOP/CORP, cross-domain policy, permissions) with unit and packaged-output checks.
+- [x] Fix WCAG contrast, target-size, accessible-name and heading-order defects found by Lighthouse/axe. Re-audit 42 route/viewport combinations with zero axe violations and no 320px document overflow.
+- [x] Confirm 247 automated tests, syntax checks, production build and packaged-Worker deployment checks pass.
+- [x] Correct root repository README and stale font/billing statements in the app README.
+- [ ] Publish the audit-pass commits through the approved Sites deployment route; confirm the deployed source and headers. Deployment is not available in this session.
+- [ ] Complete physical iPhone/Safari/VoiceOver, manual WCAG 2.2 AA, independent content/clinical, anatomy licensing, Stripe sandbox, supplier/privacy and owner release gates.
+
 ## Saved checkpoint
 
 - GitHub repository: Scouseandy2-0/evidence-physio-pal; development branch: codex/physiosidekick-prototype; app source: sidekick/; draft PR #3. The original Lovable app remains separate.
 - Latest confirmed published application source: 2d027490761d4fc876e4d96db055bb2ede1bf4e9 (version 46, privacy-business); deployment confirmed succeeded on 29 November. Public link browsing was enabled by Andrew for a friend without ChatGPT; account records still require identity. The next reading-reliability candidate is not live until publication is confirmed.
 - Last confirmed published changes: protected invalid/malformed cache recovery, retained source warnings, local date defaults, pagination retries/Stop search, focus/reflow and dated backups. The review-date-link iPhone retest remains open.
-- Latest developer baseline: 193 automated tests passed; production build and targeted rendered workflow/layout checks passed. Actual iPhone/Mac/VoiceOver gates remain separate.
+- Latest developer baseline: 247 automated tests passed; syntax checks, production build and packaged-Worker deployment checks passed. Automated accessibility checks found no axe violations across 42 audited route/viewport checks; Lighthouse accessibility scored 100 on the main routes. Live exact-PMID/DOI search, save, library persistence and paper detail were exercised against Europe PMC/PubMed. Actual iPhone/Mac/VoiceOver, independent content review and full WCAG audit gates remain separate. Latest commits are not deployed.
 - Binary skeleton/muscle assets are included with source attribution/licences; checksum-verified pinned download scripts remain available for restoration. Generated bundles, dependency directories, credentials, local databases and user files are not source-control backups.
 - BioDigital integration enquiry sent with Andrew’s authorisation. Reply/quote/demo pending; no paid licence or purchase agreed.
 

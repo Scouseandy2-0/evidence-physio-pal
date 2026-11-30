@@ -5,7 +5,9 @@ Working name, pending trademark clearance. Owner: Andrew Lockhart. Started 27 No
 
 ## Current integrated review build
 
-Release 2026-11-28-owner-review provides **Review this version** on Overview and in the footer, joining the main workflows and one downloadable set of review notes. See [owner review readiness](docs/OWNER-REVIEW-READINESS.md), [single review guide](docs/PRIVATE-REVIEW-GUIDE.md), and [data/support facts](docs/DATA-AND-SUPPORT.md). Five student units and six FCP drafts have a developer source pass; independent approval and full anatomy remain open. 165 automated tests pass. Named current-model inventory: npm run audit:anatomy. Publication is confirmed separately.
+Release 2026-11-28-owner-review provides **Review this version** on Overview and in the footer, joining the main workflows and one downloadable set of review notes. See [owner review readiness](docs/OWNER-REVIEW-READINESS.md), [single review guide](docs/PRIVATE-REVIEW-GUIDE.md), and [data/support facts](docs/DATA-AND-SUPPORT.md). Five student units and six FCP drafts have a developer source pass; independent approval and full anatomy remain open.
+
+**Developer verification — 30 November 2026:** 247 automated tests pass; syntax checks, production build and packaged-Worker checks pass. Automated accessibility checks found no axe violations across the audited routes/viewports and Lighthouse accessibility scored 100 on the main routes; this is not a WCAG certification or a physical-device/VoiceOver pass. Live exact-PMID/DOI search, saving, library persistence and paper detail were exercised against Europe PMC/PubMed. The latest development commits are not deployed; live paid sales remain off. Named current-model inventory: `npm run audit:anatomy`.
 
 ## Fixed V1 scope
 
@@ -17,7 +19,7 @@ A connected career companion for physiotherapists and students: learning and ana
 
 ## This version
 
-- Responsive desktop and iPhone layouts with seven working navigation areas.
+- Responsive desktop and iPhone layouts with eight working navigation areas, including plan status.
 - Live keyword, exact-phrase, author, DOI and PMID search of Europe PMC's PubMed-indexed records, title/abstract scope, publication/date/access filters and cursor pagination.
 - Indexed abstracts, publication-type metadata, retraction warnings when supplied, PubMed records, DOI links and free-full-text links when indexed.
 - Saved papers, named collections, notes and citation/RIS exports.
@@ -72,12 +74,12 @@ The library stores publication metadata and indexed abstracts for personal proto
 
 ## Privacy and limitations
 
-- No patient database, clinical records, AI calls, paid subscriptions or analytics.
+- No patient database, clinical records, AI calls, live paid subscriptions or analytics. Billing code remains server-gated and disabled until sandbox verification and owner approval.
 - Account records are scoped by the platform-supplied user ID. The API ignores body owner IDs, validates input and rejects missing identity, mismatched write origins, oversized payloads and stale revisions.
 - Local browser storage holds account-specific pending recovery data and the retained original legacy copy. Clearing it can remove changes that have not yet reached the account server. Storage failures are shown.
 - Workspaces currently have a 2 MB server limit, up to 500 papers, 1000 appraisals, 1000 reflections and 20 saved searches. Invalid local edits remain exportable; they do not overwrite the server copy.
 - Imports are opt-in and combine records, rather than replacing the account. Different notes are combined, different appraisals and reflections become distinct entries with preserved source links, and conflicting collection names are retained in notes. Removed records may return during a merge. There is no automatic last-writer-wins overwrite.
-- External paper/resource links open other providers. Google Fonts is the only other external UI resource.
+- External paper/resource links open other providers. The app uses device fonts; it makes no external font request.
 - Teaching and reflection entries must contain no identifiable patient information.
 - Intended for private product testing, not patient-specific decision support.
 - Separate skeletal and muscle previews now use pinned BodyParts3D / OrganUI assets. Seven source-linked regional drafts are integrated; expert review and device verification remain outstanding.
@@ -194,7 +196,7 @@ See BETA-READINESS.md for launch gates, docs/beta-test-script.md for independent
 
 Backup files now validate envelope versions and supported record types, with a 4 MB file allowance and a separate 2 MB canonical workspace limit. This accommodates formatted JSON overhead without widening account storage. Explicit imports preserve current valid pending edits as well as remote/imported data. An invalid device edit can be exported, corrected and explicitly imported; a newer edit arriving during recovery still blocks a stale replacement. Unrelated backup imports do not acknowledge unimported legacy browser records. Unsupported/future content is rejected rather than silently discarded.
 
-The Worker adds CSP limiting executable code to this origin and network requests to existing app/Europe PMC paths, while permitting the existing Google Fonts styles/fonts. Object embedding and unused camera, microphone, location and payment capabilities are disabled. API status, private cache controls and account scoping are preserved. These are defensive controls, not a penetration-test certification.
+The Worker adds CSP limiting executable code to this origin and network requests to existing app/Europe PMC paths. It uses device fonts and makes no external font request. Object embedding, framing and unused camera, microphone, location, payment and related capabilities are disabled. API status, private cache controls and account scoping are preserved. These are defensive controls, not a penetration-test certification.
 
 ## Fixed completion scope and first supplied FCP pack
 

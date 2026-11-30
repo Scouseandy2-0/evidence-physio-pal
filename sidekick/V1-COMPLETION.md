@@ -67,3 +67,13 @@ The owner requested a coherent version to review rather than checks after each s
 ## Independent completion pass — 29 November 2026
 
 See docs/COMPLETION-STATUS.md for current developer work and evidence. Autosave rejection/recovery, individual record management, source-preserving exports, support/email drafting and packaged-Worker checks have been extended. Live research and independent RIS-parser checks passed. Twenty of 21 source URLs were reachable; PubMed help timed out. No independent clinical/anatomical approval, comprehensive-atlas delivery, physical-device gate, full supplier-erasure arrangement or Stripe sandbox pass is inferred. These remaining fixed-scope commitments have not been moved to a later product version.
+
+## Developer audit and accessibility pass — 30 November 2026
+
+Commits `191a849`, `77ca23b` and `52145fe` on `codex/physiosidekick-prototype`; not deployed. See docs/COMPLETION-STATUS.md for the full evidence record.
+
+- 247/247 automated tests passed, with syntax, production-build and packaged-Worker checks. Security headers were hardened (framing, HSTS, COOP/CORP, cross-domain policy and permissions) and regression-tested.
+- Automated accessibility checks now report zero axe violations across 42 route/viewport checks (320, 768 and 1280 px), including dialogs and learning sub-views, with no document-level horizontal overflow. Lighthouse accessibility scored 100 on Overview, Research, Learn, CPD, FCP and Plans. Contrast, target-size, accessible-name and heading-order defects were fixed. This is not a manual WCAG 2.2 AA certification, VoiceOver pass or physical-device result.
+- Live research flow passed: exact PMID `31316228` and DOI lookup, keyword search, save after account confirmation, library persistence and paper detail. NCBI backup behaviour and missing-abstract messaging were verified honestly when Europe PMC timed out.
+- Pasted `PMID 123`/`PMID: 123` identifiers are accepted, malformed identifier prefixes fail visibly, and a local-preview `localhost` origin mismatch was fixed with regression coverage.
+- V1 acceptance gaps remain unchanged: physical iPhone/Safari/VoiceOver, independent clinical/content review, comprehensive licensed anatomy, Stripe sandbox, supplier/privacy evidence, independent deployment decision and owner release approval. No V1 row is marked complete by this pass. Evidence and limitations: [docs/audit-2026-11-30.md](docs/audit-2026-11-30.md).

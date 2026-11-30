@@ -1,10 +1,23 @@
 # PhysioSidekick — current completion status
 
-Updated 29 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Release: `2026-11-29-completion-pass`.
+Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current development source: `2026-11-30-audit-pass` (not deployed). Last confirmed live preview: Sites version 46, `2026-11-29-completion-pass`.
 
 ## Governance update — 30 November 2026
 
-The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adopted as the working internal baseline under the owner's delegated instruction. Separate from Project Sherlock: ROPA, LIA, DPIA, supplier/transfer assessment, retention, security/recovery, rights, complaints, breaches, AI/content/accessibility and subscription gates. ICO trading-name amendment submitted; confirmation pending. Seller personal identity and non-VAT status confirmed; business address confirmed and policy source updated; deployment pending. Open supplier evidence, privacy-complaint exercises, physical devices, independent review, billing and final residual-risk/release approval remain open. No live activation, policy deployment, regulatory approval or new test pass claimed.
+The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adopted as the working internal baseline under the owner's delegated instruction. Separate from Project Sherlock: ROPA, LIA, DPIA, supplier/transfer assessment, retention, security/recovery, rights, complaints, breaches, AI/content/accessibility and subscription gates. ICO trading-name amendment submitted; confirmation pending. Seller personal identity and non-VAT status confirmed; business address confirmed and policy source updated; deployment pending. Open supplier evidence, privacy-complaint exercises, physical devices, independent review, billing and final residual-risk/release approval remain open. No live activation, policy deployment or regulatory approval is claimed.
+
+## Developer audit and verification — 30 November 2026
+
+Source commits `191a849`, `77ca23b` and `52145fe` on `codex/physiosidekick-prototype`. These commits are **not deployed**; live preview remains Sites version 46 (`2d027490761d4fc876e4d96db055bb2ede1bf4e9`).
+
+- **Automated verification:** 247/247 tests passed; `npm run check`, `npm run build` and `npm run verify:deployment` passed. Packaged-Worker checks covered 14 asset/auth routes plus closed billing (503) and unsupported-method rejection (405).
+- **Security headers:** added `frame-ancestors 'none'`, one-year HSTS, `X-Frame-Options: DENY`, COOP/CORP `same-origin`, `X-Permitted-Cross-Domain-Policies: none` and a wider Permissions-Policy. Regression tests and packaged-output assertions cover the new headers. This is defensive configuration, not a penetration test.
+- **Accessibility:** fixed insufficient contrast in sidebar labels, the active `PREVIEW` badge, `.badge.neutral` and the profile sub-label; enlarged the open-access checkbox and disclosure-summary targets; corrected learning-tab accessible names; added missing section headings where card groups skipped a level. Lighthouse accessibility scored 100 on Overview, Research, Learn, CPD, FCP and Plans. axe-core reported zero violations across 42 route/viewport checks at 320, 768 and 1280 px, including dialogs and learning sub-views, with no document-level horizontal overflow. Keyboard skip-link and Getting Started dialog focus were checked. This is not a full manual WCAG 2.2 AA audit, VoiceOver pass or physical-device result.
+- **Research:** exact `PMID 31316228` and `DOI 10.4103/jmu.jmu_109_18` lookups each returned the expected indexed record; a `rotator cuff exercise` keyword search returned 823 indexed results and eight records. Saving persisted after “Account saved”, the library showed the paper after navigation, and the paper page loaded its record links. When Europe PMC timed out, the NCBI backup was used and the UI honestly reported the missing abstract; the abstract loader returned “no indexed English abstract”. No console errors occurred and result/library/paper views had no axe violations.
+- **Local preview:** fixed a same-origin rejection that occurred when developers opened `localhost` because the preview server constructed requests with a `127.0.0.1` origin. The preview now preserves the browser-visible host; a regression test covers `localhost`, `127.0.0.1` and a custom port. This was a local-preview defect, not a deployed-Worker finding.
+- **Exact-identifier input:** accepts bare PMIDs, `PMID 123`, `PMID: 123`, labelled/bare DOIs and DOI URLs; malformed identifier prefixes now fail visibly instead of being searched as keywords. Regression tests cover accepted and rejected formats.
+
+Remaining external gates are unchanged: physical iPhone/Safari/VoiceOver, independent clinical/content review, licensed comprehensive anatomy, Stripe sandbox and activation approval, supplier/privacy evidence, independent Cloudflare deployment/auth migration, and explicit owner release approval. No paid-sales activation, deployment, customer invitation or regulatory approval occurred in this pass. Detailed evidence and limitations: [audit-2026-11-30.md](audit-2026-11-30.md).
 
 ## Completed independently
 
@@ -19,7 +32,7 @@ The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adop
 - RIS interoperability: four exported audited publications parsed with independent rispy 0.10.0, preserving title, ordered authors, PMID and DOI. This is not a Zotero/EndNote application-import claim. See ris-interop-2026-11-29.json.
 - Anatomy inventory regenerated: 242 skeletal entries (50 draft references, 192 absent) and 177 muscle groups (46 draft references, 131 absent); no independently reviewed records. This documents the gap rather than filling it with unverified material. See anatomy-selection-inventory-2026-11-29.json/csv.
 
-Verification: all 232 automated tests, syntax checks, production build and built-Worker deployment checks passed. Git whitespace checks passed. Publication is confirmed separately by Sites.
+At the 29 November release, all 232 automated tests, syntax checks, production build and built-Worker deployment checks passed. Git whitespace checks passed. Publication is confirmed separately by Sites.
 
 ## Developer browser observations
 

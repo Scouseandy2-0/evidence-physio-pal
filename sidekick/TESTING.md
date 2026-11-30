@@ -283,3 +283,11 @@ Andrew now reports that iPhone VoiceOver seems to work as intended. The reported
 ## Billing reliability — 29 November 2026
 
 214 tests pass after restoring locked dependencies and checksum-pinned model assets. Added account/key-mode checks, explicit flexible billing, duplicate-subscription guards across trial/retry states, and cancellation/webhook/UI continuity when new sales close. Syntax/build/diff checks pass. Real Stripe sandbox and physical-iPhone validation remain open. Evidence: docs/stripe-billing-2026-11-29.md.
+
+## Developer audit — 30 November 2026
+
+247 tests pass, along with syntax checks, production build and packaged-Worker deployment checks. A fresh accessibility pass fixed sidebar/active-badge/result-badge contrast, open-access checkbox and disclosure target sizes, learning-tab accessible names and card-group heading order. Lighthouse accessibility scored 100 on Overview, Research, Learn, CPD, FCP and Plans; axe-core reported zero violations across 42 route/viewport checks at 320, 768 and 1280 px, with no document-level horizontal overflow. Keyboard skip-link and Getting Started dialog focus were checked. This is not a manual WCAG 2.2 AA, VoiceOver or physical-device sign-off.
+
+Live research verification: `PMID 31316228` and `DOI 10.4103/jmu.jmu_109_18` each returned the expected record; `rotator cuff exercise` returned 823 indexed results and eight records; saving reached “Account saved”, persisted in the library, and the paper detail loaded with no console errors or axe violations. When Europe PMC timed out, the app used the NCBI backup and correctly disclosed the missing abstract; the abstract loader returned “no indexed English abstract”. Pasted `PMID 123`/`PMID: 123` formats now work, malformed identifiers fail visibly, and the local preview preserves the browser-visible host for same-origin checks. Security headers were hardened with regression coverage.
+
+Latest commits are not deployed; live preview remains Sites version 46. Exact evidence, limitations and reproduction notes: [docs/audit-2026-11-30.md](docs/audit-2026-11-30.md).
