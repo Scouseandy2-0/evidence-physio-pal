@@ -2,6 +2,10 @@
 
 Updated 29 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Release: `2026-11-29-completion-pass`.
 
+## Governance update — 30 November 2026
+
+The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adopted as the working internal baseline under the owner's delegated instruction. Separate from Project Sherlock: ROPA, LIA, DPIA, supplier/transfer assessment, retention, security/recovery, rights, complaints, breaches, AI/content/accessibility and subscription gates. ICO trading-name amendment submitted; confirmation pending. Seller personal identity and non-VAT status confirmed; full authorised public address still required. Open supplier evidence, privacy-complaint exercises, physical devices, independent review, billing and final residual-risk/release approval remain open. No live activation, policy deployment, regulatory approval or new test pass claimed.
+
 ## Completed independently
 
 - Audited record creation/removal and autosaved text throughout research, saved papers, appraisals, teaching, revision and CPD. Queue refusal preserves accepted records. Autosaved text has separate recoverable same-visit drafts, visible status, retry, local text download and explicit discard; stale drafts cannot silently overwrite a newer field.
