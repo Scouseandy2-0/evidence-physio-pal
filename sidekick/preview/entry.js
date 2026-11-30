@@ -8,7 +8,6 @@ import { withSecurityHeaders } from '../worker/security.js';
 import { workspaceAPI } from '../worker/api.js';
 import { privacyAPI } from '../worker/privacy.js';
 import { membershipAPI, anatomyAccess, protectedAnatomyAssets } from '../worker/membership.js';
-import { billingAPI } from '../worker/billing.js';
 import { learningLibraryAPI } from '../worker/learning-library.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
@@ -37,7 +36,13 @@ async function app(request, env) {
   const url = new URL(request.url);
   if (['/api/privacy-requests', '/api/privacy-admin'].includes(url.pathname)) return privacyAPI(request, env);
   if (url.pathname.startsWith('/api/learning/')) return learningLibraryAPI(request, env);
-  if (url.pathname.startsWith('/api/billing/')) return billingAPI(request, env);
+  // The owner-only preview must never contact Stripe, even if billing
+  // credentials or readiness flags are accidentally added to this Worker.
+  if (url.pathname.startsWith('/api/billing/')) {
+    return new Response(JSON.stringify({error:'Billing is disabled in this private preview.'}), {
+      status:503, headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store, private'}
+    });
+  }
   if (url.pathname.startsWith('/api/membership')) return membershipAPI(request, env);
   if (protectedAnatomyAssets.has(url.pathname)) {
     const denied = await anatomyAccess(request, env);
@@ -67,7 +72,15 @@ export default {
     if (publicAssets.has(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
       return withSecurityHeaders(await app(request, env));
     }
-    const response = await handlePreviewRequest(request, env, ctx, app);
-    return withSecurityHeaders(response);
+    // Force membership readiness off independently of dashboard configuration.
+    const previewEnv = Object.create(env);
+    Object.defineProperties(previewEnv, {
+      PLUS_BILLING_ENABLED: {value:'false', enumerable:true},
+      PLUS_MERCHANT_READY: {value:'false', enumerable:true},
+      STRIPE_MODE: {value:'', enumerable:true}
+    });
+    const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, app));
+    response.headers.set('referrer-policy', 'no-referrer');
+    return response;
   }
 };
