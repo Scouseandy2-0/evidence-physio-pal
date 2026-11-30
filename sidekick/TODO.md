@@ -274,3 +274,7 @@ Publication confirmed: version 45; deployment appgdep_6b0cb4abb978819192680938d2
 Current arrangements: docs/BUSINESS-AND-PRIVACY.md. Operational procedure: docs/PRIVACY-OPERATIONS.md. Release: 2026-11-29-privacy-business; publication is confirmed separately.
 
 Publication confirmed: version 46, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b succeeded. New privacy_requests table verified; current business/privacy arrangements in docs/BUSINESS-AND-PRIVACY.md.
+
+## V1 continuation — 30 November 2026
+
+See docs/v1-completion-2026-11-30.md for CPD review-date removal, direct due/future/undated views, reflection retraction warnings, new regression tests, focused helper checks and remaining build/device/anatomy/content gates. Source committed; full suite and deployment not verified. No fixed V1 acceptance criterion has been silently reduced.
