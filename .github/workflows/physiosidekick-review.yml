@@ -1,0 +1,36 @@
+name: PhysioSidekick review verification
+on:
+  push:
+    branches:
+      - review/opencode-2026-11-30
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Syntax checks
+        run: npm run check
+      - name: Preview authentication tests
+        run: node --test tests/preview-auth.test.js
+      - name: Full test suite
+        run: npm test
+      - name: Existing Sites build
+        run: npm run build
+      - name: Independent Worker build
+        run: npm run build:preview
+      - name: Packaged Sites Worker verification
+        run: npm run verify:deployment
