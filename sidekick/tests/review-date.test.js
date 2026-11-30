@@ -2,12 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseHTML} from 'linkedom';
-import {assignReviewDate,localDay} from '../web/portfolio.js';
+import {assignReviewDate,clearReviewDate,localDay} from '../web/portfolio.js';
 import {emptyWorkspace} from '../web/workspace-data.js';
 test('assigning a review date changes only the selected reflection and rejects invalid or earlier dates',()=>{
  const records=[{id:'a',date:'2026-11-27',title:'Keep title',minutes:15,learning:'Keep learning',outcome:'Keep outcome'},{id:'b',date:'2026-11-26',followUpDate:'2026-12-01'}],before=JSON.stringify(records);
  const next=assignReviewDate(records,'a','2026-11-28');assert.equal(JSON.stringify(records),before);assert.deepEqual(next[0],{...records[0],followUpDate:'2026-11-28'});assert.equal(next[1],records[1]);
  for(const [id,date]of [['absent','2026-11-28'],['a','2026-02-30'],['a',''],['a','2026-11-26']])assert.throws(()=>assignReviewDate(records,id,date));
+});
+test('removing a review date preserves the reflection, its learning time and outcome',()=>{
+ const records=[{id:'a',date:'2026-11-27',title:'Keep title',minutes:15,learning:'Keep learning',outcome:'Keep outcome',followUpDate:'2026-12-01'},{id:'b',date:'2026-11-26',followUpDate:'2026-12-01'}],before=JSON.stringify(records);
+ const next=clearReviewDate(records,'a');assert.equal(JSON.stringify(records),before);assert.deepEqual(next[0],{...records[0],followUpDate:''});assert.equal(next[1],records[1]);assert.throws(()=>clearReviewDate(records,'absent'),/saved reflection/);
 });
 test('an undated reflection hidden by due filters can be assigned a future date, saved and made visible',async()=>{
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8')),keys=['window','document','location','localStorage','fetch','requestAnimationFrame'],prior=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
@@ -25,5 +29,12 @@ test('an undated reflection hidden by due filters can be assigned a future date,
   assert.equal(dialog.open,false);assert.equal(document.querySelector('#portfolio-review option[selected]').value,'upcoming');assert.match(document.querySelector('[data-reflection="a"]').textContent,/Hidden undated learning/);assert.match(document.querySelector('[data-reflection="a"]').textContent,new RegExp(tomorrow));
   await new Promise(r=>setTimeout(r,700));assert.equal(remote.reflections[0].followUpDate,tomorrow);assert.equal(remote.reflections[0].date,today);assert.equal(remote.reflections[0].minutes,15);assert.equal(remote.reflections[0].outcome,'Keep outcome');assert.equal(document.querySelector('#sync-status').textContent,'Account saved');
   document.querySelector('[data-set-review-date="a"]').click();document.querySelector('#review-date-value').value=today;document.querySelector('#review-date-form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));assert.equal(document.querySelector('#portfolio-review option[selected]').value,'due');await new Promise(r=>setTimeout(r,700));assert.equal(remote.reflections[0].followUpDate,today);
+  document.querySelector('#show-future-reviews').click();assert.equal(document.querySelectorAll('[data-reflection]').length,0);
+  document.querySelector('#show-due-reviews').click();assert.equal(document.querySelectorAll('[data-reflection]').length,1);
+  document.querySelector('[data-set-review-date="a"]').click();assert.equal(document.querySelector('#clear-review-date').disabled,false);document.querySelector('#clear-review-date').click();
+  assert.equal(dialog.open,false);assert.equal(document.querySelector('#portfolio-review option[selected]').value,'undated');
+  await new Promise(r=>setTimeout(r,700));assert.equal(remote.reflections[0].followUpDate,'');assert.equal(remote.reflections[0].minutes,15);assert.equal(remote.reflections[0].outcome,'Keep outcome');assert.equal(document.querySelector('#sync-status').textContent,'Account saved');
+  document.querySelector('#show-undated-reviews').click();assert.equal(document.querySelectorAll('[data-reflection]').length,1);
+  document.querySelector('[data-set-review-date="a"]').click();assert.equal(document.querySelector('#clear-review-date').disabled,true);document.querySelector('#cancel-review-date').click();
  }finally{for(const k of keys){if(prior[k]===undefined)delete globalThis[k];else globalThis[k]=prior[k];}}
 });
