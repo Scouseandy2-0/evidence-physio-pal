@@ -50,7 +50,7 @@ test('preview sessions are signed, expire and reject tampering', async () => {
   const token = await createSession(env.PREVIEW_SESSION_SECRET, now);
   assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, token, now + 1000), true);
   assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, token, now + 12 * 60 * 60 * 1000), false);
-  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, `${token.slice(0, -1)}x`, now + 1000), false);
+  assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, `${token.slice(0, token.indexOf('.') + 1)}${token[token.indexOf('.') + 1] === 'A' ? 'B' : 'A'}${token.slice(token.indexOf('.') + 2)}`, now + 1000), false);
   assert.equal(await verifySession('short', token, now + 1000), false);
   assert.equal(await verifySession(env.PREVIEW_SESSION_SECRET, null, now + 1000), false);
 });
@@ -67,6 +67,9 @@ test('preview next URLs stay on the same origin and avoid the gate routes', () =
   assert.equal(safeNext('/api/workspace?x=1', origin), '/api/workspace?x=1');
   assert.equal(safeNext('https://evil.example/', origin), '/');
   assert.equal(safeNext('//evil.example/', origin), '/');
+  assert.equal(safeNext('/a/..//evil.example/', origin), '/');
+  assert.equal(safeNext(`${origin}//evil.example/`, origin), '/');
+  assert.equal(safeNext('/a/../#research', origin), '/#research');
   assert.equal(safeNext('/\\evil.example/', origin), '/');
   assert.equal(safeNext('/__preview/logout', origin), '/');
   assert.equal(safeNext(null, origin), '/');
@@ -153,6 +156,7 @@ test('an authenticated request injects only the fixed preview identity and prese
   });
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.equal(response.headers.get('vary'), 'Cookie');
+  assert.equal(response.headers.get('cache-control'), 'no-store, private');
 });
 
 test('a tampered or expired session is rejected', async () => {
@@ -169,4 +173,14 @@ test('logout clears the session and returns to the sign-in page', async () => {
   assert.equal(response.status, 303);
   assert.equal(response.headers.get('location'), '/__preview/login');
   assert.match(response.headers.get('set-cookie'), /Max-Age=0/);
+});
+
+test('authenticated preview responses preserve existing Vary dimensions and cannot be cached', async () => {
+  const token = await validToken();
+  const request = new Request(`${origin}/api/workspace`, { headers: { cookie: cookie(token) } });
+  const response = await handlePreviewRequest(request, env, {}, async () => new Response('private', {
+    headers: { vary: 'Accept-Encoding', 'cache-control': 'public, max-age=3600' }
+  }));
+  assert.equal(response.headers.get('vary'), 'Accept-Encoding, Cookie');
+  assert.equal(response.headers.get('cache-control'), 'no-store, private');
 });
