@@ -2,6 +2,13 @@
 
 Updated 29 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
 
+## Launch timing — owner decision, 30 November 2026
+
+- Commercial/public launch: May 2027 at the earliest; exact date to be agreed. No deadline-driven reduction of the fixed V1 scope.
+- December–February: complete core workflows, resolve comprehensive commercially licensed atlas and independent content/device checks. March audit and April remediation/beta are proposed planning windows, dependent on completion.
+- Complete the independent Astra audit, remediate critical/high-risk findings, verify recovery/portability, privacy/supplier and Stripe sandbox gates, and obtain explicit owner release approval before charging or wider launch.
+- Maintain the current prototype restrictions and paid-sales hold. Review readiness before any change; postpone beyond May if necessary. No new external commitments implied.
+
 ## Governance checkpoint — 30 November 2026
 
 - [x] Standalone [PhysioSidekick governance pack](docs/GOVERNANCE-PACK.md) drafted and committed; keep separate from Project Sherlock.
