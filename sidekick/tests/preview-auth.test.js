@@ -11,6 +11,7 @@ import {
 } from '../preview/auth.js';
 
 const env = {
+  PREVIEW_LOGIN_LIMITER: { limit: async () => ({ success: true }) },
   PREVIEW_PASSWORD: 'correct horse battery staple',
   PREVIEW_SESSION_SECRET: 'preview-session-secret-that-is-long-enough-123',
   PREVIEW_OWNER_ID: 'preview-owner',
@@ -183,4 +184,51 @@ test('authenticated preview responses preserve existing Vary dimensions and cann
   }));
   assert.equal(response.headers.get('vary'), 'Accept-Encoding, Cookie');
   assert.equal(response.headers.get('cache-control'), 'no-store, private');
+});
+
+test('preview login limiter denies attempts before password validation and fails closed', async () => {
+  const keys = [];
+  const limited = { ...env, PREVIEW_LOGIN_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  const response = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD, '/', { 'CF-Connecting-IP': '192.0.2.10' }), limited, {}, fakeApp);
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get('retry-after'), '60');
+  assert.equal(response.headers.get('set-cookie'), null);
+  assert.match(keys[0], /^physiosidekick-preview-login:[A-Za-z0-9_-]{43}$/);
+  assert.doesNotMatch(keys[0], /192\.0\.2\.10/);
+  for (const limiter of [undefined, {limit: async () => {throw new Error('unavailable');}}, {limit: async () => ({})}]) {
+    const result = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD), {...env, PREVIEW_LOGIN_LIMITER: limiter}, {}, fakeApp);
+    assert.equal(result.status, 503);
+    assert.equal(result.headers.get('set-cookie'), null);
+  }
+});
+
+test('preview login uses stable per-address buckets, not forwarded user input', async () => {
+  const keys = [];
+  const limited = {...env, PREVIEW_LOGIN_LIMITER: {limit: async ({key}) => { keys.push(key); return {success:true}; }}};
+  for (const [ip, spoof] of [['192.0.2.10','one'],['192.0.2.10','two'],['192.0.2.11','one']]) {
+    const r = await handlePreviewRequest(loginRequest('wrong', '/', {'CF-Connecting-IP':ip,'X-Forwarded-For':spoof}), limited, {}, fakeApp);
+    assert.equal(r.status,401);
+  }
+  assert.equal(keys[0],keys[1]);
+  assert.notEqual(keys[0],keys[2]);
+});
+
+test('cross-origin login forms are rejected without consuming the owner login budget', async () => {
+  let calls = 0;
+  const limited = {...env, PREVIEW_LOGIN_LIMITER: {limit: async () => {calls++;return {success:true};}}};
+  for (const headers of [{origin:'https://other.example'},{'sec-fetch-site':'cross-site'},{'sec-fetch-site':'same-site'}]) {
+    const r = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD,'/',headers),limited,{},fakeApp);
+    assert.equal(r.status,403);
+    assert.equal(r.headers.get('set-cookie'),null);
+  }
+  assert.equal(calls,0);
+  assert.equal((await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD,'/',{origin,'sec-fetch-site':'same-origin'}),limited,{},fakeApp)).status,303);
+});
+
+test('oversized login bodies are rejected even without Content-Length', async () => {
+  const r = await handlePreviewRequest(loginRequest('x'.repeat(5000)),env,{},fakeApp);
+  assert.equal(r.status,400);
+  assert.equal(r.headers.get('set-cookie'),null);
+  const declared = await handlePreviewRequest(loginRequest('x','/',{'content-length':'99999'}),env,{},fakeApp);
+  assert.equal(declared.status,400);
 });
