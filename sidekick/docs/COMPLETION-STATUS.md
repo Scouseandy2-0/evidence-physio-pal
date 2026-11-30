@@ -54,3 +54,7 @@ Sites version 45 succeeded on 29 November 2026 at 23:26 UTC. Source: b4b5e395d53
 ## Publication confirmation
 
 Sites version 46 succeeded on 29 November 2026 at 23:43 UTC, source 2d027490761d4fc876e4d96db055bb2ede1bf4e9, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b, runtime revision 6. Production database overview confirms privacy_requests alongside the existing three tables. Public notices returned 200 and anonymous privacy request/admin endpoints returned 401. No production request or personal-data row was created/read/deleted for testing. Paid sales remain off.
+
+## V1 continuation — 30 November 2026
+
+See v1-completion-2026-11-30.md for CPD review-date removal, direct due/future/undated views, reflection retraction warnings, new regression tests, focused helper checks and remaining build/device/anatomy/content gates. Source committed; full suite and deployment not verified. No fixed V1 acceptance criterion has been silently reduced.
