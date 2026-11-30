@@ -11,11 +11,11 @@ ICO trading-name amendment submitted 30 November 2026; confirmation and controll
 ## 2. Controlled document register
 | ID | Policy/assessment | Source/status |
 |---|---|---|
-| PSK-POL-01 | Privacy notice | ../web/privacy.html, v2026-11-29.1; published prototype; revise for paid launch and confirmed suppliers |
+| PSK-POL-01 | Privacy notice | ../web/privacy.html, v2026-11-29.1 published prototype; v2026-11-30.1 complaint wording committed, deployment pending; revise for paid launch and confirmed suppliers |
 | PSK-POL-02 | Device storage/cookies | ../web/storage.html; published; verify platform cookies |
 | PSK-POL-03 | Terms | ../web/terms.html; free prototype only |
 | PSK-POL-04 | Refund/cancellation | ../web/cancellation.html; planned policy, paid off |
-| PSK-POL-05 | Support/complaints | ../web/support.html and section 9; update public wording before wider release |
+| PSK-POL-05 | Support/complaints | ../web/support.html and section 9; complaint wording committed 30 Nov, deployment pending |
 | PSK-GOV-02 | ROPA & lawful basis | sections 3–4 |
 | PSK-GOV-03 | DPIA screening and full precautionary assessment | section 5 |
 | PSK-GOV-04 | Supplier/transfer assessment | section 6, PRIVACY-SUPPLIER-QUESTIONS.md |
@@ -104,7 +104,7 @@ Continuity: on provider outage disable affected write/checkout routes safely, pr
 
 ## 9. Rights, complaints and breaches
 Operate PRIVACY-OPERATIONS.md; check mailbox and owner request inbox every working day during operation, including deadline cover. Rights: log receipt immediately, proportionate identity verification, search relevant sources reasonably, deliver secure verified response normally within one calendar month; apply current lawful extensions/pauses only with recorded justification and timely notice. Do not conflate account clearing and full erasure or cancellation. Review third-party information and exemptions individually. Escalate missed deadlines/supplier nonresponse. No automatic email claim.
-Data protection complaints (DUAA duty effective 19 June 2026): accessible email route and written alternative as appropriate; accept plain-language complaints and authorised representatives, log immediately, target acknowledgement within five UK working days, statutory maximum 30 days starting day after receipt. Begin proportionate investigation without waiting for acknowledgement, keep complainant informed, communicate outcome and reasons without undue delay, explain ICO route and corrective actions. If also a rights request, track separate legal clock; no forced form or mandatory sign-in. Use private log: reference, receipt, acknowledgement deadline/date, issue, investigation/actions, updates, outcome/date, ICO route, review/delete date. Proposed public wording: “If you are unhappy with our use of your personal information, email our support address. You do not need to use legal terms or sign in. We acknowledge data protection complaints within 30 days, aim to do so within five working days, investigate and tell you the outcome without undue delay. You can complain to the ICO.” Keep public privacy/support notices aligned.
+Data protection complaints (DUAA duty effective 19 June 2026): accessible email route and written alternative as appropriate; accept plain-language complaints and authorised representatives, log immediately, target acknowledgement within five UK working days, statutory maximum 30 days starting day after receipt. Begin proportionate investigation without waiting for acknowledgement, keep complainant informed, communicate outcome and reasons without undue delay, explain ICO route and corrective actions. If also a rights request, track separate legal clock; no forced form or mandatory sign-in. Use private log: reference, receipt, acknowledgement deadline/date, issue, investigation/actions, updates, outcome/date, ICO route, review/delete date. Public wording added to privacy generator, privacy and support source on 30 November (deployment not verified): “If you are unhappy with our use of your personal information, email our support address. You do not need to use legal terms or sign in. We acknowledge data protection complaints within 30 days, aim to do so within five working days, investigate and tell you the outcome without undue delay. You can complain to the ICO.” Keep public privacy/support notices aligned.
 Breach: contain, revoke compromised credentials, preserve minimum evidence, timestamp awareness, assess confidentiality/integrity/availability, affected data/people and harm, engage supplier; document every breach including non-reportable decision. Notify ICO without undue delay and within 72 hours of awareness where risk threshold met, explain delay if late; notify affected people without undue delay if high risk, unless valid exception. Do not wait for full investigation. Record incident ID, awareness, categories/counts, harms, containment, notifications, remediation, closure and lessons. ICO reporting route: https://ico.org.uk/for-organisations/report-a-breach/
 
 ## 10. Educational, AI, accessibility and intellectual property
@@ -122,7 +122,7 @@ Stripe: separate account, catalog and portal verified; no need for standalone pa
 | G03 Sites supplier/transfer/deletion | owner / account-specific evidence and documented conclusion | open |
 | G04 business mailbox | owner / appropriate contract, MFA, retention and transfer evidence | open |
 | G05 DPIA/LIA/ROPA and retention approval | owner / completed evidence, consultation and residual risk decision | drafted; approval of residual risks open |
-| G06 rights/complaints/breach | owner / publish aligned wording, fictional SAR/complaint/breach exercises and deadline log | procedures drafted; tests open |
+| G06 rights/complaints/breach | owner / publish aligned wording, fictional SAR/complaint/breach exercises and deadline log | procedures and public source wording committed; deployment and tests open |
 | G07 security and recovery | owner / two-account access, MFA, backup/restore, stale-tab deletion, private evidence | partial |
 | G08 content/AI/accessibility | owner + independent reviewer / source/licence, accuracy, anatomy, iPhone/VoiceOver and Mac evidence | open |
 | G09 Stripe and consumer rules | owner / sandbox, renewal/cancel/refund/receipts, final terms and tax review | paid HOLD |
