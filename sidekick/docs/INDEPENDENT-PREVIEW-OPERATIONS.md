@@ -1,0 +1,33 @@
+# Independent PhysioSidekick preview — operations and privacy addendum
+
+30 November 2026. Scope: private, single-owner Cloudflare Worker only. Read with GOVERNANCE-PACK.md and COMPLETION-STATUS.md. This is a developer-controlled operational record, not a commercial launch or supplier-contract approval. No identifiable patient data or external customers.
+
+## Known environment
+- Local project: Documents/physiosidekick app, application root sidekick/.
+- Review branch: review/opencode-2026-11-30. Historical repository name evidence-physio-pal; do not modify or deploy the legacy application.
+- Dedicated Worker: physiosidekick-preview; dedicated D1: physiosidekick-preview-db. The fixed preview identity is preview-owner; no real account migration.
+- Last owner-confirmed deployed version before this hardening: 9f81a31c-a3e7-4107-87b7-a3d307d5527e. This is a rollback reference, not proof of current traffic.
+- Public hostname: https://physiosidekick-preview.theconfidentphysio.workers.dev/ . No public commercial route.
+- Keep PREVIEW_PASSWORD and PREVIEW_SESSION_SECRET in Cloudflare secrets; never copy values into repository, logs, chat, test commands or evidence screenshots. Do not create Stripe secrets here.
+
+## Updated safeguards in review source (deployment and live verification pending)
+- Approximate Cloudflare location-scoped rate limit: five password form attempts per minute per Cloudflare-provided connecting IP; namespace prefix and SHA-256 digest for the limiter key (the digest is pseudonymous, not anonymous; the prefix is not a secret salt). Missing IP addresses share a bucket. No use of forwarded user-supplied IP headers. Limiter absent/unavailable denies sign-in; 429/503 includes Retry-After. Do not describe this as a strict global brute-force barrier. Distributed attacks, IP churn, shared-IP false positives and provider limits remain possible. Check namespace uniqueness and actual binding before wider use. Keep a strong randomly generated password.
+- Origin/Fetch Metadata checks reject cross-origin form submissions when indicated; byte-limited streaming form parsing rejects oversized or invalid input before password comparison.
+- Explicitly disable version URLs in Wrangler. Confirm dashboard route settings and actual hostname exposure after deployment; config alone cannot establish provider enforcement or remove separately configured custom routes.
+- Hard deny every preview billing endpoint independently of accidental Stripe configuration; preview membership reports no billing readiness/manageability. Sites billing implementation remains unchanged.
+- Packaged independent Worker checks use fake credentials and storage; no real records. Public hosted check uses unauthenticated GETs only. Neither substitutes for authenticated device, real binding or independent security testing.
+- Existing signed-cookie scheme is still owner-only, 12-hour expiry. Logout clears that browser's cookie, not server-side revocation. A password change alone does not revoke existing signed sessions; rotate the separate signing secret if exposure is suspected, knowingly signing out all browsers. Do not log out or rotate the owner's credentials merely for routine testing.
+
+## Controlled preview deployment
+1. Check clean working tree, fetch and fast-forward review branch, verify source commit. Require green syntax, full suite, both builds, both packaged checks, and inspect npm audit. High/critical advisories stop deployment until assessed; moderate dev-tool findings are separately documented. Do not force-downgrade dependencies.
+2. Run `npx --yes wrangler@4.169.1 deploy --config wrangler.jsonc --name physiosidekick-preview` only from sidekick/. Check the exact preview name, D1 binding, assets, rate limiter and false billing flags. No migrations or database clearing are required for these changes. Preserve existing secrets.
+3. Record Git SHA, deployed version ID and time; run `node scripts/check-hosted-preview.mjs`. The public test checks root redirect, login form, API and asset denial even with spoofed identity headers, and public manifest. A failed or unreachable check is unresolved, not a pass.
+4. Owner: verify sign-in and existing fictional CPD record on a fresh session. No repeated wrong-password tests against the owner's live login. Confirm provider binding and test the limiter in an isolated test environment, then manual acceptance if appropriate. Verify Plans remains closed.
+5. If verification fails, stop deployment work. Use Cloudflare deployment history to identify the previously verified compatible version and roll back only the preview Worker, not the D1 database. A rollback can restore older security weaknesses; retain owner-only scope and record the reason. Never run a destructive migration or restore over live records without a separate reviewed backup and plan.
+
+## Governance delta and remaining evidence
+The earlier governance pack primarily describes ChatGPT Sites identity/hosting. The direct Cloudflare preview is an additional processing route, not merely a Sites subprocessor. Update the ROPA/DPIA/supplier register before any external trial: direct Cloudflare contracting entity and applicable DPA, actual Workers/D1 location and transfer mechanisms, account access/MFA, retention/log settings and access, backup/time-travel eligibility and restore/erasure testing, support escalation, rate limiter processing and retention, and eventual customer identity provider. Record verified evidence privately; do not infer direct-contract coverage from the Sites DPA or Project Sherlock. No claim of exact limiter data retention or complete backup deletion.
+Data flow for this preview: owner browser -> password gate and Cloudflare rate limiting -> fixed preview identity -> separate D1 workspace/membership/privacy tables. Research and exports follow existing product boundaries. No payments, no customer signups, no patient records. IP-based security processing is proportionate for this limited owner preview but needs documented necessity and alternatives before wider release. No production-grade authentication, independent content approval or final residual-risk sign-off is implied.
+
+## Deferred, not dropped
+Work-dependent tasks: independent production identity and migration design, Cloudflare account-level configuration/contract evidence, isolated Stripe sandbox integration. Manual accessibility and device acceptance deferred at owner's request until autonomous developer work is exhausted. Comprehensive licensed atlas and independent clinical/anatomical review require external evidence. No public launch before May 2027 or explicit release approval. Do not change the fixed V1 scope.
