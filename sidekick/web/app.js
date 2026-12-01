@@ -24,6 +24,7 @@ import { TrialWorkspaceSync } from './trial.js';
 import { validateWorkspace, emptyWorkspace, hasRecords, mergeWorkspaces } from './workspace-data.js';
 import { searchPapers, externalResearchLinks, doiURL, citation, toRIS, defaultFilters } from './research.js';
 import { resources, questions, teachingTopics } from './content.js';
+import { loadAccount, accountSignInURL, accountLogout } from './account.js';
 
 const icons = {
   home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -131,7 +132,7 @@ function schedulePlanExpiry(){clearTimeout(planExpiryTimer);updatePlanLabel();co
 function plans(){
  const m=membership(),plus=isPlus(),signed=!!sync?.account&&sync?.mode!=='trial';
  const rows=[['Research, abstracts & original links','Included','Included'],['Saved papers','10','Expanded workspace'],['Appraisals & CPD reflections','3 of each','Expanded workspace'],['Personal revision','1 set · 10 cards','Expanded workspace'],['Teaching plans','1 plan','Expanded workspace'],['Interactive anatomy','Preview','Included · coverage incomplete'],['Starter learning units','First unit','All current draft units'],['FCP learning packs','First sample pack','All current draft packs'],['Your saved records & exports','Always accessible','Always accessible'],['Text sizing & accessibility','All included','All included']];
- main.innerHTML=`${intro('YOUR LEARNING, CONNECTED','Meet PhysioSidekick+.','Find the evidence. Question it. Keep the learning connected.')}<section class="card plan-status"><span class="badge">${plus?'PhysioSidekick+':'PhysioSidekick Free'}</span><h2>${m.kind==='owner'?'Your builder access is included.':m.kind==='trial'&&plus?'Your 14-day + trial is active.':m.kind==='paid'&&plus?'Your + subscription is active.':'A useful workspace. Room to grow.'}</h2>${m.expiresAt&&plus?`<p>Current access ends ${esc(new Date(m.expiresAt).toLocaleString('en-GB'))}. Refresh plan status after a billing change.</p>`:''}<div class="button-row"><button class="button secondary" id="refresh-plan">Refresh plan status</button>${m.hasBillingAccount&&m.billingManageable?'<button class="button secondary" id="manage-subscription">Manage subscription</button>':''}</div></section><div class="plan-grid"><section class="card"><span class="eyebrow">PHYSIOSIDEKICK FREE</span><h2>Start a useful habit.</h2><p class="plan-price">£0</p><p>Find research and try the complete paper-to-reflection journey with a small personal workspace.</p><a class="button secondary" href="#research">Explore research</a></section><section class="card plus-card"><span class="eyebrow">PHYSIOSIDEKICK+</span><h2>Keep your learning together.</h2><p class="plan-price">£7.99 <span>/ month</span></p><p>Or £79 per year, billed annually. Access remains subject to storage and technical limits.</p><p>More papers, appraisals, reflections, revision and teaching plans, with interactive anatomy and the current learning library.</p>${!signed?'<a class="button" href="/signin-with-chatgpt?return_to=%2F%23plans" target="_top">Sign in to try + free</a><p class="subtle">The browser-only demo uses Free limits. A + trial belongs to your signed-in account.</p>':m.canStartTrial?'<button class="button" id="start-plus-trial">Start my 14-day + trial</button><p>No card needed. No automatic charge. One trial per account.</p>':m.trialUsed&&!plus?'<p>Your + trial has ended. Your existing records remain available.</p>':''}${m.billingEnabled&&m.kind!=='owner'&&m.kind!=='paid'?'<div class="button-row"><button class="button" data-checkout="monthly">Choose monthly · £7.99</button><button class="button secondary" data-checkout="annual">Choose annual · £79</button></div><p>Subscriptions renew until cancelled. Manage or cancel through Manage subscription.</p>':m.billingEnabled?'<p>Your current + access is shown above.</p>':'<p class="notice">Paid subscriptions are not open yet. These are the planned prices; no payment is being collected.</p>'}<p id="plan-action-status" role="status"></p></section></div><section class="card"><h2>Choose the space you need.</h2><div class="plan-table-wrap" tabindex="0" role="region" aria-label="Free and PhysioSidekick+ feature comparison"><table class="plan-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">PhysioSidekick+</th></tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(cell)}</td>`:`<th scope="row">${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section><section class="notice"><strong>Your learning stays yours.</strong> After + ends, you can still read, edit, remove and export existing saved records. Free limits apply when adding more. Anatomy remains an incomplete learning preview and supplied units/packs await independent review. This is educational software, not accredited training or patient-specific advice.</section>`;
+ main.innerHTML=`${intro('YOUR LEARNING, CONNECTED','Meet PhysioSidekick+.','Find the evidence. Question it. Keep the learning connected.')}<section class="card plan-status"><span class="badge">${plus?'PhysioSidekick+':'PhysioSidekick Free'}</span><h2>${m.kind==='owner'?'Your builder access is included.':m.kind==='trial'&&plus?'Your 14-day + trial is active.':m.kind==='paid'&&plus?'Your + subscription is active.':'A useful workspace. Room to grow.'}</h2>${m.expiresAt&&plus?`<p>Current access ends ${esc(new Date(m.expiresAt).toLocaleString('en-GB'))}. Refresh plan status after a billing change.</p>`:''}<div class="button-row"><button class="button secondary" id="refresh-plan">Refresh plan status</button>${m.hasBillingAccount&&m.billingManageable?'<button class="button secondary" id="manage-subscription">Manage subscription</button>':''}</div></section><div class="plan-grid"><section class="card"><span class="eyebrow">PHYSIOSIDEKICK FREE</span><h2>Start a useful habit.</h2><p class="plan-price">£0</p><p>Find research and try the complete paper-to-reflection journey with a small personal workspace.</p><a class="button secondary" href="#research">Explore research</a></section><section class="card plus-card"><span class="eyebrow">PHYSIOSIDEKICK+</span><h2>Keep your learning together.</h2><p class="plan-price">£7.99 <span>/ month</span></p><p>Or £79 per year, billed annually. Access remains subject to storage and technical limits.</p><p>More papers, appraisals, reflections, revision and teaching plans, with interactive anatomy and the current learning library.</p>${!signed?'<a class="button" href="'+accountSignInURL('/#plans')+'" target="_top">Sign in to try + free</a><p class="subtle">The browser-only demo uses Free limits. A + trial belongs to your signed-in account.</p>':m.canStartTrial?'<button class="button" id="start-plus-trial">Start my 14-day + trial</button><p>No card needed. No automatic charge. One trial per account.</p>':m.trialUsed&&!plus?'<p>Your + trial has ended. Your existing records remain available.</p>':''}${m.billingEnabled&&m.kind!=='owner'&&m.kind!=='paid'?'<div class="button-row"><button class="button" data-checkout="monthly">Choose monthly · £7.99</button><button class="button secondary" data-checkout="annual">Choose annual · £79</button></div><p>Subscriptions renew until cancelled. Manage or cancel through Manage subscription.</p>':m.billingEnabled?'<p>Your current + access is shown above.</p>':'<p class="notice">Paid subscriptions are not open yet. These are the planned prices; no payment is being collected.</p>'}<p id="plan-action-status" role="status"></p></section></div><section class="card"><h2>Choose the space you need.</h2><div class="plan-table-wrap" tabindex="0" role="region" aria-label="Free and PhysioSidekick+ feature comparison"><table class="plan-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">PhysioSidekick+</th></tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(cell)}</td>`:`<th scope="row">${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section><section class="notice"><strong>Your learning stays yours.</strong> After + ends, you can still read, edit, remove and export existing saved records. Free limits apply when adding more. Anatomy remains an incomplete learning preview and supplied units/packs await independent review. This is educational software, not accredited training or patient-specific advice.</section>`;
  document.querySelector('#refresh-plan').onclick=refreshMembership;
  const action=async(path,body)=>{const status=document.querySelector('#plan-action-status');if(!signed){status.textContent='Sign in before managing a subscription.';return;}const buttons=[...main.querySelectorAll('#start-plus-trial,[data-checkout],#manage-subscription')];buttons.forEach(b=>b.disabled=true);status.textContent='Checking your account…';try{const response=await fetch(path,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})}),data=await response.json();if(!response.ok)throw Error(data.error||'Please retry shortly.');if(data.url){const target=new URL(data.url);if(target.protocol!=='https:'||!['checkout.stripe.com','billing.stripe.com'].includes(target.hostname))throw Error('Unexpected billing destination.');window.location.assign(target.href);}else{sync.membership=data;schedulePlanExpiry();if(sync.pending&&sync.status!=='conflict')void sync.flush();plans();toast('Your 14-day PhysioSidekick+ trial has started. No payment was taken.');}}catch(error){if(status.isConnected)status.textContent=error.message;}finally{buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}};
  document.querySelector('#start-plus-trial')?.addEventListener('click',()=>action('/api/membership/trial'));
@@ -1050,7 +1051,7 @@ function downloadWorkspaceBackup(recovery = false) {
 const privacyRequestLabels={access:'Access my personal data',correction:'Correct my personal data',erasure:'Request erasure / close my app workspace',restriction:'Restrict use of my personal data',objection:'Object to use of my personal data',portability:'Request a portable copy'};
 async function privacyRequests(admin=false){
  const signed=!!sync?.account&&sync.mode!=='trial';
- openDialog(`<h2 id="dialog-title">${admin?'Owner privacy inbox':'Privacy requests'}</h2><p>${admin?'Requests are verified through platform sign-in. This inbox does not send email or erase learning records. Respond through the support mailbox; close a case only after completing and recording the response.':'You can request access, correction, erasure, restriction, portability or object to data use. This records your account reference, sign-in email, selected request type and date. No portfolio text or identity documents are requested. Submission does not itself erase records or cancel billing.'}</p><p><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a> · <a href="mailto:theconfidentphysio@gmail.com?subject=PhysioSidekick%20privacy%20request">Email a privacy request instead</a></p>${!signed?'<p>Sign in for an account-verified request. Email is available without signing in.</p><a class="button" href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in</a>':admin?'<button class="button secondary" id="purge-privacy">Review deleting expired closed requests</button>':`<form id="privacy-request-form"><div class="field"><label for="privacy-kind">Request type</label><select id="privacy-kind" required><option value="">Choose a request</option>${Object.entries(privacyRequestLabels).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><button class="button" type="submit">Submit verified request</button></form><p>For an immediate copy, use Export workspace backup in Your data & privacy. For removal of active learning content, use its confirmed Clear saved learning records control. Those actions do not erase supplier backups or account/eligibility records.</p>`}<p id="privacy-request-status" role="status"></p><div id="privacy-request-list"></div>${!admin&&membership().kind==='owner'?'<button class="text-button" id="privacy-owner-inbox">Open owner privacy inbox</button>':''}`);
+ openDialog(`<h2 id="dialog-title">${admin?'Owner privacy inbox':'Privacy requests'}</h2><p>${admin?'Requests are verified through platform sign-in. This inbox does not send email or erase learning records. Respond through the support mailbox; close a case only after completing and recording the response.':'You can request access, correction, erasure, restriction, portability or object to data use. This records your account reference, sign-in email, selected request type and date. No portfolio text or identity documents are requested. Submission does not itself erase records or cancel billing.'}</p><p><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a> · <a href="mailto:theconfidentphysio@gmail.com?subject=PhysioSidekick%20privacy%20request">Email a privacy request instead</a></p>${!signed?'<p>Sign in for an account-verified request. Email is available without signing in.</p><a class="button" href="'+accountSignInURL('/')+'" target="_top">Sign in</a>':admin?'<button class="button secondary" id="purge-privacy">Review deleting expired closed requests</button>':`<form id="privacy-request-form"><div class="field"><label for="privacy-kind">Request type</label><select id="privacy-kind" required><option value="">Choose a request</option>${Object.entries(privacyRequestLabels).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><button class="button" type="submit">Submit verified request</button></form><p>For an immediate copy, use Export workspace backup in Your data & privacy. For removal of active learning content, use its confirmed Clear saved learning records control. Those actions do not erase supplier backups or account/eligibility records.</p>`}<p id="privacy-request-status" role="status"></p><div id="privacy-request-list"></div>${!admin&&membership().kind==='owner'?'<button class="text-button" id="privacy-owner-inbox">Open owner privacy inbox</button>':''}`);
  const status=document.querySelector('#privacy-request-status'),list=document.querySelector('#privacy-request-list');
  const endpoint=admin?'/api/privacy-admin':'/api/privacy-requests';
  const call=async(method='GET',body)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch(endpoint,{method,signal:controller.signal,credentials:'same-origin',...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok)throw Error(data.error||'The request could not be confirmed. Email support instead.');return data;}catch(error){if(error.name==='AbortError')throw Error('The request took too long to confirm. Keep any reference and email support instead.');throw error;}finally{clearTimeout(timer);}};
@@ -1154,13 +1155,13 @@ function syncStatus(state) {
   document.querySelector('#sync-status').textContent = state.mode === 'trial' ? ({saved:'Trial saved in this tab',pending:'Trial changes pending',saving:'Saving trial…',loading:'Loading trial…',offline:'Trial save interrupted',unavailable:'Trial storage unavailable'}[state.status] || labels[state.status]) : state.signInRequired ? 'Choose how to save' : labels[state.status] || state.status;
   const banner = document.querySelector('#sync-banner');
   let html = '';
-  if (state.status === 'unavailable') html = `<div class="notice ${state.signInRequired ? '' : 'error'}">${state.signInRequired ? 'Browse freely. Sign in to save across devices, or start a trial in this tab.' : esc(state.error) + ' No account records are shown until your identity is confirmed.'} ${state.signInRequired ? '<button class="button secondary" id="start-trial">Try without an account</button><p>Trial work stays in this browser tab. Export a backup before closing it; it does not sync or upload to an account.</p>' : ''} <a href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in</a> <button class="text-button" id="retry-account">Retry connection</button></div>`;
+  if (state.status === 'unavailable') html = `<div class="notice ${state.signInRequired ? '' : 'error'}">${state.signInRequired ? 'Browse freely. Sign in to save across devices, or start a trial in this tab.' : esc(state.error) + ' No account records are shown until your identity is confirmed.'} ${state.signInRequired ? '<button class="button secondary" id="start-trial">Try without an account</button><p>Trial work stays in this browser tab. Export a backup before closing it; it does not sync or upload to an account.</p>' : ''} <a href="${accountSignInURL('/')}" target="_top">Sign in</a> <button class="text-button" id="retry-account">Retry connection</button></div>`;
   else if (state.status === 'conflict') html = `<div class="notice error">${esc(state.error)} <button class="text-button" id="review-conflict">Review recovery options</button></div>`;
   else if (['offline', 'error'].includes(state.status)) html = `<div class="notice error">${esc(state.error)} ${state.invalidPending ? '<button class="text-button" id="review-invalid-copy">Review recovery options</button>' : '<button class="text-button" id="retry-account">Retry saving</button>'}</div>`;
   else if (state.needsImport) html = '<div class="notice">You have records saved by an earlier version in this browser. <button class="text-button" id="review-local-import">Review and import them</button></div>';
   if(state.signInRequired)html+='<p class="notice">Account saving uses your sign-in identity and learning records. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Read the privacy notice</a>. No card or payment is required to browse or start the no-card trial.</p>';
   if (state.cacheFailed) html += '<div class="notice error">This browser cannot retain a recovery copy. Export your workspace if account saving is interrupted.</div>';
-  if (state.mode === 'trial') html = '<div class="notice"><strong>Browser trial</strong> · Work is saved only in this tab, including across reloads. Closing the tab, clearing browser data or using another device can lose it. Export a workspace backup to keep it. No trial records are uploaded to an account. <a href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in for account saving</a>; use backup import if you later want to transfer your trial.</div>' + html;
+  if (state.mode === 'trial') html = '<div class="notice"><strong>Browser trial</strong> · Work is saved only in this tab, including across reloads. Closing the tab, clearing browser data or using another device can lose it. Export a workspace backup to keep it. No trial records are uploaded to an account. <a href="'+accountSignInURL('/')+'" target="_top">Sign in for account saving</a>; use backup import if you later want to transfer your trial.</div>' + html;
   banner.innerHTML = html;
   document.querySelector('#start-trial')?.addEventListener('click', startTrial);
   document.querySelector('#review-local-import')?.addEventListener('click', () => reviewImport(legacyWorkspace, true));
@@ -1189,11 +1190,168 @@ function conflictDialog() {
     };
   };
 }
-function accountDialog() {
+function syncDialog() {
   if (sync.mode === 'trial') { openDialog('<h2 id="dialog-title">Your browser trial</h2><p>Your work is saved in this tab’s session storage, not an account. It can survive a reload here, but closing the tab or clearing browser data can lose it. It does not sync to another device.</p><p>Export a backup before leaving. Signing in does not automatically upload or merge trial records; review and import your backup when signed in.</p><button class="button" id="trial-backups">Backups & trial privacy</button>'); document.querySelector('#trial-backups').onclick=privacy; return; }
   openDialog(`<h2 id="dialog-title">Account saving</h2><p><strong>${esc(document.querySelector('#sync-status').textContent)}</strong>${sync.updatedAt ? ` · last confirmed ${esc(new Date(sync.updatedAt).toLocaleString('en-GB'))}` : ''}</p><p>Changes save automatically after a short pause. Open PhysioSidekick with the same account on another device, then refresh its account copy.</p><div class="button-row"><button class="button" id="refresh-account" ${!sync.account || sync.inflight ? 'disabled' : ''}>${sync.pending ? 'Retry pending save' : 'Refresh from account'}</button><button class="button secondary" id="account-privacy">Backups & privacy</button></div>`);
   document.querySelector('#refresh-account').onclick = async () => { dialog.close(); if (sync.status === 'conflict') conflictDialog(); else if (sync.pending) await sync.flush(); else if (!hasOpenDraft()) await sync.refresh(); else toast('Save or cancel your draft, or restore the saved teaching duration before refreshing account records.'); };
   document.querySelector('#account-privacy').onclick = privacy;
+}
+async function accountRequest(path, body) {
+  const response = await fetch(path, {
+    method: body === undefined ? 'GET' : 'POST',
+    credentials: 'same-origin',
+    headers: { accept: 'application/json', ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'The account request could not be completed.');
+  return data;
+}
+function accountSessionExpiry(info) {
+  return info?.session?.expiresAt ? new Date(info.session.expiresAt).toLocaleString('en-GB') : 'Unknown';
+}
+async function accountDialog() {
+  let info;
+  try { info = await loadAccount(); } catch { info = { mode: 'single' }; }
+  if (info.mode !== 'multi') {
+    const preview = info.preview === true;
+    openDialog(`<h2 id="dialog-title">Account</h2><p>${preview ? 'This private preview uses the fixed owner identity.' : 'This deployment uses platform sign-in.'} Individual PhysioSidekick accounts are not enabled here.</p><p class="subtle">Workspace identity: ${esc(sync?.account?.id || 'not connected')}</p><div class="button-row"><button class="button secondary" id="account-sync">Account saving status</button>${preview ? '<a class="button secondary" href="/__preview/logout">Sign out of preview</a>' : ''}</div>`);
+    document.querySelector('#account-sync').onclick = syncDialog;
+    return;
+  }
+  if (!info.account) {
+    openDialog(`<h2 id="dialog-title">Sign in to your account</h2><p>Your account session has ended or you have not signed in. Use your invite-only preview account to continue.</p><a class="button" href="${accountSignInURL('/')}">Sign in</a>`);
+    return;
+  }
+  const account = info.account;
+  openDialog(`<h2 id="dialog-title">Your account</h2><p><strong>${esc(account.name)}</strong><br>${esc(account.email)} · ${account.role === 'owner' ? 'Preview owner' : 'Reviewer'}</p><p class="subtle">Session expires ${esc(accountSessionExpiry(info))}. Sessions last up to seven days; signing out revokes this session.</p><div class="button-row"><button class="button secondary" id="account-export">Export account data</button><button class="button secondary" id="account-password">Change password</button><button class="button secondary" id="account-sync">Account saving status</button></div><h3>Sign out</h3><p>Signing out revokes this browser session. The private preview gate stays signed in on this device.</p><button class="button secondary" id="account-signout">Sign out of this account</button><h3>Close your account</h3><p>Closing removes your workspace and account rows. Export first. This does not erase supplier backups or downloaded copies.</p><button class="danger-button" id="account-delete">Review closing my account</button>${account.role === 'owner' ? `<h3>Invite a reviewer</h3><p>Registration is invite-only. The code is shown once; share the link privately. Reviewer accounts cannot see your workspace or the owner inbox.</p><form id="invite-form"><div class="field"><label for="invite-email">Email (optional)</label><input id="invite-email" type="email" autocomplete="email" maxlength="254" placeholder="Restrict the invite to one email"></div><div class="field"><label for="invite-hours">Invite lifetime</label><select id="invite-hours"><option value="24">24 hours</option><option value="72" selected>3 days</option><option value="168">7 days</option></select></div><button class="button" type="submit">Create invite</button></form><p id="invite-status" role="status"></p><div id="invite-list"></div><div id="account-list"></div>` : ''}`);
+  document.querySelector('#account-sync').onclick = syncDialog;
+  document.querySelector('#account-export').onclick = async () => {
+    try {
+      const data = await accountRequest('/api/account/export');
+      download(`physiosidekick-account-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(data, null, 2), 'application/json');
+      toast('Account export downloaded.');
+    } catch (error) { toast(error.message); }
+  };
+  document.querySelector('#account-password').onclick = accountPasswordDialog;
+  document.querySelector('#account-signout').onclick = async () => {
+    const button = document.querySelector('#account-signout');
+    button.disabled = true;
+    try { await accountLogout(); location.assign('/__preview/account/login'); }
+    catch (error) { toast(error.message); button.disabled = false; }
+  };
+  document.querySelector('#account-delete').onclick = accountDeleteDialog;
+  if (account.role === 'owner') { accountInvites(); accountUsers(account.id); }
+}
+async function accountInvites() {
+  const form = document.querySelector('#invite-form');
+  const status = document.querySelector('#invite-status');
+  const list = document.querySelector('#invite-list');
+  if (!form || !status || !list) return;
+  const load = async () => {
+    try {
+      const data = await accountRequest('/api/account/invites');
+      if (!list.isConnected) return;
+      list.innerHTML = `<h4>Open invites</h4>${data.invites.length ? data.invites.map(invite => `<article class="teaching-summary"><p><strong>${esc(invite.email || 'Any email')}</strong><br>Expires ${esc(new Date(invite.expiresAt).toLocaleString('en-GB'))}</p><button class="text-button" data-revoke-invite="${esc(invite.id)}">Revoke invite</button></article>`).join('') : '<p>No open invites.</p>'}`;
+      list.querySelectorAll('[data-revoke-invite]').forEach(button => {
+        button.onclick = async () => {
+          button.disabled = true;
+          try { await accountRequest('/api/account/invites/revoke', { id: button.dataset.revokeInvite }); toast('Invite revoked.'); await load(); }
+          catch (error) { if (button.isConnected) { button.disabled = false; status.textContent = error.message; } }
+        };
+      });
+    } catch (error) { if (status.isConnected) status.textContent = error.message; }
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Creating invite…';
+    try {
+      const data = await accountRequest('/api/account/invites', { email: document.querySelector('#invite-email').value.trim(), expiresInHours: Number(document.querySelector('#invite-hours').value) });
+      const link = `${location.origin}${data.invite.registerPath}`;
+      status.innerHTML = `Invite created. Share this link privately:<br><input id="invite-link" readonly value="${esc(link)}"><button class="button secondary" id="copy-invite" type="button">Copy invite link</button>`;
+      document.querySelector('#copy-invite').onclick = async () => {
+        try { await navigator.clipboard.writeText(link); toast('Invite link copied.'); }
+        catch { const input = document.querySelector('#invite-link'); input?.select(); toast('Select the invite link and copy it.'); }
+      };
+      await load();
+    } catch (error) { if (status.isConnected) status.textContent = error.message; }
+    finally { if (button.isConnected) button.disabled = false; }
+  };
+  await load();
+}
+async function accountUsers(currentId) {
+  const list = document.querySelector('#account-list');
+  if (!list) return;
+  const load = async () => {
+    try {
+      const data = await accountRequest('/api/account/accounts');
+      if (!list.isConnected) return;
+      const others = data.accounts.filter(account => account.id !== currentId);
+      list.innerHTML = `<h4>Reviewer accounts</h4>${others.length ? others.map(account => `<article class="teaching-summary"><p><strong>${esc(account.name)}</strong><br>${esc(account.email)} · ${account.disabledAt ? 'Disabled' : 'Active'}</p><div class="button-row"><button class="text-button" data-toggle-account="${esc(account.id)}" data-disabled="${account.disabledAt ? 'true' : 'false'}">${account.disabledAt ? 'Enable reviewer' : 'Disable reviewer'}</button><button class="text-button" data-remove-account="${esc(account.id)}">Remove reviewer</button></div></article>`).join('') : '<p>No reviewer accounts yet. Create an invite above.</p>'}`;
+      list.querySelectorAll('[data-toggle-account]').forEach(button => {
+        button.onclick = async () => {
+          const currentlyDisabled = button.dataset.disabled === 'true';
+          button.disabled = true;
+          try {
+            await accountRequest('/api/account/admin/disable', { accountId: button.dataset.toggleAccount, disabled: !currentlyDisabled });
+            toast(currentlyDisabled ? 'Reviewer enabled.' : 'Reviewer disabled and signed out.');
+            await load();
+          } catch (error) { toast(error.message); if (button.isConnected) button.disabled = false; }
+        };
+      });
+      list.querySelectorAll('[data-remove-account]').forEach(button => {
+        button.onclick = () => accountRemoveDialog(button.dataset.removeAccount);
+      });
+    } catch (error) { if (list.isConnected) list.innerHTML = `<p>${esc(error.message)}</p>`; }
+  };
+  await load();
+}
+function accountRemoveDialog(accountId) {
+  openDialog(`<h2 id="dialog-title">Remove reviewer account?</h2><p>This permanently removes the reviewer's workspace, account, sessions and membership row. Ask them to export first. It cannot be undone.</p><div class="field"><label for="remove-confirm">Type DELETE to confirm</label><input id="remove-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="remove-account">Permanently remove account</button><p id="remove-status" role="status"></p>`);
+  document.querySelector('#remove-account').onclick = async () => {
+    const status = document.querySelector('#remove-status');
+    const confirm = document.querySelector('#remove-confirm').value;
+    if (confirm !== 'DELETE') { status.textContent = 'Type DELETE exactly to confirm.'; return; }
+    const button = document.querySelector('#remove-account');
+    button.disabled = true;
+    status.textContent = 'Removing account…';
+    try {
+      await accountRequest('/api/account/admin/delete', { accountId, confirm });
+      toast('Reviewer account removed.');
+      await accountDialog();
+    } catch (error) { if (status.isConnected) status.textContent = error.message; button.disabled = false; }
+  };
+}
+function accountPasswordDialog() {
+  openDialog(`<h2 id="dialog-title">Change password</h2><p>Use at least 12 characters. Changing the password signs out other sessions and rotates this one.</p><form id="password-form"><div class="field"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" required></div><div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div><div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div><button class="button" type="submit">Update password</button></form><p id="password-status" role="status"></p>`);
+  document.querySelector('#password-form').onsubmit = async event => {
+    event.preventDefault();
+    const status = document.querySelector('#password-status');
+    const currentPassword = document.querySelector('#current-password').value;
+    const newPassword = document.querySelector('#new-password').value;
+    if (newPassword !== document.querySelector('#confirm-password').value) { status.textContent = 'The new passwords did not match.'; return; }
+    const button = event.currentTarget.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Updating password…';
+    try { await accountRequest('/api/account/password', { currentPassword, newPassword }); toast('Password updated. Other sessions were signed out.'); await accountDialog(); }
+    catch (error) { if (status.isConnected) status.textContent = error.message; button.disabled = false; }
+  };
+}
+function accountDeleteDialog() {
+  openDialog(`<h2 id="dialog-title">Close your account?</h2><p>This removes your workspace, account, sessions and membership row. It cannot be undone. Export your account data first. Supplier backups and downloaded copies are outside this action.</p><div class="field"><label for="delete-password">Password</label><input id="delete-password" type="password" autocomplete="current-password" required></div><div class="field"><label for="delete-confirm">Type DELETE to confirm</label><input id="delete-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="delete-account">Permanently close my account</button><p id="delete-status" role="status"></p>`);
+  document.querySelector('#delete-account').onclick = async () => {
+    const status = document.querySelector('#delete-status');
+    const password = document.querySelector('#delete-password').value;
+    const confirm = document.querySelector('#delete-confirm').value;
+    if (confirm !== 'DELETE') { status.textContent = 'Type DELETE exactly to confirm.'; return; }
+    const button = document.querySelector('#delete-account');
+    button.disabled = true;
+    status.textContent = 'Closing account…';
+    try { await accountRequest('/api/account/delete', { password, confirm }); location.assign('/__preview/account/login?deleted=1'); }
+    catch (error) { if (status.isConnected) status.textContent = error.message; button.disabled = false; }
+  };
 }
 function about() { openDialog('<span class="eyebrow">FROM STUDY TO PRACTICE</span><h2 id="dialog-title">A first chapter for PhysioSidekick.</h2><p>This is a working review prototype of a career companion for physiotherapists and students.</p><h3>Working now</h3><ul><li>Live publication search from Europe PMC’s indexed PubMed records.</li><li>Original paper links, indexed abstracts and source access information.</li><li>Saved papers, notes, collections and reference exports.</li><li>Separate BodyParts3D-derived skeleton and muscle viewers, seven regional guide drafts, source-linked joint/nerve notes and learning/research links.</li><li>Five source-linked student starter units with 25 questions and explanations (independent review pending), plus personal revision cards with self-test practice and saved recall ratings.</li><li>Saved teaching sessions with attached paper references and editable exports.</li><li>Structured paper appraisals linked to editable CPD reflections.</li><li>Filtered CPD portfolios with follow-up outcomes, printable exports and linked evidence appendices.</li><li>Personal learning reflections and editable FCP teaching outlines.</li><li>Account saving across devices, backup import and conflict recovery.</li></ul><h3>Still to build and validate</h3><p>Independent anatomical review and real-device checks, reviewed clinical tools, independent learning-content review, a premium FCP curriculum and the signed iPhone app.</p><p>PhysioSidekick is a working name pending trademark clearance. This prototype is for product testing, not patient-specific decision support.</p>'); }
 function render() {
@@ -1323,7 +1481,8 @@ window.addEventListener('hashchange', () => {
   if(wasPaper && route===paperReturn.route){window.scrollTo(0,paperReturn.scrollY);const opener=[...document.querySelectorAll('.paper-title')].find(el=>el.dataset.detail===paperReturn.id);(opener || main).focus({preventScroll:true});}
   else{window.scrollTo(0,0);if(route==='paper')focusPaperHeading();else main.focus({preventScroll:true});}
 });
-document.querySelector('#sync-status').onclick = accountDialog;
+document.querySelector('#sync-status').onclick = syncDialog;
+document.querySelector('#account-button').onclick = accountDialog;
 render();
 function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++; if (sync && !sync.account) { resetOpenRecords(); dialog.close(); } workspace = data; paperMap = new Map([...searchState.papers, ...workspace.saved].map(p => [p.id,p])); render(); }
 sync = new WorkspaceSync({
@@ -1332,7 +1491,7 @@ sync = new WorkspaceSync({
   onStatus: syncStatus
 });
 syncStatus(sync);
-sync.init();
+loadAccount().finally(() => sync.init());
 registerPendingSaveLifecycle({document,window,getSync:()=>sync});
 window.addEventListener('online', () => { if (sync.account && sync.pending && sync.status !== 'conflict') sync.flush(); });
 

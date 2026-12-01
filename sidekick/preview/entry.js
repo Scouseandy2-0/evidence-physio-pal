@@ -12,6 +12,7 @@ import { learningLibraryAPI } from '../worker/learning-library.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
 import { handlePreviewRequest } from './auth.js';
+import { accountMode, accountPages, accountRequired, accountsAPI, resolveAccount, withAccountHeaders } from '../worker/accounts.js';
 
 const assetAliases = {
   '/apple-touch-icon.png': '/icon-180.png',
@@ -66,6 +67,16 @@ async function app(request, env) {
   });
 }
 
+async function gatedApp(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) return accountsAPI(request, env);
+  if (url.pathname.startsWith('/__preview/account/')) return accountPages(request, env);
+  if (!accountMode(env)) return app(request, env);
+  const resolved = await resolveAccount(request, env);
+  if (!resolved.account) return accountRequired(request, resolved);
+  return app(withAccountHeaders(request, resolved.account), env, ctx);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -79,7 +90,7 @@ export default {
       PLUS_MERCHANT_READY: {value:'false', enumerable:true},
       STRIPE_MODE: {value:'', enumerable:true}
     });
-    const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, app));
+    const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) }));
     response.headers.set('referrer-policy', 'no-referrer');
     return response;
   }

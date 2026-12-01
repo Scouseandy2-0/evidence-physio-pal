@@ -6,6 +6,10 @@ Owner: Andrew Lockhart. Adopted 29 November 2026 under the owner's business/priv
 
 Check the support mailbox and app footer → Privacy requests → Open owner privacy inbox each working day when operating the service. Acknowledge routine support/complaints within the five-working-day target where possible. Prioritise privacy deadlines and security incidents. Do not paste a user's private portfolio into development chats, general-purpose AI services or a bug report.
 
+## Individual preview accounts — 1 December 2026
+
+The private preview can issue invite-only individual accounts. Account records hold name, email, role, password hash/salt/iteration count and timestamps; sessions hold SHA-256 token hashes and expiry; invites hold creator, optional bound email, token hash, expiry and use. Reviewer workspaces are separate D1 owner rows. Account closure removes the workspace, membership, sessions, unused invites and account row, anonymises used-invite linkage and replaces privacy-register owner IDs with a random `deleted:` tombstone. This is application-level deletion; it does not prove deletion from Cloudflare backups, logs or the owner's email. Invite emails and account contact details must not be placed in public source control or shared evidence. No email verification, password reset or MFA exists at this stage; access is by owner-issued invite and password only. Public registration remains closed.
+
 ## Verified privacy requests
 
 1. A signed-in POST stores only the trusted account ID/email, request type, receipt/update timestamps, status and random reference. It does not trust an owner/email in the request body, upload documents, send mail or erase data. The ordinary GET returns only that user's recent request summaries. The owner API checks the configured trusted owner email on the server; a client-side plan label is not authorisation.

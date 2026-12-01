@@ -9,6 +9,17 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - Complete the independent Astra audit, remediate critical/high-risk findings, verify recovery/portability, privacy/supplier and Stripe sandbox gates, and obtain explicit owner release approval before charging or wider launch.
 - Maintain the current prototype restrictions and paid-sales hold. Review readiness before any change; postpone beyond May if necessary. No new external commitments implied.
 
+## Account and preview checkpoint — 1 December 2026
+
+- [x] Implement invite-only individual accounts behind the existing preview gate: owner/reviewer roles, PBKDF2 password hashes, hashed 7-day sessions, owner disable/re-enable, account-scoped export and in-app account closure.
+- [x] Add `ACCOUNT_MODE=multi|single`; keep `single` as the tested rollback to the fixed preview owner.
+- [x] Export a pre-migration D1 backup, apply `0003_accounts.sql` to the preview database only, and preserve the existing `preview-owner` workspace at revision 8.
+- [x] Deploy multi mode as version `3ca6df48-4c16-43bb-addd-6742e5f57832`; the hosted 18-check account flow passes.
+- [x] Confirm 278 automated tests, syntax, production and preview builds and packaged deployment checks pass.
+- [ ] Obtain independent security/penetration review of account, session, invite and deletion handling before any wider use.
+- [ ] Add email verification/password reset and MFA only if the preview moves beyond known invited reviewers; not required for the current private stage.
+- [ ] Keep public registration, Cloudflare Access/custom domain changes and paid launch closed until separately approved.
+
 ## Governance checkpoint — 30 November 2026
 
 - [x] Standalone [PhysioSidekick governance pack](docs/GOVERNANCE-PACK.md) drafted and committed; keep separate from Project Sherlock.

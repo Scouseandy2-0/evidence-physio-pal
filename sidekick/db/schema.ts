@@ -32,3 +32,38 @@ export const privacyRequests = sqliteTable('privacy_requests', {
   closedAt: integer('closed_at'),
   openKey: text('open_key').unique()
 }, table => [index('privacy_requests_owner').on(table.ownerId,table.receivedAt),index('privacy_requests_status').on(table.status,table.receivedAt)]);
+
+export const accounts = sqliteTable('accounts', {
+  id: text('id').primaryKey(),
+  email: text('email').notNull().unique(),
+  displayName: text('display_name').notNull(),
+  role: text('role').notNull().default('member'),
+  passwordHash: text('password_hash').notNull(),
+  passwordSalt: text('password_salt').notNull(),
+  passwordIterations: integer('password_iterations').notNull(),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+  disabledAt: integer('disabled_at')
+});
+
+export const accountSessions = sqliteTable('account_sessions', {
+  tokenHash: text('token_hash').primaryKey(),
+  accountId: text('account_id').notNull(),
+  createdAt: integer('created_at').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+  lastSeenAt: integer('last_seen_at').notNull(),
+  revokedAt: integer('revoked_at'),
+  userAgent: text('user_agent')
+}, table => [index('account_sessions_account').on(table.accountId,table.expiresAt)]);
+
+export const accountInvites = sqliteTable('account_invites', {
+  id: text('id').primaryKey(),
+  codeHash: text('code_hash').notNull().unique(),
+  email: text('email'),
+  role: text('role').notNull().default('member'),
+  createdBy: text('created_by').notNull(),
+  createdAt: integer('created_at').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+  usedAt: integer('used_at'),
+  usedBy: text('used_by')
+}, table => [index('account_invites_created').on(table.createdAt)]);

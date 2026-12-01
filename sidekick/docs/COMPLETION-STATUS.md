@@ -1,6 +1,20 @@
 # PhysioSidekick — current completion status
 
-Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current independent review branch: hardened owner-only preview (deployed). Last confirmed independent Worker deployment: version `d7706140-06d7-4d75-9454-5055d081a000`; older Sites preview remains version 46, `2026-11-29-completion-pass`.
+Updated 1 December 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current independent review branch: private preview with invite-only individual accounts (deployed). Last confirmed independent Worker deployment: version `3ca6df48-4c16-43bb-addd-6742e5f57832` (`ACCOUNT_MODE=multi`); prior single-mode account deployment `05252aba-d931-485c-9a25-0cfb3efee80d`; earlier owner-only deployment `d7706140-06d7-4d75-9454-5055d081a000`. Older Sites preview remains version 46, `2026-11-29-completion-pass`.
+
+## Invite-only individual accounts — 1 December 2026
+
+Individual accounts are implemented and deployed to the dedicated preview only. They sit inside the existing preview password gate; they do not replace it, open public registration or change the Sites application.
+
+- `ACCOUNT_MODE=multi` enables account routes. `single` remains the tested rollback: `/api/account` reports `{"mode":"single","preview":true}`, `/__preview/account/*` returns 404, and the fixed `preview-owner` identity is used.
+- In multi mode an account session is required. A missing, expired, tampered or revoked `__Host-psk_account` cookie never falls back to the fixed owner identity.
+- Accounts are invite-only. The owner creates an email-bound or open invite with a 24-hour, 3-day or 7-day lifetime; registration consumes it once. There is no self-service sign-up, email verification, email password reset or MFA at this preview stage.
+- Sessions have a 7-day absolute expiry and are stored as SHA-256 token hashes in D1; logout revokes the row. Passwords use PBKDF2-HMAC-SHA-256 with a per-account salt. Cloudflare Workers WebCrypto rejects iteration counts above 100,000, so the stored count is 100,000; verification fails closed for unsupported counts.
+- Owner administration can list, disable/re-enable and permanently remove reviewer accounts. Disabling revokes live sessions. Deletion removes the account's workspace, membership, sessions and unused invites, anonymises used-invite email/account linkage, anonymises privacy-register rows to a random `deleted:` tombstone, and is refused for the last owner.
+- Migration `drizzle/0003_accounts.sql` created `accounts`, `account_sessions` and `account_invites` in remote D1. A pre-migration export was taken; the existing `preview-owner` workspace at revision 8 was preserved. The seeded owner account is `preview-owner` / `preview@example.invalid`; its password is held only in the private temporary credentials file, never in the repository.
+- Deployment history: single-mode version `05252aba-d931-485c-9a25-0cfb3efee80d`; current multi-mode version `3ca6df48-4c16-43bb-addd-6742e5f57832`.
+- Verification: 278/278 automated tests, syntax, production and preview builds and packaged deployment checks pass. A hosted 18-check account script passed against the deployed Worker: preview gate, owner login and existing workspace, invalid-cookie no-fallback, invite creation, reviewer registration and isolation, reviewer export scope, owner-only administration, disable/re-enable, logout revocation, self-deletion and last-owner protection.
+- Limits: this is preview authentication, not production identity. There is no Cloudflare Access application, custom domain, email delivery, password reset, MFA, independent penetration test or real-device acceptance. Reviewer accounts must not hold identifiable patient data. Billing remains disabled and checkout remains closed.
 
 ## OpenCode recovery and independent preview review — 30 November 2026
 

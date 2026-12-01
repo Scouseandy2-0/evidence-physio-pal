@@ -260,7 +260,7 @@ function unauthorized() {
   });
 }
 
-export async function handlePreviewRequest(request, env, ctx, app) {
+export async function handlePreviewRequest(request, env, ctx, app, { injectIdentity = true } = {}) {
   if (!env.PREVIEW_PASSWORD || env.PREVIEW_PASSWORD.length < 16 || !env.PREVIEW_SESSION_SECRET || env.PREVIEW_SESSION_SECRET.length < 32) {
     return new Response('Preview access is not configured.', {
       status: 503,
@@ -295,9 +295,11 @@ export async function handlePreviewRequest(request, env, ctx, app) {
     'oai-authenticated-user-full-name',
     'oai-authenticated-user-full-name-encoding'
   ]) headers.delete(name);
-  headers.set('oai-authenticated-user-id', env.PREVIEW_OWNER_ID || 'preview-owner');
-  headers.set('oai-authenticated-user-email', env.PREVIEW_OWNER_EMAIL || 'preview@example.invalid');
-  headers.set('oai-authenticated-user-full-name', env.PREVIEW_OWNER_NAME || 'PhysioSidekick preview');
+  if (injectIdentity) {
+    headers.set('oai-authenticated-user-id', env.PREVIEW_OWNER_ID || 'preview-owner');
+    headers.set('oai-authenticated-user-email', env.PREVIEW_OWNER_EMAIL || 'preview@example.invalid');
+    headers.set('oai-authenticated-user-full-name', env.PREVIEW_OWNER_NAME || 'PhysioSidekick preview');
+  }
 
   const response = await app(new Request(request, { headers }), env, ctx);
   const responseHeaders = new Headers(response.headers);

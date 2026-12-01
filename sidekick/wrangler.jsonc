@@ -30,7 +30,8 @@
     "PREVIEW_OWNER_NAME": "PhysioSidekick preview",
     "PLUS_OWNER_EMAILS": "preview@example.invalid",
     "PLUS_BILLING_ENABLED": "false",
-    "PLUS_MERCHANT_READY": "false"
+    "PLUS_MERCHANT_READY": "false",
+    "ACCOUNT_MODE": "multi"
   },
   "observability": {
     "enabled": true

@@ -1,0 +1,429 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, readdirSync } from 'node:fs';
+import {
+  ACCOUNT_COOKIE, accountMode, accountPages, accountRequired, accountsAPI,
+  cleanDisplayName, hashPassword, normalizeEmail, passwordProblem, resolveAccount,
+  safeNext, verifyPassword, withAccountHeaders
+} from '../worker/accounts.js';
+import { workspaceAPI } from '../worker/api.js';
+import { emptyWorkspace, validateWorkspace } from '../web/workspace-data.js';
+import { handlePreviewRequest, createSession } from '../preview/auth.js';
+
+const origin = 'https://app.example';
+const ownerPassword = 'owner-password-123';
+const reviewerPassword = 'reviewer-password-123';
+
+function database() {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sqlite.exec(readFileSync(`drizzle/${file}`, 'utf8'));
+  const prepare = sql => {
+    const bound = args => ({
+      __sql: sql,
+      __args: args,
+      async first() { return sqlite.prepare(sql).get(...args) || null; },
+      async run() { const result = sqlite.prepare(sql).run(...args); return { success: true, meta: { changes: result.changes, last_row_id: result.lastInsertRowid } }; },
+      async all() { return { results: sqlite.prepare(sql).all(...args) }; }
+    });
+    return {
+      bind(...args) { return bound(args); },
+      async first() { return sqlite.prepare(sql).get() || null; },
+      async run() { const result = sqlite.prepare(sql).run(); return { success: true, meta: { changes: result.changes } }; },
+      async all() { return { results: sqlite.prepare(sql).all() }; }
+    };
+  };
+  return {
+    prepare,
+    async batch(statements) {
+      sqlite.exec('BEGIN');
+      try {
+        for (const statement of statements) sqlite.prepare(statement.__sql).run(...(statement.__args || []));
+        sqlite.exec('COMMIT');
+      } catch (error) {
+        sqlite.exec('ROLLBACK');
+        throw error;
+      }
+      return [];
+    }
+  };
+}
+
+function env(extra = {}) {
+  return {
+    DB: database(),
+    ACCOUNT_MODE: 'multi',
+    PREVIEW_LOGIN_LIMITER: { limit: async () => ({ success: true }) },
+    ...extra
+  };
+}
+
+function request(path, { method = 'GET', body, cookie, headers = {}, form = false } = {}) {
+  return new Request(`${origin}${path}`, {
+    method,
+    headers: {
+      origin,
+      ...(cookie ? { cookie } : {}),
+      ...(body ? { 'content-type': form ? 'application/x-www-form-urlencoded' : 'application/json' } : {}),
+      ...headers
+    },
+    ...(body ? { body: form ? body : JSON.stringify(body) } : {})
+  });
+}
+
+function sessionCookie(response) {
+  const header = response.headers.get('set-cookie') || '';
+  const match = header.match(new RegExp(`${ACCOUNT_COOKIE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}=([^;]+)`));
+  return match ? `${ACCOUNT_COOKIE}=${match[1]}` : '';
+}
+
+async function seedOwner(db, email = 'preview@example.invalid', password = ownerPassword) {
+  const passwordRow = await hashPassword(password);
+  const now = Date.now();
+  await db.prepare('INSERT INTO accounts (id, email, display_name, role, password_hash, password_salt, password_iterations, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind('preview-owner', email, 'Preview owner', 'owner', passwordRow.hash, passwordRow.salt, passwordRow.iterations, now, now).run();
+  return { id: 'preview-owner', email, password };
+}
+
+async function login(environment, email, password) {
+  const response = await accountsAPI(request('/api/account/login', { method: 'POST', body: { email, password } }), environment);
+  const data = await response.json();
+  return { response, data, cookie: sessionCookie(response) };
+}
+
+async function invite(environment, ownerCookie, email = '') {
+  const response = await accountsAPI(request('/api/account/invites', { method: 'POST', cookie: ownerCookie, body: { email } }), environment);
+  assert.equal(response.status, 201, JSON.stringify(await response.clone().json()));
+  return (await response.json()).invite;
+}
+
+async function register(environment, inviteCode, email, displayName = 'Reviewer', password = reviewerPassword) {
+  const response = await accountsAPI(request('/api/account/register', { method: 'POST', body: { code: inviteCode, email, displayName, password } }), environment);
+  return { response, data: await response.json(), cookie: sessionCookie(response) };
+}
+
+test('invite-only registration creates an isolated account and a signed session', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerLogin = await login(e, owner.email, owner.password);
+  assert.equal(ownerLogin.response.status, 200);
+  assert.match(ownerLogin.cookie, /^__Host-psk_account=/);
+  assert.equal(ownerLogin.data.account.role, 'owner');
+  assert.equal(ownerLogin.data.session.token, undefined);
+  assert.equal(ownerLogin.data.session.hash, undefined);
+  assert.ok(ownerLogin.data.session.expiresAt > Date.now());
+
+  const ownerCookie = ownerLogin.cookie;
+  const created = await invite(e, ownerCookie, 'reviewer@example.com');
+  assert.match(created.code, /^[A-Za-z0-9_-]{32}$/);
+  assert.match(created.registerPath, /^\/__preview\/account\/register\?code=/);
+
+  const registered = await register(e, created.code, 'Reviewer@Example.com');
+  assert.equal(registered.response.status, 201, JSON.stringify(registered.data));
+  assert.equal(registered.data.account.email, 'reviewer@example.com');
+  assert.equal(registered.data.account.role, 'member');
+  assert.match(registered.data.account.id, /^acct_/);
+  assert.match(registered.cookie, /^__Host-psk_account=/);
+  assert.equal(registered.data.session.token, undefined);
+  assert.equal(registered.data.session.hash, undefined);
+  assert.ok(registered.data.session.expiresAt > Date.now());
+
+  const session = await resolveAccount(request('/api/account', { cookie: registered.cookie }), e);
+  assert.equal(session.account.email, 'reviewer@example.com');
+  assert.equal(session.account.role, 'member');
+  assert.ok(session.session.expiresAt > Date.now());
+
+  const replay = await register(e, created.code, 'second@example.com');
+  assert.equal(replay.response.status, 400);
+  assert.match(replay.data.error, /invalid, used or expired/i);
+
+  const invites = await accountsAPI(request('/api/account/invites', { cookie: ownerCookie }), e);
+  assert.equal(invites.status, 200);
+  assert.equal((await invites.json()).invites.length, 0);
+});
+
+test('account login rate limiting keys on the connecting IP, not the submitted email', async () => {
+  const keys = [];
+  const e = env({ PREVIEW_LOGIN_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: true }; } } });
+  await seedOwner(e.DB);
+  const headers = { 'cf-connecting-ip': '203.0.113.5' };
+  await accountsAPI(request('/api/account/login', { method: 'POST', headers, body: { email: 'one@example.com', password: 'wrong-password-123' } }), e);
+  await accountsAPI(request('/api/account/login', { method: 'POST', headers, body: { email: 'two@example.com', password: 'wrong-password-123' } }), e);
+  assert.equal(keys.length, 2);
+  assert.equal(keys[0], keys[1]);
+  assert.ok(!keys[0].includes('one@example.com') && !keys[0].includes('two@example.com'));
+});
+
+test('invites are owner-only, email-bound, expiring and reject weak or duplicate accounts', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const reviewer = await register(e, (await invite(e, ownerCookie)).code, 'reviewer@example.com');
+  const reviewerCookie = reviewer.cookie;
+
+  const forbidden = await accountsAPI(request('/api/account/invites', { method: 'POST', cookie: reviewerCookie, body: {} }), e);
+  assert.equal(forbidden.status, 404);
+
+  const bound = await invite(e, ownerCookie, 'bound@example.com');
+  const wrongEmail = await register(e, bound.code, 'other@example.com');
+  assert.equal(wrongEmail.response.status, 400);
+  assert.match(wrongEmail.data.error, /different email/i);
+
+  const duplicate = await register(e, (await invite(e, ownerCookie)).code, 'reviewer@example.com');
+  assert.equal(duplicate.response.status, 400);
+  assert.match(duplicate.data.error, /already exists/i);
+
+  const weak = await register(e, (await invite(e, ownerCookie)).code, 'weak@example.com', 'Weak', 'short');
+  assert.equal(weak.response.status, 400);
+  assert.match(weak.data.error, /12 characters/i);
+
+  const now = Date.now();
+  const expiredCode = 'expired-invite-code-123456';
+  const expiredHash = await hashPassword(expiredCode);
+  await e.DB.prepare('INSERT INTO account_invites (id, code_hash, email, role, created_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind('invite_expired', expiredHash.hash, null, 'member', 'preview-owner', now - 1000, now - 1).run();
+  const expired = await register(e, expiredCode, 'expired@example.com');
+  assert.equal(expired.response.status, 400);
+  assert.match(expired.data.error, /invalid, used or expired/i);
+});
+
+test('login is rate-limited, same-origin only and sets a hardened cookie', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const crossOrigin = await accountsAPI(request('/api/account/login', { method: 'POST', body: { email: owner.email, password: owner.password }, headers: { origin: 'https://other.example' } }), e);
+  assert.equal(crossOrigin.status, 403);
+
+  const tolerant = new Request(`${origin}/api/account/login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+    body: JSON.stringify({ email: owner.email, password: owner.password })
+  });
+  assert.equal((await accountsAPI(tolerant, e)).status, 200);
+
+  const noSignal = new Request(`${origin}/api/account/login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email: owner.email, password: owner.password })
+  });
+  assert.equal((await accountsAPI(noSignal, e)).status, 403);
+
+  const wrong = await login(e, owner.email, 'wrong-password-123');
+  assert.equal(wrong.response.status, 401);
+  assert.equal(wrong.cookie, '');
+
+  const unknown = await login(e, 'unknown@example.com', 'wrong-password-123');
+  assert.equal(unknown.response.status, 401);
+
+  const limited = await accountsAPI(request('/api/account/login', { method: 'POST', body: { email: owner.email, password: owner.password } }), env({ DB: e.DB, PREVIEW_LOGIN_LIMITER: { limit: async () => ({ success: false }) } }));
+  assert.equal(limited.status, 429);
+  assert.equal(sessionCookie(limited), '');
+
+  const missingLimiter = await accountsAPI(request('/api/account/login', { method: 'POST', body: { email: owner.email, password: owner.password } }), env({ DB: e.DB, PREVIEW_LOGIN_LIMITER: undefined }));
+  assert.equal(missingLimiter.status, 503);
+
+  const good = await login(e, owner.email, owner.password);
+  const setCookie = good.response.headers.get('set-cookie');
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /Secure/);
+  assert.match(setCookie, /SameSite=Lax/);
+  assert.match(setCookie, /Path=\//);
+  assert.match(setCookie, /Max-Age=604800/);
+});
+
+test('sessions expire, are revoked on logout and rotate after a password change', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const first = await login(e, owner.email, owner.password);
+  assert.ok(first.cookie);
+  const firstHash = (await resolveAccount(request('/api/account', { cookie: first.cookie }), e)).tokenHash;
+
+  await e.DB.prepare('UPDATE account_sessions SET expires_at = ? WHERE token_hash = ?').bind(Date.now() - 1, firstHash).run();
+  const expired = await resolveAccount(request('/api/account', { cookie: first.cookie }), e);
+  assert.equal(expired.account, null);
+  assert.equal(expired.invalid, true);
+
+  const second = await login(e, owner.email, owner.password);
+  const logout = await accountsAPI(request('/api/account/logout', { method: 'POST', cookie: second.cookie }), e);
+  assert.equal(logout.status, 200);
+  assert.equal((await resolveAccount(request('/api/account', { cookie: second.cookie }), e)).account, null);
+
+  const third = await login(e, owner.email, owner.password);
+  const changed = await accountsAPI(request('/api/account/password', { method: 'POST', cookie: third.cookie, body: { currentPassword: owner.password, newPassword: 'new-owner-password-456' } }), e);
+  assert.equal(changed.status, 200, JSON.stringify(await changed.clone().json()));
+  const rotated = sessionCookie(changed);
+  assert.ok(rotated);
+  assert.equal((await resolveAccount(request('/api/account', { cookie: third.cookie }), e)).account, null);
+  assert.ok((await resolveAccount(request('/api/account', { cookie: rotated }), e)).account);
+  assert.equal((await login(e, owner.email, owner.password)).response.status, 401);
+  assert.equal((await login(e, owner.email, 'new-owner-password-456')).response.status, 200);
+});
+
+test('account workspaces remain isolated and the export contains only the signed-in account', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const a = await register(e, (await invite(e, ownerCookie)).code, 'a@example.com', 'Account A');
+  const b = await register(e, (await invite(e, ownerCookie)).code, 'b@example.com', 'Account B');
+  const reflection = id => ({ id, title: 'Private reflection', date: '2026-12-01', minutes: 10, kind: 'Research reading', learning: `Only ${id}`, action: 'Test', source: '', outcome: '', followUpDate: '' });
+  const save = async (cookie, accountId, id) => {
+    const base = request('/api/workspace', { method: 'PUT', cookie, body: { revision: 0, workspace: { ...emptyWorkspace(), reflections: [reflection(id)] } } });
+    const withIdentity = withAccountHeaders(base, { id: accountId, email: `${id}@example.com`, name: id, role: 'member' });
+    const response = await workspaceAPI(withIdentity, e);
+    assert.equal(response.status, 200, await response.clone().text());
+  };
+  await save(a.cookie, a.data.account.id, 'account-a');
+  await save(b.cookie, b.data.account.id, 'account-b');
+
+  const read = async (cookie, accountId) => {
+    const base = request('/api/workspace', { cookie });
+    const withIdentity = withAccountHeaders(base, { id: accountId, email: `${accountId}@example.com`, name: accountId, role: 'member' });
+    return (await (await workspaceAPI(withIdentity, e)).json()).workspace.reflections;
+  };
+  assert.deepEqual((await read(a.cookie, a.data.account.id)).map(r => r.id), ['account-a']);
+  assert.deepEqual((await read(b.cookie, b.data.account.id)).map(r => r.id), ['account-b']);
+
+  const exported = await accountsAPI(request('/api/account/export', { cookie: a.cookie }), e);
+  assert.equal(exported.status, 200);
+  const data = await exported.json();
+  assert.equal(data.account.email, 'a@example.com');
+  assert.deepEqual(data.workspace.reflections.map(r => r.id), ['account-a']);
+  assert.equal(JSON.stringify(data).includes('password_hash'), false);
+  assert.equal(JSON.stringify(data).includes('account-b'), false);
+});
+
+test('self and owner deletion remove workspace rows and protect the last owner', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const reviewer = await register(e, (await invite(e, ownerCookie)).code, 'delete-me@example.com');
+  const reviewerId = reviewer.data.account.id;
+  await workspaceAPI(withAccountHeaders(request('/api/workspace', { method: 'PUT', cookie: reviewer.cookie, body: { revision: 0, workspace: { ...emptyWorkspace(), reflections: [{ id: 'delete-me', title: 'Temporary', date: '2026-12-01', minutes: 5, kind: 'Other', learning: 'Temporary', action: 'Delete', source: '' }] } } }), { id: reviewerId, email: 'delete-me@example.com', name: 'Reviewer', role: 'member' }), e);
+
+  const selfDelete = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie: reviewer.cookie, body: { password: reviewerPassword, confirm: 'DELETE' } }), e);
+  assert.equal(selfDelete.status, 200);
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(reviewerId).first()).count, 0);
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM workspaces WHERE owner_id = ?').bind(reviewerId).first()).count, 0);
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM account_sessions WHERE account_id = ?').bind(reviewerId).first()).count, 0);
+  const usedInvite = await e.DB.prepare('SELECT email, used_by FROM account_invites WHERE used_at IS NOT NULL').first();
+  assert.equal(usedInvite.email, null);
+  assert.equal(usedInvite.used_by, null);
+
+  const lastOwner = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie: ownerCookie, body: { password: owner.password, confirm: 'DELETE' } }), e);
+  assert.equal(lastOwner.status, 409);
+  assert.match((await lastOwner.json()).error, /last owner/i);
+
+  const second = await register(e, (await invite(e, ownerCookie)).code, 'remove-by-owner@example.com');
+  const removed = await accountsAPI(request('/api/account/admin/delete', { method: 'POST', cookie: ownerCookie, body: { accountId: second.data.account.id, confirm: 'DELETE' } }), e);
+  assert.equal(removed.status, 200);
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(second.data.account.id).first()).count, 0);
+});
+
+test('owner can disable and re-enable a reviewer, revoking active sessions', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const reviewer = await register(e, (await invite(e, ownerCookie)).code, 'disable@example.com');
+  const id = reviewer.data.account.id;
+  const disabled = await accountsAPI(request('/api/account/admin/disable', { method: 'POST', cookie: ownerCookie, body: { accountId: id } }), e);
+  assert.equal(disabled.status, 200);
+  assert.equal((await resolveAccount(request('/api/account', { cookie: reviewer.cookie }), e)).account, null);
+  assert.equal((await login(e, 'disable@example.com', reviewerPassword)).response.status, 403);
+  const enabled = await accountsAPI(request('/api/account/admin/disable', { method: 'POST', cookie: ownerCookie, body: { accountId: id, disabled: false } }), e);
+  assert.equal(enabled.status, 200);
+  assert.equal((await login(e, 'disable@example.com', reviewerPassword)).response.status, 200);
+});
+
+test('the HTML account pages support login, registration and safe redirects', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const inviteCode = (await invite(e, ownerCookie)).code;
+
+  const loginPage = await accountPages(request('/__preview/account/login?next=/%23cpd'), e);
+  assert.equal(loginPage.status, 200);
+  const loginHtml = await loginPage.text();
+  assert.match(loginHtml, /Sign in to PhysioSidekick/);
+  assert.doesNotMatch(loginHtml, /owner-password-123/);
+
+  const formLogin = await accountPages(request('/__preview/account/login', { method: 'POST', body: new URLSearchParams({ email: owner.email, password: owner.password, next: '/#cpd' }).toString(), form: true }), e);
+  assert.equal(formLogin.status, 303);
+  assert.equal(formLogin.headers.get('location'), '/#cpd');
+  assert.ok(sessionCookie(formLogin));
+
+  const crossOrigin = await accountPages(request('/__preview/account/login', { method: 'POST', body: new URLSearchParams({ email: owner.email, password: owner.password }).toString(), form: true, headers: { origin: 'https://other.example' } }), e);
+  assert.equal(crossOrigin.status, 403);
+
+  const registerPage = await accountPages(request(`/__preview/account/register?code=${encodeURIComponent(inviteCode)}`), e);
+  assert.equal(registerPage.status, 200);
+  assert.match(await registerPage.text(), /Registration is invite-only/);
+
+  const formRegister = await accountPages(request('/__preview/account/register', { method: 'POST', body: new URLSearchParams({ code: inviteCode, email: 'form@example.com', displayName: 'Form Reviewer', password: reviewerPassword, confirmPassword: reviewerPassword }).toString(), form: true }), e);
+  assert.equal(formRegister.status, 303);
+  assert.equal(formRegister.headers.get('location'), '/');
+  assert.ok(sessionCookie(formRegister));
+
+  const unsafe = await accountPages(request('/__preview/account/login?next=https://evil.example'), e);
+  assert.match(await unsafe.text(), /value="\/"/);
+  const deleted = await accountPages(request('/__preview/account/login?deleted=1'), e);
+  assert.match(await deleted.text(), /account and its workspace were closed/i);
+});
+
+test('account identity injection cannot fall back to the owner and strips spoofed headers', async () => {
+  const e = env({ PREVIEW_PASSWORD: 'preview-password-123456', PREVIEW_SESSION_SECRET: 'preview-session-secret-1234567890' });
+  const previewCookie = `__Host-psk_preview=${await createSession(e.PREVIEW_SESSION_SECRET)}`;
+  const seen = [];
+  const app = async request => { seen.push(request.headers); return new Response('ok'); };
+  const response = await handlePreviewRequest(request('/api/workspace', { cookie: `${previewCookie}; ${ACCOUNT_COOKIE}=invalid`, headers: { 'oai-authenticated-user-id': 'attacker' } }), e, {}, app, { injectIdentity: false });
+  assert.equal(response.status, 200);
+  assert.equal(seen[0].get('oai-authenticated-user-id'), null);
+
+  const resolved = await resolveAccount(request('/api/workspace', { cookie: `${previewCookie}; ${ACCOUNT_COOKIE}=invalid` }), e);
+  assert.equal(resolved.account, null);
+  assert.equal(resolved.invalid, true);
+  const required = accountRequired(request('/api/workspace', { headers: { accept: 'application/json' } }), resolved);
+  assert.equal(required.status, 401);
+  const redirect = accountRequired(request('/', { headers: { accept: 'text/html' } }), resolved);
+  assert.equal(redirect.status, 302);
+  assert.match(redirect.headers.get('location'), /\/__preview\/account\/login\?next=%2F$/);
+
+  const owner = await seedOwner(e.DB);
+  const ownerLogin = await login(e, owner.email, owner.password);
+  const headers = withAccountHeaders(request('/api/workspace', { cookie: ownerLogin.cookie, headers: { 'oai-authenticated-user-id': 'attacker' } }), ownerLogin.data.account);
+  assert.equal(headers.headers.get('oai-authenticated-user-id'), 'preview-owner');
+  assert.equal(headers.headers.get('oai-authenticated-user-email'), owner.email);
+});
+
+test('single mode keeps the existing fixed owner preview and disables account routes', async () => {
+  const e = env({ ACCOUNT_MODE: 'single' });
+  assert.equal(accountMode(e), false);
+  const response = await accountsAPI(request('/api/account'), e);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { mode: 'single', preview: true });
+  const loginResponse = await accountsAPI(request('/api/account/login', { method: 'POST', body: { email: 'a@example.com', password: reviewerPassword } }), e);
+  assert.equal(loginResponse.status, 404);
+  const pageResponse = await accountPages(request('/__preview/account/login'), e);
+  assert.equal(pageResponse.status, 404);
+});
+
+test('password, email, display-name and redirect validation helpers reject unsafe input', async () => {
+  assert.equal(normalizeEmail(' A@Example.COM '), 'a@example.com');
+  assert.equal(normalizeEmail('not-an-email'), null);
+  assert.equal(cleanDisplayName('  A   Name  '), 'A Name');
+  assert.equal(cleanDisplayName(''), null);
+  assert.match(passwordProblem('short'), /12 characters/);
+  assert.match(passwordProblem('aaaaaaaaaaaa'), /repetitive/);
+  assert.equal(passwordProblem('correct horse battery staple'), '');
+  assert.equal(safeNext('https://evil.example', origin), '/');
+  assert.equal(safeNext('//evil.example', origin), '/');
+  assert.equal(safeNext('/__preview/account/login', origin), '/');
+  assert.equal(safeNext('/#cpd', origin), '/#cpd');
+  const passwordRow = await hashPassword('correct horse battery staple');
+  const storedPassword = { password_hash: passwordRow.hash, password_salt: passwordRow.salt, password_iterations: passwordRow.iterations };
+  assert.equal(passwordRow.iterations, 100_000);
+  assert.equal(await verifyPassword('correct horse battery staple', storedPassword), true);
+  assert.equal(await verifyPassword('wrong password', storedPassword), false);
+  assert.equal(await verifyPassword('correct horse battery staple', { ...storedPassword, password_iterations: 1_000_001 }), false);
+  assert.equal(await verifyPassword('correct horse battery staple', { ...storedPassword, password_salt: 'not base64!' }), false);
+  assert.notEqual(passwordRow.hash, 'correct horse battery staple');
+  assert.deepEqual(validateWorkspace(emptyWorkspace()), emptyWorkspace());
+});
