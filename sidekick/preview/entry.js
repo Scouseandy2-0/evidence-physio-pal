@@ -81,7 +81,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (publicAssets.has(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
-      return withSecurityHeaders(await app(request, env));
+      const response = withSecurityHeaders(await app(request, env));
+      response.headers.set('referrer-policy', 'no-referrer');
+      return response;
     }
     // Force membership readiness off independently of dashboard configuration.
     const previewEnv = Object.create(env);
