@@ -26,3 +26,9 @@ Both would require a full test/build/export regression pass. They are not securi
 ## Boundaries
 
 This is a package-manager advisory review, not a software-composition analysis of the worker runtime, a penetration test or a guarantee that no vulnerability exists. Re-run `npm audit --omit=dev` and `npm audit` after dependency or build changes.
+
+## Update — 1 December 2026
+
+A scoped npm override now forces the legacy `@esbuild-kit/core-utils` loader used by `drizzle-kit` to resolve `esbuild` 0.25.12 instead of its pinned 0.18.20. `npm audit` and `npm audit --omit=dev` both report **0 vulnerabilities**. `npx drizzle-kit check` passes and `npx drizzle-kit generate` reports “No schema changes, nothing to migrate”, so migration generation still works under the override.
+
+This is a local tooling override, not an upstream `drizzle-kit` fix. Re-check it whenever `drizzle-kit` or the loader changes. It removes the known advisory path but is not a guarantee that no vulnerability exists; the full suite, builds and packaged-worker checks are still required after dependency changes.
