@@ -14,7 +14,7 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Implement invite-only individual accounts behind the existing preview gate: owner/reviewer roles, PBKDF2 password hashes, hashed 7-day sessions, owner disable/re-enable, account-scoped export and in-app account closure.
 - [x] Add `ACCOUNT_MODE=multi|single`; keep `single` as the tested rollback to the fixed preview owner.
 - [x] Export a pre-migration D1 backup, apply `0003_accounts.sql` to the preview database only, and preserve the existing `preview-owner` workspace at revision 8.
-- [x] Deploy multi mode as version `ec420d46-a6fc-418b-b7ad-83d4be169005`; the hosted 18-check account flow passes.
+- [x] Deploy multi mode as version `57f335e9-04a1-4337-b10d-75bd0112ff9a`; the hosted 18-check account flow passes.
 - [x] Confirm 279 automated tests, syntax, production and preview builds and packaged deployment checks pass.
 - [ ] Obtain independent security/penetration review of account, session, invite and deletion handling before any wider use.
 - [ ] Add email verification/password reset and MFA only if the preview moves beyond known invited reviewers; not required for the current private stage.
