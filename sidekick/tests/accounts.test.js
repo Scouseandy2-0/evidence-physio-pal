@@ -258,6 +258,24 @@ test('sessions expire, are revoked on logout and rotate after a password change'
   assert.equal((await login(e, owner.email, 'new-owner-password-456')).response.status, 200);
 });
 
+test('preview-gate logout also revokes and clears the account session', async () => {
+  const e = env({
+    PREVIEW_PASSWORD: 'preview-password-123456',
+    PREVIEW_SESSION_SECRET: 'preview-session-secret-that-is-long-enough-123'
+  });
+  const owner = await seedOwner(e.DB);
+  const ownerLogin = await login(e, owner.email, owner.password);
+  const previewToken = await createSession(e.PREVIEW_SESSION_SECRET);
+  const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {
+    headers: { cookie: `__Host-psk_preview=${previewToken}; ${ownerLogin.cookie}` }
+  }), e, {}, async () => new Response('ok'));
+  assert.equal(response.status, 303);
+  const cookies = typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [response.headers.get('set-cookie')];
+  assert.ok(cookies.some(value => value.startsWith('__Host-psk_preview=')));
+  assert.ok(cookies.some(value => value.startsWith('__Host-psk_account=')));
+  assert.equal((await resolveAccount(request('/api/account', { cookie: ownerLogin.cookie }), e)).account, null);
+});
+
 test('account workspaces remain isolated and the export contains only the signed-in account', async () => {
   const e = env();
   const owner = await seedOwner(e.DB);

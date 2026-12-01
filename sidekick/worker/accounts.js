@@ -239,6 +239,15 @@ async function revokeSession(env, hash, now) {
   await env.DB.prepare('UPDATE account_sessions SET revoked_at = ? WHERE token_hash = ? AND revoked_at IS NULL').bind(now, hash).run();
 }
 
+// Used by the preview-gate logout so signing out of the preview cannot leave a
+// seven-day account session resumable by the next person using the device.
+export async function clearAccountSession(request, env, now = Date.now()) {
+  if (!accountMode(env) || !env.DB) return clearSessionCookie();
+  const resolved = await resolveAccount(request, env, now);
+  if (resolved.tokenHash) await revokeSession(env, resolved.tokenHash, now);
+  return clearSessionCookie();
+}
+
 async function revokeAllSessions(env, accountId, now, exceptHash = '') {
   await env.DB.prepare('UPDATE account_sessions SET revoked_at = ? WHERE account_id = ? AND revoked_at IS NULL AND token_hash != ?').bind(now, accountId, exceptHash).run();
 }

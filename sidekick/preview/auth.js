@@ -4,6 +4,8 @@
 // private, single-account preview of the app while the ChatGPT Sites identity
 // integration remains the production sign-in path. It must not be reused for
 // multiple users, paid access or identifiable patient information.
+import { accountMode, clearAccountSession } from '../worker/accounts.js';
+
 const COOKIE_NAME = '__Host-psk_preview';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_FORM_BYTES = 4096;
@@ -237,16 +239,15 @@ async function handleLogin(request, env, url) {
   });
 }
 
-function logout() {
-  return new Response(null, {
-    status: 303,
-    headers: {
-      location: '/__preview/login',
-      'set-cookie': clearSessionCookie(),
-      'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow'
-    }
+async function logout(request, env) {
+  const headers = new Headers({
+    location: '/__preview/login',
+    'cache-control': 'no-store',
+    'x-robots-tag': 'noindex, nofollow'
   });
+  headers.append('set-cookie', clearSessionCookie());
+  if (accountMode(env)) headers.append('set-cookie', await clearAccountSession(request, env));
+  return new Response(null, { status: 303, headers });
 }
 
 function unauthorized() {
@@ -269,7 +270,7 @@ export async function handlePreviewRequest(request, env, ctx, app, { injectIdent
   }
   const url = new URL(request.url);
   if (url.pathname === '/__preview/login') return handleLogin(request, env, url);
-  if (url.pathname === '/__preview/logout') return logout();
+  if (url.pathname === '/__preview/logout') return logout(request, env);
 
   const token = readCookie(request);
   if (!(await verifySession(env.PREVIEW_SESSION_SECRET, token))) {
