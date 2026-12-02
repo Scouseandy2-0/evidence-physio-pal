@@ -21,6 +21,8 @@ function assertSecurityHeaders(response, path) {
   assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin', `${path} COOP`);
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin', `${path} CORP`);
   assert.equal(response.headers.get('x-permitted-cross-domain-policies'), 'none', `${path} cross-domain policy`);
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer', `${path} referrer policy`);
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow', `${path} robots policy`);
   const permissions = response.headers.get('permissions-policy') || '';
   for (const feature of ['camera=()', 'microphone=()', 'geolocation=()', 'payment=()']) {
     assert.ok(permissions.includes(feature), `${path} permissions missing ${feature}`);

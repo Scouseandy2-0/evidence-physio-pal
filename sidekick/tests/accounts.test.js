@@ -223,6 +223,7 @@ test('login is rate-limited, same-origin only and sets a hardened cookie', async
 
   const good = await login(e, owner.email, owner.password);
   const setCookie = good.response.headers.get('set-cookie');
+  assert.match(setCookie, /^__Host-psk_account=/);
   assert.match(setCookie, /HttpOnly/);
   assert.match(setCookie, /Secure/);
   assert.match(setCookie, /SameSite=Lax/);
@@ -334,6 +335,21 @@ test('self and owner deletion remove workspace rows and protect the last owner',
   const removed = await accountsAPI(request('/api/account/admin/delete', { method: 'POST', cookie: ownerCookie, body: { accountId: second.data.account.id, confirm: 'DELETE' } }), e);
   assert.equal(removed.status, 200);
   assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(second.data.account.id).first()).count, 0);
+});
+
+test('deleting an owner removes its used-invite creation linkage but keeps the audit row', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const reviewer = await register(e, (await invite(e, ownerCookie, 'second-owner@example.com')).code, 'second-owner@example.com');
+  await e.DB.prepare("UPDATE accounts SET role = 'owner' WHERE id = ?").bind(reviewer.data.account.id).run();
+  const removed = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie: ownerCookie, body: { password: owner.password, confirm: 'DELETE' } }), e);
+  assert.equal(removed.status, 200);
+  const row = await e.DB.prepare('SELECT email, used_by, created_by FROM account_invites WHERE used_at IS NOT NULL').first();
+  assert.match(row.created_by, /^deleted:/);
+  assert.notEqual(row.created_by, owner.id);
+  assert.equal(row.email, 'second-owner@example.com');
+  assert.equal(row.used_by, reviewer.data.account.id);
 });
 
 test('owner can disable and re-enable a reviewer, revoking active sessions', async () => {

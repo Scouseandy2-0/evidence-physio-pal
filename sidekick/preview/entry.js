@@ -83,6 +83,7 @@ export default {
     if (publicAssets.has(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
       const response = withSecurityHeaders(await app(request, env));
       response.headers.set('referrer-policy', 'no-referrer');
+      response.headers.set('x-robots-tag', 'noindex, nofollow');
       return response;
     }
     // Force membership readiness off independently of dashboard configuration.
@@ -94,6 +95,7 @@ export default {
     });
     const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) }));
     response.headers.set('referrer-policy', 'no-referrer');
+    response.headers.set('x-robots-tag', 'noindex, nofollow');
     return response;
   }
 };

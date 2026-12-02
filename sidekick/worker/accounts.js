@@ -443,6 +443,8 @@ async function deleteAccountData(env, accountId, now) {
     env.DB.prepare('DELETE FROM account_sessions WHERE account_id = ?').bind(accountId),
     env.DB.prepare('DELETE FROM account_invites WHERE created_by = ? AND used_at IS NULL').bind(accountId),
     env.DB.prepare('UPDATE account_invites SET email = NULL, used_by = NULL WHERE used_by = ?').bind(accountId),
+    // Keep used-invite audit rows but remove the deleted account's linkage.
+    env.DB.prepare('UPDATE account_invites SET created_by = ? WHERE created_by = ? AND used_at IS NOT NULL').bind(tombstone, accountId),
     env.DB.prepare("UPDATE privacy_requests SET owner_id = ?, contact_email = '', status = 'closed', updated_at = ?, closed_at = COALESCE(closed_at, ?), open_key = NULL WHERE owner_id = ?").bind(tombstone, now, now, accountId),
     env.DB.prepare('DELETE FROM accounts WHERE id = ?').bind(accountId)
   ];
