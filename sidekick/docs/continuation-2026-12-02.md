@@ -4,7 +4,9 @@
 
 ## Current deployment — confirmed
 
-Runtime source `85ea8f9d6784eee985371cf96b1823f2912f4186` was successfully deployed from the MacBook as **`61b91dfc-05bd-40f7-a07f-a28009bf3d87`**. Authenticated dashboard verification confirms 100% traffic, and a read-only D1 query confirms migration 0004 plus both owner guards. The runner verified pre/post exports and unchanged owner workspace hash/revision. Public hosted checks pass 16/16 independently. See [the deployment record](deployment-2026-12-02.md) for evidence, private-backup location and remaining authenticated/device acceptance. Later documentation and runner-log privacy changes do not require a runtime redeploy.
+Runtime source `1c1e0fc4e9fdc1a4e1f6181ef3c3bd6ab3e5cada` is deployed as **`e4c4afc8-b4b3-45d3-a410-c60c31c459f1`**, 100% traffic. This is the native authentication-form origin fix; [root cause, browser regressions and hosted evidence](login-origin-fix-2026-12-02.md). All 16 public checks pass independently on recheck. The Mac runner confirmed no pending migrations and preserved owner workspace hash/revision; existing migration 0004 and both owner guards remain applied. Actual Safari sign-in/record acceptance is still to be observed after reloading the old login page.
+
+Previous version `61b91dfc-05bd-40f7-a07f-a28009bf3d87` deployed source `85ea8f9` and is the Worker rollback target. See [deployment history](deployment-2026-12-02.md) for private-backup location and remaining authenticated/device acceptance. Later documentation changes do not require a runtime redeploy.
 
 ## Earlier access limitation and MacBook handoff
 
@@ -23,7 +25,7 @@ The deployment runner has four offline orchestration regressions using fictional
 - Repository: Scouseandy2-0/evidence-physio-pal; application: `sidekick/`; branch: `review/opencode-2026-11-30`.
 - Recovered baseline: `3f0d2d8` (newer than supplied `781a33f`). OpenCode had completed the IS-A audit and a disabled-account password-disclosure fix. Its clean baseline independently passed 306/306 tests.
 - Security implementation committed to GitHub as `9177e9e`. Subsequent continuation changes are at the current branch tip; use `git log -1` rather than guessing a source SHA from a historical note.
-- Current remote deployment is `61b91dfc-05bd-40f7-a07f-a28009bf3d87`, source `85ea8f9`, ACCOUNT_MODE=multi and 100% traffic, independently confirmed in the authenticated dashboard.
+- Current remote deployment is `e4c4afc8-b4b3-45d3-a410-c60c31c459f1`, source `1c1e0fc`, ACCOUNT_MODE=multi and 100% traffic, independently confirmed in the authenticated dashboard.
 - Stable protected preview: https://physiosidekick-preview.theconfidentphysio.workers.dev . Current unauthenticated hosted checks pass 16/16. This tests access denial and headers, not new-source deployment, successful login, workspace persistence or migration application.
 - **Runtime source and migration are deployed.** The MacBook supplied the working CLI route; this remote workspace still lacks a usable Wrangler session. Do not deploy the separate legacy Sites app or change audience/authentication to work around that.
 - New app release label: `2026-12-02-account-reflow`. Billing stays hard-disabled in the independent preview. The live-only Stripe connector was rechecked; no isolated sandbox account was exposed and no live operation was performed.
@@ -64,7 +66,7 @@ The official DBCLS licence and download pages were independently reopened. They 
 
 ## Verification and its limits
 
-- Node regression suite: **318/318**; Python crosswalk/QC tests: **3/3**.
+- Node regression suite: **319/319**; Python crosswalk/QC tests: **3/3**.
 - Syntax, production build, independent preview build and both packaged Worker checks pass. Drizzle migration consistency check passes. Dependency audit: zero known vulnerabilities.
 - Automated local accessibility: **66/66** configurations have no selected axe violations, document overflow or uncaught browser errors. Chromium and axe versions are in [the report](accessibility-2026-12-02.json). CSP bypass exists only in the local audit context to inject axe; deployed CSP is checked separately and unchanged.
 - Existing hosted preview: **16/16** public security checks pass. No owner/reviewer credentials were available for a hosted authenticated run. No real account rows were created or removed.

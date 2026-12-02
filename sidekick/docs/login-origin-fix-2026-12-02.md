@@ -1,6 +1,6 @@
 # Native preview form origin fix — 2 December 2026
 
-Source fix validated; deployment confirmation is recorded below when complete.
+**Deployed:** `e4c4afc8-b4b3-45d3-a410-c60c31c459f1`, source `1c1e0fc4e9fdc1a4e1f6181ef3c3bd6ab3e5cada`, created 2 December 2026 at 15:27:26 UTC. Authenticated dashboard confirms 100% traffic.
 
 ## Fault and reproduction
 
@@ -33,4 +33,12 @@ Validated packaged module SHA-256: `37bc4cde7b868081ff4d374f2df19da85b2a05bb66c2
 
 Actual Safari sign-in and owner-record acceptance remain to be observed after the hosted fix. Do not claim a physical Safari result from Chromium testing.
 
-Current hosted login still has no-referrer until the corrected source is deployed. After deployment, reload the sign-in page before entering the password, because an already-open document retains the old policy.
+## Hosted confirmation
+
+The owner ran the Mac bootstrap with source `1c1e0fc4e9fdc1a4e1f6181ef3c3bd6ab3e5cada`. Supplied output confirms 319/319 tests, both builds and packaged checks, no pending migrations, valid private exports and unchanged owner workspace hash/revision. No asset files changed. Private evidence is in `~/Documents/PhysioSidekick-Backups/20261202T152701Z-1c1e0fc/`.
+
+The immediate hosted check returned the prior no-referrer header and the runner stopped after deployment. A subsequent independent complete 16-check pass succeeded without changing or redeploying code. Separate GET checks now confirm same-origin on all three authentication routes, no-referrer on the public manifest and no-store throughout. Rollout propagation is a plausible explanation for the initial stale response; the precise cause was not established. Do not describe the initial check as a passing run.
+
+The authenticated dashboard independently shows `e4c4afc8`, the exact deployed source message and 100% traffic. Verification completed 2026-12-02T15:31:57.084135+00:00. No additional Terminal run is needed for this fix.
+
+Reload the Safari sign-in page before entering the password, because an already-open document retains the old policy. Actual successful owner sign-in and record acceptance on Safari remain user verification; Chromium and header checks do not establish them. The earlier module digest is a local QA artifact hash, not a checksum claim for the Mac-built deployed module.

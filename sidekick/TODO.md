@@ -9,6 +9,13 @@ Updated 2 December 2026. Latest continuation and next actions: [docs/continuatio
 - Complete the independent Astra audit, remediate critical/high-risk findings, verify recovery/portability, privacy/supplier and Stripe sandbox gates, and obtain explicit owner release approval before charging or wider launch.
 - Maintain the current prototype restrictions and paid-sales hold. Review readiness before any change; postpone beyond May if necessary. No new external commitments implied.
 
+## Native sign-in fix deployment — 2 December 2026
+
+- [x] Reproduce the actual browser form failure and correct auth-page referrer policy without accepting null/cross-origin requests.
+- [x] Pass 319/319 Node tests, six real native-form Chromium checks and both build/package checks.
+- [x] Deploy source `1c1e0fc` as `e4c4afc8-b4b3-45d3-a410-c60c31c459f1`; independently confirm 100% traffic and public checks 16/16 on recheck.
+- [ ] Reload the Safari sign-in page, verify actual owner login and existing records. No further deployment command is needed for this fix. See [hotfix evidence](docs/login-origin-fix-2026-12-02.md).
+
 ## Protected preview deployment — 2 December 2026
 
 - [x] MacBook runner passed 318/318 Node tests, dependency audit, syntax, both builds and both packaged checks.

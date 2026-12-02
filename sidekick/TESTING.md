@@ -1,6 +1,6 @@
 # Validation
 
-Latest continuation (2 December 2026): 318/318 Node tests, 3/3 Python audit tests and 66/66 automated accessibility/reflow configurations. See [current evidence and limits](docs/continuation-2026-12-02.md); historical checkpoints below retain their original dates. Runtime source `85ea8f9` and migration 0004 are deployed as `61b91dfc-05bd-40f7-a07f-a28009bf3d87`; see [deployment evidence](docs/deployment-2026-12-02.md).
+Latest continuation (2 December 2026): 319/319 Node tests, 3/3 Python audit tests and 66/66 automated accessibility/reflow configurations. See [current evidence and limits](docs/continuation-2026-12-02.md); six native authentication-form browser checks also pass; historical checkpoints below retain their original dates. Runtime source `1c1e0fc` is deployed as `e4c4afc8-b4b3-45d3-a410-c60c31c459f1` with migration 0004 retained; see [deployment evidence](docs/deployment-2026-12-02.md).
 
 ## Automated
 

@@ -1,6 +1,10 @@
 # Protected preview deployment — 2 December 2026
 
-Status: deployed and independently checked. This is the existing protected preview; public launch, public registration and paid sales remain closed.
+Status: current protected preview is `e4c4afc8-b4b3-45d3-a410-c60c31c459f1`, source `1c1e0fc4e9fdc1a4e1f6181ef3c3bd6ab3e5cada`, 100% traffic. See [the native sign-in hotfix record](login-origin-fix-2026-12-02.md) for 319-test/browser/header evidence and remaining Safari acceptance. Public launch, public registration and paid sales remain closed.
+
+## Earlier deployment — 15:03:44 UTC
+
+The record below describes the preceding 61b91dfc deployment, retained as the rollback target.
 
 | Item | Verified value |
 | --- | --- |
