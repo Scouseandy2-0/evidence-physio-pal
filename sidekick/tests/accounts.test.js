@@ -385,6 +385,23 @@ test('owner can disable and re-enable a reviewer, revoking active sessions', asy
   assert.equal((await login(e, 'disable@example.com', reviewerPassword)).response.status, 200);
 });
 
+test('a wrong password does not reveal that an account is disabled', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const reviewer = await register(e, (await invite(e, ownerCookie)).code, 'quiet-disable@example.com');
+  const disabled = await accountsAPI(request('/api/account/admin/disable', { method: 'POST', cookie: ownerCookie, body: { accountId: reviewer.data.account.id } }), e);
+  assert.equal(disabled.status, 200);
+
+  const wrong = await login(e, 'quiet-disable@example.com', 'not-the-right-password');
+  assert.equal(wrong.response.status, 401);
+  assert.match(wrong.data.error, /did not match/i);
+
+  const right = await login(e, 'quiet-disable@example.com', reviewerPassword);
+  assert.equal(right.response.status, 403);
+  assert.match(right.data.error, /disabled/i);
+});
+
 test('the HTML account pages support login, registration and safe redirects', async () => {
   const e = env();
   const owner = await seedOwner(e.DB);

@@ -429,8 +429,10 @@ async function loginAccount(env, { email, password }, request, now) {
     await dummyPasswordCheck(password);
     return { error: 'That email and password did not match.', status: 401 };
   }
-  if (row.disabled_at) return { error: 'This account is disabled. Contact the preview owner.', status: 403 };
+  // Verify first so a wrong password cannot reveal that an account exists but
+  // is disabled. The disabled message is returned only to the credential holder.
   if (!(await verifyPassword(password, row))) return { error: 'That email and password did not match.', status: 401 };
+  if (row.disabled_at) return { error: 'This account is disabled. Contact the preview owner.', status: 403 };
   const session = await createSession(env, row.id, request, now);
   return { account: publicAccount(row), session, token: session.token };
 }

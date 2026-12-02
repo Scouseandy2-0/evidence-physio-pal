@@ -25,7 +25,7 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 
 - Accounts are invite-only. Invite codes are random 24-byte values stored as SHA-256 hashes, single-use, expiring and optionally bound to one normalised email address.
 - Passwords use PBKDF2-HMAC-SHA-256 with a per-account random salt and 100,000 iterations, the maximum accepted by the current Workers WebCrypto implementation. Stored iteration counts outside the supported range fail closed.
-- Password policy requires 12–128 characters, at least four distinct characters and a value different from the email address. Unknown-email logins run a dummy PBKDF2 derivation to reduce obvious timing differences.
+- Password policy requires 12–128 characters, at least four distinct characters and a value different from the email address. Unknown-email logins run a dummy PBKDF2 derivation to reduce obvious timing differences. A disabled account's status is disclosed only after the correct password is verified; a wrong password returns the same generic 401 as any other mismatch.
 - Display names are length-bounded and control characters are removed. Emails are trimmed, lower-cased and format-checked. Account lookup and creation are parameterised.
 - Owner-only routes list accounts and invites, create/revoke invites, and disable, re-enable or delete reviewers. Reviewer requests to owner routes return 404.
 - Account deletion removes the workspace, membership, sessions and unused invites, anonymises used-invite email/account linkage and privacy-register rows, removes the account row, and protects the last owner. Used-invite audit rows created by a deleted owner have their creator replaced with a random `deleted:` tombstone.
@@ -49,7 +49,7 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 
 ## Verification evidence
 
-- 305 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
+- 306 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
 - Hosted account flow: 18/18 checks passed on deployment `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`. Follow-up deployment `1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2` passed the public 16/16 check; the disabled-owner removal fix is covered by a unit regression.
 - Hosted preview-logout flow: 3/3 checks passed, including both cookies cleared, session revoked and old cookie rejected.
 - Public read-only hosted checks: 16/16 passed, including CSP/HSTS/frame/COOP/CORP/Permissions-Policy, no CORS, spoofed identity denial, account-page gating and secure cookie clearing.
