@@ -96,3 +96,9 @@ Owner approved use of the newer BESS pathway. Shoulder draft 2026-12-02.1 now ma
 ## Owner sign-offs closed
 
 [Owner clinical/security sign-offs](owner-signoffs-2026-12-02.md) records the explicit clinical/security approval, scope, versions and exclusions. Owner approval items are complete; public-release evidence and existing technical findings retain their own status. All earlier blanket statements that these owner approvals or the BESS deployment are outstanding are superseded. No application code changed in this record update.
+
+## Launch evidence follow-up
+
+- Keep [supplier product policy](PRIVACY-SUPPLIER-QUESTIONS.md#independent-preview-evidence-checklist) separate from current account evidence. The [privacy operations procedure](PRIVACY-OPERATIONS.md#verified-privacy-requests) distinguishes the app's working date from the applicable subject-access deadline.
+- Support and device-storage copy now distinguish clearing learning records from closing the app account. This is a source update; no hosted rendering or new deployment is established by this record.
+- Next hosted check: use two approved disposable accounts with distinct fictional learning records. Save and reload each account, then check the workspace and normal portfolio export against that account's fixture list. Record results without real emails or evidence payloads. Run any provider restore only into a separately verified disposable target from a synthetic backup. Stop if the target, permissions, or separation from owner data cannot be confirmed. Local restore evidence and public preview checks do not close these hosted checks.
