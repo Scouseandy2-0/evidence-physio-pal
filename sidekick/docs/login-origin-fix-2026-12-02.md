@@ -27,8 +27,10 @@ The fix does not accept `Origin: null`, relax cross-origin checks, add CORS, alt
 
 ## Deployment route
 
-This is a Worker-only fix: no browser asset changed from source `85ea8f9`. The packaged module can be uploaded through Cloudflare's existing Quick Edit file upload and deployed with the existing bindings/assets/configuration retained. No database migration, credentials change or another local bootstrap is required.
+This is a Worker-only fix: no browser asset changed from source `85ea8f9`. The direct dashboard route was attempted without changing editor contents: Quick Edit Upload did not expose a file chooser, and browser policy rejected loading the local module file. No dashboard deployment was made. Use the reviewed Mac bootstrap to deploy this source and its existing assets together; it preserves the current preview configuration and captures private exports again. There is no new database migration or password change in this fix.
 
 Validated packaged module SHA-256: `37bc4cde7b868081ff4d374f2df19da85b2a05bb66c29626bbc7ee09c1325d32`; size 150,119 bytes. The known rollback version is `61b91dfc-05bd-40f7-a07f-a28009bf3d87`. Retain the database's existing owner guards.
 
 Actual Safari sign-in and owner-record acceptance remain to be observed after the hosted fix. Do not claim a physical Safari result from Chromium testing.
+
+Current hosted login still has no-referrer until the corrected source is deployed. After deployment, reload the sign-in page before entering the password, because an already-open document retains the old policy.

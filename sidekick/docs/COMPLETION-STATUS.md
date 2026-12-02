@@ -2,6 +2,10 @@
 
 Updated 2 December 2026. **Current protected preview: `61b91dfc-05bd-40f7-a07f-a28009bf3d87`, deployed source `85ea8f9d6784eee985371cf96b1823f2912f4186`, 100% traffic.** Migration `0004_owner_guards.sql` and both owner guards are confirmed remotely. The MacBook runner verified private exports and unchanged owner workspace hash/revision. 318/318 Node tests and both build/package checks passed; public hosted checks pass 16/16 independently. See [deployment evidence](deployment-2026-12-02.md) and [continuation/handover](continuation-2026-12-02.md). The continuation corrects the earlier group-ID-only muscle inference. Historical dated checkpoints below retain their original results. Fixed scope remains V1-COMPLETION.md; governance and public/paid launch gates remain open. Older Sites preview remains version 46.
 
+## Reported native sign-in failure — fix ready, deployment pending
+
+The owner reported the preview form rejecting legitimate Safari submissions. A real Chromium native form reproduced `Origin: null` under the no-referrer response policy, leading to 403 before password verification. Source now uses same-origin referrer policy only for native authentication pages, retaining null/hostile-origin rejection and no external referrer. 319/319 Node tests and six packaged-Worker native-browser checks pass. See [root cause, checks and deployment state](login-origin-fix-2026-12-02.md). The current 61b91dfc deployment remains unchanged until the Mac bootstrap is run with the hotfix commit; earlier public checks did not establish native sign-in acceptance.
+
 ## Invite-only individual accounts — 1 December 2026
 
 Individual accounts are implemented and deployed to the dedicated preview only. They sit inside the existing preview password gate; they do not replace it, open public registration or change the Sites application.
