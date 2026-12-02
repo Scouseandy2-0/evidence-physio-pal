@@ -56,16 +56,38 @@ The gap is coverage, per-structure reference content and independent review. A l
 | Primal Pictures | Anatomy.tv commercial/OEM | Enquiry sent 30 November 2026 | OEM embedding rights, coverage, quote, technical demo |
 | Plasticboy | Downloadable assets / sister-company referral | Enquiry sent 30 November 2026 | Asset rights, browser delivery, coverage, update terms |
 | Zygote | OEM viewer or licensed MSK assets | Enquiry sent 30 November 2026 | Individual-muscle coverage, viewer API, commercial terms |
+| BodyParts3D 4.0 | Official DBCLS open-data archive | Licence verified 2 December 2026 as CC BY 4.0; PART-OF archive is not a complete muscle source | Full IS-A/PART-OF mesh audit, model registration, per-structure references, independent review |
 | Z-Anatomy | Open repository derived from BodyParts3D | Inspected; share-alike and mixed licences | Audited MSK subset and attribution/derivative analysis; not blanket-cleared |
 | Visible Body / Complete Anatomy | Consumer products / benchmarks | No commercial embedding licence established | Do not treat a consumer subscription as an embedding licence |
 
 Public product pages are not a licence. A reply, demo or downloadable asset is not a contract. Do not import proprietary models, screenshots or text from a benchmark product.
+
+## Open-data route: BodyParts3D 4.0
+
+Checked 2 December 2026. The official DBCLS BodyParts3D licence page (last updated 27 February 2025) licenses the database under **CC BY 4.0 International**. Required credit: “BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International”. This differs materially from the CC BY-SA 2.1 Japan terms attached to the pinned 3.0/OrganUI models: CC BY 4.0 permits commercial use and adaptation with attribution and has no share-alike condition. It is not a vendor contract, a coverage guarantee or an anatomical review.
+
+Official downloads checked:
+
+- [Download page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) and [licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+- `partof_BP3D_4.0_obj_99.zip` (62 MB): 1,258 OBJ meshes and 839 unique FMA concept IDs in the OBJ headers.
+- `isa_BP3D_4.0_obj_99.zip` (136 MB) and the published IS-A/PART-OF part lists.
+
+Mesh-level audit of the downloaded PART-OF archive:
+
+- 6 meshes have “muscle” in the English name and 49 have “bone”.
+- 237 of the current 242 skeletal source IDs appear in the PART-OF mesh headers; 5 do not (`FMA13509`, `BP28`, `BP24`, `FMA45097`, `FMA45098`).
+- Only 2 of the current 167 muscle source IDs with an FMA code appear in the PART-OF mesh headers. The PART-OF archive is therefore not a source for the current muscle set.
+- The published IS-A part list has 93 entries with “muscle” in the name, but this includes parent, zone and organ concepts. It is not a count of individual skeletal muscles. A mesh-level IS-A audit is still required before drawing a coverage conclusion.
+
+Conclusion: official 4.0 is the preferred open-data licence route for any new BodyParts3D-derived bone asset, and it may supply additional structures. It does not by itself satisfy V1-A. The current 3.0 muscle set cannot be replaced by the 4.0 PART-OF archive without losing coverage. Any re-preparation needs a full mesh/label audit, model registration, source-linked reference content and independent review. Do not relabel the existing 3.0 assets as CC BY 4.0; the licence follows the source copy and the adaptation.
 
 ## Decision rules
 
 - Do not purchase or accept terms until a written quote, coverage inventory, technical demo and licence review are available.
 - Do not use a consumer subscription as a substitute for commercial embedding rights.
 - Do not infer individual-muscle completeness from mesh count, grouped labels or a larger file.
+- Prefer the official CC BY 4.0 archive for new BodyParts3D-derived assets where the mesh audit supports it; do not relabel existing CC BY-SA 2.1 Japan assets.
+- Do not treat a permissive data licence as anatomical review, comprehensive coverage or clinical validation.
 - Do not claim independent anatomical review, comprehensive coverage or clinical validation from vendor marketing.
 - Do not remove the current model's partial/limitations labels while a replacement is unlicensed or unverified.
 - Keep the current model and references available only within their existing licence and attribution terms.
@@ -74,12 +96,13 @@ Public product pages are not a licence. A reply, demo or downloadable asset is n
 ## Next actions
 
 1. Follow up the five supplier enquiries and record replies/bounces without inventing responses.
-2. Shortlist candidates that can provide a named structure/side/head inventory and per-structure reference metadata.
-3. Request a time-limited technical demo covering our persistent panel, selection events, iPhone performance and offline/caching behaviour.
-4. Obtain written commercial, attribution, termination/portability, privacy and security terms.
-5. Have the owner review cost and contract risk before any purchase or agreement.
-6. If no compliant option is available, keep V1-A open and retain the current partial model with explicit limitations; do not substitute unlicensed content.
+2. Complete the IS-A 4.0 mesh audit against the current bone/muscle inventory and decide whether a bone refresh is worth the re-preparation, model-registration and review cost.
+3. Shortlist candidates that can provide a named structure/side/head inventory and per-structure reference metadata.
+4. Request a time-limited technical demo covering our persistent panel, selection events, iPhone performance and offline/caching behaviour.
+5. Obtain written commercial, attribution, termination/portability, privacy and security terms.
+6. Have the owner review cost and contract risk before any purchase or agreement.
+7. If no compliant option is available, keep V1-A open and retain the current partial model with explicit limitations; do not substitute unlicensed content.
 
 ## Limits
 
-This is a public-information and procurement record, not legal, tax or clinical advice. No supplier has been selected or paid. No reply, quote, contract, demo or licence is claimed unless separately recorded. The current anatomy remains partial and independently unreviewed.
+This is a public-information and procurement record, not legal, tax or clinical advice. No supplier has been selected or paid. No reply, quote, contract, demo or licence is claimed unless separately recorded. The BodyParts3D 4.0 audit is a licence and header-level coverage check, not a complete anatomical inventory, mesh-quality review or independent approval. The current anatomy remains partial and independently unreviewed.
