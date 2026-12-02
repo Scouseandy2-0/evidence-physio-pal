@@ -736,7 +736,7 @@ async function sendOwnerRecoveryEmail(env, email) {
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(10000),
         headers: {
           authorization: `Bearer ${env.RESEND_API_KEY}`,
