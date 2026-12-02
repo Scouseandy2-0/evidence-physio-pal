@@ -1,3 +1,5 @@
+> **Evening checkpoint, 2 December 2026:** see [current autonomous handover](autonomous-2026-12-02.md). Anatomy visibility/revision, recovery usability and privacy source changes are tested but not deployed; 338 Node tests pass. New 4.0 candidate QC found an ethmoid zero-area face; existing runtime geometry remains unchanged. Older branch/version/count statements below are historical.
+
 # PhysioSidekick continuation and authoritative handover
 
 2 December 2026. Read this first, then COMPLETION-STATUS.md for the product background. Preserve fixed V1-COMPLETION.md scope, existing blue identity and PhysioSidekick+ name. No public launch, purchases, live payments, new invitations or clinical approvals were made by this continuation.

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T15:17:51.108Z",
+  "checkedAt": "2026-12-02T19:28:47.879Z",
   "browser": "158.0.8127.0",
   "scope": "Actual packaged Worker, local HTTP loopback, native Chromium form navigation, fictional credentials/storage, no CSP bypass. Not a physical Safari or real-account acceptance result.",
   "passed": true,
@@ -14,31 +14,31 @@
   "requests": [
     {
       "path": "/__preview/login",
-      "origin": "http://127.0.0.1:42367",
+      "origin": "http://127.0.0.1:44233",
       "fetchSite": "same-origin",
       "status": 401
     },
     {
       "path": "/__preview/login",
-      "origin": "http://127.0.0.1:42367",
+      "origin": "http://127.0.0.1:44233",
       "fetchSite": "same-origin",
       "status": 303
     },
     {
       "path": "/__preview/account/login",
-      "origin": "http://127.0.0.1:42367",
+      "origin": "http://127.0.0.1:44233",
       "fetchSite": "same-origin",
       "status": 401
     },
     {
       "path": "/__preview/account/register",
-      "origin": "http://127.0.0.1:42367",
+      "origin": "http://127.0.0.1:44233",
       "fetchSite": "same-origin",
       "status": 400
     },
     {
       "path": "/__preview/login",
-      "origin": "http://127.0.0.1:44523",
+      "origin": "http://127.0.0.1:42557",
       "fetchSite": "same-site",
       "status": 403
     }

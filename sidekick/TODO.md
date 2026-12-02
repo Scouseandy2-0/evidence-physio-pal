@@ -1,3 +1,5 @@
+> **Evening checkpoint, 2 December 2026:** see [current autonomous handover](docs/autonomous-2026-12-02.md). Anatomy visibility/revision, recovery usability and privacy source changes are tested but not deployed; 338 Node tests pass. New 4.0 candidate QC found an ethmoid zero-area face; existing runtime geometry remains unchanged. Older branch/version/count statements below are historical.
+
 # PhysioSidekick — Version 1 to-do list
 
 Updated 2 December 2026. Latest continuation and next actions: [docs/continuation-2026-12-02.md](docs/continuation-2026-12-02.md). Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.

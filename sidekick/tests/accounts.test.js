@@ -627,8 +627,9 @@ test('owner recovery consumes its code once and revokes old sessions', async () 
     ...values, code: 'a'.repeat(43)
   })).status, 400);
 
+  assert.equal((await post(recover, {...values,code:code.slice(0,20)+' '+code.slice(20)})).status,400);
   const results = await Promise.all([
-    post(recover, values),
+    post(recover, {...values,code:` \t${code}\n `}),
     post(recover, values)
   ]);
 
@@ -787,8 +788,9 @@ test('email recovery is owner-scoped, throttled, expiring and single-use', async
     'UPDATE accounts SET email_reset_expires_at = ? WHERE id = ?'
   ).bind(Date.now() + 60000, owner.id).run();
 
+  assert.equal((await post(recover, {...values,code:code.slice(0,20)+' '+code.slice(20)})).status,400);
   const results = await Promise.all([
-    post(recover, values),
+    post(recover, {...values,code:` \t${code}\n `}),
     post(recover, values)
   ]);
 
@@ -827,4 +829,25 @@ test('failed email delivery invalidates the generated token', async t => {
   ).bind(owner.id).first();
 
   assert.equal(row.email_reset_hash, null);
+});
+
+
+test('recovery pages explain code handling, keep same-tab links and offer account return', async()=>{
+  const e=env({PREVIEW_OWNER_ID:'preview-owner'});const owner=await seedOwner(e.DB);const signed=await login(e,owner.email,owner.password);
+  const form=await (await accountPages(request('/__preview/account/recovery'),e)).text();
+  assert.match(form,/recovery-code-help/);assert.match(form,/spaces within it are not valid/);assert.doesNotMatch(form,/target="_blank"/);
+  const setup=await (await accountPages(request('/__preview/account/recovery-setup',{cookie:signed.cookie}),e)).text();
+  assert.match(setup,/href="\/#account-settings"/);
+});
+
+
+test('reviewer sessions cannot generate owner recovery codes',async()=>{
+ const e=env({PREVIEW_OWNER_ID:'preview-owner'});const owner=await seedOwner(e.DB);
+ const signed=await login(e,owner.email,owner.password);const code=await invite(e,signed.cookie,'fictional-reviewer@example.invalid');
+ const member=await register(e,code.code,'fictional-reviewer@example.invalid');assert.equal(member.response.status,201);
+ for(const method of ['GET','POST']){
+   const response=await accountPages(request('/__preview/account/recovery-setup',{method,cookie:member.cookie,...(method==='POST'?{form:true,body:new URLSearchParams({password:reviewerPassword}).toString()}:{})}),e);
+   assert.equal(response.status,403);
+ }
+ const row=await e.DB.prepare('SELECT recovery_code_hash FROM accounts WHERE id = ?').bind(owner.id).first();assert.equal(row.recovery_code_hash,null);
 });

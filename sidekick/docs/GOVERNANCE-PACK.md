@@ -75,6 +75,8 @@ Roles are processing-specific, not blanket labels. UK restricted transfer assess
 |---|---|---|---|
 | OpenAI ChatGPT Sites | hosting/identity/service operation; processor for hosted data under Sites DPA, platform account uses separately assessed | Sites terms and DPA identified 29 Nov; obtain applicability/account evidence, region, subprocessors, logs/backups, erasure/restore, support escalation; UK safeguards identified but effectiveness review outstanding | conditional prototype, wider/paid HOLD |
 | Cloudflare via Sites | Workers/D1 infrastructure through hosting chain | verify actual subprocessor/service, region, retention and restore; do not substitute Sherlock direct contract | covered only to extent Sites chain confirmed; HOLD wider |
+| Direct Cloudflare protected preview | Operator-managed Workers/D1; invite-only individual accounts, separate from Sites | Verified in wrangler.jsonc and preview entry; direct terms/DPA applicability, regions, log/backup expiry, subprocessors and transfer assessment still require account-specific evidence | private preview only; wider/paid HOLD |
+| Resend | Owner-only password recovery; recipient email, delivery metadata and code-bearing email body | Implementation verified; testing sender only. Do not log code-bearing bodies. Verify applicable terms/DPA, message/log retention, subprocessors, transfer route and abuse controls before general mail | owner testing only; public delivery HOLD |
 | Stripe PhysioSidekick+ | payment processing/subscriptions; controller or processor according to function and contract | live catalog, portal verified; obtain applicable terms/DPA, privacy, transfer, retention/exit and PCI responsibilities; sandbox and webhook pending | paid HOLD |
 | GitHub | source/version control, repository and administrator metadata; not an approved user-data store | owner confirms use; public repository, no real user records or secrets; verify applicable GitHub terms, access/MFA, private security evidence, transfer arrangements for admin metadata and recovery | source-only use; separate from hosting of user records |
 | Google consumer Gmail | owner-selected contact theconfidentphysio@gmail.com; voluntary support, rights communications | no verified business processor arrangement; obtain suitable business service/contract, security, retention and transfers or migrate | minimise prototype correspondence; wider/paid HOLD |
@@ -145,3 +147,8 @@ Private evidence log template: ID; gate; date; exact release/config; source/cont
 - UK subscription contracts guidance: https://www.gov.uk/government/publications/subscription-contracts
 - Draft subscription regulations: https://www.legislation.gov.uk/ukdsi/2026/9780348287912/part/1/data.xht
 - HMRC sole-trader records: https://www.gov.uk/self-employed-records/how-long-to-keep-your-records
+
+
+## 2 December 2026 architecture correction
+
+The direct protected preview and the legacy Sites deployment are distinct processing routes. Source privacy notice v2026-12-02.1 now describes both and the owner-only Resend flow; publication of this revision is pending. No direct Cloudflare or Resend contract, retention, transfer or legal approval is inferred from implementation or from the separate Project Sherlock arrangements. Latest implementation/test evidence and open tasks: [autonomous continuation](autonomous-2026-12-02.md). G02–G10 remain open to the extent listed above.

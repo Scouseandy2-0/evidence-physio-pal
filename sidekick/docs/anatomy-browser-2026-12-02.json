@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-02T19:33:43.151Z",
+  "scope": "Local Chromium fictional workspace; not Safari, VoiceOver, anatomical review or hosted acceptance.",
+  "browser": "158.0.8127.0",
+  "checks": [
+    "draft recall/reveal/rating/retry flow",
+    "real checksum-verified muscle model loaded",
+    "hide/restore/isolate/context/left-camera controls",
+    {
+      "width": 320,
+      "fontSize": "16px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "fontSize": "24px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "fontSize": "32px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "fontSize": "16px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "fontSize": "24px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "fontSize": "32px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "fontSize": "16px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "fontSize": "24px",
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "fontSize": "32px",
+      "violations": 0,
+      "overflow": false
+    },
+    "mobile expanded focus/Escape flow",
+    "no uncaught browser errors"
+  ]
+}

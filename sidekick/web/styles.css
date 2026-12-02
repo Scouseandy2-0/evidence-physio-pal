@@ -169,3 +169,5 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 .hero > *, .two-col > * { min-width:0; }
 .hero h2 { overflow-wrap:anywhere; }
 @media(max-width:650px) { .section-heading { flex-wrap:wrap; } }
+
+.anatomy-view-tools{flex:1 1 100%;min-width:0}.anatomy-view-tools summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}.anatomy-view-tools[open]{max-height:38svh;overflow:auto}.anatomy-workbench-tools{max-height:48svh;overflow:auto}

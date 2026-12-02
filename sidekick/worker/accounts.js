@@ -663,7 +663,8 @@ ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
 <label for="recovery-email">Email</label>
 <input id="recovery-email" name="email" type="email" autocomplete="email" required>
 <label for="recovery-code">Recovery code</label>
-<input id="recovery-code" name="code" type="password" autocomplete="off" required>
+<input id="recovery-code" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" aria-describedby="recovery-code-help" required>
+<p id="recovery-code-help" class="small">Paste the whole code. Spaces around it are ignored; spaces within it are not valid. Email codes expire after 15 minutes.</p>
 <label for="recovery-password">New password</label>
 <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
 <label for="recovery-confirm">Confirm password</label>
@@ -692,7 +693,7 @@ function emailRecoveryPage(message = '', status = 200) {
     title: 'Email password recovery',
     status,
     body: `<h1>Email password recovery</h1>
-<p>Request a temporary recovery code for your owner account.</p>
+<p>Request a temporary recovery code for your owner account. Keep this browser open, check your email, then return here to enter the code. Reviewer recovery is managed by the preview owner.</p>
 ${message ? `<p role="status">${escapeHTML(message)}</p>` : ''}
 <form method="post" action="/__preview/account/recovery-email">
 <label for="reset-email">Account email</label>
@@ -826,7 +827,7 @@ async function emailRecoveryRequest(request, env, ctx) {
 async function ownerRecovery(request, env, path) {
   const setup = path.endsWith('/recovery-setup');
   const ownerId = env.PREVIEW_OWNER_ID;
-  const denied = () => recoveryPage('Recovery details could not be verified.', 400);
+  const denied = () => recoveryPage('Recovery details could not be verified. Check the email and complete code, confirm both passwords match, or request a fresh email code.', 400);
 
   if (!ownerId) return recoveryPage('Recovery is unavailable.', 503);
 
@@ -855,7 +856,7 @@ async function ownerRecovery(request, env, path) {
 <input id="current-password" name="password" type="password" autocomplete="current-password" required>
 <button type="submit">Generate recovery code</button>
 </form>
-<p class="small"><a href="/">Return to workspace</a></p>`
+<p class="small"><a href="/#account-settings">Return to account settings</a></p>`
         });
       }
     }
@@ -904,12 +905,12 @@ async function ownerRecovery(request, env, path) {
 <label for="saved-code">Recovery code</label>
 <input id="saved-code" readonly value="${escapeHTML(code)}">
 <p>Keep this separate from your account password. Do not send it to anyone.</p>
-<p class="small"><a href="/">Return to workspace</a></p>`
+<p class="small"><a href="/#account-settings">Return to account settings</a></p>`
       });
     }
 
     const email = normalizeEmail(form.get('email'));
-    const code = form.get('code') || '';
+    const code = String(form.get('code') || '').trim();
     const password = form.get('password');
 
     if (!email || !/^[A-Za-z0-9_-]{43}$/.test(code) ||

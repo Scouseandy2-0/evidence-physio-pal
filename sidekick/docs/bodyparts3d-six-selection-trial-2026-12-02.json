@@ -1,0 +1,552 @@
+{
+  "scope": "Isolated geometry trial; not a deployed atlas or independent approval.",
+  "inputs": {
+    "archive": {
+      "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+      "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+      "bytes": 142717267
+    },
+    "elements": {
+      "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_element_parts.txt",
+      "sha256": "a3de74423f943b0d724ae8f59b3a817f87c423a544f8db98113b1980817cbeaf",
+      "bytes": 1142159
+    }
+  },
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "licenceURL": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "changes": "OBJ to indexed GLB; source triangles retained, area-weighted normals recalculated; float32 positions; shared (x,z,-y)*0.001 transform. No decimation or per-mesh centring.",
+  "selectionMappings": [
+    {
+      "system": "skeleton",
+      "id": "right-humerus",
+      "name": "Right humerus",
+      "groupSourceId": "FMA23130",
+      "sourceMeshIds": [
+        "FMA23130"
+      ],
+      "completeSourceIds": [
+        "FMA23130"
+      ],
+      "partialSourceIds": [
+        "FMA23130"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ3368"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    },
+    {
+      "system": "skeleton",
+      "id": "right-femur",
+      "name": "Right femur",
+      "groupSourceId": "FMA24474",
+      "sourceMeshIds": [
+        "FMA24474"
+      ],
+      "completeSourceIds": [
+        "FMA24474"
+      ],
+      "partialSourceIds": [
+        "FMA24474"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ3365"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    },
+    {
+      "system": "muscles",
+      "id": "deltoid",
+      "name": "Deltoid",
+      "groupSourceId": "FMA32521",
+      "sourceMeshIds": [
+        "FMA34680",
+        "FMA34681",
+        "FMA34682",
+        "FMA34683",
+        "FMA34684",
+        "FMA34685"
+      ],
+      "completeSourceIds": [
+        "FMA34680",
+        "FMA34681",
+        "FMA34682",
+        "FMA34683",
+        "FMA34684",
+        "FMA34685"
+      ],
+      "partialSourceIds": [
+        "FMA34680",
+        "FMA34681",
+        "FMA34682",
+        "FMA34683",
+        "FMA34684",
+        "FMA34685"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ1467",
+        "FJ1467M",
+        "FJ1468",
+        "FJ1468M",
+        "FJ1513",
+        "FJ1513M"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    },
+    {
+      "system": "muscles",
+      "id": "supraspinatus",
+      "name": "Supraspinatus",
+      "groupSourceId": "FMA9629",
+      "sourceMeshIds": [
+        "FMA32544",
+        "FMA32545"
+      ],
+      "completeSourceIds": [
+        "FMA32544",
+        "FMA32545"
+      ],
+      "partialSourceIds": [
+        "FMA32544",
+        "FMA32545"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ1506",
+        "FJ1506M"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    },
+    {
+      "system": "muscles",
+      "id": "gastrocnemius",
+      "name": "Gastrocnemius",
+      "groupSourceId": "FMA22541",
+      "sourceMeshIds": [
+        "FMA45957",
+        "FMA45958",
+        "FMA45960",
+        "FMA45961"
+      ],
+      "completeSourceIds": [
+        "FMA45957",
+        "FMA45958",
+        "FMA45960",
+        "FMA45961"
+      ],
+      "partialSourceIds": [
+        "FMA45957",
+        "FMA45958",
+        "FMA45960",
+        "FMA45961"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ1394",
+        "FJ1394M",
+        "FJ1397",
+        "FJ1397M"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    },
+    {
+      "system": "muscles",
+      "id": "soleus",
+      "name": "Soleus",
+      "groupSourceId": "FMA22542",
+      "sourceMeshIds": [
+        "FMA22558",
+        "FMA22559"
+      ],
+      "completeSourceIds": [
+        "FMA22558",
+        "FMA22559"
+      ],
+      "partialSourceIds": [
+        "FMA22558",
+        "FMA22559"
+      ],
+      "unmappedSourceIds": [],
+      "candidateElementFiles": [
+        "FJ1437",
+        "FJ1437M"
+      ],
+      "allConstituentsMapped": true,
+      "independentlyReviewed": false
+    }
+  ],
+  "elements": [
+    {
+      "element": "FJ1394",
+      "sourceSha256": "5601928fae85667b7ee9c04a2264955cbc55be1f0541adc4793110110a22ee16",
+      "glbSha256": "4b89ed1a96d34f2bb47d90f9171301a9438226b8194b4eb108cd4cb663c00a19",
+      "sourceBytes": 201402,
+      "glbBytes": 79604,
+      "vertices": 1748,
+      "triangles": 3052,
+      "viewBounds": {
+        "min": [
+          -0.11699200000000001,
+          0.132801,
+          0.00580911
+        ],
+        "max": [
+          -0.061167000000000006,
+          0.42326100000000005,
+          0.0806506
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4883041410396203e-08
+    },
+    {
+      "element": "FJ1394M",
+      "sourceSha256": "66c438114ee4478c4f8f425aa1e1fed77e4f12c6756a5677214c358e7e5240fe",
+      "glbSha256": "3fbbd11eeacb21e5df84096f131d27a23d3a2acb452b0ea9b3e0eaa2ead2a5bc",
+      "sourceBytes": 199917,
+      "glbBytes": 79556,
+      "vertices": 1746,
+      "triangles": 3052,
+      "viewBounds": {
+        "min": [
+          0.061167000000000006,
+          0.132801,
+          0.00580911
+        ],
+        "max": [
+          0.11699200000000001,
+          0.42326100000000005,
+          0.0806506
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4883041410396203e-08
+    },
+    {
+      "element": "FJ1397",
+      "sourceSha256": "37c288a07483428b4595fea6501e49596950c7c0b4c8e1154f5c591adf541957",
+      "glbSha256": "115968c1915d04b855c1ee35158761e35856992c287190f6ad4fffb110848ab1",
+      "sourceBytes": 260737,
+      "glbBytes": 101412,
+      "vertices": 2263,
+      "triangles": 3842,
+      "viewBounds": {
+        "min": [
+          -0.0742357,
+          0.122833,
+          0.0136614
+        ],
+        "max": [
+          -0.0217597,
+          0.432102,
+          0.0926934
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4884948718041358e-08
+    },
+    {
+      "element": "FJ1397M",
+      "sourceSha256": "742feb22411fd9bc9e1c8d9497aadb56494a41dfbbd6b1fcded5e9e094413617",
+      "glbSha256": "2bbfe0412347760a9094de3a8a369bdcbf86c3b5bb9419c7a9e9d87b08d1dbff",
+      "sourceBytes": 258403,
+      "glbBytes": 101436,
+      "vertices": 2264,
+      "triangles": 3842,
+      "viewBounds": {
+        "min": [
+          0.0217597,
+          0.122833,
+          0.0136614
+        ],
+        "max": [
+          0.0742358,
+          0.432102,
+          0.0926934
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4884948718041358e-08
+    },
+    {
+      "element": "FJ1437",
+      "sourceSha256": "feecae3222d088f7b90dd6550c896b5c46572f3f36fceee3a25167ce8c92ddf7",
+      "glbSha256": "01cd71f0495ce0f34cacc518ab79165bdc21178b3e4df46ac2d2f918338e2eb1",
+      "sourceBytes": 306798,
+      "glbBytes": 118196,
+      "vertices": 2674,
+      "triangles": 4418,
+      "viewBounds": {
+        "min": [
+          -0.115785,
+          0.032464,
+          0.0321986
+        ],
+        "max": [
+          -0.035600099999999996,
+          0.358617,
+          0.0911189
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4900207512269503e-08
+    },
+    {
+      "element": "FJ1437M",
+      "sourceSha256": "036fb1338d91871b43a0043ba6504cd3b065bf572c3d28e3dc7fc58f2c201ce2",
+      "glbSha256": "6b149f802feddab6f596a1ef0274536234598f697e64f94ab8140019a9891464",
+      "sourceBytes": 303424,
+      "glbBytes": 118196,
+      "vertices": 2674,
+      "triangles": 4418,
+      "viewBounds": {
+        "min": [
+          0.035600099999999996,
+          0.032464,
+          0.0321986
+        ],
+        "max": [
+          0.115785,
+          0.358617,
+          0.0911189
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 1.4900207512269503e-08
+    },
+    {
+      "element": "FJ1467",
+      "sourceSha256": "a859d953b42236338eba6a70d90b8a93e6ff7b32aaacf128d5087834d0e6aca2",
+      "glbSha256": "5952051506f3bdab8ed150113d1f692f7199f7221257f19dd4be2992d06702da",
+      "sourceBytes": 92353,
+      "glbBytes": 38580,
+      "vertices": 916,
+      "triangles": 1300,
+      "viewBounds": {
+        "min": [
+          -0.227228,
+          1.20509,
+          0.0408371
+        ],
+        "max": [
+          -0.14658600000000002,
+          1.34922,
+          0.103338
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.9509277505753744e-08
+    },
+    {
+      "element": "FJ1467M",
+      "sourceSha256": "7166e485433d808926f1827c4c9f5e0d7f2b5d0c5b4fcfcc3c0e3de1a4149a49",
+      "glbSha256": "230eb0e77d8e149544ea28ce470a99a2e11dc61ce342921cecf8344aa574cca4",
+      "sourceBytes": 91631,
+      "glbBytes": 38640,
+      "vertices": 918,
+      "triangles": 1300,
+      "viewBounds": {
+        "min": [
+          0.14658600000000002,
+          1.20509,
+          0.0408371
+        ],
+        "max": [
+          0.227228,
+          1.34922,
+          0.10333700000000001
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.9509277505753744e-08
+    },
+    {
+      "element": "FJ1468",
+      "sourceSha256": "eb2312006561f89792e1c0ce10acab5174230730d6b5e8008d114577c2611d7b",
+      "glbSha256": "6d2ff6e5715d728b68cee7b724026bb8032986f8092feffcb9529610a752c6f6",
+      "sourceBytes": 223419,
+      "glbBytes": 89700,
+      "vertices": 2592,
+      "triangles": 2206,
+      "viewBounds": {
+        "min": [
+          -0.203619,
+          1.2038499999999999,
+          0.0751252
+        ],
+        "max": [
+          -0.08855500000000001,
+          1.35539,
+          0.12133100000000001
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.9547424324790654e-08
+    },
+    {
+      "element": "FJ1468M",
+      "sourceSha256": "2039cf3bdbb896f274016cde5e48561ccd2d2d499863daf0a9712a2b252d820e",
+      "glbSha256": "80217e51148a61880f56fc94cb27e4f7831038d82f568857089321718bd6aac3",
+      "sourceBytes": 221768,
+      "glbBytes": 89988,
+      "vertices": 2604,
+      "triangles": 2206,
+      "viewBounds": {
+        "min": [
+          0.08855500000000001,
+          1.2038499999999999,
+          0.0751252
+        ],
+        "max": [
+          0.203619,
+          1.35539,
+          0.12133100000000001
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.9547424324790654e-08
+    },
+    {
+      "element": "FJ1506",
+      "sourceSha256": "afa5b8f0329403c137f21360b0400368bf3db3e1981b864ee73b4b1e29dd1307",
+      "glbSha256": "a2bb35cc0a247f83fb4cd8e469916f2af5ec81153ca889fac6e7795f4b756d81",
+      "sourceBytes": 75934,
+      "glbBytes": 31768,
+      "vertices": 843,
+      "triangles": 878,
+      "viewBounds": {
+        "min": [
+          -0.18844300000000003,
+          1.30734,
+          0.0129613
+        ],
+        "max": [
+          -0.063876,
+          1.34236,
+          0.0919013
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.943298320154611e-08
+    },
+    {
+      "element": "FJ1506M",
+      "sourceSha256": "ccc924dfdc64c576a784be1349bf3224c26759a01f7b7251e6cf71aaafab644c",
+      "glbSha256": "cd4832a8bd1d7dd700573987e46a4fdde674b82be2c3d64c605e2858125bc798",
+      "sourceBytes": 74830,
+      "glbBytes": 31752,
+      "vertices": 842,
+      "triangles": 878,
+      "viewBounds": {
+        "min": [
+          0.063876,
+          1.30734,
+          0.0129613
+        ],
+        "max": [
+          0.18844300000000003,
+          1.3423699999999998,
+          0.0919013
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.943298320154611e-08
+    },
+    {
+      "element": "FJ1513",
+      "sourceSha256": "444a9ed72691d1199eabd57e9e0745518fab143a53452aff80ad602dee105002",
+      "glbSha256": "19c9c9ce27cb4b5e576b9f0e8cb132d7c46e5e39fd811928b946eb42452c394f",
+      "sourceBytes": 156898,
+      "glbBytes": 63760,
+      "vertices": 1665,
+      "triangles": 1900,
+      "viewBounds": {
+        "min": [
+          -0.219171,
+          1.18775,
+          0.00272512
+        ],
+        "max": [
+          -0.08283410000000001,
+          1.33984,
+          0.079253
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.958557136587217e-08
+    },
+    {
+      "element": "FJ1513M",
+      "sourceSha256": "49582b67d61f8938748d31226127fa40c56cddf6f5826fd5c8b8d8ad64ca67cb",
+      "glbSha256": "4002110686a631f674aaab15bfc49c0ce9346bedb1fd2777d0d0ed158283911e",
+      "sourceBytes": 156494,
+      "glbBytes": 64072,
+      "vertices": 1678,
+      "triangles": 1900,
+      "viewBounds": {
+        "min": [
+          0.08283410000000001,
+          1.18775,
+          0.00272512
+        ],
+        "max": [
+          0.219171,
+          1.33984,
+          0.079253
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.958557136587217e-08
+    },
+    {
+      "element": "FJ3365",
+      "sourceSha256": "fdb4ca8433fbc2c528e2b5e6ed68d659f787febd46401a564920f947f9f76356",
+      "glbSha256": "dca41cdfe55a95aa6cc5edfbfcf7121203bc4afc4a169796e3c37315d62da01a",
+      "sourceBytes": 191876,
+      "glbBytes": 75992,
+      "vertices": 1574,
+      "triangles": 3102,
+      "viewBounds": {
+        "min": [
+          -0.150134,
+          0.36815,
+          0.0495302
+        ],
+        "max": [
+          -0.0318943,
+          0.834252,
+          0.112192
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 2.9792785682936085e-08
+    },
+    {
+      "element": "FJ3368",
+      "sourceSha256": "7cb62a309c0b5adf510513e1e3c32bcee0c1e8a91446e5ed729f16c195288e32",
+      "glbSha256": "a505e2c3cea1089c877c5a3b7cf994a4c08086deb9c8fcc7b136635f88348d73",
+      "sourceBytes": 256326,
+      "glbBytes": 100012,
+      "vertices": 2233,
+      "triangles": 3784,
+      "viewBounds": {
+        "min": [
+          -0.240841,
+          1.0292000000000001,
+          0.0510391
+        ],
+        "max": [
+          -0.14009000000000002,
+          1.33654,
+          0.100219
+        ]
+      },
+      "maxFloat32CoordinateErrorInViewUnits": 5.9509277505753744e-08
+    }
+  ],
+  "totals": {
+    "uniqueElements": 16,
+    "sourceBytes": 3072210,
+    "glbBytes": 1222664
+  },
+  "independentlyReviewed": false,
+  "limitations": [
+    "No inferred side/head labels for elements. Original selection mappings retained.",
+    "Float32 packing may round coordinates; no anatomical surface approval.",
+    "No anatomical registration, orientation, topology, mobile or rendering acceptance.",
+    "No nerve geometry, reference-content expansion or completeness claim."
+  ]
+}

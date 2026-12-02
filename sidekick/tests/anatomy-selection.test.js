@@ -28,6 +28,15 @@ test('real application pickers show reference fields, keep gaps visible, and ope
    assert.deepEqual([...panel.querySelectorAll('dt')].map(n=>n.textContent),['Origin','Insertion','Actions','Nerve supply']);
    assert.ok([...panel.querySelectorAll('dd')].every(n=>n.textContent.trim()));
   }
+  change('#anatomy-practice-mode','Origin');document.querySelector('#start-anatomy-practice').click();
+  assert.equal(document.querySelector('#anatomy-practice-panel').textContent.includes('Lateral clavicle'),false);
+  assert.match(document.querySelector('#anatomy-practice-panel').textContent,/0 self-rated/);
+  document.querySelector('#reveal-anatomy-answer').click();
+  assert.ok(document.querySelector('#anatomy-practice-panel a[href^="https://"]'));
+  document.querySelector('#anatomy-rate-again').click();
+  assert.match(document.querySelector('#anatomy-practice-panel').textContent,/1 self-rated/);
+  document.querySelector('#end-anatomy-practice').click();
+  assert.match(document.querySelector('#anatomy-practice-panel').textContent,/No learning time/);
   const bench=document.querySelector('#anatomy-workbench');assert.ok(bench.classList.contains('is-expanded'));assert.equal(document.body.style.overflow,'hidden');
   document.querySelector('#hide-anatomy-details').click();assert.equal(document.querySelector('#anatomy-selection').hidden,true);
   change('#anatomy-quick-select','trapezius');assert.equal(document.querySelector('#anatomy-selection').hidden,false);assert.match(document.querySelector('#anatomy-selection').textContent,/Spinal accessory/);
