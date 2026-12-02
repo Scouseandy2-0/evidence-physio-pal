@@ -67,6 +67,16 @@ test('owner account dialog lists reviewers, disables them and removes an account
     await new Promise(resolve => setTimeout(resolve, 0));
 
     assert.equal(dialog.open, true);
+    assert.match(dialog.textContent, /Security & recovery/);
+    assert.equal(
+      document.querySelector('#account-recovery-setup').getAttribute('href'),
+      '/__preview/account/recovery-setup'
+    );
+    assert.equal(
+      document.querySelector('#account-recovery-email').getAttribute('href'),
+      '/__preview/account/recovery-email'
+    );
+
     const text = dialog.textContent;
     assert.match(text, /Your account/);
     assert.match(text, /preview@example\.invalid/);

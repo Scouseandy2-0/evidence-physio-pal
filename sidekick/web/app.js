@@ -1224,7 +1224,18 @@ async function accountDialog() {
     return;
   }
   const account = info.account;
-  openDialog(`<h2 id="dialog-title">Your account</h2><p><strong>${esc(account.name)}</strong><br>${esc(account.email)} · ${account.role === 'owner' ? 'Preview owner' : 'Reviewer'}</p><p class="subtle">Session expires ${esc(accountSessionExpiry(info))}. Sessions last up to seven days; signing out revokes this session.</p><div class="button-row"><button class="button secondary" id="account-export">Export account data</button><button class="button secondary" id="account-password">Change password</button><button class="button secondary" id="account-sync">Account saving status</button></div><h3>Sign out</h3><p>Signing out revokes this browser session. The private preview gate stays signed in on this device.</p><button class="button secondary" id="account-signout">Sign out of this account</button><h3>Close your account</h3><p>Closing removes your workspace and account rows. Export first. This does not erase supplier backups or downloaded copies.</p><button class="danger-button" id="account-delete">Review closing my account</button>${account.role === 'owner' ? `<h3>Invite a reviewer</h3><p>Registration is invite-only. The code is shown once; share the link privately. Reviewer accounts cannot see your workspace or the owner inbox.</p><form id="invite-form"><div class="field"><label for="invite-email">Email (optional)</label><input id="invite-email" type="email" autocomplete="email" maxlength="254" placeholder="Restrict the invite to one email"></div><div class="field"><label for="invite-hours">Invite lifetime</label><select id="invite-hours"><option value="24">24 hours</option><option value="72" selected>3 days</option><option value="168">7 days</option></select></div><button class="button" type="submit">Create invite</button></form><p id="invite-status" role="status"></p><div id="invite-list"></div><div id="account-list"></div>` : ''}`);
+  openDialog(`<h2 id="dialog-title">Your account</h2><p><strong>${esc(account.name)}</strong><br>${esc(account.email)} · ${account.role === 'owner' ? 'Preview owner' : 'Reviewer'}</p><p class="subtle">Session expires ${esc(accountSessionExpiry(info))}. Sessions last up to seven days; signing out revokes this session.</p><div class="button-row"><button class="button secondary" id="account-export">Export account data</button><button class="button secondary" id="account-password">Change password</button><button class="button secondary" id="account-sync">Account saving status</button></div>
+<h3>Security &amp; recovery</h3>
+<p>Keep your account password and recovery credentials secure.</p>
+${info.preview && account.role === 'owner' && account.id === 'preview-owner' ? `
+<div class="button-row">
+<a class="button secondary" id="account-recovery-setup" href="/__preview/account/recovery-setup">Generate emergency recovery code</a>
+<a class="button secondary" id="account-recovery-email" href="/__preview/account/recovery-email">Email me a recovery code</a>
+</div>
+<p class="subtle">Generating a new emergency code replaces the previous one. Changing or resetting your password invalidates existing recovery codes. Store your emergency code securely.</p>
+<p class="subtle">Email recovery codes expire after 15 minutes.</p>
+` : '<p class="subtle">If you cannot access your account, contact the preview owner.</p>'}
+<h3>Sign out</h3><p>Signing out revokes this browser session. The private preview gate stays signed in on this device.</p><button class="button secondary" id="account-signout">Sign out of this account</button><h3>Close your account</h3><p>Closing removes your workspace and account rows. Export first. This does not erase supplier backups or downloaded copies.</p><button class="danger-button" id="account-delete">Review closing my account</button>${account.role === 'owner' ? `<h3>Invite a reviewer</h3><p>Registration is invite-only. The code is shown once; share the link privately. Reviewer accounts cannot see your workspace or the owner inbox.</p><form id="invite-form"><div class="field"><label for="invite-email">Email (optional)</label><input id="invite-email" type="email" autocomplete="email" maxlength="254" placeholder="Restrict the invite to one email"></div><div class="field"><label for="invite-hours">Invite lifetime</label><select id="invite-hours"><option value="24">24 hours</option><option value="72" selected>3 days</option><option value="168">7 days</option></select></div><button class="button" type="submit">Create invite</button></form><p id="invite-status" role="status"></p><div id="invite-list"></div><div id="account-list"></div>` : ''}`);
   document.querySelector('#account-sync').onclick = syncDialog;
   document.querySelector('#account-export').onclick = async () => {
     try {
@@ -1234,6 +1245,16 @@ async function accountDialog() {
     } catch (error) { toast(error.message); }
   };
   document.querySelector('#account-password').onclick = accountPasswordDialog;
+  for (const id of ['account-recovery-setup', 'account-recovery-email']) {
+    const link = document.querySelector('#' + id);
+    if (link) link.addEventListener('click', event => {
+      if (hasOpenDraft() || sync?.pending || sync?.invalidPending || sync?.status !== 'saved' || sync?.combining || sync?.replacing) {
+        event.preventDefault();
+        toast('Save or cancel open drafts and wait for Account saved before opening recovery settings.');
+      }
+    });
+  }
+
   document.querySelector('#account-signout').onclick = async () => {
     const button = document.querySelector('#account-signout');
     button.disabled = true;
