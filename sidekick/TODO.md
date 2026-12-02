@@ -9,6 +9,14 @@ Updated 2 December 2026. Latest continuation and next actions: [docs/continuatio
 - Complete the independent Astra audit, remediate critical/high-risk findings, verify recovery/portability, privacy/supplier and Stripe sandbox gates, and obtain explicit owner release approval before charging or wider launch.
 - Maintain the current prototype restrictions and paid-sales hold. Review readiness before any change; postpone beyond May if necessary. No new external commitments implied.
 
+## Protected preview deployment — 2 December 2026
+
+- [x] MacBook runner passed 318/318 Node tests, dependency audit, syntax, both builds and both packaged checks.
+- [x] Privately export and locally restore-check D1 before/after migration; owner workspace hash/revision preserved.
+- [x] Apply `0004_owner_guards.sql`; independently confirm both triggers and the migration record remotely.
+- [x] Deploy source `85ea8f9` as `61b91dfc-05bd-40f7-a07f-a28009bf3d87`; independently confirm 100% traffic and public hosted checks 16/16.
+- [ ] Authorised in-app acceptance of release label, existing records, reload/save and reviewer/device workflows. See [deployment evidence](docs/deployment-2026-12-02.md).
+
 ## Account and preview checkpoint — 1 December 2026
 
 - [x] Implement invite-only individual accounts behind the existing preview gate: owner/reviewer roles, PBKDF2 password hashes, hashed 7-day sessions, owner disable/re-enable, account-scoped export and in-app account closure.

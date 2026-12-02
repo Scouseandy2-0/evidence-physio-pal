@@ -2,11 +2,15 @@
 
 2 December 2026. Read this first, then COMPLETION-STATUS.md for the product background. Preserve fixed V1-COMPLETION.md scope, existing blue identity and PhysioSidekick+ name. No public launch, purchases, live payments, new invitations or clinical approvals were made by this continuation.
 
-## Authenticated deployment follow-up — MacBook
+## Current deployment — confirmed
+
+Runtime source `85ea8f9d6784eee985371cf96b1823f2912f4186` was successfully deployed from the MacBook as **`61b91dfc-05bd-40f7-a07f-a28009bf3d87`**. Authenticated dashboard verification confirms 100% traffic, and a read-only D1 query confirms migration 0004 plus both owner guards. The runner verified pre/post exports and unchanged owner workspace hash/revision. Public hosted checks pass 16/16 independently. See [the deployment record](deployment-2026-12-02.md) for evidence, private-backup location and remaining authenticated/device acceptance. Later documentation and runner-log privacy changes do not require a runtime redeploy.
+
+## Earlier access limitation and MacBook handoff
 
 The owner completed dashboard sign-in and approved a narrowly scoped Wrangler connection (account/user read, Workers scripts write, D1 write). The Cloudflare confirmation page showed authorisation granted, but the selected execution environment blocked the CLI's connection to `https://dash.cloudflare.com:443` by network policy. `wrangler whoami --json` subsequently reported `loggedIn:false`; no credential file was created. Further approvals in this remote session are not a verified remedy.
 
-Authenticated dashboard evidence supersedes the older deployment assumption below: active version prefix **10d2abec**, 100% traffic, message `review/opencode-2026-11-30 3f0d2d8 disabled-account login disclosure fix`, created 2 December 2026 at 00:54:47 UTC. D1 is `physiosidekick-preview-db`, ID matching wrangler.jsonc; its dashboard offers a seven-day Time Travel window. A current recovery bookmark was obtained read-only. No portable database export, migration, code edit or deployment was completed during this follow-up.
+Authenticated dashboard evidence supersedes the older deployment assumption below: active version prefix **10d2abec**, 100% traffic, message `review/opencode-2026-11-30 3f0d2d8 disabled-account login disclosure fix`, created 2 December 2026 at 00:54:47 UTC. D1 is `physiosidekick-preview-db`, ID matching wrangler.jsonc; its dashboard offers a seven-day Time Travel window. A current recovery bookmark was obtained read-only. At that point no portable export, migration or deployment had been completed; the later MacBook run above closed those steps.
 
 The owner is using the **MacBook**. Do not assume the iMac's Documents checkout exists there. `scripts/bootstrap-mac-preview.sh` downloads a fresh immutable GitHub source archive into a new temporary directory. If needed it prepares an official temporary Node 24 runtime, verifies the published SHA-256 and leaves system shell settings unchanged. It does not clone over an existing folder. Supply a reviewed full source SHA through `PHYSIOSIDEKICK_SOURCE_REF`; the final response pins the actual helper commit.
 
@@ -19,15 +23,15 @@ The deployment runner has four offline orchestration regressions using fictional
 - Repository: Scouseandy2-0/evidence-physio-pal; application: `sidekick/`; branch: `review/opencode-2026-11-30`.
 - Recovered baseline: `3f0d2d8` (newer than supplied `781a33f`). OpenCode had completed the IS-A audit and a disabled-account password-disclosure fix. Its clean baseline independently passed 306/306 tests.
 - Security implementation committed to GitHub as `9177e9e`. Subsequent continuation changes are at the current branch tip; use `git log -1` rather than guessing a source SHA from a historical note.
-- Latest recorded remote deployment remains `1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2`, source `781a33f`, ACCOUNT_MODE=multi. This continuation did not obtain authenticated Cloudflare deployment history and cannot certify that recorded version is still the traffic target.
+- Current remote deployment is `61b91dfc-05bd-40f7-a07f-a28009bf3d87`, source `85ea8f9`, ACCOUNT_MODE=multi and 100% traffic, independently confirmed in the authenticated dashboard.
 - Stable protected preview: https://physiosidekick-preview.theconfidentphysio.workers.dev . Current unauthenticated hosted checks pass 16/16. This tests access denial and headers, not new-source deployment, successful login, workspace persistence or migration application.
-- **New source is not deployed.** This workspace has no Wrangler credentials; the connected browser extension is unavailable. Do not deploy through the separate legacy Sites app or change audience/authentication to work around that.
+- **Runtime source and migration are deployed.** The MacBook supplied the working CLI route; this remote workspace still lacks a usable Wrangler session. Do not deploy the separate legacy Sites app or change audience/authentication to work around that.
 - New app release label: `2026-12-02-account-reflow`. Billing stays hard-disabled in the independent preview. The live-only Stripe connector was rechecked; no isolated sandbox account was exposed and no live operation was performed.
 
 ## Implemented changes
 
 1. Invite registration creates an account and claims the code in one D1 transaction. Availability, expiry and email binding are checked again after password hashing. Concurrent use, revocation, expiry and partial-write failure cannot leave a new orphan account. Transactional storage is required; storage failures return a generic response without SQL details.
-2. Migration `drizzle/0004_owner_guards.sql` prevents deletion, disabling or demotion of the final active owner at the database mutation. Existing friendly prechecks remain. Transactional deletion rolls back workspace/membership/session removal if a stale precheck reaches the guard. **Apply this migration before deploying the new source.** It has been tested in SQLite, not applied remotely here.
+2. Migration `drizzle/0004_owner_guards.sql` prevents deletion, disabling or demotion of the final active owner at the database mutation. Existing friendly prechecks remain. Transactional deletion rolls back workspace/membership/session removal if a stale precheck reaches the guard. The migration has now been applied remotely and independently verified; keep it present for this source.
 3. Narrow-screen grid sizing and heading wrapping fix enlarged-text overflow on Overview and account sign-in. The preview-gate heading uses the same wrapping safeguard. No source CSP, authentication or entitlement protections were relaxed.
 4. `scripts/audit-accessibility.mjs` provides a repeatable 66-case automated local audit: eight initial application routes plus account login, registration and the preview gate, at 320/768/1280px and 100%/150% root text. It records actual headings, axe findings, browser errors and document overflow. It does not exercise every populated state or replace manual accessibility acceptance.
 5. `scripts/audit-bodyparts3d.py` provides a checksum-pinned official archive/compound crosswalk, constituent coverage, per-file candidate geometry hashes, basic QC and six illustrative samples. Existing GLBs, catalogues, reference content and licence labels are unchanged.
@@ -111,7 +115,7 @@ Compare input hashes before treating a rerun as the same dataset. The script nev
 
 ## Remaining work, readiness and decisions
 
-**Next autonomous tasks:** authenticated preview migration/deployment and verification once access exists; isolated anatomy optimisation/registration trials and legitimate identifier remapping; real Stripe sandbox matrix once a sandbox is connected. Do not repeat the completed full archive download without a reason or redo the old group-ID-only investigation.
+**Next autonomous tasks:** authorised in-app acceptance of the deployed version when a preview account session is available; isolated anatomy optimisation/registration trials and legitimate identifier remapping; real Stripe sandbox matrix once a sandbox is connected. Do not repeat the completed full archive download without a reason or redo the old group-ID-only investigation.
 
 **Independent review:** existing 419-row anatomy workbook, six FCP packs, five student units and 43 discussion items still have blank reviewer/decision/date fields. Qualified reviewers must assess actual geometry/laterality, source currency, wording, O/I/innervation/action and educational boundaries, resolve corrections and record version/scope/date. No independent approval is implied by tests or references.
 
@@ -121,4 +125,4 @@ Compare input hashes before treating a rerun as the same dataset. The script nev
 
 **Owner decisions:** accept any future paid anatomy/vendor contract and its ongoing cost; approve the final reviewed release and audience when all gates pass. No decision or spend is needed to retain these source improvements. Public/commercial launch remains May 2027 at the earliest and explicitly held.
 
-**Readiness:** useful for an owner-controlled, known-reviewer development preview, with the new safeguards requiring deployment first. Whole-product closed-beta acceptance remains conditional on anatomical/content, security, device and operational evidence. It is not ready for public registration, paid subscriptions or a claim of a comprehensive reviewed atlas.
+**Readiness:** useful for an owner-controlled, known-reviewer development preview, with the new safeguards deployed and authenticated/device acceptance still pending. Whole-product closed-beta acceptance remains conditional on anatomical/content, security, device and operational evidence. It is not ready for public registration, paid subscriptions or a claim of a comprehensive reviewed atlas.

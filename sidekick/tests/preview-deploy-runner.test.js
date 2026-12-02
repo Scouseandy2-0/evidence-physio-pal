@@ -33,6 +33,7 @@ else if (args[0] === 'd1' && args[1] === 'export') {
  if (process.env.MOCK_SCENARIO === 'bad-backup') sql = 'invalid SQL export';
  if (after && process.env.MOCK_SCENARIO === 'workspace-change') sql += "UPDATE workspaces SET data='changed',revision=9;";
  fs.writeFileSync(args[args.indexOf('--output')+1],sql);
+ console.log('Temporary export URL: https://backup.example.invalid/private.sql?signature=fictional');
 } else if (args[0] === 'deploy') console.log('SIMULATED deployment only');
 else process.exit(4);
 `, { mode: 0o700 });
@@ -55,6 +56,7 @@ test('preview deployment verifies its backup before migration and uploads only t
   assert.ok(before >= 0 && migration > before && deploy > migration);
   assert.ok(r.calls[deploy].includes(`Protected preview source ${'a'.repeat(40)}`));
   assert.match(r.stdout, /workspace hash\/revision preserved/);
+  assert.doesNotMatch(r.stdout, /backup\.example|signature=fictional/);
 });
 
 test('an unreadable backup stops before any migration or deployment', () => {

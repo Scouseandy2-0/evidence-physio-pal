@@ -67,13 +67,14 @@ node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));
 
 wrangler deployments list --name physiosidekick-preview --json > "$backup_dir/deployments-before.json"
 wrangler d1 time-travel info physiosidekick-preview-db --config wrangler.jsonc > "$backup_dir/recovery-bookmark.txt"
-wrangler d1 export physiosidekick-preview-db --remote --config wrangler.jsonc --output "$backup_dir/before.sql"
+echo 'Exporting the private pre-migration database backup.'
+wrangler d1 export physiosidekick-preview-db --remote --config wrangler.jsonc --output "$backup_dir/before.sql" > "$backup_dir/before-export.log" 2>&1
 node scripts/verify-d1-export.mjs --file "$backup_dir/before.sql" --expect-owner preview-owner \
   --expect-table accounts --expect-table account_sessions --expect-table account_invites > "$backup_dir/before-verification.json"
 
 echo 'Private database export restored successfully in local SQLite. Applying preview migration.'
 wrangler d1 migrations apply physiosidekick-preview-db --remote --config wrangler.jsonc --force
-wrangler d1 export physiosidekick-preview-db --remote --config wrangler.jsonc --output "$backup_dir/after-migration.sql"
+wrangler d1 export physiosidekick-preview-db --remote --config wrangler.jsonc --output "$backup_dir/after-migration.sql" > "$backup_dir/after-export.log" 2>&1
 node scripts/verify-d1-export.mjs --file "$backup_dir/after-migration.sql" --expect-owner preview-owner \
   --expect-migration 0004_owner_guards.sql > "$backup_dir/after-verification.json"
 
