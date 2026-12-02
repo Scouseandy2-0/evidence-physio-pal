@@ -56,3 +56,17 @@ test('proxy requires platform identity, same origin, bounded JSON and validated 
   assert.equal((await researchAPI(req(JSON.stringify({ term: 'x'.repeat(9000) })))).status, 413);
   assert.equal((await researchAPI(req(JSON.stringify({ term: 'https://malicious.example' })))).status, 400);
 });
+
+test('trial-filter fallback preserves specialised provider types without inventing an RCT label', async () => {
+  const types = ['Journal Article', 'Pragmatic Clinical Trial', 'Equivalence Trial'];
+  const seen = [];
+  const result = await lookupPublications({ term: 'rotator cuff', filters: { type: 'trial' } }, { fetcher: async url => {
+    seen.push(url);
+    if (url.hostname === 'www.ebi.ac.uk') throw new Error('simulated primary outage');
+    if (url.pathname.endsWith('esearch.fcgi')) return Response.json({ esearchresult: { count: '1', idlist: ['34265255'] } });
+    return Response.json({ result: { 34265255: { ...record, uid: '34265255', title: 'Provider-labelled rotator cuff trial', pubtype: types } } });
+  } });
+  assert.match(new URL(seen[1]).searchParams.get('term'), /"randomized controlled trial"\[Publication Type\]/);
+  assert.deepEqual(result.resultList.result[0].pubTypeList.pubType, types);
+  assert.equal(result.resultList.result[0].pubTypeList.pubType.includes('Randomized Controlled Trial'), false);
+});

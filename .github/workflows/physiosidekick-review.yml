@@ -28,6 +28,8 @@ jobs:
         run: node --test tests/preview-auth.test.js
       - name: Full test suite
         run: npm test
+      - name: Anatomy crosswalk audit unit tests
+        run: python3 -m unittest discover -s tests -p '*_test.py'
       - name: Existing Sites build
         run: npm run build
       - name: Independent Worker build

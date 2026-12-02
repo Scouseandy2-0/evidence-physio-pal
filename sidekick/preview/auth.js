@@ -119,8 +119,8 @@ function loginPage({ error = '', next = '/', status = error ? 401 : 200 } = {}) 
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#173653;background:#f1f6fc}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
-main{width:100%;max-width:430px;background:#fff;border:1px solid #dce6f1;border-radius:16px;padding:32px;box-shadow:0 20px 60px #17273b14}
-h1{font-size:1.55rem;line-height:1.25;margin:0 0 12px}
+main{width:100%;min-width:0;max-width:430px;background:#fff;border:1px solid #dce6f1;border-radius:16px;padding:32px;box-shadow:0 20px 60px #17273b14}
+h1{overflow-wrap:anywhere;font-size:1.55rem;line-height:1.25;margin:0 0 12px}
 p{line-height:1.6;margin:0 0 18px}
 label{display:block;font-weight:600;margin-bottom:8px}
 input{width:100%;min-height:48px;border:1px solid #b9c7d6;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:#173653}

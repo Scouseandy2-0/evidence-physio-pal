@@ -1,5 +1,5 @@
 import {formatNavigationDiagnostics} from './navigation-diagnostics.js';
-export const appRelease = '2026-11-29-privacy-business';
+export const appRelease = '2026-12-02-account-reflow';
 export const guideKey = 'physiosidekick.guide.hidden.v1';
 export function guideProgress(workspace = {}) {
   return [

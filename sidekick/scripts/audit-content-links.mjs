@@ -1,5 +1,6 @@
 // Read-only audit of public source links; never forwards identity or learning notes.
 import {writeFileSync} from 'node:fs';
+import {sourceLinkState} from './content-link-status.mjs';
 import {studentSources,studentUnits} from '../web/student-units.js';
 import {learningPacks} from '../web/learning-packs.js';
 const sources=new Map();
@@ -11,7 +12,7 @@ for(const source of sources.values()){
   const response=await fetch(source.url,{signal:AbortSignal.timeout(12000),credentials:'omit',headers:{accept:'text/html,application/pdf'}});
   let title='';if(response.headers.get('content-type')?.includes('text/html')){const body=await response.text();title=body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/\s+/g,' ').trim()||'';}
   else await response.body?.cancel();
-  const state=response.status===404?'not_found':[401,403].includes(response.status)?'access_restricted':response.ok?(/access denied|just a moment|attention required/i.test(title)?'blocked_page':'reachable'):'http_unverified';
+  const state=sourceLinkState(response.status,title);
   rows.push({...source,status:response.status,finalURL:response.url,title: title||source.title,state});
  }catch(error){rows.push({...source,state:'connection_unverified',reason:error.name});}
  console.log(JSON.stringify(rows.at(-1)));

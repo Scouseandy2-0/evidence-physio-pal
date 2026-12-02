@@ -56,7 +56,7 @@ The gap is coverage, per-structure reference content and independent review. A l
 | Primal Pictures | Anatomy.tv commercial/OEM | Enquiry sent 30 November 2026 | OEM embedding rights, coverage, quote, technical demo |
 | Plasticboy | Downloadable assets / sister-company referral | Enquiry sent 30 November 2026 | Asset rights, browser delivery, coverage, update terms |
 | Zygote | OEM viewer or licensed MSK assets | Enquiry sent 30 November 2026 | Individual-muscle coverage, viewer API, commercial terms |
-| BodyParts3D 4.0 | Official DBCLS open-data archive | Licence verified 2 December 2026 as CC BY 4.0; IS-A and PART-OF mesh audits show high bone but low muscle coverage | Mesh-quality/registration audit, model decision, per-structure references, independent review |
+| BodyParts3D 4.0 | Official DBCLS open-data archive | Licence verified 2 December 2026 as CC BY 4.0; corrected IS-A compound crosswalk maps all constituents for 239/242 skeletal entries and 136/177 muscle groups | Mesh-quality/registration audit, model decision, per-structure references, independent review |
 | Z-Anatomy | Open repository derived from BodyParts3D | Inspected; share-alike and mixed licences | Audited MSK subset and attribution/derivative analysis; not blanket-cleared |
 | Visible Body / Complete Anatomy | Consumer products / benchmarks | No commercial embedding licence established | Do not treat a consumer subscription as an embedding licence |
 
@@ -70,7 +70,7 @@ Official downloads checked:
 
 - [Download page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) and [licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
 - `partof_BP3D_4.0_obj_99.zip` (62 MB): 1,258 OBJ meshes and 839 unique FMA concept IDs in the OBJ headers.
-- `isa_BP3D_4.0_obj_99.zip` (136 MB): 2,234 OBJ meshes and 1,659 unique FMA concept IDs in the OBJ headers.
+- `isa_BP3D_4.0_obj_99.zip` (136 MB): 2,234 OBJ meshes. The historical audit reported 1,659 unique headers; the checksum-pinned continuation independently counted 1,658 unique FMA concept IDs. Use the newer machine-readable audit for the downloaded copy.
 - Published IS-A/PART-OF part lists.
 
 Mesh-level audit of both downloaded archives:
@@ -78,10 +78,10 @@ Mesh-level audit of both downloaded archives:
 - PART-OF: 6 meshes have “muscle” in the English name and 49 have “bone”.
 - IS-A: 11 meshes have “muscle” in the English name and 53 have “bone”.
 - Current skeletal source IDs: 237/242 in PART-OF and 239/242 in IS-A. The three unmatched in IS-A are `FMA13509` (intervertebral disc T12–L1) plus `BP28`/`BP24`, which are 3.0 representation IDs for right/left costal cartilage rather than FMA concept IDs; a name-based mapping is still needed for those two. PART-OF also lacks `FMA45097`/`FMA45098` (right/left foot sesamoid bones), which IS-A includes.
-- Current muscle source IDs with an FMA code: only 2/167 in PART-OF and 7/167 in IS-A. Neither archive is a source for the current muscle set.
+- Historical group-header count: 2/167 in PART-OF and 7/167 in IS-A. These group IDs are not the constituent mesh IDs; these counts do not establish muscle coverage. The corrected IS-A crosswalk below supersedes the earlier inference.
 - The published IS-A part list has 93 entries with “muscle” in the name, but this includes parent, zone and organ concepts. The mesh audit confirms that this is not a count of individual skeletal muscles.
 
-Conclusion: official 4.0 is the preferred open-data licence route for a BodyParts3D-derived bone asset and covers almost all current skeletal source IDs. It does not by itself satisfy V1-A: neither archive is a comprehensive muscle atlas, and header presence is not a mesh-quality or anatomical review. A bone refresh would still need mesh-quality/registration checks, source-linked reference content and independent review. Do not relabel the existing 3.0 assets as CC BY 4.0; the licence follows the source copy and the adaptation.
+Corrected conclusion: official 4.0 is a viable candidate source for both bones and a substantial muscle subset. The compound-to-element map resolves all constituents of 136/177 current muscle groups (336/428 individual constituent IDs) to actual archive files; five further groups are partial and 36 have no current ID mapping. It also resolves 239/242 skeletal entries. This is catalogue mapping, not anatomical accuracy or fixed V1-A completion. See [reproducible crosswalk and geometry audit](bodyparts3d-isa-crosswalk-2026-12-02.json) and [continuation assessment](continuation-2026-12-02.md). Current assets remain unchanged. Do not relabel the existing 3.0 adaptations as CC BY 4.0.
 
 ## Decision rules
 
@@ -98,7 +98,7 @@ Conclusion: official 4.0 is the preferred open-data licence route for a BodyPart
 ## Next actions
 
 1. Follow up the five supplier enquiries and record replies/bounces without inventing responses.
-2. Decide whether a 4.0 bone refresh is worth the mesh-quality/registration, re-preparation and review cost; keep the current muscle set and pursue separate licensed coverage.
+2. Evaluate a 4.0 bone/muscle subset with one shared transform, mesh optimisation and independent review; keep current assets while evaluating a 4.0 bone/muscle subset and resolving missing coverage.
 3. Shortlist candidates that can provide a named structure/side/head inventory and per-structure reference metadata.
 4. Request a time-limited technical demo covering our persistent panel, selection events, iPhone performance and offline/caching behaviour.
 5. Obtain written commercial, attribution, termination/portability, privacy and security terms.

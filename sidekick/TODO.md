@@ -1,6 +1,6 @@
 # PhysioSidekick — Version 1 to-do list
 
-Updated 30 November 2026. Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
+Updated 2 December 2026. Latest continuation and next actions: [docs/continuation-2026-12-02.md](docs/continuation-2026-12-02.md). Current independent completion status: [docs/COMPLETION-STATUS.md](docs/COMPLETION-STATUS.md). Historical checkpoints below are retained; their older open/missing-secret wording is superseded by the current status. Finish the defined product before adding more major features. V1-COMPLETION.md remains the scope authority; this file gives the practical work order. A test pass, a prepared draft and a clinical/device approval are different states.
 
 ## Launch timing — owner decision, 30 November 2026
 
@@ -44,7 +44,8 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Document V1-A coverage/reference/API/mobile/rights/privacy/cost requirements, supplier questions, candidate status and decision rules in [docs/anatomy-licensing-requirements.md](docs/anatomy-licensing-requirements.md).
 - [ ] Secure named independent anatomical and clinical/content reviewer(s), complete the workbook rows, recheck corrections and record scope/date/limits.
 - [x] Verify the official BodyParts3D 4.0 licence as CC BY 4.0 and audit both archives: PART-OF 1,258 meshes / 237/242 skeletal / 2/167 muscle IDs; IS-A 2,234 meshes / 239/242 skeletal / 7/167 muscle IDs (muscle counts only for source IDs with an FMA code).
-- [ ] Decide whether a CC BY 4.0 bone refresh is worth mesh-quality/registration, re-preparation and independent review; keep the current muscle set and pursue separate licensed coverage. Do not relabel existing 3.0 assets.
+- [x] Correct the muscle coverage inference using official compound-to-element mappings and the actual IS-A archive: 336/428 constituent IDs and 136/177 groups fully mapped; five partial, 36 unmapped. Per-file hashes and basic geometry QC recorded; no existing asset replaced.
+- [ ] Evaluate the mapped CC BY 4.0 bones/muscles with a shared transform and optimisation, resolve missing mappings/coverage and obtain independent anatomical review. Do not relabel existing 3.0 assets.
 - [ ] Follow up BioDigital, VOKA, Primal Pictures, Plasticboy and Zygote; obtain written coverage inventory, technical demo, commercial/embedding terms, privacy/security answers and a quote.
 - [ ] Do not purchase, import unlicensed content or claim comprehensive coverage until a compliant licence and independent review are evidenced.
 - [ ] Keep the current partial model and its limitations/attribution visible until V1-A coverage, references, device performance and review pass.
