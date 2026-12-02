@@ -726,7 +726,12 @@ async function sendOwnerRecoveryEmail(env, email) {
       env.PREVIEW_OWNER_ID, email,
       now - EMAIL_RESET_COOLDOWN, now).first();
 
-    if (!row) return;
+    if (!row) {
+      console.log('PSK_EMAIL_DIAG: request_not_eligible');
+      return;
+    }
+
+    console.log('PSK_EMAIL_DIAG: sending');
 
     try {
       const response = await fetch('https://api.resend.com/emails', {
@@ -758,9 +763,14 @@ async function sendOwnerRecoveryEmail(env, email) {
         })
       });
 
+      console.log('PSK_EMAIL_DIAG: provider_http', response.status);
       if (!response.ok) throw new Error('Email delivery failed');
-      await response.body?.cancel();
-    } catch {
+      try { await response.body?.cancel(); } catch {}
+      console.log('PSK_EMAIL_DIAG: accepted');
+    } catch (error) {
+      const kind = ['TypeError', 'TimeoutError', 'AbortError', 'Error'].includes(error?.name)
+        ? error.name : 'Unknown';
+      console.log('PSK_EMAIL_DIAG: delivery_failed', kind);
       await env.DB.prepare(
         `UPDATE accounts
          SET email_reset_hash = NULL,
@@ -769,7 +779,7 @@ async function sendOwnerRecoveryEmail(env, email) {
       ).bind(env.PREVIEW_OWNER_ID, hash).run();
     }
   } catch {
-    // Never expose provider responses, credentials or reset codes.
+    console.log('PSK_EMAIL_DIAG: storage_failure');
   }
 }
 
