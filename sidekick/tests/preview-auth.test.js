@@ -216,7 +216,7 @@ test('preview login uses stable per-address buckets, not forwarded user input', 
 test('cross-origin login forms are rejected without consuming the owner login budget', async () => {
   let calls = 0;
   const limited = {...env, PREVIEW_LOGIN_LIMITER: {limit: async () => {calls++;return {success:true};}}};
-  for (const headers of [{origin:'https://other.example'},{'sec-fetch-site':'cross-site'},{'sec-fetch-site':'same-site'}]) {
+  for (const headers of [{origin:'https://other.example'},{origin:'null','sec-fetch-site':'same-origin'},{'sec-fetch-site':'cross-site'},{'sec-fetch-site':'same-site'}]) {
     const r = await handlePreviewRequest(loginRequest(env.PREVIEW_PASSWORD,'/',headers),limited,{},fakeApp);
     assert.equal(r.status,403);
     assert.equal(r.headers.get('set-cookie'),null);

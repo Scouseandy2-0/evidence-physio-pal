@@ -337,7 +337,7 @@ ${body}
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store, private',
       'x-robots-tag': 'noindex, nofollow',
-      'referrer-policy': 'no-referrer',
+      'referrer-policy': 'same-origin',
       ...(retryAfter ? { 'retry-after': String(retryAfter) } : {})
     }
   });

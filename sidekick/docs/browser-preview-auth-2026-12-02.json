@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-02T15:17:51.108Z",
+  "browser": "158.0.8127.0",
+  "scope": "Actual packaged Worker, local HTTP loopback, native Chromium form navigation, fictional credentials/storage, no CSP bypass. Not a physical Safari or real-account acceptance result.",
+  "passed": true,
+  "checks": [
+    "A wrong preview password is rejected after a real native form POST.",
+    "A correct native preview form preserves Origin, sets its secure cookie and reaches account sign-in.",
+    "The native account sign-in form reaches credential checking instead of origin rejection.",
+    "The native registration form reaches invite validation; an invalid invite still cannot create an account.",
+    "Auth pages send no Referer to another origin.",
+    "A cross-origin native login form is rejected without consuming the login budget."
+  ],
+  "requests": [
+    {
+      "path": "/__preview/login",
+      "origin": "http://127.0.0.1:42367",
+      "fetchSite": "same-origin",
+      "status": 401
+    },
+    {
+      "path": "/__preview/login",
+      "origin": "http://127.0.0.1:42367",
+      "fetchSite": "same-origin",
+      "status": 303
+    },
+    {
+      "path": "/__preview/account/login",
+      "origin": "http://127.0.0.1:42367",
+      "fetchSite": "same-origin",
+      "status": 401
+    },
+    {
+      "path": "/__preview/account/register",
+      "origin": "http://127.0.0.1:42367",
+      "fetchSite": "same-origin",
+      "status": 400
+    },
+    {
+      "path": "/__preview/login",
+      "origin": "http://127.0.0.1:44523",
+      "fetchSite": "same-site",
+      "status": 403
+    }
+  ]
+}

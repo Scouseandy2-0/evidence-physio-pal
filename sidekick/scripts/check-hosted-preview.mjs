@@ -17,11 +17,12 @@ function assertSecurityHeaders(response, path) {
   assert.match(response.headers.get('strict-transport-security') || '', /max-age=31536000/, `${path} HSTS`);
   assert.equal(response.headers.get('x-frame-options'), 'DENY', `${path} frame options`);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff', `${path} nosniff`);
-  assert.equal(response.headers.get('referrer-policy'), 'no-referrer', `${path} referrer policy`);
+  const nativeFormPage = ['/__preview/login', '/__preview/account/login', '/__preview/account/register'].includes(path);
+  assert.equal(response.headers.get('referrer-policy'), nativeFormPage ? 'same-origin' : 'no-referrer', `${path} referrer policy`);
   assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin', `${path} COOP`);
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin', `${path} CORP`);
   assert.equal(response.headers.get('x-permitted-cross-domain-policies'), 'none', `${path} cross-domain policy`);
-  assert.equal(response.headers.get('referrer-policy'), 'no-referrer', `${path} referrer policy`);
+
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow', `${path} robots policy`);
   const permissions = response.headers.get('permissions-policy') || '';
   for (const feature of ['camera=()', 'microphone=()', 'geolocation=()', 'payment=()']) {

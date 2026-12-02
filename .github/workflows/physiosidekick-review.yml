@@ -38,6 +38,12 @@ jobs:
         run: npm run verify:deployment
       - name: Packaged independent Worker verification
         run: node scripts/check-built-preview.mjs
+      - name: Install native-form browser test runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/physiosidekick-browser-qa" --no-package-lock --no-save playwright@1.62.1
+          node "$RUNNER_TEMP/physiosidekick-browser-qa/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+      - name: Native preview sign-in browser regression
+        run: PHYSIOSIDEKICK_QA_MODULES="$RUNNER_TEMP/physiosidekick-browser-qa/node_modules" node scripts/check-browser-preview-auth.mjs
       - name: Dependency advisories (block high or critical)
         run: npm audit --audit-level=high
       - name: Public hosted preview checks (existing deployment, no credentials)

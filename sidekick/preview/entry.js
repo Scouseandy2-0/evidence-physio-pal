@@ -22,6 +22,13 @@ const assetAliases = {
 
 // Non-sensitive branding files needed by the browser before sign-in. Every
 // application route, API and anatomy asset still passes through the gate.
+// Native form POSTs may send Origin: null under no-referrer. These pages
+// retain same-origin provenance for CSRF validation while sending no referrer
+// to other origins. All other preview responses keep no-referrer.
+const nativeFormPages = new Set([
+  '/__preview/login', '/__preview/account/login', '/__preview/account/register'
+]);
+
 const publicAssets = new Set([
   '/manifest.webmanifest',
   '/icon.svg',
@@ -94,7 +101,7 @@ export default {
       STRIPE_MODE: {value:'', enumerable:true}
     });
     const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) }));
-    response.headers.set('referrer-policy', 'no-referrer');
+    response.headers.set('referrer-policy', nativeFormPages.has(url.pathname) ? 'same-origin' : 'no-referrer');
     response.headers.set('x-robots-tag', 'noindex, nofollow');
     return response;
   }

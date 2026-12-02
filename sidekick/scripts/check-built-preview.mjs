@@ -37,7 +37,7 @@ assert.equal(manifest.status,200);
 assert.deepEqual(assetCalls,['/manifest.webmanifest']);
 const login=await request('/__preview/login',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded',origin},body:new URLSearchParams({password:env.PREVIEW_PASSWORD,next:'/'}).toString()});
 assert.equal(login.status,303);
-assert.equal(login.headers.get('referrer-policy'),'no-referrer');
+assert.equal(login.headers.get('referrer-policy'),'same-origin');
 const cookie=login.headers.get('set-cookie').split(';')[0];
 const headers={cookie,'oai-authenticated-user-id':'spoof','oai-authenticated-user-email':'spoof@example.invalid'};
 const workspace=await request('/api/workspace',{headers});
