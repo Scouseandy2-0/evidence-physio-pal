@@ -6,7 +6,7 @@
 - Local project: Documents/physiosidekick app, application root sidekick/.
 - Review branch: review/opencode-2026-11-30. Historical repository name evidence-physio-pal; do not modify or deploy the legacy application.
 - Dedicated Worker: physiosidekick-preview; dedicated D1: physiosidekick-preview-db. The fixed preview identity is preview-owner; no real account migration.
-- Current deployed version: 633f47f3-0cd2-40a6-8273-a9bdf9d7ef08 with `ACCOUNT_MODE=multi`. Prior single-mode account deployment: 05252aba-d931-485c-9a25-0cfb3efee80d. Earlier owner-only deployment: d7706140-06d7-4d75-9454-5055d081a000. Use deployment history, not this line alone, to confirm current traffic.
+- Current deployed version: 1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2 with `ACCOUNT_MODE=multi` (source `781a33f`, disabled-owner removal guard). Prior multi-mode deployment: 633f47f3-0cd2-40a6-8273-a9bdf9d7ef08. Prior single-mode account deployment: 05252aba-d931-485c-9a25-0cfb3efee80d. Earlier owner-only deployment: d7706140-06d7-4d75-9454-5055d081a000. Use deployment history, not this line alone, to confirm current traffic.
 - Public hostname: https://physiosidekick-preview.theconfidentphysio.workers.dev/ . No public commercial route.
 - Keep PREVIEW_PASSWORD and PREVIEW_SESSION_SECRET in Cloudflare secrets; never copy values into repository, logs, chat, test commands or evidence screenshots. Do not create Stripe secrets here.
 

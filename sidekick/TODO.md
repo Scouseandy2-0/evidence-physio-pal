@@ -15,6 +15,7 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Add `ACCOUNT_MODE=multi|single`; keep `single` as the tested rollback to the fixed preview owner.
 - [x] Export a pre-migration D1 backup, apply `0003_accounts.sql` to the preview database only, and preserve the existing `preview-owner` workspace at revision 8.
 - [x] Deploy multi mode as version `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`; the hosted 18-check account flow passes.
+- [x] Deploy follow-up version `1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2` (source `781a33f`) with the disabled-owner removal guard; public 16/16 passes.
 - [x] Confirm 302 automated tests, syntax, production and preview builds and packaged deployment checks pass.
 - [ ] Obtain independent security/penetration review of account, session, invite and deletion handling before any wider use.
 - [ ] Add email verification/password reset and MFA only if the preview moves beyond known invited reviewers; not required for the current private stage.
