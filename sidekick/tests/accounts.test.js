@@ -352,6 +352,24 @@ test('deleting an owner removes its used-invite creation linkage but keeps the a
   assert.equal(row.used_by, reviewer.data.account.id);
 });
 
+test('a disabled owner can be removed while another active owner remains', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
+  const second = await register(e, (await invite(e, ownerCookie, 'disabled-owner@example.com')).code, 'disabled-owner@example.com');
+  const secondId = second.data.account.id;
+  await e.DB.prepare("UPDATE accounts SET role = 'owner' WHERE id = ?").bind(secondId).run();
+
+  const disabled = await accountsAPI(request('/api/account/admin/disable', { method: 'POST', cookie: ownerCookie, body: { accountId: secondId } }), e);
+  assert.equal(disabled.status, 200);
+  assert.equal((await disabled.json()).disabled, true);
+
+  const removed = await accountsAPI(request('/api/account/admin/delete', { method: 'POST', cookie: ownerCookie, body: { accountId: secondId, confirm: 'DELETE' } }), e);
+  assert.equal(removed.status, 200, JSON.stringify(await removed.clone().json()));
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(secondId).first()).count, 0);
+  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE role = ? AND disabled_at IS NULL').bind('owner').first()).count, 1);
+});
+
 test('owner can disable and re-enable a reviewer, revoking active sessions', async () => {
   const e = env();
   const owner = await seedOwner(e.DB);

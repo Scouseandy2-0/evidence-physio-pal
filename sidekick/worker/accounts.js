@@ -453,7 +453,9 @@ async function deleteAccountData(env, accountId, now) {
 }
 
 async function lastActiveOwner(env, account) {
-  if (account.role !== 'owner') return false;
+  // A disabled owner is not counted as active, so removing one must not be
+  // blocked by the last-owner guard while another active owner remains.
+  if (account.role !== 'owner' || account.disabled_at) return false;
   const row = await env.DB.prepare("SELECT count(*) AS count FROM accounts WHERE role = 'owner' AND disabled_at IS NULL").bind().first();
   return Number(row?.count) <= 1;
 }
