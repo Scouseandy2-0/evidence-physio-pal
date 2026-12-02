@@ -43,8 +43,8 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Generate a blank independent content review workbook and manifest for the six FCP packs and five student units with `npm run review:content`; no reviewer, decision or date is pre-filled.
 - [x] Document V1-A coverage/reference/API/mobile/rights/privacy/cost requirements, supplier questions, candidate status and decision rules in [docs/anatomy-licensing-requirements.md](docs/anatomy-licensing-requirements.md).
 - [ ] Secure named independent anatomical and clinical/content reviewer(s), complete the workbook rows, recheck corrections and record scope/date/limits.
-- [x] Verify the official BodyParts3D 4.0 licence as CC BY 4.0 and audit the PART-OF archive: 1,258 meshes, 237/242 current skeletal IDs and only 2/167 current muscle source IDs with an FMA code present.
-- [ ] Complete the IS-A 4.0 mesh audit and decide whether a CC BY 4.0 bone refresh is worth re-preparation, model registration and independent review; do not relabel existing 3.0 assets.
+- [x] Verify the official BodyParts3D 4.0 licence as CC BY 4.0 and audit both archives: PART-OF 1,258 meshes / 237/242 skeletal / 2/167 muscle IDs; IS-A 2,234 meshes / 239/242 skeletal / 7/167 muscle IDs (muscle counts only for source IDs with an FMA code).
+- [ ] Decide whether a CC BY 4.0 bone refresh is worth mesh-quality/registration, re-preparation and independent review; keep the current muscle set and pursue separate licensed coverage. Do not relabel existing 3.0 assets.
 - [ ] Follow up BioDigital, VOKA, Primal Pictures, Plasticboy and Zygote; obtain written coverage inventory, technical demo, commercial/embedding terms, privacy/security answers and a quote.
 - [ ] Do not purchase, import unlicensed content or claim comprehensive coverage until a compliant licence and independent review are evidenced.
 - [ ] Keep the current partial model and its limitations/attribution visible until V1-A coverage, references, device performance and review pass.

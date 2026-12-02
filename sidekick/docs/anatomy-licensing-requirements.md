@@ -56,7 +56,7 @@ The gap is coverage, per-structure reference content and independent review. A l
 | Primal Pictures | Anatomy.tv commercial/OEM | Enquiry sent 30 November 2026 | OEM embedding rights, coverage, quote, technical demo |
 | Plasticboy | Downloadable assets / sister-company referral | Enquiry sent 30 November 2026 | Asset rights, browser delivery, coverage, update terms |
 | Zygote | OEM viewer or licensed MSK assets | Enquiry sent 30 November 2026 | Individual-muscle coverage, viewer API, commercial terms |
-| BodyParts3D 4.0 | Official DBCLS open-data archive | Licence verified 2 December 2026 as CC BY 4.0; PART-OF archive is not a complete muscle source | Full IS-A/PART-OF mesh audit, model registration, per-structure references, independent review |
+| BodyParts3D 4.0 | Official DBCLS open-data archive | Licence verified 2 December 2026 as CC BY 4.0; IS-A and PART-OF mesh audits show high bone but low muscle coverage | Mesh-quality/registration audit, model decision, per-structure references, independent review |
 | Z-Anatomy | Open repository derived from BodyParts3D | Inspected; share-alike and mixed licences | Audited MSK subset and attribution/derivative analysis; not blanket-cleared |
 | Visible Body / Complete Anatomy | Consumer products / benchmarks | No commercial embedding licence established | Do not treat a consumer subscription as an embedding licence |
 
@@ -70,16 +70,18 @@ Official downloads checked:
 
 - [Download page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) and [licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
 - `partof_BP3D_4.0_obj_99.zip` (62 MB): 1,258 OBJ meshes and 839 unique FMA concept IDs in the OBJ headers.
-- `isa_BP3D_4.0_obj_99.zip` (136 MB) and the published IS-A/PART-OF part lists.
+- `isa_BP3D_4.0_obj_99.zip` (136 MB): 2,234 OBJ meshes and 1,659 unique FMA concept IDs in the OBJ headers.
+- Published IS-A/PART-OF part lists.
 
-Mesh-level audit of the downloaded PART-OF archive:
+Mesh-level audit of both downloaded archives:
 
-- 6 meshes have “muscle” in the English name and 49 have “bone”.
-- 237 of the current 242 skeletal source IDs appear in the PART-OF mesh headers; 5 do not (`FMA13509`, `BP28`, `BP24`, `FMA45097`, `FMA45098`).
-- Only 2 of the current 167 muscle source IDs with an FMA code appear in the PART-OF mesh headers. The PART-OF archive is therefore not a source for the current muscle set.
-- The published IS-A part list has 93 entries with “muscle” in the name, but this includes parent, zone and organ concepts. It is not a count of individual skeletal muscles. A mesh-level IS-A audit is still required before drawing a coverage conclusion.
+- PART-OF: 6 meshes have “muscle” in the English name and 49 have “bone”.
+- IS-A: 11 meshes have “muscle” in the English name and 53 have “bone”.
+- Current skeletal source IDs: 237/242 in PART-OF and 239/242 in IS-A. The three unmatched in IS-A are `FMA13509` (intervertebral disc T12–L1) plus `BP28`/`BP24`, which are 3.0 representation IDs for right/left costal cartilage rather than FMA concept IDs; a name-based mapping is still needed for those two. PART-OF also lacks `FMA45097`/`FMA45098` (right/left foot sesamoid bones), which IS-A includes.
+- Current muscle source IDs with an FMA code: only 2/167 in PART-OF and 7/167 in IS-A. Neither archive is a source for the current muscle set.
+- The published IS-A part list has 93 entries with “muscle” in the name, but this includes parent, zone and organ concepts. The mesh audit confirms that this is not a count of individual skeletal muscles.
 
-Conclusion: official 4.0 is the preferred open-data licence route for any new BodyParts3D-derived bone asset, and it may supply additional structures. It does not by itself satisfy V1-A. The current 3.0 muscle set cannot be replaced by the 4.0 PART-OF archive without losing coverage. Any re-preparation needs a full mesh/label audit, model registration, source-linked reference content and independent review. Do not relabel the existing 3.0 assets as CC BY 4.0; the licence follows the source copy and the adaptation.
+Conclusion: official 4.0 is the preferred open-data licence route for a BodyParts3D-derived bone asset and covers almost all current skeletal source IDs. It does not by itself satisfy V1-A: neither archive is a comprehensive muscle atlas, and header presence is not a mesh-quality or anatomical review. A bone refresh would still need mesh-quality/registration checks, source-linked reference content and independent review. Do not relabel the existing 3.0 assets as CC BY 4.0; the licence follows the source copy and the adaptation.
 
 ## Decision rules
 
@@ -96,7 +98,7 @@ Conclusion: official 4.0 is the preferred open-data licence route for any new Bo
 ## Next actions
 
 1. Follow up the five supplier enquiries and record replies/bounces without inventing responses.
-2. Complete the IS-A 4.0 mesh audit against the current bone/muscle inventory and decide whether a bone refresh is worth the re-preparation, model-registration and review cost.
+2. Decide whether a 4.0 bone refresh is worth the mesh-quality/registration, re-preparation and review cost; keep the current muscle set and pursue separate licensed coverage.
 3. Shortlist candidates that can provide a named structure/side/head inventory and per-structure reference metadata.
 4. Request a time-limited technical demo covering our persistent panel, selection events, iPhone performance and offline/caching behaviour.
 5. Obtain written commercial, attribution, termination/portability, privacy and security terms.
@@ -105,4 +107,4 @@ Conclusion: official 4.0 is the preferred open-data licence route for any new Bo
 
 ## Limits
 
-This is a public-information and procurement record, not legal, tax or clinical advice. No supplier has been selected or paid. No reply, quote, contract, demo or licence is claimed unless separately recorded. The BodyParts3D 4.0 audit is a licence and header-level coverage check, not a complete anatomical inventory, mesh-quality review or independent approval. The current anatomy remains partial and independently unreviewed.
+This is a public-information and procurement record, not legal, tax or clinical advice. No supplier has been selected or paid. No reply, quote, contract, demo or licence is claimed unless separately recorded. The BodyParts3D 4.0 audit is a licence and header-level coverage check of both archives, not a complete anatomical inventory, mesh-quality review or independent approval. The current anatomy remains partial and independently unreviewed.
