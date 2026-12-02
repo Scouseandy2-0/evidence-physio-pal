@@ -100,4 +100,4 @@ npm run verify:hosted | tee "$backup_dir/hosted-checks.txt"
 wrangler deployments list --name physiosidekick-preview --json > "$backup_dir/deployments-after.json"
 echo "Preview deployed and public security checks passed. Source: $source_sha"
 echo "Private backup and deployment evidence: $backup_dir"
-echo 'Next: sign in to the preview and check existing records and the 2026-12-02-account-reflow release label.'
+echo 'Next: sign in to the preview and check existing records and the current app release label shown in Help.'
