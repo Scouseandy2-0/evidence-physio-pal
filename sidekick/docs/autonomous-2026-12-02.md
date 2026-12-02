@@ -1,3 +1,5 @@
+> **Current non-anatomy completion pass, 2 December 2026:** [status, evidence and remaining gates](NON-ANATOMY-STATUS.md). Anatomy integration is paused by owner direction. The workflow-checks candidate is tested but not yet deployed; connected Chrome verification of the existing preview is recorded separately.
+
 # PhysioSidekick autonomous continuation — 2 December 2026
 
 This is the current handover for the evening anatomy/recovery batch. It supersedes older branch, deployment and test-count statements in continuation-2026-12-02.md. Preserve V1-COMPLETION.md scope. No public launch, new invitations, purchases, live Stripe operations or independent approvals occurred.

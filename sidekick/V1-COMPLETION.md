@@ -78,3 +78,8 @@ Commits `191a849`, `77ca23b` and `52145fe` on `codex/physiosidekick-prototype`; 
 - Core workflow passed: a saved paper was appraised, seeded a CPD reflection without invented time, and saved with 25 explicitly entered minutes and its source; PDF and Word portfolio exports downloaded with valid signatures. The Knee OA FCP pack copied into an editable 30-minute session with its source-map/version guidance intact.
 - Pasted `PMID 123`/`PMID: 123` identifiers are accepted, malformed identifier prefixes fail visibly, and a local-preview `localhost` origin mismatch was fixed with regression coverage.
 - V1 acceptance gaps remain unchanged: physical iPhone/Safari/VoiceOver, independent clinical/content review, comprehensive licensed anatomy, Stripe sandbox, supplier/privacy evidence, independent deployment decision and owner release approval. No V1 row is marked complete by this pass. Evidence and limitations: [docs/audit-2026-11-30.md](docs/audit-2026-11-30.md).
+
+
+## Non-anatomy completion focus — 2 December 2026
+
+Andrew requested completion/verification of all non-anatomy work while replacement-atlas discussions continue. Keep V1-A open and pause further anatomy integration; this does not reduce its fixed commitment or mark the whole app complete. Current per-area implementation, local/hosted evidence and independent/device/supplier/sandbox blockers are recorded in [docs/NON-ANATOMY-STATUS.md](docs/NON-ANATOMY-STATUS.md). The responsive web app remains the core implementation; native distribution is separate.

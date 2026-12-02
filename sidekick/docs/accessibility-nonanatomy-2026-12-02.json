@@ -1,0 +1,945 @@
+{
+  "checkedAt": "2026-12-02T20:20:20.171Z",
+  "browser": "158.0.8127.0",
+  "axeVersion": "4.14.1",
+  "scope": "Local Chromium, fictional account, initial route and authentication-page states, automated WCAG rules and document overflow. CSP bypass only for local axe injection. No physical-device, manual WCAG, VoiceOver or complete workflow approval.",
+  "checks": [
+    {
+      "route": "overview",
+      "width": 320,
+      "text": "100%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 320,
+      "text": "150%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 320,
+      "text": "200%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 320,
+      "text": "100%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 320,
+      "text": "150%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 320,
+      "text": "200%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 320,
+      "text": "100%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 320,
+      "text": "150%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 320,
+      "text": "200%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 320,
+      "text": "100%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 320,
+      "text": "150%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 320,
+      "text": "200%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 320,
+      "text": "100%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 320,
+      "text": "150%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 320,
+      "text": "200%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 320,
+      "text": "100%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 320,
+      "text": "150%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 320,
+      "text": "200%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 320,
+      "text": "100%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 320,
+      "text": "150%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 320,
+      "text": "200%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 320,
+      "text": "100%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 320,
+      "text": "150%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 320,
+      "text": "200%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 320,
+      "text": "100%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 320,
+      "text": "150%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 320,
+      "text": "200%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 320,
+      "text": "100%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 320,
+      "text": "150%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 320,
+      "text": "200%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 320,
+      "text": "100%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 320,
+      "text": "150%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 320,
+      "text": "200%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 320,
+      "text": "100%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 320,
+      "text": "150%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 320,
+      "text": "200%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 320,
+      "text": "100%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 320,
+      "text": "150%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 320,
+      "text": "200%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "text": "100%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "text": "150%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "text": "200%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 768,
+      "text": "100%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 768,
+      "text": "150%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 768,
+      "text": "200%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 768,
+      "text": "100%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 768,
+      "text": "150%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 768,
+      "text": "200%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 768,
+      "text": "100%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 768,
+      "text": "150%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 768,
+      "text": "200%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 768,
+      "text": "100%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 768,
+      "text": "150%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 768,
+      "text": "200%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 768,
+      "text": "100%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 768,
+      "text": "150%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 768,
+      "text": "200%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 768,
+      "text": "100%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 768,
+      "text": "150%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 768,
+      "text": "200%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 768,
+      "text": "100%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 768,
+      "text": "150%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 768,
+      "text": "200%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 768,
+      "text": "100%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 768,
+      "text": "150%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 768,
+      "text": "200%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 768,
+      "text": "100%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 768,
+      "text": "150%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 768,
+      "text": "200%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 768,
+      "text": "100%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 768,
+      "text": "150%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 768,
+      "text": "200%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 768,
+      "text": "100%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 768,
+      "text": "150%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 768,
+      "text": "200%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 768,
+      "text": "100%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 768,
+      "text": "150%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 768,
+      "text": "200%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 1280,
+      "text": "100%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 1280,
+      "text": "150%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "overview",
+      "width": 1280,
+      "text": "200%",
+      "heading": "A little curiosity. A lot of possibility.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "research",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Real papers. Clear starting points.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "library",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Your saved papers.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "learn",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Understand more. Keep questioning.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 1280,
+      "text": "100%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 1280,
+      "text": "150%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "cpd",
+      "width": 1280,
+      "text": "200%",
+      "heading": "See where your learning leads.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "fcp",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Teach with a purpose.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "practice",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Go straight to the source.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "plans",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Meet PhysioSidekick+.",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-login",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Sign in to PhysioSidekick",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-register",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Create your preview account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Recover your owner account",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 1280,
+      "text": "100%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 1280,
+      "text": "150%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-recovery-email",
+      "width": 1280,
+      "text": "200%",
+      "heading": "Email password recovery",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 1280,
+      "text": "100%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 1280,
+      "text": "150%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "account-preview-gate",
+      "width": 1280,
+      "text": "200%",
+      "heading": "PhysioSidekick owner preview",
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "errors": []
+}

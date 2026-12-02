@@ -24,7 +24,7 @@ async function application(cached,run){
 }
 test('clear UI requires review and exact confirmation, clears records, and returns to overview',async()=>{
  await application(null,async ctx=>{
-  const {document,window}=ctx;document.querySelector('#data-button').click();assert.equal(document.querySelector('#clear-records').disabled,false);assert.match(document.querySelector('.dialog-body').textContent,/does not close your ChatGPT account/);
+  const {document,window}=ctx;document.querySelector('#data-button').click();assert.equal(document.querySelector('#clear-records').disabled,false);assert.match(document.querySelector('.dialog-body').textContent,/does not close your PhysioSidekick account or any platform account/);
   document.querySelector('#clear-records').click();const input=document.querySelector('#clear-confirmation');const button=document.querySelector('#confirm-clear');assert.equal(button.disabled,true);assert.equal(ctx.writes,0);
   input.value='clear';input.dispatchEvent(new window.Event('input'));assert.equal(button.disabled,true);
   input.value='CLEAR';input.dispatchEvent(new window.Event('input'));assert.equal(button.disabled,false);

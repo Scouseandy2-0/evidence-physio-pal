@@ -37,15 +37,15 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const checks = [];
-  async function inspect(route, width, enlarged) {
-    await page.evaluate(enlarged => { document.documentElement.style.fontSize = enlarged ? '24px' : '16px'; }, enlarged);
+  async function inspect(route, width, percent) {
+    await page.evaluate(percent => { document.documentElement.style.fontSize = `${16*percent/100}px`; }, percent);
     await page.addScriptTag({ path: axe });
     const result = await page.evaluate(async () => ({
       heading: document.querySelector('h1')?.textContent || '',
       audit: await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }),
       overflow: document.documentElement.scrollWidth > innerWidth
     }));
-    checks.push({ route, width, text: enlarged ? '150%' : '100%', heading: result.heading, overflow: result.overflow,
+    checks.push({ route, width, text: `${percent}%`, heading: result.heading, overflow: result.overflow,
       violations: result.audit.violations.map(violation => ({ id: violation.id, impact: violation.impact, targets: violation.nodes.map(node => node.target) })) });
   }
   for (const width of [320, 768, 1280]) {
@@ -53,14 +53,14 @@ try {
     for (const route of ['overview', 'research', 'library', 'learn', 'cpd', 'fcp', 'practice', 'plans']) {
       await page.goto(`http://127.0.0.1:${port}/?qa=${width}-${route}#${route}`);
       await page.waitForSelector('#main h1');
-      for (const enlarged of [false, true]) await inspect(route, width, enlarged);
+      for (const percent of [100,150,200]) await inspect(route, width, percent);
     }
-    for (const name of ['login', 'register', 'preview-gate']) {
+    for (const name of ['login', 'register', 'recovery', 'recovery-email', 'preview-gate']) {
       const response = name === 'preview-gate'
         ? await handlePreviewRequest(new Request('https://qa.example/__preview/login'), { PREVIEW_PASSWORD: 'fictional-password-qa-only', PREVIEW_SESSION_SECRET: 'fictional-session-secret-over-32-characters' }, {}, () => { throw new Error('Gate must render directly.'); })
-        : await accountPages(new Request(`https://qa.example/__preview/account/${name}`), { ACCOUNT_MODE: 'multi', DB: {} });
+        : await accountPages(new Request(`https://qa.example/__preview/account/${name}`), { ACCOUNT_MODE: 'multi', PREVIEW_OWNER_ID:'fictional-owner', DB: {} });
       await page.setContent(await response.text());
-      for (const enlarged of [false, true]) await inspect(`account-${name}`, width, enlarged);
+      for (const percent of [100,150,200]) await inspect(`account-${name}`, width, percent);
     }
   }
   const report = { checkedAt: new Date().toISOString(), browser: await browser.version(), axeVersion: qa('axe-core').version,

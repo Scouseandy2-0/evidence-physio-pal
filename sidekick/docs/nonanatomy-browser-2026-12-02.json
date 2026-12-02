@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-12-02T20:14:20.908Z",
+  "scope": "Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.",
+  "browser": "158.0.8127.0",
+  "checks": [
+    "research fixture → save through real Worker API",
+    "appraisal saves, PDF/Word retain basis, reflection requires actual time",
+    "review-date assign/future grouping/remove preserves learning and time",
+    "filtered CPD PDF/Word exclude other records and retain linked evidence",
+    "all six FCP copies persist; attached source/basis export; no CPD auto-recording",
+    "four non-anatomy units render; revision draft/reveal/rating/exports persist without CPD",
+    "workspace search and local support-report preview",
+    "fictional privacy request → owner review/close without changing learning or sending email",
+    "failed save remains pending and reload safely saves it after recovery",
+    "backup download → invalid file rejection → confirmed local clear → explicit restore preserves every record type",
+    "reload and second browser page read the same saved workspace"
+  ],
+  "downloads": [
+    {
+      "kind": "appraisal",
+      "format": "pdf",
+      "bytes": 23991
+    },
+    {
+      "kind": "appraisal",
+      "format": "docx",
+      "bytes": 11229
+    },
+    {
+      "kind": "portfolio",
+      "format": "pdf",
+      "bytes": 29541
+    },
+    {
+      "kind": "portfolio",
+      "format": "docx",
+      "bytes": 11803
+    },
+    {
+      "kind": "teaching",
+      "format": "pdf",
+      "bytes": 37960
+    },
+    {
+      "kind": "teaching",
+      "format": "docx",
+      "bytes": 13582
+    },
+    {
+      "kind": "revision",
+      "format": "pdf",
+      "bytes": 23751
+    },
+    {
+      "kind": "revision",
+      "format": "docx",
+      "bytes": 11234
+    }
+  ],
+  "records": {
+    "papers": 1,
+    "appraisals": 1,
+    "reflections": 2,
+    "teachingPlans": 6,
+    "studySets": 1
+  },
+  "errors": []
+}

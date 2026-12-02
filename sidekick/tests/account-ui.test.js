@@ -105,6 +105,7 @@ test('owner account dialog lists reviewers, disables them and removes an account
     const deleteCall = calls.find(call => call.url === '/api/account/admin/delete');
     assert.deepEqual(deleteCall.body, { accountId: 'acct_reviewer', confirm: 'DELETE' });
     assert.match(dialog.textContent, /No reviewer accounts yet/);
+    document.querySelector('#data-button').click();assert.ok(document.querySelector('#privacy-account-settings'));assert.equal(document.querySelector('a[href^="/signout-with-chatgpt"]'),null);document.querySelector('#privacy-account-settings').click();await tick();await tick();assert.match(dialog.textContent,/Your account/);
   } finally {
     for (const key of keys) {
       if (prior[key] === undefined) delete globalThis[key];

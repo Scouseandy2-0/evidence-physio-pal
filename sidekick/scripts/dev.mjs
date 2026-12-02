@@ -11,8 +11,9 @@ import { privacyAPI } from '../worker/privacy.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
 import { localRequestURL } from './local-origin.mjs';
-mkdirSync('.sites-runtime', { recursive: true });
-const db = new DatabaseSync('.sites-runtime/preview.sqlite');
+const localDataDirectory = process.env.PHYSIOSIDEKICK_DEV_DATA_DIR || '.sites-runtime';
+mkdirSync(localDataDirectory, { recursive: true });
+const db = new DatabaseSync(`${localDataDirectory}/preview.sqlite`);
 db.exec('CREATE TABLE IF NOT EXISTS preview_migrations (name TEXT PRIMARY KEY)');
 for (const name of readdirSync('drizzle').filter(f => f.endsWith('.sql')).sort()) {
   if (!db.prepare('SELECT name FROM preview_migrations WHERE name=?').get(name)) {

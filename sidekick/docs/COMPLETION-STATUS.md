@@ -1,3 +1,5 @@
+> **Current non-anatomy completion pass, 2 December 2026:** [status, evidence and remaining gates](NON-ANATOMY-STATUS.md). Anatomy integration is paused by owner direction. The workflow-checks candidate is tested but not yet deployed; connected Chrome verification of the existing preview is recorded separately.
+
 > **Evening checkpoint, 2 December 2026:** see [current autonomous handover](autonomous-2026-12-02.md). Anatomy visibility/revision, recovery usability and privacy source changes are deployed from source 8d675a2 as Worker version 7b370646-4a95-4650-bccd-bc1fe21a69d1, evidenced by the Mac runner; 338 Node tests and 19 public security checks pass. Authenticated/device acceptance remains open. New 4.0 candidate QC found an ethmoid zero-area face; existing runtime geometry remains unchanged. Older branch/version/count statements below are historical.
 
 # PhysioSidekick — current completion status

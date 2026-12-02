@@ -1,0 +1,102 @@
+// Non-anatomy acceptance against the real local Worker API and temporary SQLite.
+// Fictional publication responses are intercepted for deterministic UI testing;
+// live provider correctness is audited separately. No hosted accounts are used.
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import assert from 'node:assert/strict';
+import {unzipSync,strFromU8} from 'fflate';
+import {studentUnits} from '../web/student-units.js';
+import {learningPacks} from '../web/learning-packs.js';
+const runtime=createRequire(resolve(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'node_modules','package.json'));
+const qa=createRequire(resolve(process.env.PHYSIOSIDEKICK_QA_MODULES||'node_modules','package.json'));
+const {chromium}=runtime('playwright');
+let launch={headless:true};
+try{const mod=qa('@sparticuz/chromium'),provider=mod.default||mod;launch={...launch,executablePath:await provider.executablePath(),args:provider.args.filter(arg=>arg!=='--disable-web-security')};}catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;}
+// Browser fetches must enforce normal origin behaviour for the real API.
+assert.ok(!launch.args?.includes('--disable-web-security'));
+const dataDir=mkdtempSync(join(tmpdir(),'physiosidekick-workflows-'));
+const port=4183,base=`http://127.0.0.1:${port}`;
+const server=spawn(process.execPath,['scripts/dev.mjs'],{env:{...process.env,PORT:String(port),PHYSIOSIDEKICK_DEV_DATA_DIR:dataDir},stdio:['ignore','pipe','pipe']});
+const checks=[],downloads=[];let browser,page;
+const fixture={id:'123',source:'MED',title:'Fictional QA reference — software test only',authorString:'Fictional QA Author',authorList:{author:[{fullName:'Fictional QA Author'}]},pubYear:'2026',abstractText:'Fictional abstract for software verification. No clinical conclusions.',pubTypeList:{pubType:['Journal Article']}};
+const record=(await import('../web/research.js')).normalizePaper(fixture);
+try{
+ await new Promise((resolveReady,reject)=>{server.stdout.on('data',s=>{if(s.toString().includes('Local app preview'))resolveReady();});server.once('exit',code=>reject(Error(`Local server exited ${code}`)));});
+ browser=await chromium.launch(launch);const context=await browser.newContext({acceptDownloads:true});
+ await context.route('**/api/research',route=>route.fulfill({json:{hitCount:1,resultList:{result:[fixture]},provider:'Fictional UI fixture',executedQuery:'Fictional QA query',nextCursorMark:null}}));
+ await context.route('**/api/paper?*',route=>route.fulfill({json:{pmid:'123',title:fixture.title,abstractURL:'https://pubmed.ncbi.nlm.nih.gov/123/',abstractStatus:'available',abstract:fixture.abstractText,abstractSource:'PubMed (NCBI)',abstractRetrievedAt:new Date().toISOString(),abstractCopyright:'Fictional QA fixture'}}));
+ page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const saved=()=>page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent==='Account saved');
+ const workspace=async()=>{await saved();return page.evaluate(async()=>{const r=await fetch('/api/workspace');if(!r.ok)throw Error('Workspace read failed');return (await r.json()).workspace;});};
+ const go=async hash=>{await page.goto(`${base}/#${hash}`);await saved();};
+ const close=()=>page.locator('.dialog-close').click();
+ async function file(format,portfolio=false){
+  if(portfolio)await page.locator(`#export-portfolio-${format==='pdf'?'pdf':'word'}`).click();
+  else await page.locator(`[data-document-format="${format}"]`).click();
+  const link=page.locator(portfolio?'#portfolio-download a[download]':'#learning-export-download a[download]');await link.waitFor();
+  const event=page.waitForEvent('download');await link.click();const download=await event;
+  const stream=await download.createReadStream();const chunks=[];for await(const chunk of stream)chunks.push(chunk);const bytes=Buffer.concat(chunks);
+  assert.ok(bytes.length>500);let text='';
+  if(format==='pdf'){assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.ok(bytes.includes(Buffer.from('%%EOF')));}
+  else{assert.equal(bytes.subarray(0,2).toString(),'PK');const zip=unzipSync(bytes);text=strFromU8(zip['word/document.xml']);assert.ok(zip['[Content_Types].xml']);}
+  downloads.push({kind:portfolio?'portfolio':download.suggestedFilename().split('-')[1],format,bytes:bytes.length});if(!portfolio)await close();return text;
+ }
+ await go('research');await page.locator('#research-search input').fill('PMID 123');await page.locator('#research-search button[type=submit]').click();await page.locator('[data-save="MED:123"]').first().click();await saved();assert.equal((await workspace()).saved[0].pmid,'123');
+ checks.push('research fixture → save through real Worker API');
+ await go('library');await page.locator('[data-appraise="MED:123"]').click();
+ await page.locator('#appraisal-basis').selectOption('abstract');await page.locator('#appraisal-basis').dispatchEvent('input');
+ await page.locator('#appraisal-design').fill('Fictional design recorded for software QA');
+ await page.locator('#appraisal-question').fill('Fictional QA question');await page.locator('#appraisal-findings').fill('Fictional QA findings; no clinical inference');await page.locator('#appraisal-limitations').fill('Only a fictional abstract has been used');await page.locator('#appraisal-reflect').click();assert.match(await page.locator('#appraisal-reflect-status').innerText(),/next learning step/);assert.equal(await page.evaluate(()=>document.activeElement.id),'appraisal-nextStep');await page.locator('#appraisal-nextStep').fill('Read a real source before drawing a conclusion');await saved();
+ assert.equal((await workspace()).appraisals[0].basis,'abstract');
+ for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional QA findings/);assert.match(text,/Abstract only/);}}
+ await page.locator('#appraisal-reflect').click();assert.equal(await page.locator('#reflection-minutes').inputValue(),'');
+ await page.locator('#reflection-title').fill('QA included reflection');await page.locator('#reflection-minutes').fill('12');await page.locator('#reflection-action').fill('Check the real source before learning from it');
+ await page.locator('#reflection-form button[type=submit]').click();await saved();let w=await workspace();assert.equal(w.reflections[0].minutes,12);assert.equal(w.reflections[0].basis,'abstract');
+ checks.push('appraisal saves, PDF/Word retain basis, reflection requires actual time');
+ await page.locator('#set-review-date').click();await page.locator('#review-date-value').fill('2099-01-01');await page.locator('#review-date-form button[type=submit]').click();await saved();assert.equal((await workspace()).reflections[0].followUpDate,'2099-01-01');
+ await go('cpd');await page.locator('#show-future-reviews').click();assert.match(await page.locator('#main').innerText(),/QA included reflection/);
+ await page.locator('[data-set-review-date]').first().click();await page.locator('#clear-review-date').click();await saved();assert.equal((await workspace()).reflections[0].followUpDate,'');assert.equal((await workspace()).reflections[0].minutes,12);
+ checks.push('review-date assign/future grouping/remove preserves learning and time');
+ // Add a different dated activity through the visible form, then exclude it.
+ await page.locator('#new-reflection').click();await page.locator('#reflection-title').fill('QA EXCLUDED record');await page.locator('#reflection-date').fill('2025-01-01');await page.locator('#reflection-minutes').fill('9');await page.locator('#reflection-learning').fill('Fictional excluded learning');await page.locator('#reflection-action').fill('Fictional excluded action');await page.locator('#reflection-form button[type=submit]').click();await saved();
+ await page.locator('#portfolio-from').fill('2026-01-01');await page.locator('#portfolio-filters button[type=submit]').click();
+ for(const format of ['pdf','docx']){const text=await file(format,true);if(text){assert.match(text,/QA included reflection/);assert.doesNotMatch(text,/QA EXCLUDED/);assert.match(text,/12 recorded minutes/);assert.match(text,/Abstract only/);}}
+ checks.push('filtered CPD PDF/Word exclude other records and retain linked evidence');
+ // Each supplied FCP pack must produce a usable saved copy without adding CPD.
+ const cpdBefore=(await workspace()).reflections.length;
+ for(const pack of learningPacks){await go('fcp');await page.locator(`[data-open-pack="${pack.id}"]`).click();await page.locator('#use-learning-pack').click();await page.locator('#session-title').waitFor();assert.equal(await page.locator('#session-title').inputValue(),pack.title);await saved();assert.ok((await workspace()).teachingPlans.some(p=>p.title===pack.title));}
+ await page.locator('#session-paper').selectOption(record.id);await page.locator('#attach-session-paper').click();await saved();
+ for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional QA reference/);assert.match(text,/Abstract only/);assert.match(text,/Draft teaching plan/);}}
+ assert.equal((await workspace()).reflections.length,cpdBefore);checks.push('all six FCP copies persist; attached source/basis export; no CPD auto-recording');
+ await go('learn');const nonAnatomyUnits=studentUnits.filter(u=>u.id!=='anatomy-evidence');
+ for(const unit of nonAnatomyUnits){await page.locator(`[data-open-unit="${unit.id}"]`).click();assert.equal(await page.locator('.student-questions>li').count(),unit.questions.length);assert.match(await page.locator('#detail-dialog').innerText(),/review pending/);await close();}
+ await page.locator(`[data-open-unit="${studentUnits[0].id}"]`).click();await page.locator('#unit-revision').click();await page.locator('#revision-source').selectOption(record.id);assert.equal(await page.locator('#revision-answer').inputValue(),'');await page.locator('#revision-answer').fill('Fictional user-written answer checked for software QA only');await page.locator('#revision-card-form button[type=submit]').click();await saved();
+ await page.locator('#practise-study').click();assert.equal(await page.locator('#rate-recalled').count(),0);await page.locator('#reveal-study-answer').click();await page.locator('#rate-recalled').click();await saved();await page.locator('#end-study-practice').click();
+ assert.equal((await workspace()).studySets[0].cards[0].rating,'recalled');
+ for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional user-written answer/);assert.match(text,/self-reported/);}}
+ assert.equal((await workspace()).reflections.length,cpdBefore);checks.push('four non-anatomy units render; revision draft/reveal/rating/exports persist without CPD');
+ await go('workspace-search');await page.locator('#workspace-query').fill('QA included');await page.locator('#workspace-search-form button[type=submit]').click();assert.match(await page.locator('#workspace-matches').innerText(),/QA included reflection/);
+ await page.locator('#report-button').click();await page.locator('#problem-description').fill('Fictional QA support report; no patient information');await page.locator('#problem-form button[type=submit]').click();const report=await page.locator('#problem-text').inputValue();assert.match(report,/Fictional QA support/);assert.ok(!report.includes('Fictional QA findings'));await close();
+ checks.push('workspace search and local support-report preview');
+ // Rights handling is exercised only in the disposable local database.
+ const beforeRights=JSON.stringify(await workspace());await page.locator('#privacy-requests-button').click();await page.locator('#privacy-kind').selectOption('access');await page.locator('#privacy-request-form button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#privacy-request-status')?.textContent.startsWith('Request recorded'));
+ await page.locator('#privacy-owner-inbox').click();await page.locator('[data-privacy-review]').click();await page.waitForFunction(()=>document.querySelector('#privacy-request-list')?.textContent.includes('In review'));await page.locator('[data-privacy-close]').click();await page.locator('#confirm-privacy-close').click();await page.waitForFunction(()=>document.querySelector('#privacy-request-list')?.textContent.includes('No requests to show'));await close();assert.equal(JSON.stringify(await workspace()),beforeRights);checks.push('fictional privacy request → owner review/close without changing learning or sending email');
+ // Interrupted saves must remain recoverable after reload.
+ await go('library');let failNextWrite=true;await context.route('**/api/workspace',async route=>{if(route.request().method()==='PUT'&&failNextWrite){failNextWrite=false;await route.fulfill({status:503,json:{error:'Fictional temporary outage'}});}else await route.continue();});
+ await page.locator('[data-collection]').fill('QA interrupted-save recovery');await page.locator('[data-save-notes]').click();await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent==='Save interrupted');await context.unroute('**/api/workspace');await page.reload();await saved();assert.equal((await workspace()).saved[0].collection,'QA interrupted-save recovery');checks.push('failed save remains pending and reload safely saves it after recovery');
+ // A backup must survive a destructive exercise in this temporary DB only.
+ await page.locator('#data-button').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();const backupFile=await backupEvent;const chunks=[];for await(const part of await backupFile.createReadStream())chunks.push(part);const backupBytes=Buffer.concat(chunks);const backup=JSON.parse(backupBytes.toString());assert.equal(backup.workspace.reflections.length,2);
+ const beforeInvalid=JSON.stringify(await workspace());await page.locator('#import-workspace').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('not valid JSON'));assert.equal(JSON.stringify(await workspace()),beforeInvalid);
+ await page.locator('#clear-records').click();await page.locator('#clear-confirmation').fill('CLEAR');await page.locator('#confirm-clear').click();await saved();assert.equal((await workspace()).saved.length,0);assert.equal((await workspace()).reflections.length,0);
+ await page.locator('#data-button').click();await page.locator('#import-workspace').setInputFiles({name:'fictional-backup.json',mimeType:'application/json',buffer:backupBytes});await page.locator('#confirm-import').click();await saved();const restored=await workspace();for(const key of Object.keys(backup.workspace))assert.equal(restored[key].length,backup.workspace[key].length);assert.equal(restored.saved[0].collection,'QA interrupted-save recovery');checks.push('backup download → invalid file rejection → confirmed local clear → explicit restore preserves every record type');
+ const other=await context.newPage();await other.goto(`${base}/#cpd`);await other.waitForFunction(()=>document.querySelector('#sync-status')?.textContent==='Account saved');assert.match(await other.locator('#main').innerText(),/QA included reflection/);await other.close();
+ await go('library');assert.equal(await page.locator('[data-appraise="MED:123"]').count(),1);checks.push('reload and second browser page read the same saved workspace');
+ // All verification leaves only fictional records in a disposable local DB.
+ assert.deepEqual(errors,[]);w=await workspace();
+ const result={checkedAt:new Date().toISOString(),scope:'Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.',browser:browser.version(),checks,downloads,records:{papers:w.saved.length,appraisals:w.appraisals.length,reflections:w.reflections.length,teachingPlans:w.teachingPlans.length,studySets:w.studySets.length},errors};
+ writeFileSync(process.argv[2]||'docs/nonanatomy-browser-2026-12-02.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+}catch(error){if(page)await page.screenshot({path:'/tmp/physiosidekick-workflow-failure.png',fullPage:true}).catch(()=>{});throw error;}
+finally{await browser?.close();server.kill();await new Promise(resolveDone=>server.exitCode===null?server.once('exit',resolveDone):resolveDone());rmSync(dataDir,{recursive:true,force:true});}
