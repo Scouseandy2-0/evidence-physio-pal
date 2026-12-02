@@ -1,5 +1,7 @@
 # V1 supplied-content review register
 
+Current update: [Owner clinical/security sign-offs](owner-signoffs-2026-12-02.md) are approved by Andrew Lockhart on 2 December 2026 for the non-anatomy protected preview. BESS deployment accepted; live release label verified and 19/19 public checks pass. Earlier pending-owner-approval/deployment statements below are historical. No independent external review or penetration test is claimed.
+
 Latest 2 December owner acceptance and AI-assisted review: [review follow-up](review-follow-up-2026-12-02.md). ICO amendment, positive physical-device checks and completed PDF/Word download/open acknowledgements are recorded. Qualified independent clinical/security approval remains unrecorded.
 
 This register separates draft preparation from independent review. It is not an approval certificate. All supplied clinical/anatomical material remains subject to the V1 completion criteria.

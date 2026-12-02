@@ -1,5 +1,7 @@
 # Non-anatomy review and owner acceptance — 2 December 2026
 
+Current update: [Owner clinical/security sign-offs](owner-signoffs-2026-12-02.md) are approved by Andrew Lockhart on 2 December 2026 for the non-anatomy protected preview. BESS deployment accepted; live release label verified and 19/19 public checks pass. Earlier pending-owner-approval/deployment statements below are historical. No independent external review or penetration test is claimed.
+
 This is an AI-assisted developer/source review, performed by the implementation assistant. It is not organisationally independent, qualified clinical approval, legal advice, a penetration test or a public-release decision. Independent reviewer names, dates and decisions remain blank in the review workbooks. Anatomy integration and its fifth student unit are excluded.
 
 ## Owner acceptance now recorded

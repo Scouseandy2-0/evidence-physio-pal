@@ -365,3 +365,11 @@ See docs/v1-completion-2026-11-30.md for CPD review-date removal, direct due/fut
 - [ ] Deploy current candidate through the guarded Mac process; preserve owner/recovery/workspace and disabled billing.
 
 Current findings/evidence: docs/review-follow-up-2026-12-02.md.
+
+## Owner clinical/security approval — 2 December
+
+- [x] Record Andrew Lockhart’s explicit clinical and security owner sign-offs for the non-anatomy protected preview, including the updated BESS source.
+- [x] Record successful pinned BESS deployment; connected live label verified and 19/19 public checks pass.
+- [x] Separate owner approval from unperformed external independent review and preserve documented residual findings.
+
+Canonical scope/version/evidence: docs/owner-signoffs-2026-12-02.md and its JSON record. This documentation-only update needs no deployment. Anatomy, Stripe/provider evidence and public/paid release remain separately controlled.

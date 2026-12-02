@@ -1,0 +1,90 @@
+{
+  "recordType": "owner-sign-offs",
+  "date": "2026-12-02",
+  "approvedBy": "Andrew Lockhart",
+  "clinicalRole": "Physiotherapist and project owner",
+  "securityRole": "Project owner",
+  "approvalEvidence": "Explicit owner message: \"done, i approve the clinical ans security sign offs - update this\"",
+  "sourceCommit": "2d5a81a01efa0e7a1866a9ea1a2af284a698456b",
+  "release": "2026-12-02-bess-source",
+  "clinical": {
+    "decision": "approved-by-owner",
+    "items": [
+      {
+        "kind": "FCP pack",
+        "id": "knee-oa-evidence",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "FCP pack",
+        "id": "low-back-pain-evidence",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "FCP pack",
+        "id": "shoulder-pain-reasoning",
+        "version": "2026-12-02.1"
+      },
+      {
+        "kind": "FCP pack",
+        "id": "inflammatory-presentations",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "FCP pack",
+        "id": "diagnostic-uncertainty",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "FCP pack",
+        "id": "safety-netting-referral",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "Student unit",
+        "id": "finding-papers",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "Student unit",
+        "id": "study-design",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "Student unit",
+        "id": "interpreting-results",
+        "version": "2026-11-28.1"
+      },
+      {
+        "kind": "Student unit",
+        "id": "appraisal-uncertainty",
+        "version": "2026-11-28.1"
+      }
+    ],
+    "excluded": [
+      "Anatomy models, regional guides, joint/nerve content and anatomy-evidence student unit"
+    ],
+    "basis": "Supplied non-anatomy source-linked educational content and documented review findings; source approval includes the BESS 2025 shoulder refresh."
+  },
+  "security": {
+    "decision": "approved-by-owner",
+    "scope": "Existing protected, invite-only educational preview, reviewed source and documented engineering findings. Billing and public release remain disabled.",
+    "externalPenetrationTestPerformed": false,
+    "independentSecurityCertification": false,
+    "openFindingsRecord": "review-follow-up-2026-12-02.md"
+  },
+  "independentExternalReviewClaimed": false,
+  "deployment": {
+    "ownerReportedComplete": true,
+    "observedReleaseLabel": "2026-12-02-bess-source",
+    "publicChecksPassed": 19,
+    "publicChecksTotal": 19,
+    "exactProviderWorkerVersionInspected": false
+  },
+  "doesNotApprove": [
+    "Anatomy completion",
+    "Public or paid launch",
+    "Stripe sandbox completion",
+    "Unperformed supplier/configuration/restore checks"
+  ]
+}
