@@ -171,3 +171,12 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 @media(max-width:650px) { .section-heading { flex-wrap:wrap; } }
 
 .anatomy-view-tools{flex:1 1 100%;min-width:0}.anatomy-view-tools summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}.anatomy-view-tools[open]{max-height:38svh;overflow:auto}.anatomy-workbench-tools{max-height:48svh;overflow:auto}
+
+/* Footer actions share columns and vertical alignment across links/buttons. */
+.app-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+.app-footer-intro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;min-width:0}
+.app-footer-intro>span{line-height:1.5}
+.app-footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:4px 20px;min-width:0;align-items:stretch}
+.app-footer-links .text-button{display:flex;align-items:center;justify-content:flex-start;align-self:stretch;min-width:0;min-height:44px;padding:8px 4px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.app-footer .app-release{line-height:1.5}
+.app-footer #plans-button{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}

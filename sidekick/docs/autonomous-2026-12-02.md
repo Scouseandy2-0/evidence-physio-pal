@@ -87,3 +87,10 @@ Download only from the pinned official URL in bodyparts3d-isa-crosswalk-2026-12-
 ## Next-session prompt
 
 Continue Scouseandy2-0/evidence-physio-pal on fix/email-recovery-20261202-163755. Read sidekick/docs/autonomous-2026-12-02.md and current git log before editing. Preserve newer changes, the preview gate, owner identity/recovery, existing records, draft review status and disabled billing. Deployment of source 8d675a2 as version 7b370646-4a95-4650-bccd-bc1fe21a69d1 is evidenced by the Mac runner; first complete authenticated acceptance and verify any later provider changes. Next prioritise the explicit 4.0 geometry/mapping/device blockers and actual Safari/VoiceOver acceptance; do not repeat the header-only coverage audit. Work autonomously through safe source/test improvements, commit/push, and use only the guarded preview runner. No public launch, purchases, real charges, real-code consumption or fabricated review evidence.
+
+
+## MacBook footer follow-up
+
+Andrew reported uneven bottom links after the successful deployment. The footer now has a separate upgrade/tagline row and a labelled navigation grid. Buttons and anchors share display, alignment, line height, spacing and minimum 44px targets; long labels and the upgrade button can wrap within the viewport. Existing IDs/actions are retained. Source changes are **not yet deployed**; the confirmed live source remains 8d675a2/version 7b370646 until the next guarded preview deployment.
+
+Validation: 338/338 existing Node tests pass; both builds and packaged checks pass. Local Chromium visual inspection and eight 320/390/1280/1440px × 100/200% text checks found aligned footer rows, no footer overflow and no selected footer axe violations. Actual Safari still needs acceptance. See footer-layout-2026-12-02.json. These checks also exposed separate Overview horizontal overflow at 320/390px with 200% root text, involving topic rows and mobile navigation outside the footer; that broader defect remains open and must not be described as a full-page accessibility pass. No new regression tests were written for this cosmetic layout change.

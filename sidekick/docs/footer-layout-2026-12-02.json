@@ -1,0 +1,78 @@
+{
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "width": 320,
+      "textPercent": 100,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    },
+    {
+      "width": 320,
+      "textPercent": 200,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": true,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "textPercent": 100,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "textPercent": 200,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": true,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "textPercent": 100,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "textPercent": 200,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "textPercent": 100,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "textPercent": 200,
+      "links": 10,
+      "aligned": true,
+      "footerOverflow": false,
+      "documentOverflow": false,
+      "violations": []
+    }
+  ],
+  "scope": "Local Chromium footer-only layout and axe checks; not actual Mac Safari/VoiceOver acceptance. Overview document overflow at narrow 200% text is separately recorded and remains open."
+}
