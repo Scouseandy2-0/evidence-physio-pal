@@ -704,3 +704,127 @@ test('direct password changes invalidate emergency recovery codes', async () => 
     request('/api/account', {cookie: signed.cookie}), e
   )).account, null);
 });
+
+test('email recovery is disabled without explicit configuration', async () => {
+  const e = env({ PREVIEW_OWNER_ID: 'preview-owner' });
+  const response = await accountPages(
+    request('/__preview/account/recovery-email'), e
+  );
+  assert.equal(response.status, 503);
+});
+
+test('email recovery is owner-scoped, throttled, expiring and single-use', async t => {
+  const e = env({
+    PREVIEW_OWNER_ID: 'preview-owner',
+    EMAIL_RECOVERY_ENABLED: 'true',
+    RESEND_API_KEY: 'fictional-test-key',
+    EMAIL_RECOVERY_FROM: 'test@example.invalid'
+  });
+
+  const owner = await seedOwner(e.DB, 'owner@example.com');
+  const signed = await login(e, owner.email, owner.password);
+  const deliveries = [];
+
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://api.resend.com/emails');
+    deliveries.push(JSON.parse(options.body));
+    return new Response('{}', { status: 200 });
+  });
+
+  const post = (path, values, headers = {}) =>
+    accountPages(request(path, {
+      method: 'POST',
+      form: true,
+      headers,
+      body: new URLSearchParams(values).toString()
+    }), e);
+
+  const issue = '/__preview/account/recovery-email';
+  const recover = '/__preview/account/recovery';
+
+  assert.equal((await post(issue, {
+    email: owner.email
+  }, { origin: 'https://other.example' })).status, 403);
+
+  const unknown = await post(issue, {
+    email: 'unknown@example.com'
+  });
+
+  const known = await post(issue, { email: owner.email });
+
+  assert.equal(await unknown.text(), await known.text());
+  assert.equal(deliveries.length, 1);
+  assert.deepEqual(deliveries[0].to, [owner.email]);
+
+  await post(issue, { email: owner.email });
+  assert.equal(deliveries.length, 1);
+
+  const code = deliveries[0].text
+    .match(/Recovery code: ([A-Za-z0-9_-]{43})/)[1];
+
+  const stored = await e.DB.prepare(
+    'SELECT email_reset_hash, email_reset_expires_at FROM accounts WHERE id = ?'
+  ).bind(owner.id).first();
+
+  assert.notEqual(stored.email_reset_hash, code);
+  assert.ok(stored.email_reset_expires_at > Date.now());
+  assert.ok(stored.email_reset_expires_at <= Date.now() + 900000);
+
+  const values = {
+    email: owner.email,
+    code,
+    password: 'new-email-recovery-password',
+    confirmPassword: 'new-email-recovery-password'
+  };
+
+  await e.DB.prepare(
+    'UPDATE accounts SET email_reset_expires_at = ? WHERE id = ?'
+  ).bind(Date.now() - 1, owner.id).run();
+
+  assert.equal((await post(recover, values)).status, 400);
+
+  await e.DB.prepare(
+    'UPDATE accounts SET email_reset_expires_at = ? WHERE id = ?'
+  ).bind(Date.now() + 60000, owner.id).run();
+
+  const results = await Promise.all([
+    post(recover, values),
+    post(recover, values)
+  ]);
+
+  assert.deepEqual(results.map(r => r.status).sort(), [303, 400]);
+
+  assert.equal((await resolveAccount(
+    request('/api/account', {cookie: signed.cookie}), e
+  )).account, null);
+
+  assert.equal((await login(e, owner.email, values.password)).response.status, 200);
+  assert.equal((await post(recover, values)).status, 400);
+});
+
+test('failed email delivery invalidates the generated token', async t => {
+  const e = env({
+    PREVIEW_OWNER_ID: 'preview-owner',
+    EMAIL_RECOVERY_ENABLED: 'true',
+    RESEND_API_KEY: 'fictional-test-key',
+    EMAIL_RECOVERY_FROM: 'test@example.invalid'
+  });
+
+  const owner = await seedOwner(e.DB, 'owner@example.com');
+
+  t.mock.method(globalThis, 'fetch', async () =>
+    new Response('{}', {status: 503})
+  );
+
+  await accountPages(request('/__preview/account/recovery-email', {
+    method: 'POST',
+    form: true,
+    body: new URLSearchParams({email: owner.email}).toString()
+  }), e);
+
+  const row = await e.DB.prepare(
+    'SELECT email_reset_hash FROM accounts WHERE id = ?'
+  ).bind(owner.id).first();
+
+  assert.equal(row.email_reset_hash, null);
+});

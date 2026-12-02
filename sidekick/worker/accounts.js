@@ -657,7 +657,7 @@ function recoveryPage(error = '', status = 200) {
     title: 'Owner password recovery',
     status,
     body: `<h1>Recover your owner account</h1>
-<p>Use your saved emergency recovery code. Email recovery is not enabled during this private preview.</p>
+<p>Use your saved emergency recovery code or a code sent to your owner email address.</p>
 ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
 <form method="post" action="/__preview/account/recovery">
 <label for="recovery-email">Email</label>
@@ -671,9 +671,147 @@ ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
 <button type="submit">Reset password</button>
 </form>
 <p class="small"><a href="/__preview/account/login">Return to sign in</a></p>
+<p class="small"><a href="/__preview/account/recovery-email">Email me a recovery code</a></p>
 <p class="small"><a href="/__preview/account/recovery-setup">Set up owner recovery</a> (requires existing owner sign-in).</p>`
   });
 }
+
+
+const EMAIL_RESET_TTL = 15 * 60 * 1000;
+const EMAIL_RESET_COOLDOWN = 5 * 60 * 1000;
+
+function emailRecoveryEnabled(env) {
+  return env.EMAIL_RECOVERY_ENABLED === 'true'
+    && !!env.RESEND_API_KEY
+    && !!env.EMAIL_RECOVERY_FROM
+    && !!env.PREVIEW_OWNER_ID;
+}
+
+function emailRecoveryPage(message = '', status = 200) {
+  return page({
+    title: 'Email password recovery',
+    status,
+    body: `<h1>Email password recovery</h1>
+<p>Request a temporary recovery code for your owner account.</p>
+${message ? `<p role="status">${escapeHTML(message)}</p>` : ''}
+<form method="post" action="/__preview/account/recovery-email">
+<label for="reset-email">Account email</label>
+<input id="reset-email" name="email" type="email" autocomplete="email" required>
+<button type="submit">Send recovery code</button>
+</form>
+<p class="small"><a href="/__preview/account/recovery">Enter recovery code</a></p>
+<p class="small"><a href="/__preview/account/login">Return to sign in</a></p>`
+  });
+}
+
+async function sendOwnerRecoveryEmail(env, email) {
+  if (!email || !emailRecoveryEnabled(env)) return;
+
+  const code = sessionToken();
+  const hash = await tokenHash(code);
+  const now = Date.now();
+
+  try {
+    const row = await env.DB.prepare(
+      `UPDATE accounts
+       SET email_reset_hash = ?,
+           email_reset_expires_at = ?,
+           email_reset_sent_at = ?
+       WHERE id = ? AND email = ?
+       AND role = 'owner' AND disabled_at IS NULL
+       AND (email_reset_sent_at IS NULL OR email_reset_sent_at <= ?)
+       AND (email_reset_hash IS NULL OR email_reset_expires_at <= ?)
+       RETURNING id`
+    ).bind(hash, now + EMAIL_RESET_TTL, now,
+      env.PREVIEW_OWNER_ID, email,
+      now - EMAIL_RESET_COOLDOWN, now).first();
+
+    if (!row) return;
+
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+        headers: {
+          authorization: `Bearer ${env.RESEND_API_KEY}`,
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: env.EMAIL_RECOVERY_FROM,
+          to: [email],
+          subject: 'PhysioSidekick password recovery',
+          text: [
+            'A password recovery request was made for your PhysioSidekick owner account.',
+            '',
+            `Recovery code: ${code}`,
+            '',
+            'This code expires after 15 minutes and can only be used once.',
+            '',
+            'Sign in to the private preview gate and open:',
+            'https://physiosidekick-preview.theconfidentphysio.workers.dev/__preview/account/recovery',
+            '',
+            'Enter your account email, recovery code and new password.',
+            'If you did not request this, ignore this message.',
+            'Never share your recovery code.'
+          ].join('\n')
+        })
+      });
+
+      if (!response.ok) throw new Error('Email delivery failed');
+      await response.body?.cancel();
+    } catch {
+      await env.DB.prepare(
+        `UPDATE accounts
+         SET email_reset_hash = NULL,
+             email_reset_expires_at = NULL
+         WHERE id = ? AND email_reset_hash = ?`
+      ).bind(env.PREVIEW_OWNER_ID, hash).run();
+    }
+  } catch {
+    // Never expose provider responses, credentials or reset codes.
+  }
+}
+
+async function emailRecoveryRequest(request, env, ctx) {
+  if (!emailRecoveryEnabled(env)) {
+    return emailRecoveryPage(
+      'Email delivery is not configured. Use your emergency recovery code.', 503
+    );
+  }
+
+  if (request.method === 'GET') return emailRecoveryPage();
+
+  if (request.method !== 'POST') {
+    return emailRecoveryPage('Method not allowed.', 405);
+  }
+
+  if (!sameOrigin(request) ||
+      request.headers.get('sec-fetch-site') === 'cross-site') {
+    return emailRecoveryPage('Request origin does not match.', 403);
+  }
+
+  const limit = await rateLimit(env, request, 'email-recovery');
+  if (!limit.ok) return emailRecoveryPage('Try again later.', limit.status);
+
+  if (!(request.headers.get('content-type') || '')
+    .startsWith('application/x-www-form-urlencoded')) {
+    return emailRecoveryPage('Use the recovery form.', 400);
+  }
+
+  const form = await readBody(request, { form: true });
+  const email = normalizeEmail(form?.get('email'));
+
+  const task = sendOwnerRecoveryEmail(env, email);
+
+  if (typeof ctx?.waitUntil === 'function') ctx.waitUntil(task);
+  else await task;
+
+  return emailRecoveryPage(
+    'If the account is eligible, a recovery email will be sent. Check your inbox and spam folder.'
+  );
+}
+
 
 async function ownerRecovery(request, env, path) {
   const setup = path.endsWith('/recovery-setup');
@@ -777,10 +915,20 @@ async function ownerRecovery(request, env, path) {
       `UPDATE accounts SET password_hash = ?, password_salt = ?,
        password_iterations = ?, recovery_code_hash = NULL, updated_at = ?
        WHERE id = ? AND email = ? AND role = 'owner'
-       AND disabled_at IS NULL AND recovery_code_hash = ?
+       AND disabled_at IS NULL
+       AND (
+         recovery_code_hash = ?
+         OR (
+           ? = 1
+           AND email_reset_hash = ?
+           AND email_reset_expires_at > ?
+         )
+       )
        RETURNING id`
     ).bind(next.hash, next.salt, next.iterations,
-      Date.now(), ownerId, email, hash).first();
+      Date.now(), ownerId, email, hash,
+      emailRecoveryEnabled(env) ? 1 : 0,
+      hash, Date.now()).first();
 
     if (!changed) return denied();
 
@@ -798,12 +946,16 @@ async function ownerRecovery(request, env, path) {
 }
 
 
-export async function accountPages(request, env) {
+export async function accountPages(request, env, ctx) {
   const url = new URL(request.url);
   if (!accountMode(env)) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
   if (!env.DB) return page({ title: 'Account unavailable', status: 503, retryAfter: 300, body: '<h1>Account storage is unavailable</h1><p>Try again later. No account data has been changed.</p>' });
   const now = Date.now();
   const path = url.pathname;
+
+  if (path === '/__preview/account/recovery-email') {
+    return emailRecoveryRequest(request, env, ctx);
+  }
 
   if (['/__preview/account/recovery', '/__preview/account/recovery-setup'].includes(path)) {
     return ownerRecovery(request, env, path);

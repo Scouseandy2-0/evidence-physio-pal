@@ -26,7 +26,7 @@ const assetAliases = {
 // retain same-origin provenance for CSRF validation while sending no referrer
 // to other origins. All other preview responses keep no-referrer.
 const nativeFormPages = new Set([
-  '/__preview/login', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup'
+  '/__preview/login', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup', '/__preview/account/recovery-email'
 ]);
 
 const publicAssets = new Set([
@@ -77,7 +77,7 @@ async function app(request, env) {
 async function gatedApp(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) return accountsAPI(request, env);
-  if (url.pathname.startsWith('/__preview/account/')) return accountPages(request, env);
+  if (url.pathname.startsWith('/__preview/account/')) return accountPages(request, env, ctx);
   if (!accountMode(env)) return app(request, env);
   const resolved = await resolveAccount(request, env);
   if (!resolved.account) return accountRequired(request, resolved);
