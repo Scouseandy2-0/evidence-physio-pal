@@ -8,7 +8,9 @@ export async function privacyAPI(request,env){
  if(!['/api/privacy-requests','/api/privacy-admin'].includes(path))return memberJSON({error:'Not found'},404);
  const owner=signedOwner(request),email=request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();
  if(!owner||!email)return memberJSON({error:'Sign in to submit a verified privacy request. You can also email support without signing in.'},401);
- if(admin&&!(env.PLUS_OWNER_EMAILS||'').split(',').map(s=>s.trim().toLowerCase()).includes(email))return memberJSON({error:'Not found'},404);
+ if(admin&&!(env.ACCOUNT_MODE==='multi'
+ ? owner===env.PREVIEW_OWNER_ID
+ : (env.PLUS_OWNER_EMAILS||'').split(',').map(s=>s.trim().toLowerCase()).includes(email)))return memberJSON({error:'Not found'},404);
  if(!['GET','POST'].includes(request.method))return memberJSON({error:'Use GET or POST'},405);
  if(request.method==='POST'&&!sameOrigin(request))return memberJSON({error:'Request origin does not match.'},403);
  if(!env.DB)return memberJSON({error:'Privacy requests are unavailable here. Email theconfidentphysio@gmail.com instead.'},503);

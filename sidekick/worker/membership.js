@@ -11,7 +11,9 @@ export async function membershipFor(request,env,now=Date.now()){
  const admin=(env.PLUS_OWNER_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
  const row=await memberRow(env,owner);
  let membership={kind:'free',expiresAt:null};
- if(owner&&admin.includes(email))membership={kind:'owner',expiresAt:null};
+ if(owner&&(env.ACCOUNT_MODE==='multi'
+ ? owner===env.PREVIEW_OWNER_ID
+ : admin.includes(email)))membership={kind:'owner',expiresAt:null};
  else if(!row?.risk_hold){
   if(Number(row?.paid_until)>now)membership={kind:'paid',expiresAt:Number(row.paid_until)};
   else if(Number(row?.trial_ends_at)>now)membership={kind:'trial',expiresAt:Number(row.trial_ends_at)};

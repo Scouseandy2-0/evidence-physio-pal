@@ -42,3 +42,19 @@ test('privacy response targets handle short months and leap years without rollin
 test('storage failure does not falsely acknowledge receipt and supplies a contact alternative',async()=>{
  const env={DB:{prepare(){throw Error('Unavailable');}}};const response=await privacyAPI(req(undefined,'a','POST',{kind:'access'}),env);assert.equal(response.status,503);assert.match((await response.json()).error,/could not be confirmed/);
 });
+
+test('Preview privacy access survives owner email change',async()=>{
+ const env={
+  ...setup(),
+  ACCOUNT_MODE:'multi',
+  PREVIEW_OWNER_ID:'preview-owner'
+ };
+ const owner=req('/api/privacy-admin','preview-owner','GET',undefined,{
+  'oai-authenticated-user-email':'new@example.invalid'
+ });
+ assert.equal((await privacyAPI(owner,env)).status,200);
+ const other=req('/api/privacy-admin','other','GET',undefined,{
+  'oai-authenticated-user-email':'operator@example.invalid'
+ });
+ assert.equal((await privacyAPI(other,env)).status,404);
+});
