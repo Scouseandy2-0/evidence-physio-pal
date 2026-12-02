@@ -572,3 +572,135 @@ test('stale last-owner precheck cannot delete the final owner or their workspace
   assert.equal((await prepare('SELECT revision FROM workspaces WHERE owner_id = ?').bind(owner.id).first()).revision, 1);
   assert.ok((await resolveAccount(request('/api/account', { cookie }), e)).account);
 });
+
+test('owner recovery consumes its code once and revokes old sessions', async () => {
+  const e = env({ PREVIEW_OWNER_ID: 'preview-owner' });
+  const owner = await seedOwner(e.DB);
+  const signed = await login(e, owner.email, owner.password);
+
+  const post = (path, values, cookie, headers = {}) =>
+    accountPages(request(path, {
+      method: 'POST',
+      form: true,
+      cookie,
+      headers,
+      body: new URLSearchParams(values).toString()
+    }), e);
+
+  const setup = '/__preview/account/recovery-setup';
+  const recover = '/__preview/account/recovery';
+
+  assert.equal((await post(setup, {
+    password: owner.password
+  })).status, 403);
+
+  assert.equal((await post(setup, {
+    password: 'wrong-password-123'
+  }, signed.cookie)).status, 400);
+
+  const issued = await post(setup, {
+    password: owner.password
+  }, signed.cookie);
+
+  assert.equal(issued.status, 200);
+  const code = (await issued.text())
+    .match(/id="saved-code" readonly value="([A-Za-z0-9_-]{43})"/)[1];
+
+  const stored = await e.DB.prepare(
+    'SELECT recovery_code_hash FROM accounts WHERE id = ?'
+  ).bind(owner.id).first();
+
+  assert.notEqual(stored.recovery_code_hash, code);
+
+  const values = {
+    email: owner.email,
+    code,
+    password: 'new-owner-password-123',
+    confirmPassword: 'new-owner-password-123'
+  };
+
+  assert.equal((await post(recover, values, undefined, {
+    origin: 'https://other.example'
+  })).status, 403);
+
+  assert.equal((await post(recover, {
+    ...values, code: 'a'.repeat(43)
+  })).status, 400);
+
+  const results = await Promise.all([
+    post(recover, values),
+    post(recover, values)
+  ]);
+
+  assert.deepEqual(results.map(r => r.status).sort(), [303, 400]);
+
+  assert.equal((await resolveAccount(
+    request('/api/account', { cookie: signed.cookie }), e
+  )).account, null);
+
+  assert.equal((await login(e, owner.email, owner.password)).response.status, 401);
+
+  assert.equal((await login(e, owner.email, values.password)).response.status, 200);
+
+  assert.equal((await post(recover, values)).status, 400);
+
+  const consumed = await e.DB.prepare(
+    'SELECT recovery_code_hash FROM accounts WHERE id = ?'
+  ).bind(owner.id).first();
+
+  assert.equal(consumed.recovery_code_hash, null);
+});
+
+test('owner recovery rate limiting fails closed', async () => {
+  const e = env({
+    PREVIEW_OWNER_ID: 'preview-owner',
+    PREVIEW_LOGIN_LIMITER: {
+      limit: async () => ({ success: false })
+    }
+  });
+
+  const result = await accountPages(request(
+    '/__preview/account/recovery', {
+      method: 'POST',
+      form: true,
+      body: 'email=test%40example.com'
+    }
+  ), e);
+
+  assert.equal(result.status, 429);
+});
+
+test('direct password changes invalidate emergency recovery codes', async () => {
+  const e = env({ PREVIEW_OWNER_ID: 'preview-owner' });
+  const owner = await seedOwner(e.DB);
+  const signed = await login(e, owner.email, owner.password);
+
+  const issued = await accountPages(request(
+    '/__preview/account/recovery-setup', {
+      method: 'POST',
+      form: true,
+      cookie: signed.cookie,
+      body: new URLSearchParams({
+        password: owner.password
+      }).toString()
+    }
+  ), e);
+
+  assert.equal(issued.status, 200);
+
+  const next = await hashPassword('replacement-password-123');
+
+  await e.DB.prepare(
+    'UPDATE accounts SET password_hash = ?, password_salt = ?, password_iterations = ?, updated_at = ? WHERE id = ?'
+  ).bind(next.hash, next.salt, next.iterations,
+    Date.now(), owner.id).run();
+
+  const row = await e.DB.prepare(
+    'SELECT recovery_code_hash FROM accounts WHERE id = ?'
+  ).bind(owner.id).first();
+
+  assert.equal(row.recovery_code_hash, null);
+  assert.equal((await resolveAccount(
+    request('/api/account', {cookie: signed.cookie}), e
+  )).account, null);
+});

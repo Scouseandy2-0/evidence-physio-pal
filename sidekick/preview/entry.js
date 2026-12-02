@@ -26,7 +26,7 @@ const assetAliases = {
 // retain same-origin provenance for CSRF validation while sending no referrer
 // to other origins. All other preview responses keep no-referrer.
 const nativeFormPages = new Set([
-  '/__preview/login', '/__preview/account/login', '/__preview/account/register'
+  '/__preview/login', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup'
 ]);
 
 const publicAssets = new Set([

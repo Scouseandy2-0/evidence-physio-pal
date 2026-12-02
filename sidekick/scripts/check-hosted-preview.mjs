@@ -17,7 +17,7 @@ function assertSecurityHeaders(response, path) {
   assert.match(response.headers.get('strict-transport-security') || '', /max-age=31536000/, `${path} HSTS`);
   assert.equal(response.headers.get('x-frame-options'), 'DENY', `${path} frame options`);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff', `${path} nosniff`);
-  const nativeFormPage = ['/__preview/login', '/__preview/account/login', '/__preview/account/register'].includes(path);
+  const nativeFormPage = ['/__preview/login', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup'].includes(path);
   assert.equal(response.headers.get('referrer-policy'), nativeFormPage ? 'same-origin' : 'no-referrer', `${path} referrer policy`);
   assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin', `${path} COOP`);
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin', `${path} CORP`);
@@ -61,7 +61,7 @@ assertSecurityHeaders(manifest, '/manifest.webmanifest');
 await manifest.body?.cancel();
 checks.push(['/manifest.webmanifest', manifest.status, 'public branding asset']);
 
-for (const path of ['/__preview/account/login', '/__preview/account/register']) {
+for (const path of ['/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup']) {
   const result = await get(path, { accept: 'text/html' });
   assert.equal(result.status, 302, path);
   const redirect = sameOrigin(result.headers.get('location'));

@@ -219,12 +219,19 @@ async function cleanupSessions(env, now) {
   await env.DB.prepare('DELETE FROM account_sessions WHERE expires_at < ? OR (revoked_at IS NOT NULL AND revoked_at < ?)').bind(now, now - 30 * 86400000).run();
 }
 
-async function createSession(env, accountId, request, now) {
+async function createSession(env, accountId, request, now, expectedHash = null) {
   const token = sessionToken();
   const hash = await tokenHash(token);
   const userAgent = (request.headers.get('user-agent') || '').slice(0, 300);
   await cleanupSessions(env, now);
+  if (expectedHash !== null) {
+    const inserted = await env.DB.prepare(
+      'INSERT INTO account_sessions (token_hash, account_id, created_at, expires_at, last_seen_at, user_agent) SELECT ?, ?, ?, ?, ?, ? FROM accounts WHERE id = ? AND password_hash = ? AND disabled_at IS NULL RETURNING token_hash'
+    ).bind(hash, accountId, now, now + SESSION_TTL_MS, now, userAgent, accountId, expectedHash).first();
+    if (!inserted) return null;
+  } else {
   await env.DB.prepare('INSERT INTO account_sessions (token_hash, account_id, created_at, expires_at, last_seen_at, user_agent) VALUES (?, ?, ?, ?, ?, ?)').bind(hash, accountId, now, now + SESSION_TTL_MS, now, userAgent).run();
+  }
   return { token, hash, createdAt: now, expiresAt: now + SESSION_TTL_MS };
 }
 
@@ -360,6 +367,7 @@ ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
 <input id="account-password" name="password" type="password" autocomplete="current-password" required>
 <button type="submit">Sign in</button>
 </form>
+<p class="small"><a href="/__preview/account/recovery">Forgot password?</a></p>
 <p class="small">Have an invite code? <a href="/__preview/account/register">Create your account</a>.</p>
 <p class="small">No public registration. Paid subscriptions remain closed. <a href="/__preview/logout">Sign out of the preview gate</a>.</p>`
   });
@@ -441,7 +449,8 @@ async function loginAccount(env, { email, password }, request, now) {
   // is disabled. The disabled message is returned only to the credential holder.
   if (!(await verifyPassword(password, row))) return { error: 'That email and password did not match.', status: 401 };
   if (row.disabled_at) return { error: 'This account is disabled. Contact the preview owner.', status: 403 };
-  const session = await createSession(env, row.id, request, now);
+  const session = await createSession(env, row.id, request, now, row.password_hash);
+  if (!session) return { error: 'Sign in again.', status: 401 };
   return { account: publicAccount(row), session, token: session.token };
 }
 
@@ -560,9 +569,12 @@ async function handleAccountsAPI(request, env) {
     const problem = passwordProblem(body.newPassword, row.email);
     if (problem) return apiJSON({ error: problem }, 400);
     const next = await hashPassword(body.newPassword);
-    await env.DB.prepare('UPDATE accounts SET password_hash = ?, password_salt = ?, password_iterations = ?, updated_at = ? WHERE id = ?').bind(next.hash, next.salt, next.iterations, now, account.id).run();
-    await revokeAllSessions(env, account.id, now);
-    const session = await createSession(env, account.id, request, now);
+    const changed = await env.DB.prepare(
+      'UPDATE accounts SET password_hash = ?, password_salt = ?, password_iterations = ?, updated_at = ?, recovery_code_hash = NULL WHERE id = ? AND password_hash = ? AND disabled_at IS NULL RETURNING id'
+    ).bind(next.hash, next.salt, next.iterations, Date.now(), account.id, row.password_hash).first();
+    if (!changed) return apiJSON({ error: 'Credentials changed. Sign in again.' }, 409);
+    const session = await createSession(env, account.id, request, Date.now(), next.hash);
+    if (!session) return apiJSON({ error: 'Sign in again.' }, 409);
     return apiJSON({ updated: true, session: sessionInfo(session) }, 200, { 'set-cookie': sessionCookie(session.token) });
   }
 
@@ -639,12 +651,163 @@ async function handleAccountsAPI(request, env) {
   return apiJSON({ error: 'Not found' }, 404);
 }
 
+
+function recoveryPage(error = '', status = 200) {
+  return page({
+    title: 'Owner password recovery',
+    status,
+    body: `<h1>Recover your owner account</h1>
+<p>Use your saved emergency recovery code. Email recovery is not enabled during this private preview.</p>
+${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
+<form method="post" action="/__preview/account/recovery">
+<label for="recovery-email">Email</label>
+<input id="recovery-email" name="email" type="email" autocomplete="email" required>
+<label for="recovery-code">Recovery code</label>
+<input id="recovery-code" name="code" type="password" autocomplete="off" required>
+<label for="recovery-password">New password</label>
+<input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<label for="recovery-confirm">Confirm password</label>
+<input id="recovery-confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+<button type="submit">Reset password</button>
+</form>
+<p class="small"><a href="/__preview/account/login">Return to sign in</a></p>
+<p class="small"><a href="/__preview/account/recovery-setup">Set up owner recovery</a> (requires existing owner sign-in).</p>`
+  });
+}
+
+async function ownerRecovery(request, env, path) {
+  const setup = path.endsWith('/recovery-setup');
+  const ownerId = env.PREVIEW_OWNER_ID;
+  const denied = () => recoveryPage('Recovery details could not be verified.', 400);
+
+  if (!ownerId) return recoveryPage('Recovery is unavailable.', 503);
+
+  if (request.method === 'GET' && !setup) return recoveryPage();
+
+  if (!['GET', 'POST'].includes(request.method)) {
+    return recoveryPage('Method not allowed.', 405);
+  }
+
+  try {
+    let resolved;
+    if (setup) {
+      resolved = await resolveAccount(request, env);
+      if (resolved.account?.id !== ownerId ||
+          resolved.account.role !== 'owner') {
+        return recoveryPage('Sign in to the owner account first.', 403);
+      }
+
+      if (request.method === 'GET') {
+        return page({
+          title: 'Set up recovery',
+          body: `<h1>Set up emergency recovery</h1>
+<p>Generating a new code replaces any previous code. Changing or recovering your password also invalidates the code.</p>
+<form method="post" action="/__preview/account/recovery-setup">
+<label for="current-password">Current account password</label>
+<input id="current-password" name="password" type="password" autocomplete="current-password" required>
+<button type="submit">Generate recovery code</button>
+</form>
+<p class="small"><a href="/">Return to workspace</a></p>`
+        });
+      }
+    }
+
+    if (!sameOrigin(request) ||
+        request.headers.get('sec-fetch-site') === 'cross-site') {
+      return recoveryPage('Request origin does not match.', 403);
+    }
+
+    const limit = await rateLimit(env, request, 'owner-recovery');
+    if (!limit.ok) return recoveryPage('Try again later.', limit.status);
+
+    if (!(request.headers.get('content-type') || '')
+      .startsWith('application/x-www-form-urlencoded')) return denied();
+
+    const form = await readBody(request, { form: true });
+    if (!form) return denied();
+
+    if (setup) {
+      const row = await accountById(env, ownerId);
+      if (!row || row.disabled_at ||
+          row.role !== 'owner' ||
+          !(await verifyPassword(form.get('password'), row))) return denied();
+
+      const code = sessionToken();
+      const hash = await tokenHash(code);
+
+      const changed = await env.DB.prepare(
+        `UPDATE accounts SET recovery_code_hash = ?
+         WHERE id = ? AND role = 'owner'
+         AND disabled_at IS NULL AND password_hash = ?
+         AND EXISTS (
+           SELECT 1 FROM account_sessions
+           WHERE token_hash = ? AND account_id = ?
+           AND revoked_at IS NULL AND expires_at > ?
+         ) RETURNING id`
+      ).bind(hash, ownerId, row.password_hash,
+        resolved.tokenHash, ownerId, Date.now()).first();
+
+      if (!changed) return denied();
+
+      return page({
+        title: 'Save your recovery code',
+        body: `<h1>Save your emergency recovery code</h1>
+<p>This code is shown only once. Store it securely in a password manager.</p>
+<label for="saved-code">Recovery code</label>
+<input id="saved-code" readonly value="${escapeHTML(code)}">
+<p>Keep this separate from your account password. Do not send it to anyone.</p>
+<p class="small"><a href="/">Return to workspace</a></p>`
+      });
+    }
+
+    const email = normalizeEmail(form.get('email'));
+    const code = form.get('code') || '';
+    const password = form.get('password');
+
+    if (!email || !/^[A-Za-z0-9_-]{43}$/.test(code) ||
+        password !== form.get('confirmPassword') ||
+        passwordProblem(password, email)) return denied();
+
+    const hash = await tokenHash(code);
+    const next = await hashPassword(password);
+
+    // One atomic update consumes the recovery code and changes the password.
+    // The database trigger revokes existing sessions in the same transaction.
+    const changed = await env.DB.prepare(
+      `UPDATE accounts SET password_hash = ?, password_salt = ?,
+       password_iterations = ?, recovery_code_hash = NULL, updated_at = ?
+       WHERE id = ? AND email = ? AND role = 'owner'
+       AND disabled_at IS NULL AND recovery_code_hash = ?
+       RETURNING id`
+    ).bind(next.hash, next.salt, next.iterations,
+      Date.now(), ownerId, email, hash).first();
+
+    if (!changed) return denied();
+
+    return new Response(null, {
+      status: 303,
+      headers: {
+        location: '/__preview/account/login?recovered=1',
+        'set-cookie': clearSessionCookie(),
+        'cache-control': 'no-store'
+      }
+    });
+  } catch {
+    return recoveryPage('Recovery is temporarily unavailable.', 503);
+  }
+}
+
+
 export async function accountPages(request, env) {
   const url = new URL(request.url);
   if (!accountMode(env)) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
   if (!env.DB) return page({ title: 'Account unavailable', status: 503, retryAfter: 300, body: '<h1>Account storage is unavailable</h1><p>Try again later. No account data has been changed.</p>' });
   const now = Date.now();
   const path = url.pathname;
+
+  if (['/__preview/account/recovery', '/__preview/account/recovery-setup'].includes(path)) {
+    return ownerRecovery(request, env, path);
+  }
 
   if (path === '/__preview/account/login') {
     const next = safeNext(url.searchParams.get('next'), url.origin);
