@@ -33,7 +33,7 @@ async function fakeApp(request) {
 function loginRequest(password, next = '/', extra = {}) {
   return new Request(`${origin}/__preview/login`, {
     method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded', ...extra },
+    headers: { 'content-type': 'application/x-www-form-urlencoded', origin, ...extra },
     body: new URLSearchParams({ password, next }).toString()
   });
 }
@@ -231,4 +231,15 @@ test('oversized login bodies are rejected even without Content-Length', async ()
   assert.equal(r.headers.get('set-cookie'),null);
   const declared = await handlePreviewRequest(loginRequest('x','/',{'content-length':'99999'}),env,{},fakeApp);
   assert.equal(declared.status,400);
+});
+
+test('preview login rejects absent origin provenance and accepts browser same-origin fallback', async () => {
+  for (const fetchSite of [null, 'none', 'same-origin']) {
+    const request = loginRequest(env.PREVIEW_PASSWORD);
+    request.headers.delete('origin');
+    if (fetchSite) request.headers.set('sec-fetch-site', fetchSite);
+    const response = await handlePreviewRequest(request, env, {}, fakeApp);
+    assert.equal(response.status, fetchSite === 'same-origin' ? 303 : 403);
+    if (response.status === 403) assert.equal(response.headers.get('set-cookie'), null);
+  }
 });

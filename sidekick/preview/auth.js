@@ -209,7 +209,7 @@ async function handleLogin(request, env, url) {
   }
   const origin = request.headers.get('origin');
   const fetchSite = request.headers.get('sec-fetch-site');
-  if ((origin !== null && origin !== url.origin) || (fetchSite && !['same-origin', 'none'].includes(fetchSite))) {
+  if ((origin !== null && origin !== url.origin) || (origin === null && fetchSite !== 'same-origin') || (fetchSite && !['same-origin', 'none'].includes(fetchSite))) {
     return loginPage({ error: 'Open the sign-in page directly and try again.', status: 403 });
   }
   const limit = await loginLimit(request, env);

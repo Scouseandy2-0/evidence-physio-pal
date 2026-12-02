@@ -355,3 +355,13 @@ Publication confirmed: version 46, deployment appgdep_6b0cb895d72081918ddc69fe46
 ## V1 continuation — 30 November 2026
 
 See docs/v1-completion-2026-11-30.md for CPD review-date removal, direct due/future/undated views, reflection retraction warnings, new regression tests, focused helper checks and remaining build/device/anatomy/content gates. Source committed; full suite and deployment not verified. No fixed V1 acceptance criterion has been silently reduced.
+
+## Owner acceptance and review — 2 December evening
+
+- [x] Record owner-confirmed ICO amendment and positive physical-device checks.
+- [x] Close hosted PDF and Word completed-download/open acknowledgements on separate owner confirmations.
+- [x] Complete fresh AI-assisted non-anatomy content/source and security review; fix missing preview origin provenance and bound upstream research JSON.
+- [ ] Obtain actual qualified independent content/security sign-offs; do not substitute this implementation-assistant review.
+- [ ] Deploy current candidate through the guarded Mac process; preserve owner/recovery/workspace and disabled billing.
+
+Current findings/evidence: docs/review-follow-up-2026-12-02.md.

@@ -1,5 +1,7 @@
 # Physical-device evidence — 27 November 2026
 
+Latest 2 December owner acceptance and AI-assisted review: [review follow-up](review-follow-up-2026-12-02.md). ICO amendment, positive physical-device checks and completed PDF/Word download/open acknowledgements are recorded. Qualified independent clinical/security approval remains unrecorded.
+
 Andrew explicitly confirmed that his reports and screenshots throughout this conversation were from his iPhone. They are actual-device observations. Desktop/Linkedom/Node checks must not supersede or dismiss reported iPhone defects.
 
 | Observation | Evidence | Conclusion and boundary |

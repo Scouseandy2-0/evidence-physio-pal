@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lookupPublications, pubmedQuery, researchAPI } from '../worker/research.js';
+import { lookupPublications, pubmedQuery, researchAPI, readPublicationJSON, MAX_PUBLICATION_JSON_BYTES } from '../worker/research.js';
 const record = { uid: '123', title: 'Knee study', authors: [{ name: 'Author A' }], fulljournalname: 'Journal', pubdate: '2025 Jan', articleids: [{ idtype: 'doi', value: '10.1234/study' }], pubtype: ['Randomized Controlled Trial'] };
 function backupMock(calls, { empty = false } = {}) {
   return async (url, options) => {
@@ -69,4 +69,26 @@ test('trial-filter fallback preserves specialised provider types without inventi
   assert.match(new URL(seen[1]).searchParams.get('term'), /"randomized controlled trial"\[Publication Type\]/);
   assert.deepEqual(result.resultList.result[0].pubTypeList.pubType, types);
   assert.equal(result.resultList.result[0].pubTypeList.pubType.includes('Randomized Controlled Trial'), false);
+});
+
+
+test('publication reader rejects declared oversized bodies and cancels them', async () => {
+  let cancelled = false;
+  const body = new ReadableStream({cancel() {cancelled = true;}});
+  await assert.rejects(readPublicationJSON(new Response(body, {headers: {'content-length': String(MAX_PUBLICATION_JSON_BYTES + 1)}})), /too large/);
+  assert.equal(cancelled, true);
+});
+test('publication reader enforces streamed size despite missing or understated length', async () => {
+  for (const headers of [{}, {'content-length':'2'}]) {
+    let cancelled = false;
+    const body = new ReadableStream({start(c) {c.enqueue(new Uint8Array(MAX_PUBLICATION_JSON_BYTES));c.enqueue(new Uint8Array(1));},cancel() {cancelled = true;}});
+    await assert.rejects(readPublicationJSON(new Response(body,{headers})), /too large/);
+    assert.equal(cancelled,true);
+  }
+});
+test('publication reader joins split UTF-8 bytes and rejects malformed JSON', async () => {
+  const bytes = new TextEncoder().encode(JSON.stringify({title:'Café'}));
+  const body = new ReadableStream({start(c) {for (const b of bytes) c.enqueue(Uint8Array.of(b));c.close();}});
+  assert.deepEqual(await readPublicationJSON(new Response(body)), {title:'Café'});
+  await assert.rejects(readPublicationJSON(new Response('{')), SyntaxError);
 });

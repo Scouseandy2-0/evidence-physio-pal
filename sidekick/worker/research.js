@@ -22,6 +22,35 @@ export function pubmedQuery(term, filters = {}, now = new Date()) {
   }
   return clauses.join(' AND ');
 }
+// Bound decoded provider bytes as well as Content-Length before JSON parsing.
+export const MAX_PUBLICATION_JSON_BYTES = 4 * 1024 * 1024;
+export async function readPublicationJSON(response) {
+  const length = response.headers.get('content-length');
+  if (length && /^\d+$/.test(length) && Number(length) > MAX_PUBLICATION_JSON_BYTES) {
+    await response.body?.cancel();
+    throw new Error('Publication response too large');
+  }
+  if (!response.body) throw new SyntaxError('Missing publication response');
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_PUBLICATION_JSON_BYTES) {
+        await reader.cancel();
+        throw new Error('Publication response too large');
+      }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
 async function upstream(url, fetcher, ms) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), ms);
@@ -29,7 +58,7 @@ async function upstream(url, fetcher, ms) {
     // Do not forward account headers, cookies or identity to publication services.
     const response = await fetcher(url, { signal: abort.signal, headers: { accept: 'application/json' }, credentials: 'omit' });
     if (!response.ok) { console.warn('publication_upstream', JSON.stringify({host:new URL(url).hostname,status:response.status})); throw new Error('Publication provider unavailable'); }
-    return await response.json();
+    return await readPublicationJSON(response);
   } catch (error) { console.warn('publication_connection', JSON.stringify({host:new URL(url).hostname,kind:abort.signal.aborted?'timeout':error.name==='SyntaxError'?'invalid_json':'connection_failed'})); throw error; } finally { clearTimeout(timer); }
 }
 export async function lookupPublications({ term, filters = {}, cursor = '*' }, { fetcher = globalThis.fetch, primaryTimeout = 15000, backupTimeout = 6000 } = {}) {

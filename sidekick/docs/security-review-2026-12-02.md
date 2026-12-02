@@ -1,5 +1,7 @@
 # PhysioSidekick preview security review — 2 December 2026
 
+Current addendum: [review follow-up](review-follow-up-2026-12-02.md). This earlier checkpoint is historical: emergency/owner-email recovery now exists, and the password-hashing work factor remains a public-release finding rather than an OWASP-compliance claim. Latest validation is 342 tests.
+
 Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 database `physiosidekick-preview-db`, the preview password gate and the invite-only account layer. This is a developer security review of the private preview, not a penetration test, certification or production assurance. The Sites application, Project Sherlock, the legacy Physio Pal application and any billing provider were not changed or tested.
 
 ## System boundary
@@ -59,7 +61,7 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 ## Residual risks and open evidence
 
 - No independent penetration test, code audit or Cloudflare configuration review has been completed. This review is developer self-assessment.
-- The preview uses one shared password plus invite-only accounts. There is no MFA, email verification, email password reset, account recovery, breached-password check or login notification.
+- The preview uses one shared password plus invite-only accounts. There is no MFA, general email verification, general-user email reset, breached-password check or login notification. Emergency and owner-only email recovery were subsequently implemented; see the current addendum.
 - There is no Cloudflare Access application, custom domain, WAF/bot-management rule or provider-level IP allow-list. The `workers.dev` hostname remains the public entry point.
 - The Cloudflare rate limiter is approximate and location-scoped. Distributed attacks, IP churn and shared-IP false positives remain possible. Actual limiter exhaustion has not been tested against the owner's live login.
 - Provider logs, analytics and backups are outside the application's control. D1 Time Travel restore into a separate live database has not been tested; the restore evidence is an in-memory SQL import check. Application-level deletion is not proof of provider backup erasure.

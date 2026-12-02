@@ -1,5 +1,7 @@
 # V1 supplied-content review register
 
+Latest 2 December owner acceptance and AI-assisted review: [review follow-up](review-follow-up-2026-12-02.md). ICO amendment, positive physical-device checks and completed PDF/Word download/open acknowledgements are recorded. Qualified independent clinical/security approval remains unrecorded.
+
 This register separates draft preparation from independent review. It is not an approval certificate. All supplied clinical/anatomical material remains subject to the V1 completion criteria.
 
 | Item | Version | Prepared material | Source verification so far | Review / delivery state |

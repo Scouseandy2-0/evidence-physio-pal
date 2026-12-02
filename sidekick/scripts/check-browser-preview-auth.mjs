@@ -53,7 +53,7 @@ try {
   let launch = { headless: true };
   try {
     const module = qa('@sparticuz/chromium'), chromium = module.default || module;
-    launch = { ...launch, executablePath: await chromium.executablePath(), args: chromium.args };
+    launch = { ...launch, executablePath: await chromium.executablePath(), args: chromium.args.filter(arg => arg !== '--disable-web-security') };
   } catch (error) { if (error.code !== 'MODULE_NOT_FOUND') throw error; }
   browser = await playwright.chromium.launch(launch);
   const page = await browser.newPage();
