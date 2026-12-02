@@ -496,3 +496,79 @@ test('password, email, display-name and redirect validation helpers reject unsaf
   assert.notEqual(passwordRow.hash, 'correct horse battery staple');
   assert.deepEqual(validateWorkspace(emptyWorkspace()), emptyWorkspace());
 });
+
+test('concurrent registrations claim an invite once without orphan accounts', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const cookie = (await login(e, owner.email, owner.password)).cookie;
+  const code = (await invite(e, cookie)).code;
+  const results = await Promise.all([
+    register(e, code, 'race-one@example.com'),
+    register(e, code, 'race-two@example.com')
+  ]);
+  assert.deepEqual(results.map(result => result.response.status).sort(), [201, 400]);
+  assert.equal((await e.DB.prepare("SELECT count(*) AS count FROM accounts WHERE role = 'member'").first()).count, 1);
+  const used = await e.DB.prepare('SELECT used_by FROM account_invites WHERE used_at IS NOT NULL').first();
+  assert.equal(used.used_by, results.find(result => result.response.status === 201).data.account.id);
+});
+
+for (const change of ['revoke', 'expire']) {
+  test(`invite ${change} during registration cannot create an account`, async () => {
+    const e = env();
+    const owner = await seedOwner(e.DB);
+    const cookie = (await login(e, owner.email, owner.password)).cookie;
+    const created = await invite(e, cookie);
+    const batch = e.DB.batch;
+    e.DB.batch = async statements => {
+      if (change === 'revoke') await e.DB.prepare('DELETE FROM account_invites WHERE id = ?').bind(created.id).run();
+      else await e.DB.prepare('UPDATE account_invites SET expires_at = 0 WHERE id = ?').bind(created.id).run();
+      return batch(statements);
+    };
+    const result = await register(e, created.code, 'stale-invite@example.com');
+    assert.equal(result.response.status, 400);
+    assert.equal((await e.DB.prepare("SELECT count(*) AS count FROM accounts WHERE role = 'member'").first()).count, 0);
+    assert.equal(result.cookie, '');
+  });
+}
+
+test('failed invite transaction rolls back the new account and keeps the invite unused', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const cookie = (await login(e, owner.email, owner.password)).cookie;
+  const created = await invite(e, cookie);
+  const batch = e.DB.batch;
+  e.DB.batch = statements => batch([statements[0], e.DB.prepare('UPDATE missing_test_table SET value = 1').bind()]);
+  const result = await register(e, created.code, 'failed-transaction@example.com');
+  assert.equal(result.response.status, 503);
+  assert.doesNotMatch(result.data.error, /missing_test_table|SQLITE/);
+  assert.equal((await e.DB.prepare("SELECT count(*) AS count FROM accounts WHERE role = 'member'").first()).count, 0);
+  assert.equal((await e.DB.prepare('SELECT used_at FROM account_invites WHERE id = ?').bind(created.id).first()).used_at, null);
+});
+
+test('database guards protect the final active owner from direct disable, demotion and deletion', async () => {
+  const e = env();
+  await seedOwner(e.DB);
+  for (const sql of [
+    "UPDATE accounts SET disabled_at = 1 WHERE id = ?",
+    "UPDATE accounts SET role = 'member' WHERE id = ?",
+    'DELETE FROM accounts WHERE id = ?'
+  ]) await assert.rejects(e.DB.prepare(sql).bind('preview-owner').run(), /PSK_LAST_ACTIVE_OWNER/);
+  assert.equal((await e.DB.prepare("SELECT count(*) AS count FROM accounts WHERE role = 'owner' AND disabled_at IS NULL").first()).count, 1);
+});
+
+test('stale last-owner precheck cannot delete the final owner or their workspace', async () => {
+  const e = env();
+  const owner = await seedOwner(e.DB);
+  const cookie = (await login(e, owner.email, owner.password)).cookie;
+  await e.DB.prepare('INSERT INTO workspaces (owner_id, data, revision, updated_at) VALUES (?, ?, ?, ?)')
+    .bind(owner.id, JSON.stringify(emptyWorkspace()), 1, new Date().toISOString()).run();
+  const prepare = e.DB.prepare;
+  e.DB.prepare = sql => sql.startsWith('SELECT count(*) AS count FROM accounts WHERE role')
+    ? { bind: () => ({ first: async () => ({ count: 2 }) }) } : prepare(sql);
+  const response = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie, body: { confirm: 'DELETE', password: owner.password } }), e);
+  assert.equal(response.status, 409);
+  assert.match((await response.json()).error, /last active owner/);
+  assert.ok(await prepare('SELECT id FROM accounts WHERE id = ?').bind(owner.id).first());
+  assert.equal((await prepare('SELECT revision FROM workspaces WHERE owner_id = ?').bind(owner.id).first()).revision, 1);
+  assert.ok((await resolveAccount(request('/api/account', { cookie }), e)).account);
+});

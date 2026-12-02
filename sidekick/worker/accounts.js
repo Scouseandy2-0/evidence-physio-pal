@@ -410,13 +410,21 @@ async function registerAccount(env, { code, email, displayName, password }, now)
   if (existing) return { error: 'An account with that email already exists. Sign in instead.' };
   const passwordRow = await hashPassword(password);
   const id = `acct_${crypto.randomUUID()}`;
-  const inserted = await env.DB.prepare('INSERT INTO accounts (id, email, display_name, role, password_hash, password_salt, password_iterations, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING RETURNING id').bind(id, normalized, name, 'member', passwordRow.hash, passwordRow.salt, passwordRow.iterations, now, now).first();
-  if (!inserted) return { error: 'An account with that email already exists. Sign in instead.' };
-  const claimed = await env.DB.prepare('UPDATE account_invites SET used_at = ?, used_by = ? WHERE id = ? AND used_at IS NULL RETURNING id').bind(now, id, invite.id).first();
-  if (!claimed) {
-    await env.DB.prepare('DELETE FROM accounts WHERE id = ?').bind(id).run();
-    return { error: 'That invite code was used by another request. Ask the preview owner for a new code.' };
-  }
+  // D1 batches run transactionally. Recheck the invite inside the same
+  // transaction as account creation so revocation, expiry or concurrent use
+  // cannot leave an orphan account or consume a code without its account.
+  if (typeof env.DB.batch !== 'function') return { error: 'Registration storage is temporarily unavailable.' };
+  const claimedAt = Date.now();
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO accounts (id, email, display_name, role, password_hash, password_salt, password_iterations, created_at, updated_at)
+      SELECT ?, ?, ?, 'member', ?, ?, ?, ?, ? FROM account_invites
+      WHERE id = ? AND used_at IS NULL AND expires_at > ? AND (email IS NULL OR email = ?)
+      ON CONFLICT(email) DO NOTHING`).bind(id, normalized, name, passwordRow.hash, passwordRow.salt, passwordRow.iterations, claimedAt, claimedAt, invite.id, claimedAt, normalized),
+    env.DB.prepare(`UPDATE account_invites SET used_at = ?, used_by = ?
+      WHERE id = ? AND used_at IS NULL AND EXISTS (SELECT 1 FROM accounts WHERE id = ?)`)
+      .bind(claimedAt, id, invite.id, id)
+  ]);
+  if (!(await accountById(env, id))) return { error: 'That invite is no longer available or the email is already registered. Ask the preview owner for a new code, or sign in.' };
   return { account: { id, email: normalized, name, role: 'member' } };
 }
 
@@ -468,6 +476,17 @@ async function inviteList(env, now) {
 }
 
 export async function accountsAPI(request, env) {
+  try { return await handleAccountsAPI(request, env); }
+  catch (error) {
+    // D1 may wrap SQLite trigger errors in a cause. Never expose SQL/details.
+    if ([error?.message, error?.cause?.message].some(message => String(message || '').includes('PSK_LAST_ACTIVE_OWNER'))) {
+      return apiJSON({ error: 'The last active owner account cannot be removed or disabled. Refresh the account list.' }, 409);
+    }
+    return apiJSON({ error: 'Account storage could not complete this request. Refresh your account before trying again.' }, 503);
+  }
+}
+
+async function handleAccountsAPI(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   const now = Date.now();

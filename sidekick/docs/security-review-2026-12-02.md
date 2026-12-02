@@ -79,3 +79,12 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 6. Keep billing disabled until the Stripe sandbox, merchant, tax, refund, webhook and entitlement gates are separately approved.
 
 This document records controls and residual risk; it does not certify the preview as secure, compliant or ready for commercial use.
+
+
+## Continuation: transactional account safeguards
+
+Developer continuation from `3f0d2d8`, 2 December 2026. Invite registration now creates the account and consumes the invite in one D1 batch transaction, rechecking availability, expiry and email binding after password hashing. An unavailable transactional adapter fails closed. Failed transactions return a generic storage error.
+
+Migration `0004_owner_guards.sql` adds SQLite triggers that prevent disabling, demoting or deleting the final active owner at mutation time. The existing application prechecks remain for readable errors. A trigger rejection during the transactional deletion batch rolls back workspace/membership/session deletion as well. Apply the migration to the dedicated preview before deploying this source; it has not been applied remotely by this continuation. These guards do not replace independent security review.
+
+Regression evidence: 312/312 full-suite tests pass, including simultaneous invite use, revocation/expiry during registration, transaction rollback, direct final-owner mutations and stale precheck rollback. Syntax, both builds and both packaged Worker checks pass. `npm audit` reports zero known vulnerabilities. Existing hosted public security checks pass 16/16, separately from these undeployed changes.
