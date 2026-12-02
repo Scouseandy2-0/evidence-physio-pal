@@ -2,6 +2,18 @@
 
 2 December 2026. Read this first, then COMPLETION-STATUS.md for the product background. Preserve fixed V1-COMPLETION.md scope, existing blue identity and PhysioSidekick+ name. No public launch, purchases, live payments, new invitations or clinical approvals were made by this continuation.
 
+## Authenticated deployment follow-up — MacBook
+
+The owner completed dashboard sign-in and approved a narrowly scoped Wrangler connection (account/user read, Workers scripts write, D1 write). The Cloudflare confirmation page showed authorisation granted, but the selected execution environment blocked the CLI's connection to `https://dash.cloudflare.com:443` by network policy. `wrangler whoami --json` subsequently reported `loggedIn:false`; no credential file was created. Further approvals in this remote session are not a verified remedy.
+
+Authenticated dashboard evidence supersedes the older deployment assumption below: active version prefix **10d2abec**, 100% traffic, message `review/opencode-2026-11-30 3f0d2d8 disabled-account login disclosure fix`, created 2 December 2026 at 00:54:47 UTC. D1 is `physiosidekick-preview-db`, ID matching wrangler.jsonc; its dashboard offers a seven-day Time Travel window. A current recovery bookmark was obtained read-only. No portable database export, migration, code edit or deployment was completed during this follow-up.
+
+The owner is using the **MacBook**. Do not assume the iMac's Documents checkout exists there. `scripts/bootstrap-mac-preview.sh` downloads a fresh immutable GitHub source archive into a new temporary directory. If needed it prepares an official temporary Node 24 runtime, verifies the published SHA-256 and leaves system shell settings unchanged. It does not clone over an existing folder. Supply a reviewed full source SHA through `PHYSIOSIDEKICK_SOURCE_REF`; the final response pins the actual helper commit.
+
+`scripts/deploy-protected-preview.sh` checks the preview target, gate-first asset routing, multi-account mode, rate limiter and closed billing; runs install/audit/tests/build/package checks; uses ordinary local Wrangler authorisation if required; captures deployment history and a recovery bookmark; exports D1 to a private `~/Documents/PhysioSidekick-Backups/` folder; restores that export locally; applies the preview migration; exports again and checks owner data hash/revision and both triggers before uploading the complete Worker/static-assets version. Hosted public checks run after upload. It never automatically restores a database. If records change during migration it stops before deployment and retains evidence for review. Manual authenticated acceptance remains separate.
+
+The deployment runner has four offline orchestration regressions using fictional SQL exports and stubbed npm/Wrangler commands. They verify backup-before-mutation ordering, rejection of unreadable exports, stopping on changed owner records without an automatic restore, and blocking unsafe billing configuration before external commands. They do not prove a provider deployment. Shell syntax and the non-network `--check-only` target guard are validated separately.
+
 ## Repository and deployment state
 
 - Repository: Scouseandy2-0/evidence-physio-pal; application: `sidekick/`; branch: `review/opencode-2026-11-30`.
@@ -48,7 +60,7 @@ The official DBCLS licence and download pages were independently reopened. They 
 
 ## Verification and its limits
 
-- Node regression suite: **314/314**; Python crosswalk/QC tests: **3/3**.
+- Node regression suite: **318/318**; Python crosswalk/QC tests: **3/3**.
 - Syntax, production build, independent preview build and both packaged Worker checks pass. Drizzle migration consistency check passes. Dependency audit: zero known vulnerabilities.
 - Automated local accessibility: **66/66** configurations have no selected axe violations, document overflow or uncaught browser errors. Chromium and axe versions are in [the report](accessibility-2026-12-02.json). CSP bypass exists only in the local audit context to inject axe; deployed CSP is checked separately and unchanged.
 - Existing hosted preview: **16/16** public security checks pass. No owner/reviewer credentials were available for a hosted authenticated run. No real account rows were created or removed.

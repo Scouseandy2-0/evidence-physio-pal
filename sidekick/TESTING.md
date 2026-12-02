@@ -1,6 +1,6 @@
 # Validation
 
-Latest continuation (2 December 2026): 314/314 Node tests, 3/3 Python audit tests and 66/66 automated accessibility/reflow configurations. See [current evidence and limits](docs/continuation-2026-12-02.md); historical checkpoints below retain their original dates. New source and migration remain undeployed.
+Latest continuation (2 December 2026): 318/318 Node tests, 3/3 Python audit tests and 66/66 automated accessibility/reflow configurations. See [current evidence and limits](docs/continuation-2026-12-02.md); historical checkpoints below retain their original dates. New source and migration remain undeployed.
 
 ## Automated
 
