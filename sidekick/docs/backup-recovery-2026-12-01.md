@@ -48,3 +48,15 @@ npm run verify:backup -- --file <post-accounts.sql> \
 - The verifier prints counts, hashes and an optional owner-match flag; it does not print workspace contents, emails, password hashes or invite codes. Do not paste real exports or query output into chats, issues or public documentation.
 - Keep exports private, access-controlled and deleted when no longer needed. Do not commit them. A backup is not a source-control backup and does not replace the repository or the provider's own recovery controls.
 - Re-run this check after any schema migration and before relying on a restore. A successful restore does not prove application-level behaviour; the full test suite and hosted checks remain separate.
+
+## Cloudflare Time Travel metadata — 2 December 2026
+
+Read-only provider checks were run against the dedicated preview database only:
+
+- `wrangler d1 info physiosidekick-preview-db` reports database ID `c8e0f027-6af8-420a-891d-5a6bd80b1fbd`, created `2026-11-30T16:48:01.373Z`, 8 tables, region `WEUR`, jurisdiction `null`, size 119 kB and read replication disabled.
+- `wrangler d1 time-travel info physiosidekick-preview-db` returned a current restore bookmark.
+- `wrangler d1 time-travel info physiosidekick-preview-db --timestamp 2026-12-01T20:50:00Z` returned a bookmark for a point before the accounts migration was applied. The migration timestamp was `2026-12-01 20:57:24` in the post-account export.
+
+The bookmark values are restore credentials and are retained only in the private temporary operations file, not in this repository. This confirms that Cloudflare exposes current and pre-migration point-in-time bookmarks for the preview database. It does **not** prove a restore, a fork/copy into a separate database, retention duration, or application-level correctness after restore. A controlled restore drill must use a separate reviewed target or a documented maintenance window, never an in-place restore over the live preview without explicit approval.
+
+Do not run `wrangler d1 time-travel restore` against `physiosidekick-preview-db` merely to test it. A restore can replace current data and is not reversible by re-running the command without another verified bookmark.

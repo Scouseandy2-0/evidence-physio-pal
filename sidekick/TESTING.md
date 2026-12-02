@@ -300,7 +300,7 @@ A hosted 18-check script passed against the deployed multi-mode preview: preview
 
 The remote D1 migration `0003_accounts.sql` was applied after exporting a pre-migration backup. The seeded owner password hash was regenerated at 100,000 PBKDF2 iterations because Workers WebCrypto rejects higher counts; verification now fails closed for unsupported stored counts. Used invites from test accounts were anonymised and revoked test sessions removed after verification. Current preview deployment: `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`.
 
-Both the pre-migration and post-account D1 exports restored into in-memory SQLite using `npm run verify:backup`. The workspace stayed at revision 8 with an unchanged data SHA-256, the account tables and `0003_accounts.sql` appeared only in the later export, and the owner row used 100,000 PBKDF2 iterations. Exact hashes, counts and limits: [docs/backup-recovery-2026-12-01.md](docs/backup-recovery-2026-12-01.md).
+Both the pre-migration and post-account D1 exports restored into in-memory SQLite using `npm run verify:backup`. The workspace stayed at revision 8 with an unchanged data SHA-256, the account tables and `0003_accounts.sql` appeared only in the later export, and the owner row used 100,000 PBKDF2 iterations. Read-only Cloudflare Time Travel checks also returned current and pre-migration bookmarks; the values are kept in the private operations file and no in-place restore was attempted. Exact hashes, counts, provider metadata and limits: [docs/backup-recovery-2026-12-01.md](docs/backup-recovery-2026-12-01.md).
 
 ## Security review — 2 December 2026
 
