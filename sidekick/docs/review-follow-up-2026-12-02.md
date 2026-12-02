@@ -59,3 +59,7 @@ Open security findings before broader/public use:
 342/342 Node tests pass, including four new regression cases. Syntax, production and preview builds, both packaged-Worker checks and guarded deployment target checks pass. Six native-browser form checks pass with normal origin enforcement (browser-preview-auth-review-2026-12-02.json). npm audit reports zero known vulnerabilities; this is a dependency-database result, not a security certification. Existing 117 accessibility cases and 11 disposable-browser workflows are prior evidence, not claimed freshly rerun for this server-only patch.
 
 These changes have no schema migration, new dependency, recovery reset, account invitation or billing activation. Candidate source must still pass the existing Mac guarded deployment/backup process. An independently qualified clinical reviewer and an external security reviewer have not signed off. Do not mark their gates complete using this document.
+
+## Subsequent owner instruction
+
+Andrew approved the new BESS source and reported the ba0545e Terminal deployment completed without issues. Hosted workflow-checks label and 19/19 public checks confirmed. See bess-source-update-2026-12-02.md for the subsequent source refresh, its separate deployment status and retained independent-review boundary. This supersedes the earlier shoulder source-location follow-up for the mapped sections only.

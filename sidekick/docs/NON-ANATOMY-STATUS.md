@@ -7,7 +7,7 @@
 The established research → appraisal → CPD → teaching/revision/export workflows are implemented and have passed the local acceptance journey described below. Several usability/recovery-navigation issues were fixed in this batch. **This is engineering completion evidence for a protected educational preview, not a claim that every non-anatomy release gate is closed.** Owner-confirmed physical-device acceptance, ICO amendment and completed PDF/Word downloads are now recorded. A fresh AI-assisted content/security review found and fixed two security hardening gaps; qualified independent sign-offs, supplier facts and a real isolated Stripe sandbox remain outstanding. See review-follow-up-2026-12-02.md.
 
 - Repository: Scouseandy2-0/evidence-physio-pal; branch fix/email-recovery-20261202-163755; baseline b829e4f73138358aa6354b0aaa4edf2e21775078. Use current Git head for this batch's final commit.
-- Current candidate label: `2026-12-02-workflow-checks`. **Not deployed yet.** The connected live preview still showed `2026-12-02-anatomy-practice`; it had the aligned footer.
+- Current candidate label: `2026-12-02-bess-source`. **Deployment reported successful by the owner**, then the connected live preview showed `2026-12-02-workflow-checks`; all 19 public checks passed. Exact provider Worker ID/traffic was not inspected. The subsequent BESS source refresh below is not deployed yet.
 - Exact source/provider version for the footer deployment was not independently established. The earlier Mac log confirmed source 8d675a2 as version 7b370646-4a95-4650-bccd-bc1fe21a69d1; do not assume that is still the currently served provider version after the footer follow-up.
 - New code has no migrations, dependencies, purchases or billing-configuration changes. Both billing flags remain false. Public registration and general-user email delivery remain closed.
 - Deploy only through the existing protected-preview runner, with its private backup/local restore check and owner-workspace preservation guards. This workspace lacks Cloudflare CLI credentials. Connected Chrome access enables app acceptance, not a safe replacement for the guarded provider deployment.
@@ -87,4 +87,8 @@ Continue evidence-physio-pal on fix/email-recovery-20261202-163755. Read this re
 
 ## Review follow-up
 
-See [owner acceptance, content comparison and security findings](review-follow-up-2026-12-02.md). Latest source: 342/342 tests. The older 338-test count below describes the preceding workflow batch. Independent approval fields remain blank; a newer BESS shoulder pathway and public-authentication hardening are explicit follow-ups. Candidate changes are not confirmed deployed.
+See [owner acceptance, content comparison and security findings](review-follow-up-2026-12-02.md). Latest source: 342/342 tests. The older 338-test count below describes the preceding workflow batch. Independent approval fields remain blank; a newer BESS shoulder pathway and public-authentication hardening are explicit follow-ups. The security/workflow candidate deployment is owner-confirmed with hosted release-label/public checks; the subsequent BESS source refresh awaits deployment.
+
+## BESS source approval follow-up
+
+Owner approved use of the newer BESS pathway. Shoulder draft 2026-12-02.1 now maps the 2025 source (DOI 10.1177/17585732251374282) for assessment, scope, goals and source-date teaching; the 2021 summary is historical comparison. This records source-selection approval, not full clinical sign-off. Independent fields remain blank. See bess-source-update-2026-12-02.md.

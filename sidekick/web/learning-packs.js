@@ -64,21 +64,21 @@ export const learningPacks=[{
 {
   "id": "shoulder-pain-reasoning",
   "title": "Shoulder pain: source-led assessment and shared decisions",
-  "summary": "A structured shoulder discussion using the published BESS/BOA summary and its source pathway, with attention to assessment context and source age.",
-  "objectives": "Find the BESS/BOA primary-care shoulder source and recognise its publication date.\nIdentify the history and examination information needed before using a condition pathway.\nDiscuss uncertainty, patient goals and source-supported decisions.\nDistinguish a summary document from a current locally agreed clinical pathway.",
+  "summary": "A source-led shoulder discussion using the BESS 2025 subacromial pain pathway, with the 2021 summary retained for historical comparison.",
+  "objectives": "Locate the BESS 2025 subacromial pain pathway and distinguish publication year from evidence-search date.\nIdentify the assessment information needed before considering that pathway.\nDiscuss uncertainty and individual goals.\nCompare national guidance with current local arrangements.",
   "discussion": "Fictional learning case: Daniel, 49, describes shoulder pain while reaching at work and difficulty sleeping. He asks whether an MRI would identify the problem. No complete examination, trauma history, systemic review or current pathway information is supplied.\n\nWhat further information would change your interpretation?\nWhich examination findings would you need to interpret in context, and what can a single finding not establish by itself?\nHow would Daniel’s goals, work and concerns shape the conversation?\nCompare the source’s assessment discussion with its investigation discussion. What needs checking in current local guidance before making a recommendation?\nWhere would you look for urgent-referral criteria if the actual assessment raised concern? The vignette has not excluded those conditions.",
-  "preparation": "Draft version 2026-11-28.1. Clinical reviewer and approval date: NOT RECORDED.\nRead the 2021 BESS/BOA summary sections on shared decision making, urgent referrals and subacromial shoulder assessment; follow the publisher’s current pathway links and check local amendments.\nFacilitator source checkpoints:\n• The summary places diagnosis in history and examination, including the wider presentation and the person’s expectations.\n• Its discussion of passive external rotation belongs within differential assessment, not a stand-alone diagnostic score.\n• Investigation statements depend on the clinical situation and agreed pathway. This dated summary is not proof that no imaging is ever appropriate.\nInvite the group to identify a source-supported statement, an unsupported assumption and a current local question.\nDo not copy the 2021 referral timeframes, injection limits or treatment lists into a current protocol without verifying applicable guidance. No source figures, diagnostic posters or clinical scoring tools are reproduced here.",
-  "takeaways": "Learner task: write an explanation of what still needs assessing and a shared-decision question for the fictional consultation. Add the exact supporting source section.\nFacilitator follow-up: verify the current pathway/version and list any differences from the 2021 summary before delivery.\nTeaching preparation and attendance do not automatically establish competence or CPD time.",
+  "preparation": "Draft version 2026-12-02.1. Clinical reviewer and approval date: NOT RECORDED.\nRead the BESS 2025 pathway: Definition; Shared decision-making; Methodology; Aims of treatment; Primary care/community triage services (journal pp. 713–715).\nFacilitator checkpoints:\n• This concerns subacromial pain, not every shoulder presentation. The short case does not establish that diagnosis.\n• Assessment requires a history and competent examination; symptoms alone do not settle the differential.\n• Goals should reflect what matters to the individual.\n• Publication in 2025 does not mean the evidence search ran in 2025: the stated search date is 6 December 2023.\nCompare the 2021 summary as historical context and verify the applicable local pathway. No source figure, treatment protocol, injection schedule or universal imaging rule is reproduced.",
+  "takeaways": "Learner task: record the remaining assessment questions, an individual goal and the exact source section supporting the discussion.\nFacilitator follow-up: compare source scope, publication/search dates and current local arrangements before delivery.\nTeaching attendance does not establish competence or actual CPD time.",
   "sources": [
     {
-      "title": "BESS/BOA shoulder guideline publication (2021)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905504/",
-      "sections": "Shared Decision Making; Urgent Red Flag referrals; Subacromial shoulder pain — Diagnosis"
+      "title": "BESS Patient Care Pathway: Subacromial Pain (2025), Pandey and Singh; DOI 10.1177/17585732251374282",
+      "url": "https://bess.ac.uk/download/1419/patient-care-pathways/30245/subacromial-shoulder-pain-2025.pdf",
+      "sections": "Definition; Shared decision-making; Methodology; Aims of treatment; Primary care/community triage services (journal pp. 713–715)"
     },
     {
-      "title": "BESS guideline download and pathway page",
+      "title": "BESS/BOA primary/intermediate-care shoulder summary (2021) — historical comparison",
       "url": "https://bess.ac.uk/bess-boa-primary-intermediate-care-shoulder-pain-guidelines/",
-      "sections": "Published shoulder summary and current linked resources; check version"
+      "sections": "Dated summary and linked resources; compare scope with the 2025 pathway"
     }
   ],
   "checks": [
@@ -86,22 +86,22 @@ export const learningPacks=[{
       "question": "Does the source support making a shoulder diagnosis from the short symptom description alone?",
       "points": "No. Its assessment discussion requires history and examination in the wider clinical context.",
       "sourceIndex": 0,
-      "section": "Subacromial shoulder pain — Diagnosis"
+      "section": "Primary care/community triage services (pp. 714–715)"
     },
     {
-      "question": "How should a learner treat the 2021 summary’s detailed investigation or treatment statements?",
-      "points": "Identify their context and check the current source pathway and local arrangements before applying them.",
-      "sourceIndex": 1,
-      "section": "Published summary/date and linked resources"
+      "question": "Does the pathway’s publication year establish when its evidence was searched?",
+      "points": "No. Distinguish its 2025 publication from the stated 6 December 2023 evidence search, and check for later evidence and local changes.",
+      "sourceIndex": 0,
+      "section": "Methodology (p. 714)"
     },
     {
       "question": "Where should patient expectations and preferences enter the discussion?",
       "points": "They are part of assessment and shared decision making, rather than an afterthought to a predetermined plan.",
       "sourceIndex": 0,
-      "section": "Shared Decision Making; Diagnosis"
+      "section": "Shared decision-making; Aims of treatment (pp. 713–714)"
     }
   ],
-  "version": "2026-11-28.1",
+  "version": "2026-12-02.1",
   "status": "Source-linked draft · clinical review pending",
   "minutes": 30,
   "audience": "FCP team or supervised physiotherapy students",
@@ -110,8 +110,8 @@ export const learningPacks=[{
     "state": "pending",
     "reviewer": "",
     "reviewedAt": "",
-    "sourceLocatedAt": "2026-11-27",
-    "currencyCheck": "Confirm the current published source and applicable local pathway before delivery."
+    "sourceLocatedAt": "2026-12-02",
+    "currencyCheck": "BESS 2025 source located and source-mapped by the implementation assistant; owner authorised source replacement. Independent clinical approval and current local-pathway checks remain required."
   }
 },
 {
@@ -285,8 +285,9 @@ learningPacks[0].checks=[
  {question:'Can the planned 30-minute session tell you which exercise dose to prescribe to Alex?',points:'No. The source supports exercise tailored to individual needs, possible supervision and education or behaviour-change support. This short case and agenda do not determine an individual prescription.',sourceIndex:0,section:'1.3.1–1.3.4; facilitator case limitation'}
 ];
 for(const pack of learningPacks){
- pack.review.sourceLocatedAt='2026-11-28';
- pack.review.sourceCheck={kind:'developer-source-comparison',checkedAt:'2026-11-28',clinicalApproval:false,note:'Cited source locations compared with published primary material. Independent clinical review and applicable local-pathway checks remain open.'};
+ const checkedAt=pack.id==='shoulder-pain-reasoning'?'2026-12-02':'2026-11-28';
+ pack.review.sourceLocatedAt=checkedAt;
+ pack.review.sourceCheck={kind:'developer-source-comparison',checkedAt,clinicalApproval:false,note:'Cited source locations compared with published primary material. Independent clinical review and applicable local-pathway checks remain open.'};
 }
 
 export function teachingFromPack(pack,id=crypto.randomUUID(),now=new Date()) {

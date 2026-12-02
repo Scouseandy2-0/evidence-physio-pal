@@ -5,8 +5,8 @@ Status: **prepared for independent review — not reviewed, not approved**. No r
 ## Source and integrity
 
 - Review workbook: [content-review-2026-12-02.csv](content-review-2026-12-02.csv)
-- Workbook SHA-256: `ea3f512050beb029f89b3173122c4c3e8707c148871c8d1c14821ead72fb7daa`
-- Generated: 2026-12-02T00:34:31.935Z
+- Workbook SHA-256: `b6fe53ed3efc72faf25292d6938f477750067649d62828be22187b492db8c029`
+- Generated: 2026-12-02T20:45:54.649Z
 - Items: 6 FCP packs, 5 student units
 - Supplied questions/self-checks: 25 student questions, 18 FCP discussion self-checks
 - Items recorded as independently reviewed: 0
@@ -19,7 +19,7 @@ The workbook is a convenience copy of the current supplied-content metadata. It 
 |---|---|---|---:|---:|---|
 | Knee OA: an exercise and evidence discussion | FCP pack | 2026-11-28.1 | 3 | 2 | pending |
 | Low back pain: reassessment and supported activity | FCP pack | 2026-11-28.1 | 3 | 1 | pending |
-| Shoulder pain: source-led assessment and shared decisions | FCP pack | 2026-11-28.1 | 3 | 2 | pending |
+| Shoulder pain: source-led assessment and shared decisions | FCP pack | 2026-12-02.1 | 3 | 2 | pending |
 | Possible inflammatory presentations: recognition and referral sources | FCP pack | 2026-11-28.1 | 3 | 2 | pending |
 | Diagnostic uncertainty: revisiting an MSK explanation | FCP pack | 2026-11-28.1 | 3 | 2 | pending |
 | Safety-netting and referral: making follow-up explicit | FCP pack | 2026-11-28.1 | 3 | 3 | pending |
