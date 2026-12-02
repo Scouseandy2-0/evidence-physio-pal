@@ -43,13 +43,13 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 
 - The preview D1 database is separate from Sites and Project Sherlock. Schema changes are reviewed Drizzle migrations; the accounts migration was applied only after a pre-migration export.
 - Pre- and post-migration D1 exports restored into in-memory SQLite. The existing `preview-owner` workspace stayed at revision 8 with an unchanged data hash. The reusable verifier is `npm run verify:backup`.
-- Secrets are Cloudflare secrets and are not committed. The repository contains no Stripe secret, preview password, account password or session token.
+- Secrets are Cloudflare secrets and are not committed. The repository contains no Stripe secret, preview password, account password or session token. Local `.env`, `.env.*`, `.dev.vars` and `.dev.vars.*` files are git-ignored.
 - `npm audit` and `npm audit --omit=dev` report 0 vulnerabilities after a scoped override of the legacy loader used by `drizzle-kit`. The override and its limits are documented in [dependency-advisories-2026-11-30.md](dependency-advisories-2026-11-30.md).
 - The preview build is checked with syntax, full-suite, production and preview builds and packaged-Worker verification. A read-only hosted check asserts gate redirects, security headers, no CORS, spoofed-identity rejection, account-page gating and secure cookie clearing.
 
 ## Verification evidence
 
-- 285 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
+- 299 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
 - Hosted account flow: 18/18 checks passed on deployment `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`.
 - Hosted preview-logout flow: 3/3 checks passed, including both cookies cleared, session revoked and old cookie rejected.
 - Public read-only hosted checks: 16/16 passed, including CSP/HSTS/frame/COOP/CORP/Permissions-Policy, no CORS, spoofed identity denial, account-page gating and secure cookie clearing.

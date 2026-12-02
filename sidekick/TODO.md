@@ -15,7 +15,7 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Add `ACCOUNT_MODE=multi|single`; keep `single` as the tested rollback to the fixed preview owner.
 - [x] Export a pre-migration D1 backup, apply `0003_accounts.sql` to the preview database only, and preserve the existing `preview-owner` workspace at revision 8.
 - [x] Deploy multi mode as version `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`; the hosted 18-check account flow passes.
-- [x] Confirm 285 automated tests, syntax, production and preview builds and packaged deployment checks pass.
+- [x] Confirm 299 automated tests, syntax, production and preview builds and packaged deployment checks pass.
 - [ ] Obtain independent security/penetration review of account, session, invite and deletion handling before any wider use.
 - [ ] Add email verification/password reset and MFA only if the preview moves beyond known invited reviewers; not required for the current private stage.
 - [ ] Keep public registration, Cloudflare Access/custom domain changes and paid launch closed until separately approved.
@@ -24,9 +24,17 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 
 - [x] Document preview access, session, account, request-integrity, header, rate-limit, data, deployment and supply-chain controls and residual risks in [docs/security-review-2026-12-02.md](docs/security-review-2026-12-02.md).
 - [x] Add noindex/no-referrer headers to public branding assets, anonymise used-invite creator linkage on account deletion, and add gate-bypass, cookie-flag and public-asset regression tests.
-- [x] Confirm 285 automated tests, syntax, production and preview builds, packaged deployment checks, hosted account 18/18, preview-logout 3/3 and public security 16/16.
+- [x] Confirm 299 automated tests, syntax, production and preview builds, packaged deployment checks, hosted account 18/18, preview-logout 3/3 and public security 16/16.
 - [ ] Commission an independent penetration test and Cloudflare configuration review before wider use.
 - [ ] Add Cloudflare Access/custom domain, MFA, email verification/recovery, provider log/backup evidence, monitoring/alerting and a restore drill before any paid or public launch.
+
+## Stripe sandbox preparation — 2 December 2026
+
+- [x] Add a local mock Stripe HTTP contract suite that runs the real Node SDK without external requests: Checkout request shape, idempotency, price/customer pinning, portal, signed webhooks, duplicates, live-mode rejection, account/catalog mismatch, subscription volume and closed sales.
+- [x] Add a read-only `npm run verify:stripe` verifier and tests. It refuses live/publishable keys before network access, checks the test-mode account, GBP catalog, portal and optional webhook endpoint, and creates no customers, sessions, subscriptions or charges.
+- [x] Document the safe sandbox procedure, matrix, evidence template, activation gate and rollback in [docs/stripe-sandbox-runbook.md](docs/stripe-sandbox-runbook.md); git-ignore `.dev.vars`.
+- [ ] Obtain isolated test-mode credentials, catalog, portal, webhook endpoint/signing secret and Stripe CLI/dashboard access; run the real sandbox matrix and retain private evidence.
+- [ ] Keep the webhook paused and paid sales off until real sandbox evidence, merchant/tax/support checks and explicit owner approval are complete.
 
 ## Governance checkpoint — 30 November 2026
 

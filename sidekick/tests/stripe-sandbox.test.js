@@ -1,0 +1,391 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, readdirSync } from 'node:fs';
+import Stripe from 'stripe';
+import { billingAPI, processBillingEvent } from '../worker/billing.js';
+import { membershipFor } from '../worker/membership.js';
+
+const origin = 'https://app.example';
+const apiVersion = '2026-11-18.endive';
+const webhookSecret = 'whsec_fixture';
+
+function db() {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sqlite.exec(readFileSync(`drizzle/${file}`, 'utf8'));
+  return {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async first() { return sqlite.prepare(sql).get(...args) || null; },
+            async run() {
+              const result = sqlite.prepare(sql).run(...args);
+              return { success: true, meta: { changes: result.changes } };
+            }
+          };
+        }
+      };
+    }
+  };
+}
+
+function ready(DB) {
+  return {
+    DB,
+    PLUS_BILLING_ENABLED: 'true',
+    PLUS_MERCHANT_READY: 'true',
+    STRIPE_SECRET_KEY: 'rk_test_fixture',
+    STRIPE_WEBHOOK_SECRET: webhookSecret,
+    STRIPE_PLUS_MONTHLY_PRICE: 'price_month',
+    STRIPE_PLUS_ANNUAL_PRICE: 'price_year',
+    STRIPE_PORTAL_CONFIGURATION: 'bpc_fixture',
+    STRIPE_MODE: 'test',
+    STRIPE_ACCOUNT_ID: 'acct_test_sidekick'
+  };
+}
+
+function request(path = '/api/membership', owner = 'a', method = 'GET', body, extra = {}) {
+  return new Request(`${origin}${path}`, {
+    method,
+    headers: {
+      ...(owner ? { 'oai-authenticated-user-id': owner, 'oai-authenticated-user-email': `${owner}@example.invalid` } : {}),
+      origin,
+      'content-type': 'application/json',
+      ...extra
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+}
+
+function parseForm(raw) {
+  const result = {};
+  for (const [key, value] of new URLSearchParams(raw)) {
+    const parts = key.replace(/\]/g, '').split('[');
+    let target = result;
+    for (let index = 0; index < parts.length; index += 1) {
+      const part = parts[index];
+      if (index === parts.length - 1) target[part] = value;
+      else {
+        if (typeof target[part] !== 'object' || target[part] === null) target[part] = {};
+        target = target[part];
+      }
+    }
+  }
+  return result;
+}
+
+function price(id, amount, interval) {
+  return {
+    id,
+    object: 'price',
+    active: true,
+    currency: 'gbp',
+    unit_amount: amount,
+    tax_behavior: 'inclusive',
+    livemode: false,
+    type: 'recurring',
+    recurring: { interval, interval_count: 1, usage_type: 'licensed' }
+  };
+}
+
+function subscription({ status = 'active', paid = true, periodEnd = Math.floor(Date.now() / 1000) + 86400, priceId = 'price_month' } = {}) {
+  return {
+    id: 'sub_mock',
+    object: 'subscription',
+    status,
+    customer: 'cus_mock',
+    items: { data: [{ price: { id: priceId }, current_period_end: periodEnd }] },
+    latest_invoice: { id: 'in_mock', status: paid ? 'paid' : 'open' }
+  };
+}
+
+async function startMockStripe(options = {}) {
+  const state = {
+    account: options.account ?? 'acct_test_sidekick',
+    prices: options.prices ?? {
+      price_month: price('price_month', 799, 'month'),
+      price_year: price('price_year', 7900, 'year')
+    },
+    subscriptions: options.subscriptions ?? [],
+    hasMoreSubscriptions: options.hasMoreSubscriptions ?? false,
+    chargeCustomer: options.chargeCustomer ?? 'cus_mock',
+    portalActive: options.portalActive ?? true,
+    webhookStatus: options.webhookStatus ?? 'enabled',
+    customers: 0,
+    checkouts: 0,
+    requests: [],
+    idempotency: new Map(),
+    sessions: new Map()
+  };
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const body = Buffer.concat(chunks).toString('utf8');
+    const url = new URL(req.url, 'http://127.0.0.1');
+    state.requests.push({ method: req.method, path: url.pathname, query: url.searchParams, headers: req.headers, body });
+    const send = (status, payload) => {
+      res.writeHead(status, { 'content-type': 'application/json', connection: 'close' });
+      res.end(JSON.stringify(payload));
+    };
+    try {
+      if (req.method === 'GET' && url.pathname === '/v1/account') return send(200, { id: state.account, object: 'account' });
+      if (req.method === 'GET' && url.pathname.startsWith('/v1/prices/')) {
+        const id = decodeURIComponent(url.pathname.slice('/v1/prices/'.length));
+        return state.prices[id] ? send(200, state.prices[id]) : send(404, { error: { type: 'invalid_request_error', message: 'No such price' } });
+      }
+      if (req.method === 'POST' && url.pathname === '/v1/customers') {
+        const key = req.headers['idempotency-key'];
+        if (key && state.idempotency.has(`customer:${key}`)) return send(200, state.idempotency.get(`customer:${key}`));
+        const customer = { id: `cus_mock_${++state.customers}`, object: 'customer' };
+        if (key) state.idempotency.set(`customer:${key}`, customer);
+        return send(200, customer);
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/subscriptions') {
+        return send(200, { object: 'list', data: state.subscriptions, has_more: state.hasMoreSubscriptions });
+      }
+      if (req.method === 'POST' && url.pathname === '/v1/checkout/sessions') {
+        const key = req.headers['idempotency-key'];
+        if (key && state.idempotency.has(`checkout:${key}`)) return send(200, state.idempotency.get(`checkout:${key}`));
+        const id = `cs_test_${++state.checkouts}`;
+        const session = { id, object: 'checkout.session', status: 'open', url: `https://checkout.stripe.com/c/pay/${id}`, expires_at: Math.floor(Date.now() / 1000) + 1800 };
+        state.sessions.set(id, session);
+        if (key) state.idempotency.set(`checkout:${key}`, session);
+        return send(200, session);
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/v1/checkout/sessions/')) {
+        const id = decodeURIComponent(url.pathname.slice('/v1/checkout/sessions/'.length));
+        const session = state.sessions.get(id);
+        return session ? send(200, session) : send(404, { error: { type: 'invalid_request_error', message: 'No such checkout session' } });
+      }
+      if (req.method === 'POST' && url.pathname === '/v1/billing_portal/sessions') {
+        return send(200, { id: 'bps_test_mock', object: 'billing_portal.session', url: 'https://billing.stripe.com/p/session/test' });
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/v1/billing_portal/configurations/')) {
+        return send(200, { id: decodeURIComponent(url.pathname.split('/').pop()), object: 'billing_portal.configuration', active: state.portalActive });
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/v1/charges/')) {
+        return send(200, { id: decodeURIComponent(url.pathname.split('/').pop()), object: 'charge', customer: state.chargeCustomer });
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/v1/webhook_endpoints/')) {
+        return send(200, {
+          id: decodeURIComponent(url.pathname.split('/').pop()),
+          object: 'webhook_endpoint',
+          url: 'https://app.example/api/billing/webhook',
+          status: state.webhookStatus,
+          enabled_events: ['invoice.paid', 'customer.subscription.deleted']
+        });
+      }
+      return send(404, { error: { type: 'invalid_request_error', message: `Unhandled ${req.method} ${url.pathname}` } });
+    } catch (error) {
+      return send(500, { error: { type: 'api_error', message: error.message } });
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const port = server.address().port;
+  const stripe = new Stripe('rk_test_fixture', {
+    apiVersion,
+    host: '127.0.0.1',
+    port,
+    protocol: 'http',
+    httpClient: Stripe.createFetchHttpClient(),
+    maxNetworkRetries: 0,
+    timeout: 5000
+  });
+  return {
+    state,
+    stripe,
+    requests: state.requests,
+    async close() {
+      server.closeAllConnections?.();
+      await new Promise(resolve => server.close(resolve));
+    }
+  };
+}
+
+async function setCustomer(env, owner = 'a', customer = 'cus_mock') {
+  await env.DB.prepare('INSERT INTO memberships (owner_id, stripe_customer_id) VALUES (?, ?) RETURNING owner_id').bind(owner, customer).first();
+}
+
+function signedWebhook(event, { livemode = false, secret = webhookSecret } = {}) {
+  const payload = JSON.stringify({ ...event, livemode });
+  const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret });
+  return new Request(`${origin}/api/billing/webhook`, { method: 'POST', headers: { 'stripe-signature': signature }, body: payload });
+}
+
+test('real Stripe SDK checkout pins catalog, customer and idempotency against a mock API', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = ready(db());
+  const response = await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).url, 'https://checkout.stripe.com/c/pay/cs_test_1');
+
+  const priceRequest = mock.requests.find(item => item.path === '/v1/prices/price_month');
+  assert.equal(priceRequest.headers.authorization, 'Bearer rk_test_fixture');
+  assert.equal(priceRequest.headers['stripe-version'], apiVersion);
+
+  const customerRequest = mock.requests.find(item => item.method === 'POST' && item.path === '/v1/customers');
+  assert.match(customerRequest.headers['idempotency-key'], /^physiosidekick-customer-[0-9a-f]{64}$/);
+
+  const checkoutRequest = mock.requests.find(item => item.method === 'POST' && item.path === '/v1/checkout/sessions');
+  assert.match(checkoutRequest.headers['idempotency-key'], /^physiosidekick-checkout-[0-9a-f]{64}-\d+$/);
+  const form = parseForm(checkoutRequest.body);
+  assert.equal(form.mode, 'subscription');
+  assert.equal(form.customer, 'cus_mock_1');
+  assert.equal(form.line_items['0'].price, 'price_month');
+  assert.equal(form.line_items['0'].quantity, '1');
+  assert.equal(form.subscription_data.billing_mode.type, 'flexible');
+  assert.equal(form.success_url, `${origin}/#plans`);
+  assert.equal(form.cancel_url, `${origin}/#plans`);
+  assert.equal(form.payment_method_types, undefined);
+  assert.match(form.integration_identifier, /^physiosidekick_plus_[a-z]{8}$/);
+
+  const row = await env.DB.prepare('SELECT stripe_customer_id, checkout_session_id, checkout_until FROM memberships WHERE owner_id = ?').bind('a').first();
+  assert.equal(row.stripe_customer_id, 'cus_mock_1');
+  assert.equal(row.checkout_session_id, 'cs_test_1');
+  assert.ok(row.checkout_until > Date.now());
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+});
+
+test('open Checkout is reused through the real SDK and the portal is pinned to the stored customer', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = ready(db());
+  assert.equal((await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe)).status, 200);
+  assert.equal((await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'annual' }), env, () => mock.stripe)).status, 200);
+  assert.equal(mock.requests.filter(item => item.method === 'POST' && item.path === '/v1/checkout/sessions').length, 1);
+  assert.equal(mock.requests.filter(item => item.method === 'GET' && item.path === '/v1/checkout/sessions/cs_test_1').length, 1);
+
+  const portal = await billingAPI(request('/api/billing/portal', 'a', 'POST'), env, () => mock.stripe);
+  assert.equal(portal.status, 200);
+  const portalRequest = mock.requests.find(item => item.path === '/v1/billing_portal/sessions');
+  const form = parseForm(portalRequest.body);
+  assert.equal(form.customer, 'cus_mock_1');
+  assert.equal(form.configuration, 'bpc_fixture');
+  assert.equal(form.return_url, `${origin}/#plans`);
+
+  const unlinked = await billingAPI(request('/api/billing/portal', 'b', 'POST'), env, () => mock.stripe);
+  assert.equal(unlinked.status, 409);
+});
+
+test('signed lifecycle webhooks through the real SDK grant, revoke and hold entitlement', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = ready(db());
+  await setCustomer(env);
+  mock.state.subscriptions = [subscription()];
+
+  let response = await billingAPI(signedWebhook({ id: 'evt_paid', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal(response.status, 200);
+  assert.equal((await membershipFor(request(), env)).kind, 'paid');
+
+  mock.state.subscriptions = [];
+  response = await billingAPI(signedWebhook({ id: 'evt_canceled', type: 'customer.subscription.deleted', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal(response.status, 200);
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+
+  mock.state.subscriptions = [subscription({ paid: false })];
+  response = await billingAPI(signedWebhook({ id: 'evt_failed', type: 'invoice.payment_failed', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal(response.status, 200);
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+
+  mock.state.subscriptions = [subscription()];
+  await billingAPI(signedWebhook({ id: 'evt_paid_again', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal((await membershipFor(request(), env)).kind, 'paid');
+
+  response = await billingAPI(signedWebhook({ id: 'evt_dispute', type: 'charge.dispute.created', data: { object: { charge: 'ch_mock' } } }), env, () => mock.stripe);
+  assert.equal(response.status, 200);
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+  assert.equal((await env.DB.prepare('SELECT risk_hold FROM memberships WHERE owner_id = ?').bind('a').first()).risk_hold, 1);
+
+  await billingAPI(signedWebhook({ id: 'evt_after_hold', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+  assert.equal(mock.requests.some(item => item.path === '/v1/charges/ch_mock'), true);
+});
+
+test('duplicate signed events are recorded once and do not reprocess', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = ready(db());
+  await setCustomer(env);
+  mock.state.subscriptions = [subscription()];
+  const event = { id: 'evt_duplicate', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } };
+  assert.equal((await billingAPI(signedWebhook(event), env, () => mock.stripe)).status, 200);
+  const reconciliationCalls = mock.requests.filter(item => item.path === '/v1/subscriptions').length;
+  assert.equal((await billingAPI(signedWebhook(event), env, () => mock.stripe)).status, 200);
+  assert.equal((await env.DB.prepare('SELECT count(*) AS n FROM billing_events').bind().first()).n, 1);
+  assert.equal(mock.requests.filter(item => item.path === '/v1/subscriptions').length, reconciliationCalls);
+});
+
+test('webhook rejects a live-mode event while the app is in test mode', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = ready(db());
+  const response = await billingAPI(signedWebhook({ id: 'evt_live', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }, { livemode: true }), env, () => mock.stripe);
+  assert.equal(response.status, 400);
+  assert.equal((await env.DB.prepare('SELECT count(*) AS n FROM billing_events').bind().first()).n, 0);
+  assert.equal(mock.requests.length, 0);
+});
+
+test('a test key for another Stripe account cannot create a customer or Checkout', async t => {
+  const mock = await startMockStripe({ account: 'acct_other_project' });
+  t.after(() => mock.close());
+  const env = ready(db());
+  const response = await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe);
+  assert.equal(response.status, 503);
+  assert.equal(mock.requests.some(item => item.method === 'POST' && item.path === '/v1/customers'), false);
+  assert.equal(mock.requests.some(item => item.path === '/v1/checkout/sessions'), false);
+});
+
+test('catalog mismatches fail closed before customer or Checkout creation', async () => {
+  const cases = [
+    ['inactive price', { active: false }],
+    ['wrong currency', { currency: 'usd' }],
+    ['wrong monthly amount', { unit_amount: 800 }],
+    ['wrong recurring interval', { recurring: { interval: 'year', interval_count: 1 } }],
+    ['wrong interval count', { recurring: { interval: 'month', interval_count: 2 } }],
+    ['exclusive tax behaviour', { tax_behavior: 'exclusive' }],
+    ['live price in test mode', { livemode: true }]
+  ];
+  for (const [name, patch] of cases) {
+    const mock = await startMockStripe();
+    mock.state.prices.price_month = { ...price('price_month', 799, 'month'), ...patch };
+    const env = ready(db());
+    const response = await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe);
+    assert.equal(response.status, 503, name);
+    assert.equal(mock.requests.some(item => item.method === 'POST' && item.path === '/v1/customers'), false, name);
+    assert.equal(mock.requests.some(item => item.path === '/v1/checkout/sessions'), false, name);
+    await mock.close();
+  }
+});
+
+test('unexpected subscription volume fails closed rather than granting from a partial list', async t => {
+  const mock = await startMockStripe({ hasMoreSubscriptions: true });
+  t.after(() => mock.close());
+  const env = ready(db());
+  await setCustomer(env);
+  await assert.rejects(() => processBillingEvent({ id: 'evt_volume', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }, mock.stripe, env), /Unexpected subscription volume/);
+  assert.equal((await membershipFor(request(), env)).kind, 'free');
+});
+
+test('closed sales return a no-payment message without contacting Stripe but keep portal and webhooks available', async t => {
+  const mock = await startMockStripe();
+  t.after(() => mock.close());
+  const env = { ...ready(db()), PLUS_BILLING_ENABLED: 'false', PLUS_MERCHANT_READY: 'false' };
+  await setCustomer(env);
+  const checkout = await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe);
+  assert.equal(checkout.status, 503);
+  assert.match((await checkout.json()).error, /No payment has been taken/);
+  assert.equal(mock.requests.length, 0);
+
+  assert.equal((await billingAPI(request('/api/billing/portal', 'a', 'POST'), env, () => mock.stripe)).status, 200);
+  mock.state.subscriptions = [subscription()];
+  const webhook = await billingAPI(signedWebhook({ id: 'evt_closed_sales', type: 'invoice.paid', data: { object: { customer: 'cus_mock' } } }), env, () => mock.stripe);
+  assert.equal(webhook.status, 200);
+  assert.equal((await membershipFor(request(), env)).kind, 'paid');
+});

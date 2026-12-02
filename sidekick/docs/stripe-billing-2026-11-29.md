@@ -46,3 +46,9 @@ Candidate release: 2026-11-29-billing-reliability. Publication result must be re
 ## Publication result
 
 Sites version 42 succeeded on 29 November 2026: source `3fd096159138a61995e0bdc0064ba51f00af4b36`, deployment `appgdep_6b0ca7da79f88191bdd60f7cfcd3c6c1`, runtime revision 2. URL: https://physiosidekick-workspace.andrew-lockhart.chatgpt.site. This note was added after packaging and does not alter runtime code.
+
+## Sandbox preparation — 2 December 2026
+
+A local mock Stripe HTTP contract suite now exercises the real Node SDK against a loopback server, and a read-only verifier (`npm run verify:stripe`) checks test-mode account/catalog/portal/webhook metadata without creating customers, Checkout sessions, subscriptions or charges. It refuses live and publishable keys before network access. The safe procedure, real-sandbox matrix, evidence template and activation gate are in [stripe-sandbox-runbook.md](stripe-sandbox-runbook.md).
+
+No real sandbox was connected. The preview Worker hard-disables `/api/billing/*`; `PLUS_BILLING_ENABLED` and `PLUS_MERCHANT_READY` remain false. The live webhook remains paused and no payment was taken. The earlier 214-test count in this document is historical; current automated verification is 299 tests.
