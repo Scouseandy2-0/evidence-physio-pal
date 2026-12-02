@@ -2,6 +2,8 @@
 
 Version 2026-11-27.1. Seven guides and 11 nerve note cards prepared; no independent anatomical review recorded. Every guide and source relationship remains a draft. No reviewer or approval date is invented.
 
+Blank independent review workbook for the full 419-entry selection inventory: [review-packs/anatomy-review-2026-11-29.md](review-packs/anatomy-review-2026-11-29.md). It is prepared for review, not reviewed or approved. The licensing requirements and candidate status are in [anatomy-licensing-requirements.md](anatomy-licensing-requirements.md).
+
 ## Source map
 
 | Region / note ID | Source location | Reference | Independent review |

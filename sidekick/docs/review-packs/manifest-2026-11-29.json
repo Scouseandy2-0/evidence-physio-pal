@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-02T00:33:22.618Z",
+  "status": "prepared-not-reviewed",
+  "sourceInventory": "anatomy-selection-inventory-2026-11-29.json",
+  "sourceHash": "64ef1110ed910d4d0a25eb3d2b069c70206012e837405c22e618a6f9e92100b5",
+  "workbook": "anatomy-review-2026-11-29.csv",
+  "workbookHash": "4a84876dc852573330710e1366bfccbe519920669682f99376a643d008f90dec",
+  "markdown": "anatomy-review-2026-11-29.md",
+  "selectableEntries": 419,
+  "independentlyReviewed": 0,
+  "reviewColumns": [
+    "reviewDecision",
+    "reviewerName",
+    "reviewerRole",
+    "reviewDate",
+    "geometryAndLaterality",
+    "referenceContent",
+    "regionalInclusion",
+    "sourceCurrency",
+    "correctionsRequired",
+    "notes"
+  ]
+}

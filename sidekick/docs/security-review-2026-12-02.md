@@ -49,7 +49,7 @@ Scope: the dedicated Cloudflare Worker preview `physiosidekick-preview`, its D1 
 
 ## Verification evidence
 
-- 299 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
+- 304 automated tests pass with zero failures/skips, including account, preview-auth, preview-entry, security-header, workspace-isolation and deletion tests.
 - Hosted account flow: 18/18 checks passed on deployment `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`.
 - Hosted preview-logout flow: 3/3 checks passed, including both cookies cleared, session revoked and old cookie rejected.
 - Public read-only hosted checks: 16/16 passed, including CSP/HSTS/frame/COOP/CORP/Permissions-Policy, no CORS, spoofed identity denial, account-page gating and secure cookie clearing.

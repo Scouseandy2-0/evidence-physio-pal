@@ -15,7 +15,7 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Add `ACCOUNT_MODE=multi|single`; keep `single` as the tested rollback to the fixed preview owner.
 - [x] Export a pre-migration D1 backup, apply `0003_accounts.sql` to the preview database only, and preserve the existing `preview-owner` workspace at revision 8.
 - [x] Deploy multi mode as version `633f47f3-0cd2-40a6-8273-a9bdf9d7ef08`; the hosted 18-check account flow passes.
-- [x] Confirm 299 automated tests, syntax, production and preview builds and packaged deployment checks pass.
+- [x] Confirm 302 automated tests, syntax, production and preview builds and packaged deployment checks pass.
 - [ ] Obtain independent security/penetration review of account, session, invite and deletion handling before any wider use.
 - [ ] Add email verification/password reset and MFA only if the preview moves beyond known invited reviewers; not required for the current private stage.
 - [ ] Keep public registration, Cloudflare Access/custom domain changes and paid launch closed until separately approved.
@@ -24,7 +24,7 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 
 - [x] Document preview access, session, account, request-integrity, header, rate-limit, data, deployment and supply-chain controls and residual risks in [docs/security-review-2026-12-02.md](docs/security-review-2026-12-02.md).
 - [x] Add noindex/no-referrer headers to public branding assets, anonymise used-invite creator linkage on account deletion, and add gate-bypass, cookie-flag and public-asset regression tests.
-- [x] Confirm 299 automated tests, syntax, production and preview builds, packaged deployment checks, hosted account 18/18, preview-logout 3/3 and public security 16/16.
+- [x] Confirm 302 automated tests, syntax, production and preview builds, packaged deployment checks, hosted account 18/18, preview-logout 3/3 and public security 16/16.
 - [ ] Commission an independent penetration test and Cloudflare configuration review before wider use.
 - [ ] Add Cloudflare Access/custom domain, MFA, email verification/recovery, provider log/backup evidence, monitoring/alerting and a restore drill before any paid or public launch.
 
@@ -35,6 +35,16 @@ Updated 30 November 2026. Current independent completion status: [docs/COMPLETIO
 - [x] Document the safe sandbox procedure, matrix, evidence template, activation gate and rollback in [docs/stripe-sandbox-runbook.md](docs/stripe-sandbox-runbook.md); git-ignore `.dev.vars`.
 - [ ] Obtain isolated test-mode credentials, catalog, portal, webhook endpoint/signing secret and Stripe CLI/dashboard access; run the real sandbox matrix and retain private evidence.
 - [ ] Keep the webhook paused and paid sales off until real sandbox evidence, merchant/tax/support checks and explicit owner approval are complete.
+
+## Anatomy review and licensing checkpoint — 2 December 2026
+
+- [x] Generate a blank 419-row independent review workbook and manifest from the pinned selection inventory with `npm run review:anatomy`; no reviewer, decision or date is pre-filled.
+- [x] Generate a blank independent content review workbook and manifest for the six FCP packs and five student units with `npm run review:content`; no reviewer, decision or date is pre-filled.
+- [x] Document V1-A coverage/reference/API/mobile/rights/privacy/cost requirements, supplier questions, candidate status and decision rules in [docs/anatomy-licensing-requirements.md](docs/anatomy-licensing-requirements.md).
+- [ ] Secure named independent anatomical and clinical/content reviewer(s), complete the workbook rows, recheck corrections and record scope/date/limits.
+- [ ] Follow up BioDigital, VOKA, Primal Pictures, Plasticboy and Zygote; obtain written coverage inventory, technical demo, commercial/embedding terms, privacy/security answers and a quote.
+- [ ] Do not purchase, import unlicensed content or claim comprehensive coverage until a compliant licence and independent review are evidenced.
+- [ ] Keep the current partial model and its limitations/attribution visible until V1-A coverage, references, device performance and review pass.
 
 ## Governance checkpoint — 30 November 2026
 

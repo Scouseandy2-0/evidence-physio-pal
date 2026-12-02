@@ -13,6 +13,8 @@ This register separates draft preparation from independent review. It is not an 
 | Student starter library | 2026-11-27.1 | Five units, 25 questions, explanations and source locations; task and personal revision bridge per unit | Official NLM PubMed guide, CASP design/appraisal/checklist pages, Cochrane Handbook chapters 3/14/15, systematic-review explainer and OpenStax A&P 2e 9.5 opened; internal pinned model provenance checked | Prepared draft; 0 independent reviews recorded |
 | Regional anatomy | 2026-11-27.1 | Pinned skeleton and muscle models; seven regional guides, joint/movement notes, 11 key-nerve cards and tasks | Source checks and limitations in docs/anatomy-regional-review.md; mesh/ID/hash checks are not anatomical approval | Prepared drafts; expert and device review pending |
 
+The generated content review pack records the current code versions (`2026-11-28.1` for all six FCP packs and five student units) and is the workbook to use for independent review. The table above retains the original preparation labels.
+
 ## Required review entry for each completed item
 
 - Item ID/version and the source/version/date actually checked.
@@ -38,6 +40,8 @@ Student unit version 2026-11-27.2 updates the anatomy-scope question and model-c
 | Tap-to-inspect reference notes | 2026-11-27.1 | 41 muscle and 25 bone-family profiles (50 paired skeletal structures); other selections explicitly catalogue-only | Original factual summaries and section links mapped in docs/anatomy-inspector-review.md; no mesh attachment coordinates inferred | Prepared drafts; independent anatomical review pending |
 
 Inspector reference version 2026-11-27.2 adds five scapular/back profiles (46 muscle groups now populated; 50 skeletal structures unchanged). Source links and unresolved coverage are recorded in anatomy-inspector-review.md. The V1-A acceptance requirement now explicitly demands comprehensive MSK coverage and per-structure reference content; current partial counts do not satisfy it.
+
+A blank review workbook for all 419 imported selection entries is generated at [review-packs/anatomy-review-2026-11-29.md](review-packs/anatomy-review-2026-11-29.md), with a CSV carrying blank reviewer, decision, date, geometry/laterality, reference-content, regional-inclusion, source-currency, corrections and notes columns. It is prepared for independent review and does not change any pending state. The workbook is regenerated with `npm run review:anatomy`; a source-inventory or model change requires a new pack and proportionate re-review. Vendor/licensing requirements are in [anatomy-licensing-requirements.md](anatomy-licensing-requirements.md).
 
 ## Link availability recheck — 28 November 2026
 

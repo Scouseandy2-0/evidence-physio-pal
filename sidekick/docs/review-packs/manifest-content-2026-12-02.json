@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-02T00:34:31.935Z",
+  "status": "prepared-not-reviewed",
+  "workbook": "content-review-2026-12-02.csv",
+  "workbookHash": "ea3f512050beb029f89b3173122c4c3e8707c148871c8d1c14821ead72fb7daa",
+  "markdown": "content-review-2026-12-02.md",
+  "fcpPacks": 6,
+  "studentUnits": 5,
+  "independentlyReviewed": 0,
+  "reviewColumns": [
+    "reviewDecision",
+    "reviewerName",
+    "reviewerRole",
+    "reviewDate",
+    "accuracyAndWording",
+    "uncertaintyAndScope",
+    "sourceCurrency",
+    "accessibilityAndUse",
+    "correctionsRequired",
+    "notes"
+  ]
+}

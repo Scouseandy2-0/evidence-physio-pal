@@ -2,6 +2,8 @@
 
 27 November 2026 · version 2026-11-27.2 · independent anatomical review pending.
 
+Blank independent review workbook for the full 419-entry selection inventory: [review-packs/anatomy-review-2026-11-29.md](review-packs/anatomy-review-2026-11-29.md). It is prepared for review, not reviewed or approved. The licensing requirements and candidate status are in [anatomy-licensing-requirements.md](anatomy-licensing-requirements.md).
+
 ## Delivered interaction
 
 Selecting a mesh or either accessible picker updates a docked information panel within the model workbench. Desktop uses a side panel; phone layout stacks the model and a bounded information sheet within one workbench. Only the information body scrolls. The panel can be hidden/reopened; selecting again reopens it. An expanded view uses the viewport, an internal structure picker, background inertness, keyboard focus containment, Escape/exit and cleanup on navigation. No document scroll is requested by selection. These are implemented behaviours; visual/device verification remains open.
