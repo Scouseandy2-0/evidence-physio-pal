@@ -24,13 +24,13 @@ Baseline: bbc2f2f14df8aa5affc6b155dc567dc0b714d50c on fix/email-recovery-2026120
 | PBKDF2 known answers | 100000 and 600000 iterations both correct locally | Local runtime success does not establish hosted support or hosted CPU cost |
 | Syntax/build/package guards | Pass | Both builds, both packaged Worker checks and protected-preview target/billing guard |
 | Wrangler isolated QA deployment dry-run | Pass | Wrangler 4.170.0 with fictional IDs/secrets; no upload/provider mutation |
-| Hosted sign-in candidate | Pending | This workspace has no Cloudflare CLI credential. Prepared Mac runner uses its existing Wrangler session, only new QA resources |
+| Hosted sign-in candidate | 18/18 passed on 3 December | Dedicated disposable Worker/D1; receipt saved in signin-hosted-r3-2026-12-03.json; temporary cron removed and saved absence verified |
 
 Do not rerun the completed restore, Stripe monthly payment, localhost webhook, renewal/downgrade or broad device QA just to resume this task. Membership, workspace and billing implementation files are unchanged. The Free rule stays: existing records remain readable/exportable above the Free allowance, while additions above that allowance are blocked. Both billing flags remain false; anatomy is paused.
 
 ## Password hashing decision remains open
 
-The production default is deliberately still 100000 PBKDF2-HMAC-SHA-256 iterations. The reviewed OWASP guidance recommends 600000 for PBKDF2-SHA-256. Cloudflare documents WebCrypto support but that alone does not verify a hosted iteration/CPU limit. The local 600000 known-answer result is encouraging, not migration approval. Obtain the hosted receipt before choosing a compatible stronger hashing/authentication approach. Do not silently fall back to a weaker hash for newly configured stronger credentials, chain custom PBKDF2 constructions, reset the owner password or alter existing hashes to manufacture a pass.
+The production default is deliberately still 100000 PBKDF2-HMAC-SHA-256 iterations. The reviewed OWASP guidance recommends 600000 for PBKDF2-SHA-256. Cloudflare documents WebCrypto support but that alone does not verify a hosted iteration/CPU limit. The local 600000 known-answer result is not migration approval. The hosted receipt now confirms that the 600000 WebCrypto probe is unsupported (NotSupportedError). Select and test a compatible stronger hashing/authentication approach on a disposable target before changing the default; do not repeat this completed WebCrypto probe. Do not silently fall back to a weaker hash for newly configured stronger credentials, chain custom PBKDF2 constructions, reset the owner password or alter existing hashes to manufacture a pass.
 
 Primary references reviewed: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html ; https://developers.cloudflare.com/workers/runtime-apis/web-crypto/ ; https://developers.cloudflare.com/workers/runtime-apis/nodejs/crypto/ . MFA, compromised-password screening and broader identity/monitoring arrangements remain separately open for wider access; this batch does not claim to complete them or an external penetration test.
 
@@ -51,7 +51,7 @@ PHYSIOSIDEKICK_QA_MODULES=/path/to/qa/node_modules node scripts/check-signin-run
 PHYSIOSIDEKICK_QA_MODULES=/path/to/qa/node_modules node scripts/check-browser-preview-auth.mjs docs/new-signin-browser-report.json
 ```
 
-The updated general hosted checker expects read-only logout confirmation; do not run it against the old preview and interpret the expected old behaviour as a regression. The separate QA runner is the next action.
+The updated general hosted checker expects read-only logout confirmation; do not run it against the old preview and interpret the expected old behaviour as a regression. Hosted QA is now complete; use NON-ANATOMY-NEXT-STEPS-2026-12-03.md for the next action. The runner history below is retained for diagnosis, not a request to rerun it.
 
 ## QA runner correction after the first Mac attempt
 
@@ -71,7 +71,7 @@ Migration 0007_account_login_budgets.sql is required before this candidate can s
 
 Observed before the workspace outage: 69 focused auth/target tests passed; the additional scheduled-result/single-run test passed; eight native-browser checks passed; 18 disposable local Workers checks passed; both builds and packaged checks passed. The local 100000/600000 PBKDF2 known answers both passed. These are local results, not a hosted pass. Full local JSON artifacts could not be persisted before the execution environment disconnected. Recovery restored the logged source edits against c4fc295; rerun the affected source/build checks when the environment is available before any broader promotion. Do not repeat completed Stripe/restore QA.
 
-See SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md for the active temporary QA schedule and required cleanup. The dashboard manual Schedule test did not execute the handler. A guarded native scheduled run records a non-sensitive report in the disposable DB; it claims one row per revision, so later ticks cannot rerun the learning/account fixture checks. HTTP QA authentication remains unchanged and no QA secret was extracted or changed.
+See SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md for the historical temporary QA schedule and its verified removal. The dashboard manual Schedule test did not execute the handler. A guarded native scheduled run records a non-sensitive report in the disposable DB; it claims one row per revision, so later ticks cannot rerun the learning/account fixture checks. HTTP QA authentication remains unchanged and no QA secret was extracted or changed.
 
 Primary source: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/ (Accuracy/Locality, reviewed 3 December). Cloudflare documents that cron changes can take up to 15 minutes to propagate: https://developers.cloudflare.com/workers/configuration/cron-triggers/ . Do not infer completion from the schedule existing or from deployment success.
 
