@@ -4,8 +4,8 @@
     {
       "file": "password-qa.mjs",
       "bytes": 148139,
-      "gzipBytes": 44560,
-      "sha256": "e3a1c36b607dc75f12013ee6170b785ee4489d592e7edc28d4b3674d7db234e3"
+      "gzipBytes": 44557,
+      "sha256": "1ad5b1507e1f0a3af7943f06bec3c5697e318658316451683cb5568ba5d2c003"
     },
     {
       "file": "preview-candidate.mjs",

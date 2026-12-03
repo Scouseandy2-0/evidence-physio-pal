@@ -9,7 +9,9 @@ const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async s=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
 const valid=env=>env.PHYSIOSIDEKICK_QA_ONLY==='disposable-signin-v1'&&env.ACCOUNT_MODE==='multi'&&env.PLUS_BILLING_ENABLED==='false'&&env.PLUS_MERCHANT_READY==='false'&&typeof env.QA_SECRET==='string'&&env.QA_SECRET.length>=43;
 const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store, private','x-content-type-options':'nosniff'}});
-const html=(body,nonce='')=>new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>Isolated password QA</title><main>'+body+'</main></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store, private','referrer-policy':'no-referrer','x-robots-tag':'noindex, nofollow','x-content-type-options':'nosniff','content-security-policy':`default-src 'none'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'nonce-${nonce}'`}});
+// Native same-origin POSTs need their Origin header. no-referrer can turn it
+// into "null" in Chrome; same-origin preserves it without leaking cross-site.
+const html=(body,nonce='')=>new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>Isolated password QA</title><main>'+body+'</main></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store, private','referrer-policy':'same-origin','x-robots-tag':'noindex, nofollow','x-content-type-options':'nosniff','content-security-policy':`default-src 'none'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'nonce-${nonce}'`}});
 async function consume(env,secret,kind){
  if(typeof secret!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(secret))return null;
  return env.DB.prepare(`UPDATE password_qa_http_tickets SET used_at=?,operator_code=NULL WHERE token_hash=? AND used_at IS NULL AND expires_at>? ${kind?"AND kind=?":''} RETURNING id,kind`).bind(Date.now(),await hash(secret),Date.now(),...(kind?[kind]:[])).first();
