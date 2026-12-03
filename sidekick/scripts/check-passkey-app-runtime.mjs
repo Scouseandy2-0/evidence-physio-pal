@@ -7,12 +7,13 @@ import {resolve,join} from 'node:path';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {build} from 'esbuild';
 import assert from 'node:assert/strict';
-import {origin,revision} from '../qa/passkey-app-plan.js';
+import {origin,revision as fullRevision} from '../qa/passkey-app-plan.js';
+const recoveryOnly=process.argv.includes('--resume'),revision=recoveryOnly?'passkey-recovery-resume-r1':fullRevision;
 const qa=createRequire(resolve('qa/passkey-runtime/node_modules/package.json'));
 const {Miniflare,convertV4MiniflareOptions}=qa('miniflare');
 const directory=await mkdtemp(join(tmpdir(),'sidekick-passkey-app-'));let runtime;
 try{
-  const entry=join(directory,'worker.mjs');await writeFile(entry,await readFile('qa/deploy/passkey-app-qa.mjs'));
+  const entry=join(directory,'worker.mjs');await writeFile(entry,await readFile(recoveryOnly?'qa/deploy/passkey-resume-qa.mjs':'qa/deploy/passkey-app-qa.mjs'));
   const options={rootPath:directory,modules:true,scriptPath:entry,compatibilityDate:'2026-11-30',compatibilityFlags:['nodejs_compat'],d1Databases:{DB:randomUUID()},
     ratelimits:{PREVIEW_LOGIN_LIMITER:{namespace_id:'112233',simple:{limit:1000,period:60}}},
     outboundService:()=>{throw Error('Passkey QA cannot contact external services');},
@@ -35,7 +36,7 @@ try{
   const start=await fetchLocal('/__qa/passkey-app-control',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code:row.operator_code})});assert.equal(start.status,200);
   assert.equal((await fetchLocal('/__qa/passkey-app-control',{method:'POST',body:new URLSearchParams({code:row.operator_code})})).status,403);
   const page=await start.text();assert.ok(page.includes(row.account_id+'@example.invalid'));
-  const client=(await build({entryPoints:['qa/passkey-app-client.js'],bundle:true,platform:'browser',format:'iife',write:false,target:'es2022'})).outputFiles[0].text;
+  const client=(await build({define:{PHYSIOSIDEKICK_RECOVERY_RESUME_QA:recoveryOnly?'true':'false'},entryPoints:[recoveryOnly?'qa/passkey-resume-client.js':'qa/passkey-app-client.js'],bundle:true,platform:'browser',format:'iife',write:false,target:'es2022'})).outputFiles[0].text;
   const nodes=new Map();const document={querySelector(selector){if(!nodes.has(selector))nodes.set(selector,{textContent:selector==='#fixture-email'?row.account_id+'@example.invalid':''});return nodes.get(selector);}};
   let finish;const finished=new Promise(resolve=>{finish=resolve;});
   const fetchClient=async(path,options)=>{const response=await fetchLocal(path,options);if(path==='/__qa/passkey-app-report')finish(await response.clone().json());return response;};
@@ -50,6 +51,6 @@ try{
   assert.equal((await fetchLocal('/api/account')).status,404,'Operator session cannot be reused after report');
   await worker.scheduled({cron:'* * * * *'});assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM passkey_app_qa_runs').first()).n,1);
   report.checkedAt=new Date().toISOString();report.runtime='Local workerd/D1 using exact hosted transport and bundled fixture client; not hosted CPU or real-device acceptance';
-  await writeFile('docs/passkey-app-local-2026-12-03.json',JSON.stringify(report,null,2)+'\n');
+  await writeFile(recoveryOnly?'docs/passkey-resume-local-2026-12-03.json':'docs/passkey-app-local-2026-12-03.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({passed:report.passed,serverStages:report.serverStages,concurrentHttp:report.concurrentHttp,existingQaRecordsUnchanged:report.existingQaAccountsSessionsAndWorkspacesUnchanged}));
 }finally{await runtime?.dispose();await rm(directory,{recursive:true,force:true});}

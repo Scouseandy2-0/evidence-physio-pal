@@ -1,0 +1,151 @@
+{
+  "revision": "passkey-recovery-resume-r1",
+  "passed": true,
+  "serverStages": 21,
+  "expectedStages": 21,
+  "allServerStagesPassed": true,
+  "clientSemanticChecksPassed": true,
+  "recoveryEpochStable": true,
+  "responseCookieDeliberatelyDropped": true,
+  "originalEnrollmentSessionDeliberatelyExpired": true,
+  "existingQaAccountsSessionsAndWorkspacesUnchanged": true,
+  "fixtureLegacyCredentialsAndRecoveryUnchanged": true,
+  "stages": [
+    {
+      "stage": "initial-account",
+      "status": 200,
+      "startedAt": 1796333532138,
+      "completedAt": 1796333532142
+    },
+    {
+      "stage": "bootstrap",
+      "status": 200,
+      "startedAt": 1796333532149,
+      "completedAt": 1796333532157
+    },
+    {
+      "stage": "register-options",
+      "status": 200,
+      "startedAt": 1796333532161,
+      "completedAt": 1796333532168
+    },
+    {
+      "stage": "register-finish",
+      "status": 201,
+      "startedAt": 1796333532178,
+      "completedAt": 1796333532183
+    },
+    {
+      "stage": "login-options",
+      "status": 200,
+      "startedAt": 1796333532187,
+      "completedAt": 1796333532190
+    },
+    {
+      "stage": "login-finish",
+      "status": 200,
+      "startedAt": 1796333532197,
+      "completedAt": 1796333532203
+    },
+    {
+      "stage": "reauth-options",
+      "status": 200,
+      "startedAt": 1796333532208,
+      "completedAt": 1796333532212
+    },
+    {
+      "stage": "reauth-finish",
+      "status": 200,
+      "startedAt": 1796333532222,
+      "completedAt": 1796333532308
+    },
+    {
+      "stage": "recovery-code",
+      "status": 200,
+      "startedAt": 1796333532326,
+      "completedAt": 1796333532330
+    },
+    {
+      "stage": "activate",
+      "status": 200,
+      "startedAt": 1796333532334,
+      "completedAt": 1796333532338
+    },
+    {
+      "stage": "recover",
+      "status": 200,
+      "startedAt": 1796333532342,
+      "completedAt": 1796333532347
+    },
+    {
+      "stage": "lost-response-account",
+      "status": 200,
+      "startedAt": 1796333532352,
+      "completedAt": 1796333532353
+    },
+    {
+      "stage": "resume",
+      "status": 200,
+      "startedAt": 1796333532357,
+      "completedAt": 1796333532362
+    },
+    {
+      "stage": "resume-restricted",
+      "status": 200,
+      "startedAt": 1796333532367,
+      "completedAt": 1796333532369
+    },
+    {
+      "stage": "recover-replay",
+      "status": 403,
+      "startedAt": 1796333532374,
+      "completedAt": 1796333532380
+    },
+    {
+      "stage": "replacement-options",
+      "status": 200,
+      "startedAt": 1796333532385,
+      "completedAt": 1796333532391
+    },
+    {
+      "stage": "replacement-finish",
+      "status": 201,
+      "startedAt": 1796333532398,
+      "completedAt": 1796333532403
+    },
+    {
+      "stage": "replacement-login-options",
+      "status": 200,
+      "startedAt": 1796333532408,
+      "completedAt": 1796333532411
+    },
+    {
+      "stage": "replacement-login-finish",
+      "status": 200,
+      "startedAt": 1796333532418,
+      "completedAt": 1796333532423
+    },
+    {
+      "stage": "resume-after-login",
+      "status": 403,
+      "startedAt": 1796333532427,
+      "completedAt": 1796333532430
+    },
+    {
+      "stage": "final-account",
+      "status": 200,
+      "startedAt": 1796333532433,
+      "completedAt": 1796333532436
+    }
+  ],
+  "concurrentHttp": {
+    "requests": 0,
+    "accepted": 0,
+    "limited": 0
+  },
+  "hostedCpuAccepted": false,
+  "realDeviceEnrollment": false,
+  "scope": "Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.",
+  "checkedAt": "2026-12-03T21:32:12.487Z",
+  "runtime": "Local workerd/D1 using exact hosted transport and bundled fixture client; not hosted CPU or real-device acceptance"
+}

@@ -1,0 +1,11 @@
+{
+  "file": "passkey-device-qa.mjs",
+  "bytes": 507718,
+  "gzipBytes": 143722,
+  "sha256": "3c86a0782740147e9d3a6bd6066734146bb6c1be6200cd10443397d545e82524",
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "newMigrations": false,
+  "cronAdded": false,
+  "scope": "Operator-code protected fictional fixture for manual real-device enrollment, login and reauthentication. No actual real-device acceptance until owner performs and confirms it."
+}

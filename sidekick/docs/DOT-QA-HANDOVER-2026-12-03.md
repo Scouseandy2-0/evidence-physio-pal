@@ -1,3 +1,31 @@
+## Latest passkey application checkpoint — 3 December 2026 evening
+
+Read [PASSKEY-INTEGRATION-2026-12-03.md](PASSKEY-INTEGRATION-2026-12-03.md) and
+[passkey-app-hosted-r2-2026-12-03.json](passkey-app-hosted-r2-2026-12-03.json) first.
+Hosted full-app QA r2 passed **45/45 HTTP stages**. Eight simultaneous assertions
+returned six successes and two expected 429s with the existing limiter unchanged.
+All 42 visible stage CPU traces were **1–7 ms**; three missing costs stay null.
+First bootstrap/registration/login/recovery were 4/7/5/4 ms. Legacy-password
+bootstrap in r1 used 37 ms and is rejected. Bootstrap now requires an active
+legacy session plus its existing offline emergency code, without changing either
+stored credential. Main preview remains guard version 99fc31b1, no promotion.
+
+Source contains 17 passing passkey test groups, a fail-closed maintenance package
+(five packaged checks), the existing 65 passing auth/preview regressions, and a
+manual fictional-device pilot with eight local packaged checks. Real-device
+acceptance is still unfinished. A targeted 21-stage recovery-resumption package
+passes local workerd: it deliberately drops the first recovery cookie, expires
+the enrollment session, verifies same-operation resumption without another epoch
+change, blocks replay and closes resumption after replacement login. Hosted
+resumption and manual device deployment are the next autonomous checks. The
+source also handles standards-valid null user handles on session-identified
+reauthentication while requiring a matching handle for discoverable login.
+
+Only disposable QA migrations 0010/0011 are added; 0009 is not required. Keep the
+main source-promotion block, owner records/recovery/sessions, Free plan, anatomy
+pause and disabled live billing. Previous feasibility-only notes below are
+historical. Do not repeat completed unrelated QA.
+
 # PhysioSidekick QA handover — 3 December 2026
 
 Latest afternoon continuation: [guard-only release](GUARD-RELEASE-2026-12-03.md). Hosted stronger-password HTTP acceptance FAILED with confirmed CPU exhaustion on the account's existing Workers Free plan (10 ms/request). No scrypt promotion, migration 0009, plan purchase or owner-credential change is authorised by that failure. The separate guard-only release is DEPLOYED at version 99fc31b1-db29-4755-a575-495c74aaf98c, rollout-history allocation 100%, with ONLY migrations 0007/0008. Existing owner credential/recovery/session and workspace metadata comparisons matched. Anonymous live-origin checks passed 6/6 at 16:00:09 UTC (guard-release-hosted-2026-12-03.json). See guard-release-deployed-2026-12-03.json. The stronger-password candidate and local checks remain engineering work; they are not hosted acceptance. Prior preview-untouched statements below are historical once the guard release document records an actual promotion. The owner requires Cloudflare to stay Free until the project becomes very successful. Assess secure no-cost sign-in using existing services; do not treat a paid plan as the routine next step. Current disposable public-key feasibility work is in FREE-SIGNIN-PREFLIGHT-2026-12-03.md; no real passkey enrollment or authentication change is claimed. Public-key r1 passed 13/13 functional checks but cold CPU reached 13 ms. Startup-only parser priming then passed r2 and fresh-deployment r3: each 13/13 with 8/8 simultaneous requests. First registration/authentication were 6/7 ms in r2 and 3/3 ms in r3; nine of eighteen case CPU traces were visible per run, so missing costs are not inferred. Bounded public-key feasibility is encouraging; full-app authentication integration and total route CPU remain unaccepted. Start the next thread with CONTINUE-NEW-THREAD-2026-12-03.md; latest hosted evidence is public-key-runtime-hosted-r3-2026-12-03.json. Anatomy/live billing stay off; Free downgrade/data preservation and completed owner acceptance remain unchanged.

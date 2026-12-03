@@ -1,3 +1,16 @@
+## Latest application evidence — 3 December evening
+
+The probe below is historical feasibility work. Full app integration now has a
+45-stage hosted pass on the existing disposable QA target; 42 visible stage CPU
+samples were 1–7 ms. See [passkey-app-hosted-r2-2026-12-03.json](passkey-app-hosted-r2-2026-12-03.json)
+and [PASSKEY-INTEGRATION-2026-12-03.md](PASSKEY-INTEGRATION-2026-12-03.md).
+The r1 legacy-password bootstrap cost 37 ms and was removed from the candidate.
+Initial migration proof now uses the active session plus the existing random
+emergency recovery code. Main authentication is NOT promoted; real-device,
+hosted recovery-resumption and exact main release/migration/rollback gates remain.
+No paid upgrade or weak password fallback is accepted. The current disposable
+Worker was used for app r2, rather than the earlier public-key-only probe.
+
 # Free-hosting sign-in preflight — 3 December 2026
 
 Owner constraint: keep Cloudflare Free; no paid upgrade until the project is very successful. Existing preview remains the deployed guard-only release, version 99fc31b1-db29-4755-a575-495c74aaf98c. Its 20 local package checks and six anonymous live-origin checks passed. Main credentials/recovery/records remain unchanged; default full-source promotion is blocked while it includes the CPU-failing password candidate.

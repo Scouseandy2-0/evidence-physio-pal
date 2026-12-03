@@ -1,8 +1,31 @@
-export const revision='passkey-app-http-r2';
+export const recoveryResumeQA=typeof PHYSIOSIDEKICK_RECOVERY_RESUME_QA!=='undefined'&&PHYSIOSIDEKICK_RECOVERY_RESUME_QA;
+export const revision=recoveryResumeQA?'passkey-recovery-resume-r1':'passkey-app-http-r2';
 export const origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev';
 export const fixturePassword='Fictional-passkey-application-only-20261203';
 export const fixtureEmergencyCode='Q'.repeat(43);
-export const plan={
+export const plan=recoveryResumeQA?{
+ 'initial-account':['/api/account',200,'GET'],
+ 'bootstrap':['/api/account/passkeys/bootstrap',200],
+ 'register-options':['/api/account/passkeys/register/options',200],
+ 'register-finish':['/api/account/passkeys/register/finish',201],
+ 'login-options':['/api/account/passkeys/auth/options',200],
+ 'login-finish':['/api/account/passkeys/auth/finish',200],
+ 'reauth-options':['/api/account/passkeys/auth/options',200],
+ 'reauth-finish':['/api/account/passkeys/auth/finish',200],
+ 'recovery-code':['/api/account/passkeys/recovery-code',200],
+ 'activate':['/api/account/passkeys/activate',200],
+ 'recover':['/api/account/passkeys/recover',200],
+ 'lost-response-account':['/api/account',200,'GET'],
+ 'resume':['/api/account/passkeys/recover',200],
+ 'resume-restricted':['/api/account',200,'GET'],
+ 'recover-replay':['/api/account/passkeys/recover',403],
+ 'replacement-options':['/api/account/passkeys/register/options',200],
+ 'replacement-finish':['/api/account/passkeys/register/finish',201],
+ 'replacement-login-options':['/api/account/passkeys/auth/options',200],
+ 'replacement-login-finish':['/api/account/passkeys/auth/finish',200],
+ 'resume-after-login':['/api/account/passkeys/recover',403],
+ 'final-account':['/api/account',200,'GET']
+}:{
  'initial-account':['/api/account',200,'GET'],
  'bootstrap':['/api/account/passkeys/bootstrap',200],
  'restricted-account':['/api/account',200,'GET'],

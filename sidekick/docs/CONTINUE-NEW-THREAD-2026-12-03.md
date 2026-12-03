@@ -1,43 +1,94 @@
-# Continue PhysioSidekick in a fresh thread
+# Continue PhysioSidekick — current passkey application checkpoint
 
 Repository: Scouseandy2-0/evidence-physio-pal
 Branch: fix/email-recovery-20261202-163755
-App directory: sidekick/
+App: sidekick/
 
-Read docs/DOT-QA-HANDOVER-2026-12-03.md first, then docs/FREE-SIGNIN-PREFLIGHT-2026-12-03.md and docs/public-key-runtime-hosted-r3-2026-12-03.json. Inspect the actual remote branch head and local changes before doing anything. Do not rely on the historical paragraphs below the latest checkpoint as the current deployment state.
+Inspect the actual remote head and local changes first. Read
+DOT-QA-HANDOVER-2026-12-03.md, PASSKEY-INTEGRATION-2026-12-03.md,
+passkey-app-hosted-r2-2026-12-03.json and the latest recovery/device receipts.
+The old probe-only state is historical.
 
-## Owner instructions
+## Constraints and actual main release
 
-Continue autonomously with remaining secure sign-in integration and bounded capacity testing on the existing disposable setup. Changes/deployments are authorised within that scope. Keep Cloudflare Free; no upgrades, payments, new provider contracts/accounts or emails. Anatomy paused; live Stripe billing off. Preserve invite-only preview protection, owner credentials/recovery/sessions/records, and the Free downgrade rule: existing over-limit records remain readable/editable/exportable; block additions. Do not repeat completed clinical/device/PDF/Word/Stripe/restore QA. Keep progress updates frequent and checkpoint work; never promise to prevent platform timeouts. Do not request approval already granted.
+Cloudflare MUST stay Free; no purchases/upgrades, new resources/accounts,
+contracts or emails. Anatomy paused, live Stripe off. Owner credentials, old
+emergency/email recovery fields, records and sessions must remain intact until a
+personally verified migration. Free over-limit records retain read/edit/export;
+block additions only. No repeated completed device/clinical/PDF/Word/Stripe or
+provider-restore QA. Keep regular updates and GitHub checkpoints. Existing user
+authorization includes necessary implementation and disposable QA deployments.
 
-## Actual main release
+Main remains guard-only version 99fc31b1-db29-4755-a575-495c74aaf98c, migrations
+0007/0008 only. Default source promotion remains blocked and must stay blocked:
+it includes the rejected KDF candidate and lacks final main-release acceptance.
+Do not deploy the default source, apply migration 0009, or silently restore a
+password fallback. Do not use the main DB for testing.
 
-Guard-only release 2026-12-03-account-quota-guards is deployed at Worker version 99fc31b1-db29-4755-a575-495c74aaf98c with 100% rollout history. Only migrations 0007/0008 applied, never 0009. Owner credential/recovery/session and workspace metadata comparisons matched. Exact packaged checks passed 20/20 and six anonymous live-origin checks passed. See GUARD-RELEASE-2026-12-03.md and guard-release-deployed/hosted JSON files. The main app remains password-gated. Do not redeploy the default engineering build: it includes an unaccepted expensive password candidate. scripts/deploy-protected-preview.sh and docs/preview-source-promotion.json intentionally block promotion.
+## Evidence and implementation
 
-## Password / Free plan result
+- c44355651c23b932e5984a2bdba55ef0a24c3562: hosted app r2, version e77b3b28.
+  45/45 HTTP stages passed. Eight simultaneous assertion requests produced six
+  successes/two 429s under the existing approximate limiter. No limiter or IP
+  changes. All 42 visible stage costs were 1–7 ms; missing three costs stay null.
+  Bootstrap/register/login/recover 4/7/5/4 ms. QA records and fixture legacy
+  credentials/recovery matched. Operator codes/challenges cleared, logs paused.
+- App r1 failed acceptance: legacy-password bootstrap 37 ms and unpaced options
+  were throttled. Preserved in passkey-app-hosted-r1-2026-12-03.json.
+- Current bootstrap requires active legacy session + already saved high-entropy
+  emergency code. It grants enrollment only, does no password KDF and preserves
+  the old hash/code. Do not substitute email or password proof.
+- One-use browser/session/account/purpose/epoch-bound challenges; maintained
+  pinned ES256 verifier; required UV; global credential ownership; counter CAS;
+  recent reauth; rotation/revocation; invite-only onboarding; offline recovery;
+  resumable response-loss recovery. Only a random request ID is retained in
+  browser session storage, never the recovery secret. Same-operation proof can
+  renew a five-minute enrollment grant for 24h until replacement login ends it.
+- 17 local integration groups pass, including migration preservation without
+  0009, rollback/failure/counter races, null-handle session reauth and recovery
+  resumption. 65 existing auth/preview regressions passed; production dependency
+  audit had zero reported vulnerabilities. Not an independent security audit.
+- QA schemas: 0010 plus 0011 only. Fail-closed maintenance package prepared and
+  checked; never roll an activated account back to a password-only Worker.
 
-The scrypt N32768/r8/p3 candidate failed actual hosted request CPU checks. Cloudflare Free account shows 10 ms/request; no plan change was made. Main legacy password handling is unchanged. Do not weaken hashing or silently leave a weak password fallback and claim a passkey protects the whole account. Existing Resend recovery sender uses its testing domain, restricted to the owner; general-user email-code sign-in is not ready and email alone is not an adequate shortcut.
+## Next steps
 
-## Passkey feasibility completed, integration not done
+1. Deploy qa/deploy/passkey-resume-qa.mjs on the EXISTING disposable Worker;
+   verify latest source/manifest and exact target. It has 21 local workerd stages
+   for response-loss, expired-session recovery, stable epoch and completion
+   revocation; also valid null-handle session reauth. Gather hosted CPU. Trigger
+   Schedule once after reloading the editor; no cron. Read the one-use code from
+   passkey_app_qa_runs for revision passkey-recovery-resume-r1. Use the existing
+   native /__qa/passkey-app-control form. Never publish codes or raw traces.
+2. qa/deploy/passkey-device-qa.mjs is a manual fictional-device pilot. Eight
+   local packaged checks pass; not real-device acceptance. Deploy only after
+   independent checks. Schedule once, use passkey_device_pilots operator code at
+   /__qa/device-control, and leave actual passkey creation/sign-in/reauthentication
+   to the owner. Pilot cannot access other QA accounts, workspace/admin/billing
+   or legacy routes. Completion clears test access, keys, sessions and challenges.
+3. Keep main promotion blocked until owner real-device confirmation and exact
+   main realm/policy/migration/compatible rollback acceptance. QA credentials are
+   bound to the exact QA RP and cannot migrate to the main RP. Main policy needs
+   a reviewed concrete release; this source flag intentionally enables QA only.
+   Passkey self-service account closure is still a release follow-up, not a
+   reason to expose legacy password operations.
+4. Record receipts and update these instructions after each hosted step.
 
-Pinned @simplewebauthn/server 14.1.0 in qa/passkey-runtime. Synthetic ES256 fixtures only; no real enrollment, account session or main auth route added. QA dependencies/audit isolated from app dependencies. Startup-only synchronous CBOR/ASN.1 parser priming preserves the maintained verifier and all checks.
+## Existing disposable resources and tools
 
-- r1: 13 functional checks passed, 8/8 simultaneous assertions; first register/auth CPU 13/10 ms, over budget.
-- r2 source 995f3b225f0f0bebc6f5c0c837637f4b232b8a39, QA version 58ef11fa: 13 passed, 8/8 concurrent; first register/auth 6/7 ms.
-- r3 source c1b59aac10301ad5de0f5f5df2318c74a2f1c1e3, QA version d4d3eb69: fresh-deployment repeat 13 passed, 8/8 concurrent and post-burst successful; first register/auth 3/3 ms. Exact artifact 338285 bytes, SHA256 998ab42a9cdb1b840d8361b066b0b68388b40a057086f65b64383a7883c2d473.
-- Only nine of eighteen case CPU traces were visible per run. No missing costs inferred; not public-scale load testing. Synthetic UV does not prove real Face ID/Touch ID.
-- All twenty r3 job rows consumed/operator codes cleared. Log stream paused. No cron added. Existing QA_SECRET/bindings unchanged.
+Worker: physiosidekick-signin-qa-8762a559982e
+DB: physiosidekick-signin-qa-8762a559982e-db
+DB ID: 4ba4483b-fd98-4b1b-84d6-269021c1d895
+Main DB (FORBIDDEN for tests): c8e0f027-6af8-420a-891d-5a6bd80b1fbd
+Reuse existing bindings/secrets. No new pair and no Project Sherlock changes.
 
-## Next implementation work
-
-1. Read current handlers/migrations and prepare a feature-gated passkey integration against the disposable app only. Prefer the maintained verifier and pinned dependencies; no bespoke crypto. Choose/document the stable RP/origin implications before actual enrollment.
-2. Implement server-issued random one-use challenges, exact origin/RP checks, expiry, purpose/account/session binding and race-safe consumption; required UV; credential uniqueness/ownership; safe counter handling including synced-authenticator semantics; recent reauthentication for enrollment/removal; session rotation/revocation, invitation-only onboarding, recovery and rollback. Treat each as an app acceptance gate, not satisfied by the fixture probe.
-3. Run meaningful negative/race/recovery/session tests and measure total hosted route CPU on Free, including D1/session work and bounded concurrency. Do not rerun completed unrelated QA.
-4. Preserve the existing owner password/recovery until the owner personally enrolls and verifies a real passkey. Real device credential creation needs the owner's participation; prepare all independent work first. No main auth promotion until complete app acceptance and safe migration/rollback evidence exist.
-5. Keep source-promotion guard active until the unsafe KDF candidate is excluded/replaced and the accepted release is concrete. Record the final next steps in the handover and save changes to GitHub.
-
-## Disposable resources / browser continuation
-
-Existing QA Worker: physiosidekick-signin-qa-8762a559982e. QA D1: physiosidekick-signin-qa-8762a559982e-db, ID 4ba4483b-fd98-4b1b-84d6-269021c1d895. Reuse; do not create another pair. Main database is different: physiosidekick-preview-db; do not use it for tests. Do not touch Project Sherlock despite the account display name.
-
-QA transport artifact is qa/deploy/public-key-qa.mjs. Reload Cloudflare editor after deploy before its Schedule action; otherwise preview can invoke old code. Trigger scheduled event is one-off and does not add a cron. Read execution codes privately from the correct QA database; consume using native same-origin control form. Never publish codes, QA secrets, owner hashes or full invocation traces/client metadata. Use existing provider/browser access if available; discover tools before declaring unavailable. GitHub-backed code/docs remain in this repository.
+Git CLI can read but direct pushes lack authentication. Use connected GitHub
+blob/tree/commit/ref tools with expected head, checking blob/tree SHAs. Fetch and
+soft-reset local HEAD to the connector-created commit once saved; preserve any
+new local changes. Cloudflare uses the already authorized browser editor because
+there is no Cloudflare connector/CLI credential. Copy the immutable artifact
+through GitHub's Copy raw file, paste into the existing QA editor, verify full
+selected character count and deploy. Reload after deploying before Schedule.
+Live logs are virtualized: scroll the inner list to recover later traces. Do
+not mistake the currently rendered subset for the entire captured list. Extract
+only stage/CPU/outcome; do not publish headers or raw client metadata.

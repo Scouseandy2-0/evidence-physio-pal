@@ -6,6 +6,7 @@ import preview from '../preview/entry.js';
 import {hashPassword,resolveAccount} from '../worker/accounts.js';
 import {createSession} from '../preview/auth.js';
 import {readFileSync} from 'node:fs';
+import maintenance from '../qa/passkey-maintenance-entry.js';
 
 const origin='https://passkey-app-fixture.invalid',rpID=new URL(origin).hostname;
 const password='Fictional-account-password-Only-12345';
@@ -251,4 +252,25 @@ test('recovery response loss and expired enrollment can resume only the same ope
   assert.equal((await signin(retry,replacement)).status,200);
   assert.equal((await s.client().call('recover',input)).status,403,'Successful replacement login ends resume authority');
   assert.equal((await s.DB.prepare('SELECT recovery_resume_hash FROM passkey_accounts').first()).recovery_resume_hash,null);
+});
+
+test('maintenance rollback cannot revive a password fallback and retains passkey state for compatible resumption',async()=>{
+  const s=await setup(),device=await enroll(s);await signin(s.owner,device);
+  await s.owner.call('recovery-code',{});await s.owner.call('activate',{recoveryAcknowledged:true});
+  const before=s.DB.sql.prepare('SELECT * FROM passkey_accounts').all(),credentials=s.DB.sql.prepare('SELECT * FROM accounts').all();
+  for(const path of ['/api/account/login','/__preview/account/login','/__preview/account/recovery','/api/account/passkeys/auth/options','/api/account']){
+    const response=await maintenance.fetch(s.owner.request(path,{}),s.env,{});
+    assert.equal(response.status,503);assert.equal(response.headers.get('set-cookie'),null);assert.equal(response.headers.get('retry-after'),'300');
+  }
+  assert.deepEqual(s.DB.sql.prepare('SELECT * FROM passkey_accounts').all(),before);
+  assert.deepEqual(s.DB.sql.prepare('SELECT * FROM accounts').all(),credentials);
+  assert.equal((await s.owner.call('/api/account/login',{email:'owner@example.invalid',password})).status,409);
+  assert.equal((await signin(s.owner,device)).status,200,'Same origin/key remains usable when compatible candidate resumes');
+});
+
+test('session-bound reauthentication accepts a missing handle but discoverable login and mismatched handles do not',async()=>{
+  const s=await setup(),device=await enroll(s);assert.equal((await signin(s.owner,device)).status,200);
+  assert.equal((await signin(s.owner,device,{handle:null},'reauth')).status,200);
+  assert.equal((await signin(s.owner,device,{handle:'different-account'},'reauth')).status,401);
+  assert.equal((await signin(s.owner,device,{handle:null})).status,401);
 });

@@ -157,8 +157,11 @@ async function authFinish(request,env,input){
     JOIN passkey_accounts p ON p.account_id=c.account_id JOIN accounts a ON a.id=c.account_id WHERE c.id=? AND a.disabled_at IS NULL`).bind(input.response.id).first();
   requireThat(credential,401);
   if(purpose==='reauth')requireThat(ticket.account_id===credential.account_id&&ticket.epoch===credential.epoch,403);
-  // Discoverable login must return the opaque server-issued user handle.
-  requireThat(input.response.response?.userHandle===credential.user_handle,401);
+  // Discoverable login requires the opaque handle. A session-identified
+  // reauthentication may omit it (WebAuthn 7.2 step 6); if present it must match.
+  // Ticket/account/credential ownership remains mandatory in both cases.
+  const handle=input.response.response?.userHandle;
+  requireThat(handle===credential.user_handle||(purpose==='reauth'&&(handle===null||handle===undefined)),401);
   sameSiteClient(input.response);
   const result=await verifyAuthentication({response:input.response,expectedChallenge:ticket.challenge,expectedOrigin:ticket.origin,expectedRPID:ticket.rp_id,requireUserVerification:true,
     credential:{id:credential.id,publicKey:bytes(credential.public_key),counter:credential.counter,transports:JSON.parse(credential.transports)}});

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Pilot entry requires a one-use operator code",
+    "Control code is origin-bound and cannot be reused",
+    "Initial enrollment grant cannot read an account or workspace",
+    "Pilot cannot access workspaces, other-account lists, invitations, passwords, recovery or billing",
+    "Packaged maintained verifier registers a synthetic pilot credential",
+    "Pilot account is verified through sign-in and a rotated reauthentication session",
+    "User confirmation is required after both verification steps",
+    "Completion clears operator access, test credentials, sessions and challenges"
+  ],
+  "scope": "Local packaged pilot using SQLite and an ephemeral software authenticator only. Confirmation checkbox simulated in this isolated test; no real device enrollment, user confirmation or hosted access claimed."
+}

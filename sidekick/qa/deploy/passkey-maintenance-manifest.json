@@ -1,0 +1,8 @@
+{
+  "file": "passkey-safe-maintenance.mjs",
+  "bytes": 1290,
+  "sha256": "86ece0b50341fec3a87aaf451e2d05fb2c00dba2f1c2ade8d4d6f80c34a3a82e",
+  "packagedChecks": 5,
+  "scope": "Fail-closed maintenance only. No legacy password handler, DB/binding access, cookie clearing, migrations or provider calls. Not a main-preview promotion approval.",
+  "deployed": false
+}

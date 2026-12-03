@@ -25,7 +25,7 @@ export async function authenticator({origin,rpID,handle,counter=0,flags=0x1d,id}
       const clientData=client('webauthn.get',challenge,overrides.client),auth=await data(overrides.flags??flags,overrides.counter??counter,overrides.rpID||rpID);
       const raw=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,concat(auth,await digest(clientData))));
       const sig=new ECDSASigValue({r:raw.slice(0,32).buffer,s:raw.slice(32).buffer});
-      return {...common,response:{clientDataJSON:b64(clientData),authenticatorData:b64(auth),signature:b64(AsnSerializer.serialize(sig,ECDSASigValue)),userHandle:overrides.handle??handle}};
+      return {...common,response:{clientDataJSON:b64(clientData),authenticatorData:b64(auth),signature:b64(AsnSerializer.serialize(sig,ECDSASigValue)),userHandle:Object.hasOwn(overrides,'handle')?overrides.handle:handle}};
     }
   };
 }

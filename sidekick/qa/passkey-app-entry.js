@@ -2,7 +2,7 @@
 import preview from '../preview/entry.js';
 import {createSession} from '../preview/auth.js';
 import {readCookie,hashPassword} from '../worker/accounts.js';
-import {plan,revision,origin,fixturePassword,fixtureEmergencyCode} from './passkey-app-plan.js';
+import {plan,revision,origin,fixturePassword,fixtureEmergencyCode,recoveryResumeQA} from './passkey-app-plan.js';
 import migration from '../drizzle/0010_passkey_candidate.sql';
 import recoveryMigration from '../drizzle/0011_passkey_recovery_resume.sql';
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -51,15 +51,18 @@ async function report(request,env,run){
   const text=await request.text();if(text.length>16384)return json({error:'Report too large'},413);
   let client;try{client=JSON.parse(text);}catch{return json({error:'Invalid report'},400);}
   const events=(await env.DB.prepare('SELECT stage,status,started_at,completed_at FROM passkey_app_qa_events WHERE run_id=? ORDER BY started_at,stage').bind(revision).all()).results;
-  const eventsPassed=Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&(Array.isArray(status)?status.includes(e.status):e.status===status)))&&events.some(e=>/^burst-\d$/.test(e.stage)&&e.status===200);
+  const epochRows=recoveryResumeQA?(await env.DB.prepare('SELECT stage,epoch FROM passkey_qa_resume_epochs WHERE run_id=?').bind(revision).all()).results:[];
+  const recoveryEpochStable=!recoveryResumeQA||(epochRows.length===2&&epochRows[0].epoch===epochRows[1].epoch);
+  const eventsPassed=recoveryEpochStable&&Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&(Array.isArray(status)?status.includes(e.status):e.status===status)))&&(recoveryResumeQA||events.some(e=>/^burst-\d$/.test(e.stage)&&e.status===200));
   const unchanged=await snapshot(env,run.account_id)===run.before_hash;
   const account=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(run.account_id).first();
   const legacyUnchanged=await hash(JSON.stringify(account))===run.fixture_hash;
   const result={revision,passed:eventsPassed&&client.clientPassed===true&&unchanged&&legacyUnchanged,serverStages:events.length,expectedStages:Object.keys(plan).length,
     allServerStagesPassed:eventsPassed,clientSemanticChecksPassed:client.clientPassed===true,
+    ...(recoveryResumeQA?{recoveryEpochStable,responseCookieDeliberatelyDropped:true,originalEnrollmentSessionDeliberatelyExpired:true}:{}),
     existingQaAccountsSessionsAndWorkspacesUnchanged:unchanged,fixtureLegacyCredentialsAndRecoveryUnchanged:legacyUnchanged,
     stages:events.map(e=>({stage:e.stage,status:e.status,startedAt:e.started_at,completedAt:e.completed_at})),
-    concurrentHttp:{requests:8,accepted:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===200).length,limited:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===429).length},
+    concurrentHttp:{requests:recoveryResumeQA?0:8,accepted:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===200).length,limited:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===429).length},
     hostedCpuAccepted:false,realDeviceEnrollment:false,scope:'Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.'};
   await env.DB.batch([
     env.DB.prepare('UPDATE account_sessions SET revoked_at=? WHERE account_id=? AND revoked_at IS NULL').bind(Date.now(),run.account_id),
@@ -75,6 +78,7 @@ export default {
   try {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS passkey_app_qa_runs(id TEXT PRIMARY KEY,account_id TEXT NOT NULL,operator_code TEXT,operator_hash TEXT,browser_hash TEXT,expires_at INTEGER,started_at INTEGER,report TEXT,before_hash TEXT,fixture_hash TEXT)').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS passkey_app_qa_events(run_id TEXT NOT NULL,stage TEXT NOT NULL,status INTEGER,started_at INTEGER,completed_at INTEGER,ceremony_id TEXT,PRIMARY KEY(run_id,stage))').run();
+  if(recoveryResumeQA)await env.DB.prepare('CREATE TABLE IF NOT EXISTS passkey_qa_resume_epochs(run_id TEXT NOT NULL,stage TEXT NOT NULL,epoch INTEGER NOT NULL,PRIMARY KEY(run_id,stage))').run();
   if(await env.DB.prepare('SELECT id FROM passkey_app_qa_runs WHERE id=?').bind(revision).first())return;
   phase='passkey-schema';
   const tables=await env.DB.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN('passkey_accounts','passkey_credentials','passkey_challenges','passkey_sessions')").first();
@@ -105,11 +109,14 @@ export default {
    const stage=request.headers.get('x-psk-qa-stage'),expected=plan[stage];
    if(!expected||expected[0]!==path||request.method!==(expected[2]||'POST'))return json({error:'Not found'},404);
    if(!await env.DB.prepare('INSERT INTO passkey_app_qa_events(run_id,stage,started_at) VALUES (?,?,?) ON CONFLICT DO NOTHING RETURNING stage').bind(revision,stage,Date.now()).first())return json({error:'Stage already used'},409);
+   if(recoveryResumeQA&&stage==='resume')await env.DB.prepare("UPDATE account_sessions SET expires_at=0 WHERE account_id=? AND token_hash IN(SELECT token_hash FROM passkey_sessions WHERE account_id=? AND level='recover')").bind(run.account_id,run.account_id).run();
    const response=await preview.fetch(request,appEnv(env),ctx);
+   if(recoveryResumeQA&&['recover','resume'].includes(stage))await env.DB.prepare('INSERT INTO passkey_qa_resume_epochs(run_id,stage,epoch) SELECT ?,?,epoch FROM passkey_accounts WHERE account_id=?').bind(revision,stage,run.account_id).run();
    // Store only the public ceremony identifier for bounded cleanup of anonymous
    // login challenges. No response bodies, recovery codes or cookies in D1 logs.
    let ceremony=null;if(stage.includes('options'))try{ceremony=(await response.clone().json()).ceremony||null;}catch{}
    await env.DB.prepare('UPDATE passkey_app_qa_events SET status=?,completed_at=?,ceremony_id=? WHERE run_id=? AND stage=?').bind(response.status,Date.now(),ceremony,revision,stage).run();
+   if(recoveryResumeQA&&stage==='recover'){const headers=new Headers(response.headers);headers.delete('set-cookie');return new Response(response.body,{status:response.status,headers});}
    return response;
   }catch{return json({error:'Disposable app test unavailable'},503);}
  }

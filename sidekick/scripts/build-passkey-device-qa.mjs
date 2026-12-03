@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+const client=await build({entryPoints:['qa/passkey-device-client.js'],bundle:true,platform:'browser',format:'iife',target:'es2022',minify:true,write:false,legalComments:'eof'});
+const filename='qa/deploy/passkey-device-qa.mjs';
+await build({entryPoints:['qa/passkey-device-entry.js'],bundle:true,platform:'browser',format:'esm',target:'es2022',minify:true,external:['node:crypto'],define:{PHYSIOSIDEKICK_DEVICE_CLIENT:JSON.stringify(client.outputFiles[0].text)},outfile:filename,legalComments:'eof'});
+const artifact=await readFile(filename);if(gzipSync(artifact).length>=3*1024*1024)throw Error('Free Worker size gate');
+const manifest={file:'passkey-device-qa.mjs',bytes:artifact.length,gzipBytes:gzipSync(artifact).length,sha256:createHash('sha256').update(artifact).digest('hex'),targetWorker:'physiosidekick-signin-qa-8762a559982e',targetDatabase:'4ba4483b-fd98-4b1b-84d6-269021c1d895',newMigrations:false,cronAdded:false,scope:'Operator-code protected fictional fixture for manual real-device enrollment, login and reauthentication. No actual real-device acceptance until owner performs and confirms it.'};
+await writeFile('qa/deploy/passkey-device-manifest.json',JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest));

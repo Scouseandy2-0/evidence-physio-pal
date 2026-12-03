@@ -1,0 +1,16 @@
+{
+  "file": "passkey-resume-qa.mjs",
+  "bytes": 773144,
+  "gzipBytes": 216113,
+  "sha256": "972ed2e3a11303abc4fb5dbe1f53f9376253daf3a6402d848305b8ac9d4fb58e",
+  "scope": "Existing disposable QA Worker/database ONLY; full preview routes and synthetic browser authenticator; not production acceptance.",
+  "forbiddenMainDatabase": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "migrationsAdded": [
+    "0010",
+    "0011"
+  ],
+  "migration0009Required": false,
+  "cronAdded": false
+}
