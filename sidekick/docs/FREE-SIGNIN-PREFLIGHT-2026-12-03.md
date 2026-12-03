@@ -36,3 +36,7 @@ A passing cryptographic probe is not a completed login system. Integration still
 ## Cold parser optimisation candidate r2
 
 The candidate primes only synchronous CBOR and ASN.1 parser/schema paths at isolate startup using discarded syntax-only dummy bytes. It performs no crypto/I/O, grants no account session, and does not change origin/challenge/RP/UV/signature/counter checks or the standards library. This is an optimisation hypothesis, not evidence of a lower hosted CPU cost. The r1 over-budget samples remain recorded. The real app is unchanged.
+
+### Hosted r2 result
+
+The parser-primed probe passed the same 13 functional report checks; eight simultaneous assertions and the post-burst assertion all completed. Nine visible verification CPU samples were 1–7 ms. Registration's first request was 6 ms and authentication's first request 7 ms, matched by event/job timestamps. Two controller samples were 0/6 ms. No unobserved CPU values are inferred. See public-key-runtime-hosted-r2-2026-12-03.json. This is encouraging sampled performance, not full-app acceptance. A new-version repeat is being prepared to check first-request variability.
