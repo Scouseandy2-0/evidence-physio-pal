@@ -20,5 +20,5 @@ const artifact=await readFile('qa/deploy/passkey-app-qa.mjs');
 if(gzipSync(artifact).length>=3*1024*1024)throw Error('Free Worker size exceeded');
 const manifest={file:'passkey-app-qa.mjs',bytes:artifact.length,gzipBytes:gzipSync(artifact).length,sha256:createHash('sha256').update(artifact).digest('hex'),
   scope:'Existing disposable QA Worker/database ONLY; full preview routes and synthetic browser authenticator; not production acceptance.',forbiddenMainDatabase:'c8e0f027-6af8-420a-891d-5a6bd80b1fbd',
-  targetWorker:'physiosidekick-signin-qa-8762a559982e',targetDatabase:'4ba4483b-fd98-4b1b-84d6-269021c1d895',migrationsAdded:['0010'],migration0009Required:false,cronAdded:false};
+  targetWorker:'physiosidekick-signin-qa-8762a559982e',targetDatabase:'4ba4483b-fd98-4b1b-84d6-269021c1d895',migrationsAdded:['0010','0011'],migration0009Required:false,cronAdded:false};
 await writeFile('qa/deploy/passkey-app-manifest.json',JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest));

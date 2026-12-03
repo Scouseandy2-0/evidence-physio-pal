@@ -12,9 +12,12 @@ CPU-failing password KDF candidate. Do not run the default preview deploy script
   fails closed. The main configuration contains no passkey flag.
 - The outer protected preview gate remains required. Passkey routes execute
   inside that gate, with no client-supplied account identity.
-- An existing account needs its active legacy session and a fresh correct
-  password to obtain a five-minute **enrollment-only** session. No scrypt upgrade
-  is performed. That session cannot read a workspace or account export.
+- An existing account needs its active legacy session and its separately saved
+  256-bit **emergency recovery code** to obtain a five-minute **enrollment-only**
+  session. No password KDF runs on this route. That session cannot read a
+  workspace or account export. The old emergency code is verified without
+  consuming or changing it. A member without an existing offline recovery code
+  cannot bootstrap this way; do not silently substitute email or password proof.
 - Registration requires a current enrollment/recovery session or passkey
   reauthentication within five minutes. It does not prove a subsequent login.
 - A first passkey assertion issues an opaque, rotated account session. Only then
@@ -35,6 +38,13 @@ CPU-failing password KDF candidate. Do not run the default preview deploy script
   transaction. Recovery never directly grants workspace access. Replacement
   enrollment and passkey sign-in are required. Issue a fresh offline code after
   successful recovery.
+- Recovery also requires a random request identifier retained by the original
+  browser (only that identifier, never the secret, is kept in session storage).
+  An identical recovery can resume the same restricted session for up to 24 hours
+  after a lost response or timed-out device prompt. It cannot repeat destructive
+  recovery, switch the request ID, read workspace data, revive a revoked grant or
+  resume after a successful replacement passkey login. Each enrollment session
+  lasts five minutes. Resume proof/session hashes are stored; raw secrets are not.
 
 ## Verification and races
 
@@ -65,7 +75,8 @@ and non-cacheable; browser code is self-hosted under the existing CSP.
 
 ## Migration and rollback
 
-Migration `0010_passkey_candidate.sql` is additive and **independent of 0009**.
+Migrations `0010_passkey_candidate.sql` and `0011_passkey_recovery_resume.sql`
+are additive and **independent of 0009**.
 Do not apply the migrations directory wholesale. Do not apply it to the main
 database. Existing account/workspace/session fields are not rewritten by the
 migration. Existing mode stays legacy until explicit activation. The schema
@@ -79,16 +90,30 @@ candidate/rollback package rehearsal. No production readiness is claimed yet.
 
 ## Checkpoint validation
 
-Thirteen local passkey application test groups passed with the real preview entry,
+Hosted r1 is **not accepted**: 27 stages ran before six options requests were
+throttled by the existing provider binding. Seventeen visible stage CPU samples
+included 37 ms for the initial legacy-password bootstrap, over the 10 ms Free
+budget. First registration/login were 8/9 ms, but that does not excuse bootstrap
+or establish complete acceptance. See passkey-app-hosted-r1-2026-12-03.json.
+Operator codes and unexpired challenges were verified cleared, logs paused, no
+cron added. Main preview untouched. R2 replaces password proof with the already
+saved offline emergency code plus an active session; it keeps stored credentials
+and codes intact. Its bounded driver respects actual rate-limit windows and
+records expected 429 responses to the eight-request assertion burst. The local
+fixture accelerates waits with an explicitly higher test-only limiter; it does
+not reproduce the hosted five/minute capacity policy.
+
+Fifteen local passkey application test groups passed with the real preview entry,
 real maintained verifier, synthetic software authenticator, SQLite transactions
-and migrations 0000–0008 plus 0010 (0009 excluded). They cover preservation,
+and migrations 0000–0008 plus 0010/0011 (0009 excluded). They cover preservation,
 activation prerequisites, replay/browser/purpose/expiry binding, race consumption,
 cryptographic negatives, recovery, reauthentication/session rotation, removal,
 counters/eight concurrent synced assertions, invite onboarding, gate/limiter/body
 and configuration failure. The existing 69 authentication/preview/KDF tests also
 passed. Additional tests verify an additive migration over pre-existing records,
 transaction rollback under injected recovery failure, positive-counter races and
-disabled-account authority. The exact QA transport/client also passed **45/45
+disabled-account authority, enrollment proof and response-loss/expired-session
+recovery resumption. The exact QA transport/client also passed **45/45
 HTTP stages in local workerd/D1**, including 8/8 simultaneous assertions,
 post-burst recovery, unchanged legacy/other-account records, once-only setup and
 operator-code/session cleanup. See passkey-app-local-2026-12-03.json. These are

@@ -3,7 +3,7 @@ import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistra
 import {isoBase64URL} from '@simplewebauthn/server/helpers';
 import {sameOrigin} from './request-origin.js';
 import {passkeyCandidate,invalidPasskeyConfig} from './passkey-policy.js';
-import {readCookie,verifyPassword,normalizeEmail,cleanDisplayName} from './accounts.js';
+import {readCookie,normalizeEmail,cleanDisplayName} from './accounts.js';
 import {passkeyPage} from './passkey-page.js';
 
 const prefix='/api/account/passkeys', browserCookie='__Host-psk_ceremony';
@@ -56,7 +56,7 @@ async function limit(request,env,scope){
 async function context(request,env,now=Date.now()){
   const raw=readCookie(request);if(!raw)return null;
   const hash=await digest(raw);
-  return env.DB.prepare(`SELECT s.token_hash,s.account_id,s.expires_at,a.email,a.display_name,a.password_hash,a.password_salt,a.password_iterations,
+  return env.DB.prepare(`SELECT s.token_hash,s.account_id,s.expires_at,a.email,a.display_name,a.password_hash,a.recovery_code_hash,
     p.mode,p.epoch,p.user_handle,p.recovery_hash,p.recovery_issued_at,k.level,k.authenticated_at,k.credential_id
     FROM account_sessions s JOIN accounts a ON a.id=s.account_id LEFT JOIN passkey_accounts p ON p.account_id=a.id
     LEFT JOIN passkey_sessions k ON k.token_hash=s.token_hash
@@ -178,6 +178,7 @@ async function authFinish(request,env,input){
     env.DB.prepare('INSERT INTO passkey_sessions(token_hash,account_id,epoch,level,authenticated_at,credential_id) SELECT token_hash,account_id,?,\'passkey\',?,? FROM account_sessions WHERE token_hash=?').bind(credential.epoch,now,credential.id,hash),
     env.DB.prepare('UPDATE passkey_credentials SET counter=?,backed_up=?,last_used_at=? WHERE id=? AND EXISTS(SELECT 1 FROM passkey_sessions WHERE token_hash=?)').bind(result.authenticationInfo.newCounter,result.authenticationInfo.credentialBackedUp?1:0,now,credential.id,hash),
     env.DB.prepare('UPDATE account_sessions SET revoked_at=? WHERE token_hash=? AND EXISTS(SELECT 1 FROM passkey_sessions WHERE token_hash=?)').bind(now,readCookie(request)?await digest(readCookie(request)):'',hash)
+    ,env.DB.prepare('UPDATE passkey_accounts SET recovery_resume_hash=NULL,recovery_resume_until=NULL WHERE account_id=? AND EXISTS(SELECT 1 FROM passkey_sessions WHERE token_hash=?)').bind(credential.account_id,hash)
   ]);
   requireThat(await env.DB.prepare('SELECT token_hash FROM passkey_sessions WHERE token_hash=?').bind(hash).first(),409);
   return json({signedIn:true},200,{'set-cookie':cookie('__Host-psk_account',raw,sessionTTL/1000)});
@@ -185,13 +186,16 @@ async function authFinish(request,env,input){
 
 async function bootstrap(request,env,input){
   const ctx=await context(request,env);requireThat(ctx&&(!ctx.mode||ctx.mode==='legacy')&&!ctx.level,403);
-  // Existing session + fresh legacy password, without the unaccepted KDF
-  // upgrade. Produces only a five-minute enrollment session, never app access.
-  requireThat(ctx.password_iterations>=100000&&ctx.password_iterations<=1000000,403);
-  requireThat(await verifyPassword(input.password,ctx),403);
+  // Existing session + separately saved 256-bit emergency recovery secret.
+  // Legacy password verification exceeded Free CPU even without rehashing.
+  // Preserve that credential/code in storage until a real passkey is verified;
+  // this proof grants five-minute enrollment authority, never workspace access.
+  requireThat(/^[\w-]{43}$/.test(input.emergencyCode||''),403);
+  const recoveryHash=await digest(input.emergencyCode);
+  requireThat(ctx.recovery_code_hash===recoveryHash,403);
   const st=await state(env,ctx.account_id);
   const s=await newSession(request,env,{accountId:ctx.account_id,epoch:st.epoch,level:'enroll',oldHash:ctx.token_hash,
-    condition:"p.mode='legacy' AND a.password_hash=? AND EXISTS(SELECT 1 FROM account_sessions WHERE token_hash=? AND revoked_at IS NULL AND expires_at>?)",args:[ctx.password_hash,ctx.token_hash,Date.now()]});
+    condition:"p.mode='legacy' AND a.password_hash=? AND a.recovery_code_hash=? AND EXISTS(SELECT 1 FROM account_sessions WHERE token_hash=? AND revoked_at IS NULL AND expires_at>?)",args:[ctx.password_hash,recoveryHash,ctx.token_hash,Date.now()]});
   return json({enrollmentOnly:true},200,{'set-cookie':cookie('__Host-psk_account',s.raw,ttl/1000)});
 }
 
@@ -232,14 +236,23 @@ async function manage(request,env,input,action){
 }
 
 async function recover(request,env,input){
-  const email=normalizeEmail(input.email);requireThat(email&&/^[\w-]{43}$/.test(input.code||''));
+  const email=normalizeEmail(input.email);requireThat(email&&/^[\w-]{43}$/.test(input.code||'')&&/^[\w-]{36,64}$/.test(input.requestId||''));
   // Offline 256-bit secret, never an email code. Consume, remove old keys,
   // revoke sessions and create restricted enrollment authority atomically.
-  const operation=token(),raw=token(),hash=await digest(raw),now=Date.now();
+  // Idempotent response-loss recovery: the browser retains only a random
+  // operation ID. The same offline secret + operation can retrieve the SAME
+  // restricted session without revoking/re-enrolling twice. Proof can resume
+  // its five-minute enrollment session for up to 24 hours, so a lost response
+  // or timed-out device prompt does not consume the only recovery path.
+  // A different operation, revoked grant or completed login cannot resume it.
+  requireThat(typeof env.PREVIEW_SESSION_SECRET==='string'&&env.PREVIEW_SESSION_SECRET.length>=32,503);
+  const hmac=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.PREVIEW_SESSION_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const raw=b64(await crypto.subtle.sign('HMAC',hmac,new TextEncoder().encode('psk-recovery-session:v1:'+input.code+':'+input.requestId)));
+  const operation=token(),hash=await digest(raw),resumeHash=await digest('psk-recovery-resume:v1:'+input.code+':'+input.requestId),now=Date.now();
   await env.DB.batch([
-   env.DB.prepare(`UPDATE passkey_accounts SET recovery_hash=NULL,recovery_issued_at=NULL,epoch=epoch+1,recovery_operation=?
+   env.DB.prepare(`UPDATE passkey_accounts SET recovery_hash=NULL,recovery_issued_at=NULL,epoch=epoch+1,recovery_operation=?,recovery_resume_hash=?,recovery_resume_until=?
     WHERE recovery_hash=? AND mode='passkey' AND account_id IN(SELECT id FROM accounts WHERE email=? AND disabled_at IS NULL)
-    `).bind(operation,await digest(input.code),email),
+    `).bind(operation,resumeHash,now+86400000,await digest(input.code),email),
    env.DB.prepare('DELETE FROM passkey_credentials WHERE account_id IN(SELECT account_id FROM passkey_accounts WHERE recovery_operation=?)').bind(operation),
    env.DB.prepare('DELETE FROM passkey_challenges WHERE account_id IN(SELECT account_id FROM passkey_accounts WHERE recovery_operation=?)').bind(operation),
    env.DB.prepare('UPDATE account_sessions SET revoked_at=? WHERE account_id IN(SELECT account_id FROM passkey_accounts WHERE recovery_operation=?) AND revoked_at IS NULL').bind(now,operation),
@@ -247,9 +260,14 @@ async function recover(request,env,input){
      SELECT ?,account_id,?,?,?,? FROM passkey_accounts WHERE recovery_operation=?`).bind(hash,now,now+ttl,now,(request.headers.get('user-agent')||'').slice(0,300),operation),
    env.DB.prepare(`INSERT INTO passkey_sessions(token_hash,account_id,epoch,level,authenticated_at)
      SELECT ?,account_id,epoch,'recover',? FROM passkey_accounts WHERE recovery_operation=?`).bind(hash,now,operation),
-   env.DB.prepare('UPDATE passkey_accounts SET recovery_operation=NULL WHERE recovery_operation=?').bind(operation)
+   env.DB.prepare('UPDATE passkey_accounts SET recovery_operation=NULL WHERE recovery_operation=?').bind(operation),
+   env.DB.prepare(`UPDATE account_sessions SET expires_at=? WHERE token_hash=? AND revoked_at IS NULL
+     AND EXISTS(SELECT 1 FROM passkey_sessions k JOIN passkey_accounts p ON p.account_id=k.account_id JOIN accounts a ON a.id=p.account_id
+       WHERE k.token_hash=? AND k.level='recover' AND k.epoch=p.epoch AND p.recovery_resume_hash=? AND p.recovery_resume_until>? AND a.email=? AND a.disabled_at IS NULL)`).bind(now+ttl,hash,hash,resumeHash,now,email)
   ]);
-  requireThat(await env.DB.prepare('SELECT token_hash FROM passkey_sessions WHERE token_hash=?').bind(hash).first(),403);
+  requireThat(await env.DB.prepare(`SELECT s.token_hash FROM account_sessions s JOIN passkey_sessions k ON k.token_hash=s.token_hash JOIN passkey_accounts p ON p.account_id=s.account_id
+    JOIN accounts a ON a.id=p.account_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND k.level='recover' AND k.epoch=p.epoch
+    AND p.recovery_resume_hash=? AND p.recovery_resume_until>? AND a.email=? AND a.disabled_at IS NULL`).bind(hash,now,resumeHash,now,email).first(),403);
   return json({enrollmentOnly:true,recoveryConsumed:true},200,{'set-cookie':cookie('__Host-psk_account',raw,ttl/1000)});
 }
 

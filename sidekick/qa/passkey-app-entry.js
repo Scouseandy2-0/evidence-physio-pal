@@ -2,8 +2,9 @@
 import preview from '../preview/entry.js';
 import {createSession} from '../preview/auth.js';
 import {readCookie,hashPassword} from '../worker/accounts.js';
-import {plan,revision,origin,fixturePassword} from './passkey-app-plan.js';
+import {plan,revision,origin,fixturePassword,fixtureEmergencyCode} from './passkey-app-plan.js';
 import migration from '../drizzle/0010_passkey_candidate.sql';
+import recoveryMigration from '../drizzle/0011_passkey_recovery_resume.sql';
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async s=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
@@ -50,7 +51,7 @@ async function report(request,env,run){
   const text=await request.text();if(text.length>16384)return json({error:'Report too large'},413);
   let client;try{client=JSON.parse(text);}catch{return json({error:'Invalid report'},400);}
   const events=(await env.DB.prepare('SELECT stage,status,started_at,completed_at FROM passkey_app_qa_events WHERE run_id=? ORDER BY started_at,stage').bind(revision).all()).results;
-  const eventsPassed=Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&e.status===status));
+  const eventsPassed=Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&(Array.isArray(status)?status.includes(e.status):e.status===status)))&&events.some(e=>/^burst-\d$/.test(e.stage)&&e.status===200);
   const unchanged=await snapshot(env,run.account_id)===run.before_hash;
   const account=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(run.account_id).first();
   const legacyUnchanged=await hash(JSON.stringify(account))===run.fixture_hash;
@@ -79,11 +80,14 @@ export default {
   const tables=await env.DB.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN('passkey_accounts','passkey_credentials','passkey_challenges','passkey_sessions')").first();
   if(tables.n===0)await env.DB.batch(migration.replace(/^--.*$/gm,'').trim().split(/\n(?=CREATE )/).map(sql=>env.DB.prepare(sql)));
   else if(tables.n!==4)throw Error('Partial passkey schema refused');
+  const columns=(await env.DB.prepare('PRAGMA table_info(passkey_accounts)').all()).results;
+  if(!columns.some(c=>c.name==='recovery_resume_hash'))await env.DB.batch(recoveryMigration.replace(/^--.*$/gm,'').trim().match(/ALTER TABLE[^;]+;|DROP TRIGGER[^;]+;|CREATE TRIGGER[\s\S]*?END;/g).map(sql=>env.DB.prepare(sql)));
+  else if(!columns.some(c=>c.name==='recovery_resume_until'))throw Error('Partial recovery schema refused');
   phase='fixture-preparation';
   const id='passkey-app-'+crypto.randomUUID(),before=await snapshot(env,id),now=Date.now(),password=await hashPassword(fixturePassword,100000),code=token();
   phase='fixture-account';
   await env.DB.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(id,id+'@example.invalid','Fictional passkey app QA','member',password.hash,password.salt,password.iterations,now,now,token(),token(),now+600000).run();
+    .bind(id,id+'@example.invalid','Fictional passkey app QA','member',password.hash,password.salt,password.iterations,now,now,await hash(fixtureEmergencyCode),token(),now+600000).run();
   const fixture=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(id).first();
   phase='fixture-ticket';
   await env.DB.prepare('INSERT INTO passkey_app_qa_runs(id,account_id,operator_code,operator_hash,expires_at,before_hash,fixture_hash) VALUES (?,?,?,?,?,?,?)').bind(revision,id,code,await hash(code),now+30*60000,before,await hash(JSON.stringify(fixture))).run();

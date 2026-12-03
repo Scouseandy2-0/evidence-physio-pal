@@ -1,6 +1,7 @@
-export const revision='passkey-app-http-r1';
+export const revision='passkey-app-http-r2';
 export const origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev';
 export const fixturePassword='Fictional-passkey-application-only-20261203';
+export const fixtureEmergencyCode='Q'.repeat(43);
 export const plan={
  'initial-account':['/api/account',200,'GET'],
  'bootstrap':['/api/account/passkeys/bootstrap',200],
@@ -22,7 +23,7 @@ export const plan={
  'reauth-options':['/api/account/passkeys/auth/options',200],
  'reauth-finish':['/api/account/passkeys/auth/finish',200],
  ...Object.fromEntries(Array.from({length:8},(_,i)=>['burst-options-'+i,['/api/account/passkeys/auth/options',200]])),
- ...Object.fromEntries(Array.from({length:8},(_,i)=>['burst-'+i,['/api/account/passkeys/auth/finish',200]])),
+ ...Object.fromEntries(Array.from({length:8},(_,i)=>['burst-'+i,['/api/account/passkeys/auth/finish',[200,429]]])),
  'after-options':['/api/account/passkeys/auth/options',200],
  'after-finish':['/api/account/passkeys/auth/finish',200],
  'recover':['/api/account/passkeys/recover',200],

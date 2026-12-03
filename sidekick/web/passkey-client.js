@@ -26,14 +26,14 @@ async function run(action){
 }
 document.querySelector('#signin').addEventListener('click',()=>run(async()=>{
   const options=await api('auth/options',{}),response=await startAuthentication({optionsJSON:options.options});
-  await api('auth/finish',{ceremony:options.ceremony,response});status.textContent='Passkey sign-in verified. You can open your workspace.';await list();
+  await api('auth/finish',{ceremony:options.ceremony,response});try{sessionStorage.removeItem('psk-recovery-request');}catch{}status.textContent='Passkey sign-in verified. You can open your workspace.';await list();
 }));
 document.querySelector('#reauth').addEventListener('click',()=>run(async()=>{
   const options=await api('auth/options',{purpose:'reauth'}),response=await startAuthentication({optionsJSON:options.options});
   await api('auth/finish',{purpose:'reauth',ceremony:options.ceremony,response});status.textContent='Identity verified for five minutes.';await list();
 }));
 document.querySelector('#bootstrap').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
-  const password=form.elements.password.value;form.elements.password.value='';await api('bootstrap',{password});status.textContent='Ready to add your first passkey. This enrollment session lasts five minutes.';
+  const emergencyCode=form.elements.emergencyCode.value.trim();form.elements.emergencyCode.value='';await api('bootstrap',{emergencyCode});status.textContent='Ready to add your first passkey. This enrollment session lasts five minutes.';
 });});
 document.querySelector('#enroll').addEventListener('click',()=>run(async()=>{
   const options=await api('register/options',{}),response=await startRegistration({optionsJSON:options.options});
@@ -47,9 +47,11 @@ document.querySelector('#activate').addEventListener('click',()=>run(async()=>{
   if(!document.querySelector('#saved').checked)throw Error('Save the recovery code and tick the acknowledgement first.');
   await api('activate',{recoveryAcknowledged:true});recovery.value='';status.textContent='Passkey-only access enabled. Sign in again with your passkey.';
 }));
+let recoveryRequestId;
 document.querySelector('#recover').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
-  const data={email:form.elements.email.value,code:form.elements.code.value.trim()};form.elements.code.value='';
-  await api('recover',data);status.textContent='Recovery code consumed and previous passkeys revoked. Add a new passkey now; this enrollment session lasts five minutes.';
+  if(!recoveryRequestId){try{recoveryRequestId=sessionStorage.getItem('psk-recovery-request');}catch{}recoveryRequestId||=crypto.randomUUID();try{sessionStorage.setItem('psk-recovery-request',recoveryRequestId);}catch{}}
+  const data={email:form.elements.email.value,code:form.elements.code.value.trim(),requestId:recoveryRequestId};
+  await api('recover',data);form.elements.code.value='';status.textContent='Recovery code consumed and previous passkeys revoked. Add a new passkey now; this enrollment session lasts five minutes. Keep this page open until sign-in succeeds.';
 });});
 document.querySelector('#invite').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
   const data=Object.fromEntries(new FormData(form));form.elements.code.value='';

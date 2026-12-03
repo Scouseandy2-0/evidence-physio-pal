@@ -9,6 +9,7 @@ import {readFileSync} from 'node:fs';
 
 const origin='https://passkey-app-fixture.invalid',rpID=new URL(origin).hostname;
 const password='Fictional-account-password-Only-12345';
+const emergencyCode='E'.repeat(43);
 const digest=async s=>Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))).toString('base64url');
 async function setup(){
   const DB=database(),env={DB,ACCOUNT_MODE:'multi',PASSKEY_INTEGRATION:'disposable-v1',PHYSIOSIDEKICK_QA_ONLY:'disposable-signin-v1',
@@ -25,12 +26,12 @@ async function setup(){
   };
   const hash=await hashPassword(password,100000),now=Date.now();
   await DB.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind('owner','owner@example.invalid','Fictional owner','owner',hash.hash,hash.salt,hash.iterations,now,now,'existing-recovery-hash','existing-email-hash',now+600000).run();
+    .bind('owner','owner@example.invalid','Fictional owner','owner',hash.hash,hash.salt,hash.iterations,now,now,await digest(emergencyCode),'existing-email-hash',now+600000).run();
   const raw=crypto.randomUUID();await DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind(await digest(raw),'owner',now,now+86400000,now).run();
   jar.set('__Host-psk_account',raw);return {env,DB,client,owner:client(),jar};
 }
 async function enroll(s){
-  const boot=await s.owner.call('bootstrap',{password});assert.equal(boot.status,200,JSON.stringify(boot.data));
+  const boot=await s.owner.call('bootstrap',{emergencyCode});assert.equal(boot.status,200,JSON.stringify(boot.data));
   assert.equal((await s.owner.call('/api/account')).data.account,null,'Enrollment session cannot access account');
   const opts=await s.owner.call('register/options',{});assert.equal(opts.status,200,JSON.stringify(opts.data));
   const device=await authenticator({origin,rpID,handle:opts.data.options.user.id});
@@ -104,7 +105,7 @@ test('recovery consumes once, revokes old keys/sessions and grants enrollment on
   assert.equal((await s.owner.call('activate',{recoveryAcknowledged:true})).status,200);
   assert.equal((await signin(s.owner,device)).status,200);
   const previous=new Map(s.owner.cookies),recovery=s.client(),duplicate=s.client();
-  const race=await Promise.all([recovery.call('recover',{email:'owner@example.invalid',code}),duplicate.call('recover',{email:'owner@example.invalid',code})]);
+  const race=await Promise.all([recovery.call('recover',{email:'owner@example.invalid',code,requestId:crypto.randomUUID()}),duplicate.call('recover',{email:'owner@example.invalid',code,requestId:crypto.randomUUID()})]);
   assert.deepEqual(race.map(x=>x.status).sort(),[200,403]);
   const winner=race[0].status===200?recovery:duplicate;
   assert.equal((await s.client(previous).call('/api/account')).data.account,null);
@@ -185,7 +186,7 @@ test('additive migration preserves existing account/recovery/session/workspace b
   await DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind('session','owner',now,now+600000,now).run();
   DB.sql.exec("INSERT INTO workspaces VALUES ('owner','{\"fictional\":true}',39,'unchanged')");
   const tables=['accounts','account_sessions','workspaces'],snapshot=()=>tables.map(t=>DB.sql.prepare('SELECT * FROM '+t).all());const before=snapshot();
-  DB.sql.exec(readFileSync('drizzle/0010_passkey_candidate.sql','utf8'));assert.deepEqual(snapshot(),before);
+  DB.sql.exec(readFileSync('drizzle/0010_passkey_candidate.sql','utf8'));DB.sql.exec(readFileSync('drizzle/0011_passkey_recovery_resume.sql','utf8'));assert.deepEqual(snapshot(),before);
   assert.equal(DB.sql.prepare('PRAGMA table_info(accounts)').all().some(c=>c.name==='password_rehash_only'),false);
   assert.equal(DB.sql.prepare('SELECT count(*) n FROM passkey_accounts').get().n,0);
 });
@@ -195,12 +196,12 @@ test('recovery failure rolls back code consumption, key revocation and epoch tog
   const code=(await s.owner.call('recovery-code',{})).data.recoveryCode;await s.owner.call('activate',{recoveryAcknowledged:true});await signin(s.owner,device);
   const before=await s.DB.prepare('SELECT * FROM passkey_accounts').first(),batch=s.DB.batch;
   s.DB.batch=async statements=>batch([...statements.slice(0,1),s.DB.prepare('SELECT * FROM deliberate_missing_table'),...statements.slice(1)]);
-  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code})).status,503);
+  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code,requestId:crypto.randomUUID()})).status,503);
   s.DB.batch=batch;
   assert.deepEqual(await s.DB.prepare('SELECT * FROM passkey_accounts').first(),before);
   assert.equal((await s.owner.call('/api/account')).data.account.id,'owner');
   assert.equal((await signin(s.owner,device)).status,200);
-  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code})).status,200);
+  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code,requestId:crypto.randomUUID()})).status,200);
 });
 
 test('independent positive-counter challenges cannot both create a session at the same count',async()=>{
@@ -223,4 +224,31 @@ test('disabled account invalidates outstanding enrollment and assertion authorit
   assert.equal((await s.owner.call('/api/account')).data.account,null);
   assert.equal((await s.owner.call('auth/finish',{ceremony:options.data.ceremony,response:await device.assertion(options.data.options.challenge)})).status,401);
   assert.equal((await s.owner.call('register/options',{})).status,401);
+});
+
+test('bootstrap requires existing session plus the offline emergency code, never password or email proof',async()=>{
+  const s=await setup();
+  assert.equal((await s.owner.call('bootstrap',{password})).status,403);
+  assert.equal((await s.owner.call('bootstrap',{emergencyCode:'wrong'})).status,403);
+  assert.equal((await s.client(new Map([['__Host-psk_preview',s.jar.get('__Host-psk_preview')]])).call('bootstrap',{emergencyCode})).status,403);
+  assert.equal((await s.owner.call('bootstrap',{emergencyCode})).status,200);
+  assert.equal((await s.DB.prepare('SELECT recovery_code_hash FROM accounts WHERE id=?').bind('owner').first()).recovery_code_hash,await digest(emergencyCode));
+});
+
+test('recovery response loss and expired enrollment can resume only the same operation, then stop at successful login',async()=>{
+  const s=await setup(),device=await enroll(s);await signin(s.owner,device);
+  const code=(await s.owner.call('recovery-code',{})).data.recoveryCode;await s.owner.call('activate',{recoveryAcknowledged:true});
+  const input={email:'owner@example.invalid',code,requestId:crypto.randomUUID()},first=s.client();
+  assert.equal((await first.call('recover',input)).status,200);
+  const epoch=(await s.DB.prepare('SELECT epoch FROM passkey_accounts').first()).epoch,raw=first.cookies.get('__Host-psk_account');
+  await s.DB.prepare('UPDATE account_sessions SET expires_at=0 WHERE token_hash=?').bind(await digest(raw)).run();
+  const retry=s.client();assert.equal((await retry.call('recover',input)).status,200,'Lost response/expired prompt can resume with same proof');
+  assert.equal(retry.cookies.get('__Host-psk_account'),raw,'Same session, no repeated destructive recovery');
+  assert.equal((await s.DB.prepare('SELECT epoch FROM passkey_accounts').first()).epoch,epoch);
+  assert.equal((await s.client().call('recover',{...input,requestId:crypto.randomUUID()})).status,403);
+  const options=await retry.call('register/options',{}),replacement=await authenticator({origin,rpID,handle:options.data.options.user.id});
+  assert.equal((await retry.call('register/finish',{ceremony:options.data.ceremony,response:await replacement.registration(options.data.options.challenge)})).status,201);
+  assert.equal((await signin(retry,replacement)).status,200);
+  assert.equal((await s.client().call('recover',input)).status,403,'Successful replacement login ends resume authority');
+  assert.equal((await s.DB.prepare('SELECT recovery_resume_hash FROM passkey_accounts').first()).recovery_resume_hash,null);
 });

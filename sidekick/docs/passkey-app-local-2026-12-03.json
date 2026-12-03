@@ -1,5 +1,5 @@
 {
-  "revision": "passkey-app-http-r1",
+  "revision": "passkey-app-http-r2",
   "passed": true,
   "serverStages": 45,
   "expectedStages": 45,
@@ -11,272 +11,272 @@
     {
       "stage": "initial-account",
       "status": 200,
-      "startedAt": 1796331058814,
-      "completedAt": 1796331058830
+      "startedAt": 1796332067268,
+      "completedAt": 1796332067272
     },
     {
       "stage": "bootstrap",
       "status": 200,
-      "startedAt": 1796331058837,
-      "completedAt": 1796331058858
+      "startedAt": 1796332067278,
+      "completedAt": 1796332067286
     },
     {
       "stage": "restricted-account",
       "status": 200,
-      "startedAt": 1796331058862,
-      "completedAt": 1796331058864
+      "startedAt": 1796332067291,
+      "completedAt": 1796332067293
     },
     {
       "stage": "register-options",
       "status": 200,
-      "startedAt": 1796331058868,
-      "completedAt": 1796331058876
+      "startedAt": 1796332067298,
+      "completedAt": 1796332067305
     },
     {
       "stage": "register-finish",
       "status": 201,
-      "startedAt": 1796331058886,
-      "completedAt": 1796331058892
+      "startedAt": 1796332067317,
+      "completedAt": 1796332067323
     },
     {
       "stage": "login-options",
       "status": 200,
-      "startedAt": 1796331058898,
-      "completedAt": 1796331058900
+      "startedAt": 1796332067328,
+      "completedAt": 1796332067331
     },
     {
       "stage": "login-finish",
       "status": 200,
-      "startedAt": 1796331058906,
-      "completedAt": 1796331058915
+      "startedAt": 1796332067339,
+      "completedAt": 1796332067346
     },
     {
       "stage": "replay",
       "status": 400,
-      "startedAt": 1796331058920,
-      "completedAt": 1796331058923
+      "startedAt": 1796332067352,
+      "completedAt": 1796332067355
     },
     {
       "stage": "account",
       "status": 200,
-      "startedAt": 1796331058926,
-      "completedAt": 1796331058928
+      "startedAt": 1796332067359,
+      "completedAt": 1796332067362
     },
     {
       "stage": "last-remove",
       "status": 409,
-      "startedAt": 1796331058934,
-      "completedAt": 1796331058938
+      "startedAt": 1796332067368,
+      "completedAt": 1796332067372
     },
     {
       "stage": "recovery-code",
       "status": 200,
-      "startedAt": 1796331058942,
-      "completedAt": 1796331058946
+      "startedAt": 1796332067377,
+      "completedAt": 1796332067380
     },
     {
       "stage": "activate",
       "status": 200,
-      "startedAt": 1796331058951,
-      "completedAt": 1796331058956
+      "startedAt": 1796332067385,
+      "completedAt": 1796332067388
     },
     {
       "stage": "activation-invalidates",
       "status": 200,
-      "startedAt": 1796331058962,
-      "completedAt": 1796331058963
+      "startedAt": 1796332067392,
+      "completedAt": 1796332067393
     },
     {
       "stage": "login2-options",
       "status": 200,
-      "startedAt": 1796331058969,
-      "completedAt": 1796331058974
+      "startedAt": 1796332067399,
+      "completedAt": 1796332067403
     },
     {
       "stage": "login2-finish",
       "status": 200,
-      "startedAt": 1796331058984,
-      "completedAt": 1796331058991
+      "startedAt": 1796332067409,
+      "completedAt": 1796332067417
     },
     {
       "stage": "wrong-options",
       "status": 200,
-      "startedAt": 1796331058995,
-      "completedAt": 1796331058998
+      "startedAt": 1796332067421,
+      "completedAt": 1796332067424
     },
     {
       "stage": "wrong-finish",
       "status": 401,
-      "startedAt": 1796331059004,
-      "completedAt": 1796331059007
+      "startedAt": 1796332067430,
+      "completedAt": 1796332067434
     },
     {
       "stage": "reauth-options",
       "status": 200,
-      "startedAt": 1796331059012,
-      "completedAt": 1796331059020
+      "startedAt": 1796332067444,
+      "completedAt": 1796332067448
     },
     {
       "stage": "reauth-finish",
       "status": 200,
-      "startedAt": 1796331059025,
-      "completedAt": 1796331059030
+      "startedAt": 1796332067453,
+      "completedAt": 1796332067460
     },
     {
       "stage": "burst-options-0",
       "status": 200,
-      "startedAt": 1796331059045,
-      "completedAt": 1796331059048
+      "startedAt": 1796332067467,
+      "completedAt": 1796332067469
     },
     {
       "stage": "burst-options-1",
       "status": 200,
-      "startedAt": 1796331059053,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067475,
+      "completedAt": 1796332067478
     },
     {
       "stage": "burst-options-2",
       "status": 200,
-      "startedAt": 1796331059053,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067484,
+      "completedAt": 1796332067487
     },
     {
       "stage": "burst-options-3",
       "status": 200,
-      "startedAt": 1796331059053,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067493,
+      "completedAt": 1796332067496
     },
     {
       "stage": "burst-options-4",
       "status": 200,
-      "startedAt": 1796331059053,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067504,
+      "completedAt": 1796332067506
     },
     {
       "stage": "burst-options-5",
       "status": 200,
-      "startedAt": 1796331059053,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067512,
+      "completedAt": 1796332067515
     },
     {
       "stage": "burst-options-6",
       "status": 200,
-      "startedAt": 1796331059054,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067520,
+      "completedAt": 1796332067523
     },
     {
       "stage": "burst-options-7",
       "status": 200,
-      "startedAt": 1796331059054,
-      "completedAt": 1796331059065
+      "startedAt": 1796332067528,
+      "completedAt": 1796332067531
     },
     {
       "stage": "burst-0",
       "status": 200,
-      "startedAt": 1796331059091,
-      "completedAt": 1796331059101
+      "startedAt": 1796332067548,
+      "completedAt": 1796332067553
     },
     {
       "stage": "burst-1",
       "status": 200,
-      "startedAt": 1796331059092,
-      "completedAt": 1796331059101
+      "startedAt": 1796332067558,
+      "completedAt": 1796332067583
     },
     {
       "stage": "burst-2",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059128
+      "startedAt": 1796332067558,
+      "completedAt": 1796332067583
     },
     {
       "stage": "burst-3",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059128
+      "startedAt": 1796332067559,
+      "completedAt": 1796332067584
     },
     {
       "stage": "burst-4",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059128
+      "startedAt": 1796332067559,
+      "completedAt": 1796332067584
     },
     {
       "stage": "burst-5",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059128
+      "startedAt": 1796332067559,
+      "completedAt": 1796332067584
     },
     {
       "stage": "burst-6",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059129
+      "startedAt": 1796332067559,
+      "completedAt": 1796332067584
     },
     {
       "stage": "burst-7",
       "status": 200,
-      "startedAt": 1796331059106,
-      "completedAt": 1796331059129
+      "startedAt": 1796332067559,
+      "completedAt": 1796332067584
     },
     {
       "stage": "after-options",
       "status": 200,
-      "startedAt": 1796331059139,
-      "completedAt": 1796331059143
+      "startedAt": 1796332067608,
+      "completedAt": 1796332067612
     },
     {
       "stage": "after-finish",
       "status": 200,
-      "startedAt": 1796331059148,
-      "completedAt": 1796331059154
+      "startedAt": 1796332067624,
+      "completedAt": 1796332067630
     },
     {
       "stage": "recover",
       "status": 200,
-      "startedAt": 1796331059157,
-      "completedAt": 1796331059160
+      "startedAt": 1796332067634,
+      "completedAt": 1796332067638
     },
     {
       "stage": "recover-replay",
       "status": 403,
-      "startedAt": 1796331059165,
-      "completedAt": 1796331059169
+      "startedAt": 1796332067642,
+      "completedAt": 1796332067645
     },
     {
       "stage": "recovery-restricted",
       "status": 200,
-      "startedAt": 1796331059172,
-      "completedAt": 1796331059174
+      "startedAt": 1796332067649,
+      "completedAt": 1796332067650
     },
     {
       "stage": "replacement-options",
       "status": 200,
-      "startedAt": 1796331059178,
-      "completedAt": 1796331059184
+      "startedAt": 1796332067654,
+      "completedAt": 1796332067660
     },
     {
       "stage": "replacement-finish",
       "status": 201,
-      "startedAt": 1796331059190,
-      "completedAt": 1796331059195
+      "startedAt": 1796332067668,
+      "completedAt": 1796332067673
     },
     {
       "stage": "replacement-login-options",
       "status": 200,
-      "startedAt": 1796331059199,
-      "completedAt": 1796331059203
+      "startedAt": 1796332067679,
+      "completedAt": 1796332067682
     },
     {
       "stage": "replacement-login-finish",
       "status": 200,
-      "startedAt": 1796331059215,
-      "completedAt": 1796331059222
+      "startedAt": 1796332067686,
+      "completedAt": 1796332067691
     },
     {
       "stage": "final-account",
       "status": 200,
-      "startedAt": 1796331059227,
-      "completedAt": 1796331059229
+      "startedAt": 1796332067694,
+      "completedAt": 1796332067696
     }
   ],
   "concurrentHttp": {
@@ -287,6 +287,6 @@
   "hostedCpuAccepted": false,
   "realDeviceEnrollment": false,
   "scope": "Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.",
-  "checkedAt": "2026-12-03T20:50:59.283Z",
+  "checkedAt": "2026-12-03T21:07:47.740Z",
   "runtime": "Local workerd/D1 using exact hosted transport and bundled fixture client; not hosted CPU or real-device acceptance"
 }

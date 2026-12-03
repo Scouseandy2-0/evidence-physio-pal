@@ -18,7 +18,7 @@ try{
     outboundService:()=>{throw Error('Passkey QA cannot contact external services');},
     bindings:{QA_SECRET:randomBytes(32).toString('base64url'),PHYSIOSIDEKICK_QA_ONLY:'disposable-signin-v1',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',PREVIEW_PASSWORD:randomBytes(32).toString('base64url'),PREVIEW_SESSION_SECRET:randomBytes(32).toString('base64url')}};
   runtime=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);const db=await runtime.getD1Database('DB');
-  for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')&&!/^00(09|10)/.test(x)).sort()){
+  for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')&&!/^00(09|10|11)/.test(x)).sort()){
     const source=(await readFile('drizzle/'+name,'utf8')).replace(/--[^\n]*/g,'').trim();
     for(const match of source.matchAll(/\s*(CREATE TRIGGER[\s\S]*?END;|[^;]+;)/g))await db.prepare(match[1]).run();
   }
@@ -39,7 +39,10 @@ try{
   const nodes=new Map();const document={querySelector(selector){if(!nodes.has(selector))nodes.set(selector,{textContent:selector==='#fixture-email'?row.account_id+'@example.invalid':''});return nodes.get(selector);}};
   let finish;const finished=new Promise(resolve=>{finish=resolve;});
   const fetchClient=async(path,options)=>{const response=await fetchLocal(path,options);if(path==='/__qa/passkey-app-report')finish(await response.clone().json());return response;};
-  new Function('document','fetch',client)(document,fetchClient);
+  // Local limiter is explicitly 1000/minute for functional concurrency. Hosted
+  // uses the unchanged five/minute binding and real timed pauses. Do not infer
+  // hosted capacity or timing from this accelerated local fixture client.
+  new Function('document','fetch','setTimeout',client)(document,fetchClient,callback=>setTimeout(callback,0));
   let timeout;const report=await Promise.race([finished,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Local app QA timeout: '+nodes.get('#status')?.textContent)),45000);})]).finally(()=>clearTimeout(timeout));
   assert.equal(report.passed,true,JSON.stringify(report));
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM passkey_app_qa_runs WHERE operator_code IS NOT NULL OR browser_hash IS NOT NULL').first()).n,0);
