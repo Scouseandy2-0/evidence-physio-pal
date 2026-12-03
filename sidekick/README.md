@@ -5,6 +5,8 @@ Working name, pending trademark clearance. Owner: Andrew Lockhart. Started 27 No
 
 ## Current integrated review build
 
+**Resuming in Work?** Start with the [3 December QA handover](docs/DOT-QA-HANDOVER-2026-12-03.md) for the disposable Cloudflare and Stripe sandbox passes, the confirmed downgrade rule, and remaining launch gates. Older version and test counts below are historical checkpoints, not the current handover.
+
 Native form sign-in request-origin fix is deployed; [root cause, six real-browser checks and hosted confirmation](docs/login-origin-fix-2026-12-02.md). Reload an already-open Safari sign-in page before retrying.
 
 Latest source continuation: [verified changes, anatomy correction, deployment steps and remaining gates](docs/continuation-2026-12-02.md). Runtime source `1c1e0fc` is deployed as protected preview version `e4c4afc8-b4b3-45d3-a410-c60c31c459f1`; migration 0004 remains applied; [deployment evidence and remaining acceptance](docs/deployment-2026-12-02.md). Independent public hosted checks pass 16/16.

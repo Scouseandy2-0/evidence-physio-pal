@@ -1,0 +1,38 @@
+# PhysioSidekick QA handover — 3 December 2026
+
+Start here when resuming in Work. This records testing, not release approval. No application code or deployed preview changed during the QA pass.
+
+## Source and constraints
+
+- Repository: `Scouseandy2-0/evidence-physio-pal`, app directory `sidekick/`, branch `fix/email-recovery-20261202-163755`. Inspect the current branch head and local working tree before modifying anything. The new app rehearsals used pinned source `dccb08d4da2a8e289b59f1884b39cc9601caebd5`.
+- The existing protected preview remains on its previously verified BESS release. The newer support and storage copy is committed but was not deployed as part of this work. No need to redeploy or ask for the owner approvals again just to record this checkpoint.
+- Preserve the owner's records, account recovery, invite-only access and both disabled billing flags. The existing preview unconditionally disables billing endpoints. Use a separate sandbox-only runtime for any further billing tests.
+- Anatomy remains paused while the replacement is evaluated. No public registration, real payments, provider changes or wider rollout follow from these results.
+
+## What passed
+
+| Check | Evidence and scope |
+|---|---|
+| Local disposable workspaces and restore | 17/17. Real app handlers and migrations with two fictional members and temporary SQLite. Separate saves, account exports and Markdown portfolios; isolated app and synthetic database restore. No hosted records used. |
+| Hosted disposable workspaces | 13/13, recorded from the Mac Terminal receipt. Separate password-protected Cloudflare Worker and disposable D1; both fictional members saved and reloaded only their own records, and each export stayed scoped. Restoring one member's app backup left the other member unchanged. Original preview not used. |
+| Cloudflare provider restore | Cloudflare D1 Time Travel completed on the disposable database. Changed one of two fictional rows, restored to the captured test point, then queried and confirmed both baseline values and revisions. No provider restore was run on the existing preview. |
+| Stripe sandbox prices and monthly Checkout | Mac Stripe CLI verified test mode and the intended sandbox. Both recurring GBP prices (£7.99 monthly, £79 yearly; inclusive pricing as expected by the verifier) were checked. Monthly Stripe-hosted test Checkout paid and activated the fixture subscription; cancellation was then read back from Stripe as canceled. No real payment. Annual price verification is not annual Checkout acceptance. |
+| App billing and exports, simulated | 20/20 against the actual handlers, temporary SQLite and signed simulated Stripe events. Both downgrade cases preserved the exact workspace and its revision. |
+| Actual Stripe sandbox to local app | 9/9, recorded from the Mac Terminal receipt. Stripe CLI forwarded real **sandbox** events to the isolated localhost app handlers. The application verified the signature and reconciled the current Stripe subscription using the sandbox. A paid invoice unlocked Sidekick+, a renewal extended it, and cancellation and failed renewal returned the respective fixtures to Free. This was not a deployed webhook endpoint or a browser Checkout initiated by the app. |
+
+**Confirmed downgrade rule:** Keep existing records readable and exportable on Free even when they exceed Free limits. The real webhook rehearsal retained all 11 saved papers and the CPD reflection for each fixture. It blocked adding a new paper above the allowance. JSON backup, Markdown, PDF and Word exports stayed available. Do not replace this rule with data deletion or lockout.
+
+The existing owner sign-offs, ICO update, device acceptance, PDF and Word download/open checks and BESS acceptance remain recorded in [current status](NON-ANATOMY-STATUS.md) and [owner sign-offs](owner-signoffs-2026-12-02.md). This work does not substitute for an independent external review, penetration test or detailed accessibility certification.
+
+## Recommended next sequence
+
+1. Continue the remaining sign-in hardening for wider access and verify changes on a disposable hosted target before promoting them. See [review follow-up](review-follow-up-2026-12-02.md) and its outstanding authentication/monitoring evidence.
+2. Close the remaining payment acceptance in a dedicated sandbox-only app deployment if required for launch: app-initiated browser Checkout at both intervals, including annual payment, return URL, Customer Portal, and deployment-specific signed webhook delivery. Explicitly check any refund/dispute flows still required by the [Stripe runbook](stripe-sandbox-runbook.md). Do not repeat the completed Stripe-only monthly payment or localhost renewal/downgrade checks merely to reconfirm them.
+3. Finish actual supplier/account evidence (Cloudflare jurisdiction and logs; Resend agreement and account settings; mailbox ownership and deletion), support handling, and remaining detailed cross-device/accessibility checks. Published supplier policies are not account evidence.
+4. Record the final merchant/consumer terms, resolve outstanding independent review requirements and request an explicit owner release decision before enabling sales. Do not unpause anatomy without direction.
+
+## Rehearsal and cleanup notes
+
+- The Mac CLI sandbox session and the Cloudflare disposable Worker/database already exist. Verify account, test mode, worker and database target before reuse; never substitute the live Stripe context or the original preview. The Dot Stripe connection did not expose that sandbox; the Mac CLI did. A Work session may need its own authorized sign-in.
+- Current Stripe CLI uses `--stripe-version` for a pinned API version. For an authorized cancellation of a verified fixture subscription in a non-interactive CLI run, generic `stripe delete` needs `--confirm`. The original checkout had already succeeded when the first cancellation prompt returned EOF; the separate guarded cancellation subsequently passed.
+- The QA Worker was left password-protected, with fictional records for review. Any cleanup should target only the verified disposable resources and should not alter the existing preview. Keep temporary credentials, provider identifiers, raw terminal output and account-specific artefacts private. This public repository records the results, not those items.

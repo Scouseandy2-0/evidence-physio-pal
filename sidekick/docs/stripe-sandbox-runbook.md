@@ -1,6 +1,6 @@
 # Stripe sandbox runbook — 2 December 2026
 
-Status: **preparation only**. The billing adapter exists and is disabled. No isolated Stripe sandbox has been connected, no sandbox catalog or webhook has been verified, and no payment has been taken. The private preview Worker hard-disables `/api/billing/*` regardless of configuration, so it cannot be used for billing tests.
+**3 December status:** The isolated Mac CLI sandbox was verified. Both test prices and monthly Stripe-hosted Checkout/cancellation passed; real sandbox webhooks reached the isolated localhost app and passed 9/9. See [current QA evidence and remaining gates](DOT-QA-HANDOVER-2026-12-03.md). Preparation-only and access-blocker language below describes the original runbook baseline. The existing preview still hard-disables `/api/billing/*`; do not use it for billing tests. No real payment was taken.
 
 This runbook defines the safe local and sandbox checks that can be run before any activation decision. It does not authorise live billing, real charges, tax changes, catalog changes in live mode, or a commercial launch.
 
