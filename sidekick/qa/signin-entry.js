@@ -61,11 +61,24 @@ async function run(env,ctx){
   expect(!runtime[1].supported||runtime[1].knownAnswerPassed,'Higher-cost runtime result is correct when supported');
   return {scope:'Disposable sign-in QA only; no hosted preview, billing or workspace operations',passed:true,checks,runtime,passwordPolicyChanged:false};
 }
-export default {async fetch(request,env,ctx){
+export default {
+ async scheduled(event,env,ctx){
+  if(env.PHYSIOSIDEKICK_QA_ONLY!=='disposable-signin-v1'||env.PLUS_BILLING_ENABLED!=='false'||env.PLUS_MERCHANT_READY!=='false'||env.ACCOUNT_MODE!=='multi'||typeof env.QA_SECRET!=='string'||env.QA_SECRET.length<43) throw new Error('QA configuration refused');
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS signin_qa_scheduled_result (id TEXT PRIMARY KEY, started_at INTEGER NOT NULL, report TEXT)').run();
+  // At most one test run for this revision even if a temporary cron fires again.
+  const claimed=await env.DB.prepare("INSERT INTO signin_qa_scheduled_result (id,started_at,report) VALUES ('signin-qa-r3',?,NULL) ON CONFLICT(id) DO NOTHING RETURNING id").bind(Date.now()).first();
+  if(!claimed)return;
+  let report;
+  try{report=await run(env,ctx);}
+  catch(error){report={passed:false,error:error.message?.startsWith('QA_ASSERT:')?error.message.slice(10):'Disposable sign-in checks did not complete.'};}
+  await env.DB.prepare("UPDATE signin_qa_scheduled_result SET report=? WHERE id='signin-qa-r3'").bind(JSON.stringify(report)).run();
+  console.log('SIGNIN_QA_RESULT',JSON.stringify(report));
+ },
+ async fetch(request,env,ctx){
   if(env.PHYSIOSIDEKICK_QA_ONLY!=='disposable-signin-v1'||env.PLUS_BILLING_ENABLED!=='false'||env.PLUS_MERCHANT_READY!=='false'||env.ACCOUNT_MODE!=='multi'||typeof env.QA_SECRET!=='string'||env.QA_SECRET.length<43) return new Response('QA configuration refused',{status:503});
   if(request.headers.get('authorization')!==`Bearer ${env.QA_SECRET}`) return new Response('Not found',{status:404});
   const path=new URL(request.url).pathname;
-  if(path==='/__qa/status'&&request.method==='GET') return Response.json({ready:true,qaOnly:true,revision:'signin-qa-r2'},{headers:{'cache-control':'no-store'}});
+  if(path==='/__qa/status'&&request.method==='GET') return Response.json({ready:true,qaOnly:true,revision:'signin-qa-r3'},{headers:{'cache-control':'no-store'}});
   if(path!=='/__qa/run'||request.method!=='POST') return new Response('Not found',{status:404});
   try{return Response.json(await run(env,ctx),{headers:{'cache-control':'no-store'}});}catch(error){
     console.error('signin_qa_failed');

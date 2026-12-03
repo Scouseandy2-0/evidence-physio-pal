@@ -20,7 +20,7 @@ const env = {
   PREVIEW_SESSION_SECRET: 'fictional-preview-session-secret-over-32-chars',
   ACCOUNT_MODE: 'multi',
   PREVIEW_LOGIN_LIMITER: { limit: async () => { limiterCalls++; return { success: true }; } },
-  DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) },
+  DB: { prepare: sql => ({ bind: () => ({ first: async () => sql.includes('INSERT INTO account_login_budgets') ? {attempts:1} : null }) }) },
   ASSETS: { fetch: async () => new Response('fictional asset') }
 };
 let origin;

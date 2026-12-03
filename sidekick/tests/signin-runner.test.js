@@ -20,10 +20,11 @@ test('a resumed runner never creates a second resource pair and safely reports h
   await writeFile(join(wrangler,'bin/wrangler.js'),`import {appendFileSync} from 'node:fs';
 const args=process.argv.slice(2);appendFileSync(${JSON.stringify(calls)},JSON.stringify(args)+'\\n');
 if(args[0]==='whoami')console.log(JSON.stringify({loggedIn:true,accounts:[{id:${JSON.stringify(account)}}]}));
+else if(args[0]==='d1'&&args[1]==='migrations'){}
 else if(args[0]==='deploy')console.log('https://${name}.example.workers.dev');
 else process.exit(8);`);
   const preload=join(folder,'fetch.mjs');
-  await writeFile(preload,`globalThis.fetch=async url=>String(url).endsWith('/__qa/status')?Response.json({ready:true,qaOnly:true,revision:'signin-qa-r2'}):new Response('<!DOCTYPE html><span class="cf-error-code">1102</span>PRIVATE-MUST-NOT-ECHO',{status:500,headers:{'content-type':'text/html'}});`);
+  await writeFile(preload,`globalThis.fetch=async url=>String(url).endsWith('/__qa/status')?Response.json({ready:true,qaOnly:true,revision:'signin-qa-r3'}):new Response('<!DOCTYPE html><span class="cf-error-code">1102</span>PRIVATE-MUST-NOT-ECHO',{status:500,headers:{'content-type':'text/html'}});`);
   const result=spawnSync(process.execPath,['--import',preload,'scripts/deploy-signin-qa.mjs',receipt],{cwd:root,encoding:'utf8',env:{...process.env,PHYSIOSIDEKICK_QA_MODULES:modules,PHYSIOSIDEKICK_SOURCE_REF:'b'.repeat(40)}});
   assert.equal(result.status,1);
   assert.match(result.stdout,/Reusing the validated disposable/);
@@ -31,7 +32,7 @@ else process.exit(8);`);
   assert.doesNotMatch(result.stderr,/PRIVATE-MUST-NOT-ECHO|<!DOCTYPE/);
   for(const value of Object.values(secrets))assert.ok(!result.stdout.includes(value)&&!result.stderr.includes(value));
   const commands=(await readFile(calls,'utf8')).trim().split('\n').map(x=>JSON.parse(x)[0]);
-  assert.deepEqual(commands,['whoami','deploy']);
+  assert.deepEqual(commands,['whoami','d1','deploy']);
   assert.deepEqual(JSON.parse(await readFile(join(receipt,'signin-qa.secrets.json'),'utf8')),secrets);
  }finally{await rm(folder,{recursive:true,force:true});}
 });

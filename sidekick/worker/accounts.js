@@ -187,12 +187,23 @@ async function rateLimit(env, request, scope, extra = '') {
   }
 }
 
-async function accountLoginLimit(env, email) {
+async function accountLoginLimit(env, email, now) {
   const key = `physiosidekick-account-login-identity:${base64url(await sha256(email))}`;
   let status = 503;
   try {
     const result = await env.PREVIEW_LOGIN_LIMITER?.limit({ key });
-    if (result?.success === true) return { ok: true };
+    if (result?.success === true) {
+      // The Cloudflare binding is approximate. This UPSERT is the authoritative
+      // five-attempt, 60-second account budget, including across Worker instances.
+      const row = await env.DB.prepare(`INSERT INTO account_login_budgets (identity_hash,window_started_at,attempts)
+        VALUES (?, ?, 1)
+        ON CONFLICT(identity_hash) DO UPDATE SET
+          attempts = CASE WHEN window_started_at <= excluded.window_started_at - 60000 THEN 1 ELSE MIN(attempts + 1, 6) END,
+          window_started_at = CASE WHEN window_started_at <= excluded.window_started_at - 60000 THEN excluded.window_started_at ELSE window_started_at END
+        RETURNING attempts`).bind(key, now).first();
+      if (Number.isInteger(row?.attempts) && row.attempts >= 1 && row.attempts <= 5) return { ok: true };
+      if (row?.attempts === 6) status = 429;
+    }
     if (result?.success === false) status = 429;
   } catch {}
   // Counts/reasons only; no email, IP, password, cookie, token or limiter key.
@@ -220,6 +231,9 @@ function publicAccount(row) {
 }
 
 async function cleanupSessions(env, now) {
+  // Bounded, indexed housekeeping on successful session creation. Expired
+  // counters also reset atomically when their identity next attempts sign-in.
+  await env.DB.prepare('DELETE FROM account_login_budgets WHERE identity_hash IN (SELECT identity_hash FROM account_login_budgets WHERE window_started_at < ? LIMIT 100)').bind(now - 86400000).run();
   await env.DB.prepare('DELETE FROM account_sessions WHERE expires_at < ? OR (revoked_at IS NOT NULL AND revoked_at < ?)').bind(now, now - 30 * 86400000).run();
 }
 
@@ -447,7 +461,7 @@ async function loginAccount(env, { email, password }, request, now) {
   if (password.length > 128) return { error: 'Use no more than 128 characters for your password.', status: 400 };
   // Separate from the existing per-IP budget: rotating IPs must not provide
   // unlimited guesses at one normalised account. Applies to unknown emails too.
-  const budget = await accountLoginLimit(env, normalized);
+  const budget = await accountLoginLimit(env, normalized, now);
   if (!budget.ok) return { error: budget.status === 429 ? 'Too many sign-in attempts. Try again shortly.' : 'Sign-in is temporarily unavailable.', status: budget.status };
   const row = await accountByEmail(env, normalized);
   if (!row) {

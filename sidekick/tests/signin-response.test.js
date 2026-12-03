@@ -28,5 +28,5 @@ test('readiness is authenticated and does not run DB or sign-in mutations',async
  assert.equal((await worker.fetch(new Request('https://qa.invalid/__qa/status'),env,{})).status,404);
  const response=await worker.fetch(new Request('https://qa.invalid/__qa/status',{headers:{authorization:`Bearer ${secret}`}}),env,{});
  assert.equal(response.status,200);
- assert.deepEqual(await response.json(),{ready:true,qaOnly:true,revision:'signin-qa-r2'});
+ assert.deepEqual(await response.json(),{ready:true,qaOnly:true,revision:'signin-qa-r3'});
 });

@@ -1,5 +1,7 @@
 # PhysioSidekick non-anatomy completion record
 
+Current 3 December continuation: [atomic sign-in limit checkpoint](SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md). The sixth-attempt failure exposed the approximate Cloudflare limiter; source now adds an atomic D1 budget. Migration and corrected bundle were applied ONLY to the disposable QA target. The temporary one-minute QA schedule is currently ACTIVE and guarded to execute the test once. Hosted receipt reading and removal of that schedule remain pending because browser access disconnected. Read the checkpoint before running or changing anything. Existing preview/owner records remain untouched.
+
 Current continuation: [sign-in hardening](SIGNIN-HARDENING-2026-12-03.md). Origin/logout/account-budget changes pass 66 targeted tests, 8 native-browser checks and 18 disposable local Workers checks. Hosted verification is prepared but pending; the existing BESS preview is untouched. Password-hashing policy remains unchanged until hosted runtime evidence. Completed QA and the Free downgrade rule below remain authoritative.
 
 2 December 2026, evening. Andrew requested completion and verification of the existing app except anatomy while replacement-tool discussions continue. Anatomy asset/content integration is paused; V1-A remains in the fixed scope, not silently dropped. This record is the current work list for all other areas and supersedes older contradictory TODO checkpoints.

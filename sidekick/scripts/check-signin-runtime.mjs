@@ -30,7 +30,7 @@ try{
   assert.equal(denied.status,404,'QA endpoint must require its separate secret');
   const health=await runtime.dispatchFetch('https://local-qa.invalid/__qa/status',{headers:{authorization:`Bearer ${secret}`}});
   assert.equal(health.status,200);
-  assert.deepEqual(await health.json(),{ready:true,qaOnly:true,revision:'signin-qa-r2'});
+  assert.deepEqual(await health.json(),{ready:true,qaOnly:true,revision:'signin-qa-r3'});
   const response=await runtime.dispatchFetch('https://local-qa.invalid/__qa/run',{method:'POST',headers:{authorization:`Bearer ${secret}`}});
   const report=await response.json();
   assert.equal(response.status,200,JSON.stringify(report));

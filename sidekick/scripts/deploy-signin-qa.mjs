@@ -67,7 +67,10 @@ try{
     assertSigninTarget(config,name,root);
     await writeConfig();
     await run(['d1','migrations','apply','DB','--remote','--force','--config',configPath],{account:selected});
-  }else console.log('Reusing the validated disposable sign-in QA Worker/database. No new pair created.');
+  }else {
+    console.log('Reusing the validated disposable sign-in QA Worker/database. No new pair created.');
+    await run(['d1','migrations','apply','DB','--remote','--force','--config',configPath],{account:selected});
+  }
   assertSigninTarget(JSON.parse(await readFile(configPath,'utf8')),name,root);
   const deployed=await run(['deploy','--config',configPath,'--secrets-file',secretPath,'--autoconfig=false'],{account:selected});
   const escaped=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -80,7 +83,7 @@ try{
     try{
       const health=await fetch(url+'/__qa/status',{headers:{authorization:`Bearer ${secrets.QA_SECRET}`},redirect:'error',signal:AbortSignal.timeout(15000)});
       const state=await readSigninResponse(health,'Disposable Worker readiness');
-      assert.ok(health.status===200&&state.ready===true&&state.qaOnly===true&&state.revision==='signin-qa-r2','Disposable Worker revision is not ready yet.');
+      assert.ok(health.status===200&&state.ready===true&&state.qaOnly===true&&state.revision==='signin-qa-r3','Disposable Worker revision is not ready yet.');
       ready=true;break;
     }catch(error){lastReadinessError=error;}
     if(attempt<5) await delay(2000);

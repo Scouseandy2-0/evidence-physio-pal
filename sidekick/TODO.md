@@ -386,3 +386,15 @@ Canonical scope/version/evidence: docs/owner-signoffs-2026-12-02.md and its JSON
 - [ ] Resolve stronger password hashing, MFA/identity and operational alerting before wider use; no owner credential changes made.
 
 See docs/SIGNIN-HARDENING-2026-12-03.md. Existing preview/owner records, billing, anatomy and completed restore/Stripe/downgrade QA are untouched.
+
+## Atomic sign-in budget — 3 December interruption
+
+- [x] Identify approximate binding behaviour behind Shared account budget attempt 6.
+- [x] Add atomic D1 account budget; apply/journal migration only to disposable QA DB.
+- [x] Deploy corrected QA-only bundle through authenticated Cloudflare dashboard.
+- [x] Observe local 69 focused + 1 scheduled tests, 8 browser checks and 18 Workers checks pass before environment outage.
+- [ ] Read the private scheduled hosted result; do not infer a pass from deployment.
+- [ ] REMOVE temporary one-minute QA cron, click global Save and verify no cron remains.
+- [ ] Revalidate recovered sign-in source/builds after execution returns, then record actual hosted result.
+
+Critical continuation: docs/SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md. Main preview/owner records untouched; Free downgrade rule, disabled billing and paused anatomy preserved.

@@ -912,3 +912,25 @@ test('preview logout GET and hostile POST cannot revoke an existing fictional ac
     assert.equal((await resolveAccount(request('/api/account',{cookie:signed.cookie}),e)).account.id,owner.id);
   }
 });
+
+test('atomic account budget blocks the sixth guess even when Cloudflare allows every request', async()=>{
+ const e=env();
+ const email='atomic@example.invalid';
+ const attempt=i=>accountsAPI(request('/api/account/login',{method:'POST',headers:{'cf-connecting-ip':`198.51.100.${i}`},body:{email:i%2?email:email.toUpperCase(),password:'fictional-wrong-password'}}),e);
+ const responses=await Promise.all(Array.from({length:12},(_,i)=>attempt(i+1)));
+ assert.equal(responses.filter(r=>r.status===401).length,5);
+ assert.equal(responses.filter(r=>r.status===429).length,7);
+ const rows=(await e.DB.prepare('SELECT * FROM account_login_budgets').all()).results;
+ assert.equal(rows.length,1);assert.equal(rows[0].attempts,6);
+ assert.ok(!JSON.stringify(rows).includes(email));
+ await e.DB.prepare('UPDATE account_login_budgets SET window_started_at = ?').bind(Date.now()-60001).run();
+ assert.equal((await attempt(20)).status,401);
+ assert.equal((await e.DB.prepare('SELECT attempts FROM account_login_budgets').first()).attempts,1);
+});
+
+test('missing strict-budget migration fails closed without authenticating',async()=>{
+ const e=env();const owner=await seedOwner(e.DB);
+ await e.DB.prepare('DROP TABLE account_login_budgets').run();
+ const response=await login(e,owner.email,owner.password);
+ assert.equal(response.response.status,503);assert.equal(response.cookie,'');
+});
