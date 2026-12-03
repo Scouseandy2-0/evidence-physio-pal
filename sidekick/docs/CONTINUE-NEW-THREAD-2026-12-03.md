@@ -1,3 +1,7 @@
+## Latest continuation: hosted recovery complete; real-device pilot ready
+
+See [PASSKEY-HOSTED-DEVICE-CHECKPOINT-2026-12-03.md](PASSKEY-HOSTED-DEVICE-CHECKPOINT-2026-12-03.md). The disposable hosted recovery report passed 21/21. The fictional real-device pilot is deployed and access-checked; Andrew still needs to run his own device prompts. Main promotion remains blocked. Any directions below to deploy/re-run recovery or deploy the pilot are historical.
+
 # Continue PhysioSidekick — current passkey application checkpoint
 
 Repository: Scouseandy2-0/evidence-physio-pal

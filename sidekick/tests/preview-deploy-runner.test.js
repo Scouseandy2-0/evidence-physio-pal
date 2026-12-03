@@ -4,17 +4,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 function run(scenario = 'ok') {
-  const root = mkdtempSync(join(tmpdir(), 'psk-deploy-test-'));
-  for (const path of ['scripts', 'bin', 'drizzle']) mkdirSync(join(root, path));
+  const sandbox = mkdtempSync(join(tmpdir(), 'psk-deploy-test-'));
+  const root = join(sandbox, 'sidekick');
+  mkdirSync(root);
+  for (const path of ['scripts', 'bin', 'drizzle', 'docs']) mkdirSync(join(root, path));
   for (const file of ['deploy-protected-preview.sh', 'verify-d1-export.mjs']) copyFileSync(`scripts/${file}`, join(root, 'scripts', file));
   copyFileSync('drizzle/0004_owner_guards.sql', join(root, 'drizzle/0004_owner_guards.sql'));
   const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'));
   if (scenario === 'unsafe-config') config.vars.PLUS_BILLING_ENABLED = 'true';
   writeFileSync(join(root, 'wrangler.jsonc'), JSON.stringify(config));
+  const promotionPath = 'docs/preview-source-promotion.json';
+  const promotion = JSON.parse(readFileSync(promotionPath, 'utf8'));
+  if (scenario === 'blocked-promotion') {
+    copyFileSync(promotionPath, join(root, promotionPath));
+  } else {
+    // Simulate an approved release only inside this isolated, stubbed fixture.
+    // The real repository's source-promotion policy is never written.
+    writeFileSync(join(root, promotionPath), JSON.stringify({ ...promotion, sourceBuildAllowed: true }));
+  }
   writeFileSync(join(root, 'scripts/check-built-preview.mjs'), '// Stub: orchestration tests only.\n');
   writeFileSync(join(root, 'bin/npm'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
   writeFileSync(join(root, 'bin/npx'), `#!/usr/bin/env node
@@ -43,7 +54,7 @@ else process.exit(4);
       PHYSIOSIDEKICK_SOURCE_REF: 'a'.repeat(40), PHYSIOSIDEKICK_BACKUP_ROOT: join(root, 'backups') }
   });
   const calls = (() => { try { return readFileSync(join(root, 'calls.jsonl'), 'utf8').trim().split('\n').map(JSON.parse); } catch { return []; } })();
-  rmSync(root, { recursive: true, force: true });
+  rmSync(sandbox, { recursive: true, force: true });
   return { ...result, calls };
 }
 
@@ -75,5 +86,12 @@ test('changed owner records stop deployment without attempting an automatic data
 test('an unsafe billing configuration stops before invoking any external deployment command', () => {
   const r = run('unsafe-config');
   assert.notEqual(r.status, 0);
+  assert.deepEqual(r.calls, []);
+});
+
+test('the committed source-promotion block stops before invoking any deployment command', () => {
+  const r = run('blocked-promotion');
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /source-build promotion is blocked/);
   assert.deepEqual(r.calls, []);
 });
