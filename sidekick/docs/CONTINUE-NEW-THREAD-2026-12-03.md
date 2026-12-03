@@ -1,3 +1,7 @@
+## Latest: local passkey cutover and rollback rehearsal passed
+
+Read [PASSKEY-CUTOVER-REHEARSAL-2026-12-03.md](PASSKEY-CUTOVER-REHEARSAL-2026-12-03.md). The fictional two-account rehearsal preserved credentials, recovery fields and learning records, and the compatible candidate resumed after maintenance. **Do not promote**: a legacy account without an active session or saved emergency code has no transition path in the current QA build. Next design a distinct continuity policy and review a scoped main candidate on disposable hosting. No remote deployment or schema change was made.
+
 ## Latest continuation: hosted recovery and iPhone pilot passed
 
 See [PASSKEY-HOSTED-DEVICE-CHECKPOINT-2026-12-03.md](PASSKEY-HOSTED-DEVICE-CHECKPOINT-2026-12-03.md). The disposable hosted recovery report passed 21/21. An iPhone completed the real-device passkey pilot and the disposable database confirmed one sign-in, one reauthentication, and server-side cleanup. Main promotion remains blocked pending exact main-realm policy, migration and compatible rollback acceptance. Earlier QA deployment and pilot instructions below are historical.
