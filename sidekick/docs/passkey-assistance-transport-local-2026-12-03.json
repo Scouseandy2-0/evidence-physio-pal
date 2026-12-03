@@ -1,0 +1,125 @@
+{
+  "revision": "passkey-assisted-http-r1",
+  "passed": true,
+  "serverStages": 17,
+  "expectedStages": 17,
+  "allServerStagesPassed": true,
+  "clientSemanticChecksPassed": true,
+  "existingQaAccountsSessionsAndWorkspacesUnchanged": true,
+  "fixtureLegacyCredentialsAndRecoveryUnchanged": true,
+  "stages": [
+    {
+      "stage": "signed-out-account",
+      "status": 200,
+      "startedAt": 1796342263645,
+      "completedAt": 1796342263647
+    },
+    {
+      "stage": "assist-one-code",
+      "status": 403,
+      "startedAt": 1796342263651,
+      "completedAt": 1796342263656
+    },
+    {
+      "stage": "assist-wrong-account",
+      "status": 403,
+      "startedAt": 1796342263659,
+      "completedAt": 1796342263663
+    },
+    {
+      "stage": "assist-redeem",
+      "status": 200,
+      "startedAt": 1796342263668,
+      "completedAt": 1796342263671
+    },
+    {
+      "stage": "restricted-account",
+      "status": 200,
+      "startedAt": 1796342263673,
+      "completedAt": 1796342263675
+    },
+    {
+      "stage": "assist-replay",
+      "status": 403,
+      "startedAt": 1796342263678,
+      "completedAt": 1796342263681
+    },
+    {
+      "stage": "register-options",
+      "status": 200,
+      "startedAt": 1796342263685,
+      "completedAt": 1796342263690
+    },
+    {
+      "stage": "register-finish",
+      "status": 201,
+      "startedAt": 1796342263699,
+      "completedAt": 1796342263703
+    },
+    {
+      "stage": "login-options",
+      "status": 200,
+      "startedAt": 1796342263707,
+      "completedAt": 1796342263709
+    },
+    {
+      "stage": "login-finish",
+      "status": 200,
+      "startedAt": 1796342263715,
+      "completedAt": 1796342263720
+    },
+    {
+      "stage": "verified-account",
+      "status": 200,
+      "startedAt": 1796342263724,
+      "completedAt": 1796342263725
+    },
+    {
+      "stage": "recovery-code",
+      "status": 200,
+      "startedAt": 1796342263729,
+      "completedAt": 1796342263732
+    },
+    {
+      "stage": "activate",
+      "status": 200,
+      "startedAt": 1796342263735,
+      "completedAt": 1796342263739
+    },
+    {
+      "stage": "activation-invalidates",
+      "status": 200,
+      "startedAt": 1796342263742,
+      "completedAt": 1796342263743
+    },
+    {
+      "stage": "resume-login-options",
+      "status": 200,
+      "startedAt": 1796342263746,
+      "completedAt": 1796342263749
+    },
+    {
+      "stage": "resume-login-finish",
+      "status": 200,
+      "startedAt": 1796342263754,
+      "completedAt": 1796342263759
+    },
+    {
+      "stage": "final-account",
+      "status": 200,
+      "startedAt": 1796342263763,
+      "completedAt": 1796342263765
+    }
+  ],
+  "grantConsumed": true,
+  "concurrentHttp": {
+    "requests": 0,
+    "accepted": 0,
+    "limited": 0
+  },
+  "hostedCpuAccepted": false,
+  "realDeviceEnrollment": false,
+  "scope": "Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.",
+  "checkedAt": "2026-12-03T23:57:43.810Z",
+  "runtime": "Local workerd/D1 using exact hosted transport and bundled fixture client; not hosted CPU or real-device acceptance"
+}

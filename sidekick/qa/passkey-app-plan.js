@@ -1,9 +1,10 @@
+import {assistedQA,assistedPlan} from './passkey-assistance-plan.js';
 export const recoveryResumeQA=typeof PHYSIOSIDEKICK_RECOVERY_RESUME_QA!=='undefined'&&PHYSIOSIDEKICK_RECOVERY_RESUME_QA;
-export const revision=recoveryResumeQA?'passkey-recovery-resume-r1':'passkey-app-http-r2';
+export const revision=assistedQA?'passkey-assisted-http-r1':recoveryResumeQA?'passkey-recovery-resume-r1':'passkey-app-http-r2';
 export const origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev';
 export const fixturePassword='Fictional-passkey-application-only-20261203';
 export const fixtureEmergencyCode='Q'.repeat(43);
-export const plan=recoveryResumeQA?{
+export const plan=assistedQA?assistedPlan:recoveryResumeQA?{
  'initial-account':['/api/account',200,'GET'],
  'bootstrap':['/api/account/passkeys/bootstrap',200],
  'register-options':['/api/account/passkeys/register/options',200],

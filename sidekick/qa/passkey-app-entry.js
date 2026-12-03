@@ -3,6 +3,9 @@ import preview from '../preview/entry.js';
 import {createSession} from '../preview/auth.js';
 import {readCookie,hashPassword} from '../worker/accounts.js';
 import {plan,revision,origin,fixturePassword,fixtureEmergencyCode,recoveryResumeQA} from './passkey-app-plan.js';
+import {assistedQA} from './passkey-assistance-plan.js';
+import {migrationProof,GRANT_TTL_MS} from '../worker/passkey-assistance.js';
+import assistMigration from '../drizzle/0012_passkey_assistance.sql';
 import migration from '../drizzle/0010_passkey_candidate.sql';
 import recoveryMigration from '../drizzle/0011_passkey_recovery_resume.sql';
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -14,9 +17,16 @@ const cookie=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; Secure; S
 const html=body=>new Response('<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated passkey app QA</title><main>'+body+'</main></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store, private','referrer-policy':'same-origin','x-robots-tag':'noindex, nofollow','content-security-policy':"default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
 function appEnv(env){
   const next=Object.create(env);Object.defineProperties(next,{
-    PASSKEY_INTEGRATION:{value:'disposable-v1'},PASSKEY_ORIGIN:{value:origin},PASSKEY_RP_ID:{value:new URL(origin).hostname},
+    PASSKEY_INTEGRATION:{value:'disposable-v1'},PASSKEY_ASSISTED_ENROLLMENT:{value:assistedQA?'qa-v1':''},PASSKEY_ORIGIN:{value:origin},PASSKEY_RP_ID:{value:new URL(origin).hostname},
     PLUS_BILLING_ENABLED:{value:'false'},PLUS_MERCHANT_READY:{value:'false'}
   });return next;
+}
+async function fictionalGrant(env,id){
+  const encoder=new TextEncoder();
+  const hmac=await crypto.subtle.importKey('raw',encoder.encode(env.QA_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const part=async label=>b64(await crypto.subtle.sign('HMAC',hmac,encoder.encode('assisted-qa-v1:'+id+':'+label)));
+  const [firstCode,secondCode]=await Promise.all([part('one'),part('two')]);
+  return {email:id+'@example.invalid',firstCode,secondCode};
 }
 async function snapshot(env,except){
   const accounts=(await env.DB.prepare('SELECT * FROM accounts WHERE id!=? ORDER BY id').bind(except).all()).results;
@@ -36,13 +46,15 @@ async function start(request,env){
   const run=await env.DB.prepare('UPDATE passkey_app_qa_runs SET operator_code=NULL,operator_hash=NULL,browser_hash=? WHERE id=? AND operator_hash=? AND expires_at>? AND started_at IS NULL RETURNING account_id')
     .bind(await hash(raw),revision,await hash(code),now).first();
   if(!run)return json({error:'Code unavailable, expired or used'},403);
-  const accountToken=token();await env.DB.batch([
+  const accountToken=assistedQA?null:token();
+  await env.DB.batch([
     env.DB.prepare('UPDATE passkey_app_qa_runs SET started_at=? WHERE id=?').bind(now,revision),
-    env.DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind(await hash(accountToken),run.account_id,now,now+30*60000,now)
+    ...(assistedQA?[]:[env.DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind(await hash(accountToken),run.account_id,now,now+30*60000,now)])
   ]);
-  const response=html(`<h1>Isolated passkey application checks</h1><p>Synthetic authenticator and fictional account only. No real enrollment or preview records.</p><p id="status" role="status">Starting bounded checks…</p><p id="fixture-email">${run.account_id}@example.invalid</p><pre id="result"></pre><script src="/__qa/passkey-app-client.js" defer></script>`);
+  const seed=assistedQA?`<pre hidden id="fictional-grant">${JSON.stringify(await fictionalGrant(env,run.account_id))}</pre>`:'';
+  const response=html(`<h1>Isolated passkey application checks</h1><p>Synthetic authenticator and fictional account only. No real enrollment or preview records.</p><p id="status" role="status">Starting bounded checks…</p><p id="fixture-email">${run.account_id}@example.invalid</p>${seed}<pre id="result"></pre><script src="/__qa/passkey-app-client.js" defer></script>`);
   response.headers.append('set-cookie',cookie('__Host-psk_qa_run',raw,1800));
-  response.headers.append('set-cookie',cookie('__Host-psk_account',accountToken,1800));
+  response.headers.append('set-cookie',cookie('__Host-psk_account',accountToken||'',assistedQA?0:1800));
   response.headers.append('set-cookie',cookie('__Host-psk_preview',await createSession(env.PREVIEW_SESSION_SECRET),43200));
   return response;
 }
@@ -53,18 +65,24 @@ async function report(request,env,run){
   const events=(await env.DB.prepare('SELECT stage,status,started_at,completed_at FROM passkey_app_qa_events WHERE run_id=? ORDER BY started_at,stage').bind(revision).all()).results;
   const epochRows=recoveryResumeQA?(await env.DB.prepare('SELECT stage,epoch FROM passkey_qa_resume_epochs WHERE run_id=?').bind(revision).all()).results:[];
   const recoveryEpochStable=!recoveryResumeQA||(epochRows.length===2&&epochRows[0].epoch===epochRows[1].epoch);
-  const eventsPassed=recoveryEpochStable&&Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&(Array.isArray(status)?status.includes(e.status):e.status===status)))&&(recoveryResumeQA||events.some(e=>/^burst-\d$/.test(e.stage)&&e.status===200));
+  const eventsPassed=recoveryEpochStable&&Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&(Array.isArray(status)?status.includes(e.status):e.status===status)))&&(assistedQA||recoveryResumeQA||events.some(e=>/^burst-\d$/.test(e.stage)&&e.status===200));
   const unchanged=await snapshot(env,run.account_id)===run.before_hash;
   const account=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(run.account_id).first();
   const legacyUnchanged=await hash(JSON.stringify(account))===run.fixture_hash;
-  const result={revision,passed:eventsPassed&&client.clientPassed===true&&unchanged&&legacyUnchanged,serverStages:events.length,expectedStages:Object.keys(plan).length,
+  const grantConsumed=!assistedQA||!(await env.DB.prepare('SELECT account_id FROM passkey_migration_grants WHERE account_id=?').bind(run.account_id).first());
+  const result={revision,passed:eventsPassed&&client.clientPassed===true&&unchanged&&legacyUnchanged&&grantConsumed,serverStages:events.length,expectedStages:Object.keys(plan).length,
     allServerStagesPassed:eventsPassed,clientSemanticChecksPassed:client.clientPassed===true,
     ...(recoveryResumeQA?{recoveryEpochStable,responseCookieDeliberatelyDropped:true,originalEnrollmentSessionDeliberatelyExpired:true}:{}),
     existingQaAccountsSessionsAndWorkspacesUnchanged:unchanged,fixtureLegacyCredentialsAndRecoveryUnchanged:legacyUnchanged,
     stages:events.map(e=>({stage:e.stage,status:e.status,startedAt:e.started_at,completedAt:e.completed_at})),
-    concurrentHttp:{requests:recoveryResumeQA?0:8,accepted:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===200).length,limited:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===429).length},
+    ...(assistedQA?{grantConsumed}:{}),
+    concurrentHttp:{requests:(recoveryResumeQA||assistedQA)?0:8,accepted:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===200).length,limited:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===429).length},
     hostedCpuAccepted:false,realDeviceEnrollment:false,scope:'Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.'};
   await env.DB.batch([
+    ...(assistedQA?[
+      env.DB.prepare('DELETE FROM passkey_migration_grants WHERE account_id=?').bind(run.account_id),
+      env.DB.prepare('DELETE FROM passkey_credentials WHERE account_id=?').bind(run.account_id)
+    ]:[]),
     env.DB.prepare('UPDATE account_sessions SET revoked_at=? WHERE account_id=? AND revoked_at IS NULL').bind(Date.now(),run.account_id),
     env.DB.prepare('DELETE FROM passkey_challenges WHERE account_id=? OR id IN(SELECT ceremony_id FROM passkey_app_qa_events WHERE run_id=?)').bind(run.account_id,revision),
     env.DB.prepare('UPDATE passkey_app_qa_runs SET report=?,browser_hash=NULL,operator_code=NULL,operator_hash=NULL,expires_at=? WHERE id=?').bind(JSON.stringify(result),Date.now(),revision)
@@ -87,13 +105,24 @@ export default {
   const columns=(await env.DB.prepare('PRAGMA table_info(passkey_accounts)').all()).results;
   if(!columns.some(c=>c.name==='recovery_resume_hash'))await env.DB.batch(recoveryMigration.replace(/^--.*$/gm,'').trim().match(/ALTER TABLE[^;]+;|DROP TRIGGER[^;]+;|CREATE TRIGGER[\s\S]*?END;/g).map(sql=>env.DB.prepare(sql)));
   else if(!columns.some(c=>c.name==='recovery_resume_until'))throw Error('Partial recovery schema refused');
+  if(assistedQA){
+    phase='assisted-schema';
+    const installed=await env.DB.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('passkey_migration_grants','passkey_migration_grant_security_change','passkey_migration_grant_account_deleted','passkey_migration_grant_verified_key')").first();
+    if(installed.n===0)await env.DB.batch(assistMigration.split('--> statement-breakpoint').map(sql=>env.DB.prepare(sql.replace(/^--.*$/gm,'').trim())));
+    else if(installed.n!==4)throw Error('Partial assisted schema refused');
+  }
   phase='fixture-preparation';
-  const id='passkey-app-'+crypto.randomUUID(),before=await snapshot(env,id),now=Date.now(),password=await hashPassword(fixturePassword,100000),code=token();
+  const id='passkey-app-'+crypto.randomUUID(),before=await snapshot(env,id),now=Date.now(),password=assistedQA?{hash:'fictional-assist-only-'+token(),salt:token(),iterations:0}:await hashPassword(fixturePassword,100000),code=token();
   phase='fixture-account';
   await env.DB.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(id,id+'@example.invalid','Fictional passkey app QA','member',password.hash,password.salt,password.iterations,now,now,await hash(fixtureEmergencyCode),token(),now+600000).run();
+    .bind(id,id+'@example.invalid','Fictional passkey app QA','member',password.hash,password.salt,password.iterations,now,now,assistedQA?null:await hash(fixtureEmergencyCode),assistedQA?null:token(),assistedQA?null:now+600000).run();
   const fixture=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(id).first();
   phase='fixture-ticket';
+  if(assistedQA){
+    const codes=await fictionalGrant(env,id);
+    await env.DB.prepare('INSERT INTO passkey_migration_grants(account_id,proof_hash,realm,created_at,expires_at) VALUES(?,?,?,?,?)')
+      .bind(id,await migrationProof(codes.firstCode,codes.secondCode),origin,now,now+GRANT_TTL_MS).run();
+  }
   await env.DB.prepare('INSERT INTO passkey_app_qa_runs(id,account_id,operator_code,operator_hash,expires_at,before_hash,fixture_hash) VALUES (?,?,?,?,?,?,?)').bind(revision,id,code,await hash(code),now+30*60000,before,await hash(JSON.stringify(fixture))).run();
   } catch(error) { console.error('passkey_app_qa_setup_failed',JSON.stringify({phase,errorName:error?.name||'Error'}));throw Error('Disposable passkey app setup failed: '+phase); }
  },
