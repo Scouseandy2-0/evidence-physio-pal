@@ -2,7 +2,7 @@
 // account session, expose provider secrets, or touch the real preview/database.
 import {executePasswordCase} from './password-entry.js';
 import {PasswordKdfUnavailable} from '../worker/password-kdf.js';
-const revision='password-http-ticket-r2';
+const revision='password-http-ticket-r3';
 const plans=['legacy','register','change','recovery','burst',...Array(8).fill('derive'),'derive-after'];
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
@@ -27,7 +27,7 @@ async function runPage(env,code){
  // The browser makes real same-origin HTTP requests with no provider secret.
  return html(`<h1>Isolated password checks</h1><p id="status">Running fictional-account checks…</p><pre id="result"></pre><script nonce="${nonce}">
  const tickets=${JSON.stringify(children)},reportCode=${JSON.stringify(reportCode)};
- const outcomes=[]; async function call(item){try{const response=await fetch('/__qa/password',{method:'POST',headers:{authorization:'Bearer '+item.code}});let data;try{data=await response.json();}catch{data={error:'Non-JSON provider response'};}outcomes.push({kind:item.kind,status:response.status,...(data.error?{error:data.error}:{}),...(data.phase?{phase:data.phase}:{}),...(data.failureType?{failureType:data.failureType}:{})});return response.status;}catch{outcomes.push({kind:item.kind,status:0,error:'Browser request unavailable'});return 0;}}
+ const outcomes=[]; async function call(item){try{const response=await fetch('/__qa/password',{method:'POST',headers:{authorization:'Bearer '+item.code}});const raw=await response.text();let data;try{data=JSON.parse(raw);}catch{const providerCode=raw.match(/(?:error(?: code)?[:\s]+|Error\s+)(1\d{3})/i)?.[1];const hint=/memory/i.test(raw)?'memory':/CPU|resource limit/i.test(raw)?'resource-limit':/timed?\s*out|timeout/i.test(raw)?'timeout':/different request|request context/i.test(raw)?'request-context':'non-json';data={error:'Non-JSON provider response',phase:'provider-response',failureType:hint+(providerCode?':'+providerCode:'')};}outcomes.push({kind:item.kind,status:response.status,...(data.error?{error:data.error}:{}),...(data.phase?{phase:data.phase}:{}),...(data.failureType?{failureType:data.failureType}:{})});return response.status;}catch{outcomes.push({kind:item.kind,status:0,error:'Browser request unavailable'});return 0;}}
  (async()=>{for(const item of tickets.slice(0,5))await call(item);await Promise.all(tickets.slice(5,13).map(call));await call(tickets[13]);const response=await fetch('/__qa/password-report',{method:'POST',headers:{authorization:'Bearer '+reportCode}});const report=await response.json();report.clientOutcomes=outcomes;document.getElementById('status').textContent=report.passed?'Hosted password QA passed':'Hosted password QA did not pass';document.getElementById('result').textContent=JSON.stringify(report,null,2);})().catch(()=>{document.getElementById('status').textContent='Hosted password QA could not finish';});
  </script>`,nonce);
 }
