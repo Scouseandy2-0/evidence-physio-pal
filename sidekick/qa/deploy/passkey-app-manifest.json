@@ -1,0 +1,15 @@
+{
+  "file": "passkey-app-qa.mjs",
+  "bytes": 770959,
+  "gzipBytes": 215440,
+  "sha256": "6858cf46f42cb24aba6d402f9b4ca28ac96ef419f207344d9a535f6447f44b0e",
+  "scope": "Existing disposable QA Worker/database ONLY; full preview routes and synthetic browser authenticator; not production acceptance.",
+  "forbiddenMainDatabase": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "migrationsAdded": [
+    "0010"
+  ],
+  "migration0009Required": false,
+  "cronAdded": false
+}

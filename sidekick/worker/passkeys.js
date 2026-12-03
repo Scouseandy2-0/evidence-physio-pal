@@ -72,7 +72,8 @@ async function state(env,id){
 }
 
 async function issue(request,env,purpose,options,{ctx=null,payload=null,accountId=null,epoch=null}={}){
-  const {origin,rpID}=relyingParty(request,env), browser=token(),id=token(),now=Date.now();
+  const {origin,rpID}=relyingParty(request,env), previousBrowser=readCookie(request,browserCookie);
+  const browser=/^[\w-]{43}$/.test(previousBrowser||'')?previousBrowser:token(),id=token(),now=Date.now();
   // Indexed bounded cleanup, plus a hard pending budget for this browser/IP.
   await env.DB.prepare('DELETE FROM passkey_challenges WHERE id IN (SELECT id FROM passkey_challenges WHERE expires_at<=? LIMIT 100)').bind(now).run();
   const browserHash=await digest(browser);

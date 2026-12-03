@@ -5,6 +5,7 @@ import {authenticator} from '../qa/passkey-app-fixture.js';
 import preview from '../preview/entry.js';
 import {hashPassword,resolveAccount} from '../worker/accounts.js';
 import {createSession} from '../preview/auth.js';
+import {readFileSync} from 'node:fs';
 
 const origin='https://passkey-app-fixture.invalid',rpID=new URL(origin).hostname;
 const password='Fictional-account-password-Only-12345';
@@ -176,4 +177,50 @@ test('origin, body, limiter and preview gate fail closed; schema preserves owner
   await s.owner.call('activate',{recoveryAcknowledged:true});
   assert.throws(()=>s.DB.sql.exec("UPDATE passkey_accounts SET mode='legacy'"),/PSK_NO_PASSWORD_DOWNGRADE/);
   assert.equal((await s.DB.prepare('SELECT password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind('owner').first()).password_iterations,100000);
+});
+
+test('additive migration preserves existing account/recovery/session/workspace bytes without 0009',async()=>{
+  const DB=database({passkeyMigration:false}),now=Date.now();
+  DB.sql.exec("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES ('owner','owner@example.invalid','Owner','owner','hash','salt',100000,1,1,'emergency','email',9999999999999)");
+  await DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind('session','owner',now,now+600000,now).run();
+  DB.sql.exec("INSERT INTO workspaces VALUES ('owner','{\"fictional\":true}',39,'unchanged')");
+  const tables=['accounts','account_sessions','workspaces'],snapshot=()=>tables.map(t=>DB.sql.prepare('SELECT * FROM '+t).all());const before=snapshot();
+  DB.sql.exec(readFileSync('drizzle/0010_passkey_candidate.sql','utf8'));assert.deepEqual(snapshot(),before);
+  assert.equal(DB.sql.prepare('PRAGMA table_info(accounts)').all().some(c=>c.name==='password_rehash_only'),false);
+  assert.equal(DB.sql.prepare('SELECT count(*) n FROM passkey_accounts').get().n,0);
+});
+
+test('recovery failure rolls back code consumption, key revocation and epoch together',async()=>{
+  const s=await setup(),device=await enroll(s);await signin(s.owner,device);
+  const code=(await s.owner.call('recovery-code',{})).data.recoveryCode;await s.owner.call('activate',{recoveryAcknowledged:true});await signin(s.owner,device);
+  const before=await s.DB.prepare('SELECT * FROM passkey_accounts').first(),batch=s.DB.batch;
+  s.DB.batch=async statements=>batch([...statements.slice(0,1),s.DB.prepare('SELECT * FROM deliberate_missing_table'),...statements.slice(1)]);
+  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code})).status,503);
+  s.DB.batch=batch;
+  assert.deepEqual(await s.DB.prepare('SELECT * FROM passkey_accounts').first(),before);
+  assert.equal((await s.owner.call('/api/account')).data.account.id,'owner');
+  assert.equal((await signin(s.owner,device)).status,200);
+  assert.equal((await s.owner.call('recover',{email:'owner@example.invalid',code})).status,200);
+});
+
+test('independent positive-counter challenges cannot both create a session at the same count',async()=>{
+  const s=await setup(),device=await enroll(s),a=s.client(s.owner.cookies),b=s.client(s.owner.cookies);
+  // Prime the browser binding once, then keep it stable across independent options.
+  await a.call('auth/options',{});b.cookies.set('__Host-psk_ceremony',a.cookies.get('__Host-psk_ceremony'));
+  const options=await Promise.all([a.call('auth/options',{}),b.call('auth/options',{})]);
+  const responses=await Promise.all(options.map(o=>device.assertion(o.data.options.challenge,{counter:1})));
+  const results=await Promise.all([a.call('auth/finish',{ceremony:options[0].data.ceremony,response:responses[0]}),b.call('auth/finish',{ceremony:options[1].data.ceremony,response:responses[1]})]);
+  assert.equal(results.filter(r=>r.status===200).length,1);assert.ok(results.some(r=>[401,409].includes(r.status)));
+  assert.equal((await s.DB.prepare('SELECT count(*) n FROM passkey_sessions WHERE level=\'passkey\'').first()).n,1);
+});
+
+test('disabled account invalidates outstanding enrollment and assertion authority',async()=>{
+  const s=await setup(),device=await enroll(s);await signin(s.owner,device);
+  const options=await s.owner.call('auth/options',{});
+  // Add another owner so the database's last-owner invariant permits disabling.
+  s.DB.sql.exec("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES ('second-owner','second@example.invalid','Second','owner','x','y',100000,1,1)");
+  await s.DB.prepare('UPDATE accounts SET disabled_at=?,updated_at=? WHERE id=?').bind(Date.now(),Date.now(),'owner').run();
+  assert.equal((await s.owner.call('/api/account')).data.account,null);
+  assert.equal((await s.owner.call('auth/finish',{ceremony:options.data.ceremony,response:await device.assertion(options.data.options.challenge)})).status,401);
+  assert.equal((await s.owner.call('register/options',{})).status,401);
 });

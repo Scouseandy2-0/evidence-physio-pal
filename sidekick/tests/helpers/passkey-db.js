@@ -1,8 +1,8 @@
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-export function database({kdfMigration=false}={}){
+export function database({kdfMigration=false,passkeyMigration=true}={}){
   const sql=new DatabaseSync(':memory:');
-  for(const file of readdirSync('drizzle').filter(x=>x.endsWith('.sql')&&(kdfMigration||!x.startsWith('0009'))).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
+  for(const file of readdirSync('drizzle').filter(x=>x.endsWith('.sql')&&(kdfMigration||!x.startsWith('0009'))&&(passkeyMigration||!x.startsWith('0010'))).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
   const prepare=text=>{
     const make=args=>({text,args,async first(){return sql.prepare(text).get(...args)||null;},async all(){return {results:sql.prepare(text).all(...args)};},async run(){const result=sql.prepare(text).run(...args);return {meta:{changes:result.changes}};}});
     return {...make([]),bind:(...args)=>make(args)};

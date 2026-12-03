@@ -1,0 +1,112 @@
+// Disposable app integration transport. Never imported by a production entry.
+import preview from '../preview/entry.js';
+import {createSession} from '../preview/auth.js';
+import {readCookie,hashPassword} from '../worker/accounts.js';
+import {plan,revision,origin,fixturePassword} from './passkey-app-plan.js';
+import migration from '../drizzle/0010_passkey_candidate.sql';
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
+const hash=async s=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const valid=env=>env.PHYSIOSIDEKICK_QA_ONLY==='disposable-signin-v1'&&env.ACCOUNT_MODE==='multi'&&env.PLUS_BILLING_ENABLED==='false'&&env.PLUS_MERCHANT_READY==='false'&&typeof env.QA_SECRET==='string'&&env.QA_SECRET.length>=43;
+const json=(data,status=200)=>Response.json(data,{status,headers:{'cache-control':'no-store, private','x-content-type-options':'nosniff'}});
+const cookie=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
+const html=body=>new Response('<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated passkey app QA</title><main>'+body+'</main></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store, private','referrer-policy':'same-origin','x-robots-tag':'noindex, nofollow','content-security-policy':"default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
+function appEnv(env){
+  const next=Object.create(env);Object.defineProperties(next,{
+    PASSKEY_INTEGRATION:{value:'disposable-v1'},PASSKEY_ORIGIN:{value:origin},PASSKEY_RP_ID:{value:new URL(origin).hostname},
+    PLUS_BILLING_ENABLED:{value:'false'},PLUS_MERCHANT_READY:{value:'false'}
+  });return next;
+}
+async function snapshot(env,except){
+  const accounts=(await env.DB.prepare('SELECT * FROM accounts WHERE id!=? ORDER BY id').bind(except).all()).results;
+  const sessions=(await env.DB.prepare('SELECT * FROM account_sessions WHERE account_id!=? ORDER BY token_hash').bind(except).all()).results;
+  const workspaces=(await env.DB.prepare('SELECT * FROM workspaces WHERE owner_id!=? ORDER BY owner_id').bind(except).all()).results;
+  return hash(JSON.stringify({accounts,sessions,workspaces}));
+}
+async function active(request,env){
+  const code=readCookie(request,'__Host-psk_qa_run');if(!/^[\w-]{43}$/.test(code||''))return null;
+  return env.DB.prepare('SELECT * FROM passkey_app_qa_runs WHERE id=? AND browser_hash=? AND expires_at>? AND report IS NULL').bind(revision,await hash(code),Date.now()).first();
+}
+async function start(request,env){
+  if(request.headers.get('origin')!==origin)return json({error:'Origin mismatch'},403);
+  const text=await request.text();if(text.length>256)return json({error:'Invalid request'},400);
+  const code=new URLSearchParams(text).get('code');if(!/^[\w-]{43}$/.test(code||''))return json({error:'Invalid code'},403);
+  const raw=token(),now=Date.now();
+  const run=await env.DB.prepare('UPDATE passkey_app_qa_runs SET operator_code=NULL,operator_hash=NULL,browser_hash=? WHERE id=? AND operator_hash=? AND expires_at>? AND started_at IS NULL RETURNING account_id')
+    .bind(await hash(raw),revision,await hash(code),now).first();
+  if(!run)return json({error:'Code unavailable, expired or used'},403);
+  const accountToken=token();await env.DB.batch([
+    env.DB.prepare('UPDATE passkey_app_qa_runs SET started_at=? WHERE id=?').bind(now,revision),
+    env.DB.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind(await hash(accountToken),run.account_id,now,now+30*60000,now)
+  ]);
+  const response=html(`<h1>Isolated passkey application checks</h1><p>Synthetic authenticator and fictional account only. No real enrollment or preview records.</p><p id="status" role="status">Starting bounded checks…</p><p id="fixture-email">${run.account_id}@example.invalid</p><pre id="result"></pre><script src="/__qa/passkey-app-client.js" defer></script>`);
+  response.headers.append('set-cookie',cookie('__Host-psk_qa_run',raw,1800));
+  response.headers.append('set-cookie',cookie('__Host-psk_account',accountToken,1800));
+  response.headers.append('set-cookie',cookie('__Host-psk_preview',await createSession(env.PREVIEW_SESSION_SECRET),43200));
+  return response;
+}
+async function report(request,env,run){
+  // Body is bounded and fixed-key client result cannot fabricate server stages.
+  const text=await request.text();if(text.length>16384)return json({error:'Report too large'},413);
+  let client;try{client=JSON.parse(text);}catch{return json({error:'Invalid report'},400);}
+  const events=(await env.DB.prepare('SELECT stage,status,started_at,completed_at FROM passkey_app_qa_events WHERE run_id=? ORDER BY started_at,stage').bind(revision).all()).results;
+  const eventsPassed=Object.entries(plan).every(([stage,[,status]])=>events.some(e=>e.stage===stage&&e.status===status));
+  const unchanged=await snapshot(env,run.account_id)===run.before_hash;
+  const account=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(run.account_id).first();
+  const legacyUnchanged=await hash(JSON.stringify(account))===run.fixture_hash;
+  const result={revision,passed:eventsPassed&&client.clientPassed===true&&unchanged&&legacyUnchanged,serverStages:events.length,expectedStages:Object.keys(plan).length,
+    allServerStagesPassed:eventsPassed,clientSemanticChecksPassed:client.clientPassed===true,
+    existingQaAccountsSessionsAndWorkspacesUnchanged:unchanged,fixtureLegacyCredentialsAndRecoveryUnchanged:legacyUnchanged,
+    stages:events.map(e=>({stage:e.stage,status:e.status,startedAt:e.started_at,completedAt:e.completed_at})),
+    concurrentHttp:{requests:8,accepted:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===200).length,limited:events.filter(e=>/^burst-\d$/.test(e.stage)&&e.status===429).length},
+    hostedCpuAccepted:false,realDeviceEnrollment:false,scope:'Full preview entry and account/session/D1 handlers on existing disposable QA only. Synthetic keys generated in browser, never stored. CPU acceptance requires provider traces; successful HTTP is insufficient.'};
+  await env.DB.batch([
+    env.DB.prepare('UPDATE account_sessions SET revoked_at=? WHERE account_id=? AND revoked_at IS NULL').bind(Date.now(),run.account_id),
+    env.DB.prepare('DELETE FROM passkey_challenges WHERE account_id=? OR id IN(SELECT ceremony_id FROM passkey_app_qa_events WHERE run_id=?)').bind(run.account_id,revision),
+    env.DB.prepare('UPDATE passkey_app_qa_runs SET report=?,browser_hash=NULL,operator_code=NULL,operator_hash=NULL,expires_at=? WHERE id=?').bind(JSON.stringify(result),Date.now(),revision)
+  ]);
+  return json(result);
+}
+export default {
+ async scheduled(event,env){
+  if(!valid(env))throw Error('Disposable target refused');
+  let phase='result-schema';
+  try {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS passkey_app_qa_runs(id TEXT PRIMARY KEY,account_id TEXT NOT NULL,operator_code TEXT,operator_hash TEXT,browser_hash TEXT,expires_at INTEGER,started_at INTEGER,report TEXT,before_hash TEXT,fixture_hash TEXT)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS passkey_app_qa_events(run_id TEXT NOT NULL,stage TEXT NOT NULL,status INTEGER,started_at INTEGER,completed_at INTEGER,ceremony_id TEXT,PRIMARY KEY(run_id,stage))').run();
+  if(await env.DB.prepare('SELECT id FROM passkey_app_qa_runs WHERE id=?').bind(revision).first())return;
+  phase='passkey-schema';
+  const tables=await env.DB.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN('passkey_accounts','passkey_credentials','passkey_challenges','passkey_sessions')").first();
+  if(tables.n===0)await env.DB.batch(migration.replace(/^--.*$/gm,'').trim().split(/\n(?=CREATE )/).map(sql=>env.DB.prepare(sql)));
+  else if(tables.n!==4)throw Error('Partial passkey schema refused');
+  phase='fixture-preparation';
+  const id='passkey-app-'+crypto.randomUUID(),before=await snapshot(env,id),now=Date.now(),password=await hashPassword(fixturePassword,100000),code=token();
+  phase='fixture-account';
+  await env.DB.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(id,id+'@example.invalid','Fictional passkey app QA','member',password.hash,password.salt,password.iterations,now,now,token(),token(),now+600000).run();
+  const fixture=await env.DB.prepare('SELECT password_hash,password_salt,password_iterations,recovery_code_hash,email_reset_hash FROM accounts WHERE id=?').bind(id).first();
+  phase='fixture-ticket';
+  await env.DB.prepare('INSERT INTO passkey_app_qa_runs(id,account_id,operator_code,operator_hash,expires_at,before_hash,fixture_hash) VALUES (?,?,?,?,?,?,?)').bind(revision,id,code,await hash(code),now+30*60000,before,await hash(JSON.stringify(fixture))).run();
+  } catch(error) { console.error('passkey_app_qa_setup_failed',JSON.stringify({phase,errorName:error?.name||'Error'}));throw Error('Disposable passkey app setup failed: '+phase); }
+ },
+ async fetch(request,env,ctx){
+  if(!valid(env)||new URL(request.url).origin!==origin)return json({error:'Not found'},404);
+  const path=new URL(request.url).pathname;
+  try{
+   if(path==='/__qa/passkey-app-control'&&request.method==='GET')return html('<h1>Run isolated passkey application checks</h1><p>Existing disposable QA only. Synthetic keys, no real enrollment. The code works once.</p><form method="post"><label for="code">Execution code</label><input id="code" name="code" maxlength="43" required autocomplete="off"><button>Run app checks</button></form>');
+   if(path==='/__qa/passkey-app-control'&&request.method==='POST')return await start(request,env);
+   if(path==='/__qa/passkey-app-client.js'&&request.method==='GET')return new Response(PHYSIOSIDEKICK_QA_APP_CLIENT,{headers:{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store'}});
+   const run=await active(request,env);if(!run)return json({error:'Not found'},404);
+   if(path==='/__qa/passkey-app-report'&&request.method==='POST'&&request.headers.get('origin')===origin)return await report(request,env,run);
+   const stage=request.headers.get('x-psk-qa-stage'),expected=plan[stage];
+   if(!expected||expected[0]!==path||request.method!==(expected[2]||'POST'))return json({error:'Not found'},404);
+   if(!await env.DB.prepare('INSERT INTO passkey_app_qa_events(run_id,stage,started_at) VALUES (?,?,?) ON CONFLICT DO NOTHING RETURNING stage').bind(revision,stage,Date.now()).first())return json({error:'Stage already used'},409);
+   const response=await preview.fetch(request,appEnv(env),ctx);
+   // Store only the public ceremony identifier for bounded cleanup of anonymous
+   // login challenges. No response bodies, recovery codes or cookies in D1 logs.
+   let ceremony=null;if(stage.includes('options'))try{ceremony=(await response.clone().json()).ceremony||null;}catch{}
+   await env.DB.prepare('UPDATE passkey_app_qa_events SET status=?,completed_at=?,ceremony_id=? WHERE run_id=? AND stage=?').bind(response.status,Date.now(),ceremony,revision,stage).run();
+   return response;
+  }catch{return json({error:'Disposable app test unavailable'},503);}
+ }
+};

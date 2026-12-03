@@ -79,16 +79,21 @@ candidate/rollback package rehearsal. No production readiness is claimed yet.
 
 ## Checkpoint validation
 
-Nine local passkey application test groups passed with the real preview entry,
+Thirteen local passkey application test groups passed with the real preview entry,
 real maintained verifier, synthetic software authenticator, SQLite transactions
 and migrations 0000–0008 plus 0010 (0009 excluded). They cover preservation,
 activation prerequisites, replay/browser/purpose/expiry binding, race consumption,
 cryptographic negatives, recovery, reauthentication/session rotation, removal,
 counters/eight concurrent synced assertions, invite onboarding, gate/limiter/body
 and configuration failure. The existing 69 authentication/preview/KDF tests also
-passed. These are local results, **not hosted Free CPU acceptance** or a real
-Face ID/Touch ID enrollment. Hosted integration and further race/failure/migration
-tests remain in progress.
+passed. Additional tests verify an additive migration over pre-existing records,
+transaction rollback under injected recovery failure, positive-counter races and
+disabled-account authority. The exact QA transport/client also passed **45/45
+HTTP stages in local workerd/D1**, including 8/8 simultaneous assertions,
+post-burst recovery, unchanged legacy/other-account records, once-only setup and
+operator-code/session cleanup. See passkey-app-local-2026-12-03.json. These are
+local results, **not hosted Free CPU acceptance** or a real Face ID/Touch ID
+enrollment. Hosted integration remains in progress.
 
 Anatomy paused; no live Stripe, paid plan, provider changes, email, or repeated
 completed device/clinical/export/billing/restore QA. Free over-limit record policy
