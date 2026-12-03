@@ -19,7 +19,7 @@ try{
     outboundService:()=>{throw Error('Passkey QA cannot contact external services');},
     bindings:{QA_SECRET:randomBytes(32).toString('base64url'),PHYSIOSIDEKICK_QA_ONLY:'disposable-signin-v1',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',PREVIEW_PASSWORD:randomBytes(32).toString('base64url'),PREVIEW_SESSION_SECRET:randomBytes(32).toString('base64url')}};
   runtime=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);const db=await runtime.getD1Database('DB');
-  for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')&&!/^00(09|10|11)/.test(x)).sort()){
+  for(const name of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')&&!/^00(09|10|11|12)/.test(x)).sort()){
     const source=(await readFile('drizzle/'+name,'utf8')).replace(/--[^\n]*/g,'').trim();
     for(const match of source.matchAll(/\s*(CREATE TRIGGER[\s\S]*?END;|[^;]+;)/g))await db.prepare(match[1]).run();
   }

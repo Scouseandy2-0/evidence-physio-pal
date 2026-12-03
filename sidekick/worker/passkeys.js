@@ -2,9 +2,10 @@ import './passkey-prime.js';
 import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistrationResponse,verifyAuthenticationResponse} from '@simplewebauthn/server';
 import {isoBase64URL} from '@simplewebauthn/server/helpers';
 import {sameOrigin} from './request-origin.js';
-import {passkeyCandidate,invalidPasskeyConfig} from './passkey-policy.js';
+import {passkeyCandidate,invalidPasskeyConfig,assistedEnrollmentCandidate} from './passkey-policy.js';
 import {readCookie,normalizeEmail,cleanDisplayName} from './accounts.js';
 import {passkeyPage} from './passkey-page.js';
+import {migrationProof,validMigrationCode} from './passkey-assistance.js';
 
 const prefix='/api/account/passkeys', browserCookie='__Host-psk_ceremony';
 const ttl=5*60000, recent=5*60000, sessionTTL=7*86400000;
@@ -202,6 +203,44 @@ async function bootstrap(request,env,input){
   return json({enrollmentOnly:true},200,{'set-cookie':cookie('__Host-psk_account',s.raw,ttl/1000)});
 }
 
+async function assistedEnrollment(request,env,input){
+  requireThat(assistedEnrollmentCandidate(env),404);
+  const email=normalizeEmail(input.email);
+  requireThat(email&&validMigrationCode(input.firstCode)&&validMigrationCode(input.secondCode)&&input.firstCode!==input.secondCode,403);
+  const proof=await migrationProof(input.firstCode,input.secondCode);
+  const {origin}=relyingParty(request,env);
+  const raw=token(),hash=await digest(raw),now=Date.now(),agent=(request.headers.get('user-agent')||'').slice(0,300);
+  // One atomic batch. Only an existing active legacy account with no verified
+  // credential may redeem. Old unverified sign-up attempts can be replaced.
+  // A verified sign-in or passkey-only state cannot be reset by this path.
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO passkey_accounts(account_id,user_handle,created_at)
+      SELECT a.id,?,? FROM accounts a JOIN passkey_migration_grants g ON g.account_id=a.id
+      WHERE a.email=? AND a.disabled_at IS NULL AND g.proof_hash=? AND g.realm=? AND g.created_at<=? AND g.expires_at>?
+      ON CONFLICT(account_id) DO NOTHING`).bind(token(),now,email,proof,origin,now,now),
+    env.DB.prepare(`INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at,user_agent)
+      SELECT ?,a.id,?,?,?,? FROM accounts a JOIN passkey_migration_grants g ON g.account_id=a.id
+      JOIN passkey_accounts p ON p.account_id=a.id WHERE a.email=? AND a.disabled_at IS NULL AND p.mode='legacy'
+      AND g.proof_hash=? AND g.realm=? AND g.created_at<=? AND g.expires_at>?
+      AND NOT EXISTS(SELECT 1 FROM passkey_credentials c WHERE c.account_id=a.id AND c.last_used_at IS NOT NULL)`)
+      .bind(hash,now,now+ttl,now,agent,email,proof,origin,now,now),
+    env.DB.prepare(`INSERT INTO passkey_sessions(token_hash,account_id,epoch,level,authenticated_at)
+      SELECT s.token_hash,s.account_id,p.epoch,'enroll',? FROM account_sessions s
+      JOIN passkey_accounts p ON p.account_id=s.account_id WHERE s.token_hash=?`).bind(now,hash),
+    env.DB.prepare(`DELETE FROM passkey_credentials WHERE last_used_at IS NULL AND
+      account_id=(SELECT account_id FROM passkey_sessions WHERE token_hash=?)`).bind(hash),
+    env.DB.prepare(`DELETE FROM passkey_challenges WHERE purpose='register' AND
+      account_id=(SELECT account_id FROM passkey_sessions WHERE token_hash=?)`).bind(hash),
+    env.DB.prepare(`UPDATE account_sessions SET revoked_at=? WHERE token_hash!=? AND revoked_at IS NULL
+      AND token_hash IN(SELECT k.token_hash FROM passkey_sessions k WHERE k.level='enroll'
+        AND k.account_id=(SELECT account_id FROM passkey_sessions WHERE token_hash=?))`).bind(now,hash,hash),
+    env.DB.prepare(`DELETE FROM passkey_migration_grants WHERE proof_hash=? AND
+      account_id=(SELECT account_id FROM passkey_sessions WHERE token_hash=?)`).bind(proof,hash)
+  ]);
+  requireThat(await env.DB.prepare("SELECT token_hash FROM passkey_sessions WHERE token_hash=? AND level='enroll'").bind(hash).first(),403);
+  return json({enrollmentOnly:true},200,{'set-cookie':cookie('__Host-psk_account',raw,ttl/1000)});
+}
+
 async function manage(request,env,input,action){
   const ctx=await context(request,env);requireRecent(ctx);const now=Date.now();
   const authority=`account_id=? AND epoch=? AND EXISTS(SELECT 1 FROM account_sessions s JOIN passkey_sessions k ON k.token_hash=s.token_hash WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND k.level='passkey' AND k.authenticated_at>?)`;
@@ -312,7 +351,7 @@ export async function passkeyRouter(request,env){
   if(!passkeyCandidate(env))return path.startsWith(prefix)?json({error:'Not found'},404):null;
   try{
     relyingParty(request,env);
-    if(path==='/__preview/passkeys'&&request.method==='GET')return passkeyPage();
+    if(path==='/__preview/passkeys'&&request.method==='GET')return passkeyPage({assisted:assistedEnrollmentCandidate(env)});
     if(path==='/__preview/passkeys.js'&&request.method==='GET'){
       const client=typeof PHYSIOSIDEKICK_PASSKEY_CLIENT==='undefined'?'':PHYSIOSIDEKICK_PASSKEY_CLIENT;
       requireThat(client,503);return new Response(client,{headers:{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store, private'}});
@@ -334,6 +373,7 @@ export async function passkeyRouter(request,env){
     await limit(request,env,path.slice(prefix.length));const input=await body(request);
     const action=path.slice(prefix.length+1);
     if(action==='bootstrap')return await bootstrap(request,env,input);
+    if(action==='assist')return await assistedEnrollment(request,env,input);
     if(action==='register/options')return await registerOptions(request,env,input);
     if(action==='register/finish')return await registerFinish(request,env,input);
     if(action==='auth/options')return await authOptions(request,env,input);

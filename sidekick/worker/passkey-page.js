@@ -1,4 +1,4 @@
-export function passkeyPage(){
+export function passkeyPage({assisted=false}={}){
  return new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhysioSidekick passkeys — private QA</title>
  <style>:root{font:1rem/1.6 system-ui;color:#173653;background:#f1f6fc}body{margin:0;padding:24px}main{max-width:640px;margin:auto;background:white;padding:24px;border-radius:12px}h1{line-height:1.2}label{display:block;margin-top:12px}input:not([type=checkbox]){box-sizing:border-box;width:100%;padding:12px;font:inherit}button{padding:12px 16px;margin:8px 8px 8px 0;font:inherit;border-radius:6px;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1767ad;outline-offset:3px}section{border-top:1px solid #dce6f1;margin-top:24px;padding-top:16px}#status{padding:12px;background:#eff6ff}#recovery-code{font-family:monospace}</style>
  <script src="/__preview/passkeys.js" defer></script></head><body><main><h1>PhysioSidekick passkeys</h1><p>Private QA only. Use fictional accounts. Passkeys added here will work only on this QA address.</p>
@@ -7,6 +7,11 @@ export function passkeyPage(){
  <section><h2>Add a passkey</h2><p>For an existing account, start from your signed-in session and enter your separately saved emergency recovery code. After adding the passkey, sign in with it before enabling passkey-only access.</p>
  <form id="bootstrap"><label for="emergency-code">Existing emergency recovery code</label><input id="emergency-code" name="emergencyCode" type="password" autocomplete="off" maxlength="43" required><button>Verify enrollment access</button></form>
  <button id="enroll" type="button">Add a passkey</button><p>Adding another passkey requires identity verification within the last five minutes. You may keep up to eight.</p><ul id="credentials"></ul><button id="refresh" type="button">Refresh account status</button></section>
+ ${assisted?`<section><h2>Set up a passkey with help</h2><p>Use both one-time codes from the preview operator. They must have reached you separately. This only lets you add a passkey, not open your workspace. Never send the codes to support.</p>
+ <form id="assist" method="post" action="/api/account/passkeys/assist"><label for="assist-email">Existing account email</label><input id="assist-email" name="email" type="email" autocomplete="email" required>
+ <label for="assist-first">First setup code</label><input id="assist-first" name="firstCode" type="password" autocomplete="off" maxlength="43" required>
+ <label for="assist-second">Second setup code</label><input id="assist-second" name="secondCode" type="password" autocomplete="off" maxlength="43" required>
+ <button>Verify setup codes</button></form></section>`:''}
  <section><h2>Save recovery and switch access</h2><p>A recovery code replaces lost passkeys. Save it separately in a password manager. Recovery revokes all previous passkeys and sessions and grants five minutes to enroll a replacement.</p>
  <button id="generate-recovery" type="button">Generate recovery code</button><label for="recovery-code">Recovery code, shown once</label><input id="recovery-code" readonly autocomplete="off" spellcheck="false">
  <label><input id="saved" type="checkbox"> I saved the recovery code securely.</label><button id="activate" type="button">Enable passkey-only access</button><p>This disables password and email-code account recovery. Keep your saved recovery code.</p></section>

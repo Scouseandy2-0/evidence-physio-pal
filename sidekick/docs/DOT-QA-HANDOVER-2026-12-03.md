@@ -1,3 +1,7 @@
+## Latest: assisted setup implemented and verified locally
+
+See [PASSKEY-ASSISTANCE-2026-12-03.md](PASSKEY-ASSISTANCE-2026-12-03.md). The signed-out owner/member path uses two independent operator-provided codes and grants enrollment only. Local bundled workerd/D1 passed. Main release remains blocked pending disposable hosted Free-plan verification and approval of the real identity/issuance procedure. No actual account, preview, or Cloudflare setting changed.
+
 ## Latest: local passkey cutover and rollback rehearsal passed
 
 Read [PASSKEY-CUTOVER-REHEARSAL-2026-12-03.md](PASSKEY-CUTOVER-REHEARSAL-2026-12-03.md). The fictional two-account rehearsal preserved credentials, recovery fields and learning records, and the compatible candidate resumed after maintenance. **Do not promote**: a legacy account without an active session or saved emergency code has no transition path in the current QA build. Next design a distinct continuity policy and review a scoped main candidate on disposable hosting. No remote deployment or schema change was made.

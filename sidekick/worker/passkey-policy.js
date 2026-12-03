@@ -13,3 +13,9 @@ export function passkeyCandidate(env) {
 export function invalidPasskeyConfig(env) {
   return !!env.PASSKEY_INTEGRATION && !passkeyCandidate(env);
 }
+
+// Only the reviewed disposable passkey environment may exercise assisted
+// enrollment. A main-preview configuration cannot turn this candidate on.
+export function assistedEnrollmentCandidate(env) {
+  return passkeyCandidate(env) && env.PASSKEY_ASSISTED_ENROLLMENT === 'qa-v1';
+}

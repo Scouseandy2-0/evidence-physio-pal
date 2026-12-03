@@ -64,3 +64,14 @@ if(!browserSupportsWebAuthn()){
   status.textContent='This browser does not support passkeys. Open this page in a current browser.';
 }
 window.addEventListener('pagehide',()=>{recovery.value='';});
+
+document.querySelector('#assist')?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  run(async()=>{
+    const values={email:form.elements.email.value.trim(),firstCode:form.elements.firstCode.value.trim(),secondCode:form.elements.secondCode.value.trim()};
+    form.elements.firstCode.value='';form.elements.secondCode.value='';
+    await api('assist',values);
+    status.textContent='Setup verified. Press Add a passkey within five minutes.';
+  });
+});
