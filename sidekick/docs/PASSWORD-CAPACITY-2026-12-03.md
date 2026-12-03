@@ -1,5 +1,7 @@
 # Password storage, capacity and authorised preview promotion — 3 December 2026
 
+**Safety hold:** stronger-password hosted acceptance failed with confirmed CPU exhaustion on the existing Workers Free plan. Do not promote this candidate or apply 0009. The separately prepared guard-only release is tracked in GUARD-RELEASE-2026-12-03.md.
+
 Baseline f427470a9e51e0e5502ef748a03c3eb1143c094a, branch fix/email-recovery-20261202-163755. The owner explicitly authorised password/capacity work and changes/deployment to the existing app on 3 December. This supersedes the earlier no-preview-promotion restriction for this bounded update. Preserve existing learning records and recovery options; keep the existing gate/invite model, Free downgrade rule, paused anatomy and disabled live billing.
 
 ## Implemented candidate

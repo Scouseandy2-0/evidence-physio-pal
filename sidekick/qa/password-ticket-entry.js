@@ -2,7 +2,7 @@
 // account session, expose provider secrets, or touch the real preview/database.
 import {executePasswordCase} from './password-entry.js';
 import {PasswordKdfUnavailable} from '../worker/password-kdf.js';
-const revision='password-http-ticket-r3';
+const revision='password-http-ticket-r4';
 const plans=['legacy','register','change','recovery','burst',...Array(8).fill('derive'),'derive-after'];
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));

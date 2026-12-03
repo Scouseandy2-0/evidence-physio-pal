@@ -1,0 +1,41 @@
+{
+  "release": "2026-12-03-account-quota-guards",
+  "guardBase": "f427470a9e51e0e5502ef748a03c3eb1143c094a",
+  "originalBase": "2d5a81a01efa0e7a1866a9ea1a2af284a698456b",
+  "wrapperBase": "1aefe1107013509025165604a67fac08fa76ab77",
+  "artifacts": [
+    {
+      "file": "preview-guard-candidate.mjs",
+      "bytes": 171558,
+      "gzipBytes": 52691,
+      "sha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148"
+    },
+    {
+      "file": "preview-guard-maintenance.mjs",
+      "bytes": 171981,
+      "gzipBytes": 52797,
+      "sha256": "677d167661e3b327881aebeb3379d15b2cbbf8c689f5da302e18d12c0240caa0"
+    },
+    {
+      "file": "preview-guard-rollback.mjs",
+      "bytes": 126344,
+      "gzipBytes": 38372,
+      "sha256": "85104ebaec9d60175bf987a9bb25df0088243bef2edd20c087d554830c347ab0"
+    }
+  ],
+  "embeddedTextPaths": [
+    "/research.js",
+    "/help.js",
+    "/privacy.html",
+    "/storage.html",
+    "/support.html"
+  ],
+  "passwordAlgorithmChanged": false,
+  "requiredMigrations": [
+    "0007_account_login_budgets.sql",
+    "0008_publication_budgets.sql"
+  ],
+  "excludedMigration": "0009_password_rehash.sql",
+  "anatomyAssetsChanged": false,
+  "liveBillingEnabled": false
+}

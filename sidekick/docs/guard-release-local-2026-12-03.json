@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "release": "2026-12-03-account-quota-guards",
+  "checks": [
+    "Packaged guard Worker signs in an existing legacy fixture",
+    "Sign-in leaves credential and recovery storage unchanged",
+    "Existing workspace and revision remain readable",
+    "Coupled help asset identifies the guard-only release",
+    "Coupled research client cannot bypass an unavailable quota guard",
+    "Coupled support copy distinguishes clearing learning records from account closure",
+    "Existing public asset binding is retained with the release header",
+    "Exhausted research allowance is blocked before any provider request",
+    "Cross-origin account login stays rejected",
+    "Logout GET remains a confirmation page",
+    "Logout GET does not revoke an existing account session",
+    "Cross-origin logout stays rejected",
+    "Same-origin logout clears gate and account access",
+    "Server-revoked account session cannot read a workspace",
+    "Eight racing legacy login attempts share the exact five-attempt budget",
+    "Guard release needs only migrations through 0008",
+    "Login and logout checks leave saved work unchanged",
+    "preview-guard-candidate.mjs excludes the unaccepted password-strength change",
+    "preview-guard-maintenance.mjs excludes the unaccepted password-strength change",
+    "preview-guard-rollback.mjs excludes the unaccepted password-strength change"
+  ],
+  "runtimeKind": "Local workerd/D1 with exact packaged guard Worker; no hosted capacity claim",
+  "passwordAlgorithmChanged": false,
+  "providerRequests": 0
+}
