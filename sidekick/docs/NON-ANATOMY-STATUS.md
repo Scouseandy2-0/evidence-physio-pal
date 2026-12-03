@@ -1,5 +1,7 @@
 # PhysioSidekick non-anatomy completion record
 
+Current continuation: [sign-in hardening](SIGNIN-HARDENING-2026-12-03.md). Origin/logout/account-budget changes pass 66 targeted tests, 8 native-browser checks and 18 disposable local Workers checks. Hosted verification is prepared but pending; the existing BESS preview is untouched. Password-hashing policy remains unchanged until hosted runtime evidence. Completed QA and the Free downgrade rule below remain authoritative.
+
 2 December 2026, evening. Andrew requested completion and verification of the existing app except anatomy while replacement-tool discussions continue. Anatomy asset/content integration is paused; V1-A remains in the fixed scope, not silently dropped. This record is the current work list for all other areas and supersedes older contradictory TODO checkpoints.
 
 ## Current state

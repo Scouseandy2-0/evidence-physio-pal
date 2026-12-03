@@ -1,11 +1,12 @@
 // Invite-only individual accounts for the independent preview.
 //
 // This is deliberately scoped to the password-protected preview. It is not a
-// public registration system, does not send email and is not a substitute for
+// public registration system; owner-only recovery email is separately gated. It is not a substitute for
 // the ChatGPT Sites identity integration. The outer preview gate must still be
 // enabled. Account sessions are opaque random tokens; only their SHA-256 hashes
 // are stored. Passwords use PBKDF2-HMAC-SHA-256 with a per-account salt.
 import { memberHeaders } from './membership.js';
+import { sameOrigin } from './request-origin.js';
 
 export const ACCOUNT_COOKIE = '__Host-psk_account';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -91,7 +92,7 @@ export async function verifyPassword(password, row) {
   const salt = fromBase64url(row.password_salt);
   const expected = fromBase64url(row.password_hash);
   const iterations = Number(row.password_iterations);
-  if (!salt || !expected || !Number.isSafeInteger(iterations) || iterations < 100_000 || iterations > 1_000_000) return false;
+  if (salt?.length !== 16 || expected?.length !== 32 || !Number.isSafeInteger(iterations) || iterations < 100_000 || iterations > 1_000_000) return false;
   let actual;
   try { actual = await derive(password, salt, iterations); } catch { return false; }
   return equalBytes(actual, expected);
@@ -186,21 +187,24 @@ async function rateLimit(env, request, scope, extra = '') {
   }
 }
 
+async function accountLoginLimit(env, email) {
+  const key = `physiosidekick-account-login-identity:${base64url(await sha256(email))}`;
+  let status = 503;
+  try {
+    const result = await env.PREVIEW_LOGIN_LIMITER?.limit({ key });
+    if (result?.success === true) return { ok: true };
+    if (result?.success === false) status = 429;
+  } catch {}
+  // Counts/reasons only; no email, IP, password, cookie, token or limiter key.
+  console.warn('account_login_guard', JSON.stringify({ scope: 'account', status }));
+  return { ok: false, status };
+}
+
 function apiJSON(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { ...memberHeaders, ...headers }
   });
-}
-
-// Fetch requests carry Origin. Some same-origin HTML form posts omit it but
-// still carry Sec-Fetch-Site; accept only that explicit same-origin signal.
-// A request with neither header is rejected rather than treated as local.
-function sameOrigin(request) {
-  const url = new URL(request.url);
-  const origin = request.headers.get('origin');
-  if (origin !== null) return origin === url.origin;
-  return ['same-origin', 'none'].includes(request.headers.get('sec-fetch-site') || '');
 }
 
 async function accountByEmail(env, email) {
@@ -369,7 +373,7 @@ ${error ? `<p class="error" role="alert">${escapeHTML(error)}</p>` : ''}
 </form>
 <p class="small"><a href="/__preview/account/recovery">Forgot password?</a></p>
 <p class="small">Have an invite code? <a href="/__preview/account/register">Create your account</a>.</p>
-<p class="small">No public registration. Paid subscriptions remain closed. <a href="/__preview/logout">Sign out of the preview gate</a>.</p>`
+<p class="small">No public registration. Paid subscriptions remain closed.</p><form method="post" action="/__preview/logout"><button type="submit">Sign out of the preview gate</button></form>`
   });
 }
 
@@ -440,6 +444,11 @@ async function loginAccount(env, { email, password }, request, now) {
   const normalized = normalizeEmail(email);
   if (!normalized) return { error: 'Enter a valid email address.', status: 400 };
   if (typeof password !== 'string' || password.length < 1) return { error: 'Enter your password.', status: 400 };
+  if (password.length > 128) return { error: 'Use no more than 128 characters for your password.', status: 400 };
+  // Separate from the existing per-IP budget: rotating IPs must not provide
+  // unlimited guesses at one normalised account. Applies to unknown emails too.
+  const budget = await accountLoginLimit(env, normalized);
+  if (!budget.ok) return { error: budget.status === 429 ? 'Too many sign-in attempts. Try again shortly.' : 'Sign-in is temporarily unavailable.', status: budget.status };
   const row = await accountByEmail(env, normalized);
   if (!row) {
     await dummyPasswordCheck(password);
@@ -518,7 +527,7 @@ async function handleAccountsAPI(request, env) {
     const limit = await rateLimit(env, request, 'login');
     if (!limit.ok) return apiJSON({ error: limit.status === 429 ? 'Too many sign-in attempts. Try again shortly.' : 'Sign-in is temporarily unavailable.' }, limit.status);
     const result = await loginAccount(env, body, request, now);
-    if (result.error) return apiJSON({ error: result.error }, result.status || 400);
+    if (result.error) return apiJSON({ error: result.error }, result.status || 400, [429,503].includes(result.status) ? {'retry-after':'60'} : {});
     return apiJSON({ account: result.account, session: sessionInfo(result.session) }, 200, { 'set-cookie': sessionCookie(result.token) });
   }
   if (request.method === 'POST' && path === '/api/account/logout') {

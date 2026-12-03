@@ -1,5 +1,7 @@
 # PhysioSidekick QA handover — 3 December 2026
 
+Current continuation: [sign-in hardening](SIGNIN-HARDENING-2026-12-03.md). Origin/logout/account-budget changes pass 66 targeted tests, 8 native-browser checks and 18 disposable local Workers checks. Hosted verification is prepared but pending; the existing BESS preview is untouched. Password-hashing policy remains unchanged until hosted runtime evidence. Completed QA and the Free downgrade rule below remain authoritative.
+
 Start here when resuming in Work. This records testing, not release approval. No application code or deployed preview changed during the QA pass.
 
 ## Source and constraints

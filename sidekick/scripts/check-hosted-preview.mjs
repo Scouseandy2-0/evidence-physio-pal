@@ -1,6 +1,6 @@
 // Read-only post-deployment checks. No passwords, cookies or user data.
 import assert from 'node:assert/strict';
-const origin = 'https://physiosidekick-preview.theconfidentphysio.workers.dev';
+const origin = process.env.PHYSIOSIDEKICK_HOSTED_ORIGIN || 'https://physiosidekick-preview.theconfidentphysio.workers.dev';
 const checks = [];
 const get = async (path, headers = {}) => fetch(origin + path, { redirect: 'manual', headers, signal: AbortSignal.timeout(15000) });
 const sameOrigin = location => {
@@ -17,7 +17,7 @@ function assertSecurityHeaders(response, path) {
   assert.match(response.headers.get('strict-transport-security') || '', /max-age=31536000/, `${path} HSTS`);
   assert.equal(response.headers.get('x-frame-options'), 'DENY', `${path} frame options`);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff', `${path} nosniff`);
-  const nativeFormPage = ['/__preview/login', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup', '/__preview/account/recovery-email'].includes(path);
+  const nativeFormPage = ['/__preview/login', '/__preview/logout', '/__preview/account/login', '/__preview/account/register', '/__preview/account/recovery', '/__preview/account/recovery-setup', '/__preview/account/recovery-email'].includes(path);
   assert.equal(response.headers.get('referrer-policy'), nativeFormPage ? 'same-origin' : 'no-referrer', `${path} referrer policy`);
   assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin', `${path} COOP`);
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin', `${path} CORP`);
@@ -92,19 +92,11 @@ await accountLogin.body?.cancel();
 checks.push(['/api/account/login', accountLogin.status, 'blocked before preview gate']);
 
 const logout = await get('/__preview/logout');
-assert.equal(logout.status, 303);
-assert.equal(sameOrigin(logout.headers.get('location')).pathname, '/__preview/login');
-const cleared = typeof logout.headers.getSetCookie === 'function' ? logout.headers.getSetCookie() : [logout.headers.get('set-cookie')].filter(Boolean);
-assert.ok(cleared.some(value => value.startsWith('__Host-psk_preview=') && /Max-Age=0/.test(value)), 'preview cookie must clear');
-for (const value of cleared) {
-  assert.match(value, /Path=\//);
-  assert.match(value, /HttpOnly/);
-  assert.match(value, /Secure/);
-  assert.match(value, /SameSite=(Lax|Strict)/);
-}
-assert.ok(cleared.some(value => value.startsWith('__Host-psk_preview=') && /SameSite=Strict/.test(value)), 'preview cookie must be SameSite=Strict');
+assert.equal(logout.status, 200);
+assert.equal(logout.headers.get('set-cookie'), null, 'logout GET must not clear a session');
+assert.match(await logout.text(), /form method="post" action="\/__preview\/logout"/);
 assertSecurityHeaders(logout, '/__preview/logout');
-checks.push(['/__preview/logout', logout.status, 'clears cookie with secure flags']);
+checks.push(['/__preview/logout', logout.status, 'read-only sign-out confirmation']);
 
 console.log(JSON.stringify({
   scope: 'Public unauthenticated checks on the independent preview; no credentials, cookies or workspace contents',

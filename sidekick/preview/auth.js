@@ -5,6 +5,7 @@
 // integration remains the production sign-in path. It must not be reused for
 // multiple users, paid access or identifiable patient information.
 import { accountMode, clearAccountSession } from '../worker/accounts.js';
+import { sameOrigin } from '../worker/request-origin.js';
 
 const COOKIE_NAME = '__Host-psk_preview';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -207,9 +208,7 @@ async function handleLogin(request, env, url) {
   if (request.method !== 'POST') {
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST', 'cache-control': 'no-store' } });
   }
-  const origin = request.headers.get('origin');
-  const fetchSite = request.headers.get('sec-fetch-site');
-  if ((origin !== null && origin !== url.origin) || (origin === null && fetchSite !== 'same-origin') || (fetchSite && !['same-origin', 'none'].includes(fetchSite))) {
+  if (!sameOrigin(request)) {
     return loginPage({ error: 'Open the sign-in page directly and try again.', status: 403 });
   }
   const limit = await loginLimit(request, env);
@@ -240,6 +239,16 @@ async function handleLogin(request, env, url) {
 }
 
 async function logout(request, env) {
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const body = `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign out · PhysioSidekick</title><style>body{font:1rem/1.6 system-ui,sans-serif;color:#173653;background:#f1f6fc;padding:24px}main{max-width:430px;margin:8vh auto;padding:24px;background:white;border-radius:16px}button{min-height:48px;padding:12px 24px;font:inherit;background:#1767ad;color:white;border:0;border-radius:8px}a{color:#175ca4}a:focus-visible,button:focus-visible{outline:3px solid #4e729d;outline-offset:3px}</style><main><h1>Sign out of PhysioSidekick?</h1><p>This signs out of your account and the private preview on this browser.</p><form method="post" action="/__preview/logout"><button type="submit">Sign out</button></form><p><a href="/">Return to the app</a></p></main></html>`;
+    return new Response(request.method === 'HEAD' ? null : body, { headers: {
+      'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, private',
+      'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'same-origin'
+    } });
+  }
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD, POST', 'cache-control': 'no-store' } });
+  if (!sameOrigin(request)) return new Response('Request origin does not match.', { status: 403, headers: { 'cache-control': 'no-store' } });
+
   const headers = new Headers({
     location: '/__preview/login',
     'cache-control': 'no-store',

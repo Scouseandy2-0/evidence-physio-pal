@@ -43,7 +43,10 @@ const server = createServer(async (req, res) => {
     let body = await response.text();
     // Add only a test navigation link; the real form/CSP/policy are unchanged.
     if (response.headers.get('content-type')?.includes('text/html')) body = body.replace('</body>', `<a id="privacy-link" href="${externalOrigin}/target">External privacy check</a></body>`);
-    res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(body);
+    const headers=Object.fromEntries(response.headers);
+    const setCookies=response.headers.getSetCookie();
+    if(setCookies.length) headers['set-cookie']=setCookies;
+    res.writeHead(response.status, headers); res.end(body);
   } catch { res.writeHead(500); res.end('Fictional QA server failed.'); }
 });
 await new Promise(resolveReady => server.listen(0, '127.0.0.1', resolveReady));
@@ -104,6 +107,19 @@ try {
   assert.equal(limiterCalls, callsBefore);
   assert.match(await page.locator('.error').innerText(), /sign-in page directly/i);
   checks.push('A cross-origin native login form is rejected without consuming the login budget.');
+  await page.goto(`${origin}/__preview/logout`);
+  assert.equal((await page.getByRole('heading', {name:'Sign out of PhysioSidekick?'}).count()),1);
+  const logoutNavigation=await page.goto(`${origin}/__preview/account/login`);
+  assert.equal(logoutNavigation.status(),200);
+  checks.push('Opening preview logout shows confirmation and keeps the preview session active.');
+  await page.goto(`${origin}/__preview/logout`);
+  await submit('Sign out');
+  assert.equal(requests.at(-1).path,'/__preview/logout');
+  assert.equal(requests.at(-1).origin,origin);
+  assert.equal(requests.at(-1).status,303);
+  const afterLogout=await page.goto(`${origin}/__preview/account/login`);
+  assert.equal(new URL(page.url()).pathname,'/__preview/login');
+  checks.push('A native same-origin logout POST clears the preview session and protected navigation returns to its gate.');
   const report = { checkedAt: new Date().toISOString(), browser: await browser.version(),
     scope: 'Actual packaged Worker, local HTTP loopback, native Chromium form navigation, fictional credentials/storage, no CSP bypass. Not a physical Safari or real-account acceptance result.',
     passed: true, checks, requests };

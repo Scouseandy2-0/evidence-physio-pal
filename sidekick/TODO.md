@@ -373,3 +373,16 @@ Current findings/evidence: docs/review-follow-up-2026-12-02.md.
 - [x] Separate owner approval from unperformed external independent review and preserve documented residual findings.
 
 Canonical scope/version/evidence: docs/owner-signoffs-2026-12-02.md and its JSON record. This documentation-only update needs no deployment. Anatomy, Stripe/provider evidence and public/paid release remain separately controlled.
+
+## Sign-in hardening continuation — 3 December
+
+- [x] Read Dot handover first, verify bbc2f2f head and clean local working tree, fast-forward before edits.
+- [x] Make preview logout navigation read-only; require same-origin POST for revocation/cookie clearing.
+- [x] Share strict origin validation and add per-account login throttling alongside the IP budget.
+- [x] Verify 66 focused Node checks, 8 native-browser checks and 18 disposable local Workers checks, plus both builds/packaged guards.
+- [x] Preserve Dot storage-page clarification in its generator.
+- [x] Prepare a target-guarded hosted sign-in QA runner; dry-run the deployment bundle.
+- [ ] Run that isolated hosted QA from the Mac’s authorised Cloudflare session and inspect the PBKDF2 receipt.
+- [ ] Resolve stronger password hashing, MFA/identity and operational alerting before wider use; no owner credential changes made.
+
+See docs/SIGNIN-HARDENING-2026-12-03.md. Existing preview/owner records, billing, anatomy and completed restore/Stripe/downgrade QA are untouched.

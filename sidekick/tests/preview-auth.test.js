@@ -170,7 +170,7 @@ test('a tampered or expired session is rejected', async () => {
 });
 
 test('logout clears the session and returns to the sign-in page', async () => {
-  const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`), env, {}, fakeApp);
+  const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {method:'POST',headers:{origin}}), env, {}, fakeApp);
   assert.equal(response.status, 303);
   assert.equal(response.headers.get('location'), '/__preview/login');
   assert.match(response.headers.get('set-cookie'), /Max-Age=0/);
@@ -242,4 +242,22 @@ test('preview login rejects absent origin provenance and accepts browser same-or
     assert.equal(response.status, fetchSite === 'same-origin' ? 303 : 403);
     if (response.status === 403) assert.equal(response.headers.get('set-cookie'), null);
   }
+});
+
+test('preview logout navigation is read-only and only a same-origin POST clears cookies', async () => {
+  for (const method of ['GET', 'HEAD']) {
+    const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {method}), env, {}, fakeApp);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('set-cookie'), null);
+    if (method === 'GET') assert.match(await response.text(), /form method="post" action="\/__preview\/logout"/);
+    else assert.equal(await response.text(), '');
+  }
+  for (const headers of [{}, {origin:'null'}, {origin:'https://hostile.example'}, {'sec-fetch-site':'none'}, {origin,'sec-fetch-site':'cross-site'}]) {
+    const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {method:'POST',headers}), env, {}, fakeApp);
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get('set-cookie'), null);
+  }
+  const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {method:'DELETE',headers:{origin}}), env, {}, fakeApp);
+  assert.equal(response.status,405);
+  assert.equal(response.headers.get('set-cookie'),null);
 });

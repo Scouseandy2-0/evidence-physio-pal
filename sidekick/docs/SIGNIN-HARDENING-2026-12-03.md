@@ -1,0 +1,52 @@
+# Sign-in hardening continuation — 3 December 2026
+
+Baseline: bbc2f2f14df8aa5affc6b155dc567dc0b714d50c on fix/email-recovery-20261202-163755. Read DOT-QA-HANDOVER-2026-12-03.md first. No existing hosted preview or owner record was read or changed in this continuation. The source candidate below has not been promoted to that preview.
+
+## Implemented
+
+- Preview logout GET/HEAD now renders a read-only confirmation. Only a same-origin POST clears both cookies and revokes the account session. Native account sign-in provides a POST sign-out form; existing app links reach the safe confirmation page.
+- Preview/account mutations share origin validation. Missing provenance, null/foreign Origin, contradictory cross-site Fetch Metadata and navigation-only `Sec-Fetch-Site: none` without Origin are rejected. Explicit same-origin metadata remains a fallback when browsers omit Origin. Native form pages retain same-origin referrer policy for legitimate submissions.
+- A separate normalised-account login budget supplements the existing IP budget. It is shared by native/API login, also applies to unknown addresses, and fails closed before credential lookup when throttled or unavailable. Changing IP cannot reset that account bucket. Cloudflare rate limiting remains location-based/eventually consistent; this is not a claim of a global transactional lockout.
+- Rejection telemetry contains only a fixed event, scope and status; no email, IP, password, session/token or limiter key. Provider alerting/retention is still a separate configuration task.
+- Bound sign-in password length to the existing 128-character policy and reject malformed stored salt/hash lengths. Existing valid 100000-iteration account rows remain compatible. No password/reset/email/MFA change, migration or rehash occurs.
+- Corrected the local browser harness to preserve separate Set-Cookie headers, so clearing two cookies is actually verified by Chromium.
+- Corrected the business-page generator to preserve the account-closure clarification committed in dccb08d. A build had regenerated its older sentence; the generated storage page now remains identical to the baseline. This preserves the handover copy rather than introducing a new notice change.
+
+## New verification only
+
+| Check | Result | Boundary |
+|---|---|---|
+| Targeted auth/security/UI/target-guard Node suite | 66/66 | Disposable in-memory SQLite; no existing accounts |
+| Packaged Worker native Chromium forms | 8/8 | New logout checks plus relevant native-form regressions; ordinary browser security, fictional credentials; signin-browser-local-2026-12-03.json |
+| Actual local Workers runtime/D1/rate-limit bindings | 18/18 | workerd 1.20261129.1 through Miniflare; fresh temporary database, removed after run; signin-runtime-local-2026-12-03.json |
+| PBKDF2 known answers | 100000 and 600000 iterations both correct locally | Local runtime success does not establish hosted support or hosted CPU cost |
+| Syntax/build/package guards | Pass | Both builds, both packaged Worker checks and protected-preview target/billing guard |
+| Wrangler isolated QA deployment dry-run | Pass | Wrangler 4.170.0 with fictional IDs/secrets; no upload/provider mutation |
+| Hosted sign-in candidate | Pending | This workspace has no Cloudflare CLI credential. Prepared Mac runner uses its existing Wrangler session, only new QA resources |
+
+Do not rerun the completed restore, Stripe monthly payment, localhost webhook, renewal/downgrade or broad device QA just to resume this task. Membership, workspace and billing implementation files are unchanged. The Free rule stays: existing records remain readable/exportable above the Free allowance, while additions above that allowance are blocked. Both billing flags remain false; anatomy is paused.
+
+## Password hashing decision remains open
+
+The production default is deliberately still 100000 PBKDF2-HMAC-SHA-256 iterations. The reviewed OWASP guidance recommends 600000 for PBKDF2-SHA-256. Cloudflare documents WebCrypto support but that alone does not verify a hosted iteration/CPU limit. The local 600000 known-answer result is encouraging, not migration approval. Obtain the hosted receipt before choosing a compatible stronger hashing/authentication approach. Do not silently fall back to a weaker hash for newly configured stronger credentials, chain custom PBKDF2 constructions, reset the owner password or alter existing hashes to manufacture a pass.
+
+Primary references reviewed: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html ; https://developers.cloudflare.com/workers/runtime-apis/web-crypto/ ; https://developers.cloudflare.com/workers/runtime-apis/nodejs/crypto/ . MFA, compromised-password screening and broader identity/monitoring arrangements remain separately open for wider access; this batch does not claim to complete them or an external penetration test.
+
+## Guarded hosted QA
+
+scripts/bootstrap-mac-signin-qa.sh downloads one reviewed full source SHA into a new temporary checkout and installs pinned Wrangler 4.170.0 outside the application dependencies. scripts/deploy-signin-qa.mjs verifies the logged-in account, creates a NEW physiosidekick-signin-qa-<random> Worker and a matching NEW EU disposable D1, validates the target before migration/upload, applies migrations only there and deploys qa/signin-entry.js. It never loads the production wrangler.jsonc or .dev.vars. The exact preview name, database ID, production entry point, other routes/services and enabled billing fail guard validation.
+
+The QA Worker has no asset deployment, public registration, email or payment credentials. Its test-only endpoint requires a separate random secret, a QA-only marker and disabled billing flags. The guarded self-test exercises the actual preview/account handlers with newly created fictional rows and records hosted PBKDF2 support/known-answer results. That endpoint and its probe are not imported into either production build.
+
+Account/provider IDs, generated secrets, setup logs and the receipt stay in a private Mac folder. The runner prints only pass counts and the non-sensitive hashing result. A setup error stops without falling back to another database/Worker or the existing preview. Multiple Cloudflare accounts require explicitly selecting one of the accounts returned by Wrangler; no account is guessed. If Wrangler is not logged in, sign in locally and rerun the isolated runner. The authenticated session/token is never copied into this repository.
+
+The new QA Worker/database remain protected with fictional records for inspection. No automatic deletion of resources occurs. Review their exact private config before any later cleanup. The original protected preview is intentionally unchanged even after hosted QA succeeds; promotion remains a separate action.
+
+Local reproduction (optional QA dependencies stay outside package-lock.json):
+
+```sh
+PHYSIOSIDEKICK_QA_MODULES=/path/to/qa/node_modules node scripts/check-signin-runtime.mjs
+PHYSIOSIDEKICK_QA_MODULES=/path/to/qa/node_modules node scripts/check-browser-preview-auth.mjs docs/new-signin-browser-report.json
+```
+
+The updated general hosted checker expects read-only logout confirmation; do not run it against the old preview and interpret the expected old behaviour as a regression. The separate QA runner is the next action.

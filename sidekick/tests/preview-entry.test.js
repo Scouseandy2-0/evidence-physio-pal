@@ -94,7 +94,7 @@ test('account pages remain behind the preview gate and mutation methods are not 
 test('native sign-in and registration pages preserve same-origin provenance without enabling cross-origin disclosure', async () => {
   const env = { ...baseEnv(), ACCOUNT_MODE: 'multi', DB: {} };
   const token = await createSession(env.PREVIEW_SESSION_SECRET);
-  for (const path of ['/__preview/login', '/__preview/account/login', '/__preview/account/register']) {
+  for (const path of ['/__preview/login', '/__preview/logout', '/__preview/account/login', '/__preview/account/register']) {
     const response = await entry.fetch(new Request(`${origin}${path}`, { headers: { cookie: `__Host-psk_preview=${token}` } }), env, {});
     assert.equal(response.status, 200, path);
     assert.match(await response.text(), /<form method="post"/, path);

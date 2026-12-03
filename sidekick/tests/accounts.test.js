@@ -149,8 +149,9 @@ test('account login rate limiting keys on the connecting IP, not the submitted e
   const headers = { 'cf-connecting-ip': '203.0.113.5' };
   await accountsAPI(request('/api/account/login', { method: 'POST', headers, body: { email: 'one@example.com', password: 'wrong-password-123' } }), e);
   await accountsAPI(request('/api/account/login', { method: 'POST', headers, body: { email: 'two@example.com', password: 'wrong-password-123' } }), e);
-  assert.equal(keys.length, 2);
-  assert.equal(keys[0], keys[1]);
+  assert.equal(keys.length, 4);
+  assert.equal(keys[0], keys[2]);
+  assert.notEqual(keys[1], keys[3]);
   assert.ok(!keys[0].includes('one@example.com') && !keys[0].includes('two@example.com'));
 });
 
@@ -268,7 +269,8 @@ test('preview-gate logout also revokes and clears the account session', async ()
   const ownerLogin = await login(e, owner.email, owner.password);
   const previewToken = await createSession(e.PREVIEW_SESSION_SECRET);
   const response = await handlePreviewRequest(new Request(`${origin}/__preview/logout`, {
-    headers: { cookie: `__Host-psk_preview=${previewToken}; ${ownerLogin.cookie}` }
+    method: 'POST',
+    headers: {origin, cookie: `__Host-psk_preview=${previewToken}; ${ownerLogin.cookie}` }
   }), e, {}, async () => new Response('ok'));
   assert.equal(response.status, 303);
   const cookies = typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [response.headers.get('set-cookie')];
@@ -850,4 +852,63 @@ test('reviewer sessions cannot generate owner recovery codes',async()=>{
    assert.equal(response.status,403);
  }
  const row=await e.DB.prepare('SELECT recovery_code_hash FROM accounts WHERE id = ?').bind(owner.id).first();assert.equal(row.recovery_code_hash,null);
+});
+
+test('per-account login budget survives IP rotation and normalises case on both login surfaces', async () => {
+  const keys = [], counts = new Map();
+  const e = env({PREVIEW_LOGIN_LIMITER:{limit:async({key})=>{
+    keys.push(key);
+    const n=(counts.get(key)||0)+1; counts.set(key,n);
+    return {success:n<=2};
+  }}});
+  const email='fictional-target@example.invalid';
+  const api = await accountsAPI(request('/api/account/login',{method:'POST',headers:{'cf-connecting-ip':'203.0.113.1'},body:{email,password:'wrong-password-123'}}),e);
+  assert.equal(api.status,401);
+  const html = await accountPages(request('/__preview/account/login',{method:'POST',form:true,headers:{'cf-connecting-ip':'203.0.113.2'},body:new URLSearchParams({email:email.toUpperCase(),password:'wrong-password-123'}).toString()}),e);
+  assert.equal(html.status,401);
+  const limited = await accountsAPI(request('/api/account/login',{method:'POST',headers:{'cf-connecting-ip':'203.0.113.3'},body:{email,password:'wrong-password-123'}}),e);
+  assert.equal(limited.status,429);
+  assert.equal(sessionCookie(limited),'');
+  const ipKeys=keys.filter(k=>k.startsWith('physiosidekick-account-login:'));
+  const identityKeys=keys.filter(k=>k.startsWith('physiosidekick-account-login-identity:'));
+  assert.equal(new Set(ipKeys).size,3);
+  assert.equal(new Set(identityKeys).size,1);
+  assert.equal(identityKeys.length,3);
+  for(const key of keys) assert.doesNotMatch(key, /fictional-target|example\.invalid|203\.0\.113/);
+});
+
+test('account login limiter fails closed before credential lookup', async () => {
+  for(const outcome of [false, undefined, 'throw']) {
+    const e=env({DB:{prepare(){throw new Error('Credentials must not be queried');}},PREVIEW_LOGIN_LIMITER:{limit:async({key})=>{
+      if(!key.includes('-identity:')) return {success:true};
+      if(outcome==='throw') throw new Error('binding failure');
+      return outcome===undefined?{}:{success:outcome};
+    }}});
+    const response=await accountsAPI(request('/api/account/login',{method:'POST',body:{email:'fictional@example.invalid',password:ownerPassword}}),e);
+    assert.equal(response.status,outcome===false?429:503);
+    assert.equal(sessionCookie(response),'');
+  }
+});
+
+test('account mutations reject navigation-only and contradictory origin signals', async () => {
+  const e=env();
+  for(const headers of [{'sec-fetch-site':'none'},{origin,'sec-fetch-site':'cross-site'},{origin,'sec-fetch-site':'same-site'}]) {
+    const req=new Request(`${origin}/api/account/logout`,{method:'POST',headers});
+    const response=await accountsAPI(req,e);
+    assert.equal(response.status,403);
+    assert.equal(response.headers.get('set-cookie'),null);
+  }
+});
+
+test('preview logout GET and hostile POST cannot revoke an existing fictional account session', async () => {
+  const e=env({PREVIEW_PASSWORD:'fictional-preview-password-only',PREVIEW_SESSION_SECRET:'fictional-preview-secret-with-at-least-32-characters'});
+  const owner=await seedOwner(e.DB);
+  const signed=await login(e,owner.email,owner.password);
+  const token=await createSession(e.PREVIEW_SESSION_SECRET);
+  const cookie=`__Host-psk_preview=${token}; ${signed.cookie}`;
+  for(const options of [{headers:{cookie}},{method:'POST',headers:{cookie,origin:'https://hostile.example'}}]) {
+    const response=await handlePreviewRequest(new Request(`${origin}/__preview/logout`,options),e,{},async()=>new Response('ok'));
+    assert.equal(response.headers.get('set-cookie'),null);
+    assert.equal((await resolveAccount(request('/api/account',{cookie:signed.cookie}),e)).account.id,owner.id);
+  }
 });
