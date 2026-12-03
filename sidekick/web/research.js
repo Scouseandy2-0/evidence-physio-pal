@@ -108,6 +108,10 @@ export async function searchPapers(term, filters, cursor = '*', signal, { timeou
         const error=new Error(body.error || 'Sign in again or check your search before retrying.'); error.noDirectFallback=true; throw error;
       }
       data = await response.json().catch(() => { throw new Error(`The publication service is unavailable (${response.status}). Please try again.`); });
+      if (!response.ok && data.code === 'PUBLICATION_LIMIT_UNAVAILABLE') {
+        const error = new Error(data.error || 'Research request limits could not be verified. Retry shortly.');
+        error.noDirectFallback = true; throw error;
+      }
       if (!response.ok) throw new Error(data.error || `The publication service is unavailable (${response.status}). Please try again.`);
       if (!validPublicationData(data, term)) throw new Error('The publication service returned an unexpected response. Please try again.');
     } catch (error) {

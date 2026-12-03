@@ -4,6 +4,8 @@ Working baseline: e1f6b5c087785ad51f58cacf21d12995f59c6036 on fix/email-recovery
 
 The owner can remain on an iPhone while repository work, disposable automated tests and available authenticated dashboard checks continue. Mac Terminal availability is not a prerequisite for those tasks. Fresh physical-device acceptance, unavailable account access and business decisions still require the relevant evidence or owner input.
 
+Current source/configuration progress: [research/operations checkpoint](RESEARCH-HARDENING-2026-12-03.md) and [actual preview configuration](OPERATIONS-READINESS-2026-12-03.md). Signed-in quotas and safe outage signals are implemented and locally verified; new hosted quota/crypto evidence and temporary-trigger cleanup are still pending. No main-preview deployment occurred.
+
 ## Work to continue
 
 | Priority | Remaining work | Completion evidence |

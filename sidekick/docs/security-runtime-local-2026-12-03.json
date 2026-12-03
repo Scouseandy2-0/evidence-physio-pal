@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "revision": "security-qa-r1",
+  "checks": [
+    "Atomic quota admits exactly 30 concurrent requests",
+    "Excess concurrent requests return 429",
+    "A separate identity retains its allowance",
+    "Denied requests do not inflate or reset accepted counts",
+    "Stored quota row contains a pseudonymous subject",
+    "Minute denial returns the remaining wait",
+    "Minute window renews at expiry",
+    "Daily allowance survives minute resets",
+    "24-hour window renews at expiry",
+    "Quota storage absence fails closed",
+    "Supported alternate crypto APIs match independent known answers"
+  ],
+  "runtime": [
+    {
+      "kind": "pbkdf2",
+      "api": "node:crypto",
+      "supported": true,
+      "knownAnswerPassed": true,
+      "parameters": {
+        "iterations": 600000,
+        "hash": "sha256",
+        "bytes": 32
+      }
+    },
+    {
+      "kind": "scrypt",
+      "api": "node:crypto",
+      "supported": true,
+      "knownAnswerPassed": true,
+      "parameters": {
+        "N": 32768,
+        "r": 8,
+        "p": 3,
+        "maxmem": 67108864,
+        "bytes": 32
+      }
+    }
+  ],
+  "passwordPolicyChanged": false,
+  "scope": "Disposable quota/runtime checks only; no existing preview/owner records, anatomy, billing or external publication requests",
+  "limits": "Scheduled runtime support is not an HTTP CPU/memory/concurrency benchmark or password-migration approval.",
+  "checkedAt": "2026-12-03T10:28:37.372Z",
+  "runtimeKind": "Local workerd/Miniflare, not hosted Cloudflare",
+  "runtimeVersion": "1.20261129.1"
+}

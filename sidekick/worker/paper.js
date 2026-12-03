@@ -1,3 +1,4 @@
+import { publicationBudget } from './publication-budget.js';
 import { publicationAccess } from './publication-access.js';
 const cache = new Map(), pending = new Map();
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store, private', 'x-content-type-options': 'nosniff' } });
@@ -38,12 +39,15 @@ export async function retrievePubmedRecord(pmid, { fetcher = globalThis.fetch, t
     throw error;
   } finally { clearTimeout(timer); }
 }
-export async function paperAPI(request) {
+export async function paperAPI(request, env = {}) {
   const denied = publicationAccess(request); if (denied) return denied;
   if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
   if (request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Use the app to load publication details.' }, 403);
   const pmid = new URL(request.url).searchParams.get('pmid') || '';
   if (!/^[1-9]\d{0,8}$/.test(pmid)) return json({ error: 'Enter a valid PMID.' }, 400);
+  // Count validated requests, including cache hits and provider failures, before
+  // any shared-cache/pending lookup or upstream call. Membership never bypasses it.
+  const budgetDenied = await publicationBudget(request, env); if (budgetDenied) return budgetDenied;
   const cached = cache.get(pmid);
   if (cached?.expires > Date.now()) return json(cached.record);
   try {

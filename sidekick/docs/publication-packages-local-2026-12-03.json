@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-03T10:39:53.746Z",
+  "scope": "Actual production/preview packages with disposable local SQLite and fictional identities; no hosted preview, payments or anatomy operations",
+  "checks": [
+    "dist/server/index.js: /api/research shares quota and returns Retry-After",
+    "dist/server/index.js: /api/paper shares quota and returns Retry-After",
+    "dist/server/index.js: exhausted research quota leaves workspace readable",
+    "dist/server/index.js: missing migration fails closed before any provider call",
+    "dist/server/index.js: packaged app excludes QA recorder and crypto probe",
+    "dist-preview/server/index.js: /api/research shares quota and returns Retry-After",
+    "dist-preview/server/index.js: /api/paper shares quota and returns Retry-After",
+    "dist-preview/server/index.js: exhausted research quota leaves workspace readable",
+    "dist-preview/server/index.js: missing migration fails closed before any provider call",
+    "dist-preview/server/index.js: packaged app excludes QA recorder and crypto probe",
+    "No external publication requests made"
+  ]
+}

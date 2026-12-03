@@ -1,4 +1,5 @@
 // Publication metadata is public; account records keep their separate identity checks.
+// Signed-in requests also require publicationBudget after input validation.
 // An isolate-local budget bounds anonymous provider traffic without retaining IP logs.
 const budgets = new Map();
 export function publicationAccess(request, now = Date.now()) {

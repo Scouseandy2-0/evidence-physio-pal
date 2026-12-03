@@ -21,7 +21,7 @@ for (const name of readdirSync('drizzle').filter(f => f.endsWith('.sql')).sort()
     try { db.exec(readFileSync(`drizzle/${name}`, 'utf8')); db.prepare('INSERT INTO preview_migrations VALUES (?)').run(name); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
   }
 }
-export const adapter = { prepare(sql) { return { bind(...args) { return { async first() { return db.prepare(sql).get(...args) || null; } }; } }; } };
+export const adapter = { prepare(sql) { return { bind(...args) { return { async first() { return db.prepare(sql).get(...args) || null; }, async run() { const result = db.prepare(sql).run(...args); return {success:true, meta:{changes:result.changes}}; } }; } }; } };
 const port = Number(process.env.PORT || 4173);
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', glb: 'model/gltf-binary', md: 'text/plain', txt: 'text/plain' };
 createServer(async (req, res) => {

@@ -1,3 +1,4 @@
+import { publicationBudget } from './publication-budget.js';
 import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
 const PAGE_SIZE = 8;
@@ -102,7 +103,7 @@ export async function lookupPublications({ term, filters = {}, cursor = '*' }, {
   if (!validPublicationData({hitCount:count,resultList:{result:records}},term)) throw new Error('PubMed records do not match the requested publication.');
   return { hitCount: count, resultList: { result: records }, nextCursorMark: offset + ids.length < Math.min(count, 9993) ? `ncbi:${offset + ids.length}` : null, executedQuery, provider: 'PubMed (NCBI backup)', note: 'Europe PMC is unavailable. These records come directly from PubMed. Search results omit abstracts and open-access labels. Open a record to load its original PubMed abstract, or follow its source link.' };
 }
-export async function researchAPI(request) {
+export async function researchAPI(request, env = {}) {
   const denied = publicationAccess(request); if (denied) return denied;
   if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405);
   if (request.headers.get('origin') !== new URL(request.url).origin || request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Request origin does not match.' }, 403);
@@ -119,6 +120,9 @@ export async function researchAPI(request) {
     if (typeof input.cursor !== 'string' || !input.cursor || input.cursor.length > 2048) throw new Error();
     buildQuery(input.term, input.filters);
   } catch (e) { return json({ error: e.message || 'Invalid search request.' }, 400); }
+  // Count validated requests, including cache hits and provider failures, before
+  // any shared-cache/pending lookup or upstream call. Membership never bypasses it.
+  const budgetDenied = await publicationBudget(request, env); if (budgetDenied) return budgetDenied;
   const key = JSON.stringify([buildQuery(input.term, input.filters), input.filters.sort, input.cursor]);
   const cached = cache.get(key);
   if (cached && cached.expires > Date.now()) return json(cached.data);

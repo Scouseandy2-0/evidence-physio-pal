@@ -32,3 +32,9 @@ Problem reports can include the last 20 app page/control/focus events from the c
 ## Report drafts and lifecycle saves — 28 November 2026
 
 Report form fields remain only in current-visit memory across close/reopen and clear on reload or workspace reset. They are not uploaded automatically or written to browser/account storage. Page-hidden/pagehide events attempt already queued record saves through the existing sync flow; pending recovery copies remain until verified confirmation. These attempts do not guarantee background completion and do not submit unqueued reflection/card/report forms.
+
+## Source candidate — 3 December 2026
+
+Signed-in search and abstract requests now share an atomic D1 quota: 30 validated requests per fixed minute and 300 per fixed 24-hour window, each anchored to the first accepted request. A query, cursor, email/header variation, IP change, cache hit or membership cannot create another allowance for the same trusted account ID. Provider failures consume an accepted slot. Limits do not restrict saved records, workspace reads, editing or exports. A quota-storage error returns 503 and prevents server fetches and automatic browser fallback; an exhausted allowance returns 429 with Retry-After. Anonymous isolate-local limits remain separate and are not public-scale abuse protection.
+
+The new table stores a SHA-256 digest of a purpose-prefixed account ID plus counters/timestamps. This is pseudonymous data, not anonymous data. Indexed housekeeping deletes at most 100 rows older than two days per valid signed-in request; inactivity can delay deletion. Account closure removes its active research counter in the existing deletion transaction. Provider backups/logs remain separate. Source privacy notices reflect the candidate; the existing hosted preview was not changed. Migration 0008 is required before a later deployment.

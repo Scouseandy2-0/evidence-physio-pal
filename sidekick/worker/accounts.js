@@ -7,6 +7,7 @@
 // are stored. Passwords use PBKDF2-HMAC-SHA-256 with a per-account salt.
 import { memberHeaders } from './membership.js';
 import { sameOrigin } from './request-origin.js';
+import { publicationSubject } from './publication-budget.js';
 
 export const ACCOUNT_COOKIE = '__Host-psk_account';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -479,7 +480,9 @@ async function loginAccount(env, { email, password }, request, now) {
 
 async function deleteAccountData(env, accountId, now) {
   const tombstone = `deleted:${crypto.randomUUID()}`;
+  const subject = await publicationSubject(accountId);
   const statements = [
+    env.DB.prepare('DELETE FROM publication_budgets WHERE subject_hash = ?').bind(subject),
     env.DB.prepare('DELETE FROM workspaces WHERE owner_id = ?').bind(accountId),
     env.DB.prepare('DELETE FROM memberships WHERE owner_id = ?').bind(accountId),
     env.DB.prepare('DELETE FROM account_sessions WHERE account_id = ?').bind(accountId),

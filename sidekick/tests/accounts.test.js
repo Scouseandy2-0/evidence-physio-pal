@@ -8,6 +8,7 @@ import {
   safeNext, verifyPassword, withAccountHeaders
 } from '../worker/accounts.js';
 import { workspaceAPI } from '../worker/api.js';
+import { publicationBudget, publicationSubject } from '../worker/publication-budget.js';
 import { emptyWorkspace, validateWorkspace } from '../web/workspace-data.js';
 import { handlePreviewRequest, createSession } from '../preview/auth.js';
 
@@ -318,10 +319,14 @@ test('self and owner deletion remove workspace rows and protect the last owner',
   const ownerCookie = (await login(e, owner.email, owner.password)).cookie;
   const reviewer = await register(e, (await invite(e, ownerCookie)).code, 'delete-me@example.com');
   const reviewerId = reviewer.data.account.id;
+  await publicationBudget(withAccountHeaders(request('/api/research'), {id:reviewerId,email:'delete-me@example.com'}),e);
+  await publicationBudget(withAccountHeaders(request('/api/research'), owner),e);
   await workspaceAPI(withAccountHeaders(request('/api/workspace', { method: 'PUT', cookie: reviewer.cookie, body: { revision: 0, workspace: { ...emptyWorkspace(), reflections: [{ id: 'delete-me', title: 'Temporary', date: '2026-12-01', minutes: 5, kind: 'Other', learning: 'Temporary', action: 'Delete', source: '' }] } } }), { id: reviewerId, email: 'delete-me@example.com', name: 'Reviewer', role: 'member' }), e);
 
   const selfDelete = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie: reviewer.cookie, body: { password: reviewerPassword, confirm: 'DELETE' } }), e);
   assert.equal(selfDelete.status, 200);
+  assert.equal(await e.DB.prepare('SELECT * FROM publication_budgets WHERE subject_hash = ?').bind(await publicationSubject(reviewerId)).first(),null);
+  assert.ok(await e.DB.prepare('SELECT * FROM publication_budgets WHERE subject_hash = ?').bind(await publicationSubject(owner.id)).first());
   assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(reviewerId).first()).count, 0);
   assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM workspaces WHERE owner_id = ?').bind(reviewerId).first()).count, 0);
   assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM account_sessions WHERE account_id = ?').bind(reviewerId).first()).count, 0);
@@ -331,11 +336,14 @@ test('self and owner deletion remove workspace rows and protect the last owner',
 
   const lastOwner = await accountsAPI(request('/api/account/delete', { method: 'POST', cookie: ownerCookie, body: { password: owner.password, confirm: 'DELETE' } }), e);
   assert.equal(lastOwner.status, 409);
+  assert.ok(await e.DB.prepare('SELECT * FROM publication_budgets WHERE subject_hash = ?').bind(await publicationSubject(owner.id)).first());
   assert.match((await lastOwner.json()).error, /last owner/i);
 
   const second = await register(e, (await invite(e, ownerCookie)).code, 'remove-by-owner@example.com');
+  await publicationBudget(withAccountHeaders(request('/api/research'),{id:second.data.account.id,email:'remove-by-owner@example.com'}),e);
   const removed = await accountsAPI(request('/api/account/admin/delete', { method: 'POST', cookie: ownerCookie, body: { accountId: second.data.account.id, confirm: 'DELETE' } }), e);
   assert.equal(removed.status, 200);
+  assert.equal(await e.DB.prepare('SELECT * FROM publication_budgets WHERE subject_hash = ?').bind(await publicationSubject(second.data.account.id)).first(),null);
   assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM accounts WHERE id = ?').bind(second.data.account.id).first()).count, 0);
 });
 

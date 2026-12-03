@@ -5,6 +5,7 @@
 // count against the Worker script limit. All requests still pass through the
 // owner-only gate before the Worker or the asset store sees them.
 import { withSecurityHeaders } from '../worker/security.js';
+import { recordServiceFailure } from '../worker/operations.js';
 import { workspaceAPI } from '../worker/api.js';
 import { privacyAPI } from '../worker/privacy.js';
 import { membershipAPI, anatomyAccess, protectedAnatomyAssets } from '../worker/membership.js';
@@ -56,8 +57,8 @@ async function app(request, env) {
     const denied = await anatomyAccess(request, env);
     if (denied) return denied;
   }
-  if (url.pathname === '/api/paper') return paperAPI(request);
-  if (url.pathname === '/api/research') return researchAPI(request);
+  if (url.pathname === '/api/paper') return paperAPI(request, env);
+  if (url.pathname === '/api/research') return researchAPI(request, env);
   if (url.pathname.startsWith('/api/')) return workspaceAPI(request, env);
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
 
@@ -100,7 +101,7 @@ export default {
       PLUS_MERCHANT_READY: {value:'false', enumerable:true},
       STRIPE_MODE: {value:'', enumerable:true}
     });
-    const response = withSecurityHeaders(await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) }));
+    const response = withSecurityHeaders(recordServiceFailure(request, await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) })));
     response.headers.set('referrer-policy', nativeFormPages.has(url.pathname) ? 'same-origin' : 'no-referrer');
     response.headers.set('x-robots-tag', 'noindex, nofollow');
     return response;

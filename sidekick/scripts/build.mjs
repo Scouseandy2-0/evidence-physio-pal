@@ -11,6 +11,7 @@ const assets = Object.fromEntries(Object.entries(types).map(([path, type]) => [`
 // All assets are bundled into the Worker; no independent static hosting is needed.
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/server', { recursive: true }); mkdirSync('dist/.openai', { recursive: true });
 const entry = `import { withSecurityHeaders } from './worker/security.js';
+import { recordServiceFailure } from './worker/operations.js';
 import { workspaceAPI } from './worker/api.js';
 import { privacyAPI } from './worker/privacy.js';
 import { membershipAPI,anatomyAccess,protectedAnatomyAssets } from './worker/membership.js';
@@ -26,8 +27,8 @@ async function handleRequest(request, env) {
   if(url.pathname.startsWith('/api/billing/'))return billingAPI(request,env);
   if(url.pathname.startsWith('/api/membership'))return membershipAPI(request,env);
   if(protectedAnatomyAssets.has(url.pathname)){const denied=await anatomyAccess(request,env);if(denied)return denied;}
-  if (url.pathname === '/api/paper') return paperAPI(request);
-  if (url.pathname === '/api/research') return researchAPI(request);
+  if (url.pathname === '/api/paper') return paperAPI(request, env);
+  if (url.pathname === '/api/research') return researchAPI(request, env);
   if (url.pathname.startsWith('/api/')) return workspaceAPI(request,env);
   if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405});
   const assetPath=({'/':'/index.html','/apple-touch-icon.png':'/icon-180.png','/apple-touch-icon-precomposed.png':'/icon-180.png','/favicon.ico':'/icon.svg'})[url.pathname] || url.pathname;
@@ -35,7 +36,7 @@ async function handleRequest(request, env) {
   if(!asset)return new Response('Not found',{status:404});
   return new Response(request.method==='HEAD'?null:asset.binary?Uint8Array.from(atob(asset.body),c=>c.charCodeAt(0)):asset.body,{headers:{'content-type':asset.type+(asset.binary?'':'; charset=utf-8'),'cache-control':'no-store, private','vary':'Cookie','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
 }
-export default { async fetch(request,env) { return withSecurityHeaders(await handleRequest(request,env)); } };`;
+export default { async fetch(request,env) { return withSecurityHeaders(recordServiceFailure(request,await handleRequest(request,env))); } };`;
 await build({ stdin: { contents: entry, resolveDir: process.cwd(), sourcefile: 'generated-worker.js' }, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', outfile: 'dist/server/index.js' });
 writeFileSync('dist/.openai/hosting.json', readFileSync('.openai/hosting.json'));
 console.log('Built Worker with account API and embedded app assets.');

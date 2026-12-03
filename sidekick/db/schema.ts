@@ -67,3 +67,19 @@ export const accountInvites = sqliteTable('account_invites', {
   usedAt: integer('used_at'),
   usedBy: text('used_by')
 }, table => [index('account_invites_created').on(table.createdAt)]);
+
+// Hand-written migrations 0007/0008; keep future schema generation aligned.
+export const accountLoginBudgets = sqliteTable('account_login_budgets', {
+  identityHash: text('identity_hash').primaryKey(),
+  windowStartedAt: integer('window_started_at').notNull(),
+  attempts: integer('attempts').notNull()
+}, table => [index('account_login_budgets_expiry').on(table.windowStartedAt)]);
+
+export const publicationBudgets = sqliteTable('publication_budgets', {
+  subjectHash: text('subject_hash').primaryKey(),
+  minuteStartedAt: integer('minute_started_at').notNull(),
+  minuteRequests: integer('minute_requests').notNull(),
+  dayStartedAt: integer('day_started_at').notNull(),
+  dayRequests: integer('day_requests').notNull(),
+  updatedAt: integer('updated_at').notNull()
+}, table => [index('publication_budgets_expiry').on(table.updatedAt)]);
