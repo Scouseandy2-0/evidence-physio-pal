@@ -1,6 +1,16 @@
 # Atomic sign-in limit: interrupted hosted QA checkpoint
 
-## Immediate next action
+Post-recovery verification completed: 70/70 focused tests, syntax, both builds and both packaged checks pass. Existing local 8-browser/18-Workers reports are preserved; completed Stripe/restore QA was not repeated. Hosted 18/18 receipt and saved schedule cleanup are now confirmed below.
+
+## Closed on 3 December morning
+
+The cloud-browser fallback reached the already signed-in Cloudflare account. The dedicated disposable D1 report was read: **18/18 hosted sign-in checks passed**, including the sixth-attempt denial and unrelated-account access. Existing 100000-iteration sign-in passed. The hosted WebCrypto 600000-iteration probe returned unsupported / NotSupportedError. The hashing policy remains unchanged; selecting a stronger compatible authentication/hashing approach remains open. Native scheduled execution is not a real-device browser sign-in or penetration test.
+
+The temporary QA cron was deleted, the global Save completed, and reloading Settings showed **No cron triggers configured**. The single-run guard retained exactly one recorded execution. No fixture data or QA resource deletion was needed. The existing preview/owner records, both false billing flags, Free downgrade rule and paused anatomy are unchanged.
+
+Evidence: signin-hosted-r3-2026-12-03.json. Recovered local source was compared byte-for-byte against GitHub 248682d and matched; the original local JSON reports survived the environment outage and are now retained as well. The earlier pending-read/active-cron statements are historical. No Mac Terminal action is needed to close these two items.
+
+## Historical interruption state
 
 **A temporary one-minute cron is ACTIVE on the dedicated disposable sign-in QA Worker. Read its result and REMOVE the cron through Cloudflare Settings, then click the global Save and verify no cron remains.** The handler is guarded to execute its test once for revision signin-qa-r3, so repeated ticks only check that claim. This is still a temporary test configuration, not a production automation.
 

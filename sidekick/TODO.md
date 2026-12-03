@@ -395,6 +395,15 @@ See docs/SIGNIN-HARDENING-2026-12-03.md. Existing preview/owner records, billing
 - [x] Observe local 69 focused + 1 scheduled tests, 8 browser checks and 18 Workers checks pass before environment outage.
 - [ ] Read the private scheduled hosted result; do not infer a pass from deployment.
 - [ ] REMOVE temporary one-minute QA cron, click global Save and verify no cron remains.
-- [ ] Revalidate recovered sign-in source/builds after execution returns, then record actual hosted result.
+- [x] Revalidate recovered sign-in source/builds: 70/70 tests and both builds/packaged checks pass; hosted result recorded.
 
 Critical continuation: docs/SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md. Main preview/owner records untouched; Free downgrade rule, disabled billing and paused anatomy preserved.
+
+## Hosted sign-in QA closure — 3 December morning
+
+- [x] Read the private Cloudflare result: 18/18 hosted checks passed, including strict sixth-attempt denial.
+- [x] Remove temporary QA cron, save and reload to verify none configured.
+- [x] Confirm recovered local source matches GitHub byte-for-byte; retain original local reports.
+- [ ] Decide and verify a stronger compatible hashing/identity approach: hosted native WebCrypto rejects 600000 PBKDF2 iterations.
+
+Evidence: docs/signin-hosted-r3-2026-12-03.json and docs/SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md. Existing preview/owner records unchanged; no payment or anatomy activation.

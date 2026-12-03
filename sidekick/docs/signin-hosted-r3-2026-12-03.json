@@ -1,0 +1,44 @@
+{
+  "observedOn": "2026-12-03",
+  "evidence": "Read from the dedicated disposable Cloudflare D1 scheduled-result row through the authenticated dashboard; no fixture identities/secrets/provider IDs exported.",
+  "executionStartedAt": "2026-12-03T01:28:09.609000+00:00",
+  "scope": "Disposable sign-in QA only; no hosted preview, billing or workspace operations",
+  "passed": true,
+  "checks": [
+    "Preview gate accepts the fixture password",
+    "Existing 100000-iteration account signs in",
+    "Logout navigation does not clear cookies",
+    "Logout navigation preserves the account session",
+    "Hostile logout POST rejected",
+    "Rejected logout preserves the account session",
+    "Navigation-only provenance cannot mutate an account",
+    "Same-origin logout clears both cookies",
+    "Logout revokes the old account token",
+    "Shared account budget attempt 1",
+    "Shared account budget attempt 2",
+    "Shared account budget attempt 3",
+    "Shared account budget attempt 4",
+    "Shared account budget attempt 5",
+    "Shared account budget attempt 6",
+    "Account throttling does not lock an unrelated identity",
+    "Runtime verifies the existing PBKDF2 known answer",
+    "Higher-cost runtime result is correct when supported"
+  ],
+  "runtime": [
+    {
+      "iterations": 100000,
+      "supported": true,
+      "knownAnswerPassed": true,
+      "elapsedMs": 0
+    },
+    {
+      "iterations": 600000,
+      "supported": false,
+      "errorName": "NotSupportedError"
+    }
+  ],
+  "passwordPolicyChanged": false,
+  "temporaryScheduleRemoved": true,
+  "cleanupEvidence": "Deleted the QA cron, clicked global Save, reloaded Settings and observed No cron triggers configured.",
+  "limits": "Native scheduled invocation, not browser-native login acceptance or an external penetration test. elapsedMs is the returned value, not a validated CPU benchmark. Existing preview was not promoted."
+}

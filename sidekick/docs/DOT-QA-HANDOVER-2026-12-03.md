@@ -1,5 +1,7 @@
 # PhysioSidekick QA handover — 3 December 2026
 
+Latest 3 December morning: **18/18 hosted sign-in QA passed; temporary QA cron removed and saved absence verified.** See SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md and signin-hosted-r3-2026-12-03.json. The hosted 600000-iteration WebCrypto probe was unsupported; existing hashing is unchanged. The main preview and owner records remain untouched. Earlier active-cron/pending-result notes below are historical.
+
 Current 3 December continuation: [atomic sign-in limit checkpoint](SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md). The sixth-attempt failure exposed the approximate Cloudflare limiter; source now adds an atomic D1 budget. Migration and corrected bundle were applied ONLY to the disposable QA target. The temporary one-minute QA schedule is currently ACTIVE and guarded to execute the test once. Hosted receipt reading and removal of that schedule remain pending because browser access disconnected. Read the checkpoint before running or changing anything. Existing preview/owner records remain untouched.
 
 Current continuation: [sign-in hardening](SIGNIN-HARDENING-2026-12-03.md). Origin/logout/account-budget changes pass 66 targeted tests, 8 native-browser checks and 18 disposable local Workers checks. Hosted verification is prepared but pending; the existing BESS preview is untouched. Password-hashing policy remains unchanged until hosted runtime evidence. Completed QA and the Free downgrade rule below remain authoritative.

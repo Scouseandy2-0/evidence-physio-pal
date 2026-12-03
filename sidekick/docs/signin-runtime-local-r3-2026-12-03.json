@@ -1,0 +1,43 @@
+{
+  "scope": "Disposable sign-in QA only; no hosted preview, billing or workspace operations",
+  "passed": true,
+  "checks": [
+    "Preview gate accepts the fixture password",
+    "Existing 100000-iteration account signs in",
+    "Logout navigation does not clear cookies",
+    "Logout navigation preserves the account session",
+    "Hostile logout POST rejected",
+    "Rejected logout preserves the account session",
+    "Navigation-only provenance cannot mutate an account",
+    "Same-origin logout clears both cookies",
+    "Logout revokes the old account token",
+    "Shared account budget attempt 1",
+    "Shared account budget attempt 2",
+    "Shared account budget attempt 3",
+    "Shared account budget attempt 4",
+    "Shared account budget attempt 5",
+    "Shared account budget attempt 6",
+    "Account throttling does not lock an unrelated identity",
+    "Runtime verifies the existing PBKDF2 known answer",
+    "Higher-cost runtime result is correct when supported"
+  ],
+  "runtime": [
+    {
+      "iterations": 100000,
+      "supported": true,
+      "knownAnswerPassed": true,
+      "elapsedMs": 12
+    },
+    {
+      "iterations": 600000,
+      "supported": true,
+      "knownAnswerPassed": true,
+      "elapsedMs": 80
+    }
+  ],
+  "passwordPolicyChanged": false,
+  "checkedAt": "2026-12-03T00:53:13.931Z",
+  "runtimeKind": "Local workerd/Miniflare, not hosted Cloudflare",
+  "runtimeVersion": "1.20261129.1",
+  "limits": "Local runtime results do not establish hosted PBKDF2 limits, CPU budgets or global rate limiting. Existing preview and records never accessed."
+}

@@ -1,5 +1,7 @@
 # Sign-in hardening continuation — 3 December 2026
 
+Post-recovery verification completed: 70/70 focused tests, syntax, both builds and both packaged checks pass. Existing local 8-browser/18-Workers reports are preserved; completed Stripe/restore QA was not repeated. Hosted 18/18 receipt and saved schedule cleanup are now confirmed below.
+
 Baseline: bbc2f2f14df8aa5affc6b155dc567dc0b714d50c on fix/email-recovery-20261202-163755. Read DOT-QA-HANDOVER-2026-12-03.md first. No existing hosted preview or owner record was read or changed in this continuation. The source candidate below has not been promoted to that preview.
 
 ## Implemented
@@ -72,3 +74,11 @@ Observed before the workspace outage: 69 focused auth/target tests passed; the a
 See SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md for the active temporary QA schedule and required cleanup. The dashboard manual Schedule test did not execute the handler. A guarded native scheduled run records a non-sensitive report in the disposable DB; it claims one row per revision, so later ticks cannot rerun the learning/account fixture checks. HTTP QA authentication remains unchanged and no QA secret was extracted or changed.
 
 Primary source: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/ (Accuracy/Locality, reviewed 3 December). Cloudflare documents that cron changes can take up to 15 minutes to propagate: https://developers.cloudflare.com/workers/configuration/cron-triggers/ . Do not infer completion from the schedule existing or from deployment success.
+
+## Closed on 3 December morning
+
+The cloud-browser fallback reached the already signed-in Cloudflare account. The dedicated disposable D1 report was read: **18/18 hosted sign-in checks passed**, including the sixth-attempt denial and unrelated-account access. Existing 100000-iteration sign-in passed. The hosted WebCrypto 600000-iteration probe returned unsupported / NotSupportedError. The hashing policy remains unchanged; selecting a stronger compatible authentication/hashing approach remains open. Native scheduled execution is not a real-device browser sign-in or penetration test.
+
+The temporary QA cron was deleted, the global Save completed, and reloading Settings showed **No cron triggers configured**. The single-run guard retained exactly one recorded execution. No fixture data or QA resource deletion was needed. The existing preview/owner records, both false billing flags, Free downgrade rule and paused anatomy are unchanged.
+
+Evidence: signin-hosted-r3-2026-12-03.json. Recovered local source was compared byte-for-byte against GitHub 248682d and matched; the original local JSON reports survived the environment outage and are now retained as well. The earlier pending-read/active-cron statements are historical. No Mac Terminal action is needed to close these two items.
