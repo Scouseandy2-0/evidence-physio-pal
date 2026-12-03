@@ -40,3 +40,9 @@ The candidate primes only synchronous CBOR and ASN.1 parser/schema paths at isol
 ### Hosted r2 result
 
 The parser-primed probe passed the same 13 functional report checks; eight simultaneous assertions and the post-burst assertion all completed. Nine visible verification CPU samples were 1–7 ms. Registration's first request was 6 ms and authentication's first request 7 ms, matched by event/job timestamps. Two controller samples were 0/6 ms. No unobserved CPU values are inferred. See public-key-runtime-hosted-r2-2026-12-03.json. This is encouraging sampled performance, not full-app acceptance. A new-version repeat is being prepared to check first-request variability.
+
+### Fresh deployment repeat r3 — completed
+
+The same parser-primed verifier, with a new one-use job revision, was deployed as QA version d4d3eb69 from c1b59aac10301ad5de0f5f5df2318c74a2f1c1e3. All 13 report checks passed again, including eight simultaneous assertions and the post-burst request. Nine visible case CPU samples were 1–3 ms; first registration and first authentication were both 3 ms, matched to the respective D1 job timestamps. Controller POST/GET were 3/0 ms. Only nine of eighteen case traces were visible, even after additional evidence collection; no cost is inferred for the rest. All twenty job rows were consumed with operator codes cleared; the log stream is paused and no cron was added.
+
+This closes the bounded feasibility repeat, not full-app authentication acceptance or public-scale capacity. Main authentication and owner credentials remain unchanged. Next work is a feature-gated app integration on the disposable target, with the integration gates above and total route CPU measured. Preserve the safe guard-only release and block full-source promotion until that separate integration is accepted. See public-key-runtime-hosted-r3-2026-12-03.json and CONTINUE-NEW-THREAD-2026-12-03.md.

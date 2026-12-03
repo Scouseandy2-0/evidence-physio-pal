@@ -1,0 +1,103 @@
+{
+  "functionalPassed": true,
+  "freeCpuBudgetAccepted": false,
+  "revision": "public-key-http-preflight-r3",
+  "sourceCommit": "c1b59aac10301ad5de0f5f5df2318c74a2f1c1e3",
+  "workerVersionPrefix": "d4d3eb69",
+  "artifactSha256": "998ab42a9cdb1b840d8361b066b0b68388b40a057086f65b64383a7883c2d473",
+  "firstCaseStartedAt": "2026-12-03T20:24:45.757000+00:00",
+  "functionalChecks": 13,
+  "concurrentHttp": {
+    "requests": 8,
+    "accepted": 8,
+    "busy": 0,
+    "unexpected": 0
+  },
+  "caseResults": [
+    {
+      "kind": "register",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth-after",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-origin",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-challenge",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-rp",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "missing-uv",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "bad-signature",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "replayed-counter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-type",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "cpuTrace": {
+    "caseSamplesVisible": 9,
+    "caseInvocationsTotal": 18,
+    "cpuTimeMs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      3
+    ],
+    "allSampledOutcomes": "ok",
+    "registrationFirstRequestCpuMs": 3,
+    "authenticationFirstRequestCpuMs": 3,
+    "stageMapping": "Matched live trace eventTimestamp to job used_at for first register/auth cases. Raw request headers and client metadata were not copied.",
+    "publishedFreeBudgetMs": 10,
+    "limitations": "Only nine case CPU traces were visible. No CPU cost is inferred for the other nine. Successful responses do not prove compliance with the published CPU budget.",
+    "controllerCpuTimeMs": [
+      3,
+      0
+    ]
+  },
+  "scope": "Real browser-to-disposable-Worker HTTP requests using synthetic public-key fixtures. No real account access, real passkey enrollment, email, billing, anatomy or publication services.",
+  "cleanup": {
+    "cronAdded": false,
+    "liveLogStreamPaused": true,
+    "jobCodesSingleUseAndExpiredAfterReport": true,
+    "allTwentyJobRowsConsumedAndOperatorCodesCleared": true
+  },
+  "decision": "Fresh QA deployment repeated 13 functional checks and eight simultaneous requests successfully; all nine visible case CPU traces were within 10 ms. This supports bounded public-key feasibility on Free. Full app authentication, end-to-end route CPU and real-device enrollment remain unaccepted; missing traces are not inferred.",
+  "sampledCpuWithinFreeBudget": true,
+  "fullAppAuthenticationIntegrated": false
+}
