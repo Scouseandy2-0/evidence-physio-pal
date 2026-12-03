@@ -1,0 +1,48 @@
+{
+  "release": "2026-12-03-account-quota-guards",
+  "deployed": true,
+  "sourceCommit": "522992eb00a3c4c2a0782c78fa7e687b8ec9a1d1",
+  "workerVersion": "99fc31b1-db29-4755-a575-495c74aaf98c",
+  "deployedAt": "2026-12-03T15:40:13Z",
+  "rolloutTrafficPercent": 100,
+  "rolloutEvidence": "Cloudflare rollout-history row for 99fc31b1: Quick Editor, automatic deployment on upload, 100%. Active deployment also identifies that version.",
+  "candidateSha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148",
+  "candidateBytes": 171558,
+  "schemaApplied": [
+    "0007_account_login_budgets.sql",
+    "0008_publication_budgets.sql"
+  ],
+  "schemaExcluded": [
+    "0009_password_rehash.sql"
+  ],
+  "schemaReadback": {
+    "tables": 2,
+    "expiryIndexes": 2,
+    "journalNamesVerified": true
+  },
+  "preservationComparison": {
+    "ownerCredentialAndRecoveryStateUnchanged": true,
+    "accountSessionStateUnchanged": true,
+    "workspaceRevision": 8,
+    "workspaceBytes": 321,
+    "workspaceUpdateMetadataUnchanged": true,
+    "membershipPrivacyInviteCountsUnchanged": true,
+    "learningContentsRead": false,
+    "byteForBytePortfolioBackupClaimed": false
+  },
+  "liveBrowser": "Origin reachable; root redirects to the existing private preview gate; paid subscriptions remain closed.",
+  "limits": [
+    "Fresh owner password sign-in was not performed; no password was invented or reset.",
+    "Live response headers still require the remaining anonymous check.",
+    "Stronger-password candidate remains blocked by Free-plan CPU exhaustion."
+  ],
+  "constraints": {
+    "liveBillingEnabled": false,
+    "anatomyChanged": false,
+    "freeDowngradeRuleChanged": false,
+    "passwordAlgorithmChanged": false,
+    "cloudflarePlanChanged": false,
+    "paidCloudflareAuthorised": false
+  },
+  "localPackageChecks": 20
+}

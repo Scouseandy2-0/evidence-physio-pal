@@ -1,6 +1,6 @@
 # Guard-only release — 3 December 2026
 
-Status: prepared and locally verified; actual preview deployment has not yet been claimed. This is the bounded fallback after hosted stronger-password acceptance failed. The owner has explicitly authorised updates to the existing app.
+Status: **deployed to the existing preview at 15:40:13 UTC on 3 December 2026**, version `99fc31b1-db29-4755-a575-495c74aaf98c`, rollout-history allocation **100%**. Exact candidate SHA-256 `6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148`. This is the bounded fallback after hosted stronger-password acceptance failed. The owner has explicitly authorised updates to the existing app.
 
 ## What can ship
 
@@ -32,3 +32,11 @@ The exact candidate is checked with local workerd/D1 and fictional records: exis
 3. Compare existing owner credential/recovery/session state privately and workspace revision/length/update metadata; do not read learning-note contents for fingerprinting. Stop on unexplained differences.
 4. Deploy the exact guard candidate to the existing preview, retaining bindings, encrypted settings, compatibility settings, gate and all original assets. Confirm the active version/100% traffic and release/public-security checks. Do not invent a fresh owner-password login.
 5. Record actual deployment evidence and any limitations here and in the handover. Do not auto-restore the whole database or change Workers/Stripe plans.
+
+## Completed promotion and current constraint
+
+Only 0007/0008 and their indexes/journal entries were applied and read back. Private comparisons before schema changes, after schema changes and after deployment matched the existing owner credential/recovery/session state and workspace revision/length/update metadata. Workspace revision remained 8, stored byte length 321; no learning-note contents were read. The exact pinned bundle was pasted and read back before Deploy. Cloudflare confirmed Version saved, Active/Latest, and the rollout-history row recorded 100%. The actual origin remained reachable behind its existing private preview gate. Details and limitations: guard-release-deployed-2026-12-03.json.
+
+**Owner budget constraint:** Cloudflare must remain Free; no paid upgrade unless the project becomes very successful. Do not ask to buy a paid plan as the routine next step. Assess a secure no-cost authentication path using existing services first, preserving existing owner access and recovery. Do not weaken scrypt parameters or claim the failed strong-password candidate is deployed. No new provider contract/account, real email delivery or wider account access is implied by this assessment.
+
+The fresh owner-password path remains untested in this operator session. Current live-origin header verification is the remaining read-only release check; completed device/PDF/Word/Stripe/restore/clinical acceptance must not be repeated.
