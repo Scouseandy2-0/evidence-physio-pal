@@ -9,7 +9,7 @@ const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+
 const digest=async value=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));
 function configured(env){return env.PHYSIOSIDEKICK_QA_ONLY==='disposable-signin-v1'&&env.PLUS_BILLING_ENABLED==='false'&&env.PLUS_MERCHANT_READY==='false'&&env.ACCOUNT_MODE==='multi'&&typeof env.QA_SECRET==='string'&&env.QA_SECRET.length>=43;}
 function response(data,status=200){return Response.json(data,{status,headers:{'cache-control':'no-store, private'}});}
-async function executeCase(kind,env) {
+export async function executePasswordCase(kind,env) {
  const checks=[],expect=(ok,label)=>{if(!ok)throw Error('QA_ASSERT:'+label);checks.push(label);};
  if(kind==='derive') {await hashScryptPassword('Fictional HTTP capacity password');return {passed:true,checks:['One memory-hard KDF completed in an HTTP invocation']};}
  if(kind==='burst') {
@@ -98,7 +98,7 @@ export default {
  async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname!=='/__qa/password'||request.method!=='POST'||!configured(env)||request.headers.get('authorization')!=='Bearer '+env.QA_SECRET)return response({error:'Not found'},404);
-  try{return response(await executeCase(url.searchParams.get('case'),env));}
+  try{return response(await executePasswordCase(url.searchParams.get('case'),env));}
   catch(error){if(error instanceof PasswordKdfUnavailable)return response({busy:true},503);return response({passed:false,error:String(error.message||'').startsWith('QA_ASSERT:')?error.message:'Password QA unavailable'},500);}
  },
  async scheduled(event,env){

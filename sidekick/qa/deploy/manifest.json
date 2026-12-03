@@ -3,9 +3,9 @@
   "artifacts": [
     {
       "file": "password-qa.mjs",
-      "bytes": 144654,
-      "gzipBytes": 43513,
-      "sha256": "c66dad3401642d455325cf2e8658bfd4f10c0a346bbf3abf3542ae9fc5f5ae94"
+      "bytes": 148139,
+      "gzipBytes": 44560,
+      "sha256": "e3a1c36b607dc75f12013ee6170b785ee4489d592e7edc28d4b3674d7db234e3"
     },
     {
       "file": "preview-candidate.mjs",
