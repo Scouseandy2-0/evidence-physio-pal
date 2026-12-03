@@ -13,7 +13,7 @@ for(const name of [...dependencyNames].sort()){
  const files=(await readdir(folder)).filter(x=>/^(licen[cs]e|copying|notice)(\.|$)/i.test(x)).sort();
  notices.push(name+' '+pkg.version+' — '+String(pkg.license||'See package licence')+'\n'+(await Promise.all(files.map(x=>readFile(folder+'/'+x,'utf8')))).join('\n'));
 }
-await writeFile('qa/deploy/public-key-THIRD-PARTY-NOTICES.txt',notices.join('\n\n====================\n\n')+'\n');
+await writeFile('qa/deploy/public-key-THIRD-PARTY-NOTICES.txt',notices.join('\n\n====================\n\n').replace(/\r\n/g,'\n')+'\n');
 const bytes=await readFile('qa/deploy/public-key-qa.mjs');if(gzipSync(bytes).length>=3*1024*1024)throw Error('Worker size gate');
 const manifest={file:'public-key-qa.mjs',bytes:bytes.length,gzipBytes:gzipSync(bytes).length,sha256:createHash('sha256').update(bytes).digest('hex'),library:'@simplewebauthn/server 14.1.0',fixtureSha256:createHash('sha256').update(await readFile('qa/passkey-runtime/fixture.json')).digest('hex'),scope:'QA-only synthetic public-key registration/assertion verification feasibility. No real passkey enrollment or account access. Main preview untouched.'};
 await writeFile('qa/deploy/public-key-manifest.json',JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest));

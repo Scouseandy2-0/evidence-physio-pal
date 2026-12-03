@@ -1,3 +1,4 @@
+import './prime-parsers.js';
 import {verifyRegistrationResponse,verifyAuthenticationResponse} from '@simplewebauthn/server';
 import fixture from './fixture.json' with {type:'json'};
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));

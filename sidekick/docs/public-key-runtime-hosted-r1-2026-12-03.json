@@ -1,0 +1,96 @@
+{
+  "functionalPassed": true,
+  "freeCpuBudgetAccepted": false,
+  "revision": "public-key-http-preflight-r1",
+  "sourceCommit": "94085633737ec5cf4f1798320d57d2a13d026f05",
+  "workerVersionPrefix": "08689c92",
+  "artifactSha256": "dac57f66a6daa90cdcd72ad53bf5582cf8ea0e2fde3bae598b1e2abbcc9f1aec",
+  "firstCaseStartedAt": "2026-12-03T16:18:14.184Z",
+  "functionalChecks": 13,
+  "concurrentHttp": {
+    "requests": 8,
+    "accepted": 8,
+    "busy": 0,
+    "unexpected": 0
+  },
+  "caseResults": [
+    {
+      "kind": "register",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth-after",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-origin",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-challenge",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-rp",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "missing-uv",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "bad-signature",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "replayed-counter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-type",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "cpuTrace": {
+    "caseSamplesVisible": 9,
+    "caseInvocationsTotal": 18,
+    "cpuTimeMs": [
+      1,
+      2,
+      4,
+      2,
+      2,
+      3,
+      3,
+      10,
+      13
+    ],
+    "allSampledOutcomes": "ok",
+    "registrationFirstRequestCpuMs": 13,
+    "authenticationFirstRequestCpuMs": 10,
+    "stageMapping": "Matched live trace eventTimestamp to job used_at for first register/auth cases. Raw request headers and client metadata were not copied.",
+    "publishedFreeBudgetMs": 10,
+    "limitations": "Only nine case CPU traces were visible. No CPU cost is inferred for the other nine. Successful responses do not prove compliance with the published CPU budget."
+  },
+  "scope": "Real browser-to-disposable-Worker HTTP requests using synthetic public-key fixtures. No real account access, real passkey enrollment, email, billing, anatomy or publication services.",
+  "cleanup": {
+    "cronAdded": false,
+    "liveLogStreamPaused": true,
+    "jobCodesSingleUseAndExpiredAfterReport": true
+  },
+  "decision": "Keep actual app on guard-only release. Optimise and recheck cold request cost before treating public-key sign-in as Free-capacity accepted."
+}

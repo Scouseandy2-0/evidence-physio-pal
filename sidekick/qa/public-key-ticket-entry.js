@@ -1,7 +1,7 @@
 // QA-only public-key feasibility driver. Short-lived, one-use execution codes do not grant an
 // account session, expose provider secrets, or touch the real preview/database.
 import {executeCase,plans} from './passkey-runtime/cases.js';
-const revision='public-key-http-preflight-r1';
+const revision='public-key-http-preflight-r2';
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async s=>b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));

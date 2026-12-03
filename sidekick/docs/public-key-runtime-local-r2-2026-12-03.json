@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "revision": "public-key-http-preflight-r2",
+  "checks": [
+    "A short-lived one-use code authorises only the fixed fictional HTTP test",
+    "Standards library verifies the synthetic ES256 registration and required UV flag",
+    "Standards library verifies a synthetic ES256 assertion with required UV",
+    "Standards library verifies a synthetic ES256 assertion with required UV",
+    "Standards library rejects wrong-origin",
+    "Standards library rejects wrong-challenge",
+    "Standards library rejects wrong-rp",
+    "Standards library rejects missing-uv",
+    "Standards library rejects bad-signature",
+    "Standards library rejects replayed-counter",
+    "Standards library rejects wrong-type",
+    "Eight simultaneous hosted public-key verification requests all complete",
+    "The post-burst HTTP request completes successfully"
+  ],
+  "results": [
+    {
+      "kind": "register",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "auth-after",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-origin",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-challenge",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-rp",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "missing-uv",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "bad-signature",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "replayed-counter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "kind": "wrong-type",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "concurrentHttp": {
+    "requests": 8,
+    "accepted": 8,
+    "busy": 0,
+    "unexpected": 0
+  },
+  "scope": "Real browser-to-disposable-Worker HTTP requests; synthetic public-key fixtures only. No real account access, passkey enrollment, email, billing, anatomy or publication services.",
+  "limits": "Small bounded capacity exercise, not public-scale load testing or independent security certification.",
+  "checkedAt": "2026-12-03T20:07:57.444Z",
+  "runtimeKind": "Local workerd HTTP public-key feasibility with isolated job D1; not hosted Cloudflare or real-device enrollment",
+  "runtimeVersion": "1.20261129.1",
+  "localWallTimeMs": 231
+}

@@ -18,7 +18,7 @@ The standards library accepts valid registration/assertions and rejects wrong or
 
 Local workerd/D1 preflight passed 13 report checks, eight concurrent requests accepted, zero unexpected results. Those 13 checks exclude additional replay/operator-code-clearing/schedule-once assertions, so counts are not cumulative acceptance totals. See public-key-runtime-local-2026-12-03.json. The production dependency audit returned zero reported vulnerabilities at this check; that is not a security certificate. Third-party licence text is retained with the code transport artifact.
 
-Hosted preflight is still pending at this checkpoint. Deploy only qa/deploy/public-key-qa.mjs to the existing disposable sign-in QA Worker with its existing bindings/secrets. Use the editor's scheduled-event action to issue one short-lived job code; reload the editor after deployment first so its preview uses the new revision. No cron needs to be added. Read the code privately, run the native QA form, collect the server report and real-time invocation CPU/outcome metadata without headers or raw client metadata. Stop/pause the log stream after evidence collection. Main app, Free downgrade rule, anatomy and live billing stay unchanged.
+Hosted r1 functional preflight passed 13 checks, including all eight simultaneous assertions and a post-burst assertion. The live CPU evidence did NOT close Free-plan capacity acceptance: nine visible samples ranged 1–13 ms; the first registration was 13 ms and the first authentication 10 ms, matched to their job timestamps. The other nine CPU costs were not observed. Do not rely on burst tolerance or call this Free-ready. See public-key-runtime-hosted-r1-2026-12-03.json. No cron was added and the temporary log stream was paused. The next step is reducing cold parser cost while retaining all validation. Historical invocation instructions follow. Deploy only qa/deploy/public-key-qa.mjs to the existing disposable sign-in QA Worker with its existing bindings/secrets. Use the editor's scheduled-event action to issue one short-lived job code; reload the editor after deployment first so its preview uses the new revision. No cron needs to be added. Read the code privately, run the native QA form, collect the server report and real-time invocation CPU/outcome metadata without headers or raw client metadata. Stop/pause the log stream after evidence collection. Main app, Free downgrade rule, anatomy and live billing stay unchanged.
 
 ## Later integration gates if the probe passes
 
@@ -32,3 +32,7 @@ A passing cryptographic probe is not a completed login system. Integration still
 - https://www.ncsc.gov.uk/pdfs/guidance/authentication-methods-choosing-the-right-type.pdf
 - https://resend.com/docs/knowledge-base/403-error-resend-dev-domain
 - https://resend.com/pricing
+
+## Cold parser optimisation candidate r2
+
+The candidate primes only synchronous CBOR and ASN.1 parser/schema paths at isolate startup using discarded syntax-only dummy bytes. It performs no crypto/I/O, grants no account session, and does not change origin/challenge/RP/UV/signature/counter checks or the standards library. This is an optimisation hypothesis, not evidence of a lower hosted CPU cost. The r1 over-budget samples remain recorded. The real app is unchanged.
