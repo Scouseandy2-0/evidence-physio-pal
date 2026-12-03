@@ -64,7 +64,9 @@ async function run(env,ctx){
 export default {async fetch(request,env,ctx){
   if(env.PHYSIOSIDEKICK_QA_ONLY!=='disposable-signin-v1'||env.PLUS_BILLING_ENABLED!=='false'||env.PLUS_MERCHANT_READY!=='false'||env.ACCOUNT_MODE!=='multi'||typeof env.QA_SECRET!=='string'||env.QA_SECRET.length<43) return new Response('QA configuration refused',{status:503});
   if(request.headers.get('authorization')!==`Bearer ${env.QA_SECRET}`) return new Response('Not found',{status:404});
-  if(new URL(request.url).pathname!=='/__qa/run'||request.method!=='POST') return new Response('Not found',{status:404});
+  const path=new URL(request.url).pathname;
+  if(path==='/__qa/status'&&request.method==='GET') return Response.json({ready:true,qaOnly:true,revision:'signin-qa-r2'},{headers:{'cache-control':'no-store'}});
+  if(path!=='/__qa/run'||request.method!=='POST') return new Response('Not found',{status:404});
   try{return Response.json(await run(env,ctx),{headers:{'cache-control':'no-store'}});}catch(error){
     console.error('signin_qa_failed');
     // Labels are fixed test descriptions; never include provider errors or fixture credentials.

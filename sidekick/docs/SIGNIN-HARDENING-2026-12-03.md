@@ -50,3 +50,13 @@ PHYSIOSIDEKICK_QA_MODULES=/path/to/qa/node_modules node scripts/check-browser-pr
 ```
 
 The updated general hosted checker expects read-only logout confirmation; do not run it against the old preview and interpret the expected old behaviour as a regression. The separate QA runner is the next action.
+
+## QA runner correction after the first Mac attempt
+
+The owner reported `Unexpected token '<', "<!DOCTYPE "... is not valid JSON` after setup started. That shows HTML was parsed where JSON was expected; the exact HTTP status/provider cause was not captured and is not claimed diagnosed. The previous runner read the hosted response with response.json() immediately.
+
+The runner now checks authenticated, non-mutating readiness before its one self-test POST, allowing the newly deployed revision to become available. It validates response type/size and reports the phase, HTTP status and a provider error number when present. It never echoes HTML or response bodies into the terminal. A failed self-test is not retried automatically because it may have created fictional fixture rows.
+
+The Mac bootstrap finds the most recent valid dedicated sign-in QA receipt. The runner revalidates its Worker/database/account/secrets and resumes that pair instead of creating a second pair, updates only its QA entry point and keeps new logs/results in an attempt subdirectory. Partial/mistargeted receipts fail closed. Existing preview resources remain excluded. An explicit PHYSIOSIDEKICK_QA_RECEIPT_DIR can select the correct private receipt if needed.
+
+Seven focused response/readiness/target/resume regression tests pass, including a fake-CLI/fake-HTTP full resume run that returns HTML/HTTP 500/provider 1102, invokes only account lookup and QA deployment, creates no second database pair and emits no secrets or HTML. That 1102 is a test fixture, not a diagnosis of the actual Mac failure. The updated isolated Wrangler bundle dry-run also passes. The original 66/8/18 local engineering results remain historical evidence; the already completed restore/billing/device QA was not repeated for this runner correction. Hosted QA is still pending the successful receipt; if HTML persists, the new phase/status/code is needed to identify the provider/runtime failure rather than guessing.

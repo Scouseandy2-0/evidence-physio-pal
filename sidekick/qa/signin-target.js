@@ -23,3 +23,20 @@ export function assertSigninTarget(config,name,root,{databaseRequired=true}={}){
     assert.equal(db.migrations_dir,resolve(root,'drizzle'));
   }else assert.equal(config.d1_databases?.length||0,0);
 }
+
+// Only receipts for this dedicated QA tool may be resumed; partial receipts
+// fail closed rather than being overwritten or treated as a new deployment.
+export async function loadSigninReceipt(directory){
+  const {readFile,access}=await import('node:fs/promises');
+  const {join,dirname}=await import('node:path');
+  const present=async path=>{try{await access(path);return true;}catch(error){if(error.code==='ENOENT')return false;throw error;}};
+  const configPath=join(directory,'signin-qa.config.json'),secretPath=join(directory,'signin-qa.secrets.json');
+  const hasConfig=await present(configPath),hasSecret=await present(secretPath);
+  if(!hasConfig&&!hasSecret)return null;
+  assert.ok(hasConfig&&hasSecret,'Partial QA receipt; no provider changes made.');
+  const config=JSON.parse(await readFile(configPath,'utf8'));
+  assertSigninTarget(config,config.name,dirname(dirname(config.main)));
+  const secrets=JSON.parse(await readFile(secretPath,'utf8'));
+  for(const key of ['QA_SECRET','PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET']) assert.match(secrets[key]||'',/^[A-Za-z0-9_-]{43}$/);
+  return {config,secrets};
+}

@@ -10,3 +10,25 @@ test('sign-in deployment guard rejects existing preview/database and broader rou
   const c=config();mutate(c);assert.throws(()=>assertSigninTarget(c,name,root));
  }
 });
+
+test('resuming a QA receipt validates both resource target and secret files without changing them',async()=>{
+ const {mkdtemp,writeFile,readFile,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');
+ const {loadSigninReceipt}=await import('../qa/signin-target.js');
+ const directory=await mkdtemp(resolve(tmpdir(),'signin-receipt-'));
+ try{
+  assert.equal(await loadSigninReceipt(directory),null);
+  const configText=JSON.stringify(config());
+  await writeFile(resolve(directory,'signin-qa.config.json'),configText);
+  await assert.rejects(loadSigninReceipt(directory),/Partial QA receipt/);
+  const secretText=JSON.stringify({QA_SECRET:'a'.repeat(43),PREVIEW_PASSWORD:'b'.repeat(43),PREVIEW_SESSION_SECRET:'c'.repeat(43)});
+  await writeFile(resolve(directory,'signin-qa.secrets.json'),secretText);
+  const loaded=await loadSigninReceipt(directory);
+  assert.equal(loaded.config.name,name);
+  assert.equal(await readFile(resolve(directory,'signin-qa.config.json'),'utf8'),configText);
+  assert.equal(await readFile(resolve(directory,'signin-qa.secrets.json'),'utf8'),secretText);
+  const unsafe=config();unsafe.d1_databases[0].database_id='c8e0f027-6af8-420a-891d-5a6bd80b1fbd';
+  await writeFile(resolve(directory,'signin-qa.config.json'),JSON.stringify(unsafe));
+  await assert.rejects(loadSigninReceipt(directory));
+ }finally{await rm(directory,{recursive:true,force:true});}
+});
