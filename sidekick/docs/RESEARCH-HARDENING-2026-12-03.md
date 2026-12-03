@@ -12,7 +12,7 @@ Continuation baseline: 5012cd561fbef048ef54c77d6af8e9d49d5b229b on fix/email-rec
 
 ## Verification
 
-169 relevant Node tests passed before the final operational/notice additions; a further targeted 32-test batch passed after them. These batches overlap, so they must not be added into a unique-test count. Twelve new tests cover quota and operational behaviour. Existing account-deletion tests additionally check removal of only the closed account's research counter and preservation on last-owner denial.
+The final 172-test relevant Node batch passed after the operational/notice additions. A separate 32-test focused batch also passed; the batches overlap and must not be added together. Twelve new tests cover quota and operational behaviour. Existing account-deletion tests additionally check removal of only the closed account's research counter and preservation on last-owner denial.
 
 Both builds and existing packaged guards passed. Eleven new checks against the actual production/preview packages verify shared limits, missing-migration denial, preserved workspace reads and absence of QA recorder/crypto code, with zero external publication requests. Evidence: publication-packages-local-2026-12-03.json.
 
@@ -20,15 +20,15 @@ Eleven checks passed in actual local workerd/D1, including 40 concurrent quota r
 
 Completed owner/device/download, Stripe monthly/localhost-webhook, restore and earlier hosted sign-in acceptance were not manually repeated. Source-level regression checks use only fictional fixtures and temporary storage.
 
-## Hosted QA in progress — checkpoint
+## Hosted QA completed
 
 A separate new revision `security-qa-r1` was prepared on the existing disposable sign-in QA Worker/database. It does not rerun the completed signin-qa-r3 acceptance suite. Migration 0008 table/index/journal were applied and read back ONLY on that disposable database. Existing QA secrets were not exposed or changed. Explicit nodejs_compat was saved only on the QA Worker.
 
 The prior minified 135354-character QA source was preserved exactly. A block-scoped append overrides only its scheduled handler, preserves the secret-gated HTTP handler and records fixed quota/crypto results. Its imported Node binding uses a unique name after a minified-name collision was diagnosed during QA packaging. Final append: 6672 characters, SHA-256 f4e730edbac6d5799b1b0cd24fa6a1293923cd66c87d637c5be9ff21ca2e54dd, FNV 41c1639d. Clipboard copy-back matched exactly before deployment; observed active QA version bb2d4932. Reproduction helper: scripts/build-security-qa-append.mjs, supplying the export identifier actually observed in the QA editor. Never guess that identifier or apply this to the main preview.
 
-**The new temporary one-minute QA trigger is currently ACTIVE.** It is guarded by one atomic claim for security-qa-r1. At this checkpoint the security_qa_result table was not yet present; the new hosted result is pending. Cloudflare's trigger delivery can take up to 15 minutes to propagate. The earlier signin-qa-r3 result and cron removal remain completed historical evidence; this is a different test revision.
+**11/11 new hosted quota/runtime checks passed.** The dedicated D1 report security-qa-r1 was read successfully. The 40 simultaneous reservations admitted exactly 30 and denied ten, an unrelated identity retained its allowance, fixed windows/Retry-After passed, and missing quota storage failed closed. Hosted node:crypto PBKDF2-SHA256 600000 was unsupported / NotSupportedError. Hosted node:crypto scrypt N32768/r8/p3 with maxmem 64 MiB passed the independently generated known answer. This selects a supported candidate for further authentication work; it does not approve changing existing passwords or establish HTTP capacity. Evidence: security-hosted-2026-12-03.json.
 
-Next: on only the verified disposable D1, read SELECT name FROM sqlite_master WHERE name='security_qa_result'; then SELECT id,started_at,report FROM security_qa_result WHERE id='security-qa-r1'; when present. Record actual quota and alternate-crypto support separately. Remove the temporary trigger, click the global Save, reload and verify no cron remains even after a failure. Do not reset the claim or repeat the completed sign-in suite just to obtain a different outcome. No production/preview migration, promotion or owner-record operation is part of this QA.
+The temporary trigger was removed, the global Save completed, and reloading Settings showed **No cron triggers configured**. The prior signin-qa-r3 suite was not rerun. No further Mac Terminal action is needed for this test or cleanup. The dedicated QA resources/fictional rows remain protected for review.
 
 ## Remaining boundary
 

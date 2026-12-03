@@ -1,6 +1,6 @@
 # PhysioSidekick QA handover — 3 December 2026
 
-Current autonomous batch: [research/operations hardening checkpoint](RESEARCH-HARDENING-2026-12-03.md). Shared signed-in quotas and safe outage signals are implemented/tested in source. A NEW disposable security-qa-r1 hosted probe is pending with a guarded temporary trigger active; read its receipt and remove/save/verify that trigger. This is separate from the completed 18-check sign-in QA below. Existing preview/owner records remain untouched.
+Current autonomous batch: [research/operations hardening checkpoint](RESEARCH-HARDENING-2026-12-03.md). Shared signed-in quotas and safe outage signals are implemented/tested in source. The NEW disposable security-qa-r1 probe passed 11/11 hosted checks; its temporary trigger was removed, saved and verified absent after reload. Hosted scrypt passed its known answer; 600000 node:crypto PBKDF2 was unsupported. Password policy is unchanged pending integration/request-cost checks. This is separate from the completed 18-check sign-in QA below. Existing preview/owner records remain untouched.
 
 Latest 3 December morning: **18/18 hosted sign-in QA passed; temporary QA cron removed and saved absence verified.** See SIGNIN-ATOMIC-CHECKPOINT-2026-12-03.md and signin-hosted-r3-2026-12-03.json. The hosted 600000-iteration WebCrypto probe was unsupported; existing hashing is unchanged. The main preview and owner records remain untouched. Earlier active-cron/pending-result notes below are historical.
 

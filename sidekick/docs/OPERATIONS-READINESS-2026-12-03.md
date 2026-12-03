@@ -19,6 +19,10 @@ The signed-in Cloudflare dashboard showed the following for the existing PhysioS
 
 No raw account screens, resource IDs, user records, provider secrets or log entries are included. Applicable account contract/DPA, subprocessors/transfers, provider log retention and mailbox/Resend evidence remain separate open items in PRIVACY-SUPPLIER-QUESTIONS.md.
 
+## Support mailbox evidence
+
+The Gmail connector returned the profile for the public support address shown by the app, and a read-only supplier-evidence search succeeded. The targeted search for Resend/Cloudflare messages mentioning PhysioSidekick, a DPA or data processing since 1 November returned no matches. This only describes that search; it does not establish that an agreement is absent. It does not verify account MFA, contractual coverage, monitoring, retention/deletion settings or a real support/rights-response exercise. No messages were sent, drafts created, mailbox settings changed or unrelated emails read.
+
 ## Implemented source signals
 
 `worker/operations.js` emits `service_unavailable` with only a fixed service category and numeric 5xx status. It covers workspace, account/native account, publication, privacy and preview-gate responses. Both packaged app entry points call it. It never serializes a URL, query, account, request/response body, cookie, token or exception. Expected 4xx responses, arbitrary asset routes and deliberately disabled billing are excluded.
