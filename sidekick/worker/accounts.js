@@ -10,6 +10,7 @@ import { memberHeaders } from './membership.js';
 import { sameOrigin } from './request-origin.js';
 import { publicationSubject } from './publication-budget.js';
 import { hashScryptPassword, verifyScryptPassword, isScryptRecord, PasswordKdfUnavailable } from './password-kdf.js';
+import { passkeyCandidate, invalidPasskeyConfig } from './passkey-policy.js';
 
 export const ACCOUNT_COOKIE = '__Host-psk_account';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -285,10 +286,20 @@ async function revokeAllSessions(env, accountId, now, exceptHash = '') {
 }
 
 export async function resolveAccount(request, env, now = Date.now()) {
+  if (invalidPasskeyConfig(env)) return { account:null, session:null, invalid:true };
   const token = readCookie(request);
   if (!token) return { account: null, session: null, present: false };
   if (!env.DB) return { account: null, session: null, present: true, invalid: true, error: 'Account storage is unavailable.' };
   const hash = await tokenHash(token);
+  if (passkeyCandidate(env)) {
+    const security = await env.DB.prepare(`SELECT p.mode,p.epoch,k.epoch AS session_epoch,k.level
+      FROM account_sessions s LEFT JOIN passkey_accounts p ON p.account_id=s.account_id
+      LEFT JOIN passkey_sessions k ON k.token_hash=s.token_hash WHERE s.token_hash=?`).bind(hash).first();
+    if (security && ((security.level && (security.level !== 'passkey' || security.session_epoch !== security.epoch)) ||
+      (security.mode === 'passkey' && security.level !== 'passkey'))) {
+      return {account:null,session:null,present:true,invalid:true,tokenHash:hash};
+    }
+  }
   const row = await env.DB.prepare('SELECT s.token_hash, s.account_id, s.created_at, s.expires_at, s.last_seen_at, s.revoked_at, a.email, a.display_name, a.role, a.disabled_at FROM account_sessions s JOIN accounts a ON a.id = s.account_id WHERE s.token_hash = ?').bind(hash).first();
   if (!row || row.revoked_at || Number(row.expires_at) <= now || row.disabled_at) {
     return { account: null, session: null, present: true, invalid: true, tokenHash: hash };

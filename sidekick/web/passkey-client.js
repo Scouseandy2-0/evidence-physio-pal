@@ -1,0 +1,64 @@
+// Bundled locally with a pinned library. No CDN, analytics or automatic prompt.
+import {startRegistration,startAuthentication,browserSupportsWebAuthn} from '@simplewebauthn/browser';
+const status=document.querySelector('#status'),recovery=document.querySelector('#recovery-code');
+async function api(action,data){
+  const response=await fetch('/api/account/passkeys'+(action?'/'+action:''),{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'content-type':'application/json'},...(data===undefined?{}:{body:JSON.stringify(data)})});
+  let result;try{result=await response.json();}catch{throw Error('The service could not complete this request. Start a fresh attempt.');}
+  if(!response.ok)throw Error(result.error||'Start a fresh attempt.');return result;
+}
+async function list(){
+  const result=await api(''),container=document.querySelector('#credentials');container.replaceChildren();
+  document.querySelector('#mode').textContent=`Account access: ${result.mode}. Current session: ${result.level}.`;
+  for(const credential of result.credentials){
+    const row=document.createElement('li'),text=document.createElement('span'),button=document.createElement('button');
+    text.textContent=`${credential.device_type==='multiDevice'?'Synced':'Device'} passkey, added ${new Date(credential.created_at).toLocaleDateString()}. `;
+    button.textContent='Remove passkey';button.type='button';button.disabled=result.credentials.length<2;
+    button.addEventListener('click',()=>run(async()=>{await api('remove',{credentialId:credential.id});status.textContent='Passkey removed. Sign in again.';container.replaceChildren();}));
+    row.append(text,button);container.append(row);
+  }
+}
+let busy=false;
+async function run(action){
+  if(busy)return;busy=true;status.textContent='Working…';
+  for(const element of document.querySelectorAll('button'))element.disabled=true;
+  try{await action();}catch(error){status.textContent=error.name==='NotAllowedError'?'Passkey prompt cancelled or timed out. You can try again.':error.message;}
+  finally{busy=false;for(const element of document.querySelectorAll('button'))element.disabled=false;}
+}
+document.querySelector('#signin').addEventListener('click',()=>run(async()=>{
+  const options=await api('auth/options',{}),response=await startAuthentication({optionsJSON:options.options});
+  await api('auth/finish',{ceremony:options.ceremony,response});status.textContent='Passkey sign-in verified. You can open your workspace.';await list();
+}));
+document.querySelector('#reauth').addEventListener('click',()=>run(async()=>{
+  const options=await api('auth/options',{purpose:'reauth'}),response=await startAuthentication({optionsJSON:options.options});
+  await api('auth/finish',{purpose:'reauth',ceremony:options.ceremony,response});status.textContent='Identity verified for five minutes.';await list();
+}));
+document.querySelector('#bootstrap').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
+  const password=form.elements.password.value;form.elements.password.value='';await api('bootstrap',{password});status.textContent='Ready to add your first passkey. This enrollment session lasts five minutes.';
+});});
+document.querySelector('#enroll').addEventListener('click',()=>run(async()=>{
+  const options=await api('register/options',{}),response=await startRegistration({optionsJSON:options.options});
+  await api('register/finish',{ceremony:options.ceremony,response});status.textContent='Passkey added. Use Sign in with passkey to verify it.';await list();
+}));
+document.querySelector('#generate-recovery').addEventListener('click',()=>run(async()=>{
+  const result=await api('recovery-code',{});recovery.value=result.recoveryCode;document.querySelector('#saved').checked=false;
+  status.textContent='Save this code in your password manager. It replaces any previous passkey recovery code and is shown only once.';
+}));
+document.querySelector('#activate').addEventListener('click',()=>run(async()=>{
+  if(!document.querySelector('#saved').checked)throw Error('Save the recovery code and tick the acknowledgement first.');
+  await api('activate',{recoveryAcknowledged:true});recovery.value='';status.textContent='Passkey-only access enabled. Sign in again with your passkey.';
+}));
+document.querySelector('#recover').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
+  const data={email:form.elements.email.value,code:form.elements.code.value.trim()};form.elements.code.value='';
+  await api('recover',data);status.textContent='Recovery code consumed and previous passkeys revoked. Add a new passkey now; this enrollment session lasts five minutes.';
+});});
+document.querySelector('#invite').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
+  const data=Object.fromEntries(new FormData(form));form.elements.code.value='';
+  const options=await api('invite/options',data),response=await startRegistration({optionsJSON:options.options});
+  await api('invite/finish',{ceremony:options.ceremony,response});status.textContent='Invited account created. Sign in with your passkey, then save a recovery code.';
+});});
+document.querySelector('#refresh').addEventListener('click',()=>run(async()=>{await list();status.textContent='Account status refreshed.';}));
+if(!browserSupportsWebAuthn()){
+  for(const button of document.querySelectorAll('button'))button.disabled=true;
+  status.textContent='This browser does not support passkeys. Open this page in a current browser.';
+}
+window.addEventListener('pagehide',()=>{recovery.value='';});

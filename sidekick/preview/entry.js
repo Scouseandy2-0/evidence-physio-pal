@@ -14,6 +14,7 @@ import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
 import { handlePreviewRequest } from './auth.js';
 import { accountMode, accountPages, accountRequired, accountsAPI, resolveAccount, withAccountHeaders } from '../worker/accounts.js';
+import { passkeyRouter } from '../worker/passkeys.js';
 
 // Build-time text overrides let a dashboard code deployment ship these small
 // coupled changes atomically. All other assets retain the existing binding.
@@ -85,6 +86,8 @@ async function app(request, env) {
 
 async function gatedApp(request, env, ctx) {
   const url = new URL(request.url);
+  const passkeyResponse = await passkeyRouter(request, env);
+  if (passkeyResponse) return passkeyResponse;
   if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) return accountsAPI(request, env);
   if (url.pathname.startsWith('/__preview/account/')) return accountPages(request, env, ctx);
   if (!accountMode(env)) return app(request, env);

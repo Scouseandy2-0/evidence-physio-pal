@@ -18,9 +18,9 @@
     "review:anatomy": "node scripts/build-anatomy-review-pack.mjs",
     "review:content": "node scripts/build-content-review-pack.mjs",
     "verify:deployment": "node scripts/check-built-site.mjs",
-  "verify:backup": "node scripts/verify-d1-export.mjs",
-  "verify:hosted": "node scripts/check-hosted-preview.mjs",
-  "verify:stripe": "node scripts/verify-stripe-sandbox.mjs"
+    "verify:backup": "node scripts/verify-d1-export.mjs",
+    "verify:hosted": "node scripts/check-hosted-preview.mjs",
+    "verify:stripe": "node scripts/verify-stripe-sandbox.mjs"
   },
   "devDependencies": {
     "docx": "9.16.1",
@@ -37,5 +37,11 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.4"
     }
+  },
+  "dependencies": {
+    "@peculiar/asn1-ecc": "2.11.1",
+    "@peculiar/asn1-schema": "2.11.1",
+    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/server": "14.1.0"
   }
 }

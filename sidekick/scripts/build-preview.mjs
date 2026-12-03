@@ -9,13 +9,14 @@ export const embeddedAssets = Object.fromEntries(Object.entries({'/research.js':
 
 rmSync('dist-preview', { recursive: true, force: true });
 mkdirSync('dist-preview/server', { recursive: true });
+const passkeyClient=await build({entryPoints:['web/passkey-client.js'],bundle:true,format:'iife',platform:'browser',target:'es2022',write:false,minify:true});
 await build({
   entryPoints: ['preview/entry.js'],
   bundle: true,
   format: 'esm',
   platform: 'browser',
   external: ['node:crypto'],
-  define: {PHYSIOSIDEKICK_EMBEDDED_ASSETS:JSON.stringify(embeddedAssets)},
+  define: {PHYSIOSIDEKICK_EMBEDDED_ASSETS:JSON.stringify(embeddedAssets),PHYSIOSIDEKICK_PASSKEY_CLIENT:JSON.stringify(passkeyClient.outputFiles[0].text)},
   target: 'es2022',
   outfile: 'dist-preview/server/index.js',
   legalComments: 'eof'
