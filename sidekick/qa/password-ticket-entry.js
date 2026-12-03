@@ -2,7 +2,7 @@
 // account session, expose provider secrets, or touch the real preview/database.
 import {executePasswordCase} from './password-entry.js';
 import {PasswordKdfUnavailable} from '../worker/password-kdf.js';
-const revision='password-http-ticket-r1';
+const revision='password-http-ticket-r2';
 const plans=['legacy','register','change','recovery','burst',...Array(8).fill('derive'),'derive-after'];
 const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const token=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
@@ -27,8 +27,8 @@ async function runPage(env,code){
  // The browser makes real same-origin HTTP requests with no provider secret.
  return html(`<h1>Isolated password checks</h1><p id="status">Running fictional-account checks…</p><pre id="result"></pre><script nonce="${nonce}">
  const tickets=${JSON.stringify(children)},reportCode=${JSON.stringify(reportCode)};
- async function call(item){try{const response=await fetch('/__qa/password',{method:'POST',headers:{authorization:'Bearer '+item.code}});await response.text();return response.status;}catch{return 0;}}
- (async()=>{for(const item of tickets.slice(0,5))await call(item);await Promise.all(tickets.slice(5,13).map(call));await call(tickets[13]);const response=await fetch('/__qa/password-report',{method:'POST',headers:{authorization:'Bearer '+reportCode}});const report=await response.json();document.getElementById('status').textContent=report.passed?'Hosted password QA passed':'Hosted password QA did not pass';document.getElementById('result').textContent=JSON.stringify(report,null,2);})().catch(()=>{document.getElementById('status').textContent='Hosted password QA could not finish';});
+ const outcomes=[]; async function call(item){try{const response=await fetch('/__qa/password',{method:'POST',headers:{authorization:'Bearer '+item.code}});let data;try{data=await response.json();}catch{data={error:'Non-JSON provider response'};}outcomes.push({kind:item.kind,status:response.status,...(data.error?{error:data.error}:{}),...(data.phase?{phase:data.phase}:{}),...(data.failureType?{failureType:data.failureType}:{})});return response.status;}catch{outcomes.push({kind:item.kind,status:0,error:'Browser request unavailable'});return 0;}}
+ (async()=>{for(const item of tickets.slice(0,5))await call(item);await Promise.all(tickets.slice(5,13).map(call));await call(tickets[13]);const response=await fetch('/__qa/password-report',{method:'POST',headers:{authorization:'Bearer '+reportCode}});const report=await response.json();report.clientOutcomes=outcomes;document.getElementById('status').textContent=report.passed?'Hosted password QA passed':'Hosted password QA did not pass';document.getElementById('result').textContent=JSON.stringify(report,null,2);})().catch(()=>{document.getElementById('status').textContent='Hosted password QA could not finish';});
  </script>`,nonce);
 }
 async function aggregate(env){
@@ -45,8 +45,8 @@ async function aggregate(env){
   else {const ok=row.status===200&&report.passed===true;if(!ok)passed=false;if(ok)checks.push(...report.checks);results.push({kind:row.kind,status:row.status,passed:ok,...(report.error?{error:report.error}:{})});}
  }
  if(accepted<1||accepted+busy!==8||unexpected)passed=false;
- checks.push('Eight simultaneous hosted HTTP requests complete or receive bounded back-pressure');
- checks.push('The post-burst HTTP request completes successfully');
+ if(accepted>=1&&accepted+busy===8&&!unexpected)checks.push('Eight simultaneous hosted HTTP requests complete or receive bounded back-pressure');
+ if(results.some(x=>x.kind==='derive-after'&&x.passed))checks.push('The post-burst HTTP request completes successfully');
  const report={passed,revision,checks,results,concurrentHttp:{requests:8,accepted,busy,unexpected},scope:'Real browser-to-disposable-Worker HTTP requests; fictional accounts only. No owner records, billing, anatomy or publication services.',limits:'Small bounded capacity exercise, not public-scale load testing or independent security certification.'};
  await env.DB.prepare('UPDATE password_qa_result SET report=? WHERE id=?').bind(JSON.stringify(report),revision).run();
  await env.DB.prepare('UPDATE password_qa_http_tickets SET expires_at=?,operator_code=NULL WHERE id LIKE ?').bind(Date.now(),revision+':%').run();
@@ -57,6 +57,7 @@ export default {
   if(!valid(env))return json({error:'Not found'},404);
   const path=new URL(request.url).pathname;
   if(path==='/__qa/password-control'&&request.method==='GET')return html('<h1>Run isolated password checks</h1><p>Fictional QA records only. The code is short-lived and can be used once.</p><form method="post" action="/__qa/password-control"><label for="code">Execution code</label><input id="code" name="code" autocomplete="off" required maxlength="43"><button type="submit">Run checks</button></form>');
+  let phase='authorise';
   try{
    if(path==='/__qa/password-control'&&request.method==='POST'){
     if(request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Origin mismatch'},403);
@@ -67,12 +68,15 @@ export default {
    const secret=request.headers.get('authorization')?.replace(/^Bearer /,'');
    if(path==='/__qa/password-report')return await consume(env,secret,'report')?json(await aggregate(env)):json({error:'Not found'},404);
    if(path!=='/__qa/password')return json({error:'Not found'},404);
+   phase='consume-ticket';
    const ticket=await consume(env,secret);if(!ticket||!plans.includes(ticket.kind))return json({error:'Not found'},404);
+   phase='execute-case';
    let report,status=200;
    try{report=await executePasswordCase(ticket.kind==='derive-after'?'derive':ticket.kind,env);}catch(error){status=error instanceof PasswordKdfUnavailable?503:500;report=status===503?{busy:true}:{passed:false,error:String(error.message||'').startsWith('QA_ASSERT:')?error.message:'Password QA unavailable'};}
+   phase='persist-result';
    await env.DB.prepare('UPDATE password_qa_http_tickets SET status=?,report=? WHERE id=?').bind(status,JSON.stringify(report),ticket.id).run();
    return json(report,status);
-  }catch{return json({passed:false,error:'Password test execution unavailable'},503);}
+  }catch(error){const message=String(error?.message||'');const failureType=/different request|request context|I\/O/i.test(message)?'request-context':/memory/i.test(message)?'memory':/cpu|time limit/i.test(message)?'cpu-limit':/D1|SQLITE/i.test(message)?'database':'unknown';return json({passed:false,error:'Password test execution unavailable',phase,failureType},503);}
  },
  async scheduled(event,env){
   if(!valid(env))throw Error('QA target refused');
