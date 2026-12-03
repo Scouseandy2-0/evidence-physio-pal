@@ -4,17 +4,18 @@
 // public registration system; owner-only recovery email is separately gated. It is not a substitute for
 // the ChatGPT Sites identity integration. The outer preview gate must still be
 // enabled. Account sessions are opaque random tokens; only their SHA-256 hashes
-// are stored. Passwords use PBKDF2-HMAC-SHA-256 with a per-account salt.
+// are stored. New/changed passwords use versioned scrypt; legacy PBKDF2 verifies
+// and upgrades only after a correct sign-in. All passwords keep a per-account salt.
 import { memberHeaders } from './membership.js';
 import { sameOrigin } from './request-origin.js';
 import { publicationSubject } from './publication-budget.js';
+import { hashScryptPassword, verifyScryptPassword, isScryptRecord, PasswordKdfUnavailable } from './password-kdf.js';
 
 export const ACCOUNT_COOKIE = '__Host-psk_account';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 // Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
-// The count is stored per account so a future runtime can raise it without a
-// schema change. Verification fails closed if a stored count is unsupported.
-const PBKDF2_ITERATIONS = 100_000;
+// Legacy counts remain stored per account. New records use scrypt-v1 with
+// a zero legacy-iteration marker; unsupported versions fail closed.
 const MAX_BODY_BYTES = 8 * 1024;
 const encoder = new TextEncoder();
 
@@ -82,14 +83,19 @@ async function derive(password, salt, iterations) {
   return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256));
 }
 
-export async function hashPassword(password, iterations = PBKDF2_ITERATIONS) {
+export async function hashPassword(password, iterations) {
+  if (iterations === undefined) return hashScryptPassword(password);
+  // Explicit legacy construction exists for compatibility fixtures, never the
+  // default for registration, password changes, recovery or sign-in upgrades.
+  if (typeof password !== 'string' || password.length < 1 || password.length > 128 || !Number.isSafeInteger(iterations) || iterations < 100000 || iterations > 1000000) throw new TypeError('Invalid legacy KDF parameters');
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(password, salt, iterations);
   return { hash: base64url(hash), salt: base64url(salt), iterations };
 }
 
 export async function verifyPassword(password, row) {
-  if (typeof password !== 'string' || !row?.password_hash || !row?.password_salt) return false;
+  if (typeof password !== 'string' || password.length < 1 || password.length > 128 || !row?.password_hash || !row?.password_salt) return false;
+  if (isScryptRecord(row)) return verifyScryptPassword(password, row);
   const salt = fromBase64url(row.password_salt);
   const expected = fromBase64url(row.password_hash);
   const iterations = Number(row.password_iterations);
@@ -101,7 +107,7 @@ export async function verifyPassword(password, row) {
 
 async function dummyPasswordCheck(password) {
   // Keep unknown-email logins roughly as expensive as real ones.
-  await derive(typeof password === 'string' ? password : '', crypto.getRandomValues(new Uint8Array(16)), PBKDF2_ITERATIONS);
+  await hashScryptPassword(password);
 }
 
 function sessionToken() {
@@ -471,9 +477,22 @@ async function loginAccount(env, { email, password }, request, now) {
   }
   // Verify first so a wrong password cannot reveal that an account exists but
   // is disabled. The disabled message is returned only to the credential holder.
-  if (!(await verifyPassword(password, row))) return { error: 'That email and password did not match.', status: 401 };
+  if (!(await verifyPassword(password, row))) {
+    if (!isScryptRecord(row)) await dummyPasswordCheck(password);
+    return { error: 'That email and password did not match.', status: 401 };
+  }
   if (row.disabled_at) return { error: 'This account is disabled. Contact the preview owner.', status: 403 };
-  const session = await createSession(env, row.id, request, now, row.password_hash);
+  let expectedHash = row.password_hash;
+  if (!isScryptRecord(row) && env.ACCOUNT_PASSWORD_UPGRADE !== 'false') {
+    const next = await hashPassword(password);
+    const upgraded = await env.DB.prepare(`UPDATE accounts
+      SET password_hash = ?, password_salt = ?, password_iterations = ?, password_rehash_only = 1, updated_at = ?
+      WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND disabled_at IS NULL
+      RETURNING password_hash`).bind(next.hash, next.salt, next.iterations, Date.now(), row.id, row.password_hash, row.password_salt, row.password_iterations).first();
+    if (!upgraded) return {error: 'Credentials changed. Sign in again.', status: 409};
+    expectedHash = next.hash;
+  }
+  const session = await createSession(env, row.id, request, now, expectedHash);
   if (!session) return { error: 'Sign in again.', status: 401 };
   return { account: publicAccount(row), session, token: session.token };
 }
@@ -513,6 +532,7 @@ async function inviteList(env, now) {
 export async function accountsAPI(request, env) {
   try { return await handleAccountsAPI(request, env); }
   catch (error) {
+    if (error instanceof PasswordKdfUnavailable) return apiJSON({error:'Sign-in is temporarily busy or unavailable. Retry shortly.'},503,{'retry-after':'5'});
     // D1 may wrap SQLite trigger errors in a cause. Never expose SQL/details.
     if ([error?.message, error?.cause?.message].some(message => String(message || '').includes('PSK_LAST_ACTIVE_OWNER'))) {
       return apiJSON({ error: 'The last active owner account cannot be removed or disabled. Refresh the account list.' }, 409);
@@ -596,7 +616,7 @@ async function handleAccountsAPI(request, env) {
     if (problem) return apiJSON({ error: problem }, 400);
     const next = await hashPassword(body.newPassword);
     const changed = await env.DB.prepare(
-      'UPDATE accounts SET password_hash = ?, password_salt = ?, password_iterations = ?, updated_at = ?, recovery_code_hash = NULL WHERE id = ? AND password_hash = ? AND disabled_at IS NULL RETURNING id'
+      'UPDATE accounts SET password_hash = ?, password_salt = ?, password_iterations = ?, password_rehash_only = 0, updated_at = ?, recovery_code_hash = NULL WHERE id = ? AND password_hash = ? AND disabled_at IS NULL RETURNING id'
     ).bind(next.hash, next.salt, next.iterations, Date.now(), account.id, row.password_hash).first();
     if (!changed) return apiJSON({ error: 'Credentials changed. Sign in again.' }, 409);
     const session = await createSession(env, account.id, request, Date.now(), next.hash);
@@ -950,7 +970,7 @@ async function ownerRecovery(request, env, path) {
     // The database trigger revokes existing sessions in the same transaction.
     const changed = await env.DB.prepare(
       `UPDATE accounts SET password_hash = ?, password_salt = ?,
-       password_iterations = ?, recovery_code_hash = NULL, updated_at = ?
+       password_iterations = ?, password_rehash_only = 0, recovery_code_hash = NULL, updated_at = ?
        WHERE id = ? AND email = ? AND role = 'owner'
        AND disabled_at IS NULL
        AND (
@@ -984,6 +1004,10 @@ async function ownerRecovery(request, env, path) {
 
 
 export async function accountPages(request, env, ctx) {
+  try { return await handleAccountPages(request, env, ctx); }
+  catch { return page({title:'Account unavailable',status:503,retryAfter:5,body:'<h1>Account temporarily unavailable</h1><p>Retry shortly. Keep your existing recovery code and saved work.</p>'}); }
+}
+async function handleAccountPages(request, env, ctx) {
   const url = new URL(request.url);
   if (!accountMode(env)) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
   if (!env.DB) return page({ title: 'Account unavailable', status: 503, retryAfter: 300, body: '<h1>Account storage is unavailable</h1><p>Try again later. No account data has been changed.</p>' });

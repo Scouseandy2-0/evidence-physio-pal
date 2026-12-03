@@ -22,7 +22,7 @@ async function run(env,ctx){
   const cookies=response=>(response.headers.getSetCookie?.()||[response.headers.get('set-cookie')]).filter(Boolean).map(x=>x.split(';')[0]).join('; ');
   const runId=crypto.randomUUID();
   const email=`signin-${runId}@example.invalid`,password=`Fictional-password-${runId}`;
-  const hash=await hashPassword(password),now=Date.now(),id=`signin-${runId}`;
+  const hash=await hashPassword(password,100000),now=Date.now(),id=`signin-${runId}`;
   await env.DB.prepare('INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,email,'Fictional sign-in QA','owner',hash.hash,hash.salt,hash.iterations,now,now).run();
   const gate=await fetch(new Request(origin+'/__preview/login',{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded','cf-connecting-ip':'192.0.2.1'},body:new URLSearchParams({password:env.PREVIEW_PASSWORD})}));
   expect(gate.status===303,'Preview gate accepts the fixture password');

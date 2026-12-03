@@ -15,6 +15,11 @@ import { paperAPI } from '../worker/paper.js';
 import { handlePreviewRequest } from './auth.js';
 import { accountMode, accountPages, accountRequired, accountsAPI, resolveAccount, withAccountHeaders } from '../worker/accounts.js';
 
+// Build-time text overrides let a dashboard code deployment ship these small
+// coupled changes atomically. All other assets retain the existing binding.
+const embeddedAssets = typeof PHYSIOSIDEKICK_EMBEDDED_ASSETS === 'undefined' ? {} : PHYSIOSIDEKICK_EMBEDDED_ASSETS;
+const releaseLabel = embeddedAssets['/help.js']?.body.match(/appRelease\s*=\s*'([^']+)'/)?.[1] || 'local-source';
+
 const assetAliases = {
   '/apple-touch-icon.png': '/icon-180.png',
   '/apple-touch-icon-precomposed.png': '/icon-180.png',
@@ -64,7 +69,10 @@ async function app(request, env) {
 
   const assetUrl = new URL(request.url);
   assetUrl.pathname = assetAliases[assetUrl.pathname] || assetUrl.pathname;
-  const asset = await env.ASSETS.fetch(new Request(assetUrl, request));
+  const embedded = embeddedAssets[assetUrl.pathname];
+  const asset = embedded
+    ? new Response(request.method === 'HEAD' ? null : embedded.body, {headers:{'content-type':embedded.type}})
+    : await env.ASSETS.fetch(new Request(assetUrl, request));
   const headers = new Headers(asset.headers);
   headers.set('cache-control', 'no-store, private');
   headers.set('vary', 'Cookie');
@@ -92,6 +100,7 @@ export default {
       const response = withSecurityHeaders(await app(request, env));
       response.headers.set('referrer-policy', 'no-referrer');
       response.headers.set('x-robots-tag', 'noindex, nofollow');
+      response.headers.set('x-physiosidekick-release', releaseLabel);
       return response;
     }
     // Force membership readiness off independently of dashboard configuration.
@@ -104,6 +113,7 @@ export default {
     const response = withSecurityHeaders(recordServiceFailure(request, await handlePreviewRequest(request, previewEnv, ctx, gatedApp, { injectIdentity: !accountMode(previewEnv) })));
     response.headers.set('referrer-policy', nativeFormPages.has(url.pathname) ? 'same-origin' : 'no-referrer');
     response.headers.set('x-robots-tag', 'noindex, nofollow');
+    response.headers.set('x-physiosidekick-release', releaseLabel);
     return response;
   }
 };

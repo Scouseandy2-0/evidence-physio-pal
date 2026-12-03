@@ -20,7 +20,7 @@ const configPath=join(receiptDir,'signin-qa.config.json');
 const secretPath=join(receiptDir,'signin-qa.secrets.json');
 let name=`physiosidekick-signin-qa-${randomBytes(6).toString('hex')}`;
 let secrets={QA_SECRET:randomBytes(32).toString('base64url'),PREVIEW_PASSWORD:randomBytes(32).toString('base64url'),PREVIEW_SESSION_SECRET:randomBytes(32).toString('base64url')};
-let config={name,main:resolve(root,'qa/signin-entry.js'),compatibility_date:'2026-11-30',workers_dev:true,preview_urls:false,
+let config={name,main:resolve(root,'qa/signin-entry.js'),compatibility_date:'2026-11-30',compatibility_flags:['nodejs_compat'],workers_dev:true,preview_urls:false,
   vars:{PHYSIOSIDEKICK_QA_ONLY:'disposable-signin-v1',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false'},
   ratelimits:[{name:'PREVIEW_LOGIN_LIMITER',namespace_id:String(randomInt(100000000,999999999)),simple:{limit:5,period:60}}],
   observability:{enabled:false},d1_databases:[]};
@@ -30,6 +30,7 @@ try{
   if(saved){
     config=saved.config;name=config.name;secrets=saved.secrets;resume=true;
     config.main=resolve(root,'qa/signin-entry.js');
+    config.compatibility_flags=['nodejs_compat'];
     config.d1_databases[0].migrations_dir=resolve(root,'drizzle');
     assertSigninTarget(config,name,root);
   }

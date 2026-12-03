@@ -1,9 +1,11 @@
 import { build } from 'esbuild';
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
 
 for (const file of ['web/anatomy-viewer.js', 'web/portfolio-exports.js']) {
   if (!existsSync(file)) throw new Error(`${file} is missing. Run npm run build before npm run build:preview.`);
 }
+
+export const embeddedAssets = Object.fromEntries(Object.entries({'/research.js':'text/javascript; charset=utf-8','/help.js':'text/javascript; charset=utf-8','/privacy.html':'text/html; charset=utf-8','/storage.html':'text/html; charset=utf-8'}).map(([path,type])=>[path,{type,body:readFileSync('web'+path,'utf8')}]));
 
 rmSync('dist-preview', { recursive: true, force: true });
 mkdirSync('dist-preview/server', { recursive: true });
@@ -12,6 +14,8 @@ await build({
   bundle: true,
   format: 'esm',
   platform: 'browser',
+  external: ['node:crypto'],
+  define: {PHYSIOSIDEKICK_EMBEDDED_ASSETS:JSON.stringify(embeddedAssets)},
   target: 'es2022',
   outfile: 'dist-preview/server/index.js',
   legalComments: 'eof'

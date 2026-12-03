@@ -41,6 +41,7 @@ export const accounts = sqliteTable('accounts', {
   passwordHash: text('password_hash').notNull(),
   passwordSalt: text('password_salt').notNull(),
   passwordIterations: integer('password_iterations').notNull(),
+  passwordRehashOnly: integer('password_rehash_only').notNull().default(0),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
   disabledAt: integer('disabled_at')

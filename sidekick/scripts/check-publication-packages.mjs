@@ -12,7 +12,7 @@ globalThis.fetch=async()=>{providerCalls++;throw Error('Unexpected external requ
 try {
  for(const file of ['dist/server/index.js','dist-preview/server/index.js']) {
   const source=readFileSync(file,'utf8');
-  for(const marker of ['security-qa-r1','security_qa_result','fictional-runtime-probe-only','node:crypto'])assert.ok(!source.includes(marker),`${file} excludes QA crypto/recorder`);
+  for(const marker of ['security-qa-r1','security_qa_result','fictional-runtime-probe-only'])assert.ok(!source.includes(marker),`${file} excludes QA crypto/recorder`);
   const sqlite=new DatabaseSync(':memory:');
   try {
    for(const migration of readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort())sqlite.exec(readFileSync(`drizzle/${migration}`,'utf8'));

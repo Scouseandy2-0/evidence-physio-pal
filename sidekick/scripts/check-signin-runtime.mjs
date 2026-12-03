@@ -14,8 +14,8 @@ const secret=randomBytes(32).toString('base64url');
 let runtime;
 try{
   const entry=join(directory,'worker.mjs');
-  await build({entryPoints:['qa/signin-entry.js'],outfile:entry,bundle:true,format:'esm',platform:'browser',target:'es2022'});
-  const options={rootPath:directory,modules:true,scriptPath:entry,compatibilityDate:'2026-11-30',d1Databases:{DB:randomUUID()},
+  await build({entryPoints:['qa/signin-entry.js'],outfile:entry,bundle:true,format:'esm',platform:'browser',external:['node:crypto'],target:'es2022'});
+  const options={rootPath:directory,modules:true,scriptPath:entry,compatibilityDate:'2026-11-30',compatibilityFlags:['nodejs_compat'],d1Databases:{DB:randomUUID()},
     ratelimits:{PREVIEW_LOGIN_LIMITER:{namespace_id:'839125011',simple:{limit:5,period:60}}},
     bindings:{QA_SECRET:secret,PHYSIOSIDEKICK_QA_ONLY:'disposable-signin-v1',PREVIEW_PASSWORD:randomBytes(24).toString('base64url'),PREVIEW_SESSION_SECRET:randomBytes(32).toString('base64url'),ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false'}};
   runtime=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);

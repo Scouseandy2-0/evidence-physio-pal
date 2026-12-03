@@ -1,0 +1,37 @@
+{
+  "scope": "Code-only deployment artifacts; no credentials/user data; candidate is not proof of deployment",
+  "artifacts": [
+    {
+      "file": "password-qa.mjs",
+      "bytes": 144654,
+      "gzipBytes": 43513,
+      "sha256": "c66dad3401642d455325cf2e8658bfd4f10c0a346bbf3abf3542ae9fc5f5ae94"
+    },
+    {
+      "file": "preview-candidate.mjs",
+      "bytes": 210756,
+      "gzipBytes": 58390,
+      "sha256": "f621796fa86298f307f784dd04b541bf6d317b8b6adf369e5801ccf47d0b7800"
+    },
+    {
+      "file": "preview-compatible-rollback.mjs",
+      "bytes": 211016,
+      "gzipBytes": 58463,
+      "sha256": "9c5d03baaef74fa1d527e8014293b7c2288444a70ff2b8466f2eec77a2725228"
+    },
+    {
+      "file": "preview-maintenance.mjs",
+      "bytes": 211358,
+      "gzipBytes": 58534,
+      "sha256": "20689ee8db0d992a9c5e74ff76f6af14de338a238d390ea24bf4447007a4b583"
+    }
+  ],
+  "embeddedTextPaths": [
+    "/research.js",
+    "/help.js",
+    "/privacy.html",
+    "/storage.html"
+  ],
+  "anatomyAssetsChanged": false,
+  "liveBillingEnabled": false
+}

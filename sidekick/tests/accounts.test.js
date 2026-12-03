@@ -498,7 +498,8 @@ test('password, email, display-name and redirect validation helpers reject unsaf
   assert.equal(safeNext('/#cpd', origin), '/#cpd');
   const passwordRow = await hashPassword('correct horse battery staple');
   const storedPassword = { password_hash: passwordRow.hash, password_salt: passwordRow.salt, password_iterations: passwordRow.iterations };
-  assert.equal(passwordRow.iterations, 100_000);
+  assert.equal(passwordRow.iterations, 0);
+  assert.match(passwordRow.hash, /^scrypt-v1\$/);
   assert.equal(await verifyPassword('correct horse battery staple', storedPassword), true);
   assert.equal(await verifyPassword('wrong password', storedPassword), false);
   assert.equal(await verifyPassword('correct horse battery staple', { ...storedPassword, password_iterations: 1_000_001 }), false);
@@ -926,7 +927,8 @@ test('atomic account budget blocks the sixth guess even when Cloudflare allows e
  const email='atomic@example.invalid';
  const attempt=i=>accountsAPI(request('/api/account/login',{method:'POST',headers:{'cf-connecting-ip':`198.51.100.${i}`},body:{email:i%2?email:email.toUpperCase(),password:'fictional-wrong-password'}}),e);
  const responses=await Promise.all(Array.from({length:12},(_,i)=>attempt(i+1)));
- assert.equal(responses.filter(r=>r.status===401).length,5);
+ assert.equal(responses.filter(r=>[401,503].includes(r.status)).length,5);
+ assert.ok(responses.some(r=>r.status===401));
  assert.equal(responses.filter(r=>r.status===429).length,7);
  const rows=(await e.DB.prepare('SELECT * FROM account_login_budgets').all()).results;
  assert.equal(rows.length,1);assert.equal(rows[0].attempts,6);
@@ -941,4 +943,39 @@ test('missing strict-budget migration fails closed without authenticating',async
  await e.DB.prepare('DROP TABLE account_login_budgets').run();
  const response=await login(e,owner.email,owner.password);
  assert.equal(response.response.status,503);assert.equal(response.cookie,'');
+});
+
+test('correct legacy sign-in upgrades storage atomically while preserving existing sessions, recovery and workspace',async()=>{
+ const e=env({ACCOUNT_PASSWORD_UPGRADE:'false'});
+ const legacy=await hashPassword(ownerPassword,100000),now=Date.now();
+ await e.DB.prepare('INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind('legacy-owner','legacy@example.invalid','Fictional owner','owner',legacy.hash,legacy.salt,legacy.iterations,now,now).run();
+ const old=(await login(e,'legacy@example.invalid',ownerPassword)).cookie;
+ await e.DB.prepare('UPDATE accounts SET recovery_code_hash=?,email_reset_hash=?,email_reset_expires_at=? WHERE id=?').bind('fictional-emergency-hash','fictional-email-hash',now+600000,'legacy-owner').run();
+ await e.DB.prepare('INSERT INTO workspaces (owner_id,data,revision,updated_at) VALUES (?,?,?,?)').bind('legacy-owner',JSON.stringify(emptyWorkspace()),7,'fictional timestamp').run();
+ const before=await e.DB.prepare('SELECT * FROM workspaces WHERE owner_id=?').bind('legacy-owner').first();
+ e.ACCOUNT_PASSWORD_UPGRADE='true';
+ const upgraded=await login(e,'legacy@example.invalid',ownerPassword);assert.equal(upgraded.response.status,200);
+ const account=await e.DB.prepare('SELECT * FROM accounts WHERE id=?').bind('legacy-owner').first();
+ assert.match(account.password_hash,/^scrypt-v1\$/);assert.equal(account.password_iterations,0);assert.equal(account.password_rehash_only,0);
+ assert.equal(account.recovery_code_hash,'fictional-emergency-hash');assert.equal(account.email_reset_hash,'fictional-email-hash');
+ assert.equal((await resolveAccount(request('/api/account',{cookie:old}),e)).account.id,'legacy-owner');
+ assert.deepEqual(await e.DB.prepare('SELECT * FROM workspaces WHERE owner_id=?').bind('legacy-owner').first(),before);
+ assert.equal(await verifyPassword(ownerPassword,account),true);
+});
+
+test('a wrong or disabled legacy login never changes stored credentials or recovery',async()=>{
+ const e=env(),legacy=await hashPassword(ownerPassword,100000),now=Date.now();
+ await e.DB.prepare('INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash) VALUES (?,?,?,?,?,?,?,?,?,?)').bind('legacy-member','legacy-member@example.invalid','Fictional member','member',legacy.hash,legacy.salt,legacy.iterations,now,now,'fictional-emergency').run();
+ assert.equal((await login(e,'legacy-member@example.invalid','fictional wrong password')).response.status,401);
+ await e.DB.prepare('UPDATE accounts SET disabled_at=? WHERE id=?').bind(now,'legacy-member').run();
+ assert.equal((await login(e,'legacy-member@example.invalid',ownerPassword)).response.status,403);
+ const unchanged=await e.DB.prepare('SELECT * FROM accounts WHERE id=?').bind('legacy-member').first();assert.equal(unchanged.password_hash,legacy.hash);assert.equal(unchanged.recovery_code_hash,'fictional-emergency');
+});
+
+test('two legacy logins cannot overwrite a competing upgrade or issue a session from stale credentials',async()=>{
+ const e=env(),legacy=await hashPassword(ownerPassword,100000),now=Date.now();
+ await e.DB.prepare('INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind('legacy-race','legacy-race@example.invalid','Fictional member','member',legacy.hash,legacy.salt,legacy.iterations,now,now).run();
+ const results=await Promise.all([login(e,'legacy-race@example.invalid',ownerPassword),login(e,'legacy-race@example.invalid',ownerPassword)]);
+ assert.deepEqual(results.map(x=>x.response.status).sort(),[200,409]);
+ assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM account_sessions WHERE account_id=?').bind('legacy-race').first()).count,1);
 });

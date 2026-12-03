@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checkedAt": "2026-12-03T10:39:53.746Z",
+  "checkedAt": "2026-12-03T11:13:19.272Z",
   "scope": "Actual production/preview packages with disposable local SQLite and fictional identities; no hosted preview, payments or anatomy operations",
   "checks": [
     "dist/server/index.js: /api/research shares quota and returns Retry-After",

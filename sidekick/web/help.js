@@ -1,5 +1,5 @@
 import {formatNavigationDiagnostics} from './navigation-diagnostics.js';
-export const appRelease = '2026-12-02-bess-source';
+export const appRelease = '2026-12-03-password-security';
 export const guideKey = 'physiosidekick.guide.hidden.v1';
 export function guideProgress(workspace = {}) {
   return [
