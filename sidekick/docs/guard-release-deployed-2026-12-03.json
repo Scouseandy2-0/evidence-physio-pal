@@ -33,7 +33,6 @@
   "liveBrowser": "Origin reachable; root redirects to the existing private preview gate; paid subscriptions remain closed.",
   "limits": [
     "Fresh owner password sign-in was not performed; no password was invented or reset.",
-    "Live response headers still require the remaining anonymous check.",
     "Stronger-password candidate remains blocked by Free-plan CPU exhaustion."
   ],
   "constraints": {
@@ -44,5 +43,11 @@
     "cloudflarePlanChanged": false,
     "paidCloudflareAuthorised": false
   },
-  "localPackageChecks": 20
+  "localPackageChecks": 20,
+  "hostedAnonymousChecks": {
+    "passed": true,
+    "checks": 6,
+    "checkedAt": "2026-12-03T16:00:09.061Z",
+    "evidence": "guard-release-hosted-2026-12-03.json"
+  }
 }

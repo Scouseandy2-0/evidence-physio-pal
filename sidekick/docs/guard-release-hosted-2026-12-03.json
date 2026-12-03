@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "release": "2026-12-03-account-quota-guards",
+  "checkedAt": "2026-12-03T16:00:09.061Z",
+  "checks": 6,
+  "results": [
+    {
+      "path": "/icon.svg",
+      "status": 200,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    },
+    {
+      "path": "/",
+      "status": 302,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    },
+    {
+      "path": "/api/workspace",
+      "status": 401,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    },
+    {
+      "path": "/__preview/login",
+      "status": 200,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    },
+    {
+      "path": "/__preview/logout",
+      "status": 200,
+      "release": "2026-12-03-account-quota-guards",
+      "securityHeaders": true
+    }
+  ],
+  "scope": "Anonymous read-only live-origin checks; no fresh owner sign-in, account writes or provider calls",
+  "githubRunId": 47145294067,
+  "githubJobId": 144391579038,
+  "sourceCommit": "91d4062bceb5b8dbf72461a568171204983d5b7b"
+}

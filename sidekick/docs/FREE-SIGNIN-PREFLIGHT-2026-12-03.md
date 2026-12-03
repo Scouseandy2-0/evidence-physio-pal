@@ -1,0 +1,34 @@
+# Free-hosting sign-in preflight — 3 December 2026
+
+Owner constraint: keep Cloudflare Free; no paid upgrade until the project is very successful. Existing preview remains the deployed guard-only release, version 99fc31b1-db29-4755-a575-495c74aaf98c. Its 20 local package checks and six anonymous live-origin checks passed. Main credentials/recovery/records remain unchanged; default full-source promotion is blocked while it includes the CPU-failing password candidate.
+
+## Existing email path is not a ready general sign-in service
+
+A read-only check of the already received PhysioSidekick recovery email's sender metadata found the Resend testing domain. No email body/code was needed. Resend documents that this sender is restricted to the account owner's address; verified-domain sending is needed for other recipients. Published Free limits are 100 emails/day and 3,000/month, shared by relevant usage. This is published service capacity, not a readback of the user's current account plan or verified domains. No email, domain, DNS, account or plan was created/changed.
+
+Email alone is not treated as a strong authentication factor. Do not activate email-code-only account access as a shortcut around the password CPU issue. Current owner email recovery remains available under its existing restrictions.
+
+## Public-key feasibility probe
+
+Passkeys are the next engineering candidate: verify public-key signatures rather than perform a costly password KDF. This is a hypothesis about Free-plan feasibility until actual hosted HTTP/CPU evidence exists. No real passkey has been enrolled, no production authentication route has been added, and no app login method has been changed.
+
+The QA probe pins @simplewebauthn/server 14.1.0 and a dependency lock in qa/passkey-runtime. It uses a synthetic ES256 software-authenticator fixture. The generator discards its private key without saving it; committed material is public-key/attestation/assertion test data for a fictional origin. Synthetic UV flags do not prove that Face ID/Touch ID ran on a real device. An attestation-none fixture is not hardware certification.
+
+The standards library accepts valid registration/assertions and rejects wrong origin, challenge, RP ID, missing UV, bad signature, repeated positive counter and wrong ceremony type. The one-use QA browser driver runs each case in a separate actual HTTP invocation, then eight simultaneous assertions and a post-burst assertion. Server-side aggregation is authoritative. Codes expire, are single-use and never grant a real account session. No account schema or real user records are used. Local outbound networking is refused by the verifier.
+
+Local workerd/D1 preflight passed 13 report checks, eight concurrent requests accepted, zero unexpected results. Those 13 checks exclude additional replay/operator-code-clearing/schedule-once assertions, so counts are not cumulative acceptance totals. See public-key-runtime-local-2026-12-03.json. The production dependency audit returned zero reported vulnerabilities at this check; that is not a security certificate. Third-party licence text is retained with the code transport artifact.
+
+Hosted preflight is still pending at this checkpoint. Deploy only qa/deploy/public-key-qa.mjs to the existing disposable sign-in QA Worker with its existing bindings/secrets. Use the editor's scheduled-event action to issue one short-lived job code; reload the editor after deployment first so its preview uses the new revision. No cron needs to be added. Read the code privately, run the native QA form, collect the server report and real-time invocation CPU/outcome metadata without headers or raw client metadata. Stop/pause the log stream after evidence collection. Main app, Free downgrade rule, anatomy and live billing stay unchanged.
+
+## Later integration gates if the probe passes
+
+A passing cryptographic probe is not a completed login system. Integration still needs server-issued one-use challenges bound to exact RP/origin, account/session/purpose and expiry; race-safe consumption; required UV; credential/account ownership; safe counter updates; recent reauthentication for enrollment/removal; owner recovery; invitation-only onboarding; migration/rollback controls; and real iPhone/Mac enrollment/sign-in. Preserve the existing owner credential and recovery until the owner has personally enrolled and verified the replacement. Do not leave a weak password fallback and claim the whole account is protected by a passkey.
+
+## Primary references
+
+- https://www.w3.org/TR/webauthn-3/
+- https://simplewebauthn.dev/docs/packages/server
+- https://cheatsheetseries.owasp.org/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.html
+- https://www.ncsc.gov.uk/pdfs/guidance/authentication-methods-choosing-the-right-type.pdf
+- https://resend.com/docs/knowledge-base/403-error-resend-dev-domain
+- https://resend.com/pricing

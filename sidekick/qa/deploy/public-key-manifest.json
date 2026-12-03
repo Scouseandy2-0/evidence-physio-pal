@@ -1,0 +1,9 @@
+{
+  "file": "public-key-qa.mjs",
+  "bytes": 337782,
+  "gzipBytes": 94408,
+  "sha256": "dac57f66a6daa90cdcd72ad53bf5582cf8ea0e2fde3bae598b1e2abbcc9f1aec",
+  "library": "@simplewebauthn/server 14.1.0",
+  "fixtureSha256": "46136dafe0c3d1615431a7937f395a9bc0fbd7330356d2364ee272db6e3d1314",
+  "scope": "QA-only synthetic public-key registration/assertion verification feasibility. No real passkey enrollment or account access. Main preview untouched."
+}

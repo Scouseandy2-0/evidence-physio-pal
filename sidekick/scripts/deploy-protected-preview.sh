@@ -23,6 +23,13 @@ console.log('Protected preview target and closed billing configuration verified.
 JS
 
 if [ "${1:-}" = '--check-only' ]; then exit 0; fi
+node --input-type=module <<'JS'
+import fs from 'node:fs';
+const status = JSON.parse(fs.readFileSync('docs/preview-source-promotion.json', 'utf8'));
+if (status.sourceBuildAllowed !== true) {
+  throw new Error('STOP: source-build promotion is blocked. ' + status.reason);
+}
+JS
 if [ -d ../.git ]; then
   if [ -n "$(git status --porcelain)" ]; then
     echo 'This checkout has local changes. Preserve them and use the fresh-checkout bootstrap.' >&2

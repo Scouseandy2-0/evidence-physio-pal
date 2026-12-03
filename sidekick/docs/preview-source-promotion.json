@@ -1,0 +1,8 @@
+{
+  "sourceBuildAllowed": false,
+  "currentHostedRelease": "2026-12-03-account-quota-guards",
+  "currentHostedVersion": "99fc31b1-db29-4755-a575-495c74aaf98c",
+  "reason": "Engineering source still contains the scrypt password candidate that failed hosted Workers Free CPU acceptance. Owner requires Free hosting. Do not apply migration 0009 or promote the default source build.",
+  "guardArtifact": "qa/deploy/preview-guard-candidate.mjs",
+  "next": "Implement and verify a Free-compatible authentication release before changing this checkpoint."
+}
