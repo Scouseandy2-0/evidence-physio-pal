@@ -72,6 +72,23 @@ export function stripeBrowserUrl(value,kind){
  if(kind==='checkout')return u.hostname==='checkout.stripe.com'&&/^\/c\/pay\/cs_test_[A-Za-z0-9]+$/.test(u.pathname)?u.href:null;
  return u.hostname==='billing.stripe.com'&&/^\/p\/session\/(?:test_|bps_test_)[A-Za-z0-9_]+$/.test(u.pathname)?u.href:null;
 }
+// The opaque hosted URL is not a sandbox identifier. Stripe's authenticated
+// Checkout object must independently bind it to this test-only fixture.
+function providerCheckoutUrl(text){
+ if(typeof text!=='string'||text.length===0||text.length>8192)return null;
+ let url;try{url=new URL(text);}catch{return null;}
+ return url.origin==='https://checkout.stripe.com'&&!url.username&&!url.password&&url.pathname!=='/'?url.href:null;
+}
+export function providerOpenCheckout(list, candidate, customer, origin){
+ const url=providerCheckoutUrl(candidate);
+ if(!url||!prefix(customer,'cus_'))return null;
+ const matches=list.filter(session=>session.livemode===false&&prefix(session.id,'cs_')&&
+  !session.id.startsWith('cs_live_')&&id(session.customer)===customer&&session.mode==='subscription'&&
+  session.status==='open'&&session.currency==='gbp'&&session.amount_total===7900&&
+  session.success_url===origin+'/#plans'&&session.cancel_url===origin+'/#plans'&&
+  providerCheckoutUrl(session.url)===url);
+ return matches.length===1?{sessionId:matches[0].id,url}:null;
+}
 export function createWorkerConfig(run, dbId, deadline, monthly, annual, portal){
  const n=fixtureNames(run);
  check(UUID.test(dbId)&&!PERSONAL_DBS.has(dbId),'Invalid disposable database ID.');
@@ -148,6 +165,18 @@ async function main(){
  process.on('SIGTERM',interrupt);
  const notInterrupted=()=>check(!interruption.signal.aborted,'Stopped; cleaning up isolated resources.');
  const cleanup=async(label,fn)=>{try{await fn();}catch{cleanupErrors.push(label);}};
+ const fixtureCustomerId=()=>{
+  const sql="SELECT stripe_customer_id FROM memberships WHERE owner_id = 'billing-qa-"+run+"'";
+  const result=JSON.parse(wrangler(conf,['d1','execute','DB','--remote','--json','--command',sql],
+    'read only the isolated fixture customer'));
+  check(Array.isArray(result)&&Array.isArray(result[0]?.results)&&result[0].results.length<=1,
+    'Fixture customer readback unavailable.');
+  const value=result[0].results[0]?.stripe_customer_id;
+  if(value==null)return null;
+  check(prefix(value,'cus_'),'Unexpected fixture customer ID.');
+  return value;
+ };
+
  try {
   await localWrite(conf,JSON.stringify(cleanPoint));
   if(mode==='--dry-run'){
@@ -238,17 +267,24 @@ async function main(){
   check((await appApi('/api/billing/webhook','POST',{},false)).status===404,'Unsigned webhook did not refuse.');
   checkoutAttempted=true;
   const q=await appApi('/api/billing/checkout','POST',{interval:'annual'});
-  const next=stripeBrowserUrl(q.data?.url,'checkout');
-  check(q.status===200&&next,checkoutFailure(q));
-  sessionId=new URL(next).pathname.split('/').pop();
-  const session=await stripe.checkout.sessions.retrieve(sessionId);
+  check(q.status===200,checkoutFailure(q));
+  check(providerCheckoutUrl(q.data?.url),'Hosted Checkout HTTP 200 did not contain a Stripe-hosted HTTPS link.');
+  phase='sandbox Checkout provider match';
+  const custId=fixtureCustomerId();
+  check(custId,'A Checkout response arrived but the disposable customer was not recorded.');
+  const customer=await stripe.customers.retrieve(custId);
+  check(customer.livemode===false&&customer.metadata?.sidekick_qa_run===run,'Stripe customer does not match the sandbox fixture.');
+  const sessions=await stripe.checkout.sessions.list({customer:custId,limit:20});
+  check(!sessions.has_more,'Too many Checkout sessions for the disposable customer.');
+  const matched=providerOpenCheckout(sessions.data,q.data?.url,custId,name.origin);
+  check(matched,'Stripe did not confirm the exact returned link as this fixture’s open £79 test Checkout.');
+  sessionId=matched.sessionId;
+  const next=matched.url;
   const lines=await stripe.checkout.sessions.listLineItems(sessionId,{limit:5});
-  check(session.livemode===false&&session.mode==='subscription'&&session.status==='open'&&
-    session.currency==='gbp'&&session.amount_total===7900&&session.success_url===name.origin+'/#plans'&&
-    session.cancel_url===name.origin+'/#plans'&&lines.data.length===1&&lines.data[0].price?.id===annual&&
-    lines.data[0].quantity===1,'Stripe session did not match the £79 annual sandbox fixture.');
-  check(stripeBrowserUrl((await appApi('/api/billing/checkout','POST',{interval:'annual'})).data?.url,'checkout')===next,
-    'The same annual Checkout was not reused.');
+  check(!lines.has_more&&lines.data.length===1&&lines.data[0].price?.id===annual&&
+    lines.data[0].quantity===1,'Stripe session did not match the annual sandbox price.');
+  const reused=await appApi('/api/billing/checkout','POST',{interval:'annual'});
+  check(reused.status===200&&providerCheckoutUrl(reused.data?.url)===next,'The same annual Checkout was not reused.');
   check((await appApi('/api/membership')).data?.kind==='free','The app granted access before payment.');
   note('PASS: hosted app created and reused the £79 annual sandbox Checkout.');
   phase='browser test checkout';
@@ -275,7 +311,7 @@ async function main(){
   if(endpoint?.livemode===false&&endpoint?.metadata?.sidekick_qa_run===run&&prefix(endpoint.id,'we_')){
    await cleanup('exact sandbox webhook',async()=>check((await stripe.webhookEndpoints.del(endpoint.id)).deleted===true,'Webhook cleanup not confirmed.'));
   }
-  if(prefix(sessionId,'cs_test_')){
+  if(prefix(sessionId,'cs_')&&!sessionId.startsWith('cs_live_')){
    await cleanup('exact sandbox checkout/subscription/customer',async()=>{
     let s=await stripe.checkout.sessions.retrieve(sessionId);
     check(s.livemode===false&&s.id===sessionId&&s.success_url===name.origin+'/#plans','Checkout no longer matches this run.');
@@ -294,12 +330,8 @@ async function main(){
   }
   if(checkoutAttempted&&!sessionId&&dbId){
    await cleanup('tagged sandbox customer after Checkout failed',async()=>{
-    const sql="SELECT stripe_customer_id FROM memberships WHERE owner_id = 'billing-qa-"+run+"'";
-    const rows=JSON.parse(wrangler(conf,['d1','execute','DB','--remote','--json','--command',sql],'check isolated fixture customer'));
-    check(Array.isArray(rows)&&Array.isArray(rows[0]?.results),'Fixture customer check unavailable.');
-    const customerId=rows[0].results[0]?.stripe_customer_id;
+    const customerId=fixtureCustomerId();
     if(!customerId)return;
-    check(prefix(customerId,'cus_'),'Unexpected fixture customer ID.');
     const customer=await stripe.customers.retrieve(customerId);
     check(customer.livemode===false&&customer.metadata?.sidekick_qa_run===run,'Customer is not tagged for this exact sandbox fixture.');
     check((await stripe.customers.del(customer.id)).deleted===true,'Fixture customer cleanup not confirmed.');
@@ -308,8 +340,14 @@ async function main(){
   if(deploymentStarted)await cleanup('exact Cloudflare fixture Worker',async()=>{
     if(!/^physiosidekick-billing-qa-[a-f0-9]{12}$/.test(name.worker))throw Error('Invalid cleanup name.');
     wrangler(conf,['delete','--name',name.worker,'--force'],'remove disposable Worker');
-    const gone=await fetch(name.origin+'/',{signal:AbortSignal.timeout(10000),redirect:'error'});
-    check(gone.status===404,'Worker cleanup not confirmed.');
+    // The edge can briefly keep serving an old deployment after API deletion.
+    for(let i=0;i<8;i++){
+     try{const gone=await fetch(name.origin+'/',{signal:AbortSignal.timeout(7000),redirect:'error'});
+       if(gone.status===404)return;
+     }catch{}
+     await sleep(2500);
+    }
+    throw new Error('Worker removal did not propagate within the check window.');
   });
   if(dbId)await cleanup('exact Cloudflare fixture database',async()=>{
     const current=d1List(conf).filter(d=>d.name===name.db);

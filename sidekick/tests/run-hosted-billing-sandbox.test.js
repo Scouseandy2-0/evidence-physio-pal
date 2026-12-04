@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List,selectFixturePortal,checkoutFailure} from '../scripts/run-hosted-billing-sandbox.mjs';
+import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List,selectFixturePortal,checkoutFailure,providerOpenCheckout} from '../scripts/run-hosted-billing-sandbox.mjs';
 
 const run='ae'.repeat(12), account='acct_1UgcxcJJqY1gvwew';
 const n=fixtureNames(run), date=Date.now()+3600000;
@@ -61,4 +61,19 @@ test('launcher STOP line contains only allowed status fields, no raw Stripe cont
   'Hosted Checkout HTTP 503 (checkout, StripePermissionError, Stripe HTTP 403)');
  assert.equal(checkoutFailure({status:200,data:{url:'https://checkout.stripe.com/private'}}),
   'Hosted Checkout HTTP 200 (URL was not a recognised Stripe test Checkout)');
+});
+
+test('hosted Stripe link uses provider record and not the shape of an opaque URL',()=>{
+ const url='https://checkout.stripe.com/pay/opaque_checkout-link#fixture',customer='cus_fixture';
+ const origin='https://physiosidekick-billing-qa-abcd.theconfidentphysio.workers.dev';
+ const s={id:'cs_test_fixture',mode:'subscription',status:'open',livemode:false,customer,
+  currency:'gbp',amount_total:7900,success_url:origin+'/#plans',cancel_url:origin+'/#plans',url};
+ assert.deepEqual(providerOpenCheckout([s],url,customer,origin),{sessionId:s.id,url});
+ assert.equal(providerOpenCheckout([s],url+'different',customer,origin),null);
+ assert.equal(providerOpenCheckout([{...s,livemode:true}],url,customer,origin),null);
+ assert.equal(providerOpenCheckout([{...s,amount_total:799}],url,customer,origin),null);
+ assert.equal(providerOpenCheckout([s],url,'cus_different',origin),null);
+ assert.equal(providerOpenCheckout([s,s],url,customer,origin),null);
+ const spoof='https://checkout.stripe.com.example.invalid/pay/opaque';
+ assert.equal(providerOpenCheckout([{...s,url:spoof}],spoof,customer,origin),null);
 });
