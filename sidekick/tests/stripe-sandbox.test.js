@@ -112,11 +112,14 @@ async function startMockStripe(options = {}) {
     hasMoreSubscriptions: options.hasMoreSubscriptions ?? false,
     chargeCustomer: options.chargeCustomer ?? 'cus_mock',
     portalActive: options.portalActive ?? true,
+    dropCheckoutResponses: options.dropCheckoutResponses ?? 0,
+    providerClockSkewSeconds: options.providerClockSkewSeconds ?? 0,
     webhookStatus: options.webhookStatus ?? 'enabled',
     customers: 0,
     checkouts: 0,
     requests: [],
     idempotency: new Map(),
+    checkoutPayloads: new Map(),
     sessions: new Map()
   };
   const server = http.createServer(async (req, res) => {
@@ -147,11 +150,20 @@ async function startMockStripe(options = {}) {
       }
       if (req.method === 'POST' && url.pathname === '/v1/checkout/sessions') {
         const key = req.headers['idempotency-key'];
-        if (key && state.idempotency.has(`checkout:${key}`)) return send(200, state.idempotency.get(`checkout:${key}`));
+        if (key && state.idempotency.has(`checkout:${key}`)) {
+          if (state.checkoutPayloads.get(key) !== body) return send(400, {error:{type:'idempotency_error',message:'Same key was reused with different parameters'}});
+          return send(200, state.idempotency.get(`checkout:${key}`));
+        }
+        const expires = Number(new URLSearchParams(body).get('expires_at'));
+        if (expires < Math.floor(Date.now()/1000) + state.providerClockSkewSeconds + 1800) return send(400, {error:{type:'invalid_request_error',message:'Expiry is less than 30 minutes after provider time'}});
         const id = `cs_test_${++state.checkouts}`;
-        const session = { id, object: 'checkout.session', status: 'open', url: `https://checkout.stripe.com/c/pay/${id}`, expires_at: Math.floor(Date.now() / 1000) + 1800 };
+        const session = { id, object: 'checkout.session', status: 'open', url: `https://checkout.stripe.com/c/pay/${id}`, expires_at: expires };
         state.sessions.set(id, session);
-        if (key) state.idempotency.set(`checkout:${key}`, session);
+        if (key) {
+          state.idempotency.set(`checkout:${key}`, session);
+          state.checkoutPayloads.set(key, body);
+        }
+        if(state.dropCheckoutResponses>0){state.dropCheckoutResponses--;res.destroy();return;}
         return send(200, session);
       }
       if (req.method === 'GET' && url.pathname.startsWith('/v1/checkout/sessions/')) {
@@ -217,8 +229,8 @@ function signedWebhook(event, { livemode = false, secret = webhookSecret } = {})
   return new Request(`${origin}/api/billing/webhook`, { method: 'POST', headers: { 'stripe-signature': signature }, body: payload });
 }
 
-test('real Stripe SDK checkout pins catalog, customer and idempotency against a mock API', async t => {
-  const mock = await startMockStripe();
+test('real Stripe SDK checkout pins catalog, customer, and idempotency with provider expiry margin', async t => {
+  const mock = await startMockStripe({providerClockSkewSeconds:45});
   t.after(() => mock.close());
   const env = ready(db());
   const response = await billingAPI(request('/api/billing/checkout', 'a', 'POST', { interval: 'monthly' }), env, () => mock.stripe);
@@ -233,7 +245,7 @@ test('real Stripe SDK checkout pins catalog, customer and idempotency against a 
   assert.match(customerRequest.headers['idempotency-key'], /^physiosidekick-customer-[0-9a-f]{64}$/);
 
   const checkoutRequest = mock.requests.find(item => item.method === 'POST' && item.path === '/v1/checkout/sessions');
-  assert.match(checkoutRequest.headers['idempotency-key'], /^physiosidekick-checkout-[0-9a-f]{64}-\d+$/);
+  assert.match(checkoutRequest.headers['idempotency-key'], /^physiosidekick-checkout-[0-9a-f]{64}-[0-9a-f-]{36}$/);
   const form = parseForm(checkoutRequest.body);
   assert.equal(form.mode, 'subscription');
   assert.equal(form.customer, 'cus_mock_1');
@@ -250,6 +262,54 @@ test('real Stripe SDK checkout pins catalog, customer and idempotency against a 
   assert.equal(row.checkout_session_id, 'cs_test_1');
   assert.ok(row.checkout_until > Date.now());
   assert.equal((await membershipFor(request(), env)).kind, 'free');
+});
+
+test('lost annual Checkout response replays the exact same provider request on a later monthly click', async t => {
+  const mock=await startMockStripe({dropCheckoutResponses:1,providerClockSkewSeconds:45});
+  t.after(()=>mock.close());
+  const env=ready(db());
+  const annual=request('/api/billing/checkout','a','POST',{interval:'annual'});
+  assert.equal((await billingAPI(annual,env,()=>mock.stripe)).status,503);
+  const pending=await env.DB.prepare('SELECT checkout_session_id FROM memberships WHERE owner_id=?').bind('a').first();
+  assert.match(pending.checkout_session_id,/^pending-checkout-v1:/);
+  const monthly=request('/api/billing/checkout','a','POST',{interval:'monthly'});
+  const retry=await billingAPI(monthly,env,()=>mock.stripe);
+  assert.equal(retry.status,200);
+  assert.equal((await retry.json()).url,'https://checkout.stripe.com/c/pay/cs_test_1');
+  const creates=mock.requests.filter(x=>x.method==='POST'&&x.path==='/v1/checkout/sessions');
+  assert.equal(creates.length,2);
+  assert.equal(creates[0].headers['idempotency-key'],creates[1].headers['idempotency-key']);
+  assert.equal(creates[0].body,creates[1].body);
+  assert.equal(parseForm(creates[1].body).line_items['0'].price,'price_year');
+  assert.equal(mock.state.checkouts,1);
+});
+
+test('concurrent annual and monthly requests elect one durable Checkout attempt', async t => {
+  const mock=await startMockStripe({providerClockSkewSeconds:45});
+  t.after(()=>mock.close());
+  const env=ready(db());
+  const results=await Promise.all(['annual','monthly'].map(interval=>billingAPI(request('/api/billing/checkout','a','POST',{interval}),env,()=>mock.stripe)));
+  assert.deepEqual(results.map(r=>r.status),[200,200]);
+  for(const result of results)assert.equal((await result.json()).url,'https://checkout.stripe.com/c/pay/cs_test_1');
+  const creates=mock.requests.filter(x=>x.method==='POST'&&x.path==='/v1/checkout/sessions');
+  assert.equal(new Set(creates.map(x=>x.headers['idempotency-key'])).size,1);
+  assert.equal(new Set(creates.map(x=>x.body)).size,1);
+  assert.equal(mock.state.checkouts,1);
+});
+
+test('an expired Checkout gets a fresh idempotency key and may choose a new interval', async t => {
+  const mock=await startMockStripe({providerClockSkewSeconds:45});
+  t.after(()=>mock.close());
+  const env=ready(db());
+  assert.equal((await billingAPI(request('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>mock.stripe)).status,200);
+  mock.state.sessions.get('cs_test_1').status='expired';
+  const next=await billingAPI(request('/api/billing/checkout','a','POST',{interval:'annual'}),env,()=>mock.stripe);
+  assert.equal(next.status,200);
+  assert.equal((await next.json()).url,'https://checkout.stripe.com/c/pay/cs_test_2');
+  const creates=mock.requests.filter(x=>x.method==='POST'&&x.path==='/v1/checkout/sessions');
+  assert.equal(creates.length,2);
+  assert.notEqual(creates[0].headers['idempotency-key'],creates[1].headers['idempotency-key']);
+  assert.equal(parseForm(creates[1].body).line_items['0'].price,'price_year');
 });
 
 test('open Checkout is reused through the real SDK and the portal is pinned to the stored customer', async t => {

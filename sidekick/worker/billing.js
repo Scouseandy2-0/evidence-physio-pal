@@ -43,6 +43,64 @@ export async function processBillingEvent(event,stripe,env){
  // Only event ID/time are retained, never payment/card or complete event data.
  await env.DB.prepare('INSERT INTO billing_events (event_id, received_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id').bind(event.id,Date.now()).first();
 }
+// Stripe requires expiry at least 30 minutes after its server creates the session.
+const checkoutLifetimeSeconds=35*60;
+const pendingPrefix='pending-checkout-v1:';
+const checkoutPriceId=(env,interval)=>interval==='monthly'?env.STRIPE_PLUS_MONTHLY_PRICE:env.STRIPE_PLUS_ANNUAL_PRICE;
+
+async function verifyCheckoutPrice(stripe,env,interval,priceId){
+ if(priceId!==checkoutPriceId(env,interval))throw Error('Pinned Checkout price no longer matches configuration');
+ const price=await stripe.prices.retrieve(priceId);
+ if(!price.active||price.currency!=='gbp'||price.unit_amount!==plusPrices[interval].amount||price.recurring?.interval!==(interval==='monthly'?'month':'year')||price.recurring?.interval_count!==1||price.tax_behavior!=='inclusive'||price.livemode!==(env.STRIPE_MODE==='live'))throw Error('Price configuration mismatch');
+}
+
+function pendingCheckout(value){
+ if(!value.startsWith(pendingPrefix))return null;
+ const intent=JSON.parse(value.slice(pendingPrefix.length));
+ if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(intent.id)||!['monthly','annual'].includes(intent.interval)
+   ||typeof intent.price!=='string'||typeof intent.origin!=='string'||!Number.isSafeInteger(intent.trialEnd)||intent.trialEnd<0)throw Error('Invalid pending Checkout');
+ return intent;
+}
+
+async function replaceCheckout(env,owner,row,value,until){
+ return env.DB.prepare('UPDATE memberships SET checkout_session_id = ?, checkout_until = ? WHERE owner_id = ? AND stripe_customer_id = ? AND checkout_session_id IS ? AND checkout_until IS ? AND risk_hold = 0 RETURNING owner_id')
+  .bind(value,until,owner,row.stripe_customer_id,row.checkout_session_id,row.checkout_until).first();
+}
+
+async function startCheckout(stripe,env,owner,url,interval,row,initialPrice){
+ // Store the intent before contacting Stripe. Concurrent tabs elect one interval;
+ // a lost response can be replayed using exactly the same key AND parameter values.
+ let intent, marker, until;
+ for(let attempt=0;attempt<4;attempt++){
+  if(!row||row.risk_hold)throw Error('Checkout is not available for this account');
+  const now=Date.now();
+  if(row.checkout_session_id&&row.checkout_until>now){
+   intent=pendingCheckout(row.checkout_session_id);
+   if(intent){marker=row.checkout_session_id;until=row.checkout_until;break;}
+   const existing=await stripe.checkout.sessions.retrieve(row.checkout_session_id);
+   if(existing.status==='open')return memberJSON({url:existing.url});
+   if(existing.status==='complete')return memberJSON({error:'Checkout is processing. Refresh plan status before trying again.'},409);
+   if(existing.status!=='expired')throw Error('Unrecognised Checkout status');
+  }
+  intent={id:crypto.randomUUID(),interval,price:initialPrice,origin:url.origin,trialEnd:row.trial_ends_at>now+48*3600000?Math.floor(row.trial_ends_at/1000):0};
+  marker=pendingPrefix+JSON.stringify(intent);
+  until=(Math.floor(now/1000)+checkoutLifetimeSeconds)*1000;
+  if(await replaceCheckout(env,owner,row,marker,until)){row={...row,checkout_session_id:marker,checkout_until:until};break;}
+  row=await memberRow(env,owner);intent=null;
+ }
+ if(!intent||row.checkout_session_id!==marker||row.checkout_until!==until||intent.origin!==url.origin||until<=Date.now())throw Error('Checkout intent is unavailable');
+ if(intent.interval!==interval||intent.price!==initialPrice)await verifyCheckoutPrice(stripe,env,intent.interval,intent.price);
+ const subData={billing_mode:{type:'flexible'}};if(intent.trialEnd)subData.trial_end=intent.trialEnd;
+ const identifier=Array.from(intent.id.slice(0,8),n=>String.fromCharCode(97+Number.parseInt(n,16))).join('');
+ const session=await stripe.checkout.sessions.create({mode:'subscription',customer:row.stripe_customer_id,line_items:[{price:intent.price,quantity:1}],subscription_data:subData,success_url:`${intent.origin}/#plans`,cancel_url:`${intent.origin}/#plans`,expires_at:until/1000,integration_identifier:'physiosidekick_plus_'+identifier},{idempotencyKey:`physiosidekick-checkout-${await fingerprint(owner)}-${intent.id}`});
+ if(!session.id||session.status!=='open'||!session.url||session.expires_at*1000!==until||until<=Date.now())throw Error('Checkout session is no longer open');
+ if(!await replaceCheckout(env,owner,row,session.id,until)){
+  const latest=await memberRow(env,owner);
+  if(latest?.checkout_session_id!==session.id||latest.checkout_until!==until||latest.risk_hold)throw Error('Checkout state changed');
+ }
+ return memberJSON({url:session.url});
+}
+
 export async function billingAPI(request,env,clientFactory=stripeClient){
  const url=new URL(request.url);
  if(request.method!=='POST')return memberJSON({error:'Use POST'},405);
@@ -76,25 +134,14 @@ export async function billingAPI(request,env,clientFactory=stripeClient){
   const body=JSON.parse(await readBounded(request,1024));if(!['monthly','annual'].includes(body.interval))return memberJSON({error:'Choose monthly or annual billing.'},400);
   if(row.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
   await verifyStripeAccount(stripe,env);
-  const priceId=body.interval==='monthly'?env.STRIPE_PLUS_MONTHLY_PRICE:env.STRIPE_PLUS_ANNUAL_PRICE;
-  const price=await stripe.prices.retrieve(priceId);
-  if(!price.active||price.currency!=='gbp'||price.unit_amount!==plusPrices[body.interval].amount||price.recurring?.interval!==(body.interval==='monthly'?'month':'year')||price.recurring?.interval_count!==1||price.tax_behavior!=='inclusive'||price.livemode!==(env.STRIPE_MODE==='live'))throw Error('Price configuration mismatch');
+  const priceId=checkoutPriceId(env,body.interval);
+  await verifyCheckoutPrice(stripe,env,body.interval,priceId);
   if(!row.stripe_customer_id){
    const customer=await stripe.customers.create({}, {idempotencyKey:`physiosidekick-customer-${await fingerprint(owner)}`});
    await env.DB.prepare('UPDATE memberships SET stripe_customer_id = ? WHERE owner_id = ? AND stripe_customer_id IS NULL RETURNING owner_id').bind(customer.id,owner).first();row=await memberRow(env,owner);
   }
   const current=await reconcileCustomer(stripe,env,row.stripe_customer_id);row=await memberRow(env,owner);
   if(current.hasSubscription)return memberJSON({error:'You already have a subscription or payment in progress. Use Manage subscription.'},409);
-  const bucket=Math.floor(Date.now()/1800000),key=`physiosidekick-checkout-${await fingerprint(owner)}-${bucket}`;
-  // Reuse the current open Checkout even if a second tab chooses another interval.
-  if(row.checkout_session_id&&row.checkout_until>Date.now()){
-   const existing=await stripe.checkout.sessions.retrieve(row.checkout_session_id);
-   if(existing.status==='open')return memberJSON({url:existing.url});
-   if(existing.status==='complete')return memberJSON({error:'Checkout is processing. Refresh plan status before trying again.'},409);
-  }
-  const subData={billing_mode:{type:'flexible'}};if(row.trial_ends_at>Date.now()+48*3600000)subData.trial_end=Math.floor(row.trial_ends_at/1000);
-  const session=await stripe.checkout.sessions.create({mode:'subscription',customer:row.stripe_customer_id,line_items:[{price:priceId,quantity:1}],subscription_data:subData,success_url:`${url.origin}/#plans`,cancel_url:`${url.origin}/#plans`,expires_at:Math.floor(Date.now()/1000)+1800,integration_identifier:'physiosidekick_plus_'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>String.fromCharCode(97+n%26)).join('')},{idempotencyKey:key});
-  await env.DB.prepare('UPDATE memberships SET checkout_session_id = ?, checkout_until = ? WHERE owner_id = ? RETURNING owner_id').bind(session.id,session.expires_at*1000,owner).first();
-  return memberJSON({url:session.url});
+  return await startCheckout(stripe,env,owner,url,body.interval,row,priceId);
  }catch{return memberJSON({error:'Billing could not complete this request. No access has been granted; check plan status before retrying.'},503);}
 }
