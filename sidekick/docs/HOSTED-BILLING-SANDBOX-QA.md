@@ -4,7 +4,7 @@ This is a disposable QA shell around the real app billing and membership handler
 
 ## Already done
 
-The £7.99 monthly provider Checkout and cancellation, sandbox account and both catalog prices, and 9/9 real sandbox-to-localhost webhook checks do not need a rerun. Remaining: £79 annual app-handler Checkout, return to the hosted origin, real signed sandbox webhooks delivered to that hosted origin, and the customer portal UI and return. This shell exercises the same server handlers but does not claim full app front-end acceptance.
+The £7.99 monthly provider Checkout and cancellation, sandbox account and both catalog prices, and 9/9 real sandbox-to-localhost webhook checks do not need a rerun. The £79 annual app-handler Checkout and return, real signed webhooks on the hosted fixture, and Customer Portal opening and return all passed on 4 December 2026. This shell exercises the same server handlers but does not claim full app front-end acceptance.
 
 ## Bound the deployment
 
@@ -37,7 +37,7 @@ From the `sidekick` directory on the development branch after `npm ci`:
 - Leave Terminal running. Complete the annual **test** Checkout in the browser, then check the test customer portal and return to the fixture when prompted. The script performs provider, hosted membership and cleanup checks. Share only the final PASS or STOP line, not any URL containing a Checkout or Portal session token. If you need to stop, press Ctrl-C once and leave Terminal open for cleanup; forcibly closing the window can interrupt cleanup.
 - `node scripts/run-hosted-billing-sandbox.mjs --dry-run` builds the Worker with dummy local settings and never creates provider objects.
 
-The launcher and guard tests passed locally, including the pinned Wrangler dry build. This is still not evidence of a real hosted Stripe run. Do not deploy it from the private preview workspace or reuse a production Cloudflare config.
+The launcher and guard tests passed locally, including the pinned Wrangler dry build. These local results are separate from the real hosted receipts below. Do not deploy it from the private preview workspace or reuse a production Cloudflare config.
 
 The launcher now reuses an active marked QA portal (including one already created by an earlier attempt) or a suitable active default sandbox portal. It does not create, deactivate or edit portal configurations. If none is available, it stops before it creates hosted resources. Hosted Checkout failures print only an HTTP status, a fixed phase, and allowlisted provider error categories; they never print raw provider messages, request IDs, credentials, or session URLs.
 
@@ -57,5 +57,4 @@ path suffix the previous launcher expected. Validate the Stripe session object
 the app's exact URL, and require the official HTTPS origin before opening it.
 `--portal-only` uses the same app handler with a separate fictional customer and
 disposable deployment, no subscription, no payment or webhook, and no modification
-to the sandbox portal configuration. The remaining hosted browser evidence is
-portal opening and return only, not invoice viewing or subscription changes.
+to the sandbox portal configuration. The subsequent hosted portal-only receipt confirmed Stripe accepted the session for the exact sandbox customer and return URL, the operator opened the portal and returned successfully, and the fictional customer and disposable Cloudflare resources were cleaned up. No payment, Checkout session, subscription, or webhook was created by this portal-only run. Invoice viewing and subscription changes were not exercised. No live billing or preview changes were made.
