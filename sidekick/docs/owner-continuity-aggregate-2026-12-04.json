@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04",
+  "scope": "Read-only production continuity planning; no testing or writes",
+  "activeAccounts": 1,
+  "activeOwners": 1,
+  "configuredEmergencyCodeDigests": 1,
+  "accountsWithActiveSession": 1,
+  "ownersWithSessionAndConfiguredCode": 1,
+  "actualCodePossessionVerified": false,
+  "workspaceOrCredentialValuesRead": false,
+  "mainChanged": false
+}

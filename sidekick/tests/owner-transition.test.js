@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes,createHash} from 'node:crypto';
+import {database} from './helpers/passkey-db.js';
+import {createSession} from '../preview/auth.js';
+import {authenticator} from '../qa/passkey-app-fixture.js';
+import qa from '../qa/deploy/owner-transition-qa.mjs';
+import main from '../qa/deploy/owner-transition-main.mjs';
+const sha=s=>createHash('sha256').update(s).digest('base64url');
+async function setup(t,worker=qa,origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev'){
+ const ownerId=origin.includes('physiosidekick-preview.')?'preview-owner':'owner-transition-fixture-v1';const DB=database({assistedMigration:true});t.after(()=>DB.sql.close());const secret=randomBytes(32).toString('base64url'),emergency=randomBytes(32).toString('base64url'),raw=randomBytes(32).toString('base64url'),now=Date.now();
+ DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,recovery_code_hash,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,?,?,?)').run(ownerId,'owner@example.invalid','Fictional owner','owner','legacy-hash','legacy-salt',sha(emergency),now,now);
+ DB.sql.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES(?,?,?,?,?)').run(sha(raw),ownerId,now,now+3600000,now);
+ DB.sql.prepare('INSERT INTO workspaces VALUES(?,?,?,?)').run(ownerId,'{"fixture":true}',17,'baseline');
+ const baseline=DB.sql.prepare('SELECT * FROM accounts').get(),workspace=DB.sql.prepare('SELECT * FROM workspaces').get();
+ const env={DB,PREVIEW_OWNER_ID:ownerId,ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',PREVIEW_SESSION_SECRET:secret,PREVIEW_PASSWORD:'fictional-preview-gate',PREVIEW_LOGIN_LIMITER:{limit:async()=>({success:true})},ASSETS:{fetch:async()=>new Response('Fictional app asset')}};
+ const jar=new Map([['__Host-psk_preview',await createSession(secret)],['__Host-psk_account',raw]]);
+ const call=async(path,body,{headers={},cookies=jar}={})=>{
+  const response=await worker.fetch(new Request(origin+path,{method:body===undefined?'GET':'POST',headers:{origin,cookie:[...cookies].map(x=>x.join('=')).join('; '),...(body===undefined?{}:{'content-type':'application/json'}),...headers},...(body===undefined?{}:{body:JSON.stringify(body)})}),env,{});
+  for(const c of response.headers.getSetCookie()){const pair=c.split(';')[0],i=pair.indexOf('=');cookies.set(pair.slice(0,i),pair.slice(i+1));}
+  const data=response.headers.get('content-type')?.includes('json')?await response.json():await response.text();return {status:response.status,data};
+ };
+ const api=(action,body)=>call('/api/account/passkeys/'+action,body);
+ return {DB,env,ownerId,jar,raw,origin,emergency,baseline,workspace,call,api};
+}
+test('owner transition preserves legacy access/recovery and applies protected gate before passkey routes',async t=>{
+ const f=await setup(t);assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
+ assert.equal((await f.call('/__preview/account/recovery')).status,200);
+ const page=await f.call('/__preview/passkeys');assert.equal(page.status,200);assert.match(page.data,/Private owner transition/);assert.doesNotMatch(page.data,/Use fictional accounts/);
+ assert.equal((await f.call('/api/account/passkeys/register/options',{}, {cookies:new Map()})).status,401);
+ for(const action of ['assist','invite/options','invite/finish'])assert.equal((await f.api(action,{})).status,404);
+ assert.equal((await f.call('/api/account/register',{})).status,409);
+ assert.deepEqual(f.DB.sql.prepare('SELECT * FROM accounts').get(),f.baseline);
+});
+for(const [label,worker,origin] of [['QA',qa,'https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev'],['modeled main',main,'https://physiosidekick-preview.theconfidentphysio.workers.dev']])test(label+' packaged transition requires explicit verified activation and blocks legacy fallback afterwards',async t=>{
+ const f=await setup(t,worker,origin);
+ assert.equal((await f.api('bootstrap',{emergencyCode:f.emergency})).status,200);
+ assert.equal((await f.call('/api/account')).data.account,null);assert.equal((await f.call('/api/workspace')).status,401);
+ assert.equal((await f.call('/__preview/account/recovery')).status,401); // enrollment authority cannot read legacy surfaces
+ const options=await f.api('register/options',{}),device=await authenticator({origin,rpID:new URL(origin).hostname,handle:options.data.options.user.id});
+ assert.equal((await f.api('register/finish',{ceremony:options.data.ceremony,response:await device.registration(options.data.options.challenge)})).status,201);
+ async function sign(){const opts=await f.api('auth/options',{});assert.equal((await f.api('auth/finish',{ceremony:opts.data.ceremony,response:await device.assertion(opts.data.options.challenge)})).status,200);}
+ await sign();assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
+ assert.equal((await f.call('/__preview/account/recovery')).status,200); // original recovery remains available before activation
+ assert.equal((await f.api('activate',{recoveryAcknowledged:true})).status,409);
+ assert.equal((await f.api('recovery-code',{})).status,200);assert.equal((await f.api('activate',{recoveryAcknowledged:false})).status,400);
+ assert.equal((await f.api('activate',{recoveryAcknowledged:true})).status,200);
+ assert.equal((await f.call('/api/workspace')).status,401);
+ await sign();assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
+ assert.equal((await f.call('/api/account/export')).status,200);
+ assert.equal((await f.call('/api/account/login',{})).status,409);assert.equal((await f.call('/__preview/account/recovery')).status,303);
+ const forged=new Map(f.jar);forged.set('__Host-psk_account',f.raw);
+ assert.equal((await f.call('/api/workspace',undefined,{cookies:forged})).status,401);
+ assert.deepEqual(f.DB.sql.prepare('SELECT * FROM accounts').get(),f.baseline);assert.deepEqual(f.DB.sql.prepare('SELECT * FROM workspaces').get(),f.workspace);
+});
+test('unexpected additional account blocks bootstrap and exact main package refuses the QA realm',async t=>{
+ const f=await setup(t);f.DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,1,1)').run('owner-transition-fixture-other','other@example.invalid','Other','member','hash','salt');
+ assert.equal((await f.api('bootstrap',{emergencyCode:f.emergency})).status,409);assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
+ assert.equal((await main.fetch(new Request(f.origin+'/__preview/passkeys'),f.env,{})).status,503);
+});

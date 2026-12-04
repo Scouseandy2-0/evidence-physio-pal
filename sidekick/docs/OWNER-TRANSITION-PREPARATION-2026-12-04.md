@@ -1,0 +1,79 @@
+# Owner transition preparation — 4 December 2026
+
+Current work is a separately built candidate, not main deployment or completion.
+Owner permits autonomous implementation and deployment after necessary acceptance,
+with one consolidated personal action list at the end. No routine approval or
+retesting of completed device/clinical/export/Stripe/restore checks is required.
+
+## New aggregate continuity evidence
+
+A read-only production continuity inventory (not QA/testing) returned one active
+account, one active owner, one configured emergency-code digest, one account with
+an active unrevoked/unexpired session, and one owner meeting both configured-code
+and session conditions. Only counts were selected: no IDs, emails, hashes, raw
+codes, session tokens, workspace contents or records were read or changed.
+Configured-code presence does not prove the owner possesses the saved secret.
+The existing session-plus-emergency-code route is a potential self-service path;
+SMS/two-channel assistance need not block this owner if possession is proved.
+
+## Integrated grant issuer
+
+`qa/operator-grants.js` now couples durable job ownership and actual app migration
+grant insertion in one D1 batch. Concurrent issue creates one job/grant. Unknown
+existing grants cannot be overwritten. Revocation transactionally clears only the
+current grant and current-epoch enrollment authority, preserving legacy sessions,
+account fields and any verified access. Old callbacks cannot revoke a later issue;
+expired jobs retain their lock until reconciliation/revocation. Audit faults roll
+back the batch. Raw proofs are returned solely to the private ephemeral caller;
+receipts omit proofs, hashes and account IDs. No HTTP issuer or sender is exposed.
+This is fictional-QA only; tables are outside drizzle and not applied remotely.
+
+Two new Node test groups pass, containing the eight-stage integrated journey plus
+rollback/input negatives. The same eight-stage journey passed in a bundled local
+workerd/D1 runtime with outbound access refused. This includes one new issuer-to-
+actual-handler redemption; it is not another run of the completed assistance suite.
+It does not prove live sender/identity/provider acceptance or hosted CPU.
+
+## Separately pinned optional owner candidate
+
+`build-owner-transition.mjs` produces distinct QA and main-address artifacts.
+Both reuse the exact accepted guard digest. The new policy is substituted ONLY
+by this build; default source/promotion flags and main configuration are unchanged.
+Rejected KDF functions are tree-shaken out; an unused frozen parameter declaration
+is marked pure in the staging build so the unused module is removed. The build
+refuses rejected KDF markers and over-limit compressed size. It never substitutes
+another password KDF or changes the legacy password/recovery implementation.
+
+The wrapper verifies the existing preview gate, isolates the expected owner,
+blocks invitations/administration during this narrow transition, and permits
+existing guard sign-in/recovery before explicit passkey-only activation. The
+existing session + emergency-code proof grants enrollment only. Activation also
+checks the single-account inventory inside its mutation. After activation old
+password/native recovery routes are refused, unverified/old-epoch sessions cannot
+open workspaces, and verified owner account export stays available. Assisted
+issuance and public registration are unavailable in these owner artifacts.
+
+QA inventory is scoped to the owner-transition fixture cohort to preserve other
+pre-existing disposable fixtures. Main inventory checks ALL active accounts. This
+intentional difference must remain explicit in acceptance. Main-address requests
+in local tests are synthetic only; no traffic was sent to main in those tests.
+
+Four package test groups pass for gate protection, original recovery preservation,
+synthetic QA and modeled-main enrollment/activation, export, legacy fallback refusal,
+account/workspace byte preservation, additional-account refusal and exact origin.
+Real-device acceptance remains the earlier QA RP only; it cannot certify a new RP.
+
+## Still required before publication/cutover
+
+New wrapper local workerd/HTTP acceptance, hosted QA per-route CPU and exact build
+review; compatible rollback/maintenance and journal/preflight checks; then a safe
+optional owner enrollment on the real RP with private proof of saved emergency
+code and personally performed device prompts. Never force activation or replace
+owner credentials to finish a test. After any enrollment, use a compatible wrapper
+or fail-closed maintenance; do not restore a password-only handler while enrollment
+sessions could be accepted as ordinary sessions. No provider restore is authorized.
+
+Main deployment is unchanged. The recipient QA page remains the previous closed
+build until a separately verified QA deployment. SMS off, billing off, anatomy
+paused, Cloudflare Free. This checkpoint is intermediate work, not an assertion
+that all autonomous engineering has finished.

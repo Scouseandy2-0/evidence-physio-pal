@@ -1,0 +1,30 @@
+{
+  "artifacts": [
+    {
+      "file": "owner-transition-qa.mjs",
+      "origin": "https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev",
+      "ownerId": "owner-transition-fixture-v1",
+      "sha256": "2ad2486c46da50a2bf0c43bf442e9e04e30f1c25419096207ce601e880306163",
+      "bytes": 551065,
+      "gzipBytes": 158594
+    },
+    {
+      "file": "owner-transition-main.mjs",
+      "origin": "https://physiosidekick-preview.theconfidentphysio.workers.dev",
+      "ownerId": "preview-owner",
+      "sha256": "34d077418de60f754679f740a2768ad3482fd8801012ebe478175154a6dc4b7a",
+      "bytes": 550924,
+      "gzipBytes": 158542
+    }
+  ],
+  "guardBaseSha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148",
+  "requiredMigrations": [
+    "0010_passkey_candidate.sql",
+    "0011_passkey_recovery_resume.sql"
+  ],
+  "migration0009Required": false,
+  "assistedEnrollment": false,
+  "mainDeployed": false,
+  "hostedAcceptance": false,
+  "scope": "Owner-only optional transition candidate. Existing guard handles legacy access before explicit activation. No default source promotion or global account transition."
+}
