@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig} from '../scripts/run-hosted-billing-sandbox.mjs';
+import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List} from '../scripts/run-hosted-billing-sandbox.mjs';
 
 const run='ae'.repeat(12), account='acct_1UgcxcJJqY1gvwew';
 const n=fixtureNames(run), date=Date.now()+3600000;
@@ -38,4 +38,12 @@ test('browser opens only pinned Stripe origins with test-mode visit paths',()=>{
   'javascript:void(0)',
  ]) assert.equal(stripeBrowserUrl(url,'checkout'),null);
  assert.equal(stripeBrowserUrl('https://billing.stripe.com/p/session/live_abc123','portal'),null);
+});
+
+test('machine-readable Cloudflare listing accepts a list but fails closed on blank, damaged and unexpected responses',()=>{
+ assert.deepEqual(parseD1List(' []\n'),[]);
+ assert.equal(parseD1List('[{"name":"fixture","uuid":"11111111-1111-4111-8111-111111111111"}]')[0].name,'fixture');
+ assert.throws(()=>parseD1List(''),/returned no database listing/);
+ assert.throws(()=>parseD1List('wrangler diagnostic'),/did not return a JSON database listing/);
+ assert.throws(()=>parseD1List('[{"name":"fixture","uuid":"wrong"}]'),/unexpected database listing/);
 });

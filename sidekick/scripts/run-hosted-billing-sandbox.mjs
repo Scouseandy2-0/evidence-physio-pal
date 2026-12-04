@@ -75,7 +75,10 @@ async function question(message, interrupted){
  finally{r.close();}
 }
 function wrangler(config,args,phase){
- const e={...process.env,CLOUDFLARE_ACCOUNT_ID:CF_ACCOUNT,CI:'true',WRANGLER_SEND_METRICS:'false',WRANGLER_LOG:'error'};
+ // Wrangler 4.170 emits d1 list --json through logger.log; error-only
+ // logging discards the JSON while the command still exits successfully.
+ const e={...process.env,CLOUDFLARE_ACCOUNT_ID:CF_ACCOUNT,CI:'true',NO_COLOR:'1',
+  WRANGLER_SEND_METRICS:'false',WRANGLER_LOG:args.includes('--json')?'log':'error'};
  delete e.PSK_HOSTED_STRIPE_KEY;delete e.STRIPE_SECRET_KEY;delete e.STRIPE_API_KEY;
  const r=spawnSync('npm',['exec','--yes','--package',WRANGLER,'--','wrangler',...args,'--config',config],
   {cwd:ROOT,env:e,encoding:'utf8',maxBuffer:1024*1024,timeout:120000});
@@ -89,10 +92,17 @@ function stripeCliGet(resource,params=[]){
  check(r.status===0,'Stripe CLI sandbox profile unavailable. Sign in to the existing sandbox profile and retry.');
  try{return JSON.parse(r.stdout);}catch{throw Error('The Stripe CLI response was not recognised.');}
 }
+export function parseD1List(stdout){
+ check(typeof stdout==='string'&&stdout.trim().length>0,
+  'Wrangler returned no database listing. Check the named Cloudflare account in Wrangler.');
+ let list;
+ try{list=JSON.parse(stdout);}catch{throw Error('Wrangler did not return a JSON database listing. No resources were changed by this check.');}
+ check(Array.isArray(list)&&list.every(x=>x&&typeof x.name==='string'&&UUID.test(x.uuid??'')),
+  'Wrangler returned an unexpected database listing.');
+ return list;
+}
 function d1List(config){
- const a=JSON.parse(wrangler(config,['d1','list','--json'],'list databases'));
- check(Array.isArray(a),'Cloudflare database listing was not recognised.');
- return a;
+ return parseD1List(wrangler(config,['d1','list','--json'],'list databases'));
 }
 async function main(){
  const mode=process.argv[2]??'--help';
@@ -130,6 +140,7 @@ async function main(){
    const rows=stripeCliGet('/v1/prices',['-d','active=true','-d','limit=100']);
    check(!rows.has_more,'Too many prices to safely auto-select.');
    validatedPrice(rows.data,799,'month');validatedPrice(rows.data,7900,'year');
+   note('PASS: exact Stripe sandbox and both test prices.');
    phase='Cloudflare account check';
    check(!d1List(conf).some(d=>d.name===name.db),'Disposable D1 name collision.');
    note('HOSTED STRIPE PREFLIGHT PASSED: correct sandbox, catalog and Cloudflare access. No resources changed.');
