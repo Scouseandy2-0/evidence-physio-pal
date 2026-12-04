@@ -17,12 +17,12 @@ async function list(){
     row.append(text,button);container.append(row);
   }
 }
-let busy=false;
+let busy=false,closed=false;
 async function run(action){
-  if(busy)return;busy=true;status.textContent='Working…';
+  if(busy||closed)return;busy=true;status.textContent='Working…';
   for(const element of document.querySelectorAll('button'))element.disabled=true;
   try{await action();}catch(error){status.textContent=error.name==='NotAllowedError'?'Passkey prompt cancelled or timed out. You can try again.':error.message;}
-  finally{busy=false;for(const element of document.querySelectorAll('button'))element.disabled=false;}
+  finally{busy=false;for(const element of document.querySelectorAll('button'))element.disabled=closed;}
 }
 document.querySelector('#signin').addEventListener('click',()=>run(async()=>{
   const options=await api('auth/options',{}),response=await startAuthentication({optionsJSON:options.options});
@@ -73,5 +73,18 @@ document.querySelector('#assist')?.addEventListener('submit',event=>{
     form.elements.firstCode.value='';form.elements.secondCode.value='';
     await api('assist',values);
     status.textContent='Setup verified. Press Add a passkey within five minutes.';
+  });
+});
+
+// Only the candidate passkey surface exposes this action; legacy password
+// deletion remains blocked and the dedicated recipient wrapper cannot route it.
+document.querySelector('#close-account')?.addEventListener('submit',event=>{
+  event.preventDefault();const form=event.currentTarget;
+  run(async()=>{
+    if(form.elements.confirm.value!=='DELETE')throw Error('Type DELETE to confirm permanent closure.');
+    await api('close',{confirm:'DELETE'});closed=true;recovery.value='';
+    for(const input of document.querySelectorAll('input')){input.value='';if(input.type==='checkbox')input.checked=false;}
+    document.querySelector('#credentials').replaceChildren();
+    status.textContent='This account and its workspace were closed. Its passkeys, recovery access and sessions were removed.';
   });
 });

@@ -3,6 +3,25 @@
 Base inspected: 42375d55adf884d07258bbea8e2b2d78475680b1. This is an isolated QA
 recipient wrapper, not main authentication promotion or live delivery acceptance.
 
+## Hosted page preflight completed
+
+[Hosted receipt](passkey-recipient-hosted-2026-12-04.json): deployed source
+849b04c2e532525650badeca9c92c433a6ca373f as active QA version prefix fdfd084c.
+The exact pinned artifact contains 379778 characters, matched before deployment.
+The browser verified the recipient page and its self-hosted client at:
+
+https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev/__qa/setup
+
+It displays “Setup is not open yet. Wait for your operator to confirm both
+deliveries.” Code verification and enrollment buttons are disabled. A one-off
+manual initialization created one waiting fictional account and QA bookkeeping
+only. D1 readback: zero grants, zero fixture sessions; unrelated aggregate counts
+unchanged. No cron after reload. No codes issued or sent. CPU was not sampled;
+this is page/closed-state preflight, not recipient delivery/enrollment acceptance.
+
+The later account-closure source candidate is NOT in this pinned deployment.
+Do not rebuild a new artifact and label it as this accepted version.
+
 ## Candidate and boundaries
 
 `qa/deploy/passkey-recipient-qa.mjs` is built from the recipient entry/client and
@@ -12,7 +31,7 @@ the normal preview, no live issuer, messaging adapter, public registration,
 password fallback, workspace, invitation, billing or anatomy route.
 
 The dedicated page path is `/__qa/setup`, distinct from the automated controller.
-Do not treat this as a verified hosted URL until a hosted receipt says so.
+The hosted receipt above now verifies this URL in its closed state.
 The wrapper fixes the fictional account server-side; callers cannot select an
 email or another account. An exact-origin, JSON-only, bounded POST is required.
 Actual two-code redemption grants enrollment only using the existing app handler.
@@ -65,13 +84,14 @@ Previously passed hosted 17/17 assistance runs and iPhone pilot were not repeate
 No live delivery, identity verification or real recipient enrollment is claimed.
 Main preview, source-promotion guard, credentials, recovery and records unchanged.
 
-## Next operator sequence
+## Remaining operator sequence
 
-Deploy only this pinned artifact to the existing disposable Worker, with its
-existing bindings. Read back the QA D1 binding before a single manual Schedule;
-confirm one waiting fixture, zero grants/sessions and no recurring cron. Verify
-the page and closed state through the browser, without any code entry. Save a
-sanitized hosted receipt. This deployment is authorized disposable QA work.
+Deployment, exact QA binding verification, one-off initialization and closed-page
+verification are COMPLETE in the hosted receipt above. Do not redeploy or trigger
+Schedule merely to resume. The existing fixture has a 24-hour window and no code
+or session authority; expiry requires scoped operator cleanup/review, not silent
+reopening. Keep the exact deployed artifact and its receipt distinct from later
+undeployed source changes.
 
 Before issuing any codes: resolve the already verified email and independent
 second channel, exact fixture/contact binding, identity evidence, sender privacy,

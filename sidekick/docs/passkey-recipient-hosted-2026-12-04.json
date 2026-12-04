@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "849b04c2e532525650badeca9c92c433a6ca373f",
+  "worker": "physiosidekick-signin-qa-8762a559982e",
+  "databaseId": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "versionPrefix": "fdfd084c",
+  "artifactSha256": "b9c42b20b2eab450f9157c305281d6e268d2a387a25fb6d18723fb260508733a",
+  "copiedSourceCharacters": 379778,
+  "editorSelectedCharacters": 379778,
+  "recipientUrl": "https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev/__qa/setup",
+  "browserObserved": {
+    "pageTitle": "PhysioSidekick private setup",
+    "status": "Setup is not open yet. Wait for your operator to confirm both deliveries.",
+    "verifyBothCodesDisabled": true,
+    "enrollDisabled": true
+  },
+  "checks": {
+    "databaseBindingConfirmed": true,
+    "acceptedAssistanceSchemaPresent": true,
+    "manualInitializationOnce": true,
+    "cronAbsentAfterReload": true,
+    "pageAndSelfHostedClientLoaded": true,
+    "deliveryClosedByDefault": true,
+    "noSetupGrantOrFixtureSession": true
+  },
+  "aggregateBaseline": {
+    "accounts": 18,
+    "workspaces": 8,
+    "unrevokedSessions": 20,
+    "migrationGrants": 0,
+    "passkeyCredentials": 3
+  },
+  "aggregateAfter": {
+    "accounts": 19,
+    "workspaces": 8,
+    "unrevokedSessions": 20,
+    "migrationGrants": 0,
+    "passkeyCredentials": 3,
+    "waitingHandoffs": 1,
+    "handoffSessions": 0
+  },
+  "preservationEvidenceLimit": "Aggregate counts only on hosted QA; byte-for-byte unrelated-state preservation was tested locally. Main DB was not used.",
+  "scope": "Hosted page and closed-state preflight only; no setup codes issued or sent, recipient redemption, real-device repeat, provider receipt or main release acceptance.",
+  "hostedCpuMs": null,
+  "mainPreviewChanged": false,
+  "smsEnabled": false,
+  "messagesSent": 0,
+  "mainPromotionAllowed": false
+}

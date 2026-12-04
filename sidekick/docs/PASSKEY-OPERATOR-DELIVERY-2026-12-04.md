@@ -11,6 +11,14 @@ activation. See [SMS preparation](SMS-RECOVERY-PREPARATION-2026-12-04.md): isola
 disabled-by-default candidate and **8/8 new local checks**. No sender was connected,
 message sent or hosted state changed. This does not clear the blockers below.
 
+## Recipient page now prepared and deployed closed
+
+[Recipient handoff](PASSKEY-RECIPIENT-HANDOFF-2026-12-04.md) supersedes the missing-
+recipient-page blocker below. The dedicated `/__qa/setup` page is verified on the
+existing QA origin with delivery disabled. The old controller remains an automated
+runner in historical builds. Independent recipient mapping, sender, identity,
+durable issuance and exact delivery approval are still missing; no grant was issued.
+
 ## Current decision: BLOCKED BEFORE ISSUANCE OR SENDING
 
 The connected Gmail profile confirms control of an email mailbox. It does not

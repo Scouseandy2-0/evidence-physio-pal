@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04",
+  "scope": "Undeployed passkey account closure candidate",
+  "handlerTestsPassed": 7,
+  "uiTestsPassed": 1,
+  "localWorkerdChecksPassed": 6,
+  "affectedLocalAuthRegressionGroupsPassed": 17,
+  "failuresAfterFix": 0,
+  "hostedClosureAcceptance": false,
+  "hostedAccountDeletion": false,
+  "mainPromotionAllowed": false,
+  "completedHostedAssistanceRepeated": false,
+  "completedIphonePilotRepeated": false
+}

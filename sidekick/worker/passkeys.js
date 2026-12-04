@@ -1,4 +1,5 @@
 import './passkey-prime.js';
+import {closePasskeyAccount} from './passkey-close.js';
 import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistrationResponse,verifyAuthenticationResponse} from '@simplewebauthn/server';
 import {isoBase64URL} from '@simplewebauthn/server/helpers';
 import {sameOrigin} from './request-origin.js';
@@ -243,6 +244,14 @@ async function assistedEnrollment(request,env,input){
 
 async function manage(request,env,input,action){
   const ctx=await context(request,env);requireRecent(ctx);const now=Date.now();
+  if(action==='close'){
+    requireThat(input.confirm==='DELETE');
+    requireThat(await closePasskeyAccount(env,ctx,now),409);
+    const response=json({deleted:true});
+    response.headers.append('set-cookie',cookie('__Host-psk_account','',0));
+    response.headers.append('set-cookie',cookie(browserCookie,'',0));
+    return response;
+  }
   const authority=`account_id=? AND epoch=? AND EXISTS(SELECT 1 FROM account_sessions s JOIN passkey_sessions k ON k.token_hash=s.token_hash WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND k.level='passkey' AND k.authenticated_at>?)`;
   const args=[ctx.account_id,ctx.epoch,ctx.token_hash,now,now-recent];
   if(action==='recovery-code'){
@@ -378,7 +387,7 @@ export async function passkeyRouter(request,env){
     if(action==='register/finish')return await registerFinish(request,env,input);
     if(action==='auth/options')return await authOptions(request,env,input);
     if(action==='auth/finish')return await authFinish(request,env,input);
-    if(['recovery-code','activate','remove'].includes(action))return await manage(request,env,input,action);
+    if(['recovery-code','activate','remove','close'].includes(action))return await manage(request,env,input,action);
     if(action==='recover')return await recover(request,env,input);
     if(action==='invite/options')return await inviteOptions(request,env,input);
     if(action==='invite/finish')return await inviteFinish(request,env,input);

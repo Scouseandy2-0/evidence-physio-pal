@@ -1,4 +1,16 @@
-## Current continuation — 4 December: recipient handoff prepared
+## Current continuation — 4 December: recipient page deployed; closure candidate ready
+
+The [recipient hosted receipt](passkey-recipient-hosted-2026-12-04.json) records
+QA version fdfd084c from 849b04c. `/__qa/setup` is now verified in its CLOSED state;
+one waiting fictional fixture, no grant/session or cron. Do not issue/send codes
+until channel/identity/sender/approval blockers are resolved. The later
+[closure candidate](PASSKEY-ACCOUNT-CLOSURE-2026-12-04.md) passed 7 handler + 1 UI
++ 6 local workerd checks and 17 affected local auth groups. It is NOT deployed.
+Read [release gates](PASSKEY-RELEASE-GATES-2026-12-04.md) before any further rollout.
+Main promotion remains blocked; sourceBuildAllowed stays false. No normal-preview
+or contact changes.
+
+## Previous local preparation checkpoint
 
 Read [recipient handoff](PASSKEY-RECIPIENT-HANDOFF-2026-12-04.md) and its latest
 local/hosted receipts first. New recipient wrapper: 7 package tests, 1 browser-DOM
