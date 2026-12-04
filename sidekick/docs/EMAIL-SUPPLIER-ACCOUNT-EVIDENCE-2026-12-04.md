@@ -5,8 +5,8 @@ Scope: PhysioSidekick's owner-controlled test preview and its email/support serv
 ## Resend
 
 - Authenticated connector readback confirms the dedicated sending domain is verified in the EU sending region, sending enabled, receiving disabled, open and click tracking disabled. The reported limits are 100 emails/day and 3,000/month; this connector readback does not identify the plan or prove a retention override. The app's real owner recovery email was independently verified through this domain after cutover (see recovery-sender-cutover-2026-12-04.md).
-- Resend publishes US storage of email content and delivery logs and a standard 30-day retention for emails and logs on Free, Pro and Scale. EU routing does not establish EU storage. The official DPA reference is public; Resend says its DPA is pre-signed and effective at signup, and an executed copy is available under Settings > Documents. This is vendor policy evidence, not a copy retained from this account. Sources: https://resend.com/legal/dpa and https://resend.com/security/gdpr.
-- Account-only evidence still needed: executed DPA PDF from the correct Resend team, the plan and any retention/content-storage override, and current personal MFA/team enforcement status. The security connector returned tool-not-found; the private Documents page redirected to sign-in. No mailbox evidence supplied an account copy in the scoped search. Do not enable paid content-retention controls.
+- Resend publishes US storage of email content and delivery logs and a standard 30-day retention for emails and logs on Free, Pro and Scale. EU routing does not establish EU storage. The official DPA reference is public; Resend says its DPA is pre-signed and effective at signup, and an executed copy is available under Settings > Documents. A copy of the Resend Data Processing Addendum dated 31 December 2025 was supplied by the owner on 4 December 2026 and identified from its title page. The PDF is retained privately, not in the repository. Account-specific execution and authenticity were not independently verified. Sources: https://resend.com/legal/dpa and https://resend.com/security/gdpr.
+- Account-only settings evidence still needed: the plan and any retention/content-storage override, and current personal MFA/team enforcement status. The security connector returned tool-not-found; the private Documents page redirected to sign-in. No mailbox evidence supplied an account copy in the scoped search. Do not enable paid content-retention controls.
 
 ## Support mailbox
 
@@ -31,7 +31,7 @@ Use the existing forwarding alias only for low-risk, owner-managed preview logis
 
 ### Resend owner check remains
 
-1. In the PhysioSidekick Resend team, open **Settings → Documents** and privately save the DPA. Note whether the account has any retention override and whether MFA is enabled (or team enforcement, if shown). The connector returned the 100/day and 3,000/month caps but not these fields or the plan label. Only report the status, not the PDF or screenshots containing secrets.
+In the PhysioSidekick Resend team, note whether the account has any retention override and whether MFA is enabled (or team enforcement, if shown). The DPA copy has already been supplied privately. The connector returned the 100/day and 3,000/month caps but not these fields or the plan label. Only report the status; do not repost the PDF or send screenshots containing secrets.
 Google 2-Step Verification: **on**, owner-confirmed; no repeat check required.
 
 No login, configuration, data, billing or provider changes were made. Do not rerun the already-verified recovery email test for this audit.
