@@ -4,6 +4,13 @@ Base inspected: d86f8f0f6d1e773e4d4fbc0313e8bbcce2edb4bb. Main deployment
 remains blocked. No hosted code/config/schema/account was changed in this work.
 The twice-passed 17-stage assistance run and earlier iPhone pilot were not rerun.
 
+## Optional SMS preparation checkpoint
+
+The owner agreed to prepare optional recovery/setup SMS while deferring paid
+activation. See [SMS preparation](SMS-RECOVERY-PREPARATION-2026-12-04.md): isolated,
+disabled-by-default candidate and **8/8 new local checks**. No sender was connected,
+message sent or hosted state changed. This does not clear the blockers below.
+
 ## Current decision: BLOCKED BEFORE ISSUANCE OR SENDING
 
 The connected Gmail profile confirms control of an email mailbox. It does not

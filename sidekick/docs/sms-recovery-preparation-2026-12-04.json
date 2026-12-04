@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "baseCommit": "d37d090e94495513db45029622122be1f5b7e7a6",
+  "status": "PREPARED_OFFLINE_ACTIVATION_DEFERRED",
+  "liveSmsEnabled": false,
+  "appRoutesChanged": false,
+  "providerAccountCreated": false,
+  "purchases": 0,
+  "messagesSent": 0,
+  "hostedMutations": 0,
+  "localTests": {
+    "command": "node --test tests/sms-recovery.test.js",
+    "passed": 8,
+    "failed": 0
+  },
+  "limits": {
+    "utcDayAttempts": 10,
+    "utcMonthAttempts": 50,
+    "destinationUtcDayAttempts": 2,
+    "cooldownSeconds": 60
+  },
+  "providerDeliveryVerified": false,
+  "previouslyVerifiedRecipientMappingsEstablished": false,
+  "recipientPageReady": false,
+  "mainPromotionAllowed": false,
+  "completedAppTestsRepeated": false
+}
