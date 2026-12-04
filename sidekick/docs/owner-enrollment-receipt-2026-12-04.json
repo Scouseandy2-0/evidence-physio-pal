@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "branchHeadAtReadback": "30945e9e33a8b4a2a6f90ae034a4ee29a4bdcb5f",
+  "mainVersionPrefix": "99f0528e",
+  "scope": "Read-only aggregate/status metadata for the personally completed main-origin owner passkey attempt; no secret values, credential IDs, public keys, token hashes, emails or records selected.",
+  "passkeyRegistrationVerified": true,
+  "mainOriginPasskeySignInVerified": true,
+  "registeredPasskeys": 1,
+  "authenticatedPasskeys": 1,
+  "activeVerifiedSessions": 1,
+  "mode": "legacy",
+  "policyEpoch": 0,
+  "passkeyOnlyActivated": false,
+  "passkeyRecoveryConfigured": false,
+  "passkeyRecoveryIssued": false,
+  "originalEmergencyCodeStillConfigured": true,
+  "originalAccountUpdateUnchanged": true,
+  "ownerWorkspacePresent": true,
+  "cleanup": {
+    "activeEnrollmentSessions": 0,
+    "ownerPendingChallenges": 0,
+    "mainPendingChallenges": 0,
+    "recoveryResumeStateClear": true,
+    "mutationNeeded": false,
+    "ownerPasskeyAndVerifiedSessionRetained": true
+  },
+  "realDeviceCheckRepeatedByAssistant": false,
+  "credentialGeneratedOrChangedByAssistant": false,
+  "mainDeploymentThisReadback": false,
+  "codeSentOrPrinted": false,
+  "nextPersonalStep": "Open owner setup in Safari, Sign in with passkey to refresh identity, Generate recovery code, save privately in password manager. Leave passkey-only activation off and report Saved; then independently verify only recovery-presence/issue/session/policy metadata.",
+  "completion": "Registration/sign-in and temporary-state cleanup accepted. Recovery preparedness remains incomplete; no full authentication cutover."
+}

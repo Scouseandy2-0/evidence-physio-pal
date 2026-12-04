@@ -1,3 +1,23 @@
+## Current owner receipt — passkey verified; recovery still missing
+
+After the owner reported done, main D1 status metadata confirmed one registered
+passkey, one successful authenticated credential and one active verified session.
+Policy remains legacy, epoch 0; no passkey-only activation. Original emergency
+code is still configured, account update metadata unchanged, workspace present.
+See owner-enrollment-receipt-2026-12-04.json. No secrets were read or printed.
+
+Temporary state is already clear: zero active enrollment sessions, zero owner
+or main-origin pending challenges, recovery-resumption state clear. No cleanup
+mutation was needed. Keep the real passkey and verified session; do NOT run the
+disposable-QA fixture cleanup against this account.
+
+The server has no passkey recovery digest or issue marker recorded. The only
+remaining personal step is to sign in with the passkey again to refresh authority,
+generate and privately save the new recovery code, and report Saved. Leave
+passkey-only activation off. After that, read only presence/issue/session/policy
+metadata and update the sanitised receipt. Do not generate/read the code for the
+owner, rotate existing recovery, repeat enrollment, or activate access implicitly.
+
 ## Current: corrected owner setup entry live — 4 December 2026
 
 Main version 99f0528e from d5a2daf fixes the supplied link losing its destination
