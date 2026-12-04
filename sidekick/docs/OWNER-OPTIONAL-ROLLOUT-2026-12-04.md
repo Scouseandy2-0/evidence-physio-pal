@@ -1,0 +1,93 @@
+# Optional owner enrollment rollout — 4 December 2026
+
+Status: prepared; main unchanged. Default source promotion remains blocked.
+This is a specific two-stage immutable-artifact plan, not a default source deploy
+or global authentication cutover. Never run all migrations, 0009, or 0012 here.
+
+## Accepted preparation
+
+- Owner wrapper R2: 20/20 hosted stages, 20 CPU samples of 1–5 ms, unrelated QA
+  state and fixture legacy credentials/recovery/workspace preserved, independent
+  cleanup confirmed. Source b1b4d26; QA version ad45f4e0.
+- Exact 0010/0011 namespaced hosted D1 interruption/journal/resume/drift rehearsal:
+  10/10, one receipt, zero leftover objects. Source 4702138; version c4c0bf5e.
+- Main-specific original-name installer: two transaction groups, five bundled
+  local workerd/HTTP checks. Each exact migration plus the existing D1 journal
+  entry and private hash journal are one D1 batch. Replay no-op. A different
+  old journal, unknown checksum, partial schema or any enrollment refuses.
+- Compatible maintenance/resumption verified in eight local owner-wrapper
+  runtime checks. Keep the exact same RP, policy, epoch, keys and recovery data.
+- GitHub Actions passed for 4702138 and 5639356. Owner tests and installer tests
+  are wired into the release workflow; no clinical/device/export/Stripe tests
+  are repeated by this workflow.
+
+## Exact artifacts
+
+Use the files and SHA-256 values in `qa/deploy/owner-main-migration-manifest.json`,
+`owner-transition-manifest.json` and `passkey-maintenance-manifest.json`. All are
+verified by `scripts/verify-owner-release.mjs`. Commit 5639356 contains the
+installer and current optional owner packages. Later documentation/CI commits
+must not silently replace the artifact bytes. Rejected password source is absent
+from these packages; the immutable accepted guard digest remains pinned.
+
+The main installer retains accepted guard HTTP behavior, adds only manual
+scheduled schema installation, creates no account/key/session and activates
+nothing. The owner package adds optional setup routes, keeps accepted legacy
+sign-in/recovery until explicit activation, and requires existing owner session
+PLUS the saved emergency code. It freezes invitations/admin during transition.
+No raw codes or owner secrets belong in receipts, chat, screenshots or GitHub.
+
+## Final live preflight and execution
+
+Before any mutation, recheck unchanged main version 99fc31b1, main DB UUID
+c8e0f027-6af8-420a-891d-5a6bd80b1fbd, existing assets/rate-limiter bindings, multi
+account mode, expected owner ID, billing flags false, QA-only flag absent and no
+cron. Read only aggregate/journal/schema metadata. Existing readback matches:
+nine D1 journal rows through 0008, zero passkey objects, one active expected owner
+with a configured emergency-code digest. Stored digest does not prove possession.
+A provider current bookmark is available; refresh it immediately before migration
+and preserve it privately with timestamp. Do not restore a provider backup as QA.
+
+1. Publish only the pinned schema installer to the existing protected Worker,
+   preserving every binding, asset, secret, route, preview setting and Free plan.
+   Verify accepted guard response and manual scheduled handler. No cron.
+2. Invoke manual schedule once. Read back exactly two hash-journal entries and
+   matching D1 entries, expected schema, zero enrollment activity, and unchanged
+   private non-content continuity baseline. Stop on any mismatch; never repair
+   an unexpected journal by deleting or marking rows applied.
+3. Before publishing optional owner setup, obtain the specific security-access
+   confirmation required for exposing new live sign-in routes. Earlier general
+   rollout authority is retained; do not ask for generic project approval again.
+   If confirmation is batched before step 1, it must name this exact optional
+   live owner setup and the following personal proof requirements.
+4. Publish only the pinned owner package, verify protected/no-session boundaries
+   and the real setup page without enrolling or reading owner secrets. Then give
+   one short personal checklist with the exact browser-verified setup URL.
+
+## Personal actions, once the real setup page is available
+
+The owner needs their already saved emergency code and a current owner session.
+Enter the proof privately in the app; create the main-origin passkey with the
+phone's own Face ID/device prompt; test passkey sign-in; save the new recovery
+code privately; acknowledge it in the app. Explicitly enabling passkey-only
+access is a separate owner choice and must never be performed by the assistant.
+After the owner says done, independently verify receipt/policy/session/key
+metadata and scoped temporary cleanup, without selecting secret values. Save a
+sanitized handover. Do not repeat the completed QA iPhone pilot.
+
+If the saved emergency code is unavailable, STOP this self-service path. No
+recovery reset or newly supplied contact proves continuity. Assisted setup still
+requires the missing independent previously verified delivery channel/sender and
+specific sending approval. No SMS service/account/purchase has been created.
+
+## Rollback and limits
+
+During schema-only installation, before any enrollment authority exists, the
+accepted guard remains compatible with additive schema; preserve journals.
+After ANY enrollment, keep the compatible exact owner package or deploy pinned
+fail-closed maintenance. Never deploy a password-only handler or roll back the DB
+to discard passkey policy. Maintenance retains data/credentials and pauses access;
+it is not a functioning fallback login. Full activation acceptance remains pending
+personal main-RP proof. Sampled CPU is not public capacity assurance. Anatomy,
+public registration and live Stripe remain off; no real-user messages or records
+have been used for QA.

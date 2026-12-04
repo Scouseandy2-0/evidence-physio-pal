@@ -48,7 +48,7 @@ jobs:
       - name: Verify owner artifacts and bounded hosted evidence
         run: node scripts/verify-owner-release.mjs
       - name: Exercise compiled owner scope and operator transactions
-        run: node --test tests/owner-transition.test.js tests/owner-release.test.js tests/operator-grants.test.js
+        run: node --test tests/owner-transition.test.js tests/owner-release.test.js tests/owner-main-migration.test.js tests/operator-grants.test.js
       - name: Verify pinned QA and maintenance artifacts
         run: node scripts/verify-passkey-release-artifacts.mjs
       - name: Exercise operator safeguards and main promotion refusal

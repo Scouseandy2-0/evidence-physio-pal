@@ -1,3 +1,15 @@
+## Current handover: optional owner rollout prepared, main unchanged
+
+Read OWNER-OPTIONAL-ROLLOUT-2026-12-04.md for the exact two-stage immutable
+installer/owner package plan, release evidence, fresh live preflight and rollback
+rules. Main remains 99fc31b1; all main inspection was read-only. GitHub Actions
+passed at 5639356. The only personal proof is the saved existing emergency code
+(privately in app), Face ID/new main-origin passkey and privately saved recovery.
+New live setup routes need specific security-access confirmation when ready to
+publish; do not mistake this for a request to repeat generic rollout authority.
+Do not send an iPhone checklist until the real setup URL is deployed and verified.
+QA currently serves the schema-only rehearsal 503 build c4c0bf5e, not enrollment.
+
 ## Latest: hosted schema rehearsal passed; exact main installer prepared
 
 Read OWNER-MIGRATION-REHEARSAL-2026-12-04.md, the hosted migration receipt and

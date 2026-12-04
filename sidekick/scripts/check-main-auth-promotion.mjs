@@ -6,10 +6,10 @@ export async function mainAuthPromotion(read=readFile){
  const integrity=await verifyArtifacts(read);
  const errors=[...integrity.errors];
  if(status.sourceBuildAllowed!==true)errors.push('SOURCE_PROMOTION_BLOCKED');
- // No main-realm candidate, exact migration plan or accepted live operator
- // workflow exists. A dashboard flag or changing the JSON boolean cannot
- // manufacture those acceptances. Replace this explicit gate only with the
- // separately reviewed, pinned release plan and migration runner.
+ // A separate owner candidate and installer now exist, with bounded QA evidence.
+ // They do not authorize the default source build. Publishing optional owner
+ // setup and personally proving the main-RP credential are distinct gates; the
+ // source still contains rejected KDF code. A flag change cannot approve it.
  errors.push('MAIN_AUTH_RELEASE_NOT_ACCEPTED');
  return {allowed:false,errors:[...new Set(errors)],normalPreviewChanged:false};
 }
