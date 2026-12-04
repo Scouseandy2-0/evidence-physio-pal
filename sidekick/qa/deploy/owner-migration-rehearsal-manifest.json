@@ -1,0 +1,9 @@
+{
+  "file": "owner-migration-rehearsal.mjs",
+  "sha256": "9626401e74b7e22debf728ef8bed249790831ca90d6c23f82b6aba4a5c4d91e2",
+  "bytes": 18976,
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "mainApplyAllowed": false,
+  "cronAdded": false
+}

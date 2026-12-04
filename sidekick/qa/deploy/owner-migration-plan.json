@@ -1,0 +1,173 @@
+{
+  "revision": "owner-schema-v1",
+  "steps": [
+    {
+      "file": "0010_passkey_candidate.sql",
+      "sha256": "00047f7f5539cdc31503130199ce31e30d8dbaad1bfc243e177304f394fb02b2",
+      "statements": [
+        "CREATE TABLE passkey_accounts (\n account_id TEXT PRIMARY KEY NOT NULL,\n user_handle TEXT NOT NULL UNIQUE,\n mode TEXT NOT NULL DEFAULT 'legacy' CHECK(mode IN ('legacy','passkey')),\n epoch INTEGER NOT NULL DEFAULT 0,\n recovery_hash TEXT,\n recovery_issued_at INTEGER,\n recovery_operation TEXT,\n created_at INTEGER NOT NULL\n);",
+        "CREATE TABLE passkey_credentials (\n id TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n public_key TEXT NOT NULL,\n counter INTEGER NOT NULL CHECK(counter >= 0),\n device_type TEXT NOT NULL,\n backed_up INTEGER NOT NULL CHECK(backed_up IN (0,1)),\n transports TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n last_used_at INTEGER\n);",
+        "CREATE INDEX passkey_credentials_account ON passkey_credentials(account_id);",
+        "CREATE TABLE passkey_challenges (\n id TEXT PRIMARY KEY NOT NULL,\n challenge TEXT NOT NULL UNIQUE,\n purpose TEXT NOT NULL CHECK(purpose IN ('register','login','reauth','invite')),\n account_id TEXT,\n session_hash TEXT,\n browser_hash TEXT NOT NULL,\n origin TEXT NOT NULL,\n rp_id TEXT NOT NULL,\n epoch INTEGER,\n payload TEXT,\n expires_at INTEGER NOT NULL\n);",
+        "CREATE INDEX passkey_challenges_expiry ON passkey_challenges(expires_at);",
+        "CREATE TABLE passkey_sessions (\n token_hash TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n epoch INTEGER NOT NULL,\n level TEXT NOT NULL CHECK(level IN ('passkey','enroll','recover')),\n authenticated_at INTEGER NOT NULL,\n credential_id TEXT\n);",
+        "CREATE TRIGGER passkey_credentials_limit BEFORE INSERT ON passkey_credentials\nWHEN (SELECT COUNT(*) FROM passkey_credentials WHERE account_id=NEW.account_id) >= 8\nBEGIN SELECT RAISE(ABORT,'PSK_PASSKEY_LIMIT'); END;",
+        "CREATE TRIGGER passkey_no_password_downgrade BEFORE UPDATE OF mode ON passkey_accounts\nWHEN OLD.mode='passkey' AND NEW.mode!='passkey'\nBEGIN SELECT RAISE(ABORT,'PSK_NO_PASSWORD_DOWNGRADE'); END;",
+        "CREATE TRIGGER passkey_account_security_change\nAFTER UPDATE OF password_hash,email,role,disabled_at ON accounts\nWHEN EXISTS(SELECT 1 FROM passkey_accounts WHERE account_id=NEW.id) AND\n (OLD.password_hash IS NOT NEW.password_hash OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role OR OLD.disabled_at IS NOT NEW.disabled_at)\nBEGIN\n UPDATE passkey_accounts SET epoch=epoch+1,recovery_hash=NULL,recovery_issued_at=NULL WHERE account_id=NEW.id;\n UPDATE account_sessions SET revoked_at=NEW.updated_at WHERE account_id=NEW.id AND revoked_at IS NULL;\n DELETE FROM passkey_challenges WHERE account_id=NEW.id;\nEND;",
+        "CREATE TRIGGER passkey_account_deleted AFTER DELETE ON accounts\nBEGIN\n DELETE FROM passkey_credentials WHERE account_id=OLD.id;\n DELETE FROM passkey_challenges WHERE account_id=OLD.id;\n DELETE FROM passkey_sessions WHERE account_id=OLD.id;\n DELETE FROM passkey_accounts WHERE account_id=OLD.id;\nEND;",
+        "CREATE TRIGGER passkey_session_deleted AFTER DELETE ON account_sessions\nBEGIN DELETE FROM passkey_sessions WHERE token_hash=OLD.token_hash; END;"
+      ],
+      "schema": [
+        {
+          "type": "index",
+          "name": "passkey_challenges_expiry",
+          "tbl_name": "passkey_challenges",
+          "sql": "CREATE INDEX passkey_challenges_expiry ON passkey_challenges(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "passkey_credentials_account",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE INDEX passkey_credentials_account ON passkey_credentials(account_id)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_accounts",
+          "tbl_name": "passkey_accounts",
+          "sql": "CREATE TABLE passkey_accounts (\n account_id TEXT PRIMARY KEY NOT NULL,\n user_handle TEXT NOT NULL UNIQUE,\n mode TEXT NOT NULL DEFAULT 'legacy' CHECK(mode IN ('legacy','passkey')),\n epoch INTEGER NOT NULL DEFAULT 0,\n recovery_hash TEXT,\n recovery_issued_at INTEGER,\n recovery_operation TEXT,\n created_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_challenges",
+          "tbl_name": "passkey_challenges",
+          "sql": "CREATE TABLE passkey_challenges (\n id TEXT PRIMARY KEY NOT NULL,\n challenge TEXT NOT NULL UNIQUE,\n purpose TEXT NOT NULL CHECK(purpose IN ('register','login','reauth','invite')),\n account_id TEXT,\n session_hash TEXT,\n browser_hash TEXT NOT NULL,\n origin TEXT NOT NULL,\n rp_id TEXT NOT NULL,\n epoch INTEGER,\n payload TEXT,\n expires_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_credentials",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE TABLE passkey_credentials (\n id TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n public_key TEXT NOT NULL,\n counter INTEGER NOT NULL CHECK(counter >= 0),\n device_type TEXT NOT NULL,\n backed_up INTEGER NOT NULL CHECK(backed_up IN (0,1)),\n transports TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n last_used_at INTEGER\n)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_sessions",
+          "tbl_name": "passkey_sessions",
+          "sql": "CREATE TABLE passkey_sessions (\n token_hash TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n epoch INTEGER NOT NULL,\n level TEXT NOT NULL CHECK(level IN ('passkey','enroll','recover')),\n authenticated_at INTEGER NOT NULL,\n credential_id TEXT\n)"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_account_deleted",
+          "tbl_name": "accounts",
+          "sql": "CREATE TRIGGER passkey_account_deleted AFTER DELETE ON accounts\nBEGIN\n DELETE FROM passkey_credentials WHERE account_id=OLD.id;\n DELETE FROM passkey_challenges WHERE account_id=OLD.id;\n DELETE FROM passkey_sessions WHERE account_id=OLD.id;\n DELETE FROM passkey_accounts WHERE account_id=OLD.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_account_security_change",
+          "tbl_name": "accounts",
+          "sql": "CREATE TRIGGER passkey_account_security_change\nAFTER UPDATE OF password_hash,email,role,disabled_at ON accounts\nWHEN EXISTS(SELECT 1 FROM passkey_accounts WHERE account_id=NEW.id) AND\n (OLD.password_hash IS NOT NEW.password_hash OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role OR OLD.disabled_at IS NOT NEW.disabled_at)\nBEGIN\n UPDATE passkey_accounts SET epoch=epoch+1,recovery_hash=NULL,recovery_issued_at=NULL WHERE account_id=NEW.id;\n UPDATE account_sessions SET revoked_at=NEW.updated_at WHERE account_id=NEW.id AND revoked_at IS NULL;\n DELETE FROM passkey_challenges WHERE account_id=NEW.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_credentials_limit",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE TRIGGER passkey_credentials_limit BEFORE INSERT ON passkey_credentials\nWHEN (SELECT COUNT(*) FROM passkey_credentials WHERE account_id=NEW.account_id) >= 8\nBEGIN SELECT RAISE(ABORT,'PSK_PASSKEY_LIMIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_no_password_downgrade",
+          "tbl_name": "passkey_accounts",
+          "sql": "CREATE TRIGGER passkey_no_password_downgrade BEFORE UPDATE OF mode ON passkey_accounts\nWHEN OLD.mode='passkey' AND NEW.mode!='passkey'\nBEGIN SELECT RAISE(ABORT,'PSK_NO_PASSWORD_DOWNGRADE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_session_deleted",
+          "tbl_name": "account_sessions",
+          "sql": "CREATE TRIGGER passkey_session_deleted AFTER DELETE ON account_sessions\nBEGIN DELETE FROM passkey_sessions WHERE token_hash=OLD.token_hash; END"
+        }
+      ]
+    },
+    {
+      "file": "0011_passkey_recovery_resume.sql",
+      "sha256": "56575fdcd4668556c2bba0eb462ac31d3f74343d4adf88f69443f25c79576fa1",
+      "statements": [
+        "ALTER TABLE passkey_accounts ADD COLUMN recovery_resume_hash TEXT;",
+        "ALTER TABLE passkey_accounts ADD COLUMN recovery_resume_until INTEGER;",
+        "DROP TRIGGER passkey_account_security_change;",
+        "CREATE TRIGGER passkey_account_security_change\nAFTER UPDATE OF password_hash,email,role,disabled_at ON accounts\nWHEN EXISTS(SELECT 1 FROM passkey_accounts WHERE account_id=NEW.id) AND\n (OLD.password_hash IS NOT NEW.password_hash OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role OR OLD.disabled_at IS NOT NEW.disabled_at)\nBEGIN\n UPDATE passkey_accounts SET epoch=epoch+1,recovery_hash=NULL,recovery_issued_at=NULL,\n   recovery_resume_hash=NULL,recovery_resume_until=NULL WHERE account_id=NEW.id;\n UPDATE account_sessions SET revoked_at=NEW.updated_at WHERE account_id=NEW.id AND revoked_at IS NULL;\n DELETE FROM passkey_challenges WHERE account_id=NEW.id;\nEND;"
+      ],
+      "schema": [
+        {
+          "type": "index",
+          "name": "passkey_challenges_expiry",
+          "tbl_name": "passkey_challenges",
+          "sql": "CREATE INDEX passkey_challenges_expiry ON passkey_challenges(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "passkey_credentials_account",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE INDEX passkey_credentials_account ON passkey_credentials(account_id)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_accounts",
+          "tbl_name": "passkey_accounts",
+          "sql": "CREATE TABLE passkey_accounts (\n account_id TEXT PRIMARY KEY NOT NULL,\n user_handle TEXT NOT NULL UNIQUE,\n mode TEXT NOT NULL DEFAULT 'legacy' CHECK(mode IN ('legacy','passkey')),\n epoch INTEGER NOT NULL DEFAULT 0,\n recovery_hash TEXT,\n recovery_issued_at INTEGER,\n recovery_operation TEXT,\n created_at INTEGER NOT NULL\n, recovery_resume_hash TEXT, recovery_resume_until INTEGER)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_challenges",
+          "tbl_name": "passkey_challenges",
+          "sql": "CREATE TABLE passkey_challenges (\n id TEXT PRIMARY KEY NOT NULL,\n challenge TEXT NOT NULL UNIQUE,\n purpose TEXT NOT NULL CHECK(purpose IN ('register','login','reauth','invite')),\n account_id TEXT,\n session_hash TEXT,\n browser_hash TEXT NOT NULL,\n origin TEXT NOT NULL,\n rp_id TEXT NOT NULL,\n epoch INTEGER,\n payload TEXT,\n expires_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_credentials",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE TABLE passkey_credentials (\n id TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n public_key TEXT NOT NULL,\n counter INTEGER NOT NULL CHECK(counter >= 0),\n device_type TEXT NOT NULL,\n backed_up INTEGER NOT NULL CHECK(backed_up IN (0,1)),\n transports TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n last_used_at INTEGER\n)"
+        },
+        {
+          "type": "table",
+          "name": "passkey_sessions",
+          "tbl_name": "passkey_sessions",
+          "sql": "CREATE TABLE passkey_sessions (\n token_hash TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n epoch INTEGER NOT NULL,\n level TEXT NOT NULL CHECK(level IN ('passkey','enroll','recover')),\n authenticated_at INTEGER NOT NULL,\n credential_id TEXT\n)"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_account_deleted",
+          "tbl_name": "accounts",
+          "sql": "CREATE TRIGGER passkey_account_deleted AFTER DELETE ON accounts\nBEGIN\n DELETE FROM passkey_credentials WHERE account_id=OLD.id;\n DELETE FROM passkey_challenges WHERE account_id=OLD.id;\n DELETE FROM passkey_sessions WHERE account_id=OLD.id;\n DELETE FROM passkey_accounts WHERE account_id=OLD.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_account_security_change",
+          "tbl_name": "accounts",
+          "sql": "CREATE TRIGGER passkey_account_security_change\nAFTER UPDATE OF password_hash,email,role,disabled_at ON accounts\nWHEN EXISTS(SELECT 1 FROM passkey_accounts WHERE account_id=NEW.id) AND\n (OLD.password_hash IS NOT NEW.password_hash OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role OR OLD.disabled_at IS NOT NEW.disabled_at)\nBEGIN\n UPDATE passkey_accounts SET epoch=epoch+1,recovery_hash=NULL,recovery_issued_at=NULL,\n   recovery_resume_hash=NULL,recovery_resume_until=NULL WHERE account_id=NEW.id;\n UPDATE account_sessions SET revoked_at=NEW.updated_at WHERE account_id=NEW.id AND revoked_at IS NULL;\n DELETE FROM passkey_challenges WHERE account_id=NEW.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_credentials_limit",
+          "tbl_name": "passkey_credentials",
+          "sql": "CREATE TRIGGER passkey_credentials_limit BEFORE INSERT ON passkey_credentials\nWHEN (SELECT COUNT(*) FROM passkey_credentials WHERE account_id=NEW.account_id) >= 8\nBEGIN SELECT RAISE(ABORT,'PSK_PASSKEY_LIMIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_no_password_downgrade",
+          "tbl_name": "passkey_accounts",
+          "sql": "CREATE TRIGGER passkey_no_password_downgrade BEFORE UPDATE OF mode ON passkey_accounts\nWHEN OLD.mode='passkey' AND NEW.mode!='passkey'\nBEGIN SELECT RAISE(ABORT,'PSK_NO_PASSWORD_DOWNGRADE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "passkey_session_deleted",
+          "tbl_name": "account_sessions",
+          "sql": "CREATE TRIGGER passkey_session_deleted AFTER DELETE ON account_sessions\nBEGIN DELETE FROM passkey_sessions WHERE token_hash=OLD.token_hash; END"
+        }
+      ]
+    }
+  ],
+  "rejectedMigrations": [
+    "0009_password_rehash.sql",
+    "0012_passkey_assistance.sql"
+  ],
+  "mainApplyAllowed": false
+}

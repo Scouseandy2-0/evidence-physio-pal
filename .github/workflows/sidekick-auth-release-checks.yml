@@ -4,6 +4,15 @@ on:
     branches: [fix/email-recovery-20261202-163755]
     paths:
       - .github/workflows/sidekick-auth-release-checks.yml
+      - sidekick/qa/owner-*
+      - sidekick/qa/operator-grants.js
+      - sidekick/qa/deploy/owner-*
+      - sidekick/scripts/*owner-*
+      - sidekick/tests/owner-*.test.js
+      - sidekick/tests/operator-grants.test.js
+      - sidekick/docs/owner-transition-hosted-r2-2026-12-04.json
+      - sidekick/drizzle/0010_passkey_candidate.sql
+      - sidekick/drizzle/0011_passkey_recovery_resume.sql
       - sidekick/qa/operator-ledger.js
       - sidekick/qa/release-evidence.js
       - sidekick/qa/schema/operator-ledger.sql
@@ -34,6 +43,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install pinned test dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Verify owner artifacts and bounded hosted evidence
+        run: node scripts/verify-owner-release.mjs
+      - name: Exercise compiled owner scope and operator transactions
+        run: node --test tests/owner-transition.test.js tests/owner-release.test.js tests/operator-grants.test.js
       - name: Verify pinned QA and maintenance artifacts
         run: node scripts/verify-passkey-release-artifacts.mjs
       - name: Exercise operator safeguards and main promotion refusal
