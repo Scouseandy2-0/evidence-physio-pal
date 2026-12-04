@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-04",
+  "baseCommit": "ff24f8609c26ea73040280d65d4fb5e927cbcc2a",
+  "scope": "Read-only authenticated Resend connector setup review, explicitly requested by the owner.",
+  "connectionWorking": true,
+  "usageObserved": {
+    "dailyEmailUsed": 0,
+    "dailyEmailLimit": 100,
+    "monthlyEmailUsed": 1,
+    "monthlyEmailLimit": 3000,
+    "domainsUsed": 0,
+    "domainLimit": 3,
+    "planNameExposed": false,
+    "paidSubscriptionChanged": false
+  },
+  "domainInventory": {
+    "configuredDomains": 0,
+    "verifiedCustomSendingDomain": false,
+    "customDomainSpfDkimDmarcChecksPossible": false,
+    "ownerMustSelectAnExistingOwnedDomainBeforeConfiguration": true,
+    "unrelatedProjectDomainRepurposed": false
+  },
+  "credentialMetadata": {
+    "existingApiKeyCount": 2,
+    "secretValuesRetrieved": false,
+    "keyPermissionOrDomainScopeExposedByList": false,
+    "runtimeBindingToSpecificKeyConfirmed": false,
+    "keysCreatedRevokedOrRotated": false
+  },
+  "deliveryEvidence": {
+    "existingEmailCount": 1,
+    "matchingExistingAppPasswordRecoveryEmail": true,
+    "originalSentDate": "2026-12-02",
+    "providerLastStatus": "delivered",
+    "existingOwnerInboxEvidenceAlreadyRecorded": true,
+    "messageBodyOrFullRequestLogRead": false,
+    "newEmailSent": false,
+    "acceptanceRetested": false
+  },
+  "apiLogSummary": {
+    "historicalEmailPostHttpStatus": 200,
+    "historicalDomainGetHttpStatus": 200,
+    "currentUsageGetHttpStatus": 200,
+    "fullBodiesOrHeadersRetrieved": false,
+    "limit": "Small metadata snapshot, not proof of all historical request outcomes."
+  },
+  "webhooks": {
+    "configuredCount": 0,
+    "newEndpointCreated": false,
+    "deliveryFailureWebhookAcceptanceComplete": false
+  },
+  "securityInspection": {
+    "advertisedListSecurityChecksCalled": true,
+    "serverResult": "Tool list-security-checks not found",
+    "jsonRpcErrorCode": -32602,
+    "sanitisedBugFeedbackSentThroughExplicitlyInvokedResendPlugin": true,
+    "additionalAccountDocumentOrMfaToolsReturned": false,
+    "currentResendMfaVerified": false,
+    "signedAccountDpaCopyObtained": false,
+    "supportMailboxCurrentSecurityVerified": false
+  },
+  "publishedSupplierLimits": {
+    "testingDomainRestrictedToAccountEmail": true,
+    "sendingDomainRequiredForOtherRecipients": true,
+    "standardPublishedEmailLogRetentionDays": 30,
+    "accountSpecificRetentionSettingVerified": false,
+    "messageStorageDisableIsPaidFeature": true,
+    "publishedMessageStorageDisableAddonUsdPerMonth": 50,
+    "paidFeatureEnabled": false,
+    "strictNoProviderCodeStorageRequirementSatisfied": false
+  },
+  "sources": [
+    "https://resend.com/docs/knowledge-base/403-error-resend-dev-domain",
+    "https://resend.com/security/gdpr",
+    "https://resend.com/docs/knowledge-base/how-do-i-ensure-sensitive-data-isnt-stored-on-resend",
+    "https://resend.com/docs/knowledge-base/downloading-documents",
+    "https://resend.com/docs/knowledge-base/how-can-i-add-mfa"
+  ],
+  "decision": "Owner email delivery has provider evidence, but invited-user delivery is not ready. A verified custom sender, prior verified independent recipient channels, and a provider-confidentiality path compatible with the no-paid constraint remain unresolved. Do not weaken the no-code-in-provider-storage requirement or purchase the add-on.",
+  "privateKeyIdsEmailIdsBodiesCodesAndRecipientRecordsPersisted": false,
+  "setupCodesIssued": false,
+  "resourcesOrSettingsChanged": false,
+  "mainDeploymentChanged": false,
+  "databaseChanged": false,
+  "sourcePromotionBlockPreserved": true,
+  "cloudflareFreePreserved": true,
+  "stripeOrAnatomyEnabled": false
+}

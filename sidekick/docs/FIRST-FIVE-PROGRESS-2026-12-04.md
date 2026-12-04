@@ -30,10 +30,12 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
    retained; no database migration, owner reset or new enrollment occurred.
 3. Invited-user recovery remains blocked before issuance. Existing durable issuer,
    identity/approval/revocation code and prior fictional acceptance are retained;
-   no new codes are minted. Discovery found no connected Cloudflare/Resend plugin
-   or independent SMS sender. The Gmail profile confirms the advertised mailbox,
-   but no previously verified independent second recipient/channel mapping or
-   confidential second sender is established. New contact details are not proof.
+   no new codes are minted. The owner has now connected Resend, and read-only
+   inspection works. Its account has no configured custom sending domain and no
+   delivery webhook; there is still no independent SMS sender or prior verified
+   recipient/channel pair. Resend's published option to disable message-content
+   storage is paid. Strict no-code-in-provider-storage delivery is therefore not
+   accepted under the present constraints. New contact details are not proof.
    Do not enable public registration, owner reset or same-mailbox double delivery.
 4. The actual Free Cloudflare account offers Workers Invocations, Workers Logs and
    Issues datasets. After the owner's specific approval, the platform-failure
@@ -49,9 +51,14 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
 5. Supplier evidence advanced, not certified complete. Current official Resend
    documentation says its DPA is pre-executed at signup and an account copy is
    downloadable; US stored data, 30-day email/log retention and deletion limits
-   are published. This does not verify this account's plan, domain or document.
-   No connected supplier tool exists. The account Documents link requires auth;
-   no contract, provider account, paid plan or service was created or accepted.
+   are published. Authenticated connector inspection now confirms no configured
+   domains, two API keys (metadata only), no webhooks and one existing delivered
+   app recovery email. Limits are 100 emails/day and 3,000/month; the tool exposes
+   no plan name. See resend-setup-review-2026-12-04.json. The advertised security
+   check failed with a server tool-not-found error; sanitised feedback was sent
+   through the explicitly invoked Resend plugin. MFA, signed account Documents
+   and actual retention settings remain unverified. No contract, provider
+   account, paid plan or service was created or accepted.
    A limited Gmail supplier-agreement/domain-verification search returned no
    matches. That is not proof that agreements do not exist. A later all-dates,
    metadata-only Google check found an authenticated 14 November notification
@@ -66,9 +73,14 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
   verified second channel/sender for a fictional delivery test. No raw codes in chat.
 - Monitoring delivery approval and the platform-rule delivery test are complete;
   no further approval or repeat test is due for that unchanged destination/rule.
-- Read-only access/account evidence for the actual Resend plan/domain/Documents,
-  and support-mailbox security/contract/retention configuration. Do not ask for API
-  keys or passwords in chat. Do not automatically buy Workspace/SMS/Cloudflare.
+- Owner selection of an already-owned sending domain, then scoped DNS/sender
+  preparation, verification and acceptance before invited mail is enabled.
+- A confidentiality path meeting the existing no-provider-code-storage rule
+  without a paid service. Resend's documented storage-disable option is a paid
+  add-on; do not purchase it or silently relax the rule.
+- Remaining account evidence: signed Resend Documents, current MFA/retention,
+  and support-mailbox security/contract configuration. No API keys or passwords
+  in chat; no automatic Workspace/SMS/Cloudflare purchase.
 
 ## Evidence sources and limits
 
@@ -123,9 +135,11 @@ Google/web access instead; that handover is cancelled. The Gmail connector works
 but connected Chrome requires an originating extension-enabled browser context
 which the present chat does not supply. Public web access confirms that Resend's
 signed account document requires login; it cannot disclose current private
-account settings. Use an authenticated supported surface when it becomes
-available, rather than repeating the failed cloud handover or claiming historical
-mail proves present configuration. No new account, contract, upgrade or
-security-setting change occurred.
+account settings. The user subsequently selected Resend in this conversation;
+its authenticated connector is now working. Do not repeat the old request to
+install/connect it, supply an API key or use the failed cloud handover. Continue
+through its available read-only tools and preserve their limits: no MFA/account
+document result was obtained, and historical mail does not prove current settings.
+No new account, contract, upgrade or security-setting change occurred.
 Never request passwords/API keys/setup codes in chat. Do not call invited-user
 delivery or supplier verification complete without actual acceptance evidence.
