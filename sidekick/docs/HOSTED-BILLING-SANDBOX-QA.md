@@ -27,3 +27,14 @@ Local guard validation:
 node --test tests/stripe-hosted-entry.test.js
 npx esbuild qa/stripe-hosted-entry.js --bundle --platform=browser --format=esm --target=es2022 --external:node:crypto --outfile=/tmp/sidekick-stripe-hosted-fixture.mjs
 ```
+
+## Mac launcher
+
+From the `sidekick` directory on the development branch after `npm ci`:
+
+- `node scripts/run-hosted-billing-sandbox.mjs --preflight` checks the existing named Stripe CLI profile, catalog, and Wrangler access without creating anything. It does not request or read a secret from the CLI configuration.
+- `node scripts/run-hosted-billing-sandbox.mjs --run` is the actual isolated hosted run. It uses the already authorised Wrangler session for the pinned account and asks for a **restricted test key** locally with input hidden. Never use a live key. The sandbox key needs Account, Balance and Prices read; Customers, Checkout Sessions, Subscriptions, Customer Portal configuration/sessions, and Webhook Endpoints access for the exercise and cleanup. Charge reads may be needed for the optional risk-event handling, not to make real charges. It holds the key in process and passes the scoped secrets through a protected temporary file to the targeted Worker, then removes the file. Do not send the key in chat.
+- Leave Terminal running. Complete the annual **test** Checkout in the browser, then check the test customer portal and return to the fixture when prompted. The script performs provider, hosted membership and cleanup checks. Share only the final PASS or STOP line, not any URL containing a Checkout or Portal session token. If you need to stop, press Ctrl-C once and leave Terminal open for cleanup; forcibly closing the window can interrupt cleanup.
+- `node scripts/run-hosted-billing-sandbox.mjs --dry-run` builds the Worker with dummy local settings and never creates provider objects.
+
+The launcher and guard tests passed locally, including the pinned Wrangler dry build. This is still not evidence of a real hosted Stripe run. Do not deploy it from the private preview workspace or reuse a production Cloudflare config.

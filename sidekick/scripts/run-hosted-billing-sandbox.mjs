@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+import Stripe from 'stripe';
+import {randomBytes} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {mkdtemp, readFile, writeFile, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {createInterface} from 'node:readline/promises';
+import {setTimeout as sleep} from 'node:timers/promises';
+
+const ROOT=fileURLToPath(new URL('../',import.meta.url));
+const ACCOUNT='acct_1UgcxcJJqY1gvwew', CF_ACCOUNT='671951196d158c64338d275cbf853653';
+const API_VERSION='2026-11-18.endive', WRANGLER='wrangler@4.170.0';
+const EVENT_TYPES=['checkout.session.completed','checkout.session.async_payment_succeeded','customer.subscription.created',
+ 'customer.subscription.updated','customer.subscription.deleted','customer.subscription.paused','customer.subscription.resumed',
+ 'invoice.paid','invoice.payment_failed','charge.dispute.created','charge.refunded','radar.early_fraud_warning.created'];
+const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const PERSONAL_DBS=new Set(['c8e0f027-6af8-420a-891d-5a6bd80b1fbd','4ba4483b-fd98-4b1b-84d6-269021c1d895']);
+const keyPattern=/^rk_test_[A-Za-z0-9]{10,}$/;
+const hex=n=>randomBytes(n).toString('hex');
+const check=(p,msg)=>{if(!p)throw new Error(msg);};
+const id=x=>typeof x==='string'?x:x?.id;
+const prefix=(value,marker)=>typeof value==='string'&&value.startsWith(marker)&&/^[A-Za-z0-9_]+$/.test(value);
+const note=s=>process.stdout.write(s+'\n');
+function stopStatus(e){
+ const count=Number(e?.statusCode);
+ // Do not emit arbitrary upstream messages, which can contain a key or a session URL.
+ return Number.isInteger(count)?' (provider HTTP '+count+')':'';
+}
+
+export function fixtureNames(run) {
+ check(typeof run==='string'&&/^[a-f0-9]{24}$/.test(run),'Invalid run ID.');
+ const worker='physiosidekick-billing-qa-'+run.slice(0,12);
+ return {worker,db:worker+'-db',origin:'https://'+worker+'.theconfidentphysio.workers.dev'};
+}
+export function validatedPrice(list,amount,interval){
+ const matches=list.filter(p=>p.active===true&&p.livemode===false&&p.currency==='gbp'&&p.unit_amount===amount&&
+  p.recurring?.interval===interval&&p.recurring?.interval_count===1&&p.tax_behavior==='inclusive'&&prefix(p.id,'price_'));
+ check(matches.length===1,'Need exactly one matching active test '+interval+' price.');
+ return matches[0].id;
+}
+export function correctSandbox(account,balance){return account?.id===ACCOUNT&&balance?.livemode===false;}
+export function stripeBrowserUrl(value,kind){
+ let u; try{u=new URL(value);}catch{return null;}
+ if(u.protocol!=='https:'||u.port||u.username||u.password)return null;
+ if(kind==='checkout')return u.hostname==='checkout.stripe.com'&&/^\/c\/pay\/cs_test_[A-Za-z0-9]+$/.test(u.pathname)?u.href:null;
+ return u.hostname==='billing.stripe.com'&&/^\/p\/session\/(?:test_|bps_test_)[A-Za-z0-9_]+$/.test(u.pathname)?u.href:null;
+}
+export function createWorkerConfig(run, dbId, deadline, monthly, annual, portal){
+ const n=fixtureNames(run);
+ check(UUID.test(dbId)&&!PERSONAL_DBS.has(dbId),'Invalid disposable database ID.');
+ check(Number.isSafeInteger(deadline)&&deadline>0,'Invalid deadline.');
+ check(prefix(monthly,'price_')&&prefix(annual,'price_')&&prefix(portal,'bpc_'),'Invalid Stripe sandbox catalog.');
+ return {name:n.worker,account_id:CF_ACCOUNT,main:resolve(ROOT,'qa/stripe-hosted-entry.js'),
+  compatibility_date:'2026-11-30',compatibility_flags:['nodejs_compat'],workers_dev:true,preview_urls:false,
+  observability:{enabled:false},d1_databases:[{binding:'DB',database_name:n.db,database_id:dbId}],
+  vars:{QA_MODE:'stripe-hosted-fixture-v1',QA_ORIGIN:n.origin,QA_RUN_ID:run,QA_DEADLINE_MS:String(deadline),
+   ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'unused-fixture-admin',STRIPE_MODE:'test',STRIPE_ACCOUNT_ID:ACCOUNT,
+   STRIPE_PLUS_MONTHLY_PRICE:monthly,STRIPE_PLUS_ANNUAL_PRICE:annual,STRIPE_PORTAL_CONFIGURATION:portal,
+   PLUS_BILLING_ENABLED:'true',PLUS_MERCHANT_READY:'true'}};
+}
+async function hiddenKey(){
+ const existing=process.env.PSK_HOSTED_STRIPE_KEY?.trim();
+ if(existing){delete process.env.PSK_HOSTED_STRIPE_KEY;return existing;}
+ check(process.stdin.isTTY,'Run this directly in Terminal to enter a sandbox key securely.');
+ const r=createInterface({input:process.stdin,output:process.stdout,terminal:false});
+ check(spawnSync('stty',['-echo'],{stdio:'inherit'}).status===0,'Secure Terminal input unavailable.');
+ try{return (await r.question('Restricted Stripe sandbox key (hidden): ')).trim();}
+ finally{spawnSync('stty',['echo'],{stdio:'inherit'});r.close();note('');}
+}
+async function question(message, interrupted){
+ const r=createInterface({input:process.stdin,output:process.stdout,terminal:false});
+ try{return (await r.question(message,{signal:AbortSignal.any([interrupted,AbortSignal.timeout(20*60*1000)])})).trim();}
+ finally{r.close();}
+}
+function wrangler(config,args,phase){
+ const e={...process.env,CLOUDFLARE_ACCOUNT_ID:CF_ACCOUNT,CI:'true',WRANGLER_SEND_METRICS:'false',WRANGLER_LOG:'error'};
+ delete e.PSK_HOSTED_STRIPE_KEY;delete e.STRIPE_SECRET_KEY;delete e.STRIPE_API_KEY;
+ const r=spawnSync('npm',['exec','--yes','--package',WRANGLER,'--','wrangler',...args,'--config',config],
+  {cwd:ROOT,env:e,encoding:'utf8',maxBuffer:1024*1024,timeout:120000});
+ check(r.status===0,'Cloudflare step failed: '+phase+'. Check Wrangler sign-in and permissions.');
+ return r.stdout;
+}
+function stripeCliGet(resource,params=[]){
+ const env={...process.env}; delete env.STRIPE_API_KEY; delete env.STRIPE_SECRET_KEY; delete env.PSK_HOSTED_STRIPE_KEY;
+ const r=spawnSync('stripe',['get',resource,'--project-name','physiosidekick-qa',...params],
+  {env,encoding:'utf8',maxBuffer:1024*1024,timeout:20000});
+ check(r.status===0,'Stripe CLI sandbox profile unavailable. Sign in to the existing sandbox profile and retry.');
+ try{return JSON.parse(r.stdout);}catch{throw Error('The Stripe CLI response was not recognised.');}
+}
+function d1List(config){
+ const a=JSON.parse(wrangler(config,['d1','list','--json'],'list databases'));
+ check(Array.isArray(a),'Cloudflare database listing was not recognised.');
+ return a;
+}
+async function main(){
+ const mode=process.argv[2]??'--help';
+ if(mode==='--help'){note('Use --preflight (read only), --dry-run (local build only) or --run (disposable hosted sandbox).');return;}
+ check(['--preflight','--dry-run','--run'].includes(mode)&&process.argv.length===3,'Unknown option.');
+ const run=hex(12), name=fixtureNames(run);
+ let phase='initial safety checks', stripe, endpoint, portal, sessionId, dbId, deploymentStarted=false, completed=false;
+ let dbCreationTried=false;
+ const dir=await mkdtemp(join(tmpdir(),'sidekick-hosted-billing-'));
+ const conf=join(dir,'wrangler.json'), secretFile=join(dir,'secrets.json'), schema=join(dir,'schema.sql');
+ const localWrite=(path,data)=>writeFile(path,data,{mode:0o600});
+ const cleanPoint={name:name.worker,account_id:CF_ACCOUNT,main:resolve(ROOT,'qa/stripe-hosted-entry.js'),
+  compatibility_date:'2026-11-30',compatibility_flags:['nodejs_compat'],workers_dev:true,preview_urls:false};
+ const cleanupErrors=[];
+ const interruption=new AbortController();
+ const interrupt=()=>interruption.abort();
+ process.on('SIGINT',interrupt);
+ process.on('SIGTERM',interrupt);
+ const notInterrupted=()=>check(!interruption.signal.aborted,'Stopped; cleaning up isolated resources.');
+ const cleanup=async(label,fn)=>{try{await fn();}catch{cleanupErrors.push(label);}};
+ try {
+  await localWrite(conf,JSON.stringify(cleanPoint));
+  if(mode==='--dry-run'){
+   const config=createWorkerConfig(run,'11111111-1111-4111-8111-111111111111',Date.now()+3600000,'price_dummyMonthly','price_dummyAnnual','bpc_dummy');
+   await localWrite(conf,JSON.stringify(config));
+   wrangler(conf,['deploy','--dry-run','--outdir',join(dir,'out')],'local bundle only');
+   note('HOSTED QA BUILD VERIFIED: local dry run only; no Stripe or Cloudflare resources changed.');
+   return;
+  }
+  if(mode==='--preflight'){
+   phase='Stripe CLI account check';
+   const account=stripeCliGet('/v1/account');
+   check(account?.id===ACCOUNT,'This CLI profile is not the expected PhysioSidekick sandbox.');
+   check(correctSandbox(account,stripeCliGet('/v1/balance')),'Stripe CLI did not confirm test mode.');
+   const rows=stripeCliGet('/v1/prices',['-d','active=true','-d','limit=100']);
+   check(!rows.has_more,'Too many prices to safely auto-select.');
+   validatedPrice(rows.data,799,'month');validatedPrice(rows.data,7900,'year');
+   phase='Cloudflare account check';
+   check(!d1List(conf).some(d=>d.name===name.db),'Disposable D1 name collision.');
+   note('HOSTED STRIPE PREFLIGHT PASSED: correct sandbox, catalog and Cloudflare access. No resources changed.');
+   return;
+  }
+  const key=await hiddenKey();notInterrupted();
+  check(keyPattern.test(key),'Refusing anything except a restricted Stripe test key.');
+  stripe=new Stripe(key,{apiVersion:API_VERSION,maxNetworkRetries:1,timeout:10000});
+  phase='Stripe account check';
+  const account=await stripe.accounts.retrieve();
+  check(account.id===ACCOUNT,'This key is not for the existing PhysioSidekick sandbox.');
+  check(correctSandbox(account,await stripe.balance.retrieve()),'Stripe did not verify sandbox mode.');
+  phase='Stripe catalog check';
+  const results=await stripe.prices.list({active:true,limit:100});
+  check(!results.has_more,'Too many prices to safely auto-select the sandbox catalog.');
+  const monthly=validatedPrice(results.data,799,'month'),annual=validatedPrice(results.data,7900,'year');
+  note('PASS: exact Stripe sandbox; £7.99 monthly and £79 annual catalog.');
+  phase='Cloudflare account check';
+  const initialDb=d1List(conf);
+  check(!initialDb.some(d=>d.name===name.db),'Disposable D1 name collision.');
+  note('PASS: pinned Cloudflare account reachable; disposable DB name unused.');
+  check(process.stdin.isTTY&&process.platform==='darwin','Use a Mac Terminal for the two sandbox browser steps.');
+  const marker=hex(32),controller=hex(32);
+  const appApi=async(path,method='GET',body,authenticated=true)=>{
+   const headers={Origin:name.origin};
+   if(authenticated)headers.Authorization='Bearer '+controller;
+   const options={method,headers,signal:AbortSignal.timeout(15000),redirect:'error'};
+   if(body!==undefined){headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
+   const r=await fetch(name.origin+path,options);
+   let data;try{data=await r.json();}catch{data=null;}
+   return {status:r.status,data};
+  };
+  const absent=await fetch(name.origin+'/',{signal:AbortSignal.timeout(10000),redirect:'error'});
+  check(absent.status===404,'Disposable Worker URL is not unused; stopping.');
+  notInterrupted();phase='temporary sandbox portal setup';
+  portal=await stripe.billingPortal.configurations.create({features:{invoice_history:{enabled:true},
+    payment_method_update:{enabled:true}},metadata:{sidekick_qa_run:run}}, {idempotencyKey:'sidekick-hosted-portal-'+run});
+  check(portal.livemode===false&&prefix(portal.id,'bpc_'),'Could not confirm test portal configuration.');
+  notInterrupted();phase='temporary sandbox webhook setup';
+  endpoint=await stripe.webhookEndpoints.create({url:name.origin+'/api/billing/webhook',enabled_events:EVENT_TYPES,
+    api_version:API_VERSION,description:'Disposable PhysioSidekick hosted billing QA',metadata:{sidekick_qa_run:run}},
+    {idempotencyKey:'sidekick-hosted-endpoint-'+run});
+  check(endpoint.livemode===false&&prefix(endpoint.id,'we_')&&endpoint.url===name.origin+'/api/billing/webhook'&&
+    /^whsec_[A-Za-z0-9]+$/.test(endpoint.secret??''),'Could not confirm isolated sandbox webhook.');
+  notInterrupted();phase='disposable Cloudflare database creation';
+  dbCreationTried=true;
+  wrangler(conf,['d1','create',name.db],'create disposable database');
+  const a=d1List(conf).filter(d=>d.name===name.db);
+  check(a.length===1&&UUID.test(a[0].uuid??'')&&!PERSONAL_DBS.has(a[0].uuid),'Could not identify the new disposable DB.');
+  dbId=a[0].uuid;
+  await localWrite(conf,JSON.stringify(createWorkerConfig(run,dbId,Date.now()+3*3600000,monthly,annual,portal.id)));
+  const sql=(await readFile(resolve(ROOT,'drizzle/0001_clean_lilith.sql'),'utf8'))+
+    "\nCREATE TABLE billing_qa_guard (run_id TEXT PRIMARY KEY, marker TEXT NOT NULL);\n"+
+    "INSERT INTO billing_qa_guard VALUES ('"+run+"','"+marker+"');\n";
+  await localWrite(schema,sql);
+  wrangler(conf,['d1','execute','DB','--remote','--file',schema,'--yes'],'seed isolated billing tables');
+  await rm(schema);
+  notInterrupted();phase='disposable Worker deployment';
+  await localWrite(secretFile,JSON.stringify({STRIPE_SECRET_KEY:key,STRIPE_WEBHOOK_SECRET:endpoint.secret,
+    QA_CONTROLLER_TOKEN:controller,QA_DB_MARKER:marker}));
+  deploymentStarted=true;
+  try{wrangler(conf,['deploy','--secrets-file',secretFile],'deploy isolated test Worker');}
+  finally{await rm(secretFile,{force:true});}
+  notInterrupted();phase='hosted guard and checkout';
+  let before;for(let i=0;i<8;i++){try{before=await appApi('/api/membership');if(before.status===200)break;}catch{}await sleep(3000);}
+  check(before?.status===200&&before.data?.kind==='free','Hosted fixture is not ready and Free.');
+  check((await appApi('/api/billing/checkout','POST',{interval:'annual'},false)).status===404,'Unauthenticated Checkout did not refuse.');
+  check((await appApi('/api/billing/webhook','POST',{},false)).status===404,'Unsigned webhook did not refuse.');
+  const q=await appApi('/api/billing/checkout','POST',{interval:'annual'});
+  const next=stripeBrowserUrl(q.data?.url,'checkout');
+  check(q.status===200&&next,'App did not return a real Stripe test Checkout URL.');
+  sessionId=new URL(next).pathname.split('/').pop();
+  const session=await stripe.checkout.sessions.retrieve(sessionId);
+  const lines=await stripe.checkout.sessions.listLineItems(sessionId,{limit:5});
+  check(session.livemode===false&&session.mode==='subscription'&&session.status==='open'&&
+    session.currency==='gbp'&&session.amount_total===7900&&session.success_url===name.origin+'/#plans'&&
+    session.cancel_url===name.origin+'/#plans'&&lines.data.length===1&&lines.data[0].price?.id===annual&&
+    lines.data[0].quantity===1,'Stripe session did not match the £79 annual sandbox fixture.');
+  check(stripeBrowserUrl((await appApi('/api/billing/checkout','POST',{interval:'annual'})).data?.url,'checkout')===next,
+    'The same annual Checkout was not reused.');
+  check((await appApi('/api/membership')).data?.kind==='free','The app granted access before payment.');
+  note('PASS: hosted app created and reused the £79 annual sandbox Checkout.');
+  phase='browser test checkout';
+  note('In the browser, check it says TEST/SANDBOX, then use only the test card 4242 4242 4242 4242, future expiry, any 3-digit CVC, and fictional details.');
+  check(spawnSync('open',[next],{stdio:'ignore'}).status===0,'Could not open test Checkout.');
+  check(await question('After the browser returns to PhysioSidekick sandbox return, type returned: ',interruption.signal)==='returned','Checkout return not confirmed.');
+  let paid;
+  phase='real hosted webhook';
+  for(let i=0;i<24;i++){notInterrupted();paid=await appApi('/api/membership');if(paid.data?.kind==='paid')break;await sleep(2500);}
+  const finished=await stripe.checkout.sessions.retrieve(sessionId);
+  check(finished.livemode===false&&finished.status==='complete'&&finished.payment_status==='paid'&&paid?.data?.kind==='paid',
+    'A paid test Checkout and signed hosted webhook entitlement were not both confirmed.');
+  note('PASS: paid sandbox Checkout returned to the hosted page and real hosted webhooks granted Paid.');
+  phase='customer portal test';
+  const portalResult=await appApi('/api/billing/portal','POST',{});
+  const portalUrl=stripeBrowserUrl(portalResult.data?.url,'portal');
+  check(portalResult.status===200&&portalUrl,'The app did not return a recognised test Customer Portal.');
+  check(spawnSync('open',[portalUrl],{stdio:'ignore'}).status===0,'Could not open the test Customer Portal.');
+  check(await question('Check the test portal opens, then use its return button. Back on the sandbox page, type returned: ',interruption.signal)==='returned','Customer Portal return not confirmed.');
+  note('PASS: test Customer Portal opened and returned to the hosted fixture.');
+  completed=true;
+ }catch(e){process.exitCode=1;note('STOP: '+phase+': '+(e instanceof Error&&!e.type?e.message:'provider request failed'+stopStatus(e)));}
+ finally{
+  if(endpoint?.livemode===false&&endpoint?.metadata?.sidekick_qa_run===run&&prefix(endpoint.id,'we_')){
+   await cleanup('exact sandbox webhook',async()=>check((await stripe.webhookEndpoints.del(endpoint.id)).deleted===true,'Webhook cleanup not confirmed.'));
+  }
+  if(prefix(sessionId,'cs_test_')){
+   await cleanup('exact sandbox checkout/subscription/customer',async()=>{
+    let s=await stripe.checkout.sessions.retrieve(sessionId);
+    check(s.livemode===false&&s.id===sessionId&&s.success_url===name.origin+'/#plans','Checkout no longer matches this run.');
+    if(s.status==='open')s=await stripe.checkout.sessions.expire(sessionId);
+    if(prefix(id(s.subscription),'sub_')){
+      const sub=await stripe.subscriptions.retrieve(id(s.subscription));
+      check(sub.livemode===false&&id(sub.customer)===id(s.customer),'Subscription is not the sandbox checkout customer.');
+      if(sub.status!=='canceled')check((await stripe.subscriptions.cancel(sub.id)).status==='canceled','Subscription cleanup not confirmed.');
+    }
+    if(prefix(id(s.customer),'cus_'))check((await stripe.customers.del(id(s.customer))).deleted===true,'Customer cleanup not confirmed.');
+   });
+  }
+  if(portal?.livemode===false&&portal?.metadata?.sidekick_qa_run===run&&prefix(portal.id,'bpc_')){
+   await cleanup('temporary sandbox portal configuration',async()=>check((await stripe.billingPortal.configurations.update(portal.id,{active:false})).active===false,'Portal cleanup not confirmed.'));
+  }
+  if(deploymentStarted)await cleanup('exact Cloudflare fixture Worker',async()=>{
+    if(!/^physiosidekick-billing-qa-[a-f0-9]{12}$/.test(name.worker))throw Error('Invalid cleanup name.');
+    wrangler(conf,['delete','--name',name.worker,'--force'],'remove disposable Worker');
+    const gone=await fetch(name.origin+'/',{signal:AbortSignal.timeout(10000),redirect:'error'});
+    check(gone.status===404,'Worker cleanup not confirmed.');
+  });
+  if(dbId)await cleanup('exact Cloudflare fixture database',async()=>{
+    const current=d1List(conf).filter(d=>d.name===name.db);
+    check(current.length===1&&current[0].uuid===dbId&&!PERSONAL_DBS.has(dbId),'Database changed before cleanup.');
+    wrangler(conf,['d1','delete',name.db,'--skip-confirmation'],'remove disposable database');
+    check(!d1List(conf).some(d=>d.name===name.db||d.uuid===dbId),'Database cleanup not confirmed.');
+  });
+  else if(dbCreationTried)cleanupErrors.push('verify whether the disposable database was created');
+  await rm(dir,{recursive:true,force:true});
+  process.off('SIGINT',interrupt);process.off('SIGTERM',interrupt);
+  if(cleanupErrors.length){process.exitCode=1;note('CLEANUP NEEDS REVIEW (‘'+name.worker+'’): '+cleanupErrors.join('; ')+'. Do not share any credentials.');}
+  else if(completed)note('HOSTED STRIPE SANDBOX PASSED: annual Checkout, signed webhook, portal and cleanup. No real payments.');
+ }
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)
+ main().catch(()=>{process.exitCode=1;note('STOP: unable to start isolated hosted Stripe QA.');});
