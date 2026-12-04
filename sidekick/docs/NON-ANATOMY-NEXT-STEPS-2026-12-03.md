@@ -1,3 +1,17 @@
+## Latest: R2 hosted owner transition accepted within sampled Free CPU
+
+R2 source b1b4d26 deployed only to existing disposable QA as version ad45f4e0
+at 15:34 UTC on 4 December. All 20 stages and client semantics passed; all 20
+CPU samples were 1–5 ms. See owner-transition-hosted-r2-2026-12-04.json.
+Independent D1 readback confirms R1/R2 reports saved, execution capabilities
+cleared, and zero fixture keys, unrevoked sessions or tracked challenges.
+Unrelated QA state and fixture legacy credentials/recovery/workspace preserved.
+Real-time logs paused; no cron. This bounded result is not a capacity guarantee.
+Main remains guard-only and default source promotion blocked. Exact migration
+journal/preflight and safe optional owner rollout remain unfinished. The active
+QA Worker now serves the R2 controlled owner harness, superseding the earlier
+closed recipient build; do not send the old recipient checklist.
+
 # PhysioSidekick remaining non-anatomy work — 3 December 2026
 
 Working baseline: e1f6b5c087785ad51f58cacf21d12995f59c6036 on fix/email-recovery-20261202-163755. Read DOT-QA-HANDOVER-2026-12-03.md for authoritative completed QA. This is a work order, not a release approval or a promise that all external evidence can be obtained today.

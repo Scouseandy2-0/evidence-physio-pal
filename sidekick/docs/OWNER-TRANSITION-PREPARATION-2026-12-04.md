@@ -1,3 +1,17 @@
+## Latest: R2 hosted owner transition accepted within sampled Free CPU
+
+R2 source b1b4d26 deployed only to existing disposable QA as version ad45f4e0
+at 15:34 UTC on 4 December. All 20 stages and client semantics passed; all 20
+CPU samples were 1–5 ms. See owner-transition-hosted-r2-2026-12-04.json.
+Independent D1 readback confirms R1/R2 reports saved, execution capabilities
+cleared, and zero fixture keys, unrevoked sessions or tracked challenges.
+Unrelated QA state and fixture legacy credentials/recovery/workspace preserved.
+Real-time logs paused; no cron. This bounded result is not a capacity guarantee.
+Main remains guard-only and default source promotion blocked. Exact migration
+journal/preflight and safe optional owner rollout remain unfinished. The active
+QA Worker now serves the R2 controlled owner harness, superseding the earlier
+closed recipient build; do not send the old recipient checklist.
+
 ## Latest: revised owner wrapper r2 awaiting hosted measurement
 
 R1 passed 20/20 hosted stages with all 20 CPU samples visible (1–10 ms). The
