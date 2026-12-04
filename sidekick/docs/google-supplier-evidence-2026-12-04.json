@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-04",
+  "baseCommit": "3a64c8f9677c193f82ba7c8c1416d6f652fa3705",
+  "scope": "Read-only Google mail metadata and official public supplier documentation after user requested an alternative to the cloud browser handover.",
+  "cloudBrowserHandoverCancelled": true,
+  "connectedBrowserAvailable": false,
+  "connectedBrowserBlocker": "Requires the originating browser context with the connected extension; current chat did not supply it.",
+  "gmailAvailable": true,
+  "supportAccount": "theconfidentphysio@gmail.com",
+  "historicalMfaEvidence": {
+    "notificationSubject": "2-Step Verification turned on",
+    "notificationDate": "2026-11-14T22:18:41Z",
+    "senderDomain": "accounts.google.com",
+    "spfPassed": true,
+    "dkimPassed": true,
+    "dmarcPassed": true,
+    "headersReviewedOnly": true,
+    "currentMfaStateConfirmed": false,
+    "specificSecondFactorMethodConfirmed": false,
+    "independentAssistedDeliveryChannelEstablished": false
+  },
+  "resendMetadataSearch": {
+    "searchedAllDates": true,
+    "matchingMessages": 2,
+    "metadataOnly": true,
+    "recoveryOrEmailChangeBodiesRead": false,
+    "evidenceLimit": "Historical app recovery mail and an email-change confirmation request do not prove the current Resend login identity, successful email change, plan, custom verified domain or executed account-document copy. Neither message was used for sign-in or contact verification."
+  },
+  "publicEvidence": {
+    "resendDpaSource": "https://resend.com/security/gdpr",
+    "resendSignedAccountCopyRequiresLogin": true,
+    "googleSecuritySource": "https://support.google.com/accounts/answer/185839?hl=en-GB"
+  },
+  "resendApiAlternative": {
+    "userOfferedExistingKeys": true,
+    "keyReceivedOrRead": false,
+    "officialDomainsReadRoute": "GET https://api.resend.com/domains",
+    "officialUsageReadRoute": "GET https://api.resend.com/usage",
+    "sendingAccessIsInsufficientForGeneralResourceReads": true,
+    "officialMcpSupportsOAuthOrBearerKey": true,
+    "officialPluginPage": "https://chatgpt.com/plugins/plugin_asdk_app_6a3c407853888191beddc2151c2b6f8b?open_in_codex=",
+    "pluginDiscoveredInCurrentToolCatalogue": false,
+    "apiConnectionEstablished": false,
+    "secureKeyEntryAvailableInCurrentTools": false,
+    "sources": [
+      "https://resend.com/docs/api-reference/domains/list-domains",
+      "https://resend.com/docs/api-reference/usage/retrieve-usage",
+      "https://resend.com/docs/api-reference/api-keys/create-api-key",
+      "https://resend.com/docs/mcp-server"
+    ],
+    "limit": "A usable credential must be supplied through an authenticated connector or managed secret channel, never ordinary chat, screenshots, logs or GitHub. Existing encrypted Worker bindings were not revealed. Do not create or broaden a key merely to bypass the missing connection. API support does not prove account identity, signed-document retrieval, current MFA or independent recipient verification."
+  },
+  "unverified": [
+    "Current support-account MFA state and configured methods",
+    "Support-account business subscription or applicable account-specific processor contract",
+    "Support-mailbox retention and security configuration",
+    "Current Resend login identity, plan and verified custom sending domain",
+    "Executed Resend account DPA copy",
+    "Prior verified independent email/second-channel mapping and sender for the fictional account"
+  ],
+  "privateMessageIdsBodiesAndAuthenticationLinksPersisted": false,
+  "codesReadOrIssued": false,
+  "newMessagesSent": false,
+  "accountSettingsChanged": false,
+  "mainWorkerOrDatabaseChanged": false,
+  "paidChange": false,
+  "defaultSourcePromotionAllowed": false,
+  "next": "Use an authenticated supported account surface when available. Do not substitute public search or historical notification evidence for current private configuration, and do not repeat the unusable cloud-browser handover. Existing owner setup and accepted alert delivery stay complete."
+}

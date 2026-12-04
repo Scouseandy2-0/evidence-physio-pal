@@ -53,8 +53,12 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
    No connected supplier tool exists. The account Documents link requires auth;
    no contract, provider account, paid plan or service was created or accepted.
    A limited Gmail supplier-agreement/domain-verification search returned no
-   matches. That is not proof that agreements do not exist. Profile/email ownership
-   does not establish a business subscription, MFA, retention or processor terms.
+   matches. That is not proof that agreements do not exist. A later all-dates,
+   metadata-only Google check found an authenticated 14 November notification
+   that 2-Step Verification was enabled. This supports historical MFA enablement,
+   not current settings or a specific second factor. It found no account DPA copy.
+   See google-supplier-evidence-2026-12-04.json. Profile/email ownership alone
+   does not establish a business subscription, retention or processor terms.
 
 ## Concrete outstanding external requirements
 
@@ -114,8 +118,14 @@ No repeat owner enrollment or personal device checklist is due. Batch the
 remaining requests: a private established pair of independent verified delivery
 channels/senders, and authenticated read-only supplier-account evidence.
 The alert destination/test is already authorised and delivered; do not ask again.
-Resend's login page and Google Account security page are signed out in the cloud
-browser. The user must select/sign in to their existing accounts privately; no
-new accounts, contracts, upgrades or security-setting changes are authorised here.
+The owner reported that the cloud browser handover does not work and requested
+Google/web access instead; that handover is cancelled. The Gmail connector works,
+but connected Chrome requires an originating extension-enabled browser context
+which the present chat does not supply. Public web access confirms that Resend's
+signed account document requires login; it cannot disclose current private
+account settings. Use an authenticated supported surface when it becomes
+available, rather than repeating the failed cloud handover or claiming historical
+mail proves present configuration. No new account, contract, upgrade or
+security-setting change occurred.
 Never request passwords/API keys/setup codes in chat. Do not call invited-user
 delivery or supplier verification complete without actual acceptance evidence.
