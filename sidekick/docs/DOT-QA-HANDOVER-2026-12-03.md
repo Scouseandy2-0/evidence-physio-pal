@@ -1,3 +1,7 @@
+## Latest: hosted assisted passkey setup passed
+
+[Hosted receipt](passkey-assistance-hosted-2026-12-04.json): 17/17 twice on disposable Cloudflare Free; measured CPU 3–7 ms across 16/17 stages, including 4 ms successful redemption. The existing preview remains unchanged. Real delivery/identity verification and the separate main release decision are still pending. Earlier instructions below to run this hosted QA are historical.
+
 ## Latest: assisted setup implemented and verified locally
 
 See [PASSKEY-ASSISTANCE-2026-12-03.md](PASSKEY-ASSISTANCE-2026-12-03.md). The signed-out owner/member path uses two independent operator-provided codes and grants enrollment only. Local bundled workerd/D1 passed. Main release remains blocked pending disposable hosted Free-plan verification and approval of the real identity/issuance procedure. No actual account, preview, or Cloudflare setting changed.

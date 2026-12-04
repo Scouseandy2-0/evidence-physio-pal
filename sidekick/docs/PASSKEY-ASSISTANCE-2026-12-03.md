@@ -1,5 +1,13 @@
 # Assisted passkey setup for existing accounts — 3 December 2026
 
+## Hosted check completed — 4 December 2026
+
+[Hosted receipt](passkey-assistance-hosted-2026-12-04.json): **17/17 HTTP stages passed twice** on the existing Cloudflare Free QA Worker. The second run used the same exact deployed build and a fresh fictional fixture with live tracing. **16/17** stage CPU samples were visible, all **3–7 ms**. The successful two-code redemption used **4 ms**; the unsampled stage is marked unknown. [Cloudflare lists a 10 ms Free HTTP CPU limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
+
+Both runs preserved other QA accounts, sessions and workspaces. D1 readback confirmed both fictional grants and passkeys were cleared, all fixture sessions revoked, and one-use operator/browser access removed. The live stream was paused; no recurring cron or new resources were created. The main preview still reports the guard release and refuses anonymous access.
+
+This closes the bounded hosted verification of the assisted setup flow, not production approval or validation of real two-channel delivery. A safe real operator procedure and a separately reviewed release remain required. The previous iPhone pilot was not repeated.
+
 **Implemented and verified locally in QA mode, not enabled on the main preview.** The prior candidate required an active legacy session and an existing offline emergency code. The opt-in assisted path supports an existing signed-out member or owner even if they never had a code. It does not require the rejected password KDF, open registration, or use an email-only login. The previous session-plus-code flow is unchanged.
 
 ## What is implemented

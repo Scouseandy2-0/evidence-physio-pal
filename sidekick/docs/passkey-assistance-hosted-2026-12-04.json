@@ -1,0 +1,143 @@
+{
+  "testedAt": "2026-12-04",
+  "revision": "passkey-assisted-http-r1",
+  "sourceCommit": "676d18972000ee4501a00de91437b214f8d90c5b",
+  "workerVersion": "1e3a1320-b82a-483d-9756-9f04a1c39b5b",
+  "artifactSha256": "ed1fe38a8f9d0853f58aa0c46b6f25020ef3edb269d22d9a7989b2373cdacdc4",
+  "functionalRun": {
+    "passed": true,
+    "passedStages": 17,
+    "firstStageUtc": "2026-12-03T23:59:38.032Z",
+    "lastStageUtc": "2026-12-03T23:59:53.220Z"
+  },
+  "measuredRepeat": {
+    "passed": true,
+    "passedStages": 17,
+    "firstStageUtc": "2026-12-04T00:00:55.780Z",
+    "lastStageUtc": "2026-12-04T00:01:10.665Z",
+    "visibleCpuSamples": 16,
+    "minMs": 3,
+    "maxMs": 7,
+    "assistedRedemptionCpuMs": 4,
+    "publishedFreeCpuLimitMs": 10,
+    "stages": [
+      {
+        "stage": "signed-out-account",
+        "status": 200,
+        "cpuMs": 3,
+        "outcome": "ok"
+      },
+      {
+        "stage": "assist-one-code",
+        "status": 403,
+        "cpuMs": 3,
+        "outcome": "ok"
+      },
+      {
+        "stage": "assist-wrong-account",
+        "status": 403,
+        "cpuMs": 4,
+        "outcome": "ok"
+      },
+      {
+        "stage": "assist-redeem",
+        "status": 200,
+        "cpuMs": 4,
+        "outcome": "ok"
+      },
+      {
+        "stage": "restricted-account",
+        "status": 200,
+        "cpuMs": 3,
+        "outcome": "ok"
+      },
+      {
+        "stage": "assist-replay",
+        "status": 403,
+        "cpuMs": 4,
+        "outcome": "ok"
+      },
+      {
+        "stage": "register-options",
+        "status": 200,
+        "cpuMs": 6,
+        "outcome": "ok"
+      },
+      {
+        "stage": "register-finish",
+        "status": 201,
+        "cpuMs": 6,
+        "outcome": "ok"
+      },
+      {
+        "stage": "login-options",
+        "status": 200,
+        "cpuMs": 4,
+        "outcome": "ok"
+      },
+      {
+        "stage": "login-finish",
+        "status": 200,
+        "cpuMs": 7,
+        "outcome": "ok"
+      },
+      {
+        "stage": "verified-account",
+        "status": 200,
+        "cpuMs": 3,
+        "outcome": "ok"
+      },
+      {
+        "stage": "recovery-code",
+        "status": 200,
+        "cpuMs": 4,
+        "outcome": "ok"
+      },
+      {
+        "stage": "activate",
+        "status": 200,
+        "cpuMs": 5,
+        "outcome": "ok"
+      },
+      {
+        "stage": "activation-invalidates",
+        "status": 200,
+        "cpuMs": null,
+        "outcome": null
+      },
+      {
+        "stage": "resume-login-options",
+        "status": 200,
+        "cpuMs": 7,
+        "outcome": "ok"
+      },
+      {
+        "stage": "resume-login-finish",
+        "status": 200,
+        "cpuMs": 6,
+        "outcome": "ok"
+      },
+      {
+        "stage": "final-account",
+        "status": 200,
+        "cpuMs": 3,
+        "outcome": "ok"
+      }
+    ]
+  },
+  "existingQaAccountsSessionsAndWorkspacesUnchanged": true,
+  "fixtureLegacyFieldsUnchanged": true,
+  "cleanupBothRuns": {
+    "operatorAndBrowserFieldsCleared": true,
+    "remainingGrants": 0,
+    "remainingPasskeys": 0,
+    "unrevokedFixtureSessions": 0
+  },
+  "liveLogsPaused": true,
+  "cronAdded": false,
+  "newQaResource": false,
+  "mainPreviewReleaseReadback": "2026-12-03-account-quota-guards",
+  "realAccountCodeDeliveryTested": false,
+  "realDeviceEnrollmentRepeated": false,
+  "scope": "Two bounded hosted runs, same disposable Worker and existing D1. Synthetic member fixtures and software verifier. Missing CPU not inferred. Existing iPhone pilot receipt remains separate."
+}
