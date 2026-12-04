@@ -1,0 +1,9 @@
+# Live recovery sender runtime verification | 4 December 2026
+
+**Passed: runtime credential transport to final inbox. Sender cutover not performed.**
+
+Andrew specifically approved briefly activating the pinned diagnostic for one fixed non-secret email to the existing support alias, then restoring the original live release. Temporary version `c4ab943b` matched the reviewed artifact `1d730143d74865074fc94c2bf027dccd0c7e98cd8a8030af2f10a4be10f409fd`. It used the exact existing live Worker credential via its binding, without reading or changing the secret, and did not change the app's normal fetch code.
+
+At 22:41:29 UTC the active diagnostic returned `accepted`, HTTP 200 and `configuredSender:false`. This means the existing app binding was able to send from `notifications@mail.physiosidekick.com` explicitly without changing the configured recovery sender. Resend recorded one matching accepted provider call and marked one message delivered. The matching message, subject “PhysioSidekick runtime sender check,” was present in the owner’s Gmail Inbox at 22:41:29 UTC via `support@physiosidekick.com`. Its fixed body contained no recovery code or account record. This supersedes the transport blocker in the historical `runtime-sender-attempt-2026-12-04.md` and `runtime-sender-triage-2026-12-04.md`.
+
+Cleanup: Cloudflare verified original version `1f228fd3` restored to 100% of live traffic, and the Worker's trigger settings showed no cron triggers configured after rollback. Public root remained gated (401) and the manifest returned 200; both retained the expected release header. No credentials, sender settings, DNS, passkeys, accounts, or records were changed. Default source promotion, general-user recovery, live billing, and any unrelated release gates remain unchanged. This does not authorize a sender cutover or verify a real password reset with a recovery code.
