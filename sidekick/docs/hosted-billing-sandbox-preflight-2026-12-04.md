@@ -1,0 +1,8 @@
+# Hosted Stripe sandbox preflight | 4 December 2026
+
+Change: `a6288453530ad88427b7d5a7fd9fe7538f648eab`. This is a development-branch checkpoint, not a deployment.
+
+- The Stripe expiry minimum bug and unstable retry payload were fixed. A durable pending Checkout holds the chosen interval, expiry and provider idempotency parameters. A lost response retries the same provider payload and concurrent tabs cannot claim different attempts. The expiry includes a five-minute margin above the provider's minimum. If an unresolved request did not create a provider session and retry misses that margin, the current attempt fails closed until it expires rather than risking duplicate Checkout.
+- Targeted billing, sandbox verifier and hosted-fixture checks: 35/35 passed. The Worker bundle compiled and passed syntax checking. Full direct Node suite: 473/477. The four failing test cases (one passkey closure UI and three preview runner fixture cases) reproduced on the unmodified parent in a focused baseline run. These are separate from the changes here; do not treat the overall suite as green.
+- The available Stripe connector did not expose the previously verified separate sandbox. It exposed the live account, which was not used. The known sandbox access path is the named `physiosidekick-qa` profile on Andrew's Mac. No Mac environment was available in this session. No real hosted test, temporary hosted deployment, portal activation, payment, webhook object or Stripe write occurred.
+- Next: use securely authenticated sandbox access and the isolated procedure in HOSTED-BILLING-SANDBOX-QA.md. Do not re-run the completed monthly or localhost checks. No change to the protected live preview, live billing, or customer/patient records.
