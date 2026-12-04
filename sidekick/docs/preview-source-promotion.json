@@ -1,13 +1,14 @@
 {
   "sourceBuildAllowed": false,
-  "currentHostedRelease": "owner-optional-transition-r2",
+  "currentHostedRelease": "owner-optional-transition-r2-entry-fix",
   "reason": "Default engineering source still contains the scrypt candidate that failed Workers Free CPU acceptance. Separately pinned owner-only optional overlay is deployed; this does not approve a default source build or migration 0009.",
   "guardArtifact": "qa/deploy/preview-guard-candidate.mjs",
   "next": "Complete personal main-origin passkey enrollment and review server receipt. Default source promotion remains blocked; no automatic passkey-only activation.",
   "underlyingGuardRelease": "2026-12-03-account-quota-guards",
   "previousGuardOnlyVersion": "99fc31b1-db29-4755-a575-495c74aaf98c",
-  "currentHostedVersionPrefix": "43285992",
+  "currentHostedVersionPrefix": "99f0528e",
   "optionalOwnerArtifact": "qa/deploy/owner-transition-main.mjs",
-  "optionalOwnerArtifactSha256": "c565bd56b4db2ce93498fc4a77e916720d8d83ef8a3f3066c36859bb5e16e540",
-  "deploymentReceipt": "docs/owner-optional-live-2026-12-04.json"
+  "optionalOwnerArtifactSha256": "1b4a4aa3dc032ca1d28089fe2feb62b0f89530a25366eff53ed776e0bfe128a5",
+  "deploymentReceipt": "docs/owner-setup-entry-live-2026-12-04.json",
+  "previousOptionalOwnerVersionPrefix": "43285992"
 }

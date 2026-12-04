@@ -1,3 +1,17 @@
+## Current: corrected owner setup entry live — 4 December 2026
+
+Main version 99f0528e from d5a2daf fixes the supplied link losing its destination
+after login. Read OWNER-SETUP-ENTRY-FIX-2026-12-04.md and
+owner-setup-entry-live-2026-12-04.json. Use the stable /owner-setup entry, which
+survives both original sign-in forms without relaxing either safeNext restriction.
+Six package groups and eight local bundled navigation checks passed; GitHub CI
+passed. Live anonymous navigation preserves the stable next path at the preview
+gate. No owner credentials were entered, no migrations/data changes, no paid
+change, no repeated device/clinical/export/Stripe or full assistance checks.
+Owner's personal enrollment remains pending. Five-minute enrollment starts when
+the emergency proof succeeds, not when the link is opened. Keep activation off
+until the server receipt is reviewed after the owner says done.
+
 ## Live optional owner setup enabled — 4 December 2026, 16:22 UTC
 
 Specific publication approval received. Main Worker now runs pinned owner overlay

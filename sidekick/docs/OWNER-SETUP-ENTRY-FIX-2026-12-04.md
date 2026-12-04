@@ -24,4 +24,7 @@ Only navigation is changed. Existing RP, credentials, sessions, recovery policy,
 activation, migrations and billing rules remain as accepted before this fix.
 No full assistance/device/clinical/export/Stripe QA is repeated. Updated package
 hashes are in owner-transition-manifest.json; previous deployed compatible
-package remains available at immutable commit 5639356. Deployment pending.
+package remains available at immutable commit 5639356. Deployed as main version 99f0528e from d5a2daf. The live entry redirects to
+`/__preview/login?next=%2Fowner-setup`; the complete fictional two-sign-in
+journey passed in local workerd/D1. Main owner credentials remain private and
+real-device acceptance is pending. No migrations or QA redeployment were needed.
