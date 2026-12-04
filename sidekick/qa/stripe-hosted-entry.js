@@ -32,6 +32,21 @@ function correctScope(url,env,now) {
     env.QA_CONTROLLER_TOKEN!==env.QA_DB_MARKER;
 }
 
+const allowedTypes=new Set(['StripePermissionError','StripeAuthenticationError','StripeInvalidRequestError',
+ 'StripeIdempotencyError','StripeConnectionError','StripeAPIError','StripeRateLimitError','StripeCardError']);
+const allowedCodes=new Set(['parameter_unknown','parameter_missing','resource_missing','parameter_invalid_integer',
+ 'api_key_expired','account_invalid','idempotency_key_in_use','payment_method_unactivated','checkout_session_expired']);
+const allowedParams=new Set(['integration_identifier','expires_at','billing_mode','subscription_data',
+ 'subscription_data[billing_mode]','subscription_data[billing_mode][type]','line_items','customer','configuration','price']);
+export function safeStripeDiagnostic(phase,error){
+ const allowedPhases=new Set(['membership_storage','account','price','customer','subscription_lookup','checkout','portal']);
+ const safe={phase:allowedPhases.has(phase)?phase:'checkout',type:allowedTypes.has(error?.type)?error.type:'internal'};
+ if(Number.isInteger(error?.statusCode)&&error.statusCode>=400&&error.statusCode<=599)safe.httpStatus=error.statusCode;
+ if(allowedCodes.has(error?.code))safe.code=error.code;
+ if(allowedParams.has(error?.param))safe.param=error.param;
+ return safe;
+}
+
 export function createStripeHostedFixture({ clock=Date.now, billing=billingAPI, membership=membershipAPI }={}) {
   return {async fetch(request,env){
     const url=new URL(request.url);
@@ -65,7 +80,13 @@ export function createStripeHostedFixture({ clock=Date.now, billing=billingAPI, 
         headers.set('oai-authenticated-user-email','billing-fixture@example.invalid');
       }
       const scoped=new Request(request,{headers});
-      return await (url.pathname==='/api/membership'?membership(scoped,env):billing(scoped,env));
+      if(url.pathname==='/api/membership')return await membership(scoped,env);
+      if(webhook)return await billing(scoped,env);
+      let diagnostic;
+      const response=await billing(scoped,env,undefined,{fixtureRun:env.QA_RUN_ID,
+        onFailure:(phase,error)=>{diagnostic=safeStripeDiagnostic(phase,error);}});
+      if(response.status!==503||!diagnostic)return response;
+      return json({error:'Sandbox billing handler could not complete the request.',diagnostic},503);
     }catch{return unavailable();}
   }};
 }

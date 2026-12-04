@@ -101,7 +101,7 @@ async function startCheckout(stripe,env,owner,url,interval,row,initialPrice){
  return memberJSON({url:session.url});
 }
 
-export async function billingAPI(request,env,clientFactory=stripeClient){
+export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
  const url=new URL(request.url);
  if(request.method!=='POST')return memberJSON({error:'Use POST'},405);
  if(!['/api/billing/checkout','/api/billing/portal','/api/billing/webhook'].includes(url.pathname))return memberJSON({error:'Not found'},404);
@@ -121,27 +121,34 @@ export async function billingAPI(request,env,clientFactory=stripeClient){
  }
  const owner=signedOwner(request);if(!owner)return memberJSON({error:'Sign in before managing a subscription.'},401);
  if(!sameOrigin(request))return memberJSON({error:'Request origin does not match.'},403);
+ let phase='membership_storage';
  try{
   await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
   let row=await memberRow(env,owner);
   if(url.pathname==='/api/billing/portal'){
    if(!row.stripe_customer_id)return memberJSON({error:'No billing account is linked to this account.'},409);
-   await verifyStripeAccount(stripe,env);
-   const portal=await stripe.billingPortal.sessions.create({customer:row.stripe_customer_id,configuration:env.STRIPE_PORTAL_CONFIGURATION,return_url:`${url.origin}/#plans`});
+   phase='account';await verifyStripeAccount(stripe,env);
+   phase='portal';const portal=await stripe.billingPortal.sessions.create({customer:row.stripe_customer_id,configuration:env.STRIPE_PORTAL_CONFIGURATION,return_url:`${url.origin}/#plans`});
    return memberJSON({url:portal.url});
   }
   if(url.pathname!=='/api/billing/checkout')return memberJSON({error:'Not found'},404);
   const body=JSON.parse(await readBounded(request,1024));if(!['monthly','annual'].includes(body.interval))return memberJSON({error:'Choose monthly or annual billing.'},400);
   if(row.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
-  await verifyStripeAccount(stripe,env);
-  const priceId=checkoutPriceId(env,body.interval);
+  phase='account';await verifyStripeAccount(stripe,env);
+  phase='price';const priceId=checkoutPriceId(env,body.interval);
   await verifyCheckoutPrice(stripe,env,body.interval,priceId);
   if(!row.stripe_customer_id){
-   const customer=await stripe.customers.create({}, {idempotencyKey:`physiosidekick-customer-${await fingerprint(owner)}`});
+   phase='customer';
+   const fixture=/^[a-f0-9]{24}$/.test(qa.fixtureRun??'')&&env.STRIPE_MODE==='test'&&owner==='billing-qa-'+qa.fixtureRun;
+   const customer=await stripe.customers.create(fixture?{metadata:{sidekick_qa_run:qa.fixtureRun}}:{}, {idempotencyKey:`physiosidekick-customer-${await fingerprint(owner)}`});
    await env.DB.prepare('UPDATE memberships SET stripe_customer_id = ? WHERE owner_id = ? AND stripe_customer_id IS NULL RETURNING owner_id').bind(customer.id,owner).first();row=await memberRow(env,owner);
   }
-  const current=await reconcileCustomer(stripe,env,row.stripe_customer_id);row=await memberRow(env,owner);
+  phase='subscription_lookup';const current=await reconcileCustomer(stripe,env,row.stripe_customer_id);row=await memberRow(env,owner);
   if(current.hasSubscription)return memberJSON({error:'You already have a subscription or payment in progress. Use Manage subscription.'},409);
-  return await startCheckout(stripe,env,owner,url,body.interval,row,priceId);
- }catch{return memberJSON({error:'Billing could not complete this request. No access has been granted; check plan status before retrying.'},503);}
+  phase='checkout';return await startCheckout(stripe,env,owner,url,body.interval,row,priceId);
+ }catch(error){
+  if(env.STRIPE_MODE==='test'&&owner==='billing-qa-'+qa.fixtureRun&&typeof qa.onFailure==='function'){
+   try{qa.onFailure(phase,error);}catch{}
+  }
+  return memberJSON({error:'Billing could not complete this request. No access has been granted; check plan status before retrying.'},503);}
 }

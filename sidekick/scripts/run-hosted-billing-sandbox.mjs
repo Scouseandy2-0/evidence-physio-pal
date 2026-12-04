@@ -41,6 +41,31 @@ export function validatedPrice(list,amount,interval){
  return matches[0].id;
 }
 export function correctSandbox(account,balance){return account?.id===ACCOUNT&&balance?.livemode===false;}
+export function selectFixturePortal(list){
+ const usable=list.filter(p=>p.active===true&&p.livemode===false&&prefix(p.id,'bpc_')&&
+  p.features?.invoice_history?.enabled===true&&p.features?.payment_method_update?.enabled===true);
+ const owned=usable.find(p=>/^[a-f0-9]{24}$/.test(p.metadata?.sidekick_qa_run??''));
+ return owned??usable.find(p=>p.is_default===true)??null;
+}
+export function checkoutFailure(result){
+ const phase=new Set(['membership_storage','account','price','customer','subscription_lookup','checkout','portal']);
+ const allowedTypes=new Set(['StripePermissionError','StripeAuthenticationError','StripeInvalidRequestError','StripeIdempotencyError',
+  'StripeConnectionError','StripeAPIError','StripeRateLimitError','StripeCardError','internal']);
+ const allowedParams=new Set(['integration_identifier','expires_at','billing_mode','subscription_data',
+  'subscription_data[billing_mode]','subscription_data[billing_mode][type]','line_items','customer','configuration','price']);
+ const allowedCodes=new Set(['parameter_unknown','parameter_missing','resource_missing','parameter_invalid_integer',
+  'api_key_expired','account_invalid','idempotency_key_in_use','payment_method_unactivated','checkout_session_expired']);
+ const diag=result.data?.diagnostic??{};
+ const fields=[];
+ if(phase.has(diag.phase))fields.push(diag.phase);
+ if(allowedTypes.has(diag.type))fields.push(diag.type);
+ if(Number.isInteger(diag.httpStatus)&&diag.httpStatus>=400&&diag.httpStatus<=599)fields.push('Stripe HTTP '+diag.httpStatus);
+ if(allowedCodes.has(diag.code))fields.push(diag.code);
+ if(allowedParams.has(diag.param))fields.push(diag.param);
+ return 'Hosted Checkout HTTP '+result.status+(fields.length?' ('+fields.join(', ')+')':
+  result.status===200?' (URL was not a recognised Stripe test Checkout)':' (no provider diagnosis)');
+}
+
 export function stripeBrowserUrl(value,kind){
  let u; try{u=new URL(value);}catch{return null;}
  if(u.protocol!=='https:'||u.port||u.username||u.password)return null;
@@ -110,7 +135,7 @@ async function main(){
  check(['--preflight','--dry-run','--run'].includes(mode)&&process.argv.length===3,'Unknown option.');
  const run=hex(12), name=fixtureNames(run);
  let phase='initial safety checks', stripe, endpoint, portal, sessionId, dbId, deploymentStarted=false, completed=false;
- let dbCreationTried=false;
+ let dbCreationTried=false, checkoutAttempted=false;
  const dir=await mkdtemp(join(tmpdir(),'sidekick-hosted-billing-'));
  const conf=join(dir,'wrangler.json'), secretFile=join(dir,'secrets.json'), schema=join(dir,'schema.sql');
  const localWrite=(path,data)=>writeFile(path,data,{mode:0o600});
@@ -175,10 +200,12 @@ async function main(){
   };
   const absent=await fetch(name.origin+'/',{signal:AbortSignal.timeout(10000),redirect:'error'});
   check(absent.status===404,'Disposable Worker URL is not unused; stopping.');
-  notInterrupted();phase='temporary sandbox portal setup';
-  portal=await stripe.billingPortal.configurations.create({features:{invoice_history:{enabled:true},
-    payment_method_update:{enabled:true}},metadata:{sidekick_qa_run:run}}, {idempotencyKey:'sidekick-hosted-portal-'+run});
-  check(portal.livemode===false&&prefix(portal.id,'bpc_'),'Could not confirm test portal configuration.');
+  notInterrupted();phase='sandbox portal read-only check';
+  const portals=await stripe.billingPortal.configurations.list({active:true,limit:100});
+  check(!portals.has_more,'Too many portal configurations to pick safely.');
+  portal=selectFixturePortal(portals.data);
+  check(portal,'No reusable sandbox portal with invoices and payment updates enabled. No resources created.');
+  note('PASS: reusing an active sandbox portal; its configuration will not be changed.');
   notInterrupted();phase='temporary sandbox webhook setup';
   endpoint=await stripe.webhookEndpoints.create({url:name.origin+'/api/billing/webhook',enabled_events:EVENT_TYPES,
     api_version:API_VERSION,description:'Disposable PhysioSidekick hosted billing QA',metadata:{sidekick_qa_run:run}},
@@ -209,9 +236,10 @@ async function main(){
   check(before?.status===200&&before.data?.kind==='free','Hosted fixture is not ready and Free.');
   check((await appApi('/api/billing/checkout','POST',{interval:'annual'},false)).status===404,'Unauthenticated Checkout did not refuse.');
   check((await appApi('/api/billing/webhook','POST',{},false)).status===404,'Unsigned webhook did not refuse.');
+  checkoutAttempted=true;
   const q=await appApi('/api/billing/checkout','POST',{interval:'annual'});
   const next=stripeBrowserUrl(q.data?.url,'checkout');
-  check(q.status===200&&next,'App did not return a real Stripe test Checkout URL.');
+  check(q.status===200&&next,checkoutFailure(q));
   sessionId=new URL(next).pathname.split('/').pop();
   const session=await stripe.checkout.sessions.retrieve(sessionId);
   const lines=await stripe.checkout.sessions.listLineItems(sessionId,{limit:5});
@@ -257,11 +285,25 @@ async function main(){
       check(sub.livemode===false&&id(sub.customer)===id(s.customer),'Subscription is not the sandbox checkout customer.');
       if(sub.status!=='canceled')check((await stripe.subscriptions.cancel(sub.id)).status==='canceled','Subscription cleanup not confirmed.');
     }
-    if(prefix(id(s.customer),'cus_'))check((await stripe.customers.del(id(s.customer))).deleted===true,'Customer cleanup not confirmed.');
+    if(prefix(id(s.customer),'cus_')){
+      const customer=await stripe.customers.retrieve(id(s.customer));
+      check(customer.livemode===false&&customer.metadata?.sidekick_qa_run===run,'Customer is not tagged for this exact fixture.');
+      check((await stripe.customers.del(customer.id)).deleted===true,'Customer cleanup not confirmed.');
+    }
    });
   }
-  if(portal?.livemode===false&&portal?.metadata?.sidekick_qa_run===run&&prefix(portal.id,'bpc_')){
-   await cleanup('temporary sandbox portal configuration',async()=>check((await stripe.billingPortal.configurations.update(portal.id,{active:false})).active===false,'Portal cleanup not confirmed.'));
+  if(checkoutAttempted&&!sessionId&&dbId){
+   await cleanup('tagged sandbox customer after Checkout failed',async()=>{
+    const sql="SELECT stripe_customer_id FROM memberships WHERE owner_id = 'billing-qa-"+run+"'";
+    const rows=JSON.parse(wrangler(conf,['d1','execute','DB','--remote','--json','--command',sql],'check isolated fixture customer'));
+    check(Array.isArray(rows)&&Array.isArray(rows[0]?.results),'Fixture customer check unavailable.');
+    const customerId=rows[0].results[0]?.stripe_customer_id;
+    if(!customerId)return;
+    check(prefix(customerId,'cus_'),'Unexpected fixture customer ID.');
+    const customer=await stripe.customers.retrieve(customerId);
+    check(customer.livemode===false&&customer.metadata?.sidekick_qa_run===run,'Customer is not tagged for this exact sandbox fixture.');
+    check((await stripe.customers.del(customer.id)).deleted===true,'Fixture customer cleanup not confirmed.');
+   });
   }
   if(deploymentStarted)await cleanup('exact Cloudflare fixture Worker',async()=>{
     if(!/^physiosidekick-billing-qa-[a-f0-9]{12}$/.test(name.worker))throw Error('Invalid cleanup name.');

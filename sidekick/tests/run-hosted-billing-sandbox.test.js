@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List} from '../scripts/run-hosted-billing-sandbox.mjs';
+import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List,selectFixturePortal,checkoutFailure} from '../scripts/run-hosted-billing-sandbox.mjs';
 
 const run='ae'.repeat(12), account='acct_1UgcxcJJqY1gvwew';
 const n=fixtureNames(run), date=Date.now()+3600000;
@@ -46,4 +46,19 @@ test('machine-readable Cloudflare listing accepts a list but fails closed on bla
  assert.throws(()=>parseD1List(''),/returned no database listing/);
  assert.throws(()=>parseD1List('wrangler diagnostic'),/did not return a JSON database listing/);
  assert.throws(()=>parseD1List('[{"name":"fixture","uuid":"wrong"}]'),/unexpected database listing/);
+});
+
+test('launcher reuses marked or default sandbox portal and never selects a live or unrelated portal',()=>{
+ const portal={id:'bpc_fixture',active:true,livemode:false,features:{invoice_history:{enabled:true},payment_method_update:{enabled:true}}};
+ assert.equal(selectFixturePortal([portal]),null);
+ assert.equal(selectFixturePortal([{...portal,is_default:true,livemode:true}]),null);
+ const primary={...portal,is_default:true},fixture={...portal,id:'bpc_previous',metadata:{sidekick_qa_run:'a'.repeat(24)}};
+ assert.equal(selectFixturePortal([primary]),primary);
+ assert.equal(selectFixturePortal([primary,fixture]),fixture);
+});
+test('launcher STOP line contains only allowed status fields, no raw Stripe content',()=>{
+ assert.equal(checkoutFailure({status:503,data:{diagnostic:{phase:'checkout',type:'StripePermissionError',httpStatus:403,message:'private'}}}),
+  'Hosted Checkout HTTP 503 (checkout, StripePermissionError, Stripe HTTP 403)');
+ assert.equal(checkoutFailure({status:200,data:{url:'https://checkout.stripe.com/private'}}),
+  'Hosted Checkout HTTP 200 (URL was not a recognised Stripe test Checkout)');
 });

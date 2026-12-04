@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createStripeHostedFixture} from '../qa/stripe-hosted-entry.js';
+import {createStripeHostedFixture,safeStripeDiagnostic} from '../qa/stripe-hosted-entry.js';
 
 const now=1_800_000_000_000,token='a'.repeat(64),marker='b'.repeat(64),run='c'.repeat(24);
 const host='https://physiosidekick-billing-qa-'+run.slice(0,12)+'.theconfidentphysio.workers.dev';
@@ -70,4 +70,13 @@ test('checkout/portal/status use only the fixture identity; webhook retains its 
  assert.equal(webhook.status,200); const got=x.calls.at(-1);assert.equal(got.headers.get('stripe-signature'),'fixture-signature');
  assert.equal(got.headers.has('oai-authenticated-user-id'),false);assert.equal(got.headers.has('oai-authenticated-user-email'),false);
  assert.equal(await got.text(),'{"id":"fixture-event"}');
+});
+
+test('sanitized checkout diagnostics drop upstream messages, IDs, keys and unknown fields',()=>{
+ const error={type:'StripeInvalidRequestError',code:'parameter_unknown',param:'integration_identifier',
+  statusCode:400,message:'private upstream body',requestId:'req_private'};
+ assert.deepEqual(safeStripeDiagnostic('checkout',error),{phase:'checkout',type:'StripeInvalidRequestError',
+  code:'parameter_unknown',param:'integration_identifier',httpStatus:400});
+ assert.deepEqual(safeStripeDiagnostic('unsafe',{type:'unsafe',param:'unsafe',code:'unsafe'}),
+  {phase:'checkout',type:'internal'});
 });
