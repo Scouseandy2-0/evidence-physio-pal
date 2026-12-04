@@ -1,3 +1,13 @@
+## Current continuation — 4 December: recipient handoff prepared
+
+Read [recipient handoff](PASSKEY-RECIPIENT-HANDOFF-2026-12-04.md) and its latest
+local/hosted receipts first. New recipient wrapper: 7 package tests, 1 browser-DOM
+test and 8 local workerd checks passed. Delivery is CLOSED by default. It cannot
+issue codes or access workspaces. Optional [SMS preparation](SMS-RECOVERY-PREPARATION-2026-12-04.md)
+remains disabled/deferred. Independent verified contact mappings, sender and real
+delivery approval remain blocked. Do not rerun completed assistance/device QA or
+promote main. Earlier next-step instructions below are historical where superseded.
+
 ## Latest: hosted assisted passkey setup passed
 
 [Hosted receipt](passkey-assistance-hosted-2026-12-04.json): 17/17 twice on disposable Cloudflare Free; measured CPU 3–7 ms across 16/17 stages, including 4 ms successful redemption. The existing preview remains unchanged. Real delivery/identity verification and the separate main release decision are still pending. Earlier instructions below to run this hosted QA are historical.

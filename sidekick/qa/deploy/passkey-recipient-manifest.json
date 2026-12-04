@@ -1,0 +1,13 @@
+{
+  "file": "passkey-recipient-qa.mjs",
+  "bytes": 379778,
+  "gzipBytes": 105468,
+  "sha256": "b9c42b20b2eab450f9157c305281d6e268d2a387a25fb6d18723fb260508733a",
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "newAppMigrations": false,
+  "cronAdded": false,
+  "liveIssuance": false,
+  "deliveryReadyByDefault": false,
+  "scope": "Fictional recipient handoff only. Schedule initializes one closed fixture without codes, grants or sessions. Delivery, identity, recipient real-device use and main release acceptance remain separate."
+}

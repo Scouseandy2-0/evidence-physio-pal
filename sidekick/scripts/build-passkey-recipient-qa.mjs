@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+const client=await build({entryPoints:['qa/passkey-recipient-client.js'],bundle:true,platform:'browser',format:'iife',target:'es2022',minify:true,write:false,legalComments:'eof'});
+const filename='qa/deploy/passkey-recipient-qa.mjs';
+await build({entryPoints:['qa/passkey-recipient-entry.js'],bundle:true,platform:'browser',format:'esm',target:'es2022',minify:true,external:['node:crypto'],define:{PHYSIOSIDEKICK_RECIPIENT_CLIENT:JSON.stringify(client.outputFiles[0].text)},outfile:filename,legalComments:'eof'});
+const artifact=await readFile(filename),gzipBytes=gzipSync(artifact).length;
+if(gzipBytes>=3*1024*1024)throw Error('Free Worker size gate');
+const manifest={file:'passkey-recipient-qa.mjs',bytes:artifact.length,gzipBytes,sha256:createHash('sha256').update(artifact).digest('hex'),targetWorker:'physiosidekick-signin-qa-8762a559982e',targetDatabase:'4ba4483b-fd98-4b1b-84d6-269021c1d895',newAppMigrations:false,cronAdded:false,liveIssuance:false,deliveryReadyByDefault:false,scope:'Fictional recipient handoff only. Schedule initializes one closed fixture without codes, grants or sessions. Delivery, identity, recipient real-device use and main release acceptance remain separate.'};
+await writeFile('qa/deploy/passkey-recipient-manifest.json',JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest));
