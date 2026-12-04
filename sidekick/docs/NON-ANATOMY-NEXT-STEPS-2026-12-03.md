@@ -1,3 +1,8 @@
+Current work order: [CURRENT-TODO-2026-12-04.md](CURRENT-TODO-2026-12-04.md).
+It consolidates completed owner setup and the remaining engineering, operational
+and launch gates. Older proposed scrypt integration below is rejected/superseded;
+never treat that historical table as an instruction to deploy the failed KDF.
+
 ## Completed optional owner setup — 4 December 2026
 
 Owner confirmed generating and privately saving the new recovery code. Independent

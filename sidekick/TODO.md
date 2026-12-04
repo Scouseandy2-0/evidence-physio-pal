@@ -1,3 +1,13 @@
+# Current work order — 4 December 2026
+
+Use [the consolidated current to-do list](docs/CURRENT-TODO-2026-12-04.md). Owner
+passkey sign-in, privately saved recovery and server cleanup are COMPLETE. The
+optional owner overlay is live; passkey-only activation remains a separate choice.
+Default source/KDF promotion stays blocked. Do not resume the older scrypt
+integration instructions or repeat completed device/clinical/export/Stripe/restore
+QA below merely because historical boxes are unchecked. Anatomy paused, live
+billing off, Cloudflare Free. Historical checkpoints follow.
+
 Latest autonomous batch — 3 December: signed-in research quotas and privacy-safe outage signals are implemented in source. 172 relevant Node tests, 11 actual-package checks and 11 new hosted quota/runtime checks pass. The new temporary QA trigger was removed, saved and verified absent. Hosted scrypt support is established; integration/HTTP capacity remains open. See [research hardening](docs/RESEARCH-HARDENING-2026-12-03.md). Existing preview/owner records, Free downgrade rule, disabled billing and paused anatomy are unchanged.
 
 Current work order — 3 December 2026: [remaining non-anatomy work](docs/NON-ANATOMY-NEXT-STEPS-2026-12-03.md). Hosted sign-in QA passed 18/18 and its temporary cron is removed. Existing preview/owner records stay untouched; anatomy is paused and live billing stays off. Older unchecked items below may already be closed by the current handover; do not repeat completed QA.
