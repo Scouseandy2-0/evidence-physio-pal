@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-04",
+  "baseCommit": "c4c4081986bc320ab7ce581af090c8da3c1acba5",
+  "domain": "physiosidekick.com",
+  "cloudflareZoneId": "70d11af7925a65929175f79b6c46fada",
+  "registration": {
+    "status": "Active",
+    "expiresOn": "2027-12-04",
+    "autoRenew": false,
+    "autoRenewChangedByAssistant": false,
+    "displayedRenewalUsdPerYear": 11.17,
+    "suggestedReviewDate": "2027-10-09",
+    "reviewReminderScheduled": false
+  },
+  "baseline": {
+    "zonePlan": "Free",
+    "dnsSetup": "Full",
+    "dnsRecordCount": 0,
+    "routingEnabled": false,
+    "verifiedRoutingDestinationCount": 0,
+    "appDomainMapped": false
+  },
+  "sender": {
+    "domain": "mail.physiosidekick.com",
+    "domainId": "a248c655-5dfe-4ea8-9f6c-c4986dbb0d4c",
+    "providerResourceCreated": true,
+    "status": "not_started",
+    "region": "eu-west-1",
+    "receivingEnabled": false,
+    "openTracking": false,
+    "clickTracking": false,
+    "tlsModeRequested": "enforced",
+    "tlsFieldExposedByReadTool": false,
+    "proposedFrom": "PhysioSidekick <notifications@mail.physiosidekick.com>",
+    "proposedReplyTo": "support@physiosidekick.com"
+  },
+  "sendingDnsRecords": [
+    {
+      "type": "TXT",
+      "name": "resend._domainkey.mail",
+      "content": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCuIROh+ebRPEl0A6ol8Nm6TuGByEJ2LYvkezshZ+j9RFIrrMObki9bLdKpck7e7Ny7Chq/URLyWx7ghysMueaOlksnfBnwMdVUMsqrmNdODsfr09BRSqVM1OgcSJlyoi4bScSm5KGlsIn/9OtAs4URGLMcUfLNVIV3QoPQYsOBgwIDAQAB",
+      "ttl": 300,
+      "proxied": false,
+      "source": "Resend create-domain and get-domain readback"
+    },
+    {
+      "type": "MX",
+      "name": "send.mail",
+      "content": "feedback-smtp.eu-west-1.amazonses.com.",
+      "priority": 10,
+      "ttl": 300,
+      "proxied": false,
+      "source": "Resend create-domain and get-domain readback"
+    },
+    {
+      "type": "TXT",
+      "name": "send.mail",
+      "content": "v=spf1 include:amazonses.com ~all",
+      "ttl": 300,
+      "proxied": false,
+      "source": "Resend create-domain and get-domain readback"
+    },
+    {
+      "type": "CNAME",
+      "name": "rsend.mail",
+      "content": "send.forge.rmta.net.",
+      "ttl": 300,
+      "proxied": false,
+      "source": "Resend create-domain and get-domain readback; confirmed in official Forge documentation"
+    },
+    {
+      "type": "TXT",
+      "name": "_dmarc",
+      "content": "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r",
+      "ttl": 300,
+      "proxied": false,
+      "source": "Proposed new-domain policy; no existing senders or DNS records"
+    }
+  ],
+  "routingDnsRecordsShownByCloudflareWizard": [
+    {"type": "MX", "name": "@", "content": "route1.mx.cloudflare.net.", "priority": 36},
+    {"type": "MX", "name": "@", "content": "route2.mx.cloudflare.net.", "priority": 14},
+    {"type": "MX", "name": "@", "content": "route3.mx.cloudflare.net.", "priority": 12},
+    {
+      "type": "TXT",
+      "name": "cf2024-1._domainkey",
+      "content": "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB"
+    },
+    {"type": "TXT", "name": "@", "content": "v=spf1 include:_spf.mx.cloudflare.net ~all"}
+  ],
+  "routing": {
+    "proposedAddress": "support@physiosidekick.com",
+    "proposedDestination": "theconfidentphysio@gmail.com",
+    "catchAllEnabled": false,
+    "routeCreated": false,
+    "destinationVerifiedByCloudflare": false,
+    "verificationEmailSent": false,
+    "wizardAtUnsubmittedActivateStep": true
+  },
+  "approvalRequiredBefore": [
+    "Publish DNS authorising Resend to send for the dedicated mail subdomain",
+    "Activate root-domain email routing and forward the support address to the established support mailbox",
+    "Send the Cloudflare destination-verification message to that mailbox",
+    "Send one fixed non-secret test from the proposed sender to the support alias, then verify the final Gmail receipt"
+  ],
+  "deliveryTest": {
+    "subject": "PhysioSidekick email setup test",
+    "text": "This is a non-secret email setup test for PhysioSidekick. No sign-in action is required. This message contains no recovery code or personal records.",
+    "performed": false
+  },
+  "acceptanceBeforeAppSenderChange": [
+    "Re-read DNS baseline; no blind replacement of an existing SPF, MX or CNAME",
+    "Use Cloudflare's current managed wizard for its routing records; re-check values if the wizard regenerates them",
+    "Import only the separate sending/policy records, all DNS-only",
+    "Resend confirms exact sending domain verified",
+    "Support route destination verified and catch-all disabled",
+    "Provider confirms test delivery and Gmail confirms final inbox arrival with aligned authentication",
+    "Keep current app sender until its runtime-bound credential path and rollback are accepted separately"
+  ],
+  "scopeGuards": {
+    "dnsPublished": false,
+    "verificationTriggered": false,
+    "codesIssuedOrSent": false,
+    "newMessagesSent": false,
+    "paidServiceEnabled": false,
+    "mainWorkerOrDatabaseChanged": false,
+    "appUrlOrPasskeyRpIdChanged": false,
+    "sherlockDomainTouched": false,
+    "currentAppEmailSenderChanged": false,
+    "strictNoProviderCodeStorageGateCleared": false,
+    "previouslyVerifiedIndependentAssistedChannelsEstablished": false
+  }
+}

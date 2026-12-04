@@ -1,0 +1,9 @@
+; PREPARED ONLY: DNS authorisation and test approval are pending.
+; Do not import Cloudflare routing records from this file.
+$ORIGIN physiosidekick.com.
+$TTL 300
+resend._domainkey.mail 300 IN TXT "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCuIROh+ebRPEl0A6ol8Nm6TuGByEJ2LYvkezshZ+j9RFIrrMObki9bLdKpck7e7Ny7Chq/URLyWx7ghysMueaOlksnfBnwMdVUMsqrmNdODsfr09BRSqVM1OgcSJlyoi4bScSm5KGlsIn/9OtAs4URGLMcUfLNVI" "V3QoPQYsOBgwIDAQAB"
+send.mail 300 IN MX 10 feedback-smtp.eu-west-1.amazonses.com.
+send.mail 300 IN TXT "v=spf1 include:amazonses.com ~all"
+rsend.mail 300 IN CNAME send.forge.rmta.net.
+_dmarc 300 IN TXT "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r"
