@@ -1,0 +1,20 @@
+{
+  "kind": "temporary-dashboard-scheduled-mail-probe",
+  "baseSha256": "d570cb0bf1c05e7dbbc2a751f82b54731c48f2f60135c26b24b780a96921bd8c",
+  "baseExport": "Cq",
+  "baseExportStatement": "export{Cq as default};",
+  "unchangedBaseSha256": "d2d157c97b4ea017b3af03ac5eeed81f8c0cd95c8279de49f8009c90eba094f4",
+  "artifactSha256": "1d730143d74865074fc94c2bf027dccd0c7e98cd8a8030af2f10a4be10f409fd",
+  "characters": 559396,
+  "expiresAt": "2026-12-04T23:15:00Z",
+  "publicDiagnosticRoute": false,
+  "cronConfigured": false,
+  "databaseAccess": false,
+  "accountMutations": false,
+  "normalFetchSourceUnchanged": true,
+  "sourcePromotionAllowed": false,
+  "productionDeploymentRequired": false,
+  "idempotencyWindowHours": 24,
+  "maximumProbeWindowHours": 2,
+  "sourceSha256": "fc89947f5cb5c514cd011e3912ebad395b5e8cae57af7584f29abbc05c6bec5b"
+}
