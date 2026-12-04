@@ -9,7 +9,11 @@ export async function verifyOwnerRelease(read=readFile){
  const transport=JSON.parse(await read('qa/deploy/owner-transition-hosted-manifest.json','utf8'));
  const plan=JSON.parse(await read('qa/deploy/owner-migration-plan.json','utf8'));
  const rollback=JSON.parse(await read('qa/deploy/passkey-maintenance-manifest.json','utf8'));
- for(const entry of [...manifest.artifacts,transport,rollback]){
+ const installer=JSON.parse(await read('qa/deploy/owner-main-migration-manifest.json','utf8'));
+ const rehearsal=JSON.parse(await read('qa/deploy/owner-migration-rehearsal-manifest.json','utf8'));
+ const schemaReceipt=JSON.parse(await read('docs/owner-migration-hosted-2026-12-04.json','utf8'));
+ if(schemaReceipt.passed!==true||schemaReceipt.checks!==10||!schemaReceipt.namespaceClean||schemaReceipt.artifactSha256!==rehearsal.sha256)errors.push('SCHEMA_REHEARSAL_INCOMPLETE');
+ for(const entry of [...manifest.artifacts,transport,rollback,installer,rehearsal]){
   const bytes=await read('qa/deploy/'+entry.file);
   if(sha(bytes)!==entry.sha256||Buffer.byteLength(bytes)!==entry.bytes)errors.push('ARTIFACT_DRIFT:'+entry.file);
  }

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "readOnly": true,
+  "database": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+  "legacyD1JournalEntries": 9,
+  "lastAppliedMigration": "0008_publication_budgets.sql",
+  "passkeySchemaObjects": 0,
+  "activeAccounts": 1,
+  "expectedActiveOwner": 1,
+  "ownerEmergencyCodeConfigured": 1,
+  "providerCurrentBookmarkAvailable": true,
+  "rawBookmarkPersisted": false,
+  "recoveryPointMustBeRefreshedImmediatelyBeforeMigration": true,
+  "ownerSecretsOrRecordsSelected": false,
+  "mainMutated": false
+}

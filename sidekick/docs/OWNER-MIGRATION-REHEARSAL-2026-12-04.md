@@ -1,3 +1,22 @@
+## Hosted result and main-only installer
+
+All 10 hosted rehearsal checks passed on existing disposable D1, version c4c0bf5e
+from 4702138. Independent readback: one receipt, zero leftover namespace objects.
+Logs paused. See owner-migration-hosted-2026-12-04.json. QA now serves the
+schema-only 503 page; the earlier recipient and owner controllers are not active.
+
+Main read-only schema/journal inventory confirms nine entries through 0008, no
+passkey objects, one active expected owner with a configured emergency digest,
+and availability of a current provider bookmark. No raw point or owner secrets
+are saved here. Refresh recovery point immediately before any migration.
+
+A separately pinned MAIN installer retains the exact accepted guard on HTTP and
+adds a manual scheduled handler only. It atomically inserts each exact migration
+with a dedicated hash journal AND the existing D1 journal. Old journal drift,
+partial schema, changed checksum or started enrollment is refused. Two Node
+transaction groups and five local bundled HTTP/workerd checks passed. Main
+installer has NOT been deployed. No default source build or 0009 is allowed.
+
 # Owner migration rehearsal — 4 December 2026
 
 R2 owner wrapper passed 20 hosted stages with all CPU samples 1–5 ms. Main is

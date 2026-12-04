@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04",
+  "nodeTransactionGroupsPassed": 2,
+  "localBundledRuntimeChecksPassed": 5,
+  "mainDeployed": false,
+  "providerAccess": false,
+  "details": [
+    "Atomic original SQL, private hash journal and d1_migrations entries",
+    "First/second migration rollback and resumed installation",
+    "Old journal, unknown checksum and existing enrollment refused",
+    "Legacy account/workspace/session preservation",
+    "Packaged accepted-guard pages before and after; wrong origin refused"
+  ]
+}

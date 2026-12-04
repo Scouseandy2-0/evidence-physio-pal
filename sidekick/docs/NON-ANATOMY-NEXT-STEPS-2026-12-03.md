@@ -1,3 +1,12 @@
+## Latest: hosted schema rehearsal passed; exact main installer prepared
+
+Read OWNER-MIGRATION-REHEARSAL-2026-12-04.md, the hosted migration receipt and
+main read-only inventory. Hosted namespaced 0010/0011 interruption/retry/drift/
+cleanup: 10/10. Main-specific atomic D1+hash journal installer: 2 Node transaction
+groups and 5 local packaged runtime checks. Main unchanged; optional enrollment
+still undeployed, main source block retained. Active QA is now schema-only 503
+version c4c0bf5e, not the earlier recipient or owner controller.
+
 ## Latest: R2 hosted owner transition accepted within sampled Free CPU
 
 R2 source b1b4d26 deployed only to existing disposable QA as version ad45f4e0

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "47021383f7802d52f7b720b1bda87b954a1d1531",
+  "versionPrefix": "c4c0bf5e",
+  "artifactSha256": "9626401e74b7e22debf728ef8bed249790831ca90d6c23f82b6aba4a5c4d91e2",
+  "revision": "owner-schema-r1",
+  "passed": true,
+  "checks": 10,
+  "namespaceClean": true,
+  "unrelatedQaStatePreserved": true,
+  "independentReadback": {
+    "receipts": 1,
+    "leftoverObjects": 0
+  },
+  "logStreamPaused": true,
+  "cronAdded": false,
+  "mainChanged": false,
+  "limit": "Namespaced exact SQL on the existing disposable D1. Not main execution, provider restore, full app/device repetition or CPU capacity evidence."
+}

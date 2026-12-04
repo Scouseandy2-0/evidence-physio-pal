@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {database} from './helpers/passkey-db.js';
+import {applyMainOwnerMigration,mainMigrationPreflight} from '../qa/owner-main-migration.js';
+const plan=JSON.parse(readFileSync('qa/deploy/owner-migration-plan.json','utf8'));
+function setup(t){const DB=database({passkeyMigration:false});t.after(()=>DB.sql.close());DB.sql.exec('CREATE TABLE d1_migrations(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)');for(const file of ['0000_good_kate_bishop.sql','0001_clean_lilith.sql','0002_goofy_ken_ellis.sql','0003_accounts.sql','0004_owner_guards.sql','0005_owner_recovery.sql','0006_owner_email_recovery.sql','0007_account_login_budgets.sql','0008_publication_budgets.sql'])DB.sql.prepare('INSERT INTO d1_migrations(name) VALUES(?)').run(file);DB.sql.exec("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,recovery_code_hash,created_at,updated_at) VALUES('preview-owner','fiction@example.invalid','Fiction','owner','unchanged','unchanged',100000,'fictional-proof-hash',1,1);INSERT INTO workspaces VALUES('preview-owner','fictional-record',1,'unchanged');INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES('fictional-session','preview-owner',1,9999999999999,1)");return DB;}
+test('exact main journal/schema installer interrupts, resumes and preserves legacy fields',async t=>{
+ const DB=setup(t),before=DB.sql.prepare('SELECT * FROM accounts').get(),work=DB.sql.prepare('SELECT * FROM workspaces').get(),session=DB.sql.prepare('SELECT * FROM account_sessions').get();
+ await assert.rejects(()=>applyMainOwnerMigration(DB,plan,{fault:true}));assert.equal((await mainMigrationPreflight(DB,plan)).completed,0);assert.equal(DB.sql.prepare('SELECT count(*) n FROM d1_migrations').get().n,9);
+ assert.equal((await applyMainOwnerMigration(DB,plan)).completed,1);await assert.rejects(()=>applyMainOwnerMigration(DB,plan,{fault:true}));assert.equal((await mainMigrationPreflight(DB,plan)).completed,1);
+ assert.equal((await applyMainOwnerMigration(DB,plan)).completed,2);assert.equal((await applyMainOwnerMigration(DB,plan)).changed,false);assert.equal(DB.sql.prepare('SELECT count(*) n FROM d1_migrations').get().n,11);
+ assert.deepEqual(DB.sql.prepare('SELECT * FROM accounts').get(),before);assert.deepEqual(DB.sql.prepare('SELECT * FROM workspaces').get(),work);assert.deepEqual(DB.sql.prepare('SELECT * FROM account_sessions').get(),session);
+});
+test('unexpected legacy journal, changed hash and enrolled state refuse installation',async t=>{
+ const DB=setup(t);DB.sql.exec("INSERT INTO d1_migrations(name) VALUES('0009_password_rehash.sql')");await assert.rejects(()=>mainMigrationPreflight(DB,plan),/journal differs/);DB.sql.exec("DELETE FROM d1_migrations WHERE name='0009_password_rehash.sql'");await applyMainOwnerMigration(DB,plan);await applyMainOwnerMigration(DB,plan);
+ DB.sql.exec("UPDATE owner_auth_migration_journal SET sha256='wrong' WHERE position=1");await assert.rejects(()=>mainMigrationPreflight(DB,plan),/journal differs/);DB.sql.prepare('UPDATE owner_auth_migration_journal SET sha256=? WHERE position=1').run(plan.steps[1].sha256);
+ DB.sql.exec("INSERT INTO passkey_accounts(account_id,user_handle,created_at) VALUES('preview-owner','fiction-handle',1)");await assert.rejects(()=>mainMigrationPreflight(DB,plan),/Enrollment already started/);
+});

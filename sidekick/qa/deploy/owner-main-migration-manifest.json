@@ -1,0 +1,11 @@
+{
+  "file": "owner-main-migration.mjs",
+  "sha256": "3aa4136e345f6ac0eab91656c415ce8a3f9e397d6705ce697247fced32e04d8b",
+  "bytes": 186559,
+  "targetWorker": "physiosidekick-preview",
+  "targetDatabase": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+  "guardBaseSha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148",
+  "manualScheduleOnly": true,
+  "activation": false,
+  "deployed": false
+}

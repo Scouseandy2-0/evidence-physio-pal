@@ -1,0 +1,6 @@
+import {build} from 'esbuild';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+if(sha(await readFile('qa/deploy/preview-guard-candidate.mjs'))!=='6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148')throw Error('Guard drift');
+await build({entryPoints:['qa/owner-main-migration-entry.js'],bundle:true,minify:true,format:'esm',platform:'browser',target:'es2022',outfile:'qa/deploy/owner-main-migration.mjs',legalComments:'eof'});
+const file='qa/deploy/owner-main-migration.mjs';let text=await readFile(file,'utf8');const license=text.lastIndexOf('/*! Bundled license information:');if(license>=0)text=text.slice(0,license)+text.slice(license).replace(/[ \t]+$/gm,'');await writeFile(file,text);const bytes=await readFile(file);
+await writeFile('qa/deploy/owner-main-migration-manifest.json',JSON.stringify({file:'owner-main-migration.mjs',sha256:sha(bytes),bytes:bytes.length,targetWorker:'physiosidekick-preview',targetDatabase:'c8e0f027-6af8-420a-891d-5a6bd80b1fbd',guardBaseSha256:'6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148',manualScheduleOnly:true,activation:false,deployed:false},null,2)+'\n');
