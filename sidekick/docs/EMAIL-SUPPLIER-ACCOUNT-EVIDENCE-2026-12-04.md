@@ -11,7 +11,7 @@ Scope: PhysioSidekick's owner-controlled test preview and its email/support serv
 ## Support mailbox
 
 - Existing Cloudflare routing evidence and the approved test show the dedicated support alias forwards to the owner-controlled Gmail inbox. The Gmail connector verified a Google security notice that two-step verification was turned on 14 November 2026; that establishes historical enablement, not current state, methods, devices, or account recovery settings.
-- Current two-step verification needs a signed-in Google Security readback. The connected mailbox is an @gmail.com address; no Workspace supplier contract was verified for it. No processor DPA was verified for this consumer Gmail inbox. Do not record it as a contracted Workspace processor or assume that the separate Project Sherlock mailbox supplies a Sidekick contract.
+- Andrew confirmed on 4 December 2026 that Google 2-Step Verification is on for the support destination. This is owner confirmation, not an independent dashboard readback. The connected mailbox is an @gmail.com address; no Workspace supplier contract was verified for it. No processor DPA was verified for this consumer Gmail inbox. Do not record it as a contracted Workspace processor or assume that the separate Project Sherlock mailbox supplies a Sidekick contract.
 - Recommendation: keep this inbox for controlled testing/low-risk correspondence and keep patient data out. Before depending on it for customer support where processor terms are required, document the mailbox/privacy decision or use a dedicated mailbox under suitable business terms. No purchase is authorized by this record.
 
 ## Live Cloudflare readback and mailbox policy | 4 December 2026 UTC
@@ -29,9 +29,9 @@ Read-only dashboard checks targeted the existing PhysioSidekick Worker and its b
 
 Use the existing forwarding alias only for low-risk, owner-managed preview logistics and generic support. No patient information, clinical documents, passwords, passkeys/recovery codes, payment details or identifiable attachments. If sensitive material arrives, don't forward it or paste it into issues, AI tools or GitHub; secure access, record a minimal incident reference separately, and follow the applicable retention and incident/rights process. Keep restricted email out of the repository. Before widening customer support, document the mailbox processing roles and accepted terms, named access, monitoring, retention and deletion. If a processor agreement is needed and unavailable for this inbox, use a suitable provider only after separate approval. [ICO processor contracts](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/)
 
-### One short owner check remains
+### Resend owner check remains
 
 1. In the PhysioSidekick Resend team, open **Settings → Documents** and privately save the DPA. Note whether the account has any retention override and whether MFA is enabled (or team enforcement, if shown). The connector returned the 100/day and 3,000/month caps but not these fields or the plan label. Only report the status, not the PDF or screenshots containing secrets.
-2. In the Google account that receives the support alias, check **Security → 2-Step Verification** and report On/Off only.
+Google 2-Step Verification: **on**, owner-confirmed; no repeat check required.
 
 No login, configuration, data, billing or provider changes were made. Do not rerun the already-verified recovery email test for this audit.
