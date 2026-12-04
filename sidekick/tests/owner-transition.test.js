@@ -26,7 +26,12 @@ async function setup(t,worker=qa,origin='https://physiosidekick-signin-qa-8762a5
 test('owner transition preserves legacy access/recovery and applies protected gate before passkey routes',async t=>{
  const f=await setup(t);assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
  assert.equal((await f.call('/__preview/account/recovery')).status,200);
- const page=await f.call('/__preview/passkeys');assert.equal(page.status,200);assert.match(page.data,/Private owner transition/);assert.doesNotMatch(page.data,/Use fictional accounts/);
+ const page=await f.call('/__preview/passkeys');assert.equal(page.status,200);assert.match(page.data,/Account security/);assert.doesNotMatch(page.data,/Use fictional accounts|Join with an invitation|Close this account/);
+ f.env.ASSETS.fetch=async()=>new Response('<html><body>Fictional workspace</body></html>',{headers:{'content-type':'text/html'}});
+ const asset=await f.call('/');assert.equal(asset.status,200);assert.match(asset.data,/src="\/owner-account.js"/);
+ const controls=await f.call('/owner-account.js');assert.match(controls.data,/Passkeys & recovery/);
+ const security=await f.call('/api/account/security-status');assert.deepEqual(security.data,{passkeys:0,recoveryReady:false,passkeyOnly:false});
+ const summary=await f.call('/api/account/passkeys');assert.equal(summary.data.recoveryReady,false);assert.doesNotMatch(JSON.stringify(summary.data),/recovery_hash|user_handle|public_key/);
  assert.equal((await f.call('/api/account/passkeys/register/options',{}, {cookies:new Map()})).status,401);
  for(const action of ['assist','invite/options','invite/finish'])assert.equal((await f.api(action,{})).status,404);
  assert.equal((await f.call('/api/account/register',{})).status,409);
@@ -50,7 +55,7 @@ for(const [label,worker,origin] of [['QA',qa,'https://physiosidekick-signin-qa-8
  assert.equal((await f.call('/api/account/export')).status,200);
  assert.equal((await f.call('/api/account/login',{})).status,409);assert.equal((await f.call('/__preview/account/recovery')).status,303);
  const forged=new Map(f.jar);forged.set('__Host-psk_account',f.raw);
- assert.equal((await f.call('/api/workspace',undefined,{cookies:forged})).status,401);
+ assert.equal((await f.call('/api/workspace',undefined,{cookies:forged})).status,401);assert.equal((await f.call('/api/account/security-status',undefined,{cookies:forged})).status,401);
  assert.deepEqual(f.DB.sql.prepare('SELECT * FROM accounts').get(),f.baseline);assert.deepEqual(f.DB.sql.prepare('SELECT * FROM workspaces').get(),f.workspace);
 });
 test('unexpected additional account blocks bootstrap and exact main package refuses the QA realm',async t=>{
@@ -82,7 +87,7 @@ test('stable owner setup entry survives preview and account login without relaxi
  const fictionalPassword='fictional-owner-navigation-only',salt=randomBytes(16);
  f.DB.sql.prepare('UPDATE accounts SET password_hash=?,password_salt=?,password_iterations=100000 WHERE id=?').run(pbkdf2Sync(fictionalPassword,salt,100000,32,'sha256').toString('base64url'),salt.toString('base64url'),f.ownerId);
  const signedIn=await navigate('/__preview/account/login',{email:'owner@example.invalid',password:fictionalPassword,next:'/owner-setup'});assert.equal(signedIn.status,303);assert.equal(signedIn.location,'/owner-setup');
- const ready=await navigate('/owner-setup?next=https://evil.example');assert.equal(ready.status,200);assert.match(ready.text,/Private owner transition/);assert.match(ready.text,/Verify enrollment access/);
+ const ready=await navigate('/owner-setup?next=https://evil.example');assert.equal(ready.status,200);assert.match(ready.text,/Account security/);assert.match(ready.text,/Verify enrollment access/);
  assert.equal((await navigate('/owner-setup',{})).status,405);
  const unsafe=await navigate('/__preview/login?next=%2F__preview%2Fpasskeys');assert.match(unsafe.text,/name="next" value="\/"/);
  f.DB.sql.prepare("INSERT INTO passkey_accounts(account_id,user_handle,mode,epoch,created_at) VALUES(?,?,'passkey',0,1)").run(f.ownerId,'fictional-handle');cookies.delete('__Host-psk_account');

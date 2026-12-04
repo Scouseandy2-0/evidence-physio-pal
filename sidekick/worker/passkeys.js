@@ -4,7 +4,7 @@ import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistra
 import {isoBase64URL} from '@simplewebauthn/server/helpers';
 import {sameOrigin} from './request-origin.js';
 import {passkeyCandidate,invalidPasskeyConfig,assistedEnrollmentCandidate} from './passkey-policy.js';
-import {readCookie,normalizeEmail,cleanDisplayName} from './accounts.js';
+import {readCookie,normalizeEmail,cleanDisplayName} from './account-identifiers.js';
 import {passkeyPage} from './passkey-page.js';
 import {migrationProof,validMigrationCode} from './passkey-assistance.js';
 
@@ -360,7 +360,7 @@ export async function passkeyRouter(request,env){
   if(!passkeyCandidate(env))return path.startsWith(prefix)?json({error:'Not found'},404):null;
   try{
     relyingParty(request,env);
-    if(path==='/__preview/passkeys'&&request.method==='GET')return passkeyPage({assisted:assistedEnrollmentCandidate(env)});
+    if(path==='/__preview/passkeys'&&request.method==='GET')return passkeyPage({assisted:assistedEnrollmentCandidate(env),owner:typeof OWNER_ACCOUNT_UI!=='undefined'&&OWNER_ACCOUNT_UI});
     if(path==='/__preview/passkeys.js'&&request.method==='GET'){
       const client=typeof PHYSIOSIDEKICK_PASSKEY_CLIENT==='undefined'?'':PHYSIOSIDEKICK_PASSKEY_CLIENT;
       requireThat(client,503);return new Response(client,{headers:{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store, private'}});
@@ -376,7 +376,7 @@ export async function passkeyRouter(request,env){
     if(path===prefix&&request.method==='GET'){
       const ctx=await context(request,env);requireThat(ctx,401);
       const rows=(await env.DB.prepare('SELECT id,device_type,backed_up,created_at,last_used_at FROM passkey_credentials WHERE account_id=?').bind(ctx.account_id).all()).results;
-      return json({mode:ctx.mode||'legacy',level:ctx.level||'legacy',credentials:rows});
+      return json({mode:ctx.mode||'legacy',level:ctx.level||'legacy',recoveryReady:!!ctx.recovery_hash,credentials:rows});
     }
     requireThat(request.method==='POST',405);requireThat(sameOrigin(request),403);
     await limit(request,env,path.slice(prefix.length));const input=await body(request);

@@ -4,6 +4,12 @@ on:
     branches: [fix/email-recovery-20261202-163755]
     paths:
       - .github/workflows/sidekick-auth-release-checks.yml
+      - sidekick/release/**
+      - sidekick/preview/session-verifier.js
+      - sidekick/worker/account-identifiers.js
+      - sidekick/worker/passkeys.js
+      - sidekick/worker/passkey-page.js
+      - sidekick/web/passkey-client.js
       - sidekick/qa/owner-*
       - sidekick/qa/operator-grants.js
       - sidekick/qa/deploy/owner-*
@@ -45,10 +51,12 @@ jobs:
           node-version: 24
       - name: Install pinned test dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
+      - name: Verify clean owner source and selected release
+        run: node scripts/verify-clean-owner-release.mjs
       - name: Verify owner artifacts and bounded hosted evidence
         run: node scripts/verify-owner-release.mjs
       - name: Exercise compiled owner scope and operator transactions
-        run: node --test tests/owner-transition.test.js tests/owner-release.test.js tests/owner-main-migration.test.js tests/operator-grants.test.js
+        run: node --test tests/owner-transition.test.js tests/owner-settings.test.js tests/owner-release.test.js tests/owner-main-migration.test.js tests/operator-grants.test.js
       - name: Verify pinned QA and maintenance artifacts
         run: node scripts/verify-passkey-release-artifacts.mjs
       - name: Exercise operator safeguards and main promotion refusal

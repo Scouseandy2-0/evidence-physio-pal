@@ -35,7 +35,7 @@ try{
  };
  const api=(action,body)=>call('/api/account/passkeys/'+action,body);
  assert.equal((await call('/api/account')).data.account.id,id);assert.equal((await call('/__preview/account/recovery')).status,200);checks.push('Existing guard session and native recovery remain functional before activation');
- assert.match((await call('/__preview/passkeys')).data,/Private owner transition/);assert.ok((await call('/__preview/passkeys.js')).data.length>1000);checks.push('Owner page and self-hosted client are bundled');
+ assert.match((await call('/__preview/passkeys')).data,/Account security/);assert.ok((await call('/__preview/passkeys.js')).data.length>1000);checks.push('Owner page and self-hosted client are bundled');
  assert.equal((await api('bootstrap',{emergencyCode:emergency})).status,200);assert.equal((await call('/api/workspace')).status,401);checks.push('Bootstrap is enrollment-only');
  const opts=await api('register/options',{}),device=await authenticator({origin,rpID:new URL(origin).hostname,handle:opts.data.options.user.id});assert.equal((await api('register/finish',{ceremony:opts.data.ceremony,response:await device.registration(opts.data.options.challenge)})).status,201);
  const sign=async()=>{const options=await api('auth/options',{});assert.equal((await api('auth/finish',{ceremony:options.data.ceremony,response:await device.assertion(options.data.options.challenge)})).status,200);};

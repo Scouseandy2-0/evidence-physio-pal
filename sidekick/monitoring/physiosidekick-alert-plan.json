@@ -1,0 +1,22 @@
+{
+  "name": "PhysioSidekick platform failures",
+  "enabled": false,
+  "worker": "physiosidekick-preview",
+  "dataset": "events.workersInvocations",
+  "filters": {"scriptName": "physiosidekick-preview", "statusNotEqual": "success"},
+  "metric": "count",
+  "comparison": ">=",
+  "threshold": 1,
+  "averagingWindow": "1m",
+  "executionInterval": "automatic",
+  "repeatNotificationAfter": "1h",
+  "proposedRecipient": "theconfidentphysio@gmail.com",
+  "deliveryApprovalRequired": true,
+  "accountUiDatasetAndFieldsObserved": true,
+  "providerRuleCreated": false,
+  "providerDeliveryTested": false,
+  "coverage": "Platform invocation failures; handled HTTP 5xx need a separate fixed service_unavailable log query. Expected disabled-billing 503 and ordinary 4xx must not trigger that query.",
+  "notificationContent": ["fixed service category", "status", "release", "UTC time"],
+  "forbiddenContent": ["credentials", "codes", "cookies", "request/response bodies", "portfolio notes", "URLs or queries", "recipient records"],
+  "limit": "Prepared from the actual Free-account monitor wizard; not enabled, persisted or delivery-accepted. Dataset sampling means absence of events is not proof of service health. No paid upgrade or message was sent."
+}

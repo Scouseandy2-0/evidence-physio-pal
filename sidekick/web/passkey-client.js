@@ -8,7 +8,10 @@ async function api(action,data){
 }
 async function list(){
   const result=await api(''),container=document.querySelector('#credentials');container.replaceChildren();
-  document.querySelector('#mode').textContent=`Account access: ${result.mode}. Current session: ${result.level}.`;
+  document.querySelector('#mode').textContent=result.mode==='passkey'?'Passkey-only access is enabled.':'Normal sign-in remains available.';
+  const recoveryStatus=document.querySelector('#recovery-status');if(recoveryStatus)recoveryStatus.textContent=result.recoveryReady?'A recovery code is configured. Keep your saved copy; generating another replaces it.':'No passkey recovery code is configured. Sign in with your passkey, then generate and save one.';
+  document.querySelector('#generate-recovery').textContent=result.recoveryReady?'Replace recovery code':'Generate recovery code';
+  document.querySelector('#bootstrap').hidden=result.credentials.length>0||['enroll','recover'].includes(result.level);
   for(const credential of result.credentials){
     const row=document.createElement('li'),text=document.createElement('span'),button=document.createElement('button');
     text.textContent=`${credential.device_type==='multiDevice'?'Synced':'Device'} passkey, added ${new Date(credential.created_at).toLocaleDateString()}. `;
@@ -20,9 +23,9 @@ async function list(){
 let busy=false,closed=false;
 async function run(action){
   if(busy||closed)return;busy=true;status.textContent='Working…';
-  for(const element of document.querySelectorAll('button'))element.disabled=true;
+  const disabledBefore=new WeakMap();for(const element of document.querySelectorAll('button')){disabledBefore.set(element,element.disabled);element.disabled=true;}
   try{await action();}catch(error){status.textContent=error.name==='NotAllowedError'?'Passkey prompt cancelled or timed out. You can try again.':error.message;}
-  finally{busy=false;for(const element of document.querySelectorAll('button'))element.disabled=closed;}
+  finally{busy=false;for(const element of document.querySelectorAll('button'))if(closed||disabledBefore.has(element))element.disabled=closed||disabledBefore.get(element);}
 }
 document.querySelector('#signin').addEventListener('click',()=>run(async()=>{
   const options=await api('auth/options',{}),response=await startAuthentication({optionsJSON:options.options});
@@ -53,7 +56,7 @@ document.querySelector('#recover').addEventListener('submit',event=>{event.preve
   const data={email:form.elements.email.value,code:form.elements.code.value.trim(),requestId:recoveryRequestId};
   await api('recover',data);form.elements.code.value='';status.textContent='Recovery code consumed and previous passkeys revoked. Add a new passkey now; this enrollment session lasts five minutes. Keep this page open until sign-in succeeds.';
 });});
-document.querySelector('#invite').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
+document.querySelector('#invite')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(async()=>{
   const data=Object.fromEntries(new FormData(form));form.elements.code.value='';
   const options=await api('invite/options',data),response=await startRegistration({optionsJSON:options.options});
   await api('invite/finish',{ceremony:options.ceremony,response});status.textContent='Invited account created. Sign in with your passkey, then save a recovery code.';
@@ -88,3 +91,6 @@ document.querySelector('#close-account')?.addEventListener('submit',event=>{
     status.textContent='This account and its workspace were closed. Its passkeys, recovery access and sessions were removed.';
   });
 });
+
+// Status only: never automatically prompt for a passkey or generate recovery.
+list().catch(()=>{status.textContent='Sign in to view your account security status.';});

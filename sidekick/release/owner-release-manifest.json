@@ -1,0 +1,97 @@
+{
+  "kind": "owner-only-free-release",
+  "sources": [
+    {
+      "file": "package-lock.json",
+      "sha256": "995782f2182f85d7d6bb95c5d718a5cb4400b47f0f3fa3d5983c6f6d41a1dfb4"
+    },
+    {
+      "file": "preview/session-verifier.js",
+      "sha256": "bc1356cb791ece61f29635032527edc74b407c9c769ef28be4e6127aa4c39260"
+    },
+    {
+      "file": "release/account-controls.js",
+      "sha256": "02200716f0b750b9d4a4ad7a641839dbc51c7d3fcfd5f45301caaede3c1d4461"
+    },
+    {
+      "file": "release/baselines/guard.mjs",
+      "sha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148"
+    },
+    {
+      "file": "release/owner-entry.js",
+      "sha256": "637993a8b765337260260a4fd65ced61f92a86a3c6ff91c4d74add0e86cbb94e"
+    },
+    {
+      "file": "release/owner-policy.js",
+      "sha256": "38238d7d8fccd8c3afb1149041c77ee12b08ef0cc8f9623e7f895dc4276c385b"
+    },
+    {
+      "file": "scripts/build-owner-release.mjs",
+      "sha256": "a06af58494cfe6159aa0538c0d93750d6c4f32417890bdd130e6b06d226c3f65"
+    },
+    {
+      "file": "worker/account-identifiers.js",
+      "sha256": "fe6ddc619be162f874b8e9fb6f8162d072bb0802192408ffcadac324d9016e46"
+    },
+    {
+      "file": "worker/passkey-assistance.js",
+      "sha256": "f0b3cb57a20da2bb2a2d95b1361b6c7440816747c1e5ba09c558563d29eaba5b"
+    },
+    {
+      "file": "worker/passkey-close.js",
+      "sha256": "ca6df53fdd9fb576f2fb57180b9baefcc62627782b900c166b525afcb3a75ea8"
+    },
+    {
+      "file": "worker/passkey-page.js",
+      "sha256": "a297bc9188aee318cc94785341666ce911814b40d574819a04fc94d2a66102d5"
+    },
+    {
+      "file": "worker/passkey-prime.js",
+      "sha256": "1b2d7e45db01d32bf3885724bfab302ce52b9cb16dd2959d848172530d637cbe"
+    },
+    {
+      "file": "worker/passkeys.js",
+      "sha256": "188c41b6723ce9163743d109b193a341dd8c6ee6f7b98d6a1d7b3782af67f48f"
+    },
+    {
+      "file": "worker/publication-budget.js",
+      "sha256": "8aecae31e71fa3d0f38d1531165e82d2b3f70b9dab1d778fcde6ab9eaf43413d"
+    },
+    {
+      "file": "worker/request-origin.js",
+      "sha256": "2a6b7d7ae3ce50bac91c48378dcae8876d112fb35290b4c0dfe1ed724c39bace"
+    },
+    {
+      "file": "worker/security.js",
+      "sha256": "20bb736300c0c16808783879b70cef3edfe24d24bddf08d0686570e56ec4aae8"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "owner-transition-qa.mjs",
+      "origin": "https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev",
+      "ownerId": "owner-transition-fixture-v2",
+      "sha256": "4ec1b5d3b89b9009f84f0c527b5ebce363919b2b0df9a7511c163cbfaa75b78a",
+      "bytes": 555243,
+      "gzipBytes": 159823
+    },
+    {
+      "file": "owner-transition-main.mjs",
+      "origin": "https://physiosidekick-preview.theconfidentphysio.workers.dev",
+      "ownerId": "preview-owner",
+      "sha256": "d570cb0bf1c05e7dbbc2a751f82b54731c48f2f60135c26b24b780a96921bd8c",
+      "bytes": 555096,
+      "gzipBytes": 159776
+    }
+  ],
+  "forbiddenSourceModulesAbsent": true,
+  "guardBaseSha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148",
+  "target": {
+    "worker": "physiosidekick-preview",
+    "database": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd"
+  },
+  "defaultSourcePromotionAllowed": false,
+  "credentialsReset": false,
+  "migrationsRequired": [],
+  "automaticDeployment": false
+}
