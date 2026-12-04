@@ -1,0 +1,13 @@
+{
+  "file": "owner-transition-hosted-qa.mjs",
+  "sha256": "5ba8f907d07da68e08223a5f45ec22354370419165d0c55254e16a8b24b787c5",
+  "bytes": 828555,
+  "gzipBytes": 233824,
+  "revision": "owner-transition-bridge-r1",
+  "stages": 20,
+  "targetWorker": "physiosidekick-signin-qa-8762a559982e",
+  "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",
+  "mainDeployed": false,
+  "cronAdded": false,
+  "scope": "Existing disposable only. New owner wrapper acceptance; no real enrollment or messages."
+}

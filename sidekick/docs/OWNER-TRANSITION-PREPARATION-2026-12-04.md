@@ -65,8 +65,9 @@ Real-device acceptance remains the earlier QA RP only; it cannot certify a new R
 
 ## Still required before publication/cutover
 
-New wrapper local workerd/HTTP acceptance, hosted QA per-route CPU and exact build
-review; compatible rollback/maintenance and journal/preflight checks; then a safe
+The new wrapper passed 8 local workerd/HTTP checks, including maintenance and
+compatible resumption, and its controlled transport passed 20 local HTTP stages
+with cleanup. Hosted QA per-route CPU and exact build review are still pending; compatible rollback/maintenance and journal/preflight checks; then a safe
 optional owner enrollment on the real RP with private proof of saved emergency
 code and personally performed device prompts. Never force activation or replace
 owner credentials to finish a test. After any enrollment, use a compatible wrapper

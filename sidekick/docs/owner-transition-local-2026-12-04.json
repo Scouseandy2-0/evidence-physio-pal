@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04",
+  "candidateSourceCommit": "c1c4fec8734bf85542be12cea660e991d88bfa7e",
+  "packageTestGroupsPassed": 4,
+  "bundledWorkerdChecksPassed": 8,
+  "controlledTransportHttpStagesPassed": 20,
+  "controlledTransportCleanupPassed": true,
+  "compatibleMaintenanceResumptionPassed": true,
+  "hostedCpuAccepted": false,
+  "mainDeployed": false,
+  "scope": "New owner transition only. Local fictional fixtures, no device, messaging or provider restore repeats."
+}
