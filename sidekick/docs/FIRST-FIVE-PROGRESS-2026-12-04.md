@@ -4,7 +4,9 @@ Selected owner release is live as 1f228fd3-ad93-4c26-a189-b078c9eb9eb7,
 published 4 December at 20:53:27 UTC from immutable source 4a37bc9.
 See owner-account-settings-live-2026-12-04.json. Existing owner passkey/recovery
 setup is completed and retained. Tasks 1 and 2 are implemented and deployed;
-tasks 3–5 remain prepared/partially evidenced with the external requirements below.
+task 4's platform-failure monitor is now enabled and delivery-accepted (see
+operator-alert-delivery-2026-12-04.json). Tasks 3 and 5 retain external requirements;
+handled app HTTP 5xx coverage remains outside this accepted platform rule.
 
 1. Account experience implemented in the selected owner release. Normal app HTML
    loads a small same-origin enhancement: Passkeys & recovery appears in the
@@ -34,11 +36,14 @@ tasks 3–5 remain prepared/partially evidenced with the external requirements b
    confidential second sender is established. New contact details are not proof.
    Do not enable public registration, owner reset or same-mailbox double delivery.
 4. The actual Free Cloudflare account offers Workers Invocations, Workers Logs and
-   Issues datasets. An unsaved threshold draft was scoped to this Worker and
-   non-success platform outcomes, >=1, one-minute window, hourly repeat. See
-   monitoring/physiosidekick-alert-plan.json. The draft was NOT created/enabled;
-   no destination was verified by delivery and no notification was sent. Approve
-   the exact operator destination/test before enabling or calling this complete.
+   Issues datasets. After the owner's specific approval, the platform-failure
+   rule was created/enabled and read back: exact account/Worker, non-success
+   outcomes, >=1, one-minute average/evaluation, repeat after one hour while active.
+   Exactly one provider sample notification was received in the approved support
+   inbox with SPF/DKIM/DMARC pass. No app failure was induced. See
+   monitoring/physiosidekick-alert-plan.json and operator-alert-delivery-2026-12-04.json.
+   This completes platform-rule setup and delivery acceptance, not all app error
+   coverage. One-hour repeats are not proof of a global cap across new incidents.
    The existing logs are enabled at 100%, traces/issues disabled, no export
    destination or cron. Generic warn messages are not themselves Issues errors.
 5. Supplier evidence advanced, not certified complete. Current official Resend
@@ -55,8 +60,8 @@ tasks 3–5 remain prepared/partially evidenced with the external requirements b
 
 - A private established recipient/verified-email mapping AND independent previously
   verified second channel/sender for a fictional delivery test. No raw codes in chat.
-- Approval for one non-secret monitoring test to the advertised support mailbox
-  and the bounded ongoing rule, after final provider query/destination validation.
+- Monitoring delivery approval and the platform-rule delivery test are complete;
+  no further approval or repeat test is due for that unchanged destination/rule.
 - Read-only access/account evidence for the actual Resend plan/domain/Documents,
   and support-mailbox security/contract/retention configuration. Do not ask for API
   keys or passwords in chat. Do not automatically buy Workspace/SMS/Cloudflare.
@@ -74,8 +79,9 @@ Public supplier sources, reviewed 4 December:
 - https://workspace.google.com/intl/en_uk/terms/workspace-personal-terms/
 
 Cloudflare Observability pricing changed on 1 December: older Free log retention
-figures must not be treated as current plan evidence. Current maximum retention
-in the Workers Logs docs is seven days; actual plan/settings still need matching.
+figures must not be treated as current plan evidence. The actual account Plans
+page now confirms Current plan Free ($0), seven-day retention, 0.5 GB/day
+ingestion, pausing at the limit and resuming at 00:00 UTC, with alerts included.
 A region label is not a jurisdiction guarantee. An @gmail.com address alone is not
 sufficient to infer whether any Workspace Personal/business agreement applies.
 
@@ -105,9 +111,11 @@ workspace contents, token, key ID or recovery digest was selected.
 ## Next operator action
 
 No repeat owner enrollment or personal device checklist is due. Batch the
-remaining requests: permission for a non-secret alert test and bounded ongoing
-notifications to the advertised operator mailbox; a private established pair of
-independent verified delivery channels/senders; and authenticated read-only
-supplier-account evidence. Never request passwords/API keys/setup codes in chat.
-Do not call invited-user delivery, operational alerting or supplier verification
-complete until each external acceptance has actual evidence.
+remaining requests: a private established pair of independent verified delivery
+channels/senders, and authenticated read-only supplier-account evidence.
+The alert destination/test is already authorised and delivered; do not ask again.
+Resend's login page and Google Account security page are signed out in the cloud
+browser. The user must select/sign in to their existing accounts privately; no
+new accounts, contracts, upgrades or security-setting changes are authorised here.
+Never request passwords/API keys/setup codes in chat. Do not call invited-user
+delivery or supplier verification complete without actual acceptance evidence.
