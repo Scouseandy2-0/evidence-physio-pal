@@ -1,3 +1,22 @@
+## Live optional owner setup enabled — 4 December 2026, 16:22 UTC
+
+Specific publication approval received. Main Worker now runs pinned owner overlay
+version 43285992 (artifact source 5639356, SHA c565bd56b4db2ce93498fc4a77e916720d8d83ef8a3f3066c36859bb5e16e540).
+Schema installer fd9c97d7 applied only 0010/0011 in reviewed atomic batches; both
+hash journals match, D1 journal has 11 entries, neither 0009 nor 0012 applied.
+Non-content account/session/workspace baseline unchanged; zero enrollment state
+at publication. Assets/bindings/flags unchanged, no cron, paid upgrade or sending.
+See owner-optional-live-2026-12-04.json. Default source promotion stays BLOCKED.
+
+The setup address redirects to the existing protected gate with the correct next
+path. No owner secrets were entered or read. Main-origin Face ID enrollment and
+recovery saving await the owner. Normal account login/recovery remain until an
+explicit owner activation. After ANY enrollment use only compatible owner code or
+pinned fail-closed maintenance; never roll back to password-only code.
+After the owner says done, inspect policy/credential/last-used/session metadata
+and temporary state WITHOUT secret values, then save a sanitized handover.
+Earlier statements that main is unchanged are historical below this checkpoint.
+
 # Optional owner enrollment rollout — 4 December 2026
 
 Status: prepared; main unchanged. Default source promotion remains blocked.

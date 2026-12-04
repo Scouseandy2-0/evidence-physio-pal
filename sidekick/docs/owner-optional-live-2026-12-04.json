@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-04",
+  "branchHeadAtApproval": "e27ac0df87520e94d888d5c8b9a6f130dcd521bd",
+  "artifactSourceCommit": "56393569cce09e23bbbb19b5b59d5ad0ca13a366",
+  "specificOwnerSetupApprovalReceived": true,
+  "worker": "physiosidekick-preview",
+  "database": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+  "schemaInstaller": {
+    "versionPrefix": "fd9c97d7",
+    "deployedAt": "2026-12-04T16:20:27Z",
+    "sha256": "3aa4136e345f6ac0eab91656c415ce8a3f9e397d6705ce697247fced32e04d8b",
+    "manualScheduleInvocations": 1
+  },
+  "optionalOwnerSetup": {
+    "versionPrefix": "43285992",
+    "deployedAt": "2026-12-04T16:22:50Z",
+    "sha256": "c565bd56b4db2ce93498fc4a77e916720d8d83ef8a3f3066c36859bb5e16e540",
+    "legacyLoginAndRecoveryPreservedUntilExplicitActivation": true
+  },
+  "migrationAcceptance": {
+    "files": [
+      "0010_passkey_candidate.sql",
+      "0011_passkey_recovery_resume.sql"
+    ],
+    "hashJournalRows": 2,
+    "hashesMatchPinnedPlan": true,
+    "d1JournalEntries": 11,
+    "migration0009Applied": false,
+    "migration0012Applied": false,
+    "expectedSchemaObjectsIncludingHashJournal": 12
+  },
+  "continuity": {
+    "aggregateAccountUpdateSessionAndWorkspaceBaselineUnchanged": true,
+    "rawAccountCredentialsRecoveryOrWorkspaceContentSelected": false,
+    "verificationLimit": "Main non-content counts/update metadata/revisions/lengths, not exported data or a real-owner QA journey. Exact DDL and prior fictional byte-preservation checks retained."
+  },
+  "preMigrationRecoveryPoint": {
+    "available": true,
+    "recordedAt": "2026-12-04T16:21:20.461Z",
+    "rawBookmarkOmitted": true,
+    "restored": false
+  },
+  "postPublicationEnrollmentCounts": {
+    "policies": 0,
+    "credentials": 0,
+    "passkeySessions": 0,
+    "challenges": 0
+  },
+  "safety": {
+    "assetsAndDatabaseAndRateLimiterBindingsRetained": true,
+    "accountMode": "multi",
+    "billingEnabled": false,
+    "merchantReady": false,
+    "cronConfigured": false,
+    "previewUrlsEnabled": false,
+    "paidPlanChange": false,
+    "publicRegistration": false,
+    "assistedIssuance": false,
+    "messageSent": false,
+    "ownerCredentialChangedByAssistant": false
+  },
+  "verifiedSetupEntryUrl": "https://physiosidekick-preview.theconfidentphysio.workers.dev/__preview/login?next=%2F__preview%2Fpasskeys",
+  "liveBoundaryCheck": "Setup navigation redirects to existing protected preview login with exact next path. No owner secrets entered; gated setup rendering/device acceptance remains personal.",
+  "mainOriginRealDeviceAcceptance": false,
+  "passkeyOnlyActivated": false,
+  "defaultSourcePromotionAllowed": false,
+  "qaWorkerChangedThisBatch": false,
+  "next": "Owner signs in normally on iPhone, proves existing emergency code privately, adds and verifies main-origin passkey and saves new recovery privately. Leave passkey-only activation off until receipt review. After done, inspect metadata without secrets and save sanitized handover."
+}
