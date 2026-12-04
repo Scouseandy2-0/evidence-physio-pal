@@ -1,3 +1,24 @@
+## Completed optional owner setup — 4 December 2026
+
+Owner confirmed generating and privately saving the new recovery code. Independent
+read-only main D1 metadata now confirms recovery digest/issue marker present, one
+registered and authenticated passkey, and one active verified session. The private
+saving is the owner report; no code/hash/key/token/ID/email/content was read.
+See owner-optional-setup-complete-2026-12-04.json.
+
+Temporary state is clear: zero active enrollment sessions, zero owner/main-origin
+challenges, recovery-resumption fields clear. No cleanup mutation was necessary.
+Retain the real passkey and active session. Original emergency recovery remains
+configured, original account update metadata unchanged and workspace present.
+
+Optional owner setup is COMPLETE. No personal action is outstanding for this
+phase. Policy is still legacy, epoch 0: passkey-only access has NOT been activated
+and must never be inferred from completion of optional enrollment. Normal login
+and original recovery remain. Main stays version 99f0528e; no deployment in this
+readback. Default source/KDF promotion remains blocked. Any later rollback must
+preserve existing keys/policy/session semantics (compatible wrapper or maintenance).
+Earlier incomplete-recovery notes below are historical and superseded.
+
 ## Current owner receipt — passkey verified; recovery still missing
 
 After the owner reported done, main D1 status metadata confirmed one registered

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "branchHeadAtReadback": "bd19b285663db34d8d0a5affe18bdafc13b8322c",
+  "mainVersionPrefix": "99f0528e",
+  "status": "Optional owner passkey setup completed; passkey-only activation remains off.",
+  "scope": "Personal main-origin enrollment/sign-in and recovery readiness. Secret-free read-only D1 status verification; no repeated device/clinical/export/Stripe QA.",
+  "passkeyRegistrationVerified": true,
+  "mainOriginPasskeySignInVerified": true,
+  "registeredPasskeys": 1,
+  "authenticatedPasskeys": 1,
+  "activeVerifiedSessions": 1,
+  "passkeyRecoveryConfigured": true,
+  "passkeyRecoveryIssued": true,
+  "ownerReportedRecoverySavedPrivately": true,
+  "recoveryVerificationLimit": "Server confirms recovery digest/issue-marker presence; private saving is the owner report. No recovery secret was read, copied, printed or redeemed by the assistant.",
+  "mode": "legacy",
+  "policyEpoch": 0,
+  "passkeyOnlyActivated": false,
+  "originalEmergencyCodeStillConfigured": true,
+  "originalAccountUpdateUnchanged": true,
+  "ownerWorkspacePresent": true,
+  "cleanup": {
+    "activeEnrollmentSessions": 0,
+    "ownerPendingChallenges": 0,
+    "mainPendingChallenges": 0,
+    "recoveryResumeStateClear": true,
+    "mutationNeeded": false,
+    "ownerPasskeyAndVerifiedSessionRetained": true
+  },
+  "credentialGeneratedOrChangedByAssistant": false,
+  "mainDeploymentThisReadback": false,
+  "defaultSourcePromotionAllowed": false,
+  "messagesOrCodesSent": false,
+  "nextPersonalStep": null,
+  "limits": [
+    "Optional owner-only setup, not global/public authentication rollout.",
+    "Normal owner login and original recovery remain; no implicit passkey-only activation.",
+    "Default engineering-source/KDF promotion stays blocked; no 0009, paid Cloudflare, live Stripe or anatomy work.",
+    "Any future rollback must preserve enrolled keys/policy/session semantics using compatible owner package or pinned fail-closed maintenance."
+  ]
+}
