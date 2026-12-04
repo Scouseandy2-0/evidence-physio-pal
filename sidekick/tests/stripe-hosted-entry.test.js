@@ -4,7 +4,7 @@ import {createStripeHostedFixture,safeStripeDiagnostic} from '../qa/stripe-hoste
 
 const now=1_800_000_000_000,token='a'.repeat(64),marker='b'.repeat(64),run='c'.repeat(24);
 const host='https://physiosidekick-billing-qa-'+run.slice(0,12)+'.theconfidentphysio.workers.dev';
-function setup({dbMarker=marker,...overrides}={}){
+function setup({dbMarker=marker, portalSession={}, ...overrides}={}){
  let reads=0;const calls=[];
  const env={QA_MODE:'stripe-hosted-fixture-v1',QA_ORIGIN:host,QA_RUN_ID:run,QA_DEADLINE_MS:String(now+600000),
    QA_CONTROLLER_TOKEN:token,QA_DB_MARKER:marker,STRIPE_MODE:'test',STRIPE_ACCOUNT_ID:'acct_1UgcxcJJqY1gvwew',
@@ -14,7 +14,15 @@ function setup({dbMarker=marker,...overrides}={}){
    ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'unused-fixture-admin',
    DB:{prepare(sql){reads++;assert.match(sql,/FROM billing_qa_guard WHERE run_id = \?/);
      return {bind(id){assert.equal(id,run);return{first:async()=>({marker:dbMarker})};}};}},...overrides};
- const fixture=createStripeHostedFixture({clock:()=>now,billing:async q=>{calls.push(q);return Response.json({billing:true});},
+ const fixture=createStripeHostedFixture({clock:()=>now,billing:async (q,_env,_factory,qa)=>{
+   calls.push(q);
+   if(new URL(q.url).pathname==='/api/billing/portal'){
+    const url='https://billing.stripe.com/p/session?secret=test_fictional';
+    qa.onPortalCreated({object:'billing_portal.session',livemode:false,customer:'cus_fictional',configuration:'bpc_fictional',
+      return_url:host+'/#plans',url,...portalSession},'cus_fictional');
+    return Response.json({url});
+   }
+   return Response.json({billing:true});},
    membership:async q=>{calls.push(q);return Response.json({status:true});}});
  const req=(path,init={},base=host)=>fixture.fetch(new Request(base+path,init),env);
  return {req,calls,reads:()=>reads};
@@ -79,4 +87,23 @@ test('sanitized checkout diagnostics drop upstream messages, IDs, keys and unkno
   code:'parameter_unknown',param:'integration_identifier',httpStatus:400});
  assert.deepEqual(safeStripeDiagnostic('unsafe',{type:'unsafe',param:'unsafe',code:'unsafe'}),
   {phase:'checkout',type:'internal'});
+});
+
+test('portal-only mode refuses Checkout and webhooks and attests exact Stripe response privately',async()=>{
+ const x=setup({QA_PORTAL_ONLY:'true'});
+ assert.equal((await x.req('/api/billing/checkout',post)).status,404);
+ assert.equal((await x.req('/api/billing/webhook',{method:'POST',headers:{'stripe-signature':'dummy'}})).status,404);
+ assert.equal(x.reads(),0);
+ const response=await x.req('/api/billing/portal',post);
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('cache-control'),'no-store, private');
+ assert.deepEqual(await response.json(),{url:'https://billing.stripe.com/p/session?secret=test_fictional',
+   customer:'cus_fictional',sandboxVerified:true});
+ for(const portalSession of [{livemode:true},{customer:'cus_wrong'},{configuration:'bpc_wrong'},
+   {return_url:'https://else.example.invalid/'},{url:'https://billing.stripe.com/p/session?secret=other'}]){
+   const other=setup({portalSession});
+   const rejected=await other.req('/api/billing/portal',post);
+   assert.equal(rejected.status,502);
+   assert.equal((await rejected.json()).url,undefined);
+ }
 });

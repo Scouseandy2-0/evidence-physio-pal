@@ -129,6 +129,9 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
    if(!row.stripe_customer_id)return memberJSON({error:'No billing account is linked to this account.'},409);
    phase='account';await verifyStripeAccount(stripe,env);
    phase='portal';const portal=await stripe.billingPortal.sessions.create({customer:row.stripe_customer_id,configuration:env.STRIPE_PORTAL_CONFIGURATION,return_url:`${url.origin}/#plans`});
+   if(env.STRIPE_MODE==='test'&&/^[a-f0-9]{24}$/.test(qa.fixtureRun??'')&&owner==='billing-qa-'+qa.fixtureRun&&typeof qa.onPortalCreated==='function'){
+    qa.onPortalCreated(portal,row.stripe_customer_id);
+   }
    return memberJSON({url:portal.url});
   }
   if(url.pathname!=='/api/billing/checkout')return memberJSON({error:'Not found'},404);

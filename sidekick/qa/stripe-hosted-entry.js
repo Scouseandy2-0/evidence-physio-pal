@@ -56,6 +56,7 @@ export function createStripeHostedFixture({ clock=Date.now, billing=billingAPI, 
         {headers:{...security,'content-type':'text/html; charset=utf-8'}});
     }
     if(!routes.has(url.pathname))return unavailable();
+    if(env.QA_PORTAL_ONLY==='true'&&['/api/billing/checkout','/api/billing/webhook'].includes(url.pathname))return unavailable();
     const webhook=url.pathname==='/api/billing/webhook';
     if(webhook){
       if(request.method!=='POST'||!request.headers.has('stripe-signature'))return unavailable();
@@ -82,9 +83,23 @@ export function createStripeHostedFixture({ clock=Date.now, billing=billingAPI, 
       const scoped=new Request(request,{headers});
       if(url.pathname==='/api/membership')return await membership(scoped,env);
       if(webhook)return await billing(scoped,env);
-      let diagnostic;
+      let diagnostic, portalReceipt;
       const response=await billing(scoped,env,undefined,{fixtureRun:env.QA_RUN_ID,
+        onPortalCreated:(session,customer)=>{
+          if(session?.object==='billing_portal.session'&&session.livemode===false&&
+            typeof customer==='string'&&/^cus_[A-Za-z0-9_]+$/.test(customer)&&
+            session.customer===customer&&session.configuration===env.STRIPE_PORTAL_CONFIGURATION&&
+            session.return_url===url.origin+'/#plans'){
+            portalReceipt={url:session.url,customer};
+          }
+        },
         onFailure:(phase,error)=>{diagnostic=safeStripeDiagnostic(phase,error);}});
+      if(url.pathname==='/api/billing/portal'&&response.status===200){
+        const body=await response.json();
+        if(!portalReceipt||typeof body.url!=='string'||body.url!==portalReceipt.url)
+          return json({error:'Stripe did not confirm the exact sandbox portal session.'},502);
+        return json({url:body.url,sandboxVerified:true,customer:portalReceipt.customer});
+      }
       if(response.status!==503||!diagnostic)return response;
       return json({error:'Sandbox billing handler could not complete the request.',diagnostic},503);
     }catch{return unavailable();}

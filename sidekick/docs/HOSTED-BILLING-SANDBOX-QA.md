@@ -42,3 +42,20 @@ The launcher and guard tests passed locally, including the pinned Wrangler dry b
 The launcher now reuses an active marked QA portal (including one already created by an earlier attempt) or a suitable active default sandbox portal. It does not create, deactivate or edit portal configurations. If none is available, it stops before it creates hosted resources. Hosted Checkout failures print only an HTTP status, a fixed phase, and allowlisted provider error categories; they never print raw provider messages, request IDs, credentials, or session URLs.
 
 The launcher independently matches the app-returned Checkout link against the open Stripe session for the tagged disposable test customer, with the annual amount, return origin and test-mode flags checked before opening it. Stripe URL path formats alone are not used to infer sandbox status. Cleanup allows a short propagation window after confirmed Worker deletion.
+
+## 4 December hosted receipt and portal follow-up
+
+The operator's v4 terminal receipt confirms the isolated hosted app created and reused
+the £79 annual sandbox Checkout, returned to the hosted fixture, and unlocked Paid
+after real signed Stripe sandbox webhook delivery. The run stopped at the launcher's
+legacy portal URL check, before opening the portal. No cleanup warning was reported.
+This is not a live billing test. The normal preview was not involved.
+
+The published Stripe API example uses an opaque query-string session secret, not the
+path suffix the previous launcher expected. Validate the Stripe session object
+(test mode, exact customer, selected configuration and exact return URL), bind it to
+the app's exact URL, and require the official HTTPS origin before opening it.
+`--portal-only` uses the same app handler with a separate fictional customer and
+disposable deployment, no subscription, no payment or webhook, and no modification
+to the sandbox portal configuration. The remaining hosted browser evidence is
+portal opening and return only, not invoice viewing or subscription changes.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fixtureNames,validatedPrice,correctSandbox,stripeBrowserUrl,createWorkerConfig,parseD1List,selectFixturePortal,checkoutFailure,providerOpenCheckout} from '../scripts/run-hosted-billing-sandbox.mjs';
+import {fixtureNames,validatedPrice,correctSandbox,verifiedPortalUrl,createWorkerConfig,parseD1List,selectFixturePortal,checkoutFailure,providerOpenCheckout} from '../scripts/run-hosted-billing-sandbox.mjs';
 
 const run='ae'.repeat(12), account='acct_1UgcxcJJqY1gvwew';
 const n=fixtureNames(run), date=Date.now()+3600000;
@@ -27,19 +27,21 @@ test('launcher selection fails closed on wrong amount, ambiguity, live or non-in
   assert.throws(()=>validatedPrice(rows,7900,'year'));
  }
 });
-test('browser opens only pinned Stripe origins with test-mode visit paths',()=>{
- assert.ok(stripeBrowserUrl('https://checkout.stripe.com/c/pay/cs_test_123#fixture','checkout'));
- assert.ok(stripeBrowserUrl('https://billing.stripe.com/p/session/test_abc123','portal'));
- for(const url of [
-  'https://checkout.stripe.com.example.invalid/c/pay/cs_test_123',
-  'https://checkout.stripe.com/c/pay/cs_live_123',
-  'https://bad@checkout.stripe.com/c/pay/cs_test_123',
-  'https://checkout.stripe.com:8443/c/pay/cs_test_123',
-  'javascript:void(0)',
- ]) assert.equal(stripeBrowserUrl(url,'checkout'),null);
- assert.equal(stripeBrowserUrl('https://billing.stripe.com/p/session/live_abc123','portal'),null);
+test('portal accepts Stripe query-form secrets without inferring test mode from URL shape',()=>{
+ const customer='cus_fixture', url='https://billing.stripe.com/p/session?secret=test_example';
+ const result={status:200,data:{url,customer,sandboxVerified:true}};
+ assert.equal(verifiedPortalUrl(result,customer),url);
+ assert.equal(verifiedPortalUrl(result,'cus_other'),null);
+ assert.equal(verifiedPortalUrl({status:502,data:result.data},customer),null);
+ assert.equal(verifiedPortalUrl({status:200,data:{url,customer}},customer),null);
+ for(const bad of ['http://billing.stripe.com/p/session?secret=x',
+   'https://billing.stripe.com:8443/p/session?secret=x',
+   'https://billing.stripe.com.example.invalid/p/session?secret=x',
+   'https://unwanted@billing.stripe.com/p/session?secret=x',
+   'https://billing.stripe.com/p/session?secret=x&secret=y',
+   'https://billing.stripe.com/p/session',
+ ]) assert.equal(verifiedPortalUrl({status:200,data:{...result.data,url:bad}},customer),null);
 });
-
 test('machine-readable Cloudflare listing accepts a list but fails closed on blank, damaged and unexpected responses',()=>{
  assert.deepEqual(parseD1List(' []\n'),[]);
  assert.equal(parseD1List('[{"name":"fixture","uuid":"11111111-1111-4111-8111-111111111111"}]')[0].name,'fixture');
