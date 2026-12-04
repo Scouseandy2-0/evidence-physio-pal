@@ -1,0 +1,42 @@
+name: PhysioSidekick authentication release checks
+on:
+  push:
+    branches: [fix/email-recovery-20261202-163755]
+    paths:
+      - .github/workflows/sidekick-auth-release-checks.yml
+      - sidekick/qa/operator-ledger.js
+      - sidekick/qa/release-evidence.js
+      - sidekick/qa/schema/operator-ledger.sql
+      - sidekick/qa/passkey-operator-workflow.js
+      - sidekick/qa/deploy/passkey-recipient-*
+      - sidekick/qa/deploy/passkey-maintenance-manifest.json
+      - sidekick/qa/deploy/passkey-safe-maintenance.mjs
+      - sidekick/scripts/*auth-promotion*
+      - sidekick/scripts/verify-passkey-release-artifacts.mjs
+      - sidekick/scripts/deploy-protected-preview.sh
+      - sidekick/tests/passkey-*promotion*
+      - sidekick/tests/passkey-release-operations.test.js
+      - sidekick/docs/preview-source-promotion.json
+      - sidekick/package*.json
+permissions:
+  contents: read
+jobs:
+  release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify pinned QA and maintenance artifacts
+        run: node scripts/verify-passkey-release-artifacts.mjs
+      - name: Exercise operator safeguards and main promotion refusal
+        run: node --test tests/passkey-release-operations.test.js tests/passkey-main-promotion.test.js
+      - name: Check deployment shell syntax
+        run: bash -n scripts/deploy-protected-preview.sh

@@ -23,13 +23,8 @@ console.log('Protected preview target and closed billing configuration verified.
 JS
 
 if [ "${1:-}" = '--check-only' ]; then exit 0; fi
-node --input-type=module <<'JS'
-import fs from 'node:fs';
-const status = JSON.parse(fs.readFileSync('docs/preview-source-promotion.json', 'utf8'));
-if (status.sourceBuildAllowed !== true) {
-  throw new Error('STOP: source-build promotion is blocked. ' + status.reason);
-}
-JS
+# Runs before installs, authentication, exports or any remote operation.
+node scripts/check-main-auth-promotion.mjs
 if [ -d ../.git ]; then
   if [ -n "$(git status --porcelain)" ]; then
     echo 'This checkout has local changes. Preserve them and use the fresh-checkout bootstrap.' >&2
@@ -80,7 +75,11 @@ node scripts/verify-d1-export.mjs --file "$backup_dir/before.sql" --expect-owner
   --expect-table accounts --expect-table account_sessions --expect-table account_invites > "$backup_dir/before-verification.json"
 
 echo 'Private database export restored successfully in local SQLite. Applying preview migration.'
-wrangler d1 migrations apply physiosidekick-preview-db --remote --config wrangler.jsonc --force
+# Never apply the mixed engineering migrations directory: it includes the
+# rejected KDF migration 0009. A reviewed, hash-pinned migration runner is still
+# required for the next main authentication release.
+echo 'STOP: no accepted explicit main-authentication migration runner exists.' >&2
+exit 1
 wrangler d1 export physiosidekick-preview-db --remote --config wrangler.jsonc --output "$backup_dir/after-migration.sql" > "$backup_dir/after-export.log" 2>&1
 node scripts/verify-d1-export.mjs --file "$backup_dir/after-migration.sql" --expect-owner preview-owner \
   --expect-migration 0004_owner_guards.sql > "$backup_dir/after-verification.json"

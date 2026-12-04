@@ -20,7 +20,10 @@
     "verify:deployment": "node scripts/check-built-site.mjs",
     "verify:backup": "node scripts/verify-d1-export.mjs",
     "verify:hosted": "node scripts/check-hosted-preview.mjs",
-    "verify:stripe": "node scripts/verify-stripe-sandbox.mjs"
+    "verify:stripe": "node scripts/verify-stripe-sandbox.mjs",
+    "verify:passkey-artifacts": "node scripts/verify-passkey-release-artifacts.mjs",
+    "verify:operator-safeguards": "node --test tests/passkey-release-operations.test.js",
+    "verify:main-auth-promotion": "node scripts/check-main-auth-promotion.mjs"
   },
   "devDependencies": {
     "docx": "9.16.1",

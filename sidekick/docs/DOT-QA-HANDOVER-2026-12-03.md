@@ -1,3 +1,14 @@
+## Latest: main rollout requested; release-workflow integration completed
+
+Read [main integration request](MAIN-INTEGRATION-REQUEST-2026-12-04.md). The owner
+has requested rollout; do not seek generic permission again once acceptance is
+complete. Main runtime is still UNCHANGED because delivery, continuity and exact
+main-release acceptance remain incomplete and rejected KDF source cannot ship.
+Operator/artifact checks are wired into GitHub CI and the actual deploy entry;
+10/10 targeted tests pass. Wholesale migration application was removed. No owner
+records, main bindings, sessions or billing changed. Real delivery/enrollment
+involvement remains separate and must be batched when preparation is ready.
+
 ## Latest autonomous batch — 4 December: five offline operator safeguards
 
 Read [operator safeguards](PASSKEY-OPERATOR-SAFEGUARDS-2026-12-04.md): persistent
