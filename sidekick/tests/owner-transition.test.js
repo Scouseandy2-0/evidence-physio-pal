@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {randomBytes,createHash} from 'node:crypto';
+import {randomBytes,createHash,pbkdf2Sync} from 'node:crypto';
 import {database} from './helpers/passkey-db.js';
 import {createSession} from '../preview/auth.js';
 import {authenticator} from '../qa/passkey-app-fixture.js';
@@ -66,4 +66,25 @@ test('compiled verifier scope rejects a valid other-account credential before it
  const opts=await f.api('auth/options',{});assert.equal(opts.status,200);
  assert.equal((await f.api('auth/finish',{ceremony:opts.data.ceremony,response:await other.assertion(opts.data.options.challenge)})).status,401);
  assert.equal(f.DB.sql.prepare("SELECT count(*) n FROM account_sessions WHERE account_id='other'").get().n,0);
+});
+test('stable owner setup entry survives preview and account login without relaxing redirect protection',async t=>{
+ const f=await setup(t),cookies=new Map();
+ const navigate=async(path,body)=>{
+  const response=await qa.fetch(new Request(f.origin+path,{method:body===undefined?'GET':'POST',headers:{origin:f.origin,accept:'text/html',cookie:[...cookies].map(x=>x.join('=')).join('; '),...(body===undefined?{}:{'content-type':'application/x-www-form-urlencoded'})},...(body===undefined?{}:{body:new URLSearchParams(body).toString()})}),f.env,{});
+  for(const c of response.headers.getSetCookie()){const pair=c.split(';')[0],i=pair.indexOf('=');cookies.set(pair.slice(0,i),pair.slice(i+1));}
+  return {status:response.status,location:response.headers.get('location'),text:await response.text()};
+ };
+ const first=await navigate('/owner-setup');assert.equal(first.status,302);assert.match(first.location,/next=%2Fowner-setup$/);
+ const page=await navigate('/__preview/login?next=%2Fowner-setup');assert.match(page.text,/name="next" value="\/owner-setup"/);
+ const preview=await navigate('/__preview/login',{password:f.env.PREVIEW_PASSWORD,next:'/owner-setup'});assert.equal(preview.status,303);assert.equal(preview.location,'/owner-setup');
+ const account=await navigate('/owner-setup');assert.equal(account.status,303);assert.equal(account.location,'/__preview/account/login?next=%2Fowner-setup');
+ const accountPage=await navigate(account.location);assert.match(accountPage.text,/name="next" value="\/owner-setup"/);
+ const fictionalPassword='fictional-owner-navigation-only',salt=randomBytes(16);
+ f.DB.sql.prepare('UPDATE accounts SET password_hash=?,password_salt=?,password_iterations=100000 WHERE id=?').run(pbkdf2Sync(fictionalPassword,salt,100000,32,'sha256').toString('base64url'),salt.toString('base64url'),f.ownerId);
+ const signedIn=await navigate('/__preview/account/login',{email:'owner@example.invalid',password:fictionalPassword,next:'/owner-setup'});assert.equal(signedIn.status,303);assert.equal(signedIn.location,'/owner-setup');
+ const ready=await navigate('/owner-setup?next=https://evil.example');assert.equal(ready.status,200);assert.match(ready.text,/Private owner transition/);assert.match(ready.text,/Verify enrollment access/);
+ assert.equal((await navigate('/owner-setup',{})).status,405);
+ const unsafe=await navigate('/__preview/login?next=%2F__preview%2Fpasskeys');assert.match(unsafe.text,/name="next" value="\/"/);
+ f.DB.sql.prepare("INSERT INTO passkey_accounts(account_id,user_handle,mode,epoch,created_at) VALUES(?,?,'passkey',0,1)").run(f.ownerId,'fictional-handle');cookies.delete('__Host-psk_account');
+ const passkeyOnly=await navigate('/owner-setup');assert.equal(passkeyOnly.status,200);assert.match(passkeyOnly.text,/Sign in with passkey/); // no legacy login loop after activation
 });

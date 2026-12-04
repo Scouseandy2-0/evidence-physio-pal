@@ -13,7 +13,7 @@ const branding=new Set(['/manifest.webmanifest','/icon.svg','/icon-180.png','/ic
 const allowed=new Set(['bootstrap','register/options','register/finish','auth/options','auth/finish','recovery-code','activate','recover','remove']);
 export default {async fetch(request,env,ctx){
  try{
-  const path=new URL(request.url).pathname;
+  let path=new URL(request.url).pathname;
   if(new URL(request.url).origin!==origin||env.ACCOUNT_MODE!=='multi'||env.PLUS_BILLING_ENABLED!=='false'||env.PLUS_MERCHANT_READY!=='false'||env.PREVIEW_OWNER_ID!==ownerId)return json({error:'Transition configuration unavailable.'},503);
   if(branding.has(path))return guard.fetch(request,env,ctx);
   if(!await verifySession(env.PREVIEW_SESSION_SECRET,previewCookie(request)))return guard.fetch(request,env,ctx);
@@ -29,6 +29,14 @@ export default {async fetch(request,env,ctx){
   const ownSession=session?.account_id===ownerId&&session.revoked_at===null&&session.expires_at>Date.now();
   const enrolled=ownSession&&['enroll','recover'].includes(session.level)&&session.epoch===owner.epoch;
   const verified=ownSession&&session.level==='passkey'&&session.epoch===owner.epoch;
+  // A public path name survives both immutable guards' safeNext checks.
+  // The page remains gated; neither guard's /__preview redirect ban is relaxed.
+  if(path==='/owner-setup'){
+   if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed.'},405);
+   if(!ownSession&&owner.mode!=='passkey')return withSecurityHeaders(new Response(null,{status:303,headers:{location:'/__preview/account/login?next=%2Fowner-setup','cache-control':'no-store, private','referrer-policy':'no-referrer'}}));
+   const target=new URL(request.url);target.pathname='/__preview/passkeys';target.search='';
+   request=new Request(target,request);path=target.pathname;
+  }
   const action=path.startsWith('/api/account/passkeys/')?path.slice('/api/account/passkeys/'.length):'';
   const passkeyPage=path==='/__preview/passkeys'||path==='/__preview/passkeys.js';
   if(passkeyPage||path==='/api/account/passkeys'||action){
