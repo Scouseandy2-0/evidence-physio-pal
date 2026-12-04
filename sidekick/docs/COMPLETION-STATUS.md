@@ -1,0 +1,75 @@
+# PhysioSidekick — current completion status
+
+Updated 30 November 2026. This is the current developer status; older dated checkpoints in TODO.md are historical. Fixed V1 scope remains V1-COMPLETION.md. Business/privacy updates are recorded in BUSINESS-AND-PRIVACY.md and PRIVACY-OPERATIONS.md. Current development head: 30 November 2026 audit/workflow pass (not deployed). Last confirmed live preview: Sites version 46, `2026-11-29-completion-pass`.
+
+## Governance update — 30 November 2026
+
+The standalone [Governance and Data Protection Pack](GOVERNANCE-PACK.md) is adopted as the working internal baseline under the owner's delegated instruction. Separate from Project Sherlock: ROPA, LIA, DPIA, supplier/transfer assessment, retention, security/recovery, rights, complaints, breaches, AI/content/accessibility and subscription gates. ICO trading-name amendment submitted; confirmation pending. Seller personal identity and non-VAT status confirmed; business address confirmed and policy source updated; deployment pending. Open supplier evidence, privacy-complaint exercises, physical devices, independent review, billing and final residual-risk/release approval remain open. No live activation, policy deployment or regulatory approval is claimed.
+
+## Developer audit and verification — 30 November 2026
+
+Source commits `191a849`, `77ca23b` and `52145fe` on `codex/physiosidekick-prototype`. These commits are **not deployed**; live preview remains Sites version 46 (`2d027490761d4fc876e4d96db055bb2ede1bf4e9`).
+
+- **Automated verification:** 247/247 tests passed; `npm run check`, `npm run build` and `npm run verify:deployment` passed. Packaged-Worker checks covered 14 asset/auth routes plus closed billing (503) and unsupported-method rejection (405).
+- **Security headers:** added `frame-ancestors 'none'`, one-year HSTS, `X-Frame-Options: DENY`, COOP/CORP `same-origin`, `X-Permitted-Cross-Domain-Policies: none` and a wider Permissions-Policy. Regression tests and packaged-output assertions cover the new headers. This is defensive configuration, not a penetration test.
+- **Accessibility:** fixed insufficient contrast in sidebar labels, the active `PREVIEW` badge, `.badge.neutral` and the profile sub-label; enlarged the open-access checkbox and disclosure-summary targets; corrected learning-tab accessible names; added missing section headings where card groups skipped a level. Lighthouse accessibility scored 100 on Overview, Research, Learn, CPD, FCP and Plans. axe-core reported zero violations across 42 route/viewport checks at 320, 768 and 1280 px, including dialogs and learning sub-views, with no document-level horizontal overflow. Keyboard skip-link and Getting Started dialog focus were checked. This is not a full manual WCAG 2.2 AA audit, VoiceOver pass or physical-device result.
+- **Research:** exact `PMID 31316228` and `DOI 10.4103/jmu.jmu_109_18` lookups each returned the expected indexed record; a `rotator cuff exercise` keyword search returned 823 indexed results and eight records. Saving persisted after “Account saved”, the library showed the paper after navigation, and the paper page loaded its record links. When Europe PMC timed out, the NCBI backup was used and the UI honestly reported the missing abstract; the abstract loader returned “no indexed English abstract”. No console errors occurred and result/library/paper views had no axe violations.
+- **Core workflow:** a saved paper was appraised with the abstract basis and notes, seeded a CPD reflection without invented time, and saved with 25 explicitly entered minutes, its source and linked appraisal. PDF (31,060 bytes, `%PDF`) and Word (11,898 bytes, ZIP) exports downloaded successfully. The Knee OA FCP pack copied into an editable 30-minute session while retaining its source-pack/version status and NICE source map in guidance; no CPD time was added. Owner access showed no checkout controls and the billing-closed notice. No console errors; appraisal, CPD and teaching views had no axe violations.
+- **Local preview:** fixed a same-origin rejection that occurred when developers opened `localhost` because the preview server constructed requests with a `127.0.0.1` origin. The preview now preserves the browser-visible host; a regression test covers `localhost`, `127.0.0.1` and a custom port. This was a local-preview defect, not a deployed-Worker finding.
+- **Exact-identifier input:** accepts bare PMIDs, `PMID 123`, `PMID: 123`, labelled/bare DOIs and DOI URLs; malformed identifier prefixes now fail visibly instead of being searched as keywords. Regression tests cover accepted and rejected formats.
+- **Dependencies:** `npm audit --omit=dev` reports 0 runtime vulnerabilities. Four moderate dev-only findings remain through `drizzle-kit`’s nested `esbuild` dev-server advisory; the suggested forced fix is a breaking `drizzle-kit` downgrade and was not applied. See [dependency-advisories-2026-11-30.md](dependency-advisories-2026-11-30.md).
+
+Remaining external gates are unchanged: physical iPhone/Safari/VoiceOver, independent clinical/content review, licensed comprehensive anatomy, Stripe sandbox and activation approval, supplier/privacy evidence, independent Cloudflare deployment/auth migration, and explicit owner release approval. No paid-sales activation, deployment, customer invitation or regulatory approval occurred in this pass. Detailed evidence and limitations: [audit-2026-11-30.md](audit-2026-11-30.md).
+
+## Completed independently
+
+- Audited record creation/removal and autosaved text throughout research, saved papers, appraisals, teaching, revision and CPD. Queue refusal preserves accepted records. Autosaved text has separate recoverable same-visit drafts, visible status, retry, local text download and explicit discard; stale drafts cannot silently overwrite a newer field.
+- Draft recovery covers paper notes/collections, appraisal fields, teaching fields/valid durations, and revision-set titles. Reflection and revision-card forms have separate draft downloads. Open reflection drafts block accidental reflection removal. Invalid teaching durations remain separate unsaved drafts, with restore/validation/export guards.
+- Recovery, refresh, import, clear and unload paths recognise unqueued editor drafts. Workspace backup wording distinguishes queued/accepted records from open drafts. Account changes clear private in-memory drafts rather than showing them under another account.
+- Help & support is available in the footer and at `/support.html`. Reports can be reviewed, copied/downloaded and sent through a user-controlled email draft to the business account. No email was sent by this pass. No response-time guarantee or final supplier-erasure arrangement is invented.
+- Keyboard focus can reach the horizontal Free/+ comparison. Recovery buttons have 44px minimum targets, hidden elements remain hidden, notices wrap long text, and reduced-motion preferences suppress nonessential animation/scrolling.
+- Built-Worker checks exercise real packaged root/app/draft/support/manifest assets, expected API/auth/protected-asset failures, security headers, closed billing and rejected unsupported methods, without credentials or production data.
+- Live research audit: all 10 scenarios passed; four original-publication records match identifiers/title/authors/year/DOI. See research-audit-2026-11-29.json.
+- Source availability: 20 of 21 links reachable. PubMed's help page timed out; retained as connection-unverified, not falsely declared broken or reviewed. The public app's anatomy-coverage resource is now actually checked instead of blindly marked private. See content-link-audit-2026-11-29.json.
+- RIS interoperability: four exported audited publications parsed with independent rispy 0.10.0, preserving title, ordered authors, PMID and DOI. This is not a Zotero/EndNote application-import claim. See ris-interop-2026-11-29.json.
+- Anatomy inventory regenerated: 242 skeletal entries (50 draft references, 192 absent) and 177 muscle groups (46 draft references, 131 absent); no independently reviewed records. This documents the gap rather than filling it with unverified material. See anatomy-selection-inventory-2026-11-29.json/csv.
+
+At the 29 November release, all 232 automated tests, syntax checks, production build and built-Worker deployment checks passed. Git whitespace checks passed. Publication is confirmed separately by Sites.
+
+## Developer browser observations
+
+Cloud Chromium on local preview, fictional account only:
+
+- Teaching title saved, blank duration retained after leaving/reopening, saved duration restored explicitly, Word export reached an actual Save file link with focus on that link.
+- All eight main navigation destinations rendered headings with no duplicate IDs or document-wide horizontal overflow at the inspected desktop size. Visible form/control names were checked; the open-access checkbox has a native wrapping label.
+- Support page and email-draft destination render correctly. No message was sent.
+
+These observations do not establish physical iPhone/Mac, Safari, large-text-at-every-width or VoiceOver compliance. Rejected-save behaviour is verified by actual application DOM/event tests and independent draft-unit tests, not claimed as a browser network-outage test.
+
+## Remaining gates requiring external access, evidence or decisions
+
+| Gate | What remains | Why this pass cannot close it |
+| --- | --- | --- |
+| Stripe | Isolated sandbox Checkout/renewal/failure/cancellation/price-switch/refund/dispute tests; verify real server-key permissions and webhook signature; final activation | Only live connector exposed; cloud verification blocked. No real-money substitute; sales remain disabled and existing live webhook paused. |
+| Physical devices | Same-account iPhone/Mac persistence, actual Safari/VoiceOver/reflow/export/recovery scenarios | Must be observed on the intended devices. Andrew's earlier VoiceOver working-as-intended observation remains recorded separately. |
+| Independent content review | Five student units, six FCP packs, anatomical notes | No named independent reviewer has supplied version/scope/date/corrections. Draft labels remain. |
+| Full anatomy | Licensed comprehensive atlas, named side/head coverage, useful reference records and integrated mobile review | Existing grouped assets and partial references do not meet the fixed V1 commitment. BioDigital offer/licensing decision remains external; anatomy stays parked. |
+| Operator/public launch | Current prototype notices/terms, selected launch refund policy, support targets, retention procedures and verified rights-request inbox are implemented. Seller and address confirmed; policy deployment, ICO status and per-Site backup/log and business-email contract facts remain open. | See BUSINESS-AND-PRIVACY.md for completed arrangements and exact remaining dependencies. No paid-launch or full legal-certification claim. |
+| Reference-manager/device import | Actual Zotero/EndNote application import and iPhone download/open | Independent RIS parsing passed; application/device evidence is separate. |
+| Distribution and branding | Any paid name/licence clearance; Apple signing/TestFlight/App Store route if selected | Requires owner/vendor/Apple action and physical-device evidence. Current app is a web app. |
+
+No new invitations, customer charges, purchases, supplier contracts or patient-use approval occurred. No further optional feature expansion is treated as a substitute for these gates.
+
+
+## Publication confirmation
+
+Sites version 45 succeeded on 29 November 2026 at 23:26 UTC. Source: b4b5e395d535b5182f7f983ba0a59ae6dddfc406. Deployment: appgdep_6b0cb4abb978819192680938d2d36a90. Runtime revision 6; paid sales remain off. GitHub implementation commit: deffdb1dd59eecff176c2022638187c36c644c3a.
+
+
+## Publication confirmation
+
+Sites version 46 succeeded on 29 November 2026 at 23:43 UTC, source 2d027490761d4fc876e4d96db055bb2ede1bf4e9, deployment appgdep_6b0cb895d72081918ddc69fe466ee14b, runtime revision 6. Production database overview confirms privacy_requests alongside the existing three tables. Public notices returned 200 and anonymous privacy request/admin endpoints returned 401. No production request or personal-data row was created/read/deleted for testing. Paid sales remain off.
+
+## V1 continuation — 30 November 2026
+
+See v1-completion-2026-11-30.md for CPD review-date removal, direct due/future/undated views, reflection retraction warnings, new regression tests, focused helper checks and remaining build/device/anatomy/content gates. Source committed; full suite and deployment not verified. No fixed V1 acceptance criterion has been silently reduced.

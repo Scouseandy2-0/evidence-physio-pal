@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-29T23:22:38.382011+00:00",
+  "scope": "RIS output parsed with independent rispy 0.10.0. This does not establish Zotero/EndNote application import or physical-device downloads. No private learning data used.",
+  "passed": true,
+  "records": [
+    {
+      "pmid": "31316228",
+      "title": true,
+      "authors": true,
+      "identifier": true,
+      "doi": true
+    },
+    {
+      "pmid": "25569281",
+      "title": true,
+      "authors": true,
+      "identifier": true,
+      "doi": true
+    },
+    {
+      "pmid": "34265255",
+      "title": true,
+      "authors": true,
+      "identifier": true,
+      "doi": true
+    },
+    {
+      "pmid": "42750457",
+      "title": true,
+      "authors": true,
+      "identifier": true,
+      "doi": true
+    }
+  ]
+}

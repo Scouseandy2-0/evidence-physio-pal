@@ -1,73 +1,54 @@
-# Welcome to your Lovable project
+# PhysioSidekick
 
-## Project info
+Private educational prototype for UK MSK physiotherapists, first contact practitioners and physiotherapy students. Working name pending clearance.
 
-**URL**: https://lovable.dev/projects/a02e8b8d-2be5-4928-a892-be4933ee8029
+## Repository layout
 
-## How can I edit this code?
+- **`sidekick/`** — the authoritative current application: static HTML/CSS/JavaScript served by a Cloudflare Worker, with account workspaces in D1.
+- **Root-level `src/` and earlier Lovable/Supabase files** — the original prototype retained for history on `main`. They are **not** the current application and should not be deployed as PhysioSidekick.
 
-There are several ways of editing your application.
+## Branch and deployment
 
-**Use Lovable**
+- Development branch: **`codex/physiosidekick-prototype`**.
+- `main` is the old Lovable/Supabase prototype (commit `3986fb5`). Do not treat it as the current app.
+- The current live preview is ChatGPT Sites **version 46**, built from source `2d027490761d4fc876e4d96db055bb2ede1bf4e9` on 29 November 2026. Later commits on the development branch are **not** deployed.
+- Live paid billing is disabled. Do not enable live Stripe payments or invite paying customers.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a02e8b8d-2be5-4928-a892-be4933ee8029) and start prompting.
+## Run and verify locally
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Use Node 24+ for the local SQLite preview.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+cd sidekick
+npm ci
+npm test
+npm run check
+npm run build
+npm run verify:deployment
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The preview runs at `http://localhost:4173` with a fixed fictional account. It never uses production data. See [sidekick/README.md](sidekick/README.md) for architecture, evidence-integrity rules and limitations.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Current status
 
-**Use GitHub Codespaces**
+As of 30 November 2026:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- 247 automated tests pass; syntax checks, production build and packaged-Worker checks pass.
+- Automated accessibility checks found zero axe violations across the audited routes and viewports; Lighthouse accessibility scored 100 on the main routes. This is **not** a WCAG 2.2 AA certification or a physical-device/screen-reader sign-off.
+- Research lookup, exact PMID/DOI handling, saving, library persistence and paper detail were exercised against live Europe PMC/PubMed responses.
+- Remaining gates include physical iPhone/Safari/VoiceOver testing, independent clinical and content review, licensed comprehensive anatomy, Stripe sandbox verification, supplier/privacy evidence, an independent Cloudflare deployment decision and explicit owner release approval.
 
-## What technologies are used for this project?
+## Authoritative documents
 
-This project is built with:
+- [V1 scope and acceptance checklist](sidekick/V1-COMPLETION.md)
+- [Current developer status](sidekick/docs/COMPLETION-STATUS.md)
+- [Testing log](sidekick/TESTING.md)
+- [Practical work order](sidekick/TODO.md)
+- [Governance and data protection pack](sidekick/docs/GOVERNANCE-PACK.md)
+- [Privacy operations](sidekick/docs/PRIVACY-OPERATIONS.md)
+- [Business and privacy decisions](sidekick/docs/BUSINESS-AND-PRIVACY.md)
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Boundaries
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a02e8b8d-2be5-4928-a892-be4933ee8029) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This is educational software, not patient-specific advice, accredited training or a clinical competency assessment. Do not enter identifiable patient information. Do not invent clinical evidence, review status, compliance certification or deployment success. No commercial launch before May 2027 at the earliest.
