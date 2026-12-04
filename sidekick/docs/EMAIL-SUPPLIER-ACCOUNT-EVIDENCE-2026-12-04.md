@@ -11,9 +11,27 @@ Scope: PhysioSidekick's owner-controlled test preview and its email/support serv
 ## Support mailbox
 
 - Existing Cloudflare routing evidence and the approved test show the dedicated support alias forwards to the owner-controlled Gmail inbox. The Gmail connector verified a Google security notice that two-step verification was turned on 14 November 2026; that establishes historical enablement, not current state, methods, devices, or account recovery settings.
-- Current two-step verification needs a signed-in Google Security readback. The connected mailbox is an @gmail.com address; no Workspace supplier contract was verified for it. Google states consumer Gmail has no processor DPA: https://support.google.com/policies/answer/9581826. Do not record it as a contracted Workspace processor or assume that the separate Project Sherlock mailbox supplies a Sidekick contract.
+- Current two-step verification needs a signed-in Google Security readback. The connected mailbox is an @gmail.com address; no Workspace supplier contract was verified for it. No processor DPA was verified for this consumer Gmail inbox. Do not record it as a contracted Workspace processor or assume that the separate Project Sherlock mailbox supplies a Sidekick contract.
 - Recommendation: keep this inbox for controlled testing/low-risk correspondence and keep patient data out. Before depending on it for customer support where processor terms are required, document the mailbox/privacy decision or use a dedicated mailbox under suitable business terms. No purchase is authorized by this record.
 
-## Remaining evidence, one batch
+## Live Cloudflare readback and mailbox policy | 4 December 2026 UTC
 
-Using already signed-in tabs if available: download the account DPA under Resend Settings > Documents; capture only the plan/retention and MFA statuses and the Gmail 2-Step Verification On/Off status. Keep the PDF private; sanitize any screenshots to exclude recovery addresses, codes, API keys, and other private details. Invited-user recovery remains blocked; owner recovery email delivery is complete and should not be repeated for this audit.
+Read-only dashboard checks targeted the existing PhysioSidekick Worker and its bound preview D1 only. No records were queried, exported or restored for this check.
+
+| Control | Account evidence | Meaning and limit |
+|---|---|---|
+| D1 residency | Settings showed **Region: Western Europe**, **Jurisdiction: None**, and **Read replication: Disabled**. | This is an observed region, not a contractual EU-only or UK-only restriction. Cloudflare says a D1 jurisdiction is set at creation; it would not constrain Workers processing or telemetry. [D1 documentation](https://developers.cloudflare.com/d1/configuration/data-location/) |
+| D1 backup window | The bound database's Time Travel page showed **7 days**. A prior restore rehearsal used a different disposable D1 with fictional data. | Do not promise immediate removal from backups. If restoring an older snapshot for a real incident, verify and reapply post-snapshot erasures before restoring service or user access. Independent exported-backup inventory and end-to-end erasure acceptance are separate. [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) |
+| Worker logs | Production settings on the protected preview showed logs on, invocation logs on, dashboard persistence on, 100% sampling, traces off, and no export destinations offered in this Worker panel. No log entries were opened to inspect content. | Published Workers Free retention is **3 days** for retained dashboard logs; this is the product limit, not a dated purge test or a claim about all Cloudflare telemetry. Account-level Logpush and access/erasure controls are not attested by this panel. [Workers pricing and retention](https://developers.cloudflare.com/workers/platform/pricing/) |
+| Cloudflare terms | Published [Customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/) reviewed as vendor evidence. | Do not infer regional restrictions, export status, or a completed international-transfer assessment from it. Confirm applicable account terms and purposes before relying on the setup for paid/public users. |
+
+### Support mailbox decision for the protected preview
+
+Use the existing forwarding alias only for low-risk, owner-managed preview logistics and generic support. No patient information, clinical documents, passwords, passkeys/recovery codes, payment details or identifiable attachments. If sensitive material arrives, don't forward it or paste it into issues, AI tools or GitHub; secure access, record a minimal incident reference separately, and follow the applicable retention and incident/rights process. Keep restricted email out of the repository. Before widening customer support, document the mailbox processing roles and accepted terms, named access, monitoring, retention and deletion. If a processor agreement is needed and unavailable for this inbox, use a suitable provider only after separate approval. [ICO processor contracts](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/)
+
+### One short owner check remains
+
+1. In the PhysioSidekick Resend team, open **Settings → Documents** and privately save the DPA. Note whether the account has any retention override and whether MFA is enabled (or team enforcement, if shown). The connector returned the 100/day and 3,000/month caps but not these fields or the plan label. Only report the status, not the PDF or screenshots containing secrets.
+2. In the Google account that receives the support alias, check **Security → 2-Step Verification** and report On/Off only.
+
+No login, configuration, data, billing or provider changes were made. Do not rerun the already-verified recovery email test for this audit.
