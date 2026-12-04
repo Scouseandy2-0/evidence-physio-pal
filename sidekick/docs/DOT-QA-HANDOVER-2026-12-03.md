@@ -1,3 +1,12 @@
+## Latest autonomous batch — 4 December: five offline operator safeguards
+
+Read [operator safeguards](PASSKEY-OPERATOR-SAFEGUARDS-2026-12-04.md): persistent
+job locking, expiry/reissue reconciliation, server receipt validation, continuity
+assessment and pinned artifact checks. 8/8 new tests passed; actual pinned-file
+integrity verified. These are offline candidates, not a live issuer or actual
+recipient/contact evidence. No hosted/app change or completed QA repeated.
+Existing recipient page remains CLOSED, closure undeployed, SMS OFF, main blocked.
+
 ## Current continuation — 4 December: recipient page deployed; closure candidate ready
 
 The [recipient hosted receipt](passkey-recipient-hosted-2026-12-04.json) records

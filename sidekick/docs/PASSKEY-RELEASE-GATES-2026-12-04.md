@@ -28,7 +28,9 @@ It excludes the later account-closure source change.
    prove continuity with an existing account. SMS is not required in principle,
    but any alternative must meet the same independent verification requirement.
    No such usable second channel has been established in this session.
-2. Finish a durable serialized operator issuer/audit and reconciliation process.
+2. Integrate and accept a durable serialized operator issuer/audit and reconciliation process.
+   The new offline ledger and evidence checkers are tested in
+   PASSKEY-OPERATOR-SAFEGUARDS-2026-12-04.md; live integration is still missing.
    Existing simulated operator locks are process-local only. Bind approvals and
    delivery receipts to exact fixture, channels, job and expiry; revoke both halves
    after partial/unknown delivery, and reissue only after fresh identity/approval.
