@@ -1,3 +1,13 @@
+## Operator delivery continuation — 4 December 2026
+
+See [operator workflow and blockers](PASSKEY-OPERATOR-DELIVERY-2026-12-04.md) and
+[separate operator rehearsal receipt](passkey-operator-delivery-2026-12-04.json).
+Six new local operator tests pass; neither the completed hosted app suite nor
+the iPhone pilot was repeated. Real delivery is blocked before issuance: a
+verified independent second channel/sender, approved fixture/contact bindings
+and a recipient handoff are not established. No codes were sent or printed.
+Main deployment remains blocked.
+
 # Assisted passkey setup for existing accounts — 3 December 2026
 
 ## Hosted check completed — 4 December 2026
