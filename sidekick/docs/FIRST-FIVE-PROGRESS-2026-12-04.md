@@ -1,7 +1,10 @@
 # First five tasks — 4 December 2026
 
-Main live version remains 99f0528e until separately recorded publication of this
-candidate. Existing owner passkey/recovery setup is completed and retained.
+Selected owner release is live as 1f228fd3-ad93-4c26-a189-b078c9eb9eb7,
+published 4 December at 20:53:27 UTC from immutable source 4a37bc9.
+See owner-account-settings-live-2026-12-04.json. Existing owner passkey/recovery
+setup is completed and retained. Tasks 1 and 2 are implemented and deployed;
+tasks 3–5 remain prepared/partially evidenced with the external requirements below.
 
 1. Account experience implemented in the selected owner release. Normal app HTML
    loads a small same-origin enhancement: Passkeys & recovery appears in the
@@ -20,7 +23,9 @@ candidate. Existing owner passkey/recovery setup is completed and retained.
    to this build; CI verifies source drift, artifact drift and targeted behavior.
    This is a selected owner-only path, not permission to merge/promote the whole
    engineering branch or lift the default source safety block. Automatic provider
-   upload remains unavailable without separate binding-preserving provider access.
+   upload remains deliberately disabled. The selected pinned artifact was manually
+   published through the authenticated provider editor with all three bindings
+   retained; no database migration, owner reset or new enrollment occurred.
 3. Invited-user recovery remains blocked before issuance. Existing durable issuer,
    identity/approval/revocation code and prior fictional acceptance are retained;
    no new codes are minted. Discovery found no connected Cloudflare/Resend plugin
@@ -76,3 +81,33 @@ sufficient to infer whether any Workspace Personal/business agreement applies.
 
 No completed Stripe sandbox, clinical/device/export or restore QA was repeated.
 No live Stripe, anatomy work, real-user contact, purchase or owner credential reset.
+
+## Release verification
+
+Before publication, GitHub Actions passed at 4a37bc9. Targeted tests passed:
+6 owner-transition groups, 4 owner-settings tests, 8 packaged entry-navigation
+checks and 8 packaged transition/maintenance checks. The last two groups were
+run locally with fictional credentials and isolated D1; they do not represent a
+new real-device enrollment test. Source/artifact integrity and forbidden-module
+checks passed. No additional broad QA was repeated for this receipt-only change.
+
+After publication, Cloudflare showed the new version Ready at 100%, ASSETS/DB/
+PREVIEW_LOGIN_LIMITER bindings unchanged, and the anonymous /owner-setup route
+returned the protected preview login with its stable next path. Read-only owner
+metadata matched before/after: one enrolled key and one previously authenticated
+key, legacy mode/epoch 0, both recovery markers and original recovery configured,
+original account update marker unchanged, one same-epoch verified session row,
+one enrollment session row, zero unexpired owner/main-origin challenges, and
+one workspace at revision 8/length 321. Session-row counts include historical
+rows and are not evidence that an enrollment session remains active. No secret,
+workspace contents, token, key ID or recovery digest was selected.
+
+## Next operator action
+
+No repeat owner enrollment or personal device checklist is due. Batch the
+remaining requests: permission for a non-secret alert test and bounded ongoing
+notifications to the advertised operator mailbox; a private established pair of
+independent verified delivery channels/senders; and authenticated read-only
+supplier-account evidence. Never request passwords/API keys/setup codes in chat.
+Do not call invited-user delivery, operational alerting or supplier verification
+complete until each external acceptance has actual evidence.
