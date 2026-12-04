@@ -1,3 +1,19 @@
+## Current owner-transition continuation — 4 December afternoon
+
+Read [owner transition preparation](OWNER-TRANSITION-PREPARATION-2026-12-04.md)
+and its R1 hosted/R2 local receipts. Production read-only continuity inventory
+found one active owner, a configured emergency-code digest and an active session;
+actual possession still requires private user proof. SMS is not necessarily needed
+for this self-service path. No owner records or credentials changed.
+The separate accepted-guard-based wrapper preserves original login/recovery until
+explicit verified passkey activation; it excludes rejected KDF code and migration
+0009. R1 hosted 20/20 functional, CPU 1–10 ms: HOLD (first sign-in at the limit).
+R2 optimized wrapper: 5 package groups, 8 bundled runtime checks including rollback,
+20 controlled local HTTP stages passed; new hosted measurement pending.
+Current live main remains guard-only 99fc31b1. Default source promotion stays blocked.
+Continue authorized autonomous work and batch unavoidable personal steps at the end.
+Earlier worklists below are historical when superseded by this checkpoint.
+
 ## Latest: main rollout requested; release-workflow integration completed
 
 Read [main integration request](MAIN-INTEGRATION-REQUEST-2026-12-04.md). The owner

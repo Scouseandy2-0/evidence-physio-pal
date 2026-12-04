@@ -27,7 +27,7 @@ try{
  await sign('login');await stage('legacy-still-available');await stage('activate-without-recovery',{recoveryAcknowledged:true});assert.ok((await stage('recovery-code')).recoveryCode);await stage('activate',{recoveryAcknowledged:true});await stage('activation-invalidates');await sign('login2');assert.ok((await stage('account')).account);await stage('export');await stage('legacy-refused');assert.equal((await stage('workspace')).revision,7);await stage('invitations-paused');
  const report=await call('/__qa/passkey-app-report',{clientPassed:true});assert.equal(report.data.passed,true);assert.equal(report.data.serverStages,20);
  const state=await db.prepare('SELECT operator_code,operator_hash,browser_hash FROM passkey_app_qa_runs WHERE id=?').bind(revision).first();assert.ok(Object.values(state).every(v=>v===null));
- assert.equal((await db.prepare('SELECT count(*) n FROM passkey_credentials WHERE account_id=?').bind('owner-transition-fixture-v1').first()).n,0);
- assert.equal((await db.prepare('SELECT count(*) n FROM account_sessions WHERE account_id=? AND revoked_at IS NULL').bind('owner-transition-fixture-v1').first()).n,0);
+ assert.equal((await db.prepare('SELECT count(*) n FROM passkey_credentials WHERE account_id=?').bind('owner-transition-fixture-v2').first()).n,0);
+ assert.equal((await db.prepare('SELECT count(*) n FROM account_sessions WHERE account_id=? AND revoked_at IS NULL').bind('owner-transition-fixture-v2').first()).n,0);
  console.log(JSON.stringify({passed:true,serverStages:20,cleanupPassed:true,scope:'New owner wrapper transport in local bundled workerd/D1 only. No hosted CPU, real-device, main deployment or sends.'}));
 }finally{await runtime?.dispose();await rm(dir,{recursive:true,force:true});}

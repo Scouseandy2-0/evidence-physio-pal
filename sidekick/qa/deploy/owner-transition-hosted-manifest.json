@@ -1,9 +1,9 @@
 {
   "file": "owner-transition-hosted-qa.mjs",
-  "sha256": "5ba8f907d07da68e08223a5f45ec22354370419165d0c55254e16a8b24b787c5",
-  "bytes": 828555,
-  "gzipBytes": 233824,
-  "revision": "owner-transition-bridge-r1",
+  "sha256": "ae97ee6a1d59c4e4df0775a846f12e8ad7200661f359331c45d1560630b74c68",
+  "bytes": 828568,
+  "gzipBytes": 233867,
+  "revision": "owner-transition-bridge-r2",
   "stages": 20,
   "targetWorker": "physiosidekick-signin-qa-8762a559982e",
   "targetDatabase": "4ba4483b-fd98-4b1b-84d6-269021c1d895",

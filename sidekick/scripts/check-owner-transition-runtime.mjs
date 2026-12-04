@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path';
 import {createSession} from '../preview/auth.js';
 import {authenticator} from '../qa/passkey-app-fixture.js';
 const requireRuntime=createRequire(resolve('qa/passkey-runtime/node_modules/package.json')),{Miniflare,convertV4MiniflareOptions}=requireRuntime('miniflare');
-const directory=await mkdtemp(join(tmpdir(),'sidekick-owner-')),origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev',id='owner-transition-fixture-v1';
+const directory=await mkdtemp(join(tmpdir(),'sidekick-owner-')),origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev',id='owner-transition-fixture-v2';
 const token=()=>randomBytes(32).toString('base64url'),digest=s=>createHash('sha256').update(s).digest('base64url');
 let runtime;const checks=[];
 try{

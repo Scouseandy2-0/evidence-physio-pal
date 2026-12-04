@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "revision": "owner-transition-bridge-r2",
+  "packageGroupsPassed": 5,
+  "localRuntimeChecksPassed": 8,
+  "localControlledHttpStagesPassed": 20,
+  "cleanupPassed": true,
+  "hostedAcceptancePending": true,
+  "mainDeployed": false,
+  "scope": "Changed wrapper only; no completed device/clinical/export/Stripe/restore tests repeated."
+}

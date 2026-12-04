@@ -8,7 +8,7 @@ import qa from '../qa/deploy/owner-transition-qa.mjs';
 import main from '../qa/deploy/owner-transition-main.mjs';
 const sha=s=>createHash('sha256').update(s).digest('base64url');
 async function setup(t,worker=qa,origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev'){
- const ownerId=origin.includes('physiosidekick-preview.')?'preview-owner':'owner-transition-fixture-v1';const DB=database({assistedMigration:true});t.after(()=>DB.sql.close());const secret=randomBytes(32).toString('base64url'),emergency=randomBytes(32).toString('base64url'),raw=randomBytes(32).toString('base64url'),now=Date.now();
+ const ownerId=origin.includes('physiosidekick-preview.')?'preview-owner':'owner-transition-fixture-v2';const DB=database({assistedMigration:true});t.after(()=>DB.sql.close());const secret=randomBytes(32).toString('base64url'),emergency=randomBytes(32).toString('base64url'),raw=randomBytes(32).toString('base64url'),now=Date.now();
  DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,recovery_code_hash,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,?,?,?)').run(ownerId,'owner@example.invalid','Fictional owner','owner','legacy-hash','legacy-salt',sha(emergency),now,now);
  DB.sql.prepare('INSERT INTO account_sessions(token_hash,account_id,created_at,expires_at,last_seen_at) VALUES(?,?,?,?,?)').run(sha(raw),ownerId,now,now+3600000,now);
  DB.sql.prepare('INSERT INTO workspaces VALUES(?,?,?,?)').run(ownerId,'{"fixture":true}',17,'baseline');
@@ -54,7 +54,16 @@ for(const [label,worker,origin] of [['QA',qa,'https://physiosidekick-signin-qa-8
  assert.deepEqual(f.DB.sql.prepare('SELECT * FROM accounts').get(),f.baseline);assert.deepEqual(f.DB.sql.prepare('SELECT * FROM workspaces').get(),f.workspace);
 });
 test('unexpected additional account blocks bootstrap and exact main package refuses the QA realm',async t=>{
- const f=await setup(t);f.DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,1,1)').run('owner-transition-fixture-other','other@example.invalid','Other','member','hash','salt');
+ const f=await setup(t,main,'https://physiosidekick-preview.theconfidentphysio.workers.dev');f.DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,1,1)').run('owner-transition-fixture-other','other@example.invalid','Other','member','hash','salt');
  assert.equal((await f.api('bootstrap',{emergencyCode:f.emergency})).status,409);assert.equal((await f.call('/api/account')).data.account.id,f.ownerId);
- assert.equal((await main.fetch(new Request(f.origin+'/__preview/passkeys'),f.env,{})).status,503);
+ assert.equal((await main.fetch(new Request('https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev/__preview/passkeys'),f.env,{})).status,503);
+});
+test('compiled verifier scope rejects a valid other-account credential before it can create a session',async t=>{
+ const f=await setup(t),handle=randomBytes(32).toString('base64url'),other=await authenticator({origin:f.origin,rpID:new URL(f.origin).hostname,handle}),now=Date.now();
+ f.DB.sql.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,100000,?,?)').run('other','other@example.invalid','Other','member','hash','salt',now,now);
+ f.DB.sql.prepare("INSERT INTO passkey_accounts(account_id,user_handle,mode,epoch,created_at) VALUES(?,?,'passkey',0,?)").run('other',handle,now);
+ f.DB.sql.prepare("INSERT INTO passkey_credentials(id,account_id,public_key,counter,device_type,backed_up,transports,created_at,last_used_at) VALUES(?,?,?,0,'multiDevice',1,'[]',?,?)").run(other.id,'other',other.publicKey,now,now);
+ const opts=await f.api('auth/options',{});assert.equal(opts.status,200);
+ assert.equal((await f.api('auth/finish',{ceremony:opts.data.ceremony,response:await other.assertion(opts.data.options.challenge)})).status,401);
+ assert.equal(f.DB.sql.prepare("SELECT count(*) n FROM account_sessions WHERE account_id='other'").get().n,0);
 });

@@ -17,7 +17,7 @@ const cookie=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; Secure; S
 const html=body=>new Response('<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated passkey app QA</title><main>'+body+'</main></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store, private','referrer-policy':'same-origin','x-robots-tag':'noindex, nofollow','content-security-policy':"default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
 function appEnv(env){
   const next=Object.create(env);Object.defineProperties(next,{
-    PREVIEW_OWNER_ID:{value:'owner-transition-fixture-v1'},PASSKEY_INTEGRATION:{value:'disposable-v1'},PASSKEY_ASSISTED_ENROLLMENT:{value:assistedQA?'qa-v1':''},PASSKEY_ORIGIN:{value:origin},PASSKEY_RP_ID:{value:new URL(origin).hostname},
+    PREVIEW_OWNER_ID:{value:'owner-transition-fixture-v2'},PASSKEY_INTEGRATION:{value:'disposable-v1'},PASSKEY_ASSISTED_ENROLLMENT:{value:assistedQA?'qa-v1':''},PASSKEY_ORIGIN:{value:origin},PASSKEY_RP_ID:{value:new URL(origin).hostname},
     PLUS_BILLING_ENABLED:{value:'false'},PLUS_MERCHANT_READY:{value:'false'}
   });return next;
 }
@@ -110,7 +110,7 @@ export default {
     else if(installed.n!==4)throw Error('Partial assisted schema refused');
   }
   phase='fixture-preparation';
-  const id='owner-transition-fixture-v1',before=await snapshot(env,id),now=Date.now(),password={hash:'fictional-owner-no-password:'+token(),salt:token(),iterations:0},code=token();
+  const id='owner-transition-fixture-v2',before=await snapshot(env,id),now=Date.now(),password={hash:'fictional-owner-no-password:'+token(),salt:token(),iterations:0},code=token();
   if(await env.DB.prepare('SELECT id FROM accounts WHERE id=?').bind(id).first())throw Error('Existing owner fixture requires review');
   phase='fixture-account';
   await env.DB.prepare('INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at,recovery_code_hash,email_reset_hash,email_reset_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')

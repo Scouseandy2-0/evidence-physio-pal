@@ -1,5 +1,5 @@
 export const origin='https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev';
-export const revision='owner-transition-bridge-r1';
+export const revision='owner-transition-bridge-r2';
 export const fixtureEmergencyCode='E'.repeat(43),fixturePassword='',recoveryResumeQA=false;
 export const plan={
  'initial-account':['/api/account',200,'GET'],

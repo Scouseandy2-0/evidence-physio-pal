@@ -17,9 +17,15 @@ export default {async fetch(request,env,ctx){
   if(new URL(request.url).origin!==origin||env.ACCOUNT_MODE!=='multi'||env.PLUS_BILLING_ENABLED!=='false'||env.PLUS_MERCHANT_READY!=='false'||env.PREVIEW_OWNER_ID!==ownerId)return json({error:'Transition configuration unavailable.'},503);
   if(branding.has(path))return guard.fetch(request,env,ctx);
   if(!await verifySession(env.PREVIEW_SESSION_SECRET,previewCookie(request)))return guard.fetch(request,env,ctx);
-  const owner=await env.DB.prepare(`SELECT a.id,a.email,a.disabled_at,p.mode,p.epoch FROM accounts a LEFT JOIN passkey_accounts p ON p.account_id=a.id WHERE a.id=? AND a.role='owner'`).bind(ownerId).first();
+  const raw=readCookie(request),sessionHash=raw?await hash(raw):'';
+  const owner=await env.DB.prepare(`SELECT a.id,a.email,a.disabled_at,p.mode,p.epoch,
+   s.account_id AS session_owner,s.revoked_at,s.expires_at,k.level,k.epoch AS session_epoch
+   FROM accounts a LEFT JOIN passkey_accounts p ON p.account_id=a.id
+   LEFT JOIN account_sessions s ON s.account_id=a.id AND s.token_hash=?
+   LEFT JOIN passkey_sessions k ON k.token_hash=s.token_hash
+   WHERE a.id=? AND a.role='owner'`).bind(sessionHash,ownerId).first();
   if(!owner||owner.disabled_at)return json({error:'Owner transition unavailable.'},503);
-  const raw=readCookie(request),session=raw?await env.DB.prepare(`SELECT s.account_id,s.revoked_at,s.expires_at,k.level,k.epoch FROM account_sessions s LEFT JOIN passkey_sessions k ON k.token_hash=s.token_hash WHERE s.token_hash=?`).bind(await hash(raw)).first():null;
+  const session=owner.session_owner?{account_id:owner.session_owner,revoked_at:owner.revoked_at,expires_at:owner.expires_at,level:owner.level,epoch:owner.session_epoch}:null;
   const ownSession=session?.account_id===ownerId&&session.revoked_at===null&&session.expires_at>Date.now();
   const enrolled=ownSession&&['enroll','recover'].includes(session.level)&&session.epoch===owner.epoch;
   const verified=ownSession&&session.level==='passkey'&&session.epoch===owner.epoch;
@@ -28,17 +34,16 @@ export default {async fetch(request,env,ctx){
   if(passkeyPage||path==='/api/account/passkeys'||action){
    if(action&&!allowed.has(action))return json({error:'Not available in the owner transition.'},404);
    if(!['auth/options','auth/finish','recover'].includes(action)&&!passkeyPage&&!ownSession)return json({error:'Sign in to the owner account first.'},401);
-   if(action){
+   if(action==='recover'){
     // Body cloning preserves the app's own bounded JSON/type/origin checks.
     // Reject an over-size declared body before reading a bounded stream.
     const reader=request.clone().body?.getReader();if(!reader)return json({error:'Invalid request'},400);
     let parts=[],size=0;try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16384){await reader.cancel();return json({error:'Request too large'},413);}parts.push(value);}}finally{reader.releaseLock();}
     const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}let input;try{input=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));}catch{return json({error:'Invalid request'},400);}
     if(action==='recover'&&input?.email?.trim().toLowerCase()!==owner.email.toLowerCase())return json({error:'Recovery could not be verified.'},403);
-    if(action==='auth/finish'&&(!input?.response?.id||!await env.DB.prepare('SELECT id FROM passkey_credentials WHERE id=? AND account_id=?').bind(input.response.id,ownerId).first()))return json({error:'Choose the owner passkey.'},401);
-    if(['bootstrap','activate'].includes(action)){
+   }
+   if(['bootstrap','activate'].includes(action)){
      const inventory=await env.DB.prepare(OWNER_TRANSITION_INVENTORY_SQL).first();if(inventory.n!==1)return json({error:'Account continuity review required.'},409);
-    }
    }
    let response=await passkeyRouter(request,appEnv(env));if(!response)return json({error:'Not found'},404);
    if(path==='/__preview/passkeys')response=new Response((await response.text()).replaceAll('Private QA only. Use fictional accounts. Passkeys added here will work only on this QA address.','Private owner transition. Passkeys added here work only at this address. Normal sign-in and recovery remain available until you explicitly enable passkey-only access.').replaceAll('private QA','private owner preview').replaceAll('this QA address','this address'),{status:response.status,headers:response.headers});

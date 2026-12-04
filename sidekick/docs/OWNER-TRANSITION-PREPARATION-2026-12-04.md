@@ -1,3 +1,15 @@
+## Latest: revised owner wrapper r2 awaiting hosted measurement
+
+R1 passed 20/20 hosted stages with all 20 CPU samples visible (1–10 ms). The
+first sign-in reached 10 ms, so CPU headroom was NOT accepted. See
+owner-transition-hosted-r1-2026-12-04.json. Main remains unchanged.
+R2 combines the owner/session lookup and removes redundant body parsing. The
+fixed owner restriction is enforced inside credential lookup in the separate
+staging build, with fail-closed source anchors and an additional foreign-key test.
+Five package groups, eight local bundled/runtime checks (including compatible
+maintenance/resumption), and 20 local controlled HTTP stages pass for R2.
+R2 uses a fresh fictional QA fixture and job; R1 is not overwritten or rerun.
+
 # Owner transition preparation — 4 December 2026
 
 Current work is a separately built candidate, not main deployment or completion.

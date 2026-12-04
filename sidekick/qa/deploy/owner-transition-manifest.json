@@ -3,18 +3,18 @@
     {
       "file": "owner-transition-qa.mjs",
       "origin": "https://physiosidekick-signin-qa-8762a559982e.theconfidentphysio.workers.dev",
-      "ownerId": "owner-transition-fixture-v1",
-      "sha256": "2ad2486c46da50a2bf0c43bf442e9e04e30f1c25419096207ce601e880306163",
-      "bytes": 551065,
-      "gzipBytes": 158594
+      "ownerId": "owner-transition-fixture-v2",
+      "sha256": "392125d8aa53107e5836999ae81d546cf39e649e8bcdf98cb1bd841812953879",
+      "bytes": 551076,
+      "gzipBytes": 158621
     },
     {
       "file": "owner-transition-main.mjs",
       "origin": "https://physiosidekick-preview.theconfidentphysio.workers.dev",
       "ownerId": "preview-owner",
-      "sha256": "34d077418de60f754679f740a2768ad3482fd8801012ebe478175154a6dc4b7a",
-      "bytes": 550924,
-      "gzipBytes": 158542
+      "sha256": "c565bd56b4db2ce93498fc4a77e916720d8d83ef8a3f3066c36859bb5e16e540",
+      "bytes": 550929,
+      "gzipBytes": 158577
     }
   ],
   "guardBaseSha256": "6ac337d9541af1185847f2785c2e5d755838a0c36cea85aea31cf20701553148",
