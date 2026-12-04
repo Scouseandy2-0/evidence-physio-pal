@@ -24,7 +24,7 @@
     "domain": "mail.physiosidekick.com",
     "domainId": "a248c655-5dfe-4ea8-9f6c-c4986dbb0d4c",
     "providerResourceCreated": true,
-    "status": "not_started",
+    "status": "verified",
     "region": "eu-west-1",
     "receivingEnabled": false,
     "openTracking": false,
@@ -78,35 +78,51 @@
     }
   ],
   "routingDnsRecordsShownByCloudflareWizard": [
-    {"type": "MX", "name": "@", "content": "route1.mx.cloudflare.net.", "priority": 36},
-    {"type": "MX", "name": "@", "content": "route2.mx.cloudflare.net.", "priority": 14},
-    {"type": "MX", "name": "@", "content": "route3.mx.cloudflare.net.", "priority": 12},
+    {
+      "type": "MX",
+      "name": "@",
+      "content": "route1.mx.cloudflare.net.",
+      "priority": 36
+    },
+    {
+      "type": "MX",
+      "name": "@",
+      "content": "route2.mx.cloudflare.net.",
+      "priority": 14
+    },
+    {
+      "type": "MX",
+      "name": "@",
+      "content": "route3.mx.cloudflare.net.",
+      "priority": 12
+    },
     {
       "type": "TXT",
       "name": "cf2024-1._domainkey",
       "content": "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB"
     },
-    {"type": "TXT", "name": "@", "content": "v=spf1 include:_spf.mx.cloudflare.net ~all"}
+    {
+      "type": "TXT",
+      "name": "@",
+      "content": "v=spf1 include:_spf.mx.cloudflare.net ~all"
+    }
   ],
   "routing": {
     "proposedAddress": "support@physiosidekick.com",
     "proposedDestination": "theconfidentphysio@gmail.com",
     "catchAllEnabled": false,
-    "routeCreated": false,
-    "destinationVerifiedByCloudflare": false,
-    "verificationEmailSent": false,
-    "wizardAtUnsubmittedActivateStep": true
+    "routeCreated": true,
+    "destinationVerifiedByCloudflare": true,
+    "verificationEmailSent": true,
+    "wizardAtUnsubmittedActivateStep": false
   },
-  "approvalRequiredBefore": [
-    "Publish DNS authorising Resend to send for the dedicated mail subdomain",
-    "Activate root-domain email routing and forward the support address to the established support mailbox",
-    "Send the Cloudflare destination-verification message to that mailbox",
-    "Send one fixed non-secret test from the proposed sender to the support alias, then verify the final Gmail receipt"
-  ],
   "deliveryTest": {
     "subject": "PhysioSidekick email setup test",
     "text": "This is a non-secret email setup test for PhysioSidekick. No sign-in action is required. This message contains no recovery code or personal records.",
-    "performed": false
+    "performed": true,
+    "providerStatus": "delivered",
+    "finalGmailInboxReceiptConfirmed": true,
+    "completedAt": "2026-12-04T22:05:42Z"
   },
   "acceptanceBeforeAppSenderChange": [
     "Re-read DNS baseline; no blind replacement of an existing SPF, MX or CNAME",
@@ -118,16 +134,26 @@
     "Keep current app sender until its runtime-bound credential path and rollback are accepted separately"
   ],
   "scopeGuards": {
-    "dnsPublished": false,
-    "verificationTriggered": false,
-    "codesIssuedOrSent": false,
-    "newMessagesSent": false,
+    "dnsPublished": true,
+    "verificationTriggered": true,
+    "newMessagesSent": true,
     "paidServiceEnabled": false,
     "mainWorkerOrDatabaseChanged": false,
     "appUrlOrPasskeyRpIdChanged": false,
     "sherlockDomainTouched": false,
     "currentAppEmailSenderChanged": false,
     "strictNoProviderCodeStorageGateCleared": false,
-    "previouslyVerifiedIndependentAssistedChannelsEstablished": false
-  }
+    "previouslyVerifiedIndependentAssistedChannelsEstablished": false,
+    "setupOrRecoveryCodesIssuedOrSent": false
+  },
+  "status": "activated-and-non-secret-delivery-accepted",
+  "activationBaseCommit": "e4adc99df08bd16da01e68fe032861ea8aa8f4a1",
+  "ownerApprovalReceived": true,
+  "activationReceipt": "docs/new-domain-email-live-2026-12-04.json",
+  "approvalGrantedFor": [
+    "Publish DNS authorising Resend to send for the dedicated mail subdomain",
+    "Activate root-domain email routing and forward the support address to the established support mailbox",
+    "Send the Cloudflare destination-verification message to that mailbox",
+    "Send one fixed non-secret test from the proposed sender to the support alias, then verify the final Gmail receipt"
+  ]
 }

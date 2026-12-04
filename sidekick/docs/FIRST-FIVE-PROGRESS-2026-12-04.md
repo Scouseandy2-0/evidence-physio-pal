@@ -31,8 +31,9 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
 3. Invited-user recovery remains blocked before issuance. Existing durable issuer,
    identity/approval/revocation code and prior fictional acceptance are retained;
    no new codes are minted. The owner has now connected Resend, and read-only
-   inspection works. Its account has no verified custom sending domain and no
-   delivery webhook; there is still no independent SMS sender or prior verified
+   inspection works. The new mail.physiosidekick.com sending domain and support
+   forwarding are now verified with one approved non-secret inbox test. No
+   delivery webhook is configured; there is still no independent SMS sender or prior verified
    recipient/channel pair. Resend's published option to disable message-content
    storage is paid. Strict no-code-in-provider-storage delivery is therefore not
    accepted under the present constraints. New contact details are not proof.
@@ -54,9 +55,11 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
    are published. Initial authenticated connector inspection found no configured
    domains, two API keys (metadata only), no webhooks and one existing delivered
    app recovery email. Limits are 100 emails/day and 3,000/month; the tool exposes
-   no plan name. A later unverified mail.physiosidekick.com resource is prepared,
-   with DNS still unpublished. See resend-setup-review-2026-12-04.json and the new
-   domain preflight. The advertised security
+   no plan name. The later new-domain activation is now accepted: sender verified,
+   support alias forwards to verified Gmail, and the single non-secret test was
+   delivered to the final Inbox with authentication passes. See the historical
+   resend-setup-review-2026-12-04.json and current new-domain-email-live-2026-12-04.json.
+   Existing application sender cutover is not part of this acceptance. The advertised security
    check failed with a server tool-not-found error; sanitised feedback was sent
    through the explicitly invoked Resend plugin. MFA, signed account Documents
    and actual retention settings remain unverified. No contract, provider
@@ -76,10 +79,11 @@ handled app HTTP 5xx coverage remains outside this accepted platform rule.
 - Monitoring delivery approval and the platform-rule delivery test are complete;
   no further approval or repeat test is due for that unchanged destination/rule.
 - The owner has registered physiosidekick.com. Its Free zone is active,
-  auto-renew off, expiry 4 December 2027. An unverified mail subdomain is prepared
-  in Resend and Cloudflare's routing wizard is staged without activation. See
-  NEW-DOMAIN-EMAIL-PREFLIGHT-2026-12-04.md. Scoped DNS/sending authority, support
-  forwarding and non-secret delivery acceptance need one combined approval.
+  auto-renew off, expiry 4 December 2027. DNS/sender verification, support
+  forwarding and non-secret final-inbox delivery acceptance are complete after
+  the owner's combined approval. See NEW-DOMAIN-EMAIL-PREFLIGHT-2026-12-04.md.
+  Do not ask to approve or repeat those completed steps. The current app recovery
+  sender remains until runtime-bound credential acceptance and rollback checks.
 - A confidentiality path meeting the existing no-provider-code-storage rule
   without a paid service. Resend's documented storage-disable option is a paid
   add-on; do not purchase it or silently relax the rule.

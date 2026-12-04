@@ -1,5 +1,29 @@
 # New Sidekick domain email preflight — 4 December 2026
 
+## Activation completed after owner approval
+
+The owner approved the exact staged mail setup, support forwarding and verification
+plus one non-secret test. Cloudflare routing is Enabled; support@physiosidekick.com
+is Active and forwards to the now-verified support Gmail. Catch-all is disabled.
+The DNS table contains the expected ten DNS-only records. Resend reports all four
+records for mail.physiosidekick.com verified, with tracking off.
+
+The single fixed test was sent at 22:05:38 UTC and reached the final Gmail Inbox
+at 22:05:42 UTC. Provider metadata confirms delivered; Gmail/forwarder headers
+confirm the expected sender/recipient/reply address, original SPF/DKIM/DMARC,
+forwarded SPF, Gmail DMARC/ARC and TLS 1.3 on the final hop. These are scoped
+delivery observations, not proof of end-to-end TLS enforcement. See
+new-domain-email-live-2026-12-04.json for the sanitised acceptance receipt.
+
+The existing application sender, app URL, passkey RP ID, owner credentials,
+sessions, database and Sherlock domain remain unchanged. The actual runtime-bound
+Resend credential has not been exercised with the new sender, so its cutover is
+still separate work. No new approval or repeated domain/forwarding test is due
+for this unchanged foundation. The original preflight below is historical;
+the JSON plan now records the completed activation state.
+
+## Original preflight
+
 The owner personally registered physiosidekick.com. Cloudflare readback confirms
 Active, expiry 4 December 2027, auto-renew OFF, renewal shown as $11.17/year,
 Free zone plan and initially zero DNS records. The assistant did not buy the
