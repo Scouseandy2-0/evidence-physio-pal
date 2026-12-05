@@ -1,0 +1,69 @@
+
+;{
+// Narrow same-origin UI overlay. The incumbent always runs first and an
+// unmatched asset, denied request or invalid transfer is returned unchanged.
+function protectedKneeCopy(incumbent, policies) {
+ const origin='https://physiosidekick-preview.theconfidentphysio.workers.dev';
+ const hex=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ const safeBytes=async (stream,limit)=>{
+  const reader=stream.getReader(),parts=[];
+  let size=0;
+  try{
+   for(;;){
+    const {value,done}=await reader.read();if(done)break;
+    size+=value.length;if(size>limit){void reader.cancel().catch(()=>{});throw Error('batch size');}
+    parts.push(value);
+   }
+  }finally{reader.releaseLock();}
+  const out=new Uint8Array(size);let position=0;
+  for(const value of parts){out.set(value,position);position+=value.length;}
+  return out;
+ };
+ const inflaters=new Map();
+ const inflate=async (name,policy)=>{
+  let pending=inflaters.get(name);
+  if(!pending){
+   const encoded=Uint8Array.from(atob(policy.transfer),char=>char.charCodeAt(0));
+   pending=safeBytes(new Response(encoded).body.pipeThrough(new DecompressionStream('gzip')),6*1024*1024);
+   inflaters.set(name,pending);
+  }
+  return pending;
+ };
+ return async(request,env,ctx)=>{
+  const response=await incumbent(request,env,ctx);
+  const url=new URL(request.url),name=url.pathname;
+  if(url.origin!==origin||url.search||request.method!=='GET'||!Object.hasOwn(policies,name)||request.headers.has('range')||
+   response.status!==200||!response.body||response.headers.has('content-encoding')||response.headers.has('content-range')||
+   !/^(?:application|text)\/(?:javascript|ecmascript)(?:;|$)/i.test(response.headers.get('content-type')||'')||
+   !/(?:^|,)\s*no-store\s*(?:,|$)/i.test(response.headers.get('cache-control')||''))return response;
+  try{
+   const policy=policies[name], old=await safeBytes(response.clone().body,policy.beforeBytes);
+   if(old.length!==policy.beforeBytes||await hex(old)!==policy.before)return response;
+   const delta=await inflate(name,policy);
+   const input=new DataView(delta.buffer,delta.byteOffset,delta.byteLength),result=new Uint8Array(policy.afterBytes);
+   let cursor=0,pos=0;
+   while(cursor<delta.length){
+    const op=input.getUint32(cursor);cursor+=4;
+    const length=op&0x7fffffff;if(!length||pos+length>result.length)return response;
+    if(op>>>31){
+     if(cursor+length>delta.length)return response;
+     result.set(delta.subarray(cursor,cursor+length),pos);cursor+=length;
+    }else{
+     const offset=input.getUint32(cursor);cursor+=4;
+     if(offset+length>old.length)return response;
+     result.set(old.subarray(offset,offset+length),pos);
+    }
+    pos+=length;
+   }
+   if(pos!==result.length||await hex(result)!==policy.after)return response;
+   const headers=new Headers(response.headers);
+   for(const key of ['content-length','content-digest','etag','last-modified','accept-ranges','digest'])headers.delete(key);
+   headers.set('x-physiosidekick-knee-copy','2026-12-05-knee-wording');
+   void response.body.cancel().catch(()=>{});
+   return new Response(result,{status:200,statusText:response.statusText,headers});
+  }catch{return response;}
+ };
+}
+
+Cq.fetch=protectedKneeCopy(Cq.fetch.bind(Cq),{"/learning-packs.js":{"before":"13e4cf88daa60d733d20065ad7b05aa1f734396eab86c5b34bfb78debd00be23","beforeBytes":34268,"after":"de635ce5bef0a91564d79040cc8c611c83a046b94ad950744486e1eafc882463","afterBytes":34450,"transfer":"H4sIAAAAAAAAA31VwW7kRBC1kBASiH8o5TKL5DHJZNmDg7SgJMCCtJHCSlxyqWmXx6XY3aaqPZMBIeUfOHGEC5/And/gth/BGartmWRWC3MYS1a76tV7r15nWXaV/fu7z7LfgatyduuJ5gHntOaKvKNZviZRDr6cLY4Xz+Yni/nxJ8XJLI8cWypn33giuPq8BPRAdySOlQB9BbsCULG6Qa3ELNeIcdBy9m0YxNG8ZX9LFVSCdYQ//wDXsmeHLQitmTbQk6/Yr2Z5x36IpOXpcf5+lr33JMuyv++zd4+gF+pRMCaAF6nOhBcewy3g/LA0SQKJfS9hjS1UGKmEl1ev4Pry/Or64vKiuPHXhBW8fHF+CS+/XCyegZALXUe+Sv0UTopFcfL6/md7nqZ6J8Xp9Oa0eJpDbMjbH7ggQtqHNA6MeLGlAs4bcrfjkUGEfIQeV7TD1rLDZUvQBkPeY2w2uIUl1UEIKmp5TbItbvwX6LjliDEIaKIWnBXuA/uo8GQpTDUYUX0jqKRnIDab9Q3CK/bY6kfljX99/9vhVCXQXd9aO3SOVNngsK+DdGmIHLRBoQoGX5FoxHFCw2/FexIN/vX9Lwq67foYOv24HryzT4tduwfKFuWDh1ghIlvrCmIA9hWvuRqwBU9U6dnOV7BpKDYkoENPsuakvQtDW0FDbW9TR3bc4xs9p9GQTSGMqVzo6iARHHpg74TQcHiOjG27TUPtmrrgI/uBqsP66Uwb/IpkHkk6WJKnmmMBFwF8iBAHsX6swD4GQBi8iahJ3gRFSJvQVhDMocBeowyJr8TCypsWnjZ7Ph+N9LQ0XMoVCTRhA1QNboQVBJbU4JrDIHPXoF+R8dWnaRNXNUdAQ26f71WYil/vDFuCjvtGk627jmMkSgq/ZeOhltABgmuRO8BlGCLgRNnQojySNZVo+ZbaLYQhutBRWkEXZPQS3aGLoDSSMaE3sxG6BjpSxRUV8KLe92NNnE9HKZURyqEateiF1DbOJldAWA1sO+UJLKaoIx+LG//K5sQp1HoJXR/VnjYs+PBg2Coo5amoE14asEfi5VAxrnxQ1hyEahLB9lDtN5wgg+WDdY82oNUb45HRj9utoFhT3OagLvQ0ec+SwtxJd7GYWVre/pVlH352n73zKfz4/UCasvLoO/P8Jkm/DQNEalvQ0FHwBBuODdhFAEEjBZTYCEfWScBHm7KZAm5rlElMBGNPQ2S3J+Y5fBU2aZ3HNatrSkGXrGFODgLJkjbiztXPj/IxvMqjr+05cnKwmKn3DnLNonEEoW9FkcNyiCC0Srbbi2YVU0yENQlE7hLnhjOQWnBF6MiuNkva/0IL2iQilwS98RM2aVn3SzTeIQ8VV7ym/1n9fIx/mPaU/Z4V6HCb4s/iW5VUk0mP8jH0X/iK7srjfNqRcpZy7uzgsAmBD5byIVI+boPpF+oxnA5vutlP5qMPzrLsh1//AZfrThcxCAAA"}});
+}
