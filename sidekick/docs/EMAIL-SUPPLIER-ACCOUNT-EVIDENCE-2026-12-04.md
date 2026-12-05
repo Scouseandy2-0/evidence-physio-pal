@@ -6,7 +6,7 @@ Scope: PhysioSidekick's owner-controlled test preview and its email/support serv
 
 - Authenticated connector readback confirms the dedicated sending domain is verified in the EU sending region, sending enabled, receiving disabled, open and click tracking disabled. The reported limits are 100 emails/day and 3,000/month. On 5 December 2026 the owner confirmed Billing shows **Free**. Resend's published Free-plan retention is **30 days for email and log data**; flexible retention is listed for Enterprise. No account override or actual purge was independently tested, and there is no need to look for an Enterprise control. The app's real owner recovery email was independently verified through this domain after cutover (see recovery-sender-cutover-2026-12-04.md).
 - Resend publishes US storage of email content and delivery logs and a standard 30-day retention for emails and logs on Free, Pro and Scale. EU routing does not establish EU storage. The official DPA reference is public; Resend says its DPA is pre-signed and effective at signup, and an executed copy is available under Settings > Documents. A copy of the Resend Data Processing Addendum dated 31 December 2025 was supplied by the owner on 4 December 2026 and identified from its title page. The PDF is retained privately, not in the repository. Account-specific execution and authenticity were not independently verified. Sources: https://resend.com/legal/dpa and https://resend.com/security/gdpr.
-- On 5 December 2026 the owner confirmed personal Resend MFA is **off**. Team enforcement was not independently checked. Treat enabling personal MFA and verifying the resulting status as a security action before wider access, not as a missing evidence check. No security settings were changed.
+- On 5 December 2026 the owner reported enabling personal Resend MFA after the original off status. **On, owner-confirmed**; no independent dashboard readback or team-enforcement check was performed.
 
 ## Support mailbox
 
@@ -31,7 +31,7 @@ Use the existing forwarding alias only for low-risk, owner-managed preview logis
 
 ### Account evidence collected
 
-Resend: Free plan and personal MFA **off**, both owner-confirmed. The DPA copy was received privately. No paid retention controls are needed for this evidence check.
+Resend: Free plan and personal MFA **on**, both owner-confirmed. The DPA copy was received privately. No paid retention controls are needed for this evidence check.
 Google 2-Step Verification: **on**, owner-confirmed; no repeat check required.
 
 No login, configuration, data, billing or provider changes were made. Do not rerun the already-verified recovery email test for this audit.
