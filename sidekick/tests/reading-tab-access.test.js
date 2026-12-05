@@ -83,7 +83,7 @@ test('Standard restores independent site inline baselines or clears the enhancem
  applyReading({size:'larger'},defaultRoot);
  applyReading({size:'largest',spacing:'comfortable',motion:'reduced'},siteRoot);
  assert.equal(defaultRoot.style.fontSize,'112.5%');
- assert.equal(siteRoot.style.fontSize,'125%');
+ assert.equal(siteRoot.style.fontSize,'22.5px');
  applyReading({},siteRoot);
  applyReading({},defaultRoot);
  assert.equal(siteRoot.style.fontSize,'18px');

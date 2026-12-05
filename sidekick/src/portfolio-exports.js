@@ -3,7 +3,7 @@ import pdfMake from 'pdfmake/build/pdfmake.js';
 import virtualFonts from 'pdfmake/build/vfs_fonts.js';
 import {Document,Paragraph,TextRun,Bookmark,InternalHyperlink,ExternalHyperlink,HeadingLevel,Packer,Footer,PageNumber,AlignmentType} from 'docx';
 import {filterReflections,portfolioSummary,portfolioEvidence,portfolioScope,portfolioActivityBreakdown,portfolioActivityLine,
- portfolioReviewChecklist,portfolioReviewLine,portfolioReviewNotice,portfolioSourceLink} from '../web/portfolio.js';
+ portfolioReviewChecklist,portfolioReviewLine,portfolioReviewNotice,portfolioSourceLink,portfolioReviewDate,portfolioAppraisalLabel} from '../web/portfolio.js';
 import {learningSections,learningTitles} from '../web/learning-documents.js';
 import {appraisalFields,basisLabels} from '../web/appraisal.js';
 pdfMake.addVirtualFileSystem(virtualFonts);
@@ -15,22 +15,22 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
  if(!records.length)throw new Error('Select at least one reflection before exporting.');
  const stats=portfolioSummary(records),evidence=portfolioEvidence(workspace,records);
  const sections=[{kind:'title',text:'My personal CPD portfolio'},{kind:'text',text:`PhysioSidekick · Exported ${now.toISOString()}`},{kind:'text',text:portfolioScope(filters,now)},{kind:'text',text:notice},{kind:'heading',text:'Selected learning'},{kind:'text',text:`${stats.count} ${stats.count===1?'reflection':'reflections'} · ${stats.minutes} recorded minutes · ${stats.activities} ${stats.activities===1?'activity type':'activity types'} · ${stats.followedUp} with follow-up recorded`}];
- const text=t=>sections.push({kind:'text',text:value(t)}),heading=t=>sections.push({kind:'heading',text:t}),field=(label,t)=>{sections.push({kind:'label',text:label});text(t);};
- heading('Time by activity type');
+ const text=t=>sections.push({kind:'text',text:value(t)}),heading=(t,level)=>sections.push({kind:'heading',text:t,...(level?{level}:{})}),field=(label,t)=>{sections.push({kind:'label',text:label});text(t);};
+ heading('Time by activity type',2);
  for(const row of portfolioActivityBreakdown(records))text(portfolioActivityLine(row));
  const reflectionAnchor=index=>`psk_reflection_${index+1}`;
  if(records.length>1){
-  heading('Jump to a reflection');
+  heading('Jump to a reflection',2);
   records.forEach((r,index)=>sections.push({kind:'jump',text:`${r.date} · ${r.title}`,jump:reflectionAnchor(index)}));
  }
  for(const [index,r] of records.entries()){
-  sections.push({kind:'heading',text:r.title,...(records.length>1?{id:reflectionAnchor(index)}:{})});
+  sections.push({kind:'heading',level:2,text:r.title,...(records.length>1?{id:reflectionAnchor(index)}:{})});
   text(`${r.date} · ${r.minutes} minutes · ${r.kind}`);if(r.sourceRetracted)text('WARNING: source marked as retracted. Check the original record and retraction notice.');
-  field('What I learned',r.learning);field('Intended next step',r.action);field('Outcome / follow-up',r.outcome);text(`Review date: ${r.followUpDate || 'Not recorded'}`);
+  field('What I learned',r.learning);field('Intended next step',r.action);field('Outcome / follow-up',r.outcome);text(`Review date: ${portfolioReviewDate(r) || 'Not recorded'}`);
   const url=portfolioSourceLink(r.source);
   if(url){sections.push({kind:'label',text:'Source'},{kind:'link',text:r.source,url});}
   else field('Source',r.source);
-  if(r.appraisalId){text(`Linked appraisal: ${r.appraisalId}`);text(`Reading basis at reflection: ${basisLabels[r.basis] || 'Not recorded'}`);}
+  if(r.appraisalId){text(`${portfolioAppraisalLabel(r,evidence.appraisals)}: ${r.appraisalId}`);text(`Reading basis at reflection: ${basisLabels[r.basis] || 'Not recorded'}`);}
  }
  const reviews=portfolioReviewChecklist(records,now);
  if(reviews.length){
@@ -40,7 +40,7 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
  heading('Evidence appendix');text('Appraisals below are current saved notes at export and may have changed since the reflection. They are reader-authored notes, not an app quality assessment.');
  for(const paper of evidence.papers){text(paper.title);sections.push({kind:'link',text:paper.url,url:paper.url});if(paper.citation)text(paper.citation);if(paper.retracted)text('WARNING: source marked as retracted in the saved index record.');}
  for(const a of evidence.appraisals){
-  heading(`Paper appraisal: ${a.title}`);if(a.sourceRetracted)text('WARNING: source marked as retracted. Check the original record and retraction notice.');text(a.citation);sections.push({kind:'link',text:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,url:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`});text(`Appraisal ID: ${a.id} · Last edited: ${a.updatedAt}`);text(`Reading basis: ${basisLabels[a.basis] || 'Not recorded'}`);field('Study design (recorded by me)',a.design);
+  heading(`Paper appraisal: ${a.title}`,2);if(a.sourceRetracted)text('WARNING: source marked as retracted. Check the original record and retraction notice.');text(a.citation);sections.push({kind:'link',text:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,url:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`});text(`Appraisal ID: ${a.id} · Last edited: ${a.updatedAt}`);text(`Reading basis: ${basisLabels[a.basis] || 'Not recorded'}`);field('Study design (recorded by me)',a.design);
   for(const [key,label]of appraisalFields)field(label,a[key]);
   text('Personal appraisal notes, not an automatic evidence grade or an accredited checklist.');
  }
@@ -65,7 +65,7 @@ export async function documentPDF(sections,title) {
 }
 export async function documentWord(sections,title) {
  const children=sections.flatMap(s=>s.text.split(/\r\n|\r|\n/).map((line,index)=>new Paragraph({
-  ...(s.kind==='title'?{heading:HeadingLevel.TITLE}:s.kind==='heading'?{heading:HeadingLevel.HEADING_1}:{}),
+  ...(s.kind==='title'?{heading:HeadingLevel.TITLE}:s.kind==='heading'?{heading:s.level===2?HeadingLevel.HEADING_2:HeadingLevel.HEADING_1}:{}),
   keepNext:s.kind==='heading'||s.kind==='label',spacing:{before:index===0&&(s.kind==='heading'||s.kind==='label')?160:0,after:100},
   children:s.url?[new ExternalHyperlink({link:s.url,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.jump?[new InternalHyperlink({anchor:s.jump,children:[new TextRun({text:line,style:'Hyperlink'})]})]

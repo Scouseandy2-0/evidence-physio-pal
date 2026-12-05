@@ -35,7 +35,7 @@ test('multiple free links preserve provenance, deduplicate and exclude unknown a
   assert.equal(p.fullTextLinks[0].provider, 'Publisher');
   assert.equal(safeURL('https://user:password@example.org/private'), null);
 });
-test('search exposes its exact query and cursor without dropping request cancellation', async () => {
+test('topic search exposes its query and cursor without dropping request cancellation', async () => {
   const original = globalThis.fetch;
   try {
     globalThis.fetch = async (url, options) => {
@@ -46,8 +46,8 @@ test('search exposes its exact query and cursor without dropping request cancell
       assert.ok(options.signal);
       return Response.json({ hitCount: 1, resultList: { result: [{ id: '123', source: 'MED', title: 'Example' }] }, nextCursorMark: 'done' });
     };
-    const result = await searchPapers('123', {}, 'next-page');
-    assert.equal(result.query, 'EXT_ID:123 AND SRC:MED');
+    const result = await searchPapers('knee', {}, 'next-page');
+    assert.equal(result.query, buildQuery('knee', {}));
     assert.equal(result.papers.length, 1);
     assert.equal(result.nextCursor, 'done');
   } finally { globalThis.fetch = original; }

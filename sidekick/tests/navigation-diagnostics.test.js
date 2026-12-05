@@ -20,6 +20,6 @@ test('diagnostic history is bounded, independent between visits and cannot be ch
  assert.ok(!formatNavigationDiagnostics([{kind:'focus',route:'private',control:'private'}]).includes('private'));
 });
 test('problem reports sanitize supplied diagnostic context again and do not claim a click was definitely VoiceOver',()=>{
- const report=buildProblemReport({category:'accessibility',description:'Opening the record returned to results.'},{route:'paper',navigation:[{kind:'activate',route:'#paper/123',control:'paper-return',activation:'VoiceOver-private'},{kind:'route',from:'#paper/123',to:'#research',secret:'private'}]});
+ const report=buildProblemReport({category:'accessibility',description:'Opening the record returned to results.',includeNavigation:true},{route:'paper',navigation:[{kind:'activate',route:'#paper/123',control:'paper-return',activation:'VoiceOver-private'},{kind:'route',from:'#paper/123',to:'#research',secret:'private'}]});
  assert.match(report,/Recent app navigation/);assert.match(report,/paper-return on paper \(unknown\)/);assert.match(report,/Page paper → research/);assert.doesNotMatch(report,/VoiceOver-private|#paper\/123|secret/);
 });

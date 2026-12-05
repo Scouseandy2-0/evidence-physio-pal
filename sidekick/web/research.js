@@ -17,14 +17,20 @@ export function safeURL(value) {
 }
 export function identifyPaper(term = '') {
   const text = term.trim();
-  const pmid = text.match(/^(?:PMID\s*:?\s*)?([1-9]\d{0,8})$/i);
+  const pmid = text.match(/^(?:PMID\s*:?\s*|MED:\s*)?([1-9]\d{0,8})$/i);
   if (pmid) return { kind: 'PMID', value: pmid[1] };
   const doi = text.match(/^(?:DOI\s*:?\s*)?(10\.\d{4,9}\/[^\s"<>\\\p{Cc}\p{Cf}]+)$/iu);
   if (doi) return { kind: 'DOI', value: doi[1] };
   try {
     const u = new URL(text);
-    if (u.protocol !== 'https:' || u.username || u.password || u.port || /[\r\n\t]/.test(text)) return null;
-    if (u.hostname === 'pubmed.ncbi.nlm.nih.gov' && /^\/[1-9]\d{0,8}\/?$/.test(u.pathname)) return { kind: 'PMID', value: u.pathname.replaceAll('/', '') };
+    if (u.protocol !== 'https:' || u.username || u.password || u.port || /[\\\s\p{Cc}\p{Cf}]/u.test(text)) return null;
+    let article;
+    if (u.hostname === 'pubmed.ncbi.nlm.nih.gov') article = /^\/([1-9]\d{0,8})\/?$/.exec(u.pathname);
+    if (['www.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov'].includes(u.hostname))
+      article = /^\/pubmed\/([1-9]\d{0,8})\/?$/.exec(u.pathname);
+    if (['europepmc.org','www.europepmc.org'].includes(u.hostname))
+      article = /^\/article\/MED\/([1-9]\d{0,8})\/?$/.exec(u.pathname);
+    if (article) return { kind: 'PMID', value: article[1] };
     if (u.hostname === 'doi.org' || u.hostname === 'dx.doi.org') {
       const value = decodeURIComponent(u.pathname.slice(1));
       if (doiURL(value)) return { kind: 'DOI', value };
@@ -46,7 +52,7 @@ export function buildQuery(term, filters = {}, now = new Date()) {
   const identifier = identifyPaper(term);
   // Exact lookups intentionally bypass discovery filters so a known paper is not hidden.
   if (identifier) return identifier.kind === 'PMID' ? `EXT_ID:${identifier.value} AND SRC:MED` : `DOI:"${identifier.value}" AND SRC:MED`;
-  if (/^(https?:\/\/|doi\s*(?::|\s|$)|pmid\s*(?::|\s|$)|10\.\d{4,9}\/)/i.test(term.trim())) throw new Error('Enter a complete DOI, PMID or HTTPS PubMed link. For topics, use keywords instead of a website address.');
+  if (/^(https?:\/\/|doi\s*(?::|\s|$)|pmid\s*(?::|\s|$)|med\s*:|10\.\d{4,9}\/)/i.test(term.trim())) throw new Error('Enter a complete DOI, PMID or HTTPS PubMed or Europe PMC article link. For topics, use keywords instead of a website address.');
   const words = publicationWords(term);
   const author = publicationWords(filters.author || '').join(' ');
   if (!words.length && !author) throw new Error('Enter a topic, paper title, author, DOI or PMID.');
@@ -125,8 +131,11 @@ export function externalResearchLinks(term, filters = {}) {
   const query=buildQuery(term,filters);
   return { europePMC: `https://europepmc.org/search?query=${encodeURIComponent(query)}` };
 }
+const lostSearchPage = 'The result list changed before more papers could load. Start a new search. No result count was returned.';
+const emptyFollowUp = (data,cursor) => cursor!=='*' && data?.hitCount===0 &&
+  Array.isArray(data?.resultList?.result) && data.resultList.result.length===0;
 export async function searchPapers(term, filters, cursor = '*', signal, { timeoutMs = 50000, directTimeoutMs = 20000 } = {}) {
-  const query = buildQuery(term, filters);
+  const query = buildQuery(term, filters), identifier = identifyPaper(term);
   const request = new AbortController();
   let timedOut = false;
   const cancel = () => request.abort();
@@ -148,6 +157,7 @@ export async function searchPapers(term, filters, cursor = '*', signal, { timeou
         error.noDirectFallback = true; throw error;
       }
       if (!response.ok) throw new Error(data.error || `The publication service is unavailable (${response.status}). Please try again.`);
+      if (emptyFollowUp(data,cursor)) throw new Error(lostSearchPage);
       if (!validPublicationData(data, term)) throw new Error('The publication service returned an unexpected response. Please try again.');
     } catch (error) {
       if (error.noDirectFallback || request.signal.aborted || cursor.startsWith('ncbi:')) throw error;
@@ -159,26 +169,31 @@ export async function searchPapers(term, filters, cursor = '*', signal, { timeou
         const response=await fetch(europePMCSearchURL(term,filters,cursor),{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{accept:'application/json'},signal:direct.signal});
         if(!response.ok)throw new Error('The direct publication connection is unavailable.');
         data=await response.json();
+        if(emptyFollowUp(data,cursor))throw new Error(lostSearchPage);
         if(!validPublicationData(data, term))throw new Error('The direct publication connection returned an unexpected response.');
         data={...data,executedQuery:query,provider:'Europe PMC / PubMed (direct connection)',note:'The hosted search connection was unavailable. These are live Europe PMC records loaded directly, with the same search filters.'};
       } catch (directError) {
         if(request.signal.aborted)throw new DOMException('Aborted','AbortError');
+        if(error.message===lostSearchPage||directError.message===lostSearchPage)throw new Error(lostSearchPage);
         throw new Error('Research could not be loaded in the app. Open the same search on Europe PMC below, or retry shortly. No result count was returned.');
       } finally {clearTimeout(directTimer);request.signal.removeEventListener('abort',cancelDirect);}
     }
     if(request.signal.aborted)throw new DOMException('Aborted','AbortError');
-    return { papers: data.resultList.result.map(normalizePaper).filter(Boolean), total: data.hitCount, nextCursor: publicationCursor(data,cursor), query: data.executedQuery || query, provider: data.provider || 'Europe PMC / PubMed', note: data.note || '', identifier: identifyPaper(term) };
+    return { papers: data.resultList.result.map(normalizePaper).filter(Boolean), total: data.hitCount, nextCursor: identifier?.kind==='PMID'?null:publicationCursor(data,cursor), query: data.executedQuery || query, provider: data.provider || 'Europe PMC / PubMed', note: data.note || '', identifier };
   } catch (error) {
     if (timedOut) throw new Error('The publication service took too long. Open the same search on Europe PMC below, or retry shortly; no result count was returned.');
     if(request.signal.aborted)throw new DOMException('Aborted','AbortError');
     throw error;
   } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); }
 }
+const retractionNotice = 'Retracted publication; check the original retraction notice.';
 export function citation(p) {
   const authors = (typeof p.authors === 'string' ? p.authors.trim() : '') || indexedList(p.authorList).filter(a => typeof a === 'string' && a.trim()).join(', ') || '[Authors unavailable]';
   const url = doiURL(p.doi) || (isIndexedPMID(p.pmid) ? 'https://pubmed.ncbi.nlm.nih.gov/' + p.pmid + '/' : safeURL(p.recordURL));
   const volumeIssue = p.volume ? ', ' + p.volume + (p.issue ? '(' + p.issue + ')' : '') : p.issue ? ', issue ' + p.issue : '';
-  return authors + ' (' + (p.year || 'date unavailable') + '). ' + p.title + ' ' + (p.journal || '[Journal unavailable]') + volumeIssue + (p.pages ? ', ' + p.pages : '') + '.' + (url ? ' ' + url : '');
+  const year = citationYear(p.year,p.date) || 'date unavailable';
+  return authors + ' (' + year + '). ' + p.title + ' ' + (p.journal || '[Journal unavailable]') + volumeIssue +
+    (p.pages ? ', ' + p.pages : '') + '.' + (p.retracted===true ? ' ['+retractionNotice+']' : '') + (url ? ' ' + url : '');
 }
 // RIS record and field separators are emitted here, never from indexed or backup text.
 const risText = value => typeof value === 'string'
@@ -193,6 +208,13 @@ function risPublicationDate(value) {
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return null;
   return { year: parts[1], ris: `${parts[1]}/${parts[2]}/${parts[3] ?? ''}/` };
 }
+function citationYear(indexYear,date) {
+  const year=risText(indexYear), dateText=risText(date);
+  const valid=value=>/^\d{4}$/.test(value)&&value!=='0000';
+  // Prefer the year field; a valid partial/full indexed date can recover a
+  // missing year without inventing a month or treating a broken date as real.
+  return valid(year)?year:valid(dateText)?dateText:risPublicationDate(dateText)?.year;
+}
 export function toRIS(papers) {
   const records = papers.map(p => {
     const lines = ['TY  - JOUR'];
@@ -204,8 +226,7 @@ export function toRIS(papers) {
     for (const author of authors.length ? authors : [risText(p.authors)]) field('AU', author);
     field('JO', risText(p.journal));
     const date = risPublicationDate(p.date);
-    const year = risText(p.year);
-    field('PY', /^\d{4}$/.test(year) && year !== '0000' ? year : date?.year);
+    field('PY', citationYear(p.year,p.date));
     field('DA', date?.ris);
     field('VL', risText(p.volume));
     field('IS', risText(p.issue));
@@ -221,6 +242,7 @@ export function toRIS(papers) {
       field('UR', `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`);
       field('AN', p.pmid);
     }
+    if (p.retracted===true) field('N1', retractionNotice);
     lines.push('ER  - ');
     return lines.join('\r\n');
   });

@@ -11,7 +11,7 @@ test('guide dismissal is reversible and handles unavailable or corrupt storage',
  const blocked={getItem:()=>{throw new Error();},setItem:()=>{throw new Error();}};assert.equal(guideHidden(blocked),false);assert.equal(setGuideHidden(blocked,true),false);
 });
 test('problem reports include selected context but exclude account identity, notes, query and paper details',()=>{
- const report=buildProblemReport({category:'research',description:'The search stayed loading after I clicked Search.',device:'iPhone or iPad'}, {route:'research',syncStatus:'saved',pending:false,account:{id:'secret-account',email:'private@example.invalid'},query:'private-query',notes:'private-note',paperTitle:'private-title'},new Date('2026-11-27T17:30:00Z'));
+ const report=buildProblemReport({category:'research',description:'The search stayed loading after I clicked Search.',device:'iPhone or iPad'}, {route:'research',mode:'account',syncStatus:'saved',pending:false,account:{id:'secret-account',email:'private@example.invalid'},query:'private-query',notes:'private-note',paperTitle:'private-title'},new Date('2026-11-27T17:30:00Z'));
  assert.match(report,/Page: research/);assert.match(report,/Device \(chosen by me\): iPhone/);assert.match(report,/Account save status: saved/);assert.ok(report.includes(appRelease));assert.match(report,/has not been sent/);
  for(const privateText of ['secret-account','private@example.invalid','private-query','private-note','private-title'])assert.ok(!report.includes(privateText));
 });

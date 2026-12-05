@@ -36,7 +36,12 @@ export function buildProblemReport(input, context = {}, now = new Date()) {
   const route=navigationRoute(context.route);
   const status=['loading','saved','pending','saving','offline','conflict','unavailable','error'].includes(context.syncStatus)?context.syncStatus:'unknown';
   const device=['iPhone or iPad','Mac','Other','Not specified'].includes(input.device)?input.device:'Not specified';
-  return `PhysioSidekick problem report\nCreated: ${now.toISOString()}\nApp release: ${appRelease}\nArea: ${reportCategories[input.category]}\nPage: ${route}\nDevice (chosen by me): ${device}\nStorage: ${context.mode === 'trial' ? 'Browser trial (this tab only)' : context.mode === 'browse' ? 'Browsing without account saving' : 'Account workspace'}\n${context.mode === 'browse' ? 'Account saving: not enabled' : `${context.mode === 'trial' ? 'Trial' : 'Account'} save status: ${status}`}\nUnconfirmed device changes: ${context.pending===true?'yes':'no'}\n\nWhat happened / steps to reproduce:\n${description}\n\nWhat I expected:\n${expected||'Not provided'}\n\n${formatNavigationDiagnostics(context.navigation)}\n\nReport prepared on this device. It has not been sent. Review for private information before sharing.\n`;
+  const mode=['trial','browse','account'].includes(context.mode)?context.mode:'unknown';
+  const storage={trial:'Browser trial (this tab only)',browse:'Browsing without account saving',account:'Account workspace',unknown:'Not confirmed'}[mode];
+  const saveLine=mode==='browse'?'Account saving: not enabled':mode==='unknown'?'Save status: not confirmed':`${mode==='trial'?'Trial':'Account'} save status: ${status}`;
+  const pending=context.pending===true?'yes':context.pending===false?'no':'not confirmed';
+  const navigation=input.includeNavigation===true ? formatNavigationDiagnostics(context.navigation) : 'Recent app navigation: not included.';
+  return `PhysioSidekick problem report\nCreated: ${now.toISOString()}\nApp release: ${appRelease}\nArea: ${reportCategories[input.category]}\nPage: ${route}\nDevice (chosen by me): ${device}\nStorage: ${storage}\n${saveLine}\nUnconfirmed device changes: ${pending}\n\nWhat happened / steps to reproduce:\n${description}\n\nWhat I expected:\n${expected||'Not provided'}\n\n${navigation}\n\nReport prepared on this device. It has not been sent. Review for private information before sharing.\n`;
 }
 
 export const versionReviewSteps = [

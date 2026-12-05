@@ -14,7 +14,7 @@ import { parseWorkspaceBackup, workspaceBackup, backupLimit, backupFilename } fr
 import { appRelease, versionReviewSteps, buildVersionReview, guideProgress, guideHidden, setGuideHidden, reportCategories, buildProblemReport } from './help.js';
 import { anatomySystems, filterAnatomy, anatomyResearchTerm, anatomyLearningDraft } from './anatomy.js';
 import { searchWorkspace, workspaceTypes } from './workspace-search.js';
-import { readingDefaults, loadReading, saveReading, applyReading } from './reading.js';
+import { readingDefaults, loadReading, saveReading, applyReading, watchReadingStorage } from './reading.js';
 import { filterReflections, portfolioSummary, portfolioHTML, portfolioMarkdown, followUpSummary, assignReviewDate, clearReviewDate, localDay } from './portfolio.js';
 import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards } from './study.js';
 import { newTeachingPlan, teachingSource, teachingMarkdown, suggestedAgenda, readingLabels } from './teaching.js';
@@ -65,6 +65,18 @@ let guideHiddenForVisit=null;
 let readingSettings = {...readingDefaults};
 try { readingSettings = loadReading(localStorage); } catch {}
 applyReading(readingSettings,document.documentElement);
+try {
+  watchReadingStorage(localStorage,window,settings=>{
+    readingSettings=applyReading(settings,document.documentElement);
+    const form=document.querySelector('dialog[open] #reading-form');
+    if(!form)return;
+    for(const [name,value] of Object.entries(readingSettings)){
+      const field=form.querySelector(`[name="${name}"]`);if(field)field.value=value;
+    }
+    const status=form.querySelector('#reading-save-status');
+    if(status)status.textContent='Reading preferences updated from another tab in this browser.';
+  });
+} catch { /* This browser may block preference storage. */ }
 let workspaceQuery = '', workspaceType = 'all', workspaceMatches = [], workspaceFocus = null, workspaceResultReturn=null;
 const KEY = 'physiosidekick.workspace.v1';
 let storageFailed = false;

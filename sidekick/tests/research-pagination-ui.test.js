@@ -22,12 +22,14 @@ test('research pagination keeps the applied search separate from draft topic and
  const one=record('199999991','Fictional result one'),two=record('199999992','Fictional result two'),three=record('199999993','Fictional result three');
  const page=(cursor,result)=>Response.json({hitCount:4,resultList:{result},nextCursorMark:cursor});
  const fetch=async (path,req)=>{
+  if(String(path).startsWith('https://www.ebi.ac.uk/'))return Response.json({hitCount:0,resultList:{result:[]}});
   if(path!=='/api/research'){
    assert.match(path,/^\/api\//);
    return Response.json({account:{id:'fictional-research'},membership:{kind:'owner'},revision:0,workspace:usabilityFixture()});
   }
   const body=JSON.parse(req.body);requests.push(body);
   if(body.cursor==='*')return page('page-2',[one]);
+  if(body.cursor==='page-2'&&body.term==='new ankle draft')return Response.json({hitCount:0,resultList:{result:[]}});
   if(body.cursor==='page-2')return page('page-3',[two]);
   if(body.cursor==='page-3'){
    if(++thirdAttempts===1)return new Promise((_,reject)=>req.signal.addEventListener('abort',()=>{
@@ -98,6 +100,15 @@ test('research pagination keeps the applied search separate from draft topic and
    assert.equal(requests.at(-1).term,'new ankle draft');assert.equal(requests.at(-1).filters.author,'Brown B');
    assert.equal($('#research-draft-status').textContent,'');
    assert.match($('#results').textContent,/Results for “new ankle draft” · Author: Brown B/);
+  });
+  await t.test('a stale follow-up page keeps already loaded cards and does not replace their count with zero',async()=>{
+   assert.deepEqual(papers(),['MED:199999991']);
+   $('#load-more').click();await next();
+   assert.equal(requests.at(-1).cursor,'page-2');
+   assert.equal(requests.at(-1).term,'new ankle draft');
+   assert.deepEqual(papers(),['MED:199999991']);
+   assert.match($('#results').textContent,/result list changed before more papers could load/i);
+   assert.doesNotMatch($('#results').textContent,/0 results|No matching papers found/);
   });
  }finally{for(const key of keys){if(previous[key]===undefined)delete globalThis[key];else globalThis[key]=previous[key];}}
 });

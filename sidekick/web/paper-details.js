@@ -12,7 +12,12 @@ export async function loadOriginalAbstract(pmid, { fetcher = (...args) => global
 }
 export function applyOriginalAbstract(paper, record) {
   if (paper.pmid !== record.pmid) throw new Error('Publication identifiers do not match.');
-  return { ...paper, abstract: record.abstract, abstractStatus: record.abstractStatus, abstractSource: record.abstractSource, abstractRetrievedAt: record.abstractRetrievedAt, abstractCopyright: record.abstractCopyright, retracted: paper.retracted || record.retracted === true };
+  const retracted = paper.retracted || record.retracted === true;
+  // A cached or late provider response cannot overwrite a newer verified
+  // snapshot. A newly seen retraction flag is still retained independently.
+  if (paper.abstractSource==='PubMed (NCBI)' && Date.parse(paper.abstractRetrievedAt)>Date.parse(record.abstractRetrievedAt))
+    return {...paper,retracted};
+  return { ...paper, abstract: record.abstract, abstractStatus: record.abstractStatus, abstractSource: record.abstractSource, abstractRetrievedAt: record.abstractRetrievedAt, abstractCopyright: record.abstractCopyright, retracted };
 }
 
 export function retainSourceWarning(workspace, paper) {

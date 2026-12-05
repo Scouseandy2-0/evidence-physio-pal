@@ -6,6 +6,14 @@ export function setupScrollableTabs({
 }) {
   const max = () => Math.max(0,tablist.scrollWidth-tablist.clientWidth);
   let addedHint=false, active=true;
+  const tabNodes=()=>[...(tablist.querySelectorAll?.('[role="tab"]')||[])].filter(tab=>
+    !tab.hidden&&!tab.disabled&&tab.getAttribute?.('aria-disabled')!=='true'&&
+    (typeof tab.getClientRects!=='function'||tab.getClientRects().length));
+  const activeTab=()=>tabNodes().find(tab=>tab.getAttribute?.('aria-selected')==='true')||selected;
+  const focusedControl=()=>{
+    const element=tablist.ownerDocument?.activeElement;
+    return element===previous||element===next?element:null;
+  };
   const describe = show => {
     if(!hint.id)return;
     const ids=(tablist.getAttribute?.('aria-describedby')||'').split(/\s+/).filter(Boolean);
@@ -20,10 +28,23 @@ export function setupScrollableTabs({
     }
   };
   const update = () => {
+    if(!active)return;
+    const pager=focusedControl();
     const overflow=max()>1;
     controls.hidden=!overflow;hint.hidden=!overflow;
     describe(overflow);
     previous.disabled=tablist.scrollLeft<=1;next.disabled=tablist.scrollLeft>=max()-1;
+    if(pager&&(!overflow||pager.disabled)){
+      // A focused pager must not leave keyboard users on the document body
+      // when it becomes disabled at an edge or hidden after a resize.
+      const row=tablist.getBoundingClientRect();
+      const inView=tabNodes().filter(tab=>{
+        const item=tab.getBoundingClientRect();
+        return item.left>=row.left-1&&item.right<=row.right+1;
+      });
+      const fallback=overflow?(pager===previous?inView[0]:inView.at(-1)):null;
+      (fallback||activeTab())?.focus?.({preventScroll:true});
+    }
   };
   const focusedTab = target => {
     const tab=target?.closest?.('[role="tab"]');
@@ -41,10 +62,20 @@ export function setupScrollableTabs({
     }
     update();
   };
-  const refit=()=>reveal(focusedTab(tablist.ownerDocument?.activeElement)||selected);
+  const refit=()=>focusedControl()?update():reveal(focusedTab(tablist.ownerDocument?.activeElement)||activeTab());
   const focus=event=>{const tab=focusedTab(event.target);if(tab)reveal(tab);};
-  const earlier=()=>{tablist.scrollLeft=Math.max(0,tablist.scrollLeft-tablist.clientWidth*.75);update();};
-  const later=()=>{tablist.scrollLeft=Math.min(max(),tablist.scrollLeft+tablist.clientWidth*.75);update();};
+  const page=direction=>{
+    if(!active||(direction<0?previous:next).disabled)return;
+    const row=tablist.getBoundingClientRect();
+    const boxes=tabNodes().map(tab=>tab.getBoundingClientRect());
+    const hidden=direction<0
+      ?boxes.reverse().find(item=>item.left<row.left-1)
+      :boxes.find(item=>item.right>row.right+1&&item.left>row.left+1);
+    const delta=hidden?hidden.left-row.left:direction*tablist.clientWidth*.75;
+    tablist.scrollLeft=Math.max(0,Math.min(max(),tablist.scrollLeft+delta));
+    update();
+  };
+  const earlier=()=>page(-1),later=()=>page(1);
   previous.addEventListener('click',earlier);next.addEventListener('click',later);
   tablist.addEventListener('scroll',update,{passive:true});
   tablist.addEventListener('focusin',focus);
