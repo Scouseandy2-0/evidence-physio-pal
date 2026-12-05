@@ -1,6 +1,8 @@
 # Protected preview: repeatable usability-only releases
 
-**Verified state, 5 December 2026:** Cloudflare shows the protected preview
+**Latest protected release (5 December 2026):** [e8645bc5 at 100%](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md), with 8ea98d07 as its compatible rollback. The pinned rehearsal below intentionally continues to cover the previous pair; it does not authorise or select a future incumbent.
+
+**Historical verified state, 5 December 2026:** Cloudflare shows the protected preview
 on `8ea98d07` at 100%. The previous same-owner usability release
 `d8865c6d` is still Ready and is the rollback for that deployed version.
 Both packages preserve the byte-for-byte accepted owner backend and the
