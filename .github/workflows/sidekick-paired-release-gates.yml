@@ -1,0 +1,61 @@
+name: PhysioSidekick paired release gates
+on:
+  push:
+    branches: [fix/email-recovery-20261202-163755]
+    paths:
+      - .github/workflows/sidekick-paired-release-gates.yml
+      - sidekick/.openai/hosting.json
+      - sidekick/package*.json
+      - sidekick/wrangler.jsonc
+      - sidekick/web/**
+      - sidekick/src/**
+      - sidekick/worker/**
+      - sidekick/preview/**
+      - sidekick/drizzle/**
+      - sidekick/release/**
+      - sidekick/qa/usability-fixture.js
+      - sidekick/qa/deploy/owner-transition-main.mjs
+      - sidekick/docs/preview-source-promotion.json
+      - sidekick/scripts/build*.mjs
+      - sidekick/scripts/fetch-anatomy-model.mjs
+      - sidekick/scripts/export-notices.mjs
+      - sidekick/scripts/protected-*.mjs
+      - sidekick/scripts/check-paired-preview-workflows.mjs
+      - sidekick/scripts/check-protected-rollback-workspace.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run build:preview
+      - name: Exercise paired Worker and served assets with fictional data
+        run: node scripts/check-paired-preview-workflows.mjs
+  workspace-rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exercise saved-work round trip through the pinned Worker pair
+        run: node scripts/check-protected-rollback-workspace.mjs

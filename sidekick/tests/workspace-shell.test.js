@@ -41,3 +41,16 @@ test('Home Screen manifest and opaque icons have correct local asset paths and d
  for(const size of [180,192,512]) {const png=readFileSync(`web/icon-${size}.png`);assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);assert.equal(png[25],2);}
  const html=readFileSync('web/index.html','utf8');assert.match(html,/apple-touch-icon/);assert.match(html,/manifest.webmanifest/);assert.doesNotMatch(html,/serviceWorker\.register/);
 });
+
+test('reading settings stay usable for this visit without claiming a silent storage write was saved',()=>{
+ const original={size:'standard',spacing:'standard',motion:'system'};
+ const chosen={size:'largest',spacing:'comfortable',motion:'reduced'};
+ const noWrite={setItem(){},getItem(){return JSON.stringify(original);}};
+ const root={style:{},dataset:{}};
+ assert.deepEqual(applyReading(chosen,root),chosen);
+ assert.equal(root.style.fontSize,'125%');
+ assert.equal(saveReading(chosen,noWrite),false);
+ assert.deepEqual(loadReading(noWrite),original);
+ const unreadable={setItem(){},getItem(){throw Error('read blocked');}};
+ assert.equal(saveReading(chosen,unreadable),false);
+});

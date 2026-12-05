@@ -1,3 +1,12 @@
+# 5 December: fifth set of ten improvements
+
+[Development changes and evidence](TEN-RECOMMENDATIONS-ROUND-5-2026-12-05.md).
+Cross-device save recovery, collections, CPD, RIS and a saved-record
+rollback rehearsal. All are development or local verification changes;
+the protected app stays on e8645bc5. Live billing and customer email remain off.
+
+---
+
 # 5 December: fourth set of ten improvements
 
 [Development changes and evidence](TEN-RECOMMENDATIONS-ROUND-4-2026-12-05.md).

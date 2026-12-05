@@ -142,7 +142,49 @@ export async function searchPapers(term, filters, cursor = '*', signal, { timeou
 export function citation(p) {
   return `${p.authors || '[Authors unavailable]'} (${p.year || 'date unavailable'}). ${p.title} ${p.journal || '[Journal unavailable]'}${p.volume ? `, ${p.volume}` : ''}${p.pages ? `, ${p.pages}` : ''}. ${doiURL(p.doi) || p.recordURL}`;
 }
+// RIS record and field separators are emitted here, never from indexed or backup text.
+const risText = value => typeof value === 'string'
+  ? value.replace(/[\p{Cc}\s]+/gu, ' ').trim()
+  : '';
+function risPublicationDate(value) {
+  const text = risText(value);
+  const parts = /^(\d{4})-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.exec(text);
+  if (!parts || parts[1] === '0000') return null;
+  const date = `${parts[1]}-${parts[2]}-${parts[3] ?? '01'}`;
+  const parsed = new Date(date + 'T00:00:00Z');
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return null;
+  return { year: parts[1], ris: `${parts[1]}/${parts[2]}/${parts[3] ?? ''}/` };
+}
 export function toRIS(papers) {
-  const clean = v => String(v || '').replace(/[\r\n]/g, ' ');
-  return papers.map(p => ['TY  - JOUR', `TI  - ${clean(p.title)}`, ...(p.authorList?.length ? p.authorList : [p.authors]).filter(Boolean).map(a => `AU  - ${clean(a)}`), `JO  - ${clean(p.journal)}`, `PY  - ${clean(p.year)}`, ...(p.doi ? [`DO  - ${clean(p.doi)}`] : []), `UR  - ${p.recordURL}`, `AN  - ${p.pmid}`, 'ER  - '].join('\r\n')).join('\r\n\r\n') + '\r\n';
+  const records = papers.map(p => {
+    const lines = ['TY  - JOUR'];
+    const field = (tag, value) => { if (value) lines.push(`${tag}  - ${value}`); };
+    const title = risText(p.title);
+    if (!title) throw new Error('A reference is missing its title.');
+    field('TI', title);
+    const authors = Array.isArray(p.authorList) ? p.authorList.map(risText).filter(Boolean) : [];
+    for (const author of authors.length ? authors : [risText(p.authors)]) field('AU', author);
+    field('JO', risText(p.journal));
+    const date = risPublicationDate(p.date);
+    const year = risText(p.year);
+    field('PY', /^\d{4}$/.test(year) && year !== '0000' ? year : date?.year);
+    field('DA', date?.ris);
+    field('VL', risText(p.volume));
+    field('IS', risText(p.issue));
+    const pages = risText(p.pages);
+    // Split only clear two-endpoint ranges; article numbers and complex
+    // pagination keep their full source value rather than synthesising a page.
+    const range = /^([a-z]*\d+[a-z]*)\s*[-\u2010-\u2015\u2212]\s*([a-z]*\d+[a-z]*)$/i.exec(pages);
+    field('SP', range?.[1] || pages);
+    field('EP', range?.[2]);
+    // Keep the literal identifier for reference tools, not a URL-encoded copy.
+    if (doiURL(p.doi) && !/[\p{Cc}\p{Cf}]/u.test(p.doi)) field('DO', p.doi);
+    if (typeof p.pmid === 'string' && /^[1-9]\d{0,8}$/.test(p.pmid)) {
+      field('UR', `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`);
+      field('AN', p.pmid);
+    }
+    lines.push('ER  - ');
+    return lines.join('\r\n');
+  });
+  return records.length ? records.join('\r\n\r\n') + '\r\n' : '';
 }
