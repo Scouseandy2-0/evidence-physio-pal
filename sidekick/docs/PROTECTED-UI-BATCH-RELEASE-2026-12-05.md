@@ -52,3 +52,11 @@ branch's changes to backup imports and merge logic were also not promoted.
   real Safari/VoiceOver acceptance. No records were changed during readback.
 - If the release materially regresses the app, restore only `154e8f2f` and
   repeat the smoke checks. Never roll back the database for this release.
+
+## iPhone Safari follow-up
+
+After opening the protected My CPD page in iPhone Safari, Andrew reported that
+both checks worked: the CPD date-filter flow and opening the exported PDF.
+VoiceOver focus return was not separately confirmed for this version. This is
+owner-reported device acceptance of those two actions, not an independent
+accessibility audit or verification of every signed-in asset.
