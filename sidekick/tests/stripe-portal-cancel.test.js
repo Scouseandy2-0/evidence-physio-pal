@@ -5,7 +5,7 @@ const run='0123456789abcdef00000000', live={livemode:false};
 const return_url='https://physiosidekick-preview.theconfidentphysio.workers.dev/#plans';
 function fixture(){
  const customer={...live,id:'cus_qa',metadata:{sidekick_portal_cancel_qa:run}}, href='https://billing.stripe.com/p/session?secret=opaque';
- const config={...live,id:'bpc_qa',active:true,is_default:true,features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'}}};
+ const config={...live,id:'bpc_qa',active:true,is_default:true,features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none',cancellation_reason:{enabled:false}}}};
  const sub={...live,id:'sub_qa',customer:customer.id,metadata:customer.metadata,status:'active',cancel_at_period_end:false,
   items:{data:[{price:{id:'price_qa'},current_period_end:Math.floor(Date.now()/1000)+86400}]},latest_invoice:'in_qa'};
  const responses={
@@ -70,7 +70,7 @@ test('CLI pinned to sandbox profile and version; cleanup uncertainty is not a pa
 test('isolated mode leaves disabled default untouched and deactivates only its own configuration',async()=>{
  const f=fixture();f.config.features.subscription_cancel.enabled=false;
  const temp={...f.config,id:'bpc_new',is_default:false,metadata:{sidekick_portal_cancel_qa:run},
-  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'}}};
+  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none',cancellation_reason:{enabled:false}}}};
  const path='/v1/billing_portal/configurations';
  f.responses['post '+path]=temp;
  f.responses['get '+path+'/bpc_new']=temp;
@@ -82,6 +82,10 @@ test('isolated mode leaves disabled default untouched and deactivates only its o
  assert.deepEqual(f.calls.filter(x=>x.path.startsWith(path)&&x.method==='post').map(x=>x.path),[path,path+'/bpc_new']);
  assert.equal(f.calls.find(x=>x.method==='post'&&x.path===path+'/bpc_new').params.active,false);
  assert.equal(f.calls.find(x=>x.path==='/v1/billing_portal/sessions').params.configuration,temp.id);
+ const request=f.calls.find(x=>x.path===path&&x.method==='post').params;
+ assert.equal(request['features[subscription_cancel][cancellation_reason][enabled]'],false);
+ assert.equal(request['features[subscription_cancel][cancellation_reason][options][0]'],'other');
+ assert.ok(cliArgs('post',path,request).includes('features[subscription_cancel][cancellation_reason][options][0]=other'));
 });
 test('isolated mode refuses to proceed if observed default changed',async()=>{
  const f=fixture();
@@ -91,7 +95,7 @@ test('isolated mode refuses to proceed if observed default changed',async()=>{
 test('a foreign portal configuration is never archived',async()=>{
  const f=fixture();f.config.features.subscription_cancel.enabled=false;
  const temp={...f.config,id:'bpc_new',is_default:false,metadata:{sidekick_portal_cancel_qa:run},
-  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'}}};
+  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none',cancellation_reason:{enabled:false}}}};
  const path='/v1/billing_portal/configurations';
  f.responses['post '+path]=temp;
  f.responses['get '+path+'/bpc_new']={...temp,metadata:{}};
