@@ -2,6 +2,13 @@
 
 ## Portal cancellation
 
+**Mac v2 attempt stopped:** account/catalog guards passed, but Stripe CLI did
+not confirm the temporary configuration create request. No fixture customer,
+subscription or portal session was attempted. Cleanup is unconfirmed for the
+exact tagged run `d553530ddf19ef027f751ef5`. Check the sandbox Workbench request
+log for `POST /v1/billing_portal/configurations` or read back that exact tag
+before retrying. Do not change the default portal or rerun blindly.
+
 The Mac read-only check confirmed one active sandbox default: cancellation
 disabled, period end, no proration. V2 uses `--run --isolated` to explicitly
 require that same baseline and create a new tagged non-default configuration
