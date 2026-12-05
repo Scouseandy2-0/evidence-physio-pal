@@ -60,3 +60,19 @@ both checks worked: the CPD date-filter flow and opening the exported PDF.
 VoiceOver focus return was not separately confirmed for this version. This is
 owner-reported device acceptance of those two actions, not an independent
 accessibility audit or verification of every signed-in asset.
+
+## Motorola Chrome walkthrough
+
+Both CPD reflections saved on the protected preview. The first was still
+present after one unexpected preview-password prompt; the second saved normally.
+This is a reported device check, not a reproduction of the sign-in issue.
+The preview gate is designed to expire 12 hours after password entry, but
+the cause of this prompt was not confirmed. No repeat phone test is needed.
+
+## Next review steps
+
+Review a small sample of FCP and student learning content for accuracy,
+sources and how uncertainty is described. This requires independent clinical
+review; the device walkthrough is not a content sign-off. An independent
+security review is a separate gate before widening access. Keep public
+registration and live billing off, and anatomy paused.
