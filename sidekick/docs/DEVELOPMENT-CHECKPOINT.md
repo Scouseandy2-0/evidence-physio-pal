@@ -1,3 +1,5 @@
+> **Latest milestone:** [OpenAlex pilot, protected-release reconciliation, and institutional onboarding](RESEARCH-PILOT-RELEASE-2026-12-05.md). This supersedes the previous plan to prototype OpenAlex; the earlier research-access milestones below remain historical.
+
 # PhysioSidekick development checkpoint
 
 **Operation Skynet, 5 December 2026.** Branch `fix/email-recovery-20261202-163755`, app `sidekick/`. The commit containing this checkpoint is the research-access milestone; audited starting branch head was `1cd57e2ca06bd35789a639c604d4b2b59f780428`. No Work/Codex task, expenditure, account changes, provider signup, commercial agreement, or deployment.

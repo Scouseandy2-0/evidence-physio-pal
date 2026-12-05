@@ -373,3 +373,27 @@ test('an exact DOI missing from the PubMed index offers the publisher, not a fal
   assert.match(document.querySelector('#results .empty').textContent,/paper may still exist/);
  });
 });
+
+test('OpenAlex is user initiated, keeps results separate and opens the existing PMID paper workflow',async()=>{
+ await app('#research',async(url,options)=>{
+  const search=JSON.parse(options.body);
+  if(search.provider==='openalex')return Response.json({provider:'OpenAlex',papers:[
+    {id:'https://openalex.org/W123',title:'Fictional with PMID',pmid:'456',doi:'10.1234/work'},
+    {id:'https://openalex.org/W124',title:'Fictional DOI only',doi:'10.1234/other'}
+  ]});
+  return Response.json(payload(['456']));
+ },async ctx=>{
+  const {document,calls}=ctx;
+  assert.equal(calls.length,0);
+  document.querySelector('#research-search input').value='fictional paper';
+  document.querySelector('#openalex-search').click();await tick();await tick();
+  assert.equal(calls.length,1);
+  assert.equal(JSON.parse(calls[0].options.body).provider,'openalex');
+  const links=[...document.querySelectorAll('#openalex-results a')].filter(a=>a.getAttribute('href').startsWith('#paper/'));
+  assert.equal(links.length,1);assert.match(document.querySelector('#openalex-results').textContent,/cannot yet be saved or appraised/);
+  assert.match(document.querySelector('#results').textContent,/Your next discovery/);
+  await ctx.follow(links[0]);
+  assert.equal(document.querySelector('#paper-heading').textContent,'Fictional paper 456');
+  assert.ok(document.querySelector('[data-save]'));assert.ok(document.querySelector('[data-appraise]'));
+ });
+});

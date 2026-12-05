@@ -1,3 +1,4 @@
+import {openAlexQuery,openAlexResults,reserveOpenAlex} from './openalex.js';
 import { publicationBudget } from './publication-budget.js';
 import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange, publicationWords } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
@@ -24,9 +25,9 @@ export function pubmedQuery(term, filters = {}, now = new Date()) {
 }
 // Bound decoded provider bytes as well as Content-Length before JSON parsing.
 export const MAX_PUBLICATION_JSON_BYTES = 4 * 1024 * 1024;
-export async function readPublicationJSON(response) {
+export async function readPublicationJSON(response, maxBytes = MAX_PUBLICATION_JSON_BYTES) {
   const length = response.headers.get('content-length');
-  if (length && /^\d+$/.test(length) && Number(length) > MAX_PUBLICATION_JSON_BYTES) {
+  if (length && /^\d+$/.test(length) && Number(length) > maxBytes) {
     await response.body?.cancel();
     throw new Error('Publication response too large');
   }
@@ -39,7 +40,7 @@ export async function readPublicationJSON(response) {
       const {done, value} = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_PUBLICATION_JSON_BYTES) {
+      if (size > maxBytes) {
         await reader.cancel();
         throw new Error('Publication response too large');
       }
@@ -116,12 +117,14 @@ export async function researchAPI(request, env = {}) {
     const bytes = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
     input = JSON.parse(new TextDecoder().decode(bytes));
     if (typeof input.term !== 'string' || (input.filters != null && (typeof input.filters !== 'object' || Array.isArray(input.filters)))) throw new Error();
+    if(input.provider!=null && input.provider!=='openalex')throw new Error('Unknown research source.');
     input.filters ||= {}; input.cursor ??= '*';
     if (typeof input.cursor !== 'string' || !input.cursor || input.cursor.length > 2048) throw new Error();
     buildQuery(input.term, input.filters);
   } catch (e) { return json({ error: e.message || 'Invalid search request.' }, 400); }
   // Count validated requests, including cache hits and provider failures, before
   // any shared-cache/pending lookup or upstream call. Membership never bypasses it.
+  if (input.provider==='openalex') return openAlexSearch(request,env,input);
   const budgetDenied = await publicationBudget(request, env); if (budgetDenied) return budgetDenied;
   const key = JSON.stringify([buildQuery(input.term, input.filters), input.filters.sort, input.cursor]);
   const cached = cache.get(key);
@@ -136,4 +139,24 @@ export async function researchAPI(request, env = {}) {
     }
     return json(await pending.get(key));
   } catch (e) { return json({ error: e.message.startsWith('The ') || e.message.startsWith('PubMed') || e.message.startsWith('Start ') || e.message.startsWith('Invalid publication page') ? e.message : 'Both publication connections are unavailable. Your search has not returned a result count. Please retry shortly.' }, 503); }
+}
+
+async function openAlexSearch(request,env,input) {
+  if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email'))
+    return json({error:'Sign in to use the OpenAlex pilot.'},401);
+  if (env.OPENALEX_PILOT!=='true') return json({error:'The OpenAlex pilot is not enabled on this copy. Your normal search is unchanged.'},503);
+  if (input.cursor!=='*' || Object.keys(input.filters).length) return json({error:'OpenAlex uses a separate first page without PubMed-specific filters.'},400);
+  let query;try {query=openAlexQuery(input.term);}catch(error){return json({error:error.message},400);}
+  const denied=await publicationBudget(request,env);if(denied)return denied;
+  try {
+    if (!await reserveOpenAlex(env.DB)) return json({error:'The shared OpenAlex pilot limit is reached. Retry later or use the normal search.'},429);
+  }catch{return json({error:'OpenAlex is paused because its request limit could not be checked.'},503);}
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+  try {
+    const response=await fetch(query.url,{credentials:'omit',redirect:'error',signal:controller.signal,headers:{accept:'application/json'}});
+    if(!response.ok){void response.body?.cancel().catch(()=>{});return json({error:response.status===429?'OpenAlex has reached its provider limit. Try the normal search instead.':'OpenAlex is temporarily unavailable.'},response.status===429?429:503);}
+    const papers=openAlexResults(await readPublicationJSON(response,256*1024),query.exact);
+    return json({provider:'OpenAlex',papers});
+  }catch{return json({error:'OpenAlex could not return results. Your normal search is unchanged.'},503);}
+  finally{clearTimeout(timer);}
 }

@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {openAlexQuery,openAlexResults,reserveOpenAlex} from '../worker/openalex.js';
+import {researchAPI} from '../worker/research.js';
+
+function fixture(t) {
+ const sql=new DatabaseSync(':memory:');
+ t.after(()=>sql.close());
+ sql.exec(readFileSync('drizzle/0008_publication_budgets.sql','utf8'));
+ const DB={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null;},async run(){return sql.prepare(query).run(...args);}};}};}};
+ return {DB,sql};
+}
+const record={id:'https://openalex.org/W123',title:'A fictional trial',doi:'https://doi.org/10.1234/work',ids:{pmid:'https://pubmed.ncbi.nlm.nih.gov/123/'},open_access:{is_oa:true},best_oa_location:{is_oa:true,landing_page_url:'https://repository.example/paper'}};
+
+test('OpenAlex query only sends bounded public metadata searches to the pinned origin',()=>{
+ let q=openAlexQuery('shoulder rehabilitation');
+ assert.equal(q.url.origin,'https://api.openalex.org');assert.equal(q.url.searchParams.get('per_page'),'8');
+ assert.equal(q.url.searchParams.get('search'),'shoulder rehabilitation');
+ assert.doesNotMatch(q.url.href,/api_key|mailto|abstract_inverted_index/);
+ assert.equal(openAlexQuery('PMID:123').url.searchParams.get('filter'),'pmid:123');
+ assert.equal(openAlexQuery('DOI:10.1234/work').url.searchParams.get('filter'),'doi:10.1234/work');
+ assert.throws(()=>openAlexQuery('10.1234/paper|10.1234/other'));
+ assert.throws(()=>openAlexQuery('10.1234/paper,from_year:1900'));
+ assert.throws(()=>openAlexQuery('https://external.example/'));
+});
+
+test('results are labelled metadata only, deduplicated and verified against exact identifiers',()=>{
+ const alt={...record,id:'https://openalex.org/W124',doi:null,ids:{},title:'DOI-free',is_retracted:true,best_oa_location:{is_oa:true,pdf_url:'javascript:alert(1)'},abstract_inverted_index:{secret:[0]}};
+ const p=openAlexResults({results:[record,{...record,id:'https://openalex.org/W125'},alt]});
+ assert.equal(p.length,2);assert.equal(p[0].oaURL,'https://repository.example/paper');assert.equal(p[0].pmid,'123');
+ assert.equal(p[1].pmid,'');assert.equal(p[1].oaURL,null);assert.equal(p[1].retracted,true);assert.doesNotMatch(JSON.stringify(p),/abstract_inverted_index|secret/);
+ assert.equal(openAlexResults({results:[record,alt]},{kind:'DOI',value:'10.1234/WORK'}).length,1);
+ assert.equal(openAlexResults({results:[record]},{kind:'PMID',value:'456'}).length,0);
+ assert.equal(openAlexResults({results:[{...record,open_access:{is_oa:false}}]})[0].oaURL,null);
+});
+
+test('SQL reserves a global 4/min and 40/UTC day across module instances',async t=>{
+ const {DB}=fixture(t);const {reserveOpenAlex:other}=await import('../worker/openalex.js?other');
+ const minute=60000,start=2*86400000;
+ const batch=()=>Array.from({length:11},(_,i)=>(i%2?reserveOpenAlex:other));
+ for(let i=0;i<10;i++){const r=await Promise.all(batch().map(f=>f(DB,start+minute*i)));assert.equal(r.filter(Boolean).length,4);}
+ assert.equal(await other(DB,start+minute*12),false);
+ assert.equal(await other(DB,start+86400000-1),false);
+ assert.equal(await other(DB,start+86400000),true);
+ assert.equal(await reserveOpenAlex(DB,start),false);
+});
+
+const post=(body,authenticated=true,origin='https://app.example')=>new Request('https://app.example/api/research',{method:'POST',headers:{origin,'sec-fetch-site':'same-origin','content-type':'application/json',...(authenticated?{'oai-authenticated-user-id':'fixture-user','oai-authenticated-user-email':'fixture@example.invalid'}:{})},body:JSON.stringify({provider:'openalex',term:'shoulder',...body})});
+test('feature is off by default, cross-origin and anonymous requests cannot call provider; no DB fails closed',async t=>{
+ const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw Error('not expected');};t.after(()=>globalThis.fetch=old);
+ assert.equal((await researchAPI(post({}),{DB})).status,503);
+ assert.equal((await researchAPI(post({},false),{DB,OPENALEX_PILOT:'true'})).status,401);
+ assert.equal((await researchAPI(post({},true,'https://external.example'),{DB,OPENALEX_PILOT:'true'})).status,403);
+ assert.equal((await researchAPI(post({filters:{type:'review'}}),{DB,OPENALEX_PILOT:'true'})).status,400);
+ assert.equal((await researchAPI(post({cursor:'next'}),{DB,OPENALEX_PILOT:'true'})).status,400);
+ assert.equal((await researchAPI(post({}),{OPENALEX_PILOT:'true'})).status,503);
+ assert.equal(calls,0);
+});
+test('a provider error consumes a slot, never retries or forwards identities, and excess calls never leave the Worker',async t=>{
+ const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;
+ globalThis.fetch=async(url,options)=>{calls++;assert.equal(url.hostname,'api.openalex.org');assert.deepEqual(options.headers,{accept:'application/json'});assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');return calls===1?new Response('',{status:429}):Response.json({results:[record]});};
+ t.after(()=>globalThis.fetch=old);
+ const env={DB,OPENALEX_PILOT:'true',OPENALEX_API_KEY:'fixture-must-not-be-used'};
+ assert.equal((await researchAPI(post({}),env)).status,429);
+ for(let i=0;i<3;i++){const r=await researchAPI(post({}),env);assert.equal(r.status,200);assert.equal((await r.json()).papers[0].pmid,'123');}
+ assert.equal((await researchAPI(post({}),env)).status,429);
+ assert.equal(calls,4);
+});

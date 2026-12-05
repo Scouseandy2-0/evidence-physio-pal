@@ -8,7 +8,7 @@ import {sha256} from './protected-preview-release.mjs';
 const oldRef='310cfe26e3931d79843e33d816405e3413bcb439',fixRef='7dd7e7c0ac303a4bd25b9647ffc342f4857b4cdc';
 const before='7cbc93b32b53aeb1d1c04b5662e1d0e57e4bcbee7e93ab405aa1f98c319f2f4d';
 const after='f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164';
-const target='dist-sync-hotfix';
+const target=process.argv[2] || 'dist-sync-hotfix';
 const readAt=(rev,asset)=>execFileSync('git',['show',rev+':sidekick/web/'+asset]);
 const old=readAt(oldRef,'sync.js'),fixed=readAt(fixRef,'sync.js');
 if(sha256(old)!==before||sha256(fixed)!==after)throw Error('Unverified sync module fingerprints');
