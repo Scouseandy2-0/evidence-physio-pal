@@ -45,9 +45,10 @@ branch's changes to backup imports and merge logic were also not promoted.
   of the eight allowed assets was separately denied to signed-out requests.
   Billing and merchant readiness stayed off; no credentials, account
   settings, registrations, records or provider settings changed.
-- **Not yet verified from a real signed-in hosted session.** Refresh the
-  protected app in a normal browser and check My CPD shows **Use this month**
-  and that Saved Papers shows **Sort saved papers**. Real Safari/VoiceOver
-  acceptance is separate. If the guarded version does not serve the expected
-  assets or materially regresses the app, restore only `154e8f2f` and repeat
-  the smoke checks. Never roll back the database for this release.
+- **Signed-in CPD interface verified in Chrome on Mac.** Andrew’s screenshot of
+  the protected URL showed **Use this month** and **Use this calendar year** above
+  the portfolio filters button. This is visual confirmation of live CPD UI,
+  not signed-in verification of all eight assets, a hosted export test, or
+  real Safari/VoiceOver acceptance. No records were changed during readback.
+- If the release materially regresses the app, restore only `154e8f2f` and
+  repeat the smoke checks. Never roll back the database for this release.
