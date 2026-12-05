@@ -31,6 +31,12 @@ on:
       - sidekick/tests/guide-and-review-readiness.test.js
       - sidekick/tests/learning-backup-roundtrip.test.js
       - sidekick/tests/learning-record-quality.test.js
+      - sidekick/scripts/check-paired-delivery-assets.mjs
+      - sidekick/tests/paired-delivery-assets.test.js
+      - sidekick/tests/reading-tab-access.test.js
+      - sidekick/tests/research-reading-quality.test.js
+      - sidekick/tests/research-workspace-roundtrip.test.js
+      - sidekick/tests/workspace-combine-fidelity.test.js
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,8 +59,12 @@ jobs:
         run: node --test tests/research-discovery-edges.test.js tests/support-page-ui.test.js tests/release-evidence-tools.test.js
       - name: Verify saved learning portability and guide behavior offline
         run: node --test tests/backup-account-portability.test.js tests/guide-and-review-readiness.test.js tests/learning-backup-roundtrip.test.js tests/learning-record-quality.test.js
+      - name: Verify reading, workspace combination and package receipts offline
+        run: node --test tests/paired-delivery-assets.test.js tests/reading-tab-access.test.js tests/research-reading-quality.test.js tests/research-workspace-roundtrip.test.js tests/workspace-combine-fidelity.test.js
       - run: npm run build
       - run: npm run build:preview
+      - name: Verify paired install, help, and stylesheet assets
+        run: node scripts/check-paired-delivery-assets.mjs
       - name: Exercise paired Worker and served assets with fictional data
         run: node scripts/check-paired-preview-workflows.mjs
   workspace-rollback:

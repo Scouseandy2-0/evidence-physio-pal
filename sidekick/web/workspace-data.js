@@ -88,22 +88,63 @@ export function validateWorkspace(input) {
   return { saved: unique(saved, p => p.id, 'papers'), reflections: unique(reflections, r => r.id, 'reflections'), searches, appraisals: unique(appraisals, a => a.id, 'appraisals'), teachingPlans: unique(teachingPlans, t => t.id, 'teaching plans'), studySets: unique(studySets, set => set.id, 'study sets') };
 }
 export function hasRecords(w) { return w.saved.length + w.reflections.length + (w.searches.length + (w.appraisals?.length || 0) + (w.teachingPlans?.length || 0) + (w.studySets?.length || 0)) > 0; }
+const bibliographyFields=['authors','journal','year','date','volume','issue','pages','doi','retrievedAt'];
+const abstractFields=['abstract','abstractSource','abstractStatus','abstractRetrievedAt','abstractCopyright'];
+const deviceAnnotationStart=/^\n\n\[Device (?:note\]\n|collection\] )/;
+function containsDeviceAnnotation(notes,entry){
+  const chunk='\n\n'+entry;
+  for(let i=notes.indexOf(chunk);i!==-1;i=notes.indexOf(chunk,i+chunk.length)){
+    const tail=notes.slice(i+chunk.length);
+    if(tail===''||deviceAnnotationStart.test(tail))return true;
+  }
+  return false;
+}
+function mergePaper(current,alternate){
+  const previousAuthors=current.authors;
+  for(const key of bibliographyFields)if(!current[key])current[key]=alternate[key];
+  if(!current.authorList.length&&(!previousAuthors||previousAuthors===alternate.authors)){
+    current.authorList=alternate.authorList;
+  }
+  const types=new Set(current.types);
+  for(const type of alternate.types)if(!types.has(type)){current.types.push(type);types.add(type);}
+  current.fullText ||= alternate.fullText;
+  // Keep the first copy's order and source labels, including distinct labels
+  // for the same URL. Final validation refuses over-limit merges, not truncation.
+  const linkKey=link=>JSON.stringify([link.url,link.style,link.provider]);
+  const links=new Set(current.fullTextLinks.map(linkKey));
+  for(const link of alternate.fullTextLinks){
+    const key=linkKey(link);
+    if(!links.has(key)){current.fullTextLinks.push(link);links.add(key);}
+  }
+  current.retracted ||= alternate.retracted;
+  // Don't replace a verified current snapshot, including recorded absence.
+  // A verified alternate may add provenance only to blank or identical text.
+  if(!current.abstractSource && alternate.abstractSource && (!current.abstract || current.abstract===alternate.abstract)){
+    for(const key of abstractFields)current[key]=alternate[key];
+  }else if(!current.abstractSource && !current.abstract && alternate.abstract){
+    current.abstract=alternate.abstract;
+  }
+  if(alternate.notes){
+    const entry='[Device note]\n'+alternate.notes;
+    const alreadyPrimary=current.notes.startsWith(alternate.notes)&&
+      (current.notes===alternate.notes||deviceAnnotationStart.test(current.notes.slice(alternate.notes.length)));
+    if(!alreadyPrimary&&!containsDeviceAnnotation(current.notes,entry)){
+      current.notes=current.notes?current.notes+'\n\n'+entry:alternate.notes;
+    }
+  }
+  if(!current.collection)current.collection=alternate.collection;
+  else if(alternate.collection&&alternate.collection!==current.collection){
+    const entry='[Device collection] '+alternate.collection;
+    if(!containsDeviceAnnotation(current.notes,entry))current.notes+='\n\n'+entry;
+  }
+}
 export function mergeWorkspaces(remote, device, newId = () => crypto.randomUUID()) {
   const a = validateWorkspace(remote), b = validateWorkspace(device);
   const papers = new Map(a.saved.map(p => [p.id, p]));
   for (const p of b.saved) {
     const existing = papers.get(p.id);
     if (!existing) papers.set(p.id, p);
-    else {
-      existing.retracted ||= p.retracted;
-      if (!existing.abstract && p.abstractSource) {
-        for (const key of ['abstract', 'abstractSource', 'abstractStatus', 'abstractRetrievedAt', 'abstractCopyright']) existing[key] = p[key];
-        existing.retracted ||= p.retracted;
-      }
-      if (p.notes && p.notes !== existing.notes && !existing.notes.endsWith(`\n\n[Device note]\n${p.notes}`)) existing.notes = existing.notes ? `${existing.notes}\n\n[Device note]\n${p.notes}` : p.notes;
-      if (!existing.collection) existing.collection = p.collection;
-      else if (p.collection && p.collection !== existing.collection) existing.notes += `\n\n[Device collection] ${p.collection}`;
-    }
+    else mergePaper(existing,p);
   }
   const appraisals = new Map(a.appraisals.map(entry => [entry.id, entry]));
   const remapped = new Map();

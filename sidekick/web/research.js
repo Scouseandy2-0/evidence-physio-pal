@@ -1,7 +1,16 @@
 // Publication metadata comes only from Europe PMC's indexed PubMed records.
 export const API = '/api/research';
+const indexEntities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 export function plain(value = '') {
-  return String(value).replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?\s*\/?>/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/\s+/g, ' ').trim();
+  return String(value).replace(/<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?\s*\/?>/gi, ' ')
+    .replace(/&(amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);/gi, (entity, token) => {
+      const name = token.toLowerCase();
+      if (!name.startsWith('#')) return indexEntities[name];
+      const code = name[1] === 'x' ? Number.parseInt(name.slice(2), 16) : Number(name.slice(1));
+      if (code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) return entity;
+      const char = String.fromCodePoint(code);
+      return /\p{Cc}/u.test(char) ? ' ' : char;
+    }).replace(/\s+/g, ' ').trim();
 }
 export function safeURL(value) {
   try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : null; } catch { return null; }
@@ -24,7 +33,7 @@ export function identifyPaper(term = '') {
   return null;
 }
 export const defaultFilters = { type: 'all', years: '', openAccess: false, sort: 'relevance', match: 'all', field: 'titleAbstract', author: '' };
-const wordsFor = text => String(text).normalize('NFKC').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+export const publicationWords = text => String(text ?? '').normalize('NFKC').replace(/[^\p{L}\p{M}\p{N}\s'’-]/gu, ' ').trim().split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word));
 // Clamp a leap-day anniversary to the last day of February.
 export function publicationDateRange(now, years) {
   const since = new Date(now);
@@ -38,8 +47,8 @@ export function buildQuery(term, filters = {}, now = new Date()) {
   // Exact lookups intentionally bypass discovery filters so a known paper is not hidden.
   if (identifier) return identifier.kind === 'PMID' ? `EXT_ID:${identifier.value} AND SRC:MED` : `DOI:"${identifier.value}" AND SRC:MED`;
   if (/^(https?:\/\/|doi\s*(?::|\s|$)|pmid\s*(?::|\s|$)|10\.\d{4,9}\/)/i.test(term.trim())) throw new Error('Enter a complete DOI, PMID or HTTPS PubMed link. For topics, use keywords instead of a website address.');
-  const words = wordsFor(term);
-  const author = wordsFor(filters.author || '').join(' ');
+  const words = publicationWords(term);
+  const author = publicationWords(filters.author || '').join(' ');
   if (!words.length && !author) throw new Error('Enter a topic, paper title, author, DOI or PMID.');
   if (words.length > 35 || author.length > 100) throw new Error('Please shorten your keywords or author name.');
   const prefix = filters.field === 'title' ? 'TITLE:' : filters.field === 'all' ? '' : 'TITLE_ABS:';
@@ -166,7 +175,10 @@ export async function searchPapers(term, filters, cursor = '*', signal, { timeou
   } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); }
 }
 export function citation(p) {
-  return `${p.authors || '[Authors unavailable]'} (${p.year || 'date unavailable'}). ${p.title} ${p.journal || '[Journal unavailable]'}${p.volume ? `, ${p.volume}` : ''}${p.pages ? `, ${p.pages}` : ''}. ${doiURL(p.doi) || p.recordURL}`;
+  const authors = (typeof p.authors === 'string' ? p.authors.trim() : '') || indexedList(p.authorList).filter(a => typeof a === 'string' && a.trim()).join(', ') || '[Authors unavailable]';
+  const url = doiURL(p.doi) || (isIndexedPMID(p.pmid) ? 'https://pubmed.ncbi.nlm.nih.gov/' + p.pmid + '/' : safeURL(p.recordURL));
+  const volumeIssue = p.volume ? ', ' + p.volume + (p.issue ? '(' + p.issue + ')' : '') : p.issue ? ', issue ' + p.issue : '';
+  return authors + ' (' + (p.year || 'date unavailable') + '). ' + p.title + ' ' + (p.journal || '[Journal unavailable]') + volumeIssue + (p.pages ? ', ' + p.pages : '') + '.' + (url ? ' ' + url : '');
 }
 // RIS record and field separators are emitted here, never from indexed or backup text.
 const risText = value => typeof value === 'string'

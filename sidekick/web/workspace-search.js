@@ -54,8 +54,8 @@ export function searchWorkspace(workspace, term, { type='all', limit=60 } = {}) 
   const appraisalsById=identifier?.type==='doi'?new Map(workspace.appraisals.map(a=>[a.id,a])):null;
   const matchesIdentifier=record=>identifier.type==='pmid'
     ?record.references.some(ref=>ref.pmid===identifier.value)
-    :record.references.some(ref=>/^[1-9]\d{0,8}$/.test(ref.pmid)&&
-      (savedByPMID.get(ref.pmid)??citationSnapshotDOI(ref.citation))===identifier.value);
+    :record.references.some(ref=>ref.enteredDOI===identifier.value||(
+      /^[1-9]\d{0,8}$/.test(ref.pmid)&&(savedByPMID.get(ref.pmid)??citationSnapshotDOI(ref.citation))===identifier.value));
   const records=[];
   for(const p of workspace.saved) records.push({type:'paper',id:p.id,references:[{pmid:p.pmid}],title:p.title,text:[p.authors,p.journal,p.pmid,p.doi,p.collection,p.notes,p.abstract].join(' '),meta:p.collection || p.journal || `PMID ${p.pmid}`});
   for(const a of workspace.appraisals) records.push({type:'appraisal',id:a.id,references:[{pmid:a.pmid,citation:a.citation}],title:a.title,text:[a.pmid,a.citation,a.design,a.question,a.findings,a.strengths,a.limitations,a.applicability,a.uncertainties,a.nextStep].join(' '),meta:`Appraisal · PMID ${a.pmid}`});
@@ -63,7 +63,12 @@ export function searchWorkspace(workspace, term, { type='all', limit=60 } = {}) 
     const pmid=r.paperId?.startsWith('MED:')?r.paperId.slice(4):null;
     const linkedAppraisal=appraisalsById?.get(r.appraisalId);
     const citation=linkedAppraisal?.pmid===pmid?linkedAppraisal?.citation:undefined;
-    records.push({type:'reflection',id:r.id,references:pmid?[{pmid,citation}]:[],
+    // A standalone reflection may have an exact publication identifier in its
+    // Source field, not just in its free text. A formal paper link takes priority.
+    const source=pmid?null:workspaceIdentifier(r.source);
+    const references=pmid?[{pmid,citation}]:source?.type==='pmid'?[{pmid:source.value}]:
+      source?.type==='doi'?[{enteredDOI:source.value}]:[];
+    records.push({type:'reflection',id:r.id,references,
       title:r.title,text:[r.kind,r.learning,r.action,r.outcome,r.source,r.date].join(' '),meta:`${r.date} · ${r.kind}`});
   }
   for(const t of workspace.teachingPlans) records.push({type:'teaching',id:t.id,references:t.sources,title:t.title || 'Untitled teaching session',text:[t.audience,t.objectives,t.discussion,t.agenda,t.preparation,t.takeaways,t.guidance,...t.sources.map(s=>s.citation)].join(' '),meta:`${t.audience || 'Teaching'} · ${t.minutes} minutes`});

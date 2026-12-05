@@ -1,0 +1,132 @@
+{
+  "scope": "local-paired-delivery-assets",
+  "schemaVersion": 1,
+  "hosted": false,
+  "assets": [
+    {
+      "path": "/",
+      "mime": "text/html",
+      "bytes": 3880,
+      "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c"
+    },
+    {
+      "path": "/app.js",
+      "mime": "text/javascript",
+      "bytes": 280661,
+      "sha256": "076defe52548e9760f14ce2a9b9af46c498ba1c67e37a99a837026bc09848929"
+    },
+    {
+      "path": "/apple-touch-icon-precomposed.png",
+      "mime": "image/png",
+      "bytes": 5280,
+      "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "mime": "image/png",
+      "bytes": 5280,
+      "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7"
+    },
+    {
+      "path": "/cancellation.html",
+      "mime": "text/html",
+      "bytes": 3512,
+      "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244"
+    },
+    {
+      "path": "/favicon.ico",
+      "mime": "image/svg+xml",
+      "bytes": 342,
+      "sha256": "5addb6cc540e69c564444ccace0e2a37ce8fe5f728ca5869ed9396efd371fc97"
+    },
+    {
+      "path": "/help.js",
+      "mime": "text/javascript",
+      "bytes": 6277,
+      "sha256": "de90ba1b89e1670246415f712e76cbea33619a53620c5a0068fbc45fa9f6e31d"
+    },
+    {
+      "path": "/icon-180.png",
+      "mime": "image/png",
+      "bytes": 5280,
+      "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7"
+    },
+    {
+      "path": "/icon-192.png",
+      "mime": "image/png",
+      "bytes": 5752,
+      "sha256": "06f54f926138fd40454ce6b27a28995c461c82b6b38e3c546493bc0d94ff2351"
+    },
+    {
+      "path": "/icon-512.png",
+      "mime": "image/png",
+      "bytes": 15650,
+      "sha256": "51e8550f2d65005c962df524aa76c466ad9d297280fc397d87b7e31ef2513ba6"
+    },
+    {
+      "path": "/icon.svg",
+      "mime": "image/svg+xml",
+      "bytes": 342,
+      "sha256": "5addb6cc540e69c564444ccace0e2a37ce8fe5f728ca5869ed9396efd371fc97"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "mime": "application/manifest+json",
+      "bytes": 505,
+      "sha256": "533a84bef9374b18fc40f25201175e9015008ad215b27e4300b7134b116e70ab"
+    },
+    {
+      "path": "/portfolio-exports.js",
+      "mime": "text/javascript",
+      "bytes": 1971398,
+      "sha256": "139069587ad81c03b4189e7f34493b9b6239e3b2049d45c7ee90d34cc5b1af6c"
+    },
+    {
+      "path": "/privacy.html",
+      "mime": "text/html",
+      "bytes": 12411,
+      "sha256": "3c1274599d6ba96068132d7c1959c224e8560c5144a2da1767fbf15f028eaf88"
+    },
+    {
+      "path": "/storage.html",
+      "mime": "text/html",
+      "bytes": 3830,
+      "sha256": "c47d0ab31977aafad9690de167aecf26892a772416f5d57c57a81ef5463be8d7"
+    },
+    {
+      "path": "/styles.css",
+      "mime": "text/css",
+      "bytes": 43283,
+      "sha256": "4d774fd1b9a62c60f55c84868d8076781ef950eca83071d4cc2edb49f5be7fbc"
+    },
+    {
+      "path": "/support.html",
+      "mime": "text/html",
+      "bytes": 6560,
+      "sha256": "f8aa8e4e487df53ea1c622509ce80d70ff13c8ecde3b5116619df48fa9c4fb2c"
+    },
+    {
+      "path": "/sync.js",
+      "mime": "text/javascript",
+      "bytes": 18492,
+      "sha256": "4e1822a8000b73691292cc613f04372aacde3ad9c1f48358895730758451df60"
+    },
+    {
+      "path": "/terms.html",
+      "mime": "text/html",
+      "bytes": 5465,
+      "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75"
+    }
+  ],
+  "documents": [
+    "/",
+    "/support.html",
+    "/privacy.html",
+    "/storage.html",
+    "/terms.html",
+    "/cancellation.html"
+  ],
+  "styles": [
+    "/styles.css"
+  ]
+}

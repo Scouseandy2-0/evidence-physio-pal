@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "Actual local UI downloads opened with PyMuPDF and DOCX OOXML; PDF pages rendered for visual inspection. Native Microsoft Word and physical-device acceptance are not claimed.",
+  "fixture": {
+    "total": 7,
+    "selected": 2,
+    "excluded": 5,
+    "minutes": 55
+  },
+  "checks": [
+    "both included titles, dates, review dates, Unicode and appraisal content",
+    "descending learning-date order",
+    "five excluded controls and unrelated evidence absent",
+    "both active reference targets and no extra targets",
+    "PDF text inside page bounds, named links reach each heading, and no stranded headings/labels",
+    "editable DOCX structure with keep-with-next labels and two working bookmark destinations; no macros or embeddings"
+  ],
+  "pdf": {
+    "pages": 4,
+    "sha256": "3f4650fa6874be6cb407a4aad4d6510d3b89bf6f0928ccf4de26027000d7757c",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/"
+    ],
+    "reflection_destinations": [
+      "psk_reflection_1",
+      "psk_reflection_2"
+    ]
+  },
+  "docx": {
+    "sha256": "b36489f5fd1902ced9954b628dbdcd11387eae3d14810c3b9587708077caf37d",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/"
+    ]
+  }
+}

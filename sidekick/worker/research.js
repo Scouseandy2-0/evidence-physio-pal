@@ -1,5 +1,5 @@
 import { publicationBudget } from './publication-budget.js';
-import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange } from '../web/research.js';
+import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange, publicationWords } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
 const PAGE_SIZE = 8;
 const cache = new Map();
@@ -9,8 +9,7 @@ export function pubmedQuery(term, filters = {}, now = new Date()) {
   buildQuery(term, filters, now); // Share input validation and exact-identifier rules.
   const exact = identifyPaper(term);
   if (exact) return exact.kind === 'PMID' ? `${exact.value}[UID]` : `${exact.value}[DOI]`;
-  const words = value => String(value || '').normalize('NFKC').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/\s+/).filter(Boolean);
-  const terms = words(term), author = words(filters.author).join(' ');
+  const terms = publicationWords(term), author = publicationWords(filters.author).join(' ');
   const field = filters.field === 'title' ? 'Title' : filters.field === 'all' ? 'All Fields' : 'Title/Abstract';
   const expression = filters.match === 'phrase' ? `"${terms.join(' ')}"[${field}]` : terms.map(w => `"${w}"[${field}]`).join(filters.match === 'any' ? ' OR ' : ' AND ');
   const clauses = terms.length ? [`(${expression})`] : [];
