@@ -1,3 +1,5 @@
+> **Current checkpoint:** [Research return path and Mac-only hosted QA](LOCAL-RESEARCH-QA-AND-JOURNEY-2026-12-05.md). Earlier release and rollback receipts remain valid for their recorded scope.
+
 > **Latest handover:** [DOI rollback, secure Cloudflare QA and provider status](DOI-ROLLBACK-AND-HOSTED-QA-2026-12-05.md). The protected preview remains on its existing release.
 
 > **Current milestone:** [DOI-only workspace and release reconciliation](DOI-WORKSPACE-CHECKPOINT-2026-12-05.md). The earlier OpenAlex pilot and research notes remain historical.

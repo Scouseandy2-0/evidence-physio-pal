@@ -93,6 +93,11 @@ let workspaceEpoch = 0;
 const navigationDiagnostics = createNavigationDiagnostics();
 let paperReturn = { route:'research', id:'', scrollY:0 };
 let paperLookup = null;
+let openAlexState=null, openAlexRequest=null;
+function clearOpenAlexState(){
+  openAlexRequest?.controller.abort();
+  openAlexRequest=null;dropOpenAlexCards();openAlexState=null;
+}
 let filters = { ...defaultFilters };
 let searchState = { term: '', papers: [], total: 0, nextCursor: '*', error: '', searched: false, loading: false };
 let researchDraftTerm=null;
@@ -421,7 +426,7 @@ function research() {
   <p id="research-draft-status" class="subtle" role="status" aria-atomic="true"></p>
   <details class="search-options" ${filters.author || filters.match !== 'all' || filters.field !== 'titleAbstract' ? 'open' : ''}><summary>Search options · words, phrases & authors</summary><div class="search-option-fields"><div class="field"><label for="match-mode">Match</label><select id="match-mode"><option value="all">All words</option><option value="any">Any word</option><option value="phrase">Exact phrase</option></select></div><div class="field"><label for="search-field">Search within</label><select id="search-field"><option value="titleAbstract">Title & abstract</option><option value="title">Title only</option><option value="all">All indexed fields</option></select></div><div class="field"><label for="author-filter">Author (optional)</label><input id="author-filter" maxlength="100" value="${esc(filters.author)}" placeholder="e.g. Hopewell S"></div></div><p class="subtle">Paste a DOI, PMID or PubMed link for an exact paper lookup. Discovery filters are ignored for exact lookups. Use “Search” after entering an author.</p></details>
   <div id="saved-searches"></div>
-  <details class="search-options"><summary>Search a second index: OpenAlex pilot</summary><p class="subtle">Uses the topic or identifier above, without the PubMed filters. Up to eight separate results. Only send research terms, not patient or personal information.</p><button class="button secondary" type="button" id="openalex-search">Search OpenAlex</button><p id="openalex-status" role="status" aria-live="polite" aria-atomic="true"></p><div id="openalex-results"></div></details>
+  <details id="openalex-panel" class="search-options" ${openAlexState||openAlexRequest?'open':''}><summary>Search a second index: OpenAlex pilot</summary><p class="subtle">Uses the topic or identifier above, without the PubMed filters. Up to eight separate results. Only send research terms, not patient or personal information.</p><button class="button secondary" type="button" id="openalex-search">Search OpenAlex</button><button class="text-button" type="button" id="openalex-clear" hidden>Clear OpenAlex results</button><p id="openalex-status" role="status" aria-live="polite" aria-atomic="true"></p><div id="openalex-results"></div></details>
   <div class="research-layout"><aside class="card filter-panel" aria-label="Research filters"><h2>Refine your search</h2>
   <div class="field"><label for="study-type">Publication type</label><select id="study-type"><option value="all">All publications</option><option value="review">Systematic reviews</option><option value="trial">Randomised trials</option></select></div>
   <div class="field"><label for="year-filter">Publication date</label><select id="year-filter"><option value="">Any date</option><option value="5">Last 5 years</option><option value="2">Last 2 years</option></select></div>
@@ -431,7 +436,7 @@ function research() {
     document.getElementById(id).value = filters[key];
     document.getElementById(id).addEventListener('change', e => { filters[key] = e.target.value; if (searchState.searched) runSearch(document.querySelector('#research-search input').value); });
   });
-  document.querySelector('#research-search [name="topic"]').addEventListener('input',e=>{researchDraftTerm=e.target.value;updateResearchDraftStatus();});
+  document.querySelector('#research-search [name="topic"]').addEventListener('input',e=>{researchDraftTerm=e.target.value;updateResearchDraftStatus();updateOpenAlexStatus();});
   document.querySelector('#author-filter').addEventListener('input', e => { filters.author = e.target.value;updateResearchDraftStatus(); });
   document.querySelector('#author-filter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runSearch(document.querySelector('#research-search input').value); } });
   document.querySelector('#open-access').checked = filters.openAccess;
@@ -439,35 +444,84 @@ function research() {
   document.querySelector('#research-search').addEventListener('submit', e => { e.preventDefault(); runSearch(String(new FormData(e.currentTarget).get('topic'))); });
   document.querySelector('#reset-filters').onclick = () => { const term = document.querySelector('#research-search input').value; filters = { ...defaultFilters }; searchState.term = term; research(); if (searchState.searched) runSearch(term); };
   document.querySelector('#openalex-search').onclick=runOpenAlex;
-  renderSavedSearches(); renderResults();
+  document.querySelector('#openalex-clear').onclick=()=>{
+    clearOpenAlexState();renderOpenAlex();
+    document.querySelector('#openalex-search')?.focus({preventScroll:true});
+  };
+  renderSavedSearches();renderResults();renderOpenAlex();
 }
-async function runOpenAlex(event) {
-  const button=event.currentTarget, status=document.querySelector('#openalex-status'), output=document.querySelector('#openalex-results');
-  const term=document.querySelector('#research-search [name="topic"]').value.trim();
-  if(!term){status.textContent='Enter research keywords, DOI or PMID above.';return;}
-  button.disabled=true;output.replaceChildren();output.setAttribute('aria-busy','true');status.textContent='Searching OpenAlex…';
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
-  try{
-    const response=await fetch('/api/research',{method:'POST',credentials:'same-origin',signal:controller.signal,headers:{'content-type':'application/json'},body:JSON.stringify({provider:'openalex',term})});
-    const data=await response.json();
-    if(!response.ok) throw Error(typeof data.error==='string'?data.error:'OpenAlex is temporarily unavailable.');
-    if(data.provider!=='OpenAlex'||!Array.isArray(data.papers)||data.papers.length>8)throw Error('OpenAlex returned an unexpected response.');
-    if(!button.isConnected)return;
-    status.textContent=data.papers.length?`OpenAlex: ${data.papers.length} shown for “${term}”.`:`No OpenAlex records shown for “${term}”. Try the primary search or original source.`;
-    const link=(url,label)=>`<a class="button secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} (new tab)</a>`;
-    const cards=data.papers.filter(p=>typeof p?.title==='string'&&typeof p.id==='string'&&/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(p.id));
+function updateOpenAlexStatus(){
+  const status=document.querySelector('#openalex-status');
+  if(!status)return;
+  const owner=sync?.account?.id||null;
+  const state=openAlexState?.owner===owner?openAlexState:null;
+  const request=openAlexRequest?.owner===owner?openAlexRequest:null;
+  const current=document.querySelector('#research-search [name="topic"]')?.value.trim();
+  const count=state?.papers?.length;
+  const was=state?.term;
+  const prior=count!=null?`OpenAlex: ${count} shown for “${was}”.`:'';
+  let message=request?`Searching OpenAlex for “${request.term}”.`:state?.error||'';
+  if(prior)message=[message,prior,current!==was?'The topic has changed. Search OpenAlex again to update these results.':''].filter(Boolean).join(' ');
+  if(!message&&state?.error)message=state.error;
+  if(status.textContent!==message)status.textContent=message;
+}
+function dropOpenAlexCards(){
+  for(const hit of openAlexState?.papers||[]){
+    const p=openAlexDOIPaper(hit);
+    if(p&&!workspace.saved.some(row=>row.id===p.id))paperMap.delete(p.id);
+  }
+}
+function indexOpenAlexCards(state){
     const paperIDs=new Map();
-    for(const hit of cards){
-      const doiOnly=data.doiWorkspace===true?openAlexDOIPaper(hit):null;
+    for(const hit of state.papers){
+      const doiOnly=state.doiWorkspace===true?openAlexDOIPaper(hit):null;
       const explicit=/^[1-9]\d{0,8}$/.test(hit.pmid||'')?`MED:${hit.pmid}`:null;
       const same=matchingPaperID(workspace.saved,{id:explicit||doiOnly?.id,pmid:hit.pmid,doi:hit.doi});
       const id=same||explicit||doiOnly?.id;
       if(doiOnly&&!same)paperMap.set(doiOnly.id,doiOnly);
       if(id)paperIDs.set(hit.id,id);
     }
-    if(cards.length)output.innerHTML=`<ul class="paper-list">${cards.map(p=>`<li class="card"><h3>${esc(p.title)}</h3><p>${esc([...(Array.isArray(p.authors)?p.authors:[]),p.source,p.year].filter(Boolean).join(' · '))}</p>${p.retracted?'<p class="notice error">Marked retracted by OpenAlex. Check the original notice before using the findings.</p>':''}<div class="button-row">${link(p.id,'OpenAlex record')}${p.oaURL&&safeURL(p.oaURL)?link(p.oaURL,'Open-access link listed by OpenAlex'):''}${doiURL(p.doi)?link(doiURL(p.doi),'Publisher') : ''}${paperIDs.has(p.id)?`<a class="button secondary" data-detail="${esc(paperIDs.get(p.id))}" href="${esc(paperHref(paperIDs.get(p.id)))}">Open in Sidekick to save or appraise</a>`:''}</div>${paperIDs.has(p.id)?'':'<p class="subtle">This result can be opened at its original source but is not available to save from this copy.</p>'}</li>`).join('')}</ul>`;
-  }catch(error){if(button.isConnected)status.textContent=error.name==='AbortError'?'OpenAlex took too long. Your normal search is unchanged.':error.message;}
-  finally{clearTimeout(timer);if(button.isConnected){output.setAttribute('aria-busy','false');button.disabled=false;}}
+    return paperIDs;
+}
+function renderOpenAlex(){
+  const button=document.querySelector('#openalex-search'),output=document.querySelector('#openalex-results');
+  if(!button||!output)return;
+  const owner=sync?.account?.id||null;
+  const state=openAlexState?.owner===owner?openAlexState:null;
+  button.disabled=openAlexRequest?.owner===owner;output.setAttribute('aria-busy',String(button.disabled));
+  document.querySelector('#openalex-clear').hidden=!state&&!button.disabled;
+  updateOpenAlexStatus();output.innerHTML='';
+  if(!state?.papers)return;
+    const link=(url,label)=>`<a class="button secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} (new tab)</a>`;
+    const cards=state.papers;
+    const paperIDs=indexOpenAlexCards(state);
+    if(cards.length)output.innerHTML=`<ul class="paper-list">${cards.map(p=>`<li class="card"><h3>${esc(p.title)}</h3><p class="subtle">${matchingPaperID(workspace.saved,p)?'Already in Saved papers · OpenAlex result':'OpenAlex result'}</p><p>${esc([...(Array.isArray(p.authors)?p.authors:[]),p.source,p.year].filter(Boolean).join(' · '))}</p>${p.retracted?'<p class="notice error">Marked retracted by OpenAlex. Check the original notice before using the findings.</p>':''}<div class="button-row">${link(p.id,'OpenAlex record')}${p.oaURL&&safeURL(p.oaURL)?link(p.oaURL,'Open-access link listed by OpenAlex'):''}${doiURL(p.doi)?link(doiURL(p.doi),'Publisher') : ''}${paperIDs.has(p.id)?`<a class="button secondary" data-detail="${esc(paperIDs.get(p.id))}" data-openalex-return="${esc(paperIDs.get(p.id))}" data-paper-link href="${esc(paperHref(paperIDs.get(p.id)))}">Open in Sidekick to save or appraise</a>`:''}</div>${paperIDs.has(p.id)?'':'<p class="subtle">This result can be opened at its original source but is not available to save from this copy.</p>'}</li>`).join('')}</ul>`;
+}
+async function runOpenAlex(){
+  const term=document.querySelector('#research-search [name="topic"]').value.trim();
+  const owner=sync?.account?.id||null;
+  if(openAlexRequest)return;
+  if(!term){document.querySelector('#openalex-status').textContent='Enter research keywords, DOI or PMID above.';return;}
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  const request={controller,term,owner};openAlexRequest=request;
+  renderOpenAlex();
+  const current=()=>openAlexRequest===request&&(sync?.account?.id||null)===owner;
+  try {
+    const response=await fetch('/api/research',{method:'POST',credentials:'same-origin',signal:controller.signal,headers:{'content-type':'application/json'},body:JSON.stringify({provider:'openalex',term})});
+    const data=await response.json();
+    if(!response.ok)throw Error(typeof data.error==='string'?data.error:'OpenAlex is temporarily unavailable.');
+    if(data.provider!=='OpenAlex'||!Array.isArray(data.papers)||data.papers.length>8)throw Error('OpenAlex returned an unexpected response.');
+    if(current()){
+      dropOpenAlexCards();
+      openAlexState={owner,term,doiWorkspace:data.doiWorkspace===true,
+        papers:data.papers.filter(p=>typeof p?.title==='string'&&typeof p.id==='string'&&/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(p.id))};
+    }
+  }catch(error){
+    if(current())openAlexState={...(openAlexState?.owner===owner?openAlexState:{owner,term}),error:error.name==='AbortError'?'OpenAlex took too long. Your other results are unchanged.':error.message};
+  }finally{
+    clearTimeout(timer);
+    if(openAlexRequest===request){openAlexRequest=null;renderOpenAlex();}
+  }
 }
 function updateResearchDraftStatus(){
   const status=main.querySelector('#research-draft-status');
@@ -615,9 +669,9 @@ function focusPaperHeading() {
     heading.focus({preventScroll:true});
   });
 }
-function paperDetail(id) {
+function paperDetail(id,opener) {
   if(!paperReference(id))return;
-  if(route!=='paper')paperReturn={route,id,scrollY:window.scrollY || 0};
+  if(route!=='paper')paperReturn={route,id,scrollY:window.scrollY||0,openAlex:Boolean(opener?.dataset?.openalexReturn)};
   if(dialog.open)dialog.close();navigate(paperHref(id).slice(1));
 }
 function paperPage() {
@@ -1679,6 +1733,7 @@ function privacy() {
   };
 }
 function resetOpenRecords() {
+  clearOpenAlexState();
   teachingDurationDrafts.clear();editDrafts.clear();draftReviewFocus='';
   libraryFilter=libraryCollection='';libraryUnfiled=false;librarySort='saved';
   workspaceQuery='';workspaceType='all';workspaceResultReturn=null;
@@ -2080,7 +2135,7 @@ function diagnosticControl(target) {
 }
 document.addEventListener('click',e=>{
   const control=diagnosticControl(e.target);if(control)navigationDiagnostics.record({kind:'activate',route:location.hash,control,activation:e.detail===0?'no-pointer-count':e.detail>0?'pointer-click':'unknown'});
-  const link=e.target.closest('a[data-paper-link]');if(link && route!=='paper')paperReturn={route,id:link.dataset.detail,scrollY:window.scrollY || 0};
+  const link=e.target.closest('a[data-paper-link]');if(link && route!=='paper')paperReturn={route,id:link.dataset.detail,scrollY:window.scrollY || 0,openAlex:Boolean(link.dataset.openalexReturn)};
 },true);
 document.addEventListener('focusin',e=>{const control=diagnosticControl(e.target);if(control)navigationDiagnostics.record({kind:'focus',route:location.hash,control});});
 window.addEventListener('hashchange', () => {
@@ -2100,7 +2155,7 @@ window.addEventListener('hashchange', () => {
     window.scrollTo(0,paperReturn.scrollY);
     const opener=route==='workspace-search'
       ?[...main.querySelectorAll('[data-workspace-paper-return]')].find(el=>el.dataset.workspacePaperReturn===paperReturn.id)
-      :[...main.querySelectorAll('.paper-title')].find(el=>el.dataset.detail===paperReturn.id);
+      :[...main.querySelectorAll(paperReturn.openAlex?'[data-openalex-return]':'.paper-title')].find(el=>el.dataset.detail===paperReturn.id);
     (opener||(route==='workspace-search'?main.querySelector('#workspace-query'):null)||main).focus({preventScroll:true});
   }
   else{window.scrollTo(0,0);if(route==='paper')focusPaperHeading();else main.focus({preventScroll:true});}
@@ -2108,7 +2163,16 @@ window.addEventListener('hashchange', () => {
 document.querySelector('#sync-status').onclick = syncDialog;
 document.querySelector('#account-button').onclick = accountDialog;
 render();
-function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++; if (sync && !sync.account) { resetOpenRecords(); dialog.close(); } workspace = data; paperMap = new Map([...searchState.papers, ...workspace.saved].map(p => [p.id,p])); render(); }
+let researchOwner;
+function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
+ const incoming=sync?.account?.id||null;
+ if(researchOwner!==undefined&&researchOwner!==incoming){
+  clearOpenAlexState();controller?.abort();requestNumber++;
+  searchState={term:'',papers:[],total:0,nextCursor:'*',error:'',searched:false,loading:false};
+  researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
+  abstractErrors.clear();paperReturn={route:'research',id:'',scrollY:0};
+ }
+ researchOwner=incoming; if (sync && !sync.account) { resetOpenRecords(); dialog.close(); } workspace = data; paperMap = new Map([...searchState.papers, ...workspace.saved].map(p => [p.id,p])); if(openAlexState?.owner===incoming&&openAlexState.papers)indexOpenAlexCards(openAlexState);render(); }
 sync = new WorkspaceSync({
   legacy: legacyWorkspace,
   onData: receiveWorkspace,

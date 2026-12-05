@@ -15,7 +15,7 @@ async function app(hash,publicationFetch,run,options={}){
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8'));
  const keys=['window','document','location','localStorage','fetch','FormData','requestAnimationFrame'],old=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
  let currentHash=hash,focus=null,scrolled=null,accountWorkspace=structuredClone(options.workspace||emptyWorkspace()),revision=0,workspaceWrites=0,waitForRead=null;const calls=[];
- const location={get hash(){return currentHash;},set hash(value){currentHash=value.startsWith('#')?value:'#'+value;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
+ const location={get hash(){return currentHash;},set hash(value){const next=value.startsWith('#')?value:'#'+value;if(next===currentHash)return;currentHash=next;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
  Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
  window.HTMLInputElement.prototype.setCustomValidity=function(message){this.validationMessage=message;};window.HTMLInputElement.prototype.reportValidity=function(){return !this.validationMessage;};
@@ -420,5 +420,43 @@ test('library route preference can select or clear an approved institutional ent
   choice.value='';choice.dispatchEvent(new window.Event('change',{bubbles:true}));
   assert.equal(link.hidden,true);assert.equal(link.getAttribute('href'),null);
   assert.equal(calls.length,1);
+ });
+});
+
+test('back from an OpenAlex DOI record restores focus and the exact search without another request',async()=>{
+ await app('#research',async()=>Response.json({provider:'OpenAlex',doiWorkspace:true,papers:[{id:'https://openalex.org/W126',title:'Fictional return target',doi:'10.1234/return'}]}),async ctx=>{
+  const {document,window,calls}=ctx;
+  const topic=document.querySelector('#research-search input');topic.value='fictional';
+  topic.dispatchEvent(new window.Event('input',{bubbles:true}));
+  document.querySelector('#openalex-search').click();await tick();await tick();
+  await ctx.follow(document.querySelector('[data-openalex-return]'));
+  assert.match(document.querySelector('#paper-heading').textContent,/return target/);
+  await ctx.follow(document.querySelector('#paper-back'));
+  const reopened=document.querySelector('[data-openalex-return]');
+  assert.equal(calls.length,1);assert.ok(ctx.focus===reopened,'Expected return focus on OpenAlex link, got '+ctx.focus?.id);
+  assert.ok(document.querySelector('#openalex-panel').hasAttribute('open'));
+  assert.equal(document.querySelector('#research-search input').value,'fictional');
+ });
+});
+
+test('OpenAlex keeps previous results on failure and clearing a search discards the late reply',async()=>{
+ let count=0,release;
+ await app('#research',async()=>{
+  count++;
+  if(count===2)return Response.json({error:'Provider is temporarily unavailable.'},{status:503});
+  if(count===3)await new Promise(resolve=>{release=resolve;});
+  return Response.json({provider:'OpenAlex',doiWorkspace:true,papers:[{id:'https://openalex.org/W127',title:'Fictional retained result',doi:'10.1234/retained'}]});
+ },async({document,window})=>{
+  const topic=document.querySelector('#research-search input'), run=document.querySelector('#openalex-search');
+  topic.value='first';run.click();await tick();await tick();
+  topic.value='second';topic.dispatchEvent(new window.Event('input',{bubbles:true}));
+  assert.match(document.querySelector('#openalex-status').textContent,/topic has changed/);
+  run.click();await tick();await tick();
+  assert.match(document.querySelector('#openalex-status').textContent,/unavailable.*first/);
+  assert.ok(document.querySelector('[data-openalex-return]'));
+  run.click();await tick();document.querySelector('#openalex-clear').click();
+  release();await tick();await tick();
+  assert.equal(document.querySelector('[data-openalex-return]'),null);
+  assert.equal(document.querySelector('#openalex-status').textContent,'');
  });
 });
