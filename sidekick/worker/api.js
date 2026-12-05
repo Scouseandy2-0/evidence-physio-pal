@@ -1,3 +1,4 @@
+import {libraryPreferencesAPI} from './library-preferences.js';
 import {membershipFor} from './membership.js';
 import {freeWorkspaceViolation,plusAccess} from '../web/plans.js';
 import { validateWorkspace, emptyWorkspace } from '../web/workspace-data.js';
@@ -5,6 +6,7 @@ const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-cont
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
 export async function workspaceAPI(request, env) {
   const url = new URL(request.url);
+  if (url.pathname === '/api/library-preference') return libraryPreferencesAPI(request,env);
   if (url.pathname !== '/api/workspace') return json({ error: 'Not found' }, 404);
   const owner = request.headers.get('oai-authenticated-user-id');
   if (!owner || !request.headers.get('oai-authenticated-user-email')) return json({ error: 'Sign in to use your account workspace.' }, 401);

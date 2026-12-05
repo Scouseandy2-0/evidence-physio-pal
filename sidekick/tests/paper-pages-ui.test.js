@@ -496,3 +496,73 @@ test('overview reopens a deliberately chosen saved search with its filters and n
   assert.equal(search.filters.openAccess,true);assert.equal(search.filters.type,'review');
  },{workspace});
 });
+
+const paperWithDOI=()=>Response.json({hitCount:1,resultList:{result:[{source:'MED',id:'456',title:'Fictional paper',doi:'10.1234/doi'}]}});
+
+test('DOI status panel checks only on request, names the notice and never presents no notice as clearance',async()=>{
+ let checks=0;
+ await app('#paper/456',async(url,opts)=>{
+  assert.equal(url,'/api/research');
+  const body=JSON.parse(opts.body);
+  if(body.provider!=='crossref-doi-status')return paperWithDOI();
+  assert.deepEqual(body,{provider:'crossref-doi-status',term:'10.1234/doi'});
+  return Response.json(++checks===1?{doi:'10.1234/doi',matched:true,status:'retracted',notices:[{kind:'retraction',doi:'10.1234/notice',source:'retraction-watch'}]}:
+    {doi:'10.1234/doi',matched:true,status:'unknown',notices:[]});
+ },async ctx=>{
+  const $=s=>ctx.document.querySelector(s);
+  assert.equal(checks,0);
+  $('#check-doi-status').click();await tick();assert.equal(checks,1);
+  assert.match($('#doi-status-result').textContent,/Retraction notice indexed/);
+  assert.match($('#doi-status-notices a').textContent,/Retraction Watch/);
+  assert.equal($('#doi-status-notices a').getAttribute('href'),'https://doi.org/10.1234/notice');
+  $('#check-doi-status').click();await tick();assert.equal(checks,2);
+  assert.match($('#doi-status-result').textContent,/Publication status unknown/);
+  assert.equal($('#doi-status-notices').hidden,true);
+  assert.equal(ctx.workspaceWrites,0);
+ });
+});
+
+test('library preference saved on one browser is read on another without copying institution credentials',async()=>{
+ let record={accountId:'qa',choice:'',revision:0}, profileCalls=0;
+ const network=async(url,opts)=>{
+  if(url!=='/api/library-preference')return paperWithDOI();
+  profileCalls++;
+  if(opts.method==='PUT'){
+    const {accountId,choice,revision}=JSON.parse(opts.body);
+    assert.equal(accountId,'qa');assert.equal(choice,'athens');assert.equal(revision,0);
+    record={accountId,choice,revision:revision+1};
+  }
+  return Response.json(record);
+ };
+ const openLibrary=async ctx=>{
+  const choice=ctx.document.querySelector('#library-preference'),panel=choice.closest('details');
+  panel.open=true;panel.dispatchEvent(new ctx.window.Event('toggle'));await tick();return choice;
+ };
+ await app('#paper/456',network,async ctx=>{
+  assert.equal(profileCalls,0);
+  const choice=await openLibrary(ctx);
+  choice.value='athens';choice.dispatchEvent(new ctx.window.Event('change',{bubbles:true}));await tick();
+  assert.match(ctx.document.querySelector('#library-preference-status').textContent,/saved to your account/);
+  assert.equal(ctx.workspaceWrites,0);
+ });
+ await app('#paper/456',network,async ctx=>{
+  const choice=await openLibrary(ctx);assert.equal(choice.value,'athens');
+  assert.equal(ctx.document.querySelector('#preferred-library').getAttribute('href'),'https://my.openathens.net/');
+  assert.equal(profileCalls,3);assert.equal(ctx.workspaceWrites,0);
+ });
+});
+
+test('overview offers the most recent appraisal without implying reflection or reading completion',async()=>{
+ const paper={id:'MED:456',pmid:'456',title:'Fictional latest appraisal'};
+ const newer=newAppraisal(paper,'appraisal-new',new Date('2026-12-05T17:00:00Z'));
+ const older=newAppraisal({...paper,title:'Fictional older appraisal'},'appraisal-old',new Date('2026-12-04T17:00:00Z'));
+ await app('#home',async()=>{throw Error('No publication request expected');},async ctx=>{
+  const card=ctx.document.querySelector('[aria-labelledby="home-research-shortcuts"]');
+  assert.match(card.textContent,/Not yet read · No CPD reflection linked/);
+  assert.doesNotMatch(card.textContent,/Fictional older appraisal/);
+  card.querySelector('[data-open-appraisal]').click();await tick();
+  assert.equal(ctx.location.hash,'#appraisal');
+  assert.equal(ctx.document.querySelector('.appraisal-source h2').textContent,paper.title);
+  assert.equal(ctx.calls.length,0);assert.equal(ctx.workspaceWrites,0);
+ },{workspace:{...emptyWorkspace(),appraisals:[older,newer]}});
+});

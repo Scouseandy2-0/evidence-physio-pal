@@ -1,3 +1,4 @@
+import {lookupCrossrefStatus} from './crossref.js';
 import {openAlexQuery,openAlexResults,reserveOpenAlex} from './openalex.js';
 import { publicationBudget } from './publication-budget.js';
 import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange, publicationWords } from '../web/research.js';
@@ -117,7 +118,7 @@ export async function researchAPI(request, env = {}) {
     const bytes = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
     input = JSON.parse(new TextDecoder().decode(bytes));
     if (typeof input.term !== 'string' || (input.filters != null && (typeof input.filters !== 'object' || Array.isArray(input.filters)))) throw new Error();
-    if(input.provider!=null && input.provider!=='openalex')throw new Error('Unknown research source.');
+    if(input.provider!=null && !['openalex','crossref-doi-status'].includes(input.provider))throw new Error('Unknown research source.');
     input.filters ||= {}; input.cursor ??= '*';
     if (typeof input.cursor !== 'string' || !input.cursor || input.cursor.length > 2048) throw new Error();
     buildQuery(input.term, input.filters);
@@ -125,6 +126,16 @@ export async function researchAPI(request, env = {}) {
   // Count validated requests, including cache hits and provider failures, before
   // any shared-cache/pending lookup or upstream call. Membership never bypasses it.
   if (input.provider==='openalex') return openAlexSearch(request,env,input);
+  if (input.provider==='crossref-doi-status') {
+    if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email'))
+      return json({error:'Sign in to check DOI status.'},401);
+    if (input.cursor!=='*'||Object.keys(input.filters).length)
+      return json({error:'DOI status checks accept only an exact DOI.'},400);
+    if (env.CROSSREF_DOI_STATUS==='true') {
+      const denied=await publicationBudget(request,env);if(denied)return denied;
+    }
+    return lookupCrossrefStatus(input.term,env,readPublicationJSON);
+  }
   const budgetDenied = await publicationBudget(request, env); if (budgetDenied) return budgetDenied;
   const key = JSON.stringify([buildQuery(input.term, input.filters), input.filters.sort, input.cursor]);
   const cached = cache.get(key);

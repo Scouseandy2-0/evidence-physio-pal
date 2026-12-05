@@ -1,3 +1,4 @@
+import {exportLibraryPreference} from './library-preferences.js';
 // Invite-only individual accounts for the independent preview.
 //
 // This is deliberately scoped to the password-protected preview. It is not a
@@ -604,6 +605,7 @@ async function handleAccountsAPI(request, env) {
     const workspace = await env.DB.prepare('SELECT data, revision, updated_at FROM workspaces WHERE owner_id = ?').bind(account.id).first();
     const membership = await env.DB.prepare('SELECT trial_started_at, trial_ends_at, paid_until, risk_hold, checked_at FROM memberships WHERE owner_id = ?').bind(account.id).first();
     const requests = await env.DB.prepare('SELECT id, kind, status, received_at, updated_at, closed_at FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC LIMIT 100').bind(account.id).all();
+    const preferences=await exportLibraryPreference(env.DB,account.id);
     return apiJSON({
       exportedAt: new Date(now).toISOString(),
       account,
@@ -611,7 +613,8 @@ async function handleAccountsAPI(request, env) {
       workspace: workspace ? JSON.parse(workspace.data) : null,
       revision: workspace?.revision || 0,
       updatedAt: workspace?.updated_at || null,
-      privacyRequests: requests?.results || []
+      privacyRequests: requests?.results || [],
+      ...(preferences?{preferences}:{})
     }, 200, { 'content-disposition': `attachment; filename="physiosidekick-account-${account.id}.json"` });
   }
 

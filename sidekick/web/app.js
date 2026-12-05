@@ -406,6 +406,8 @@ function home() {
   const followUps=followUpSummary(workspace.reflections);
   const minutes = workspace.reflections.reduce((sum, r) => sum + Number(r.minutes || 0), 0);
   const researchShortcuts=sync?.account?workspace.searches.slice(0,3):[];
+  const recentAppraisal=sync?.account?workspace.appraisals.reduce((latest,entry)=>!latest||entry.updatedAt>latest.updatedAt?entry:latest,null):null;
+  const linkedCPD=recentAppraisal&&workspace.reflections.some(r=>r.appraisalId===recentAppraisal.id);
   main.innerHTML = `${intro('YOUR KNOWLEDGE, CONNECTED', 'A little curiosity. A lot of possibility.', 'Your space to learn, explore the evidence and grow as a physio.', `<span class="date-pill">${icon('calendar')}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' }).format(new Date())}</span>`)}
 <div class="workspace-quick-actions"><button class="button secondary" id="home-review-version">Review this version</button><button class="button secondary" data-workspace-search>Search my saved workspace</button><button class="text-button" data-reading-setup>Reading & iPhone setup</button></div>
   ${guideCard()}<section class="card learning-followups"><h2>Your learning follow-ups</h2><p>${followUps.due} review dates due today or earlier · ${followUps.upcoming} future dates</p><button class="button secondary" id="home-due-followups">View due review dates</button><p class="subtle">Dates you entered for reviewing your learning. No notification is scheduled and a due date does not establish whether an action is complete.</p></section><section class="hero" aria-labelledby="hero-title"><div><span class="eyebrow">START WITH A QUESTION</span><h2 id="hero-title">Good practice starts<br>with better questions.</h2><p>Find real research. Follow the original paper. Build your own understanding.</p>${searchForm('home-search', '', true)}<div class="suggestions"><span>Explore a topic</span>${['Rotator cuff exercise', 'Knee osteoarthritis', 'Low back pain'].map(t => `<button data-search="${t}">${t}</button>`).join('')}</div></div><div class="hero-icon">${icon('book')}</div></section>
@@ -414,7 +416,7 @@ function home() {
   <a href="#learn" class="card feature-card"><span class="tile-icon">${icon('learn')}</span><h3>Build your understanding</h3><p>Critical appraisal, learning checks and anatomy resources.</p><span class="mini-label">LEARN SOMETHING NEW</span></a>
   <a href="#library" class="card feature-card"><span class="tile-icon blue">${icon('library')}</span><h3>A library that’s yours</h3><p>Keep papers, collections and your own notes together.</p><span class="mini-label">${workspace.saved.length} SAVED ${workspace.saved.length === 1 ? 'PAPER' : 'PAPERS'}</span></a>
   <a href="#cpd" class="card feature-card"><span class="tile-icon gold">${icon('cpd')}</span><h3>Make learning count</h3><p>Capture a reflection and decide what you’ll do next.</p><span class="mini-label">${workspace.reflections.length} REFLECTIONS · ${minutes} MIN LOGGED</span></a></section>
-  ${researchShortcuts.length?`<section class="card" aria-labelledby="home-research-shortcuts"><h2 id="home-research-shortcuts">Pick up your research</h2><p>Run a recent saved search again with its original filters.</p><div class="button-row">${researchShortcuts.map((entry,i)=>`<button class="button secondary" type="button" data-run-search="${i}">${esc(entry.term||(entry.filters.author?'Author: '+entry.filters.author:'Saved search'))}</button>`).join('')}<a class="text-button" href="#research">All saved searches</a></div></section>`:''}
+  ${(researchShortcuts.length||recentAppraisal)?`<section class="card" aria-labelledby="home-research-shortcuts"><h2 id="home-research-shortcuts">Pick up your research</h2>${recentAppraisal?`<p><strong>Last appraisal:</strong> ${esc(recentAppraisal.title)}<br><span class="subtle">${esc(basisLabels[recentAppraisal.basis])} · ${linkedCPD?'CPD reflection linked':'No CPD reflection linked'}</span></p><button class="button secondary" type="button" data-open-appraisal="${esc(recentAppraisal.id)}">Open last appraisal</button>`:''}${researchShortcuts.length?'<p>Run a recent saved search again with its original filters.</p>':''}<div class="button-row">${researchShortcuts.map((entry,i)=>`<button class="button secondary" type="button" data-run-search="${i}">${esc(entry.term||(entry.filters.author?'Author: '+entry.filters.author:'Saved search'))}</button>`).join('')}<a class="text-button" href="#research">All saved searches</a></div></section>`:''}
   <div class="two-col"><section><div class="section-heading"><h2>Follow your curiosity</h2><a href="#research" class="text-button">Explore research</a></div><div class="card topic-list">${[['Shoulder & upper limb', 'Rotator cuff rehabilitation', 'Rotator cuff exercise'], ['Knee & lower limb', 'Exercise and osteoarthritis', 'Knee osteoarthritis exercise'], ['Spine & pain', 'Understanding low back pain', 'Low back pain physiotherapy']].map(([title, sub, query]) => `<div class="topic-item"><span class="topic-symbol">${icon('research')}</span><div><strong>${title}</strong><small>${sub}</small></div><button class="text-button" data-search="${query}">Find papers</button></div>`).join('')}</div></section>
   <section class="card fcp-card" style="margin-top:30px"><span class="eyebrow">FOR FIRST CONTACT PHYSIOS</span><h3>A space for your<br>next teaching session.</h3><p>Turn a learning question into a structured team discussion.</p><a href="#fcp" class="button secondary">Explore the FCP workspace</a></section></div>
   ${storageFailed ? '<div class="notice error">Browser storage could not be read. Use “Your data & privacy” to export changes before closing this page.</div>' : ''}`;
@@ -694,6 +696,7 @@ function paperPage() {
   paperMap.set(p.id,p);
   const focusedAbstract=document.activeElement?.id==='paper-abstract-action';
   main.innerHTML=`<article class="card paper-record" data-paper-record="${esc(id)}">${paperRecordContent(p,quickBack)}</article><nav class="button-row" aria-label="Return from paper" style="margin-top:20px">${back}</nav>`;
+  main.querySelector('#check-doi-status')?.addEventListener('click',e=>checkPaperDOI(p.doi,e.currentTarget));
   const copyLibraryLookup=main.querySelector('#copy-library-lookup');
   if(copyLibraryLookup)copyLibraryLookup.onclick=async()=>{
     const status=main.querySelector('#library-lookup-status');
@@ -705,23 +708,63 @@ function paperPage() {
   if(choice&&preferred){
     const accountId=sync?.account?.id;
     let storage;try{storage=localStorage;}catch{}
+    const panel=choice.closest('details'),status=main.querySelector('#library-preference-status');
+    const active=()=>choice.isConnected&&sync?.account?.id===accountId;
+    let remote=null, loading=false;
     const display=value=>{
+      choice.value=value;
       const target=libraryRouteURL(value);
       preferred.hidden=!target;
       if(target)preferred.setAttribute('href',target);
       else preferred.removeAttribute('href');
     };
-    choice.value=readLibraryChoice(storage,accountId);
-    choice.disabled=!accountId;
-    display(choice.value);
-    choice.onchange=()=>{
-      const status=main.querySelector('#library-preference-status');
-      if(!status||sync?.account?.id!==accountId)return;
+    const check=(data)=>data?.accountId===accountId&&Number.isSafeInteger(data.revision)&&data.revision>=0&&
+      (data.choice===''||libraryRouteURL(data.choice));
+    const refresh=async()=>{
+      if(!accountId||loading||!active())return;
+      loading=true;choice.disabled=true;
+      try{
+        const r=await fetch('/api/library-preference',{credentials:'same-origin',signal:AbortSignal.timeout(7000)});
+        const data=r.ok?await r.json():null;
+        if(!active())return;
+        if(r.status===401){remote=null;display('');status.textContent='Sign in again to use library preferences.';return;}
+        if(!check(data)){
+          remote=null;status.textContent='Account sync is unavailable. You can use a shortcut on this browser.';return;
+        }
+        remote=data;display(data.choice);
+        status.textContent='Library shortcut is synced to your account.';
+      }catch{if(active()){remote=null;status.textContent='Account sync is unavailable. You can use a shortcut on this browser.';}}
+      finally{loading=false;if(active())choice.disabled=false;}
+    };
+    display(readLibraryChoice(storage,accountId));choice.disabled=!accountId;
+    panel?.addEventListener('toggle',()=>{if(panel.open)refresh();});
+    choice.onchange=async()=>{
+      if(!accountId||!active()||loading)return;
       const v=choice.value;
-      display(v);
-      status.textContent=saveLibraryChoice(storage,accountId,v)
-        ?v?'Library shortcut saved for this account on this browser.':'Library shortcut removed.'
-        :'This browser did not save the library shortcut.';
+      if(!remote){
+        display(v);
+        status.textContent=saveLibraryChoice(storage,accountId,v)
+          ?v?'Library shortcut saved on this browser only.':'Browser library shortcut removed.'
+          :'This browser did not save the library shortcut.';
+        return;
+      }
+      const before=remote;loading=true;choice.disabled=true;status.textContent='Saving library shortcut to your account…';
+      try {
+        const r=await fetch('/api/library-preference',{method:'PUT',credentials:'same-origin',headers:{'content-type':'application/json'},
+          body:JSON.stringify({accountId,choice:v,revision:before.revision}),signal:AbortSignal.timeout(7000)});
+        const data=r.ok?await r.json():null;
+        if(!active())return;
+        if(r.status===409){
+          loading=false;await refresh();
+          if(active())status.textContent='The preference changed or the account is unavailable. Check the current selection before saving again.';
+          return;
+        }
+        if(!check(data)||data.choice!==v||data.revision!==before.revision+1)throw Error();
+        remote=data;display(data.choice);
+        status.textContent=v?'Library shortcut saved to your account.':'Account library shortcut removed.';
+      }catch{if(active()){
+        display(before.choice);status.textContent='The account save could not be confirmed. Close and reopen this panel to refresh.';
+      }} finally{loading=false;if(active())choice.disabled=false;}
     };
 
   }
@@ -742,9 +785,43 @@ function paperRecordContent(p,quickBack){
   return `<span class="eyebrow">ORIGINAL PUBLICATION RECORD</span><h1 id="paper-heading" tabindex="-1">${esc(p.title)}</h1>${quickBack}<p class="paper-meta">${esc(p.authors)}<br>${esc(p.journal)} · ${esc(p.year)}</p>
   <div class="notice error" id="paper-source-warning" ${p.retracted?'':'hidden'}>This record is marked as a retracted publication. Investigate the retraction notice before using its findings.</div>
   <div class="identifier">${p.pmid?`PMID: ${esc(p.pmid)}`:"No PubMed ID supplied"}${p.doi ? `<br>DOI: ${esc(p.doi)}` : ''}</div><div class="button-row"><a class="button" href="${esc(p.recordURL)}" target="_blank" rel="noopener noreferrer">${p.pmid?'Open PubMed record':'Open publisher via DOI'} (new tab)</a>${p.fullText ? `<a class="button secondary" href="${esc(p.fullText)}" target="_blank" rel="noopener noreferrer">Open free full text</a>` : p.doi && p.pmid ? `<a class="button secondary" href="${esc(doiURL(p.doi))}" target="_blank" rel="noopener noreferrer">Check publisher access</a>` : ''}</div>
-  <p class="subtle">PubMed and full-text links open a separate website in a new browser tab.</p><section class="access-panel"><h2>Get the full paper</h2>${p.fullText ? `<p>A free full-text link is listed by the index. The provider controls access and the version available.</p><div class="button-row">${(p.fullTextLinks?.length ? p.fullTextLinks : [{ url: p.fullText, style: 'full text', provider: 'Indexed source' }]).map(l => `<a class="button secondary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.style === 'pdf' ? 'PDF' : l.style === 'html' ? 'Full text' : l.style)} · ${esc(l.provider.replaceAll('_', ' '))}</a>`).join('')}</div>` : `<p>A free full-text link is not confirmed here. That does not necessarily mean the paper is paywalled.</p><ol><li>Open the publisher/DOI or PubMed record and check its full-text links.</li><li>If asked to pay, try your university, NHS or employer library’s institutional sign-in.</li><li>Ask your library about document supply or an authorised author manuscript.</li></ol>`}</section><details class="indexed-types"><summary>Check access through your institution</summary><p>Access is not confirmed by PhysioSidekick. Your institution controls which papers you can read. Sign in only on your library or provider’s website, then search there using the identifier or title below. If the provider still recognises your library session, it may not ask you to sign in again.</p><div class="field"><label for="library-lookup">Copy for your library search</label><input id="library-lookup" type="text" readonly value="${esc(doiURL(p.doi)?p.doi:p.title)}"></div><button class="button secondary" type="button" id="copy-library-lookup">Copy lookup</button><p id="library-lookup-status" role="status" aria-atomic="true"></p><ul><li><a href="https://library.nhs.uk/knowledgehub/" target="_blank" rel="noopener noreferrer">NHS Knowledge and Library Hub (new tab)</a> for eligible staff and learners.</li><li><a href="https://my.openathens.net/" target="_blank" rel="noopener noreferrer">Find your institution in MyAthens (new tab)</a> if your library uses OpenAthens.</li><li>Otherwise, use your university or employer library’s own website.</li></ul><div class="field"><label for="library-preference">Preferred library on this browser</label><select id="library-preference"><option value="">No preference</option><option value="nhs">NHS Knowledge and Library Hub</option><option value="athens">MyAthens</option></select></div><p id="library-preference-status" role="status" aria-atomic="true"></p><a class="button secondary" id="preferred-library" hidden target="_blank" rel="noopener noreferrer">Open preferred library (new tab)</a><p class="subtle">The shortcut is saved for your Sidekick account on this browser only. Sidekick does not sign you in or send your account details or search terms.</p></details><section id="paper-abstract-region" aria-labelledby="paper-abstract-heading">${paperAbstractContent(p)}</section>
+  <p class="subtle">PubMed and full-text links open a separate website in a new browser tab.</p><section class="access-panel"><h2>Get the full paper</h2>${p.fullText ? `<p>A free full-text link is listed by the index. The provider controls access and the version available.</p><div class="button-row">${(p.fullTextLinks?.length ? p.fullTextLinks : [{ url: p.fullText, style: 'full text', provider: 'Indexed source' }]).map(l => `<a class="button secondary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.style === 'pdf' ? 'PDF' : l.style === 'html' ? 'Full text' : l.style)} · ${esc(l.provider.replaceAll('_', ' '))}</a>`).join('')}</div>` : `<p>A free full-text link is not confirmed here. That does not necessarily mean the paper is paywalled.</p><ol><li>Open the publisher/DOI or PubMed record and check its full-text links.</li><li>If asked to pay, try your university, NHS or employer library’s institutional sign-in.</li><li>Ask your library about document supply or an authorised author manuscript.</li></ol>`}</section><details class="indexed-types"><summary>Check access through your institution</summary><p>Access is not confirmed by PhysioSidekick. Your institution controls which papers you can read. Sign in only on your library or provider’s website, then search there using the identifier or title below. If the provider still recognises your library session, it may not ask you to sign in again.</p><div class="field"><label for="library-lookup">Copy for your library search</label><input id="library-lookup" type="text" readonly value="${esc(doiURL(p.doi)?p.doi:p.title)}"></div><button class="button secondary" type="button" id="copy-library-lookup">Copy lookup</button><p id="library-lookup-status" role="status" aria-atomic="true"></p><ul><li><a href="https://library.nhs.uk/knowledgehub/" target="_blank" rel="noopener noreferrer">NHS Knowledge and Library Hub (new tab)</a> for eligible staff and learners.</li><li><a href="https://my.openathens.net/" target="_blank" rel="noopener noreferrer">Find your institution in MyAthens (new tab)</a> if your library uses OpenAthens.</li><li>Otherwise, use your university or employer library’s own website.</li></ul><div class="field"><label for="library-preference">Preferred library on this browser</label><select id="library-preference"><option value="">No preference</option><option value="nhs">NHS Knowledge and Library Hub</option><option value="athens">MyAthens</option></select></div><p id="library-preference-status" role="status" aria-atomic="true"></p><a class="button secondary" id="preferred-library" hidden target="_blank" rel="noopener noreferrer">Open preferred library (new tab)</a><p class="subtle">Sidekick does not sign you in or send your account details or search terms to your library. If account sync is unavailable, the shortcut stays on this browser.</p></details>${doiURL(p.doi)?`<section class="access-panel" aria-labelledby="doi-status-title"><h2 id="doi-status-title">Publication status</h2><p>Check Crossref for DOI-linked notices. A missing notice does not confirm research quality or that a paper is current.</p><button class="button secondary" type="button" id="check-doi-status" aria-describedby="doi-status-result">Check DOI and notices</button><p id="doi-status-result" role="status">Not checked.</p><ul id="doi-status-notices" hidden></ul></section>`:''}<section id="paper-abstract-region" aria-labelledby="paper-abstract-heading">${paperAbstractContent(p)}</section>
   <div class="button-row"><button class="button" data-appraise="${esc(p.id)}">Appraise this paper</button></div><details class="indexed-types"><summary>Indexed publication labels</summary><p>These labels are supplied by the research index. They can be incomplete and do not verify the study design or quality. Check the paper’s methods before classifying it yourself.</p><ul>${(p.types?.length ? p.types : ['No publication labels supplied']).map(type=>`<li>${esc(type)}</li>`).join('')}</ul></details><h2>Before applying the findings</h2><ul><li>Does the population and setting match your question?</li><li>How was the study designed, and what could bias its findings?</li><li>How large and uncertain are the effects, and were harms reported?</li><li>Have you read the full text, or only the abstract?</li></ul>
   <div class="button-row"><button class="button secondary" data-save="${esc(p.id)}">${icon('library')}${workspace.saved.some(s => s.id === id) ? 'Remove from saved papers' : 'Save to my papers'}</button><button class="button secondary" data-copy="${esc(p.id)}">Copy citation</button></div><p class="subtle" style="margin-top:20px">Record retrieved ${esc(new Date(p.retrievedAt).toLocaleDateString('en-GB'))}. <a href="${esc(p.indexedURL)}" target="_blank" rel="noopener noreferrer">${p.pmid?'View Europe PMC record':p.openAlexURL?'View OpenAlex metadata':'View publisher record'}</a>. Bibliographic details may be updated by the source.</p>`;
+}
+const doiNoticeLabels={retraction:'Retraction notice',withdrawal:'Withdrawal notice',concern:'Expression of concern',correction:'Correction notice',reinstatement:'Reinstatement notice'};
+async function checkPaperDOI(doi,button) {
+  if(!doiURL(doi)||button.disabled)return;
+  const result=main.querySelector('#doi-status-result'),list=main.querySelector('#doi-status-notices');
+  if(!result||!list)return;
+  const epoch=workspaceEpoch, current=()=>result.isConnected&&workspaceEpoch===epoch&&route==='paper';
+  button.disabled=true;list.replaceChildren();list.hidden=true;result.textContent='Checking Crossref…';
+  try {
+    const r=await fetch('/api/research',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+      body:JSON.stringify({provider:'crossref-doi-status',term:doi}),signal:AbortSignal.timeout(10000)});
+    const data=await r.json().catch(()=>null);
+    if(!current())return;
+    if(!r.ok||data?.matched!==true||!doiURL(data.doi)||data.doi.toLowerCase()!==doi.toLowerCase()||!Array.isArray(data.notices)){
+      result.textContent=r.status===404?'Publication status unknown: Crossref did not return this DOI. Check the publisher.'
+        :r.status===429?'Publication status unknown: DOI checking is at its limit. Try later or check the publisher.'
+        :'Publication status unknown: Crossref could not be checked. Check the publisher.';
+      return;
+    }
+    const labels={retracted:'Retraction notice indexed',withdrawn:'Withdrawal notice indexed',concern:'Expression of concern indexed',corrected:'Correction notice indexed'};
+    for(const notice of data.notices.slice(0,30)) {
+      if(!Object.hasOwn(doiNoticeLabels,notice?.kind))continue;
+      const url=doiURL(notice.doi);if(!url)continue;
+      const li=document.createElement('li'),a=document.createElement('a');
+      a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+      const source=notice.source==='retraction-watch'?'Crossref / Retraction Watch':notice.source==='publisher'?'publisher via Crossref':'Crossref';
+      a.textContent=doiNoticeLabels[notice.kind]+' · '+source+' (new tab)';li.append(a);list.append(li);
+    }
+    list.hidden=!list.children.length;
+    result.textContent=(list.children.length&&Object.hasOwn(labels,data.status)?labels[data.status]+'. '
+      :list.children.length?'Status unresolved. Review the notices below. ':'DOI matched in Crossref. Publication status unknown; no supported notice was found. ')
+      +(data.incomplete?'Some update records could not be interpreted. ':'')+'Check the publisher and appraise the evidence separately.';
+  }catch{if(current())result.textContent='Publication status unknown: Crossref could not be reached. Check the publisher.';}
+  finally{if(button.isConnected)button.disabled=false;}
 }
 function paperAbstractContent(p) {
   if(!p.pmid)return '<h2 id="paper-abstract-heading" tabindex="-1">Abstract not included</h2><p>This is an indexed citation, not a paper or abstract. Read the material at the original source and record what you actually read in your appraisal.</p>';
