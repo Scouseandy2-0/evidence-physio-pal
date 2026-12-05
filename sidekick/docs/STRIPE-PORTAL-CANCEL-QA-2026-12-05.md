@@ -6,8 +6,10 @@
 400 `parameter_missing` for
 `features[subscription_cancel][cancellation_reason][options]`. Stripe did not
 create the configuration; no cleanup was needed for that attempt. No fixture
-customer, subscription or portal session was attempted. V3 sends Stripe's
-required option and verifies reason collection remains disabled.
+customer, subscription or portal session was attempted. The v3 request was also rejected with HTTP 400: Stripe requires at least two
+reasons across the options lists even with reason collection disabled. No
+configuration or subscriber was created by v3. V4 sends three valid options
+and verifies reason collection stays off.
 
 The Mac read-only check confirmed one active sandbox default: cancellation
 disabled, period end, no proration. V2 uses `--run --isolated` to explicitly

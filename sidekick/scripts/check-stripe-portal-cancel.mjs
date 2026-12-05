@@ -95,8 +95,10 @@ export async function portalCheck({call=cli,note=()=>{},interact,isolated=false,
     'features[subscription_cancel][mode]':'at_period_end',
     'features[subscription_cancel][proration_behavior]':'none',
     'features[subscription_cancel][cancellation_reason][enabled]':false,
-    // Stripe requires a nonempty options array if this object is sent, even when disabled.
-    'features[subscription_cancel][cancellation_reason][options][0]':'other',
+    // Stripe requires at least two options if this object is sent, even when disabled.
+    'features[subscription_cancel][cancellation_reason][options][0]':'too_expensive',
+    'features[subscription_cancel][cancellation_reason][options][1]':'missing_features',
+    'features[subscription_cancel][cancellation_reason][options][2]':'other',
     'login_page[enabled]':false,
    },'configuration');
    check(safeMode(created)&&created.is_default===false&&prefix(created.id,'bpc_')&&tag(created),'QA_PORTAL_NOT_SCOPED');

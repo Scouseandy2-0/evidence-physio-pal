@@ -84,8 +84,11 @@ test('isolated mode leaves disabled default untouched and deactivates only its o
  assert.equal(f.calls.find(x=>x.path==='/v1/billing_portal/sessions').params.configuration,temp.id);
  const request=f.calls.find(x=>x.path===path&&x.method==='post').params;
  assert.equal(request['features[subscription_cancel][cancellation_reason][enabled]'],false);
- assert.equal(request['features[subscription_cancel][cancellation_reason][options][0]'],'other');
- assert.ok(cliArgs('post',path,request).includes('features[subscription_cancel][cancellation_reason][options][0]=other'));
+ const optionField='features[subscription_cancel][cancellation_reason][options]';
+ const options=Object.entries(request).filter(([k])=>k.startsWith(optionField));
+ assert.deepEqual(options.map(([,v])=>v),['too_expensive','missing_features','other']);
+ const encoded=cliArgs('post',path,request);
+ assert.ok(options.every(([k,v])=>encoded.includes(k+'='+v)));
 });
 test('isolated mode refuses to proceed if observed default changed',async()=>{
  const f=fixture();
