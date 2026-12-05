@@ -2,9 +2,9 @@
 // flags-off package. No network, credentials from the main app, or mutations.
 import assert from 'node:assert/strict';
 import {randomBytes,pbkdf2Sync} from 'node:crypto';
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {prepareProtectedResearchBrowser} from './prepare-protected-research-browser.mjs';
+import {loadPinnedProtectedResearch} from './load-pinned-protected-research.mjs';
 import {sha256} from './protected-preview-release.mjs';
 import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
 import {openAlexDOIPaper} from '../web/research.js';
@@ -34,10 +34,12 @@ const secrets=await read(fixture,'secrets.json');
 assert.deepEqual(Object.keys(secrets).sort(),['PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET']);
 for(const value of Object.values(secrets))assert.match(value,/^[A-Za-z0-9_-]{43}$/);
 await mkdir(work,{mode:0o700});
-const release=await prepareProtectedResearchBrowser(join(work,'release'));
+const {receipt:release,code,assets:incumbentAssets}=await loadPinnedProtectedResearch();
+const releaseFolder=join(work,'release');
+await mkdir(releaseFolder,{mode:0o700});
+await writeFile(join(releaseFolder,'receipt.json'),JSON.stringify(release),{mode:0o600,flag:'wx'});
 const moduleDir=join(work,'modules');
 await mkdir(moduleDir,{mode:0o700});
-const code=await readFile(join(work,'release','research-flags-off.mjs'));
 assert.equal(sha256(code),release.bundles['research-flags-off.mjs'].sha256);
 assert.equal(sha256(code),'e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42');
 await writeFile(join(moduleDir,'candidate.mjs'),code,{mode:0o600,flag:'wx'});
@@ -81,7 +83,9 @@ const ownerSQL='INSERT INTO accounts(id,email,display_name,role,password_hash,pa
   100000,randomBytes(32).toString('base64url'),now,now].map(quote).join(',')+');';
 const workSQL='INSERT INTO workspaces (owner_id,data,revision,updated_at) VALUES ('+[owner,JSON.stringify(workspace),4,new Date(now).toISOString()].map(quote).join(',')+');';
 const assets=join(work,'assets');
-await cp(join(work,'release','incumbent-assets'),assets,{recursive:true});
+await mkdir(assets,{mode:0o700});
+for(const [name,bytes] of Object.entries(incumbentAssets))
+ await writeFile(join(assets,name),bytes,{mode:0o600,flag:'wx'});
 await writeFile(join(assets,'index.html'),'<html><body>Disposable research delivery fixture; no public app.</body></html>',{flag:'wx',mode:0o600});
 const config={name:f.name,account_id:dark.account_id,main:join(moduleDir,'worker.mjs'),base_dir:moduleDir,no_bundle:true,
  find_additional_modules:true,rules:[{type:'ESModule',globs:['**/*.mjs'],fallthrough:true}],

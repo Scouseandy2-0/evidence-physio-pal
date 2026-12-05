@@ -1,5 +1,9 @@
 # Protected combined research rehearsal: Mac operator
 
+## Mac artifact portability
+
+The first Mac run stopped on the exact package digest before opening a route or changing D1. The platform-local build differed; the precise byte-level cause was not captured. Subsequent runs assemble the unchanged, locally verified flags-off Worker from the pinned approved incumbent, scoped dispatch substitutions and prebuilt compressed appendix from GitHub. The appendix and full Worker are verified before the Wrangler dry run verifies the uploaded module again. The package is not re-compressed on the operator's Mac; no alternate digest is accepted. No main preview config or authentication code was changed.
+
 ## Scope and safety
 
 The staged **flags-off** Worker bytes are identical to the combined local candidate (SHA-256 e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42). The accepted Worker hard-pins its real origin, so the disposable QA URL uses a thin origin adapter which passes only allowlisted test requests to the same module in memory. Neither authentication nor the original package is rebuilt. The adapter never fetches the normal preview. It rewrites only the exact same-origin test Origin header; no third-party origin is converted into an authorised origin. Unbundled Wrangler dry run independently checked the candidate module was uploaded intact. There are eleven fixture files (ten verified incumbent representations and a fixture landing file), not the full live static assets binding. This is a scoped hosted release/asset and data test, not a full end-user browser rollout.

@@ -73,7 +73,7 @@ export async function reconcileResearchBrowserAssets(){
 
 // Reconstruct the already verified export from its exact earlier bundle and
 // the accepted CPD overlay, using source and dependency versions pinned in Git.
-async function reconstructProtectedExport(){
+export async function reconstructProtectedExport(){
  const ref='d8895d6f50eab9240c345f206e9a076b8ab1d6a4';
  const built=await build({entryPoints:['src/portfolio-exports.js'],bundle:true,format:'esm',
    platform:'browser',target:'es2022',minify:true,legalComments:'eof',write:false,

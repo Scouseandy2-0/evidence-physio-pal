@@ -19,16 +19,20 @@ const newDispatch='if(r.pathname==="/api/research")return '+bundleName+'.search(
  'if(r.pathname==="/api/workspace")return '+bundleName+'.workspace(t,e);'+
  'if(r.pathname.startsWith("/api/"))return Zb(t,e);';
 
-export async function prepareProtectedResearchBackend(folder){
- const {source:incumbent,receipt:base}=reconstructProtectedHistory();
- assert.equal(base.lastVerifiedVersion,'c70efc94');
+export function applyScopedResearchDispatch(incumbent){
  assert.equal(sha256(incumbent),expectedIncumbent);
  const text=incumbent.toString('utf8');
  assert.equal(text.split(oldDispatch).length,2,'Protected dispatch anchor changed');
  assert.ok(!text.includes(bundleName),'Conflicting binding');
  const patched=text.replace(oldDispatch,newDispatch);
  assert.deepEqual(Buffer.from(patched.replace(newDispatch,oldDispatch)),incumbent,'Unexpected incumbent modification');
+ return patched;
+}
 
+export async function prepareProtectedResearchBackend(folder){
+ const {source:incumbent,receipt:base}=reconstructProtectedHistory();
+ assert.equal(base.lastVerifiedVersion,'c70efc94');
+ const patched=applyScopedResearchDispatch(incumbent);
  async function packageMode(active){
   const contents=`import {workspaceAPI} from './worker/api.js';
 import {researchAPI} from './worker/research.js';

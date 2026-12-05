@@ -1,3 +1,5 @@
+> **Mac package preflight fix:** The Mac generated a different Worker SHA and stopped before any remote writes. The runner now reconstructs the exact previously verified candidate from the approved incumbent and a hash-pinned appendix, rather than re-compressing browser changes on the Mac. The candidate SHA and Cloudflare gates are unchanged; hosted rehearsal remains pending.
+
 > **Next release gate:** [Exact combined package hosted rehearsal and device acceptance](PROTECTED-RESEARCH-HOSTED-REHEARSAL-2026-12-05.md). The protected QA adapter, Wrangler byte-for-byte dry run and full verifier passed locally. Awaiting the one authorised Mac hosted run; no existing preview deployment.
 
 > **Combined research package:** [Signed-in browser assets reconciled and locally verified](PROTECTED-RESEARCH-COMBINED-PACKAGE-2026-12-05.md). The matched frontend and approved-login backend now build as one held package; hosted acceptance and staged release checks remain.

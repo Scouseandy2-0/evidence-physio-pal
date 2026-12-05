@@ -1,0 +1,90 @@
+{
+  "kind": "pinned-flag-off-research-release",
+  "scope": "local combined research artifact only",
+  "incumbent": "c70efc94",
+  "incumbentSha256": "1e97cdfa820550b17d21ede93f2c61fed6b58715936a5845ed0b9e57c579d1e7",
+  "assets": {
+    "app.js": {
+      "before": "db25b44b9fe55187d66f434e9df455719a310d7910617ccace54a8effcbdedc7",
+      "beforeBytes": 274798,
+      "after": "ebdfc78117b4d02f45abc156b1e8bb884d68320f094359862b786103ad6fd49b",
+      "afterBytes": 287464
+    },
+    "research.js": {
+      "before": "71e72109f73ff3b778ac01c578d58f3f838e4d1e1ce88ad2808353809bc884f0",
+      "beforeBytes": 14804,
+      "after": "66fe350279265a7d8aec80eecab2dbb996562ed026fa12463b685dcbecc3b8aa",
+      "afterBytes": 19215
+    },
+    "paper-details.js": {
+      "before": "8d5f51a2a5a9d7d77898df6c68b649954246e56259734e43a20d3983955fd033",
+      "beforeBytes": 2895,
+      "after": "b189df559a8f0ef585d8142fbdc2fa9c01c483a8fda54fc065f981bdf47efccc",
+      "afterBytes": 2909
+    },
+    "workspace-search.js": {
+      "before": "2a2661152fe7ffc490550e7795a71fd45160dcb7983665891f59b547cf949f59",
+      "beforeBytes": 6470,
+      "after": "031c94f1803f1fb72b2b79cc852dffdd15d22d4fbddfefadd5d22956461c3a1e",
+      "afterBytes": 6765
+    },
+    "portfolio.js": {
+      "before": "813c3c06a5c78f10cc61870316fefa05db80acd90d53a4a770af2567ad1f5bfa",
+      "beforeBytes": 16123,
+      "after": "99e767c299648bb108bab3380abd8059969250e2ed6f158136452ef0a4485999",
+      "afterBytes": 16090
+    },
+    "sync.js": {
+      "before": "f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164",
+      "beforeBytes": 15203,
+      "after": "d0c17c3356b9aacb90a281c8faf36766976b4c85feb73895ea6523bc67613379",
+      "afterBytes": 15250
+    },
+    "appraisal.js": {
+      "before": "5aff49c2cd17379464c0b723c6df2e5cff45a0b5d366e5fe08c90c3005c2fb2d",
+      "beforeBytes": 3405,
+      "after": "7e8c03ad1e335c682cf6486fea12a2598e80131e36ea406286b4d6b7fe6dae5b",
+      "afterBytes": 3693
+    },
+    "learning-documents.js": {
+      "before": "75ebd1d69505c6e609928e11a7cd34211f54f789338f7535aa395200377366a6",
+      "beforeBytes": 3577,
+      "after": "2528a8308c0ad13a21616c4342f2b194d2f72bba90c2564c9279ba3002c7b71d",
+      "afterBytes": 3552
+    },
+    "workspace-data.js": {
+      "before": "5b66e1dce20460b439515cfcd464acddd098aa95307f1f16f5fdaa1a0767596a",
+      "beforeBytes": 13091,
+      "after": "a96d1771edff85e7250ab45041dd2d1a8c1233ef5bdca604c8651b761616a0cb",
+      "afterBytes": 13458
+    },
+    "portfolio-exports.js": {
+      "before": "d99a9dd73ec39c277600c3b020a9439e29de0d93b54111637b05b3e919f86da7",
+      "beforeBytes": 1973741,
+      "after": "bbe1eaf564eb369a23df07e64d2e9417e758210874a2e41ed5c0fd256842e6bf",
+      "afterBytes": 1972306
+    }
+  },
+  "bundles": {
+    "research-flags-off.mjs": {
+      "sha256": "e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42",
+      "bytes": 1131215,
+      "gzipBytes": 525244
+    },
+    "DO-NOT-DEPLOY-research-active-fixture.mjs": {
+      "sha256": "f25f446d02749f67be2cf92915d3ecf78bc6b465ca5db3b72891d6e56e29f865",
+      "bytes": 1131213,
+      "gzipBytes": 525239
+    }
+  },
+  "authPreserved": true,
+  "migrations": false,
+  "deploymentAllowed": false,
+  "compressedAppendix": {
+    "file": "flags-off-appendix.gz",
+    "sha256": "178e4f1c5778aefb840c37cd9a7a12099d4d4ab5dd9a86fd1d4e4b0976b461dd",
+    "bytes": 114843,
+    "expandedBytes": 174110,
+    "expandedSha256": "c23c72d9a23cb6c007e4d507dcf43ac1b13b7a2c0fb56dd5d6094080edf744ec"
+  }
+}
