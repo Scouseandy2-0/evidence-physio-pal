@@ -31,7 +31,18 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
  return sections;
 }
 export async function documentPDF(sections,title) {
- const definition={pageSize:'A4',pageMargins:[45,48,45,48],info:{title,author:'',creator:'PhysioSidekick'},defaultStyle:{font:'Roboto',fontSize:11,lineHeight:1.25,color:'#173550'},content:sections.map(s=>({text:s.text,...(s.kind==='title'?{fontSize:23,bold:true,margin:[0,0,0,14]}:s.kind==='heading'?{fontSize:15,bold:true,margin:[0,16,0,8]}:s.kind==='label'?{bold:true,margin:[0,9,0,4]}:{margin:[0,0,0,8]}),...(s.url?{link:s.url,color:'#175ca4',decoration:'underline'}:{})})),footer:(page,pages)=>({text:`PhysioSidekick · ${page} / ${pages}`,alignment:'center',fontSize:9,color:'#52677c',margin:[0,15,0,0]})};
+ // Like Word's keepNext, keep a heading/field label with the first line
+ // of its following content; long reflection bodies can still span pages.
+ const definition={
+  pageSize:'A4',pageMargins:[45,48,45,48],info:{title,author:'',creator:'PhysioSidekick'},
+  defaultStyle:{font:'Roboto',fontSize:11,lineHeight:1.25,color:'#173550'},
+  pageBreakBefore:(node,container)=>Boolean(node.headlineLevel)&&container.getFollowingNodesOnPage().length===0,
+  content:sections.map(s=>({text:s.text,
+   ...(['heading','label'].includes(s.kind)?{headlineLevel:1}:{}),
+   ...(s.kind==='title'?{fontSize:23,bold:true,margin:[0,0,0,14]}:s.kind==='heading'?{fontSize:15,bold:true,margin:[0,16,0,8]}:s.kind==='label'?{bold:true,margin:[0,9,0,4]}:{margin:[0,0,0,8]}),
+   ...(s.url?{link:s.url,color:'#175ca4',decoration:'underline'}:{})})),
+  footer:(page,pages)=>({text:`PhysioSidekick · ${page} / ${pages}`,alignment:'center',fontSize:9,color:'#52677c',margin:[0,15,0,0]})
+ };
  return new Uint8Array(await pdfMake.createPdf(definition).getBuffer());
 }
 export async function documentWord(sections,title) {

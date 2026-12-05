@@ -1,3 +1,17 @@
+# 5 December engineering update: local usability and filtered exports
+
+[Evidence and remaining device checklist](USABILITY-EXPORTS-2026-12-05.md).
+Local fictional verification passed: 60 populated layout/axe cases, 110 keyboard
+Tab transitions and actual filtered PDF/Word content and link inspection.
+Fixed CPD filter focus, dialog-close focus races, enlarged-text sidebar/reflow,
+date-control focus and orphan PDF labels. Regression tests and local-only CI
+were added. Changes are on the development branch only; no main preview or
+real-account change. Actual iPhone Safari/VoiceOver acceptance remains pending
+for these changes when an authorised disposable build is available. No repeat
+Zotero, hosted Stripe, owner recovery or supplier check is needed.
+
+---
+
 # 5 December checkpoint: resume with non-anatomy usability
 
 This checkpoint takes precedence where the historical work order below differs.

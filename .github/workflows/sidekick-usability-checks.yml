@@ -1,0 +1,52 @@
+name: PhysioSidekick local usability checks
+on:
+  push:
+    branches: [fix/email-recovery-20261202-163755]
+    paths:
+      - .github/workflows/sidekick-usability-checks.yml
+      - sidekick/web/**
+      - sidekick/src/portfolio-exports.js
+      - sidekick/qa/usability-fixture.js
+      - sidekick/scripts/check-usability-local.mjs
+      - sidekick/scripts/check-filtered-export-files.py
+      - sidekick/tests/*ui.test.js
+      - sidekick/tests/*portfolio*.test.js
+      - sidekick/package*.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-fictional-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install application test dependencies
+        run: npm ci --ignore-scripts
+      - name: Affected UI and export regressions
+        run: node --test tests/*ui.test.js tests/help.test.js tests/tab-navigation.test.js tests/portfolio*.test.js tests/filtered-portfolio.test.js
+      - name: Install isolated local-browser QA dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sidekick-usability" --no-package-lock --ignore-scripts playwright@1.62.1 axe-core@4.14.1
+          node "$RUNNER_TEMP/sidekick-usability/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+      - name: Local populated accessibility and filtered export workflows
+        env:
+          PHYSIOSIDEKICK_QA_MODULES: ${{ runner.temp }}/sidekick-usability/node_modules
+          PHYSIOSIDEKICK_QA_OUTPUT: ${{ runner.temp }}/sidekick-usability-artifacts
+        run: node scripts/check-usability-local.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install document inspection runtime
+        run: python -m pip install PyMuPDF==1.26.6
+      - name: Open and inspect actual fictional PDF and Word downloads
+        run: python scripts/check-filtered-export-files.py "$RUNNER_TEMP/sidekick-usability-artifacts" docs/filtered-exports-local-2026-12-05.json
+      # This workflow has no deployment step, provider token or hosted-account access.

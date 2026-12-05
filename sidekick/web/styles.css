@@ -194,3 +194,18 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 .filter-panel .field{min-width:0}
 @media(max-width:900px){.research-layout{grid-template-columns:minmax(0,1fr)}.filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.filter-panel{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep enlarged-text navigation and page actions within their own columns. */
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.sidebar>*{flex-shrink:0}
+.brand{white-space:normal}
+.brand>span:last-child,.nav-item>span{min-width:0;overflow-wrap:anywhere}
+.nav-item{min-width:0}
+.profile>div{min-width:0;overflow-wrap:anywhere}
+.title-row{flex-wrap:wrap;align-items:flex-start}
+.title-row h1{flex:1 1 18rem;min-width:0}
+.title-row>.button{flex-shrink:0;max-width:100%}
+#portfolio-selection:focus{outline:3px solid #4e729d;outline-offset:3px;scroll-margin-block:12rem}
+/* Native date fields can focus an internal segment without :focus-visible
+   matching the outer input in Chromium. Keep the whole control identifiable. */
+.field input[type="date"]:focus-within{outline:3px solid #4e729d;outline-offset:3px}

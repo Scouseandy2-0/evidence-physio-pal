@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scope": "Actual local UI downloads opened with PyMuPDF and DOCX OOXML; PDF pages rendered for visual inspection. Native Microsoft Word and physical-device acceptance are not claimed.",
+  "fixture": {
+    "total": 7,
+    "selected": 2,
+    "excluded": 5,
+    "minutes": 55
+  },
+  "checks": [
+    "both included titles, dates, review dates, Unicode and appraisal content",
+    "descending learning-date order",
+    "five excluded controls and unrelated evidence absent",
+    "both active reference targets and no extra targets",
+    "PDF text inside page bounds and no stranded headings/labels",
+    "editable DOCX structure with keep-with-next labels; no macros or embeddings"
+  ],
+  "pdf": {
+    "pages": 4,
+    "sha256": "9fdbd2d8fa860fd617578cf75d32c4d5d2198c3f537f04c96a32100665e16835",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/"
+    ]
+  },
+  "docx": {
+    "sha256": "ed8d40edf89d5a73727faa68417105aea3b9df6d477fc870c864799542093fdd",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999991/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/",
+      "https://pubmed.ncbi.nlm.nih.gov/199999992/"
+    ]
+  }
+}
