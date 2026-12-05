@@ -30,7 +30,7 @@ production guard. Integrated verification: 559/559 local tests; syntax checks, b
 - [Protected admission and schema isolation](PROTECTED-ADMISSION-AND-NOTICE-ISOLATION-2026-12-05.md)
 - [Already-passed Stripe portal and prior cancellation/refund evidence](STRIPE-PORTAL-CANCEL-QA-2026-12-05.md)
 
-The email is **not enabled or delivered**. Before a paid launch, agree how an
+A separate owner-approved test notice was delivered via Resend to Gmail.\n**Automatic sending remains off**; this was not dispatched from the app.\nBefore a paid launch, agree how an
 authoritative billing recipient is verified and mapped, implement the real
 transport with clear delivery status and suppression controls, and test actual
 receipt only via a separately approved test inbox. Keep invited-user recovery
