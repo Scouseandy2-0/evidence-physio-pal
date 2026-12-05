@@ -1,3 +1,15 @@
+# 5 December support and launch preparation
+
+- [Fictional support, data request and outage drill](SUPPORT-OPS-REHEARSAL-2026-12-05.md)
+  passed 20/20 local checks. No live sending, disclosure, alerting or outage.
+- [UK paid-launch draft and go/no-go checklist](UK-PAID-LAUNCH-POLICY-DRAFT-2026-12-05.md)
+  prepared, not approved or published. Terms, cancellation and refund gates
+  remain separate from the already passed hosted sandbox evidence.
+- Billing and public registration remain off. No change to production,
+  recovery, personal information or outside review permissions.
+
+---
+
 # 5 December protected preview release checkpoint
 
 [Repeatable usability-only release](PROTECTED-PREVIEW-RELEASE-RUNBOOK.md)
