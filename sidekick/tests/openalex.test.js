@@ -62,7 +62,7 @@ test('a provider error consumes a slot, never retries or forwards identities, an
  const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;
  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url.hostname,'api.openalex.org');assert.deepEqual(options.headers,{accept:'application/json'});assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');return calls===1?new Response('',{status:429}):Response.json({results:[record]});};
  t.after(()=>globalThis.fetch=old);
- const env={DB,OPENALEX_PILOT:'true',OPENALEX_API_KEY:'fixture-must-not-be-used'};
+ const env={DB,OPENALEX_PILOT:'true'};
  assert.equal((await researchAPI(post({}),env)).status,429);
  for(let i=0;i<3;i++){const r=await researchAPI(post({}),env);assert.equal(r.status,200);assert.equal((await r.json()).papers[0].pmid,'123');}
  assert.equal((await researchAPI(post({}),env)).status,429);
@@ -90,4 +90,59 @@ test('bounded exact metadata cache avoids provider quota writes but respects no-
  assert.equal((await researchAPI(post({term:'56788'},false),env)).status,401);
  assert.equal((await researchAPI(post({term:'56788'}),{})).status,503);
  assert.equal(calls,3);
+});
+
+test('a fictional server key is sent only in the fixed OpenAlex bearer header',async t=>{
+ const {DB}=fixture(t),old=globalThis.fetch, secret='fixture-only-openalex-token';
+ let calls=0;
+ globalThis.fetch=async(url,opts)=>{
+   calls++;
+   assert.equal(url.origin,'https://api.openalex.org');
+   assert.equal(url.pathname,'/works');
+   assert.ok(!url.href.includes(secret)&&!url.searchParams.has('api_key'));
+   assert.deepEqual(opts.headers,{accept:'application/json',authorization:'Bearer '+secret});
+   assert.equal(opts.credentials,'omit');
+   assert.equal(opts.redirect,'error');
+   return Response.json({results:[record]});
+ };
+ t.after(()=>globalThis.fetch=old);
+ const r=await researchAPI(post({}),{DB,OPENALEX_PILOT:'true',OPENALEX_API_KEY:secret});
+ assert.equal(r.status,200);
+ const body=await r.text();
+ assert.ok(!body.includes(secret));
+ assert.equal(JSON.parse(body).papers[0].pmid,'123');
+ assert.equal(calls,1);
+});
+
+test('OpenAlex failure diagnostics are fixed and do not expose request keys, provider data, or errors',async t=>{
+ const old=globalThis.fetch, secret='fixture-only-openalex-token';
+ const env={OPENALEX_PILOT:'true',OPENALEX_API_KEY:secret};
+ let calls=0, logged=[];
+ const error=console.error, warn=console.warn, log=console.log;
+ console.error=console.warn=console.log=(...args)=>logged.push(args);
+ t.after(()=>{globalThis.fetch=old;console.error=error;console.warn=warn;console.log=log;});
+ for(const [mock,status,code] of [
+   [()=>new Response(secret,{status:503}),503,'OPENALEX_UPSTREAM_HTTP_5XX'],
+   [()=>new Response(secret,{status:403}),503,'OPENALEX_UPSTREAM_AUTH'],
+   [()=>new Response(secret,{status:429}),429,'OPENALEX_UPSTREAM_LIMIT'],
+   [()=>new Response(secret,{status:400}),503,'OPENALEX_UPSTREAM_HTTP_OTHER'],
+   [()=>{throw Error(secret);},503,'OPENALEX_TRANSPORT'],
+   [()=>Response.json({results:[{...record,title:secret}]}),503,'OPENALEX_RESPONSE'],
+   [()=>new Response('<html>not JSON</html>'),503,'OPENALEX_RESPONSE'],
+ ]){
+   const {DB}=fixture(t);
+   globalThis.fetch=async()=>{calls++;return mock();};
+   const r=await researchAPI(post({}),{...env,DB});
+   assert.equal(r.status,status);
+   const body=await r.text();
+   assert.ok(!body.includes(secret));
+   assert.equal(JSON.parse(body).code,code);
+ }
+ assert.equal(calls,7); // no keyless fallback, parallel fallback, or retry
+ assert.deepEqual(logged,[]);
+ const {DB}=fixture(t);
+ const malformed=await researchAPI(post({}),{...env,DB,OPENALEX_API_KEY:secret+'\n'});
+ assert.equal(malformed.status,503);
+ assert.equal((await malformed.json()).code,'OPENALEX_CONFIG');
+ assert.equal(calls,7);
 });

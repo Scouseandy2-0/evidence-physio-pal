@@ -28,7 +28,7 @@ function create(){
  console.log('Private fixture directory:',dir);
  console.log('New Worker:',name,'\nNew D1 database:',database);
 }
-function bind(dir,account,id,name,{dryRun=false}={}){
+function bind(dir,account,id,name,{dryRun=false,providerProbe=false}={}){
  assert.match(account,/^[a-f0-9]{32}$/i);assert.match(id,uuid);
  assert.ok(!main.d1_databases.some(db=>db.database_id.toLowerCase()===id.toLowerCase()),'Refusing the main preview database');
  const identity=readFixture(dir);
@@ -42,16 +42,27 @@ function bind(dir,account,id,name,{dryRun=false}={}){
   d1_databases:[{binding:'DB',database_name:name,database_id:id,migrations_dir:join(root,'drizzle')}],
   vars:{ACCOUNT_MODE:'single',PREVIEW_OWNER_ID:'fictional-research-owner',PREVIEW_OWNER_EMAIL:'fictional@example.invalid',PREVIEW_OWNER_NAME:'Fictional Research QA',
     PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',DOI_WORKSPACE:'false',OPENALEX_PILOT:'false'}};
- for(const [file,value] of Object.entries(dryRun?{'dry-run.json':config}:{
+ for(const [file,value] of Object.entries(dryRun?{'dry-run.json':config}:providerProbe?{
+  'provider-offline.json':config,
+  'provider-probe.json':{...config,workers_dev:true,vars:{...config.vars,OPENALEX_PILOT:'true'}}
+ }:{
   'dark.json':config,'paused.json':{...config,workers_dev:true},
   'active.json':{...config,workers_dev:true,vars:{...config.vars,DOI_WORKSPACE:'true',OPENALEX_PILOT:'true'}}})){
    writeFileSync(join(dir,file),JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'});
  }
- console.log(dryRun?'Generated synthetic dry-run config only.':'Prepared dark, paused and active configs. Nothing has been deployed.');
+ console.log(dryRun?'Generated synthetic dry-run config only.':providerProbe?'Prepared provider-only and no-route configs. DOI writes remain off.':'Prepared dark, paused and active configs. Nothing has been deployed.');
 }
 if(target==='init'&&process.argv.length===3)create();
 else if(target==='bind'&&process.argv.length===7)bind(resolve(process.argv[3]),process.argv[4],process.argv[5],process.argv[6]);
-else if(target==='dry-run-config'&&process.argv.length===4){
+else if(target==='provider-config'&&process.argv.length===4){
+ const dir=resolve(process.argv[3]),old=JSON.parse(readFileSync(join(dir,'dark.json'),'utf8'));
+ assert.equal(old.account_id,'671951196d158c64338d275cbf853653');
+ assert.equal(old.name,readFixture(dir).name);
+ assert.equal(old.d1_databases?.length,1);
+ const db=old.d1_databases[0];
+ assert.equal(db.binding,'DB');
+ bind(dir,old.account_id,db.database_id,db.database_name,{providerProbe:true});
+} else if(target==='dry-run-config'&&process.argv.length===4){
  const dir=resolve(process.argv[3]),fixture=readFixture(dir);
  bind(dir,'0'.repeat(32),'00000000-0000-4000-8000-000000000001',fixture.database,{dryRun:true});
-} else throw Error('Use init, bind <private-dir> <account-id> <new-db-id> <new-db-name>, or dry-run-config <private-dir>.');
+} else throw Error('Use init, bind <private-dir> <account-id> <new-db-id> <new-db-name>, provider-config <private-dir>, or dry-run-config <private-dir>.');

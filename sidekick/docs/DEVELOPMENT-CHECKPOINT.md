@@ -1,3 +1,5 @@
+> **Current implementation:** [OpenAlex server credential, hosted 503 investigation, and main-preview gate](OPENALEX-SERVER-AND-PREVIEW-GATES-2026-12-05.md). Local mocked authentication passed; hosted provider verification and preview promotion are still blocked.
+
 ## Latest hosted QA receipt — 5 December 2026
 
 - Tested source: `50836b4f3f1e2255616d2d7b9520c2c9694a9352`. This receipt is documentation only; keep the tested source pin for the local checkout. Andrew verified the existing protected preview was serving `c70efc94` at 100% before QA. There was no deployment or data access against that preview during this run.

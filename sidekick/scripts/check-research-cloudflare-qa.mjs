@@ -8,7 +8,7 @@ import {emptyWorkspace} from '../web/workspace-data.js';
 import {newAppraisal,reflectionFromAppraisal} from '../web/appraisal.js';
 import {portfolioEvidence} from '../web/portfolio.js';
 const [dir,host,phase]=process.argv.slice(2);
-assert.ok(dir&&host&&['paused','active','rollback'].includes(phase),'Specify private directory, exact fixture URL and paused/active/rollback');
+assert.ok(dir&&host&&['paused','active','rollback','provider'].includes(phase),'Specify private directory, exact fixture URL and paused/active/rollback/provider');
 const {name,database}=JSON.parse(readFileSync(join(dir,'fixture.json'),'utf8'));
 assert.match(name,/^physiosidekick-research-qa-[a-f0-9]{16}$/);
 assert.equal(database,name+'-db');
@@ -29,7 +29,22 @@ assert.equal((await api('/api/billing/checkout','POST',{})).status,503);
 const first=await read();
 assert.equal(first.account.id,'fictional-research-owner','Unexpected workspace identity');
 const put=(revision,workspace,modern=true)=>api('/api/workspace','PUT',{revision,workspace,...(modern?{doiWorkspaceVersion:1}:{})});
-if(phase==='active'){
+if(phase==='provider'){
+ // One bounded provider lookup, no workspace write, no repeat of the already
+ // completed DOI compatibility check. Never print a raw response or exception.
+ const r=await api('/api/research','POST',{provider:'openalex',term:'PMID:30061009'});
+ const data=await r.json().catch(()=>null);
+ if(r.status!==200){
+  const codes=new Set(['OPENALEX_DISABLED','OPENALEX_CONFIG','OPENALEX_APP_BUDGET',
+   'OPENALEX_APP_LIMIT','PUBLICATION_LIMIT_REACHED','PUBLICATION_LIMIT_UNAVAILABLE',
+   'OPENALEX_UPSTREAM_AUTH','OPENALEX_UPSTREAM_LIMIT','OPENALEX_UPSTREAM_HTTP_5XX',
+   'OPENALEX_UPSTREAM_HTTP_OTHER','OPENALEX_TRANSPORT','OPENALEX_TIMEOUT','OPENALEX_RESPONSE']);
+  console.error('OPENALEX HOSTED CHECK STOPPED:',r.status,codes.has(data?.code)?data.code:'UNCLASSIFIED');
+  process.exit(1);
+ }
+ assert.ok(data?.provider==='OpenAlex' && data.doiWorkspace===false &&
+   data.papers?.some(p=>p.pmid==='30061009'),'Expected exact OpenAlex result; DOI writes must remain off');
+}else if(phase==='active'){
  assert.equal(first.workspace.saved.length,0,'Active fixture was not empty; do not repeat this phase');
  const provider=await api('/api/research','POST',{provider:'openalex',term:'PMID:30061009'});
  assert.equal(provider.status,200,'OpenAlex keyless upstream not verified');
