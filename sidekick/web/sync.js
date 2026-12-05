@@ -8,19 +8,35 @@ function recoverySnapshot(snapshot,rawDeviceCache) {
 }
 
 export class WorkspaceSync {
+  #parked=new Map();
   constructor({ onData, onStatus, storage = globalThis.localStorage, fetcher = (...args) => globalThis.fetch(...args), legacy = null, delay = 600 }) {
     Object.assign(this, { onData, onStatus, storage, fetcher, legacy, delay });
     this.status = 'loading'; this.account = null; this.revision = 0; this.pending = null; this.pendingBaseRevision = null; this.inflight = null; this.sequence = 0; this.timer = null; this.error = ''; this.updatedAt = null;
   }
   emit(status, error = '') { this.status = status; this.error = error; this.onStatus(this); }
   read(key) { try { return JSON.parse(this.storage.getItem(key)); } catch { return null; } }
-  write(key, value) { try { this.storage.setItem(key, JSON.stringify(value)); } catch { this.cacheFailed = true; } }
+  write(key,value) { try { this.storage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } }
+  get cacheFailed() { return !!(this.cacheReadBlocked||this.cacheWriteFailed||this.cacheCleanupFailed||this.cacheMarkerFailed); }
   get key() { return `physiosidekick.account.${this.account.id}`; }
-  cache() {
+  cacheSnapshot() {
     // The cache revision belongs to the pending snapshot, not simply the
     // most recently seen account response. Reload must keep genuine conflicts.
-    const revision=this.pending ? this.pendingBaseRevision : this.revision;
-    this.write(this.key,{revision,pending:this.pending,invalidPending:this.invalidPending||null});
+    return {revision:this.pending ? this.pendingBaseRevision : this.revision,
+      pending:this.pending,invalidPending:this.invalidPending||null};
+  }
+  cache() {
+    if(this.cacheReadBlocked)return;
+    this.cacheWriteFailed=!this.write(this.key,this.cacheSnapshot());
+  }
+  #detachAccount() {
+    // The durable snapshot remains in its old account key. Also park the tab
+    // copy in memory in case the browser refused the storage write.
+    if(this.account&&(this.pending||this.invalidPending))this.#parked.set(this.account.id,this.cacheSnapshot());
+    clearTimeout(this.timer);
+    this.account=null;this.membership=null;this.pending=null;this.pendingBaseRevision=null;this.invalidPending=null;
+    this.recoveryRequired=false;this.cacheReadBlocked=false;this.cacheWriteFailed=false;this.cacheCleanupFailed=false;this.cacheMarkerFailed=false;
+    this.revision=0;this.updatedAt=null;this.needsImport=false;this.sequence++;
+    this.onData(emptyWorkspace());
   }
   async request(method = 'GET', body) {
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 15000);
@@ -32,23 +48,57 @@ export class WorkspaceSync {
     } catch (e) { if (e.name === 'AbortError') throw new Error('Account storage took too long. Pending changes remain on this device.'); throw e; }
     finally { clearTimeout(timer); }
   }
-  async init() {
+  init() {
+    if(this.initTask)return this.initTask;
+    if(this.inflight||this.refreshing||this.combining||this.replacing)return Promise.resolve();
+    this.initTask=this.initialize().finally(()=>{this.initTask=null;});
+    return this.initTask;
+  }
+  async initialize() {
     this.signInRequired = false;
     try {
       const data = await this.request();
       if (!data.account?.id || !Number.isSafeInteger(data.revision) || data.revision < 0) throw new Error('Unexpected account response.');
       const remote = validateWorkspace(data.workspace);
+      if(this.account&&this.account.id!==data.account.id)this.#detachAccount();
       this.membership = data.membership || {kind:'free'}; this.account = data.account; this.revision = data.revision; this.updatedAt = data.updatedAt;
-      let rawCache = null, cached = null;
-      try { rawCache = this.storage.getItem(this.key); } catch { this.cacheFailed = true; }
+      const parked=this.#parked.get(this.account.id);
+      let rawCache=null,cached=null,restoredFromTab=false;
+      try { rawCache=this.storage.getItem(this.key); }
+      catch {
+        // An exception is not an empty cache. Do not let later edits or a
+        // recovery action overwrite unknown records before we can read them.
+        this.cacheReadBlocked=true;this.recoveryRequired=true;
+        this.onData(remote);
+        this.emit('error','This browser could not check for an earlier recovery copy. Account records are visible, but editing is paused. Retry the storage check before making changes.');
+        return;
+      }
+      if(this.cacheReadBlocked){this.cacheReadBlocked=false;this.recoveryRequired=false;}
       try {
         cached = rawCache === null ? null : JSON.parse(rawCache);
         if (cached !== null && (typeof cached !== 'object' || Array.isArray(cached) || !Number.isSafeInteger(cached.revision) || cached.revision < 0)) throw new Error('Unexpected cache envelope');
         if (rawCache !== null && cached === null) throw new Error('Unexpected null cache');
       } catch {
-        this.invalidPending = { recoveryReason: 'The device cache could not be parsed. Keep this original text for recovery; this is not an import-ready workspace.', rawDeviceCache: rawCache };
+        this.invalidPending = { recoveryReason: 'The device cache could not be parsed. Keep this original text for recovery; this is not an import-ready workspace.', rawDeviceCache: rawCache,
+          ...(parked?{inTabDeviceCache:parked}:{}) };
+        if(parked)this.#parked.delete(this.account.id);
         this.recoveryRequired = true; this.cache(); this.onData(remote);
         this.emit('error', 'The device recovery cache could not be read. Account records are shown unchanged. Export the recovery copy and review recovery options before editing.'); return;
+      }
+      if(parked){
+        this.#parked.delete(this.account.id);
+        const persisted=cached&&(cached.pending!=null||cached.invalidPending!=null)
+          ? {revision:cached.revision,pending:cached.pending??null,invalidPending:cached.invalidPending??null}:null;
+        if(persisted&&JSON.stringify(persisted)!==JSON.stringify(parked)){
+          this.pending=null;this.pendingBaseRevision=null;
+          this.invalidPending={recoveryReason:'Two device recovery copies were found. Keep both originals for review; this is not an import-ready workspace.',
+            rawDeviceCache:rawCache,inTabDeviceCache:parked};
+          this.recoveryRequired=true;this.cache();this.onData(remote);
+          this.emit('error','Two different device recovery copies need review. Export both from Backups & privacy before continuing.');
+          return;
+        }
+        restoredFromTab=!persisted;
+        cached=parked;
       }
       if (cached?.invalidPending != null) {
         this.invalidPending = recoverySnapshot(cached.invalidPending,rawCache); this.recoveryRequired = true;
@@ -59,6 +109,7 @@ export class WorkspaceSync {
           try { this.pending=validateWorkspace(cached.pending); this.pendingBaseRevision=cached.revision; }
           catch { this.pending=null; this.pendingBaseRevision=null; this.invalidPending=recoverySnapshot(null,rawCache); }
         }
+        if(restoredFromTab)this.cache();
         this.onData(remote); this.emit('error', 'A previous device version failed validation. Export it from Backups & privacy before correcting and importing it. The account copy is unchanged.'); return;
       }
       if (cached?.pending != null) {
@@ -70,6 +121,7 @@ export class WorkspaceSync {
           this.emit('error', 'A pending device copy failed validation. Your account records are shown unchanged. Export the device recovery copy from Backups & privacy before correcting and importing it, or review recovery options to use the account version.');
           return;
         }
+        if(restoredFromTab)this.cache();
         this.onData(this.pending);
         if (this.pendingBaseRevision !== this.revision) { this.emit('conflict', 'The account and device recovery versions differ. Your pending version is kept here.'); return; }
         this.emit('pending'); await this.flush();
@@ -84,7 +136,7 @@ export class WorkspaceSync {
     this.onStatus(this);
   }
   queue(workspace, { recovering = false } = {}) {
-    if (!this.account || this.replacing) return false;
+    if (!this.account || this.replacing || this.cacheReadBlocked) return false;
     if (this.recoveryRequired && !recovering) { this.emit('error', 'Workspace editing is paused to protect a recovered device copy. Export it and review recovery options before continuing.'); return false; }
     try {
       const next=validateWorkspace(workspace);
@@ -102,7 +154,7 @@ export class WorkspaceSync {
   async flush() {
     clearTimeout(this.timer);
     if (this.inflight) return this.inflight;
-    if (this.refreshing || this.combining || this.replacing) return;
+    if (this.refreshing || this.combining || this.replacing || this.cacheReadBlocked) return;
     if (!this.pending || !this.account || this.invalidPending || this.status === 'conflict') return;
     if(this.pendingBaseRevision!==this.revision){
       this.emit('conflict','The account and device recovery versions differ. Your pending version is kept here.');
@@ -128,6 +180,7 @@ export class WorkspaceSync {
     if (this.pending && this.status === 'pending') return this.flush();
   }
   refresh() {
+    if(this.cacheReadBlocked||this.initTask)return this.init();
     if (this.replacing) return Promise.resolve();
     if (this.refreshTask) return this.refreshTask;
     if (this.combining) return Promise.resolve();
@@ -141,8 +194,8 @@ export class WorkspaceSync {
     this.refreshing = true; this.emit('loading');
     try {
       const data = await this.request();
+      if (data.account?.id !== this.account?.id) { this.#detachAccount(); this.emit('unavailable','The signed-in account changed. Retry the connection to continue.'); return; }
       this.membership=data.membership||{kind:'free'};
-      if (data.account?.id !== this.account?.id) { this.account = null; this.onData(emptyWorkspace()); this.emit('unavailable', 'The signed-in account changed. Reload to continue.'); return; }
       if (!Number.isSafeInteger(data.revision) || data.revision < revision) throw new Error('The account refresh could not be verified. Your device version is unchanged.');
       const remote = validateWorkspace(data.workspace);
       if (this.invalidPending) { this.emit('error', 'This device has an invalid edit. Export it from Backups & privacy before correcting it.'); return; }
@@ -158,14 +211,14 @@ export class WorkspaceSync {
     if (this.pending && this.status === 'pending') await this.flush();
   }
   async combine(device = this.pending, importing = false, acknowledgeLegacy = importing) {
-    if (!this.account || !device || this.inflight || this.refreshTask || this.combining || this.replacing) return;
+    if (!this.account || !device || this.inflight || this.refreshTask || this.initTask || this.combining || this.replacing || this.cacheReadBlocked) return;
     const sequence = this.sequence, invalidBefore = this.invalidPending;
     this.combining = true;
     this.emit('loading');
     try {
       const data = await this.request();
+      if (data.account?.id !== this.account.id) { this.#detachAccount(); this.emit('unavailable','The signed-in account changed. Retry the connection to continue.'); return; }
       this.membership=data.membership||{kind:'free'};
-      if (data.account?.id !== this.account.id) throw new Error('The signed-in account changed. Reload before continuing.');
       if (this.sequence !== sequence || this.invalidPending !== invalidBefore) throw new Error('This device changed during recovery. Your new changes are kept here. Review recovery options again.');
       if (invalidBefore && !importing) throw new Error('Export and correct the invalid device version, then import that corrected backup.');
       if (!Number.isSafeInteger(data.revision) || data.revision < this.revision) throw new Error('The account version could not be verified. Keep your recovery file and retry.');
@@ -174,13 +227,13 @@ export class WorkspaceSync {
       // Only the explicit merge above may rebase a conflicted pending copy.
       this.revision = data.revision; this.pendingBaseRevision=data.revision;
       this.emit('pending'); if(!this.queue(merged, { recovering: importing }))return; this.onData(merged); this.combining = false; await this.flush();
-      if (acknowledgeLegacy && importing && this.status === 'saved' && !this.pending && !this.invalidPending) { this.needsImport = false; this.write(`${this.key}.imported`, JSON.stringify(this.legacy)); this.onStatus(this); }
+      if (acknowledgeLegacy && importing && this.status === 'saved' && !this.pending && !this.invalidPending) { this.needsImport = false; this.cacheMarkerFailed=!this.write(`${this.key}.imported`,JSON.stringify(this.legacy)); this.onStatus(this); }
     } catch (e) { this.emit('conflict', e.message); }
     finally { this.combining = false; this.onStatus(this); }
   }
   async replaceRecords(mode, confirmation) {
     if (!['clear', 'account'].includes(mode)) return false;
-    if (!this.account || this.replacing || this.inflight || this.refreshTask || this.combining || this.refreshing) return false;
+    if (!this.account || this.replacing || this.inflight || this.refreshTask || this.initTask || this.combining || this.refreshing || this.cacheReadBlocked) return false;
     // The confirmation belongs to a particular device version, not a later edit.
     if (confirmation?.revision !== this.revision || confirmation?.sequence !== this.sequence) return false;
     if (mode === 'clear' && (this.status !== 'saved' || this.pending || this.invalidPending)) return false;
@@ -202,8 +255,8 @@ export class WorkspaceSync {
       this.pending = null; this.pendingBaseRevision=null; this.invalidPending = null; this.recoveryRequired = false; this.sequence++;
       if (mode === 'clear') {
         this.legacy = null; this.needsImport = false;
-        try { this.storage.removeItem(this.key); this.storage.removeItem(`${this.key}.imported`); this.storage.removeItem('physiosidekick.workspace.v1'); }
-        catch { this.cacheFailed = true; }
+        try { this.storage.removeItem(this.key); this.storage.removeItem(`${this.key}.imported`); this.storage.removeItem('physiosidekick.workspace.v1'); this.cacheCleanupFailed=false; }
+        catch { this.cacheCleanupFailed = true; }
       }
       this.cache(); this.onData(records); this.emit('saved'); return true;
     } catch (error) {

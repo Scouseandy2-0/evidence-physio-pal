@@ -1,3 +1,13 @@
+# 5 December: sixth set of ten improvements
+
+[Development evidence](TEN-RECOMMENDATIONS-ROUND-6-2026-12-05.md).
+A [sync-only protected hotfix candidate](PROTECTED-SYNC-HOTFIX-2026-12-05.md)
+passed 19 local checks. It is not deployed: the hosted incumbent, paired
+bindings and authenticated sync.js response must be confirmed before release.
+Later session/cache changes remain development-only. No live setting changed.
+
+---
+
 # 5 December: fifth set of ten improvements
 
 [Development changes and evidence](TEN-RECOMMENDATIONS-ROUND-5-2026-12-05.md).

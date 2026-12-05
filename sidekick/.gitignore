@@ -26,3 +26,6 @@ dist-appjs-rehearsal/
 
 # Local protected app.js release candidate
 dist-appjs-candidate/
+
+# Locally reconstructed sync-only hotfix artifacts
+dist-sync-hotfix/

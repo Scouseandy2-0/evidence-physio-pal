@@ -83,6 +83,7 @@ let paperReturn = { route:'research', id:'', scrollY:0 };
 let paperLookup = null;
 let filters = { ...defaultFilters };
 let searchState = { term: '', papers: [], total: 0, nextCursor: '*', error: '', searched: false, loading: false };
+let researchDraftTerm=null;
 let controller;
 let requestNumber = 0;
 const abstractRequests = new Map();
@@ -355,7 +356,8 @@ function home() {
   document.querySelector('#home-search').addEventListener('submit', e => { e.preventDefault(); startSearch(new FormData(e.currentTarget).get('topic')); });
 }
 function research() {
-  main.innerHTML = `${intro('FOLLOW THE SOURCE', 'Real papers. Clear starting points.', 'Find a paper by topic, title, author, DOI or PMID. Follow the source and decide what the evidence means.')}${searchForm('research-search', searchState.term)}
+  main.innerHTML = `${intro('FOLLOW THE SOURCE', 'Real papers. Clear starting points.', 'Find a paper by topic, title, author, DOI or PMID. Follow the source and decide what the evidence means.')}${searchForm('research-search', researchDraftTerm??searchState.term)}
+  <p id="research-draft-status" class="subtle" role="status" aria-atomic="true"></p>
   <details class="search-options" ${filters.author || filters.match !== 'all' || filters.field !== 'titleAbstract' ? 'open' : ''}><summary>Search options · words, phrases & authors</summary><div class="search-option-fields"><div class="field"><label for="match-mode">Match</label><select id="match-mode"><option value="all">All words</option><option value="any">Any word</option><option value="phrase">Exact phrase</option></select></div><div class="field"><label for="search-field">Search within</label><select id="search-field"><option value="titleAbstract">Title & abstract</option><option value="title">Title only</option><option value="all">All indexed fields</option></select></div><div class="field"><label for="author-filter">Author (optional)</label><input id="author-filter" maxlength="100" value="${esc(filters.author)}" placeholder="e.g. Hopewell S"></div></div><p class="subtle">Paste a DOI, PMID or PubMed link for an exact paper lookup. Discovery filters are ignored for exact lookups. Use “Search” after entering an author.</p></details>
   <div id="saved-searches"></div>
   <div class="research-layout"><aside class="card filter-panel" aria-label="Research filters"><h2>Refine your search</h2>
@@ -367,13 +369,23 @@ function research() {
     document.getElementById(id).value = filters[key];
     document.getElementById(id).addEventListener('change', e => { filters[key] = e.target.value; if (searchState.searched) runSearch(document.querySelector('#research-search input').value); });
   });
-  document.querySelector('#author-filter').addEventListener('input', e => { filters.author = e.target.value; });
+  document.querySelector('#research-search [name="topic"]').addEventListener('input',e=>{researchDraftTerm=e.target.value;updateResearchDraftStatus();});
+  document.querySelector('#author-filter').addEventListener('input', e => { filters.author = e.target.value;updateResearchDraftStatus(); });
   document.querySelector('#author-filter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runSearch(document.querySelector('#research-search input').value); } });
   document.querySelector('#open-access').checked = filters.openAccess;
   document.querySelector('#open-access').addEventListener('change', e => { filters.openAccess = e.target.checked; if (searchState.searched) runSearch(document.querySelector('#research-search input').value); });
   document.querySelector('#research-search').addEventListener('submit', e => { e.preventDefault(); runSearch(String(new FormData(e.currentTarget).get('topic'))); });
   document.querySelector('#reset-filters').onclick = () => { const term = document.querySelector('#research-search input').value; filters = { ...defaultFilters }; searchState.term = term; research(); if (searchState.searched) runSearch(term); };
   renderSavedSearches(); renderResults();
+}
+function updateResearchDraftStatus(){
+  const status=main.querySelector('#research-draft-status');
+  if(!status)return;
+  const formTerm=main.querySelector('#research-search [name="topic"]')?.value.trim()??'';
+  const hasDraft=searchState.searched&&(formTerm!==searchState.term||
+    String(filters.author||'').trim()!==String(searchState.usedFilters?.author||'').trim());
+  const message=hasDraft?'Topic or author edits are not applied yet. Choose Search to run them; loading more or retrying keeps the original search.':'';
+  if(status.textContent!==message)status.textContent=message;
 }
 function renderSavedSearches() {
   const area = document.querySelector('#saved-searches'); if (!area) return;
@@ -382,51 +394,56 @@ function renderSavedSearches() {
 function searchDescription(f) {
   return `${f.match === 'phrase' ? 'Exact phrase' : f.match === 'any' ? 'Any word' : 'All words'} · ${f.field === 'title' ? 'title only' : f.field === 'all' ? 'all indexed fields' : 'title & abstract'}${f.author ? ` · author: ${f.author}` : ''}${f.type !== 'all' ? ` · ${f.type === 'review' ? 'systematic reviews' : 'randomised trials'}` : ''}${f.years ? ` · last ${f.years} years` : ''}${f.openAccess ? ' · open access' : ''}`;
 }
-function startSearch(term) { filters = { ...defaultFilters }; searchState.term = term; navigate('research'); if (route === 'research') research(); runSearch(term); }
-async function runSearch(term, more = false) {
+function startSearch(term) { researchDraftTerm=null;filters = { ...defaultFilters }; searchState.term = term; navigate('research'); if (route === 'research') research(); runSearch(term); }
+async function runSearch(term, more = false, reuseApplied = false) {
   term = term.trim();
+  const cursor=more?searchState.nextCursor:'*';
+  if(!cursor)return;
+  const keepDraft=more||reuseApplied;
+  if(!keepDraft)researchDraftTerm=null;
   controller?.abort(); controller = new AbortController(); const current = ++requestNumber;
-  const usedFilters = { ...(more ? searchState.usedFilters : filters) };
-  searchState = { ...searchState, term, loading: true, searched: true, error: '', failedMore: false, cancelled: false, usedFilters, ...(more ? {} : { papers: [], total: 0, nextCursor: '*', query: '', identifier: null, provider: '', note: '' }) };
-  if (route === 'research') { const input = document.querySelector('#research-search input'); if (input) input.value = term; renderResults(); }
+  const usedFilters = { ...(keepDraft ? searchState.usedFilters : filters) };
+  searchState = { ...searchState, term, loading: true, loadingMore:more, searched: true, error: '', failedMore: false, cancelled: false, cancelledMore:false, usedFilters, ...(more ? {} : { papers: [], total: 0, nextCursor: '*', query: '', identifier: null, provider: '', note: '' }) };
+  if (route === 'research') { const input = document.querySelector('#research-search input'); if (input&&!keepDraft) input.value = term; renderResults(); }
   try {
-    const data = await searchPapers(term, usedFilters, more ? searchState.nextCursor : '*', controller.signal);
+    const data = await searchPapers(term, usedFilters, cursor, controller.signal);
     if (current !== requestNumber) return;
     const all = more ? [...searchState.papers, ...data.papers] : data.papers;
-    searchState = { ...searchState, papers: [...new Map(all.map(p => [p.id, p])).values()], total: data.total, nextCursor: data.papers.length ? data.nextCursor : null, loading: false, query: data.query, provider: data.provider, note: data.note, identifier: data.identifier, searchedAt: new Date().toISOString() };
+    searchState = { ...searchState, papers: [...new Map(all.map(p => [p.id, p])).values()], total: data.total, nextCursor: data.papers.length ? data.nextCursor : null, loading: false, loadingMore:false, query: data.query, provider: data.provider, note: data.note, identifier: data.identifier, searchedAt: new Date().toISOString() };
     data.papers.forEach(p => paperMap.set(p.id, p));
-  } catch (e) { if (current !== requestNumber || e.name === 'AbortError') return; searchState.loading = false; searchState.failedMore = more; searchState.error = e.message || 'Search failed. Please try again.'; }
+  } catch (e) { if (current !== requestNumber || e.name === 'AbortError') return; searchState.loading = false; searchState.loadingMore=false; searchState.failedMore = more; searchState.error = e.message || 'Search failed. Please try again.'; }
   if (route === 'research') renderResults();
 }
 function cancelSearch() {
   if (!searchState.loading) return;
   controller?.abort(); requestNumber++;
-  searchState = { ...searchState, loading: false, cancelled: true, error: '', failedMore: false };
+  searchState = { ...searchState, loading: false, loadingMore:false, cancelled: true, cancelledMore:searchState.loadingMore, error: '', failedMore: false };
   renderResults();
   document.querySelector('#research-search input')?.focus();
 }
 function renderResults() {
   const el = document.querySelector('#results'); if (!el) return;
   el.setAttribute('aria-busy',String(searchState.loading));
+  updateResearchDraftStatus();
   const announcement=document.querySelector('#results-announcement');if(announcement)announcement.textContent=!searchState.searched?'':searchState.loading?'Searching publication records.':searchState.cancelled?'Search stopped. Previously loaded papers are retained.':searchState.error?searchState.error:`${searchState.total.toLocaleString()} indexed ${searchState.total===1?'result':'results'}. ${searchState.papers.length} ${searchState.papers.length===1?'paper':'papers'} shown.`;
   if (!searchState.searched) { el.innerHTML = `<div class="empty">${icon('research')}<h3>Your next discovery starts here</h3><p>Search a topic or paper title, or paste a DOI, PMID or PubMed link. Use search options to narrow the words and author.</p><button class="button secondary" data-search="Knee osteoarthritis exercise">Try knee osteoarthritis</button></div>`; return; }
   const f = searchState.usedFilters || filters;
   let sourceLink=''; try { sourceLink=externalResearchLinks(searchState.term,f).europePMC; } catch {}
   if (searchState.loading && !searchState.papers.length) { el.innerHTML = `<div class="loading"><span class="spinner"></span>Searching real publication records…</div><button class="button secondary" id="cancel-search">Stop search</button><p class="subtle">The research index can be slow. ${sourceLink ? `<a href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">Open the same search on Europe PMC</a> while this loads.` : ''}</p>`; document.querySelector('#cancel-search').onclick=cancelSearch; return; }
   const exact = searchState.identifier;
-  el.innerHTML = `${searchState.cancelled ? '<div class="notice">Search stopped. Previously loaded papers are kept. No new result count was returned. <button class="text-button" id="resume-search">Search again</button></div>' : ''}${searchState.loading ? '<button class="button secondary" id="cancel-search">Stop search</button>' : ''}${searchState.error ? `<div class="notice error">${esc(searchState.error)} <button class="text-button" id="retry-search">Retry search</button>${sourceLink ? `<p><a class="button secondary" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">Open this search on Europe PMC</a></p><small>The same keywords and filters are preserved. This opens the research index directly.</small>` : ''}</div>` : ''}
+  el.innerHTML = `${searchState.cancelled ? `<div class="notice">${searchState.cancelledMore?'Loading more was stopped. Previously loaded papers are kept.':'Search stopped. No new result count was returned.'} <button class="text-button" id="resume-search">${searchState.cancelledMore?'Continue loading papers':'Search again'}</button></div>` : ''}${searchState.loading ? '<button class="button secondary" id="cancel-search">Stop search</button>' : ''}${searchState.error ? `<div class="notice error">${esc(searchState.error)} <button class="text-button" id="retry-search">${searchState.failedMore?'Retry loading more papers':'Retry search'}</button>${sourceLink ? `<p><a class="button secondary" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">Open this search on Europe PMC</a></p><small>The same keywords and filters are preserved. This opens the research index directly.</small>` : ''}</div>` : ''}
   ${exact ? `<div class="notice">Exact ${exact.kind} lookup: <strong>${esc(exact.value)}</strong>. Keyword, author, date, publication-type and access filters were ignored so they cannot hide this paper.</div>` : ''}
   ${searchState.note ? `<div class="notice">${esc(searchState.note)}</div>` : ''}
-  ${searchState.query ? `<div class="result-toolbar"><strong>${searchState.total.toLocaleString()} indexed ${searchState.total === 1 ? 'result' : 'results'}</strong><span>${esc(searchState.provider || 'Europe PMC / PubMed')}<br>Relevance is not evidence quality</span></div>` : ''}
+  ${searchState.query ? `<p class="subtle">Results for ${searchState.term?`“${esc(searchState.term)}”`:'an author-only search'}${f.author&&!exact?` · Author: ${esc(f.author)}`:''}</p><div class="result-toolbar"><strong>${searchState.total.toLocaleString()} indexed ${searchState.total === 1 ? 'result' : 'results'}</strong><span>${esc(searchState.provider || 'Europe PMC / PubMed')}<br>Relevance is not evidence quality</span></div>` : ''}
   ${searchState.query ? `<div class="search-tools"><button class="button secondary" id="save-search">${icon('library')}Save this search</button><button class="text-button" id="export-search">Export search record</button></div><details class="query-details"><summary>How this search was run</summary><p>${exact ? `Exact ${exact.kind} lookup` : esc(searchDescription(f))}. Sorted by ${f.sort === 'newest' && !exact ? 'newest first' : 'relevance'}.</p><code>${esc(searchState.query)}</code><p>Run ${esc(new Date(searchState.searchedAt).toLocaleString('en-GB'))}. This is a discovery search, not a comprehensive systematic-review strategy.</p></details>` : ''}
   ${!searchState.papers.length && !searchState.error && !searchState.cancelled ? `<div class="empty">${icon('research')}<h3>${exact ? 'No indexed record found for this identifier' : 'No matching papers found'}</h3><p>${exact ? 'Check the identifier and try PubMed directly. This does not prove that the paper does not exist.' : 'Try fewer words, “Any word”, all indexed fields or reset the filters.'}</p>${exact ? `<a class="button secondary" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(exact.value)}" target="_blank" rel="noopener noreferrer">Check PubMed</a>` : '<button class="button secondary" id="broaden-search">Broaden this search</button>'}</div>` : ''}
   <div class="paper-list">${searchState.papers.map(p => paperCard(p)).join('')}</div>
-  ${searchState.nextCursor && searchState.papers.length < searchState.total && searchState.papers.length ? `<button id="load-more" class="button secondary" style="margin-top:20px" ${searchState.loading ? 'disabled' : ''}>${searchState.loading ? 'Loading…' : 'Load more papers'}</button>` : ''}`;
+  ${!searchState.cancelledMore && !searchState.failedMore && searchState.nextCursor && searchState.papers.length < searchState.total && searchState.papers.length ? `<button id="load-more" class="button secondary" style="margin-top:20px" ${searchState.loading ? 'disabled' : ''}>${searchState.loading ? 'Loading…' : 'Load more papers'}</button>` : ''}`;
   document.querySelector('#cancel-search')?.addEventListener('click', cancelSearch);
-  document.querySelector('#resume-search')?.addEventListener('click', () => { filters = { ...searchState.usedFilters }; research(); runSearch(searchState.term); });
-  document.querySelector('#retry-search')?.addEventListener('click', () => { const more=searchState.failedMore; filters = { ...searchState.usedFilters }; research(); runSearch(searchState.term, more); });
+  document.querySelector('#resume-search')?.addEventListener('click', () => runSearch(searchState.term,searchState.cancelledMore,true));
+  document.querySelector('#retry-search')?.addEventListener('click', () => runSearch(searchState.term,searchState.failedMore,true));
   document.querySelector('#load-more')?.addEventListener('click', () => runSearch(searchState.term, true));
-  document.querySelector('#broaden-search')?.addEventListener('click', () => { filters = { ...defaultFilters, match: 'any', field: 'all' }; research(); runSearch(searchState.term); });
+  document.querySelector('#broaden-search')?.addEventListener('click', () => { researchDraftTerm=null;filters = { ...defaultFilters, match: 'any', field: 'all' }; research(); runSearch(searchState.term); });
   document.querySelector('#save-search')?.addEventListener('click', () => {
     const entry = { term: searchState.term, filters: { ...searchState.usedFilters }, savedAt: new Date().toISOString() };
     if (workspace.searches.some(s => s.term === entry.term && JSON.stringify(s.filters) === JSON.stringify(entry.filters))) { toast('This search is already saved'); return; }
@@ -1676,7 +1693,7 @@ document.addEventListener('click', e => {
   if (target.dataset.search) startSearch(target.dataset.search);
   if ('runSearch' in target.dataset) {
     const entry = workspace.searches[Number(target.dataset.runSearch)];
-    if (entry) { filters = { ...defaultFilters, ...entry.filters }; searchState.term = entry.term; research(); runSearch(entry.term); }
+    if (entry) { researchDraftTerm=null;filters = { ...defaultFilters, ...entry.filters }; searchState.term = entry.term; research(); runSearch(entry.term); }
   }
   if ('removeSearch' in target.dataset) {
     if(!queueRecordChanges({searches:workspace.searches.filter((_,i)=>i!==Number(target.dataset.removeSearch))}))return; renderSavedSearches();

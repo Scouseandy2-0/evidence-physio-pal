@@ -8,8 +8,13 @@ export function cardFromNotes(appraisal) {
 }
 export function saveStudyCard({ question, answer, paper, appraisal, source, existing, id = crypto.randomUUID(), now = new Date() }) {
   if (!question.trim() || question.length > 1000 || !answer.trim() || answer.length > 6000) throw new Error('Complete a question (up to 1,000 characters) and answer (up to 6,000 characters).');
-  const reference = source || (paper ? teachingSource(paper, appraisal) : null);
-  if (!reference) throw new Error('Choose a saved paper as the source.');
+  const candidate = source || (paper ? teachingSource(paper, appraisal) : null);
+  if (!candidate) throw new Error('Choose a saved paper as the source.');
+  // A source snapshot may outlast the library record. An edit or a less
+  // complete index result must not erase a known warning for the same paper.
+  const knownRetracted = (existing?.source.pmid === candidate.pmid && existing.source.retracted === true)
+    || (paper?.pmid === candidate.pmid && (paper.retracted === true || appraisal?.sourceRetracted === true));
+  const reference = knownRetracted && !candidate.retracted ? { ...candidate, retracted: true } : candidate;
   const changed = !existing || existing.question !== question || existing.answer !== answer || JSON.stringify(existing.source) !== JSON.stringify(reference);
   return { id: existing?.id || id, question, answer, source: structuredClone(reference), updatedAt: changed ? now.toISOString() : existing.updatedAt, rating: changed ? 'unrated' : existing.rating, reviewedAt: changed ? '' : existing.reviewedAt, reviews: existing?.reviews || 0 };
 }
