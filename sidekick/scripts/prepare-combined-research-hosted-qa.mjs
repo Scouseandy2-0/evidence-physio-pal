@@ -89,7 +89,7 @@ for(const [name,bytes] of Object.entries(incumbentAssets))
 await writeFile(join(assets,'index.html'),'<html><body>Disposable research delivery fixture; no public app.</body></html>',{flag:'wx',mode:0o600});
 const config={name:f.name,account_id:dark.account_id,main:join(moduleDir,'worker.mjs'),base_dir:moduleDir,no_bundle:true,
  find_additional_modules:true,rules:[{type:'ESModule',globs:['**/*.mjs'],fallthrough:true}],
- compatibility_date:'2026-11-30',compatibility_flags:['nodejs_compat'],workers_dev:false,preview_urls:false,observability:{enabled:false},
+ compatibility_date:'2026-11-30',compatibility_flags:[],workers_dev:false,preview_urls:false,observability:{enabled:false},
  assets:{directory:assets,binding:'ASSETS',run_worker_first:true},d1_databases:[{binding:'DB',database_name:f.database,database_id:db.database_id}],
  ratelimits:dark.ratelimits,vars:{ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:owner,PREVIEW_OWNER_EMAIL:email,
  PREVIEW_OWNER_NAME:'Fictional combined QA',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false'}};
