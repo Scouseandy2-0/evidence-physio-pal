@@ -3,7 +3,7 @@
 import {randomBytes} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {resolve} from 'node:path';
+import {realpathSync} from 'node:fs';
 import {setTimeout as sleep} from 'node:timers/promises';
 
 const ACCOUNT='acct_1UgcxcJJqY1gvwew', PROFILE='physiosidekick-qa', VERSION='2026-11-18.endive';
@@ -194,6 +194,6 @@ async function main(){
   }
  }finally{process.off('SIGINT',stop);process.off('SIGTERM',stop);}
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href){
  main().catch(e=>{process.exitCode=1;console.error('STOP: '+(/^[A-Z_]+$/.test(e?.message)?e.message:'UNABLE_TO_START_ONLY_SANDBOX'));});
 }
