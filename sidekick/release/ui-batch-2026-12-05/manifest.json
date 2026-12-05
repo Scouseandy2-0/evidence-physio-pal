@@ -1,0 +1,60 @@
+{
+  "scope": "protected-static-application-batch",
+  "target": "physiosidekick-preview",
+  "rollbackVersion": "154e8f2f",
+  "rollbackSha256": "c7ed7fcf31a31237935567da7276c96a3c7073d5321aa47211912047d339c7af",
+  "appendixSha256": "6662fcd7b95cf9291b737c59f6a1f02988ea612caf9c8a9cc6ea1c6aee2b188b",
+  "candidateSha256": "a821d243c3437b2a34c2e04de5a1f766c3f8c98d2e2d1e272cb9a37d02fcf425",
+  "candidateBytes": 805101,
+  "compressedBytes": 297656,
+  "assets": {
+    "/app.js": {
+      "before": "e77e872df0b499891e53005bb549c7d8b3170bf502f50f945127118fabe041ca",
+      "beforeBytes": 253427,
+      "after": "db25b44b9fe55187d66f434e9df455719a310d7910617ccace54a8effcbdedc7",
+      "afterBytes": 274798
+    },
+    "/paper-details.js": {
+      "before": "1715e5e90fcfa2e92c2703d5cebdb1f869e3cb15f829eabe4661deb23d9584b6",
+      "beforeBytes": 2694,
+      "after": "8d5f51a2a5a9d7d77898df6c68b649954246e56259734e43a20d3983955fd033",
+      "afterBytes": 2895
+    },
+    "/portfolio-exports.js": {
+      "before": "783e1d790c654448add8b697828909cffabbaf00154611ce46a14fa140e7ac62",
+      "beforeBytes": 1968333,
+      "after": "139069587ad81c03b4189e7f34493b9b6239e3b2049d45c7ee90d34cc5b1af6c",
+      "afterBytes": 1971398
+    },
+    "/portfolio.js": {
+      "before": "118524cf1935156419519ad3df35a1c8d79a0149d3cd807db742ef74232f0a10",
+      "beforeBytes": 10770,
+      "after": "7a64f5215daf3f4573a3a1157f7df50cd81f09c83a95cbdf8084d1121f49dc24",
+      "afterBytes": 18375
+    },
+    "/reading.js": {
+      "before": "f3b7574ed6bfcc3d0b8241094286e7530f08262e5c56a93a78e6145f2d2c5f40",
+      "beforeBytes": 1145,
+      "after": "53eac826ff05f6fc52b5b482663818b4e9a2bac8124765876194031d25b1e529",
+      "afterBytes": 2256
+    },
+    "/research.js": {
+      "before": "24f55128cbc4eecffc8929d07fae3762e13da8059fbe65cce9ed3a8f71a4041d",
+      "beforeBytes": 11560,
+      "after": "71e72109f73ff3b778ac01c578d58f3f838e4d1e1ce88ad2808353809bc884f0",
+      "afterBytes": 14804
+    },
+    "/tab-navigation.js": {
+      "before": "c245337a1b0fd21d25de5d9756ee58456a95ba2e8c692c1604ecb0534085e8ac",
+      "beforeBytes": 1602,
+      "after": "c220e644fe21c47c90c1039ae00f0fe5eb4bfd952c92cffc741d4c9a8829af9f",
+      "afterBytes": 3144
+    },
+    "/workspace-search.js": {
+      "before": "fd7de7eeffcedaeb47cbb0b5389aadba0392e76d0bdb69f43bb46e6eefb205cc",
+      "beforeBytes": 3276,
+      "after": "2a2661152fe7ffc490550e7795a71fd45160dcb7983665891f59b547cf949f59",
+      "afterBytes": 6470
+    }
+  }
+}
