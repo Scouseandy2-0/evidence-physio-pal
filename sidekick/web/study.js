@@ -93,3 +93,47 @@ export function toggleLearningBookmark(storage,account,kind,id,allowed) {
  const next=ids.includes(id)?ids.filter(value=>value!==id):[id,...ids];
  try{storage.setItem(key,JSON.stringify(next));return next;}catch{return null;}
 }
+
+// Suggestions only. Existing self-ratings and dates already sync as part of
+// the workspace; no separate progress copy, timed job or competency score.
+export function scheduledRevision(sets,now=new Date()) {
+ const hour=60*60*1000, at=now.getTime();
+ return sets.flatMap(set=>{
+  const scheduled=set.cards.flatMap(card=>{
+   if(!['again','recalled'].includes(card.rating))return [];
+   const reviewed=Date.parse(card.reviewedAt);
+   if(!Number.isFinite(reviewed)||reviewed>at)return [];
+   const next=reviewed+(card.rating==='again'?24:72)*hour;
+   return [{id:card.id,next}];
+  }).sort((a,b)=>a.next-b.next);
+  const due=scheduled.filter(row=>row.next<=at).map(row=>row.id);
+  return scheduled.length?[{set,due,next:scheduled[0].next}]:[];
+ }).sort((a,b)=>a.next-b.next);
+}
+
+export function createLearningPreferenceClient(accountId,fetcher=fetch) {
+ let snapshot=null, pending=null;
+ const request=async (method,body)=>{
+  const response=await fetcher('/api/learning-preferences',{
+   method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(7000),
+   ...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})
+  });
+  if(!response.ok)throw Error(response.status===409?'Changed elsewhere. Reload account choices before editing.':'Account choices could not be checked. No retry was queued.');
+  const data=await response.json();
+  if(data.accountId!==accountId||!Number.isSafeInteger(data.revision)||data.revision<0||
+    ![0,30,60,120,240,480].includes(data.goalMinutes)||!['unitBookmarks','packBookmarks'].every(key=>
+     Array.isArray(data[key])&&data[key].length<=16&&data[key].every(id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id))))throw Error('Invalid account response. Reload account choices.');
+  return snapshot=data;
+ };
+ const perform=(method,body)=>{
+  pending=request(method,body).catch(error=>{snapshot=null;throw error;}).finally(()=>{pending=null;});
+  return pending;
+ };
+ return {
+  load:(refresh=false)=>pending||(snapshot&&!refresh?Promise.resolve(snapshot):perform('GET')),
+  save(fields){
+   if(pending||!snapshot)return Promise.reject(Error('Wait for account choices or reload before saving.'));
+   return perform('PUT',{...snapshot,...fields,accountId,revision:snapshot.revision});
+  }
+ };
+}

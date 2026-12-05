@@ -58,6 +58,8 @@ for(const name of paths){
  assert.equal(sha256(Buffer.from(decoded[name])),receipt.assets[name].after);
 }
 
+// The sealed archive must reconstruct even if development sources move.
+async function developmentSources(){
 const appBranch=await readFile('web/app.js','utf8'),pfBranch=await readFile('web/portfolio.js','utf8'),
  paperBranch=await readFile('web/paper-details.js','utf8');
 let app=decoded['app.js'];
@@ -75,17 +77,21 @@ for(const marker of ["const back=","const quickBack="]){
 app=once(app,'function paperRecordContent(p,quickBack){\n  const id=p.id;','function paperRecordContent(p,quickBack){\n  const id=p.id;\n  const doaj=!p.fullText?doajLookupURL(p.doi):null;');
 const doajStart='${doaj?`<p><a href=';
 app=once(app,'an authorised author manuscript.</li></ol>`}</section>','an authorised author manuscript.</li></ol>'+between(appBranch,doajStart,'`}</section>')+'`}</section>');
-const updates={
+const sources={
  'app.js':app,
  'portfolio.js':decoded['portfolio.js']+'\n'+pfBranch.slice(pfBranch.indexOf('export const monthlyGoalOptions=')),
  'paper-details.js':"import {identifyPaper} from './research.js';\n"+decoded['paper-details.js']+'\n'+paperBranch.slice(paperBranch.indexOf('// A user-opened lookup,'))
 };
-assert.ok(updates['portfolio.js'].includes('export function dashboardLibrary('));
-assert.ok(updates['paper-details.js'].includes('export function doajLookupURL('));
+assert.ok(sources['portfolio.js'].includes('export function dashboardLibrary('));
+assert.ok(sources['paper-details.js'].includes('export function doajLookupURL('));
+return sources;
+}
+const updates=pin?null:await developmentSources();
 const changed={};
 for(const name of paths){
- const bytes=Buffer.from(updates[name]), previous=policies['/'+name], base=assets[name];
- await transform(updates[name],{loader:'js',target:'es2022',format:'esm'});
+ const previous=policies['/'+name], base=assets[name];
+ const bytes=pin?decodeProtectedAsset(base,pin['/'+name]):Buffer.from(updates[name]);
+ await transform(bytes.toString(),{loader:'js',target:'es2022',format:'esm'});
  const entry=pin?pin['/'+name]:{...previous,afterBytes:bytes.length,after:sha256(bytes),transfer:gzipSync(delta(base,bytes),{level:9,mtime:0}).toString('base64')};
  assert.equal(entry.before,previous.before);assert.equal(entry.beforeBytes,previous.beforeBytes);
  assert.equal(entry.after,sha256(bytes));assert.equal(entry.afterBytes,bytes.length);

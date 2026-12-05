@@ -49,3 +49,43 @@ test('learning screens expose real PDF/Word actions, card filters/practice work,
   route('#fcp');document.querySelector('[data-open-teaching="t"]').click();window.dispatchEvent(new window.Event('hashchange'));assert.equal(document.querySelectorAll('.learning-exports [data-document-format]').length,2);
  }finally{for(const k of keys){if(prior[k]===undefined)delete globalThis[k];else globalThis[k]=prior[k];}}
 });
+
+test('account-learning controls save explicit preferences and do not replay after a conflict',async()=>{
+ const {window,document}=parseHTML(readFileSync('web/index.html','utf8')),keys=['window','document','location','localStorage','fetch','requestAnimationFrame'],prior=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
+ let hash='#home',writes=0,fail=false;
+ const tick=()=>new Promise(r=>setImmediate(r));
+ const location={get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:'#'+value;}};
+ const stored=new Map();
+ Object.assign(globalThis,{window,document,location,localStorage:{getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},requestAnimationFrame:fn=>setTimeout(fn,0)});
+ const selects=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{configurable:true,get(){return selects.get(this)??this.querySelector('option')?.getAttribute('value')??'';},set(value){selects.set(this,String(value));}});
+ window.scrollTo=()=>{};window.matchMedia=()=>({matches:false});
+ const account={id:'qa-pilot',learningPreferences:true};
+ let preference={accountId:account.id,revision:0,goalMinutes:0,unitBookmarks:[],packBookmarks:[]};
+ globalThis.fetch=async(path,options={})=>{
+  if(path==='/api/learning-preferences'){
+   if(options.method==='PUT'){
+    writes++;const next=JSON.parse(options.body);assert.equal(next.accountId,account.id);
+    if(fail)return Response.json({error:'Stale'},{status:409});
+    preference={...next,revision:preference.revision+1};
+   }
+   return Response.json(preference);
+  }
+  return Response.json({account,revision:1,workspace:emptyWorkspace()});
+ };
+ try {
+  await import('../web/app.js?account-learning-pilot-ui');await tick();await tick();
+  const goal=document.querySelector('#home-monthly-goal');
+  assert.equal(goal.value,'0');assert.equal(goal.disabled,false);
+  goal.value='60';goal.dispatchEvent(new window.Event('change'));await tick();await tick();
+  assert.equal(writes,1);assert.equal(preference.goalMinutes,60);
+  location.hash='#learn';window.dispatchEvent(new window.Event('hashchange'));await tick();
+  const button=document.querySelector('[data-bookmark="finding-papers"]');
+  assert.equal(button.disabled,false);button.click();await tick();
+  assert.deepEqual(preference.unitBookmarks,['finding-papers']);assert.equal(button.getAttribute('aria-pressed'),'true');
+  fail=true;button.click();await tick();
+  assert.equal(writes,3);assert.equal(button.disabled,true);
+  assert.match(document.querySelector('[data-account-learning-status]').textContent,/Changed elsewhere/);
+  document.querySelector('[data-account-learning-refresh]').click();await tick();
+  assert.equal(writes,3);assert.equal(button.getAttribute('aria-pressed'),'true');
+ }finally{for(const k of keys){if(prior[k]===undefined)delete globalThis[k];else globalThis[k]=prior[k];}}
+});

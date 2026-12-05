@@ -1,0 +1,22 @@
+{
+  "kind": "offline-protected-learning-cycle-review",
+  "deploymentAllowed": false,
+  "baseHash": "f9000b4ce857de5aa75f31d755fb41edfb5d4ca1437102b2aa35125fcabf6448",
+  "activeIncumbent": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "asset": {
+    "path": "/app.js",
+    "before": "2e0057a4ee4bbe1202171ccfa869bf28311fbe0838b8847f40c033d62f6720d2",
+    "after": "27464235260b88090d9c781a7fa2be4b701236e3f6da9f4072bc2991d8d54546"
+  },
+  "worker": {
+    "sha256": "9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7",
+    "bytes": 1138459
+  },
+  "unchanged": [
+    "login and preview access",
+    "backend and billing flags",
+    "D1 and asset bindings",
+    "all other dashboard review asset policies",
+    "no learning sync schema or backend"
+  ]
+}

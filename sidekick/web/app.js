@@ -16,7 +16,7 @@ import { anatomySystems, filterAnatomy, anatomyResearchTerm, anatomyLearningDraf
 import { searchWorkspace, workspaceTypes } from './workspace-search.js';
 import { readingDefaults, loadReading, saveReading, applyReading, watchReadingStorage } from './reading.js';
 import { filterReflections, portfolioSummary, portfolioHTML, portfolioMarkdown, followUpSummary, assignReviewDate, clearReviewDate, localDay, dashboardLearningMonth, dashboardLibrary, monthlyGoalOptions, readMonthlyGoal, saveMonthlyGoal } from './portfolio.js';
-import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards, revisionReturn, learningBookmarks, toggleLearningBookmark } from './study.js';
+import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards, revisionReturn, learningBookmarks, toggleLearningBookmark, scheduledRevision, createLearningPreferenceClient } from './study.js';
 import { newTeachingPlan, teachingSource, teachingMarkdown, suggestedAgenda, readingLabels } from './teaching.js';
 import { loadOriginalAbstract, applyOriginalAbstract, retainSourceWarning, libraryRouteURL, readLibraryChoice, saveLibraryChoice, doajLookupURL } from './paper-details.js';
 import { newAppraisal, appraisalFields, basisLabels, reflectionFromAppraisal, appraisalMarkdown, appraisalReadingLinks } from './appraisal.js';
@@ -349,7 +349,7 @@ function applyWorkspaceFocus() {
 }
 function readingAndInstall() {
   const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  openDialog(`<span class="eyebrow">MAKE IT COMFORTABLE</span><h2 id="dialog-title">Reading & iPhone setup</h2><form id="reading-form"><div class="field"><label for="reading-size">Text size</label><select id="reading-size" name="size"><option value="standard">Standard</option><option value="larger">Larger · 112.5%</option><option value="largest">Largest · 125%</option></select></div><div class="field"><label for="reading-spacing">Text spacing</label><select id="reading-spacing" name="spacing"><option value="standard">Standard</option><option value="comfortable">More space between lines and words</option></select></div><div class="field"><label for="reading-motion">Motion</label><select id="reading-motion" name="motion"><option value="system">Follow device preference</option><option value="reduced">Reduce motion</option></select></div><p id="reading-save-status" role="status">Reading preferences apply to this browser or Home Screen app on this device.</p><button type="button" class="text-button" id="reset-reading">Reset reading preferences</button></form><section class="install-help" aria-labelledby="learn-tabs-help"><h3 id="learn-tabs-help">Find more Learn tabs</h3><p>On iPhone, the Learn tab row scrolls sideways. With VoiceOver off, swipe left or right across the row to reveal more tabs, including Anatomy and Research sources, then tap a tab to open it.</p></section><details class="voiceover-help" id="voiceover-help"><summary>Using VoiceOver on iPhone</summary><p>VoiceOver is your iPhone’s screen reader. Its gestures and voice are controlled by iOS. It does not need to be enabled to use text sizing here.</p><ol><li>Tap a title or control once and wait for its spoken name.</li><li>Double-tap anywhere on the screen to activate the selected item. You do not need to aim both taps at the text.</li><li>Swipe right or left with one finger to move between items.</li><li>Swipe up with three fingers together to scroll down one screen; swipe down with three fingers to scroll up.</li></ol><p>Paper titles open a full page. The paper heading is at the beginning; Back to research results is below the record. Publication and full-text links open a separate website in another tab.</p><p>To turn VoiceOver on or off, ask Siri, or use iPhone Settings → Accessibility → VoiceOver. Keep it enabled if you rely on it.</p><p>If opening a paper still sends you back, use Report a problem. Its locally prepared report includes the release and recent page/control sequence, without adding your searches, paper titles or learning notes. Nothing is submitted automatically.</p><p><a href="https://support.apple.com/en-gb/guide/iphone/iph3e2e2281/ios" target="_blank" rel="noopener noreferrer">Apple’s VoiceOver gesture guide</a></p></details><section class="install-help"><img src="/icon-180.png" width="72" height="72" alt="PhysioSidekick Home Screen icon"><h3>Keep PhysioSidekick on your iPhone</h3>${installed ? '<p>This window is already running in Home Screen app mode.</p>' : '<ol><li>Open PhysioSidekick in Safari. Sign in to use account saving.</li><li>Open Safari’s Share menu. If needed, use More or View More to see the available actions.</li><li>Choose Add to Home Screen and turn on Open as Web App if shown.</li><li>Tap Add, then open the PhysioSidekick icon from your Home Screen.</li></ol>'}<p>This is the web app, not an App Store installation. An internet connection is needed for sign-in, account saves and live research. You may need to sign in again when first opening the Home Screen version; use the same account to load your saved workspace.</p><p><a href="https://support.apple.com/en-gb/guide/iphone/iphea86e5236/27/ios/27" target="_blank" rel="noopener noreferrer">Apple’s Home Screen instructions</a></p></section>`);
+  openDialog(`<span class="eyebrow">MAKE IT COMFORTABLE</span><h2 id="dialog-title">Reading & app installation</h2><form id="reading-form"><div class="field"><label for="reading-size">Text size</label><select id="reading-size" name="size"><option value="standard">Standard</option><option value="larger">Larger · 112.5%</option><option value="largest">Largest · 125%</option></select></div><div class="field"><label for="reading-spacing">Text spacing</label><select id="reading-spacing" name="spacing"><option value="standard">Standard</option><option value="comfortable">More space between lines and words</option></select></div><div class="field"><label for="reading-motion">Motion</label><select id="reading-motion" name="motion"><option value="system">Follow device preference</option><option value="reduced">Reduce motion</option></select></div><p id="reading-save-status" role="status">Reading preferences apply to this browser or Home Screen app on this device.</p><button type="button" class="text-button" id="reset-reading">Reset reading preferences</button></form><section class="install-help" aria-labelledby="learn-tabs-help"><h3 id="learn-tabs-help">Find more Learn tabs</h3><p>On iPhone, the Learn tab row scrolls sideways. With VoiceOver off, swipe left or right across the row to reveal more tabs, including Anatomy and Research sources, then tap a tab to open it.</p></section><details class="voiceover-help" id="voiceover-help"><summary>Using VoiceOver on iPhone</summary><p>VoiceOver is your iPhone’s screen reader. Its gestures and voice are controlled by iOS. It does not need to be enabled to use text sizing here.</p><ol><li>Tap a title or control once and wait for its spoken name.</li><li>Double-tap anywhere on the screen to activate the selected item. You do not need to aim both taps at the text.</li><li>Swipe right or left with one finger to move between items.</li><li>Swipe up with three fingers together to scroll down one screen; swipe down with three fingers to scroll up.</li></ol><p>Paper titles open a full page. The paper heading is at the beginning; Back to research results is below the record. Publication and full-text links open a separate website in another tab.</p><p>To turn VoiceOver on or off, ask Siri, or use iPhone Settings → Accessibility → VoiceOver. Keep it enabled if you rely on it.</p><p>If opening a paper still sends you back, use Report a problem. Its locally prepared report includes the release and recent page/control sequence, without adding your searches, paper titles or learning notes. Nothing is submitted automatically.</p><p><a href="https://support.apple.com/en-gb/guide/iphone/iph3e2e2281/ios" target="_blank" rel="noopener noreferrer">Apple’s VoiceOver gesture guide</a></p></details><section class="install-help"><img src="/icon-180.png" width="72" height="72" alt="PhysioSidekick Home Screen icon"><h3>Keep PhysioSidekick on your iPhone</h3>${installed ? '<p>This window is already running in Home Screen app mode.</p>' : '<ol><li>Open PhysioSidekick in Safari. Sign in to use account saving.</li><li>Open Safari’s Share menu. If needed, use More or View More to see the available actions.</li><li>Choose Add to Home Screen and turn on Open as Web App if shown.</li><li>Tap Add, then open the PhysioSidekick icon from your Home Screen.</li></ol>'}<p>This is the web app, not an App Store installation. An internet connection is needed for sign-in, account saves and live research. You may need to sign in again when first opening the Home Screen version; use the same account to load your saved workspace.</p><p><a href="https://support.apple.com/en-gb/guide/iphone/iphea86e5236/27/ios/27" target="_blank" rel="noopener noreferrer">Apple’s Home Screen instructions</a></p><h3>Use it on Android</h3><p>Open the same private address in Chrome. From its menu, choose Add to Home screen, then Install if offered. If Chrome only offers a shortcut, you can use that instead. No app store is needed. Internet and an authorised account are still required for workspace access.</p></section>`);
   const form = document.querySelector('#reading-form');
   const fill = () => { for (const [key,value] of Object.entries(readingSettings)) form.elements[key].value = value; };
   const save = () => {
@@ -373,7 +373,7 @@ function betaReadiness() {
 }
 function gettingStarted() {
   const steps=guideProgress(workspace);
-  openDialog(`<span class="eyebrow">START HERE</span><h2 id="dialog-title">Make PhysioSidekick useful to you.</h2><p>Start with a question, follow a real source, then keep your own learning record.</p><ol class="guide-steps">${steps.map(step=>`<li><h3>${esc(step.title)}</h3><p>${esc(step.detail)}</p><a class="button secondary" href="#${step.route}">Open ${step.route==='appraisal'?'paper appraisals':step.route==='cpd'?'My CPD':'Research'}</a></li>`).join('')}</ol><h3>Keep your work safe</h3>${sync?.mode === 'trial' ? '<p>Trial records stay in this browser tab. Export a workspace backup before closing it. They do not sync or upload to an account.</p>' : ''}<p>For account work, wait for “Account saved” before switching devices. On another device, use the same account and choose Refresh from account. If two versions conflict, review recovery options before combining.</p><p>Use Your data & privacy to export a backup. Your progress here records saved items, not evidence of reading, competence or accredited CPD. Keep identifiable patient information out of notes and reports.</p><div class="button-row"><button class="button secondary" id="guide-reading">Reading & iPhone setup</button><button class="text-button" id="guide-privacy">Backups & privacy</button><button class="text-button" id="show-guide-card">Show guide on Overview</button></div>`);
+  openDialog(`<span class="eyebrow">START HERE</span><h2 id="dialog-title">Make PhysioSidekick useful to you.</h2><p>Start with a question, follow a real source, then keep your own learning record.</p><ol class="guide-steps">${steps.map(step=>`<li><h3>${esc(step.title)}</h3><p>${esc(step.detail)}</p><a class="button secondary" href="#${step.route}">Open ${step.route==='appraisal'?'paper appraisals':step.route==='cpd'?'My CPD':'Research'}</a></li>`).join('')}</ol><h3>Keep your work safe</h3>${sync?.mode === 'trial' ? '<p>Trial records stay in this browser tab. Export a workspace backup before closing it. They do not sync or upload to an account.</p>' : ''}<p>For account work, wait for “Account saved” before switching devices. On another device, use the same account and choose Refresh from account. If two versions conflict, review recovery options before combining.</p><p>Use Your data & privacy to export a backup. Your progress here records saved items, not evidence of reading, competence or accredited CPD. Keep identifiable patient information out of notes and reports.</p><div class="button-row"><button class="button secondary" id="guide-reading">Reading & app installation</button><button class="text-button" id="guide-privacy">Backups & privacy</button><button class="text-button" id="show-guide-card">Show guide on Overview</button></div>`);
   document.querySelector('#guide-reading').onclick=readingAndInstall;
   document.querySelector('#guide-privacy').onclick=privacy;
   document.querySelector('#show-guide-card').onclick=()=>{guideHiddenForVisit=false;let ok=false;try{ok=setGuideHidden(localStorage,false);}catch{}dialog.close();navigate('home');toast(ok?'Getting-started guide restored.':'Guide shown for this visit.');};
@@ -402,6 +402,31 @@ function problemReport() {
   document.querySelector('#copy-problem').onclick=async()=>{if(!report)return;try{await navigator.clipboard.writeText(report);status.textContent='Report copied. It has not been sent.';}catch{const text=document.querySelector('#problem-text');text.focus();text.select();status.textContent='Select and copy the preview text. Nothing has been sent.';}};
   document.querySelector('#download-problem').onclick=()=>{if(report)download('physiosidekick-problem-report.txt',report,'text/plain');};
 }
+let learningPreferenceOwner, learningPreferenceClient;
+function currentLearningPreferenceClient(){
+  const account=sync?.account;
+  if(!account?.learningPreferences || sync.mode==='trial')return null;
+  if(learningPreferenceOwner!==account){learningPreferenceOwner=account;learningPreferenceClient=createLearningPreferenceClient(account.id);}
+  return learningPreferenceClient;
+}
+// Explicit reload after a lost/conflicting write; never replay it or replace
+// an unknown account value with the browser preference.
+function wireAccountLearning(root,render){
+  const client=currentLearningPreferenceClient();if(!client)return null;
+  const status=root.querySelector('[data-account-learning-status]');
+  const refresh=root.querySelector('[data-account-learning-refresh]');
+  const active=()=>root.isConnected&&client===currentLearningPreferenceClient();
+  const perform=async(operation,success)=>{
+    render(null);status.textContent='Checking account choices…';refresh.disabled=true;
+    try{const value=await operation();if(active()){render(value);status.textContent=success;}}
+    catch(error){if(active()){render(null);status.textContent=error.message;}}
+    finally{if(active())refresh.disabled=false;}
+  };
+  refresh.onclick=()=>perform(()=>client.load(true),'Account choices loaded.');
+  void perform(()=>client.load(),'Account choices loaded.');
+  return fields=>perform(()=>client.save(fields),'Saved to your account.');
+}
+const accountLearningTools=()=>'<p data-account-learning-status role="status"></p><button type="button" class="text-button" data-account-learning-refresh>Reload account choices</button>';
 function homePersonalLearning(accountId){
   if(!accountId)return '';
   const month=dashboardLearningMonth(workspace.reflections);
@@ -413,7 +438,8 @@ function homePersonalLearning(accountId){
   <label for="home-monthly-goal">Personal monthly goal (minutes)</label>
   <select id="home-monthly-goal"><option value="0">No goal</option>${monthlyGoalOptions.map(n=>`<option value="${n}">${n} minutes</option>`).join('')}</select>
   <p id="home-goal-progress" role="status" aria-atomic="true"></p>
-  <p class="subtle">Optional. Saved on this browser for this account. This isn’t an HCPC target or a record of compliance.</p>
+  <p class="subtle">Optional. ${sync?.account?.learningPreferences?'Saved to your account in this pilot. Existing browser choices are kept separately.':'Saved on this browser for this account.'} This isn’t an HCPC target or a record of compliance.</p>
+  ${sync?.account?.learningPreferences?`${accountLearningTools()}<button id="import-learning-goal" class="text-button" type="button" hidden>Use this browser’s goal</button>`:''}
   <button id="home-monthly-cpd" class="button secondary" type="button">Open this month in My CPD</button></article>
   <article class="card"><h2>Continue your learning</h2>
   ${collections.length?`<h3>Paper collections</h3><div class="button-row">${collections.map(([name,count])=>`<button type="button" class="button secondary" data-home-collection="${esc(name)}">${esc(name)} (${count})</button>`).join('')}</div>`:''}
@@ -433,12 +459,23 @@ function wireHomePersonalLearning(accountId) {
     main.querySelector('#home-goal-progress').textContent=state+(suffix?' '+suffix:'');
   };
   const saved=readMonthlyGoal(storage,accountId);
-  goal.value=String(saved);announce(saved);
-  goal.onchange=()=>{
-    if(sync?.account?.id!==accountId)return;
-    const choice=Number(goal.value);
-    announce(choice,saveMonthlyGoal(storage,accountId,choice)?'':'This browser could not save that choice.');
-  };
+  if(sync?.account?.learningPreferences){
+    const copy=main.querySelector('#import-learning-goal');
+    const save=wireAccountLearning(goal.closest('article'),value=>{
+      goal.disabled=!value;copy.hidden=!value||value.goalMinutes!==0||!saved;
+      if(value){goal.value=String(value.goalMinutes);announce(value.goalMinutes);}
+      else main.querySelector('#home-goal-progress').textContent='';
+    });
+    goal.onchange=()=>save?.({goalMinutes:Number(goal.value)});
+    copy.onclick=()=>save?.({goalMinutes:saved});
+  }else{
+    goal.value=String(saved);announce(saved);
+    goal.onchange=()=>{
+      if(sync?.account?.id!==accountId)return;
+      const choice=Number(goal.value);
+      announce(choice,saveMonthlyGoal(storage,accountId,choice)?'':'This browser could not save that choice.');
+    };
+  }
   main.querySelector('#home-monthly-cpd').onclick=()=>{
     portfolioFilters={from:month.from,to:month.to,kind:'',term:'',followUp:'',review:''};navigate('cpd');
   };
@@ -454,7 +491,7 @@ function home() {
   const recentAppraisal=sync?.account?workspace.appraisals.reduce((latest,entry)=>!latest||entry.updatedAt>latest.updatedAt?entry:latest,null):null;
   const linkedCPD=recentAppraisal&&workspace.reflections.some(r=>r.appraisalId===recentAppraisal.id);
   main.innerHTML = `${intro('YOUR KNOWLEDGE, CONNECTED', 'A little curiosity. A lot of possibility.', 'Your space to learn, explore the evidence and grow as a physio.', `<span class="date-pill">${icon('calendar')}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' }).format(new Date())}</span>`)}
-<div class="workspace-quick-actions"><button class="button secondary" id="home-review-version">Review this version</button><button class="button secondary" data-workspace-search>Search my saved workspace</button><button class="text-button" data-reading-setup>Reading & iPhone setup</button></div>
+<div class="workspace-quick-actions"><button class="button secondary" id="home-review-version">Review this version</button><button class="button secondary" data-workspace-search>Search my saved workspace</button><button class="text-button" data-reading-setup>Reading & app installation</button></div>
   ${guideCard()}<section class="card learning-followups"><h2>Your learning follow-ups</h2><p>${followUps.due} review dates due today or earlier · ${followUps.upcoming} future dates</p><button class="button secondary" id="home-due-followups">View due review dates</button><p class="subtle">Dates you entered for reviewing your learning. No notification is scheduled and a due date does not establish whether an action is complete.</p></section><section class="hero" aria-labelledby="hero-title"><div><span class="eyebrow">START WITH A QUESTION</span><h2 id="hero-title">Good practice starts<br>with better questions.</h2><p>Find real research. Follow the original paper. Build your own understanding.</p>${searchForm('home-search', '', true)}<div class="suggestions"><span>Explore a topic</span>${['Rotator cuff exercise', 'Knee osteoarthritis', 'Low back pain'].map(t => `<button data-search="${t}">${t}</button>`).join('')}</div></div><div class="hero-icon">${icon('book')}</div></section>
   ${homePersonalLearning(sync?.account?.id)}
   <div class="section-heading"><h2>Make it your sidekick</h2><span class="subtle">From study to practice</span></div>
@@ -1177,7 +1214,34 @@ function bookmarkButtons(root,kind,items,open){
     }
     shelf.append(list);
   };
-  draw(learningBookmarks(bookmarkStorage(),account,kind,ids));
+  const local=learningBookmarks(bookmarkStorage(),account,kind,ids);
+  if(currentLearningPreferenceClient()){
+    const container=shelf.closest('section'), copy=container.querySelector('[data-import-bookmarks]');
+    const key=kind==='unit'?'unitBookmarks':'packBookmarks';
+    let current=null;
+    const save=wireAccountLearning(container,value=>{
+      current=value;copy.hidden=!value||!local.some(id=>allowed(id)&&!value[key].includes(id));
+      if(!value){
+        shelf.textContent='Account bookmarks are not loaded.';
+        buttons.forEach(button=>button.disabled=true);
+        return;
+      }
+      draw(value[key]);
+      buttons.forEach(button=>button.disabled=!allowed(button.dataset.bookmark)&&!value[key].includes(button.dataset.bookmark));
+    });
+    copy.onclick=()=>{if(current)void save?.({[key]:[...new Set([...current[key],...local.filter(allowed)])]});};
+    buttons.forEach(button=>button.onclick=()=>{
+      const id=button.dataset.bookmark,list=current?.[key];
+      if(!list || (!allowed(id)&&!list.includes(id)))return;
+      // Keep the control operable by keyboard even if it becomes locked
+      // after removing a bookmarked premium resource.
+      const fallback=button.parentElement.querySelector('[data-open-pack],[data-open-unit]');
+      if(!allowed(id))fallback?.focus();
+      void save?.({[key]:list.includes(id)?list.filter(value=>value!==id):[id,...list]});
+    });
+    return;
+  }
+  draw(local);
   for(const button of buttons){
     button.disabled=!allowed(button.dataset.bookmark)&&button.getAttribute('aria-pressed')!=='true';
     button.onclick=()=>{
@@ -1194,7 +1258,7 @@ function bookmarkButtons(root,kind,items,open){
   }
 }
 const showLearningBookmarks=()=>sync?.mode!=='trial'&&!!sync?.account;
-const bookmarkShelf=()=>showLearningBookmarks()?'<section class="card" aria-label="Learning bookmarks"><h3>Bookmarked for later</h3><p class="subtle">Saved on this browser for this account. A bookmark does not track course completion or unlock a resource.</p><div data-bookmark-shelf></div><p data-bookmark-status role="status"></p></section>':'';
+const bookmarkShelf=()=>showLearningBookmarks()?`<section class="card" aria-label="Learning bookmarks"><h3>Bookmarked for later</h3><p class="subtle">${currentLearningPreferenceClient()?'Saved to your account in this pilot. Existing browser bookmarks are kept separately.':'Saved on this browser for this account.'} A bookmark does not track course completion or unlock a resource.</p><div data-bookmark-shelf></div>${currentLearningPreferenceClient()?`${accountLearningTools()}<button type="button" class="text-button" data-import-bookmarks hidden>Copy eligible bookmarks from this browser</button>`:'<p data-bookmark-status role="status"></p>'}</section>`:'';
 const bookmarkButton=item=>showLearningBookmarks()?`<button type="button" class="text-button" data-bookmark="${esc(item.id)}" aria-pressed="false" aria-label="Bookmark ${esc(item.title)}">Bookmark</button>`:'';
 function renderStudentUnits(area) {
   const counts=studentUnitCounts();
@@ -1227,12 +1291,15 @@ async function openStudentUnit(id) {
 }
 function renderStudySets(area) {
   const rows=revisionReturn(workspace.studySets);
+  const suggestions=scheduledRevision(workspace.studySets);
+  const due=suggestions.filter(row=>row.due.length);
+  const schedule=`<section class="card"><h2>Spaced revision</h2><p>Suggestions use your last saved self-rating: another look after 1 day, recalled after 3 days. No notifications, automatic CPD time or grade.</p>${due.length?due.map(({set,due:ids})=>`<p><button type="button" class="button secondary" data-scheduled-study="${esc(set.id)}">Review ${ids.length} due in ${esc(set.title||'Untitled study set')}</button></p>`).join(''):suggestions.length?`<p>Nothing due now. Next suggestion: ${esc(new Date(suggestions[0].next).toLocaleDateString('en-GB'))}.</p>`:'<p>Rate a saved card to start getting suggestions.</p>'}</section>`;
   const day=value=>new Date(value).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  area.innerHTML = `<div class="card"><div class="split-heading"><h2>Your revision sets</h2><button class="button" data-new-study>New study set</button></div><p>Sets with cards you marked for another look appear first. Ratings come from your own recall practice, not a test of competence.</p>${rows.length ? rows.map(({set,again,unrated,last,attempts})=>`<article class="teaching-summary"><h3>${esc(set.title || 'Untitled study set')}</h3><p class="subtle">${set.cards.length} ${set.cards.length===1?'card':'cards'} · ${again} marked for another look · ${unrated} not rated</p><p class="subtle">${last?'Last rated '+esc(day(last)):'No current recall rating date'} · ${attempts} ratings on saved cards</p><div class="button-row"><button class="button secondary" data-open-study="${esc(set.id)}">Open study set</button>${again?`<button type="button" class="text-button" data-review-study="${esc(set.id)}" aria-label="Practise again: ${esc(set.title || 'Untitled study set')}">Practise again (${again})</button>`:''}</div></article>`).join('') : '<p class="subtle">Create a set, choose a saved paper and write a question and answer. You can also bring in your own appraisal notes.</p>'}</div>`;
-  for(const button of area.querySelectorAll('[data-review-study]'))button.onclick=()=>{
+  area.innerHTML = `${schedule}<div class="card"><div class="split-heading"><h2>Your revision sets</h2><button class="button" data-new-study>New study set</button></div><p>Sets with cards you marked for another look appear first. Ratings come from your own recall practice, not a test of competence.</p>${rows.length ? rows.map(({set,again,unrated,last,attempts})=>`<article class="teaching-summary"><h3>${esc(set.title || 'Untitled study set')}</h3><p class="subtle">${set.cards.length} ${set.cards.length===1?'card':'cards'} · ${again} marked for another look · ${unrated} not rated</p><p class="subtle">${last?'Last rated '+esc(day(last)):'No current recall rating date'} · ${attempts} ratings on saved cards</p><div class="button-row"><button class="button secondary" data-open-study="${esc(set.id)}">Open study set</button>${again?`<button type="button" class="text-button" data-review-study="${esc(set.id)}" aria-label="Practise again: ${esc(set.title || 'Untitled study set')}">Practise again (${again})</button>`:''}</div></article>`).join('') : '<p class="subtle">Create a set, choose a saved paper and write a question and answer. You can also bring in your own appraisal notes.</p>'}</div>`;
+  for(const button of area.querySelectorAll('[data-review-study],[data-scheduled-study]'))button.onclick=()=>{
     if(studyDraft?.dirty){toast('Save or cancel your current revision card before practising.');return;}
-    const set=workspace.studySets.find(item=>item.id===button.dataset.reviewStudy);
-    const ids=set?.cards.filter(card=>card.rating==='again').map(card=>card.id);
+    const set=workspace.studySets.find(item=>item.id===(button.dataset.reviewStudy||button.dataset.scheduledStudy));
+    const ids=button.dataset.scheduledStudy?scheduledRevision(set?[set]:[])[0]?.due:set?.cards.filter(card=>card.rating==='again').map(card=>card.id);
     if(!ids?.length)return;
     activeStudy=set.id;studyPractice={setId:set.id,ids,at:0,revealed:false};navigate('study');
   };
@@ -1645,7 +1712,7 @@ function renderReflectionForm(focusOutcome=false) {
   focusReflectionInput(focusOutcome);
 }
 function fcp() {
-  main.innerHTML = `${intro('FIRST CONTACT PRACTICE', 'Teach with a purpose.', 'A dedicated space for FCP learning, reflection and team teaching.')}<section class="fcp-banner"><span class="eyebrow">SPECIALIST AREA · PROTOTYPE PREVIEW</span><h2 style="margin-top:12px">Your next teaching session starts here.</h2><p>Build a discussion plan, add a verified source and make the learning practical. Explore the current draft learning packs and build your own sessions. Expanded learning features are part of PhysioSidekick+.</p></section><section class="card" style="margin-bottom:20px"><span class="eyebrow">V1-F · SUPPLIED LEARNING CONTENT</span><h2>FCP learning packs</h2><p>${learningPackCounts().drafts} source-linked drafts prepared toward the six-pack V1 content floor. ${learningPackCounts().reviewed} packs have a recorded completed review. Review status is shown on each pack.</p> ${bookmarkShelf()}${learningPacks.map(pack=>`<article class="teaching-summary"><h3>${esc(pack.title)}</h3><p>${esc(pack.summary)}</p><p class="subtle">${esc(pack.status)} · Version ${pack.version} · ${pack.minutes} planned minutes</p><button class="button secondary" data-open-pack="${pack.id}" aria-label="Open learning pack: ${esc(pack.title)}">${pack.id===learningPacks[0].id||isPlus()?'Open learning pack':'Unlock with +'}</button>${bookmarkButton(pack)}</article>`).join('')}</section><section class="card" style="margin-bottom:20px"><div class="split-heading"><h2>Your teaching sessions</h2><button class="button" data-new-teaching>New session</button></div><p>Plans and paper references save to your current workspace. Return here to continue or adapt a session.</p>${workspace.teachingPlans.length ? workspace.teachingPlans.map(t => `<article class="teaching-summary"><h3>${esc(t.title || 'Untitled teaching session')}</h3><p class="subtle">${esc(t.audience || 'Audience not recorded')} · ${t.minutes} minutes · ${t.sources.length} attached papers · Draft</p><div class="button-row"><button class="text-button" data-open-teaching="${esc(t.id)}">Open session</button><button class="text-button" data-copy-teaching="${esc(t.id)}">Duplicate session</button></div></article>`).join('') : '<p class="subtle">Start a blank session or use one of the frameworks below.</p>'}</section><div class="resource-grid">${teachingTopics.map((t, i) => `<article class="card resource-card"><span class="badge">Teaching framework · 15 minutes</span><h3>${t.title}</h3><p>${t.summary}</p><button class="text-button" data-teaching="${i}">Create teaching outline</button></article>`).join('')}<article class="card resource-card"><span class="badge">Source shelf</span><h3>Start from the current guidance</h3><p>Use the original recommendation, check its scope and add your local pathway before delivering a session.</p><a class="text-button" href="#practice">Open practice resources</a></article></div><div class="notice">These are editable planning frameworks, not reviewed clinical teaching packs, prescribing advice, accredited training or competency sign-off. Clinical teaching content needs professional review before use.</div>`;
+  main.innerHTML = `${intro('FIRST CONTACT PRACTICE', 'Teach with a purpose.', 'A dedicated space for FCP learning, reflection and team teaching.')}<section class="fcp-banner"><span class="eyebrow">SPECIALIST AREA · PROTOTYPE PREVIEW</span><h2 style="margin-top:12px">Your next teaching session starts here.</h2><p>Build a discussion plan, add a verified source and make the learning practical. Explore the current draft learning packs and build your own sessions. Expanded learning features are part of PhysioSidekick+.</p></section><section class="card" style="margin-bottom:20px"><span class="eyebrow">TEACHING MATERIALS · DRAFT</span><h2>FCP learning packs</h2><p>${learningPackCounts().drafts} source-linked drafts you can adapt for a teaching session. ${learningPackCounts().reviewed} packs have a recorded completed review. Review status is shown on each pack.</p> ${bookmarkShelf()}${learningPacks.map(pack=>`<article class="teaching-summary"><h3>${esc(pack.title)}</h3><p>${esc(pack.summary)}</p><p class="subtle">${esc(pack.status)} · Version ${pack.version} · ${pack.minutes} planned minutes</p><button class="button secondary" data-open-pack="${pack.id}" aria-label="Open learning pack: ${esc(pack.title)}">${pack.id===learningPacks[0].id||isPlus()?'Open learning pack':'Unlock with +'}</button>${bookmarkButton(pack)}</article>`).join('')}</section><section class="card" style="margin-bottom:20px"><div class="split-heading"><h2>Your teaching sessions</h2><button class="button" data-new-teaching>New session</button></div><p>Plans and paper references save to your current workspace. Return here to continue or adapt a session.</p>${workspace.teachingPlans.length ? workspace.teachingPlans.map(t => `<article class="teaching-summary"><h3>${esc(t.title || 'Untitled teaching session')}</h3><p class="subtle">${esc(t.audience || 'Audience not recorded')} · ${t.minutes} minutes · ${t.sources.length} attached papers · Draft</p><div class="button-row"><button class="text-button" data-open-teaching="${esc(t.id)}">Open session</button><button class="text-button" data-copy-teaching="${esc(t.id)}">Duplicate session</button></div></article>`).join('') : '<p class="subtle">Start a blank session or use one of the frameworks below.</p>'}</section><div class="resource-grid">${teachingTopics.map((t, i) => `<article class="card resource-card"><span class="badge">Teaching framework · 15 minutes</span><h3>${t.title}</h3><p>${t.summary}</p><button class="text-button" data-teaching="${i}">Create teaching outline</button></article>`).join('')}<article class="card resource-card"><span class="badge">Source shelf</span><h3>Start from the current guidance</h3><p>Use the original recommendation, check its scope and add your local pathway before delivering a session.</p><a class="text-button" href="#practice">Open practice resources</a></article></div><div class="notice">These are editable planning frameworks, not reviewed clinical teaching packs, prescribing advice, accredited training or competency sign-off. Clinical teaching content needs professional review before use.</div>`;
   bookmarkButtons(main,'pack',learningPacks,openLearningPack);
 }
 async function openLearningPack(id) {
@@ -2367,6 +2434,7 @@ function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
   researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
   abstractErrors.clear();paperReturn={route:'research',id:'',scrollY:0};
  }
+ if(learningPreferenceOwner!==sync?.account){learningPreferenceOwner=null;learningPreferenceClient=null;}
  researchOwner=incoming; if (sync && !sync.account) { resetOpenRecords(); dialog.close(); } workspace = data; paperMap = new Map([...searchState.papers, ...workspace.saved].map(p => [p.id,p])); if(openAlexState?.owner===incoming&&openAlexState.papers)indexOpenAlexCards(openAlexState);render(); }
 sync = new WorkspaceSync({
   legacy: legacyWorkspace,

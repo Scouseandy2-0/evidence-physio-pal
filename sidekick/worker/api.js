@@ -1,3 +1,4 @@
+import {learningPreferencesAPI,learningPreferencesEnabled} from './learning-preferences.js';
 import {libraryPreferencesAPI} from './library-preferences.js';
 import {membershipFor} from './membership.js';
 import {freeWorkspaceViolation,plusAccess} from '../web/plans.js';
@@ -7,6 +8,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), { status
 export async function workspaceAPI(request, env) {
   const url = new URL(request.url);
   if (url.pathname === '/api/library-preference') return libraryPreferencesAPI(request,env);
+  if (url.pathname === '/api/learning-preferences') return learningPreferencesAPI(request,env);
   if (url.pathname !== '/api/workspace') return json({ error: 'Not found' }, 404);
   const owner = request.headers.get('oai-authenticated-user-id');
   if (!owner || !request.headers.get('oai-authenticated-user-email')) return json({ error: 'Sign in to use your account workspace.' }, 401);
@@ -17,7 +19,7 @@ export async function workspaceAPI(request, env) {
       const row = await env.DB.prepare('SELECT data, revision, updated_at FROM workspaces WHERE owner_id = ?').bind(owner).first();
       let name = request.headers.get('oai-authenticated-user-full-name') || 'Your workspace';
       if (request.headers.get('oai-authenticated-user-full-name-encoding') === 'percent-encoded-utf-8') { try { name = decodeURIComponent(name); } catch { name = 'Your workspace'; } }
-      return json({ membership: await membershipFor(request,env), account: { id: owner, name }, workspace: row ? JSON.parse(row.data) : emptyWorkspace(), revision: row?.revision || 0, updatedAt: row?.updated_at || null });
+      return json({ membership: await membershipFor(request,env), account: { id: owner, name, ...(learningPreferencesEnabled(env)?{learningPreferences:true}:{}) }, workspace: row ? JSON.parse(row.data) : emptyWorkspace(), revision: row?.revision || 0, updatedAt: row?.updated_at || null });
     }
     if (request.headers.get('origin') !== url.origin || request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Request origin does not match.' }, 403);
     if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Expected JSON.' }, 415);
