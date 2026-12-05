@@ -167,6 +167,9 @@ async function openAlexSearch(request,env,input) {
   if (input.cursor!=='*' || Object.keys(input.filters).length) return json({error:'OpenAlex uses a separate first page without PubMed-specific filters.'},400);
   let query;try {query=openAlexQuery(input.term);}catch(error){return json({error:error.message},400);}
   const secret=env.OPENALEX_API_KEY;
+  // The keyed QA fixture must prove the binding reached the actual Worker.
+  if (env.OPENALEX_REQUIRE_KEY==='true' && secret===undefined)
+    return openAlexFailure('OPENALEX_KEY_BINDING_MISSING');
   // A missing secret preserves bounded keyless mode. A malformed configured
   // secret fails closed and must not silently change which quota is used.
   if (secret!==undefined && (typeof secret!=='string' || secret.trim()!==secret || !/^[A-Za-z0-9._~+/-]{16,256}={0,2}$/.test(secret)))
@@ -197,7 +200,12 @@ async function openAlexSearch(request,env,input) {
       void response.body?.cancel().catch(()=>{});
       if(response.status>=300&&response.status<400) return openAlexFailure('OPENALEX_UPSTREAM_REDIRECT');
       if(response.status===429) return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429);
-      if(response.status===401||response.status===403) return openAlexFailure('OPENALEX_UPSTREAM_AUTH');
+      if(response.status===401||response.status===403){
+        if(response.headers.get('cf-mitigated')==='challenge') return openAlexFailure('OPENALEX_EDGE_CHALLENGE');
+        const media=(response.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
+        const format=/^application\/(?:[a-z0-9.+-]+\+)?json$/.test(media)?'JSON':'NON_JSON';
+        return openAlexFailure(`OPENALEX_UPSTREAM_AUTH_${response.status}_${format}`);
+      }
       if(response.status>=500) return openAlexFailure('OPENALEX_UPSTREAM_HTTP_5XX');
       return openAlexFailure('OPENALEX_UPSTREAM_HTTP_OTHER');
     }

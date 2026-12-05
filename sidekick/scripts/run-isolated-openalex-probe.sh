@@ -71,7 +71,7 @@ assert.equal(off.workers_dev,false);
 assert.equal(off.preview_urls,false);
 assert.equal(off.observability.enabled,false);
 for(const k of ['OPENALEX_PILOT','DOI_WORKSPACE','PLUS_BILLING_ENABLED','PLUS_MERCHANT_READY']) assert.equal(off.vars[k],'false');
-assert.deepEqual(on,{...off,workers_dev:true,vars:{...off.vars,OPENALEX_PILOT:'true'}});
+assert.deepEqual(on,{...off,workers_dev:true,vars:{...off.vars,OPENALEX_PILOT:'true',OPENALEX_REQUIRE_KEY:'true'}});
 process.stdout.write('https://'+f.name+'.theconfidentphysio.workers.dev');
 NODE
 )"
@@ -79,7 +79,7 @@ if [ "$origin" != "$(cat "$prior/verified-origin")" ] || [ "$(http_status)" != 4
   echo 'STOP: Expected exact disposable QA route already offline.'
   exit 1
 fi
-if [ -e "$prior/openalex-manual-redirect-probe-once" ]; then
+if [ -e "$prior/openalex-upstream-auth-diagnostic-once" ]; then
   echo 'STOP: The fixed hosted probe was already attempted.'
   exit 1
 fi
@@ -98,7 +98,7 @@ printf '%s' "$oa_key" | node -e '
 ' "$run"
 unset oa_key
 printf '' | pbcopy
-if ! mkdir "$prior/openalex-manual-redirect-probe-once"; then
+if ! mkdir "$prior/openalex-upstream-auth-diagnostic-once"; then
   echo 'STOP: The fixed hosted probe was already attempted.'
   exit 1
 fi

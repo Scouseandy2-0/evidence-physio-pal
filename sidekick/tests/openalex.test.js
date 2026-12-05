@@ -124,7 +124,9 @@ test('OpenAlex failure diagnostics are fixed and do not expose request keys, pro
  for(const [mock,status,code] of [
    [()=>new Response(secret,{status:503}),503,'OPENALEX_UPSTREAM_HTTP_5XX'],
    [()=>new Response(secret,{status:302,headers:{location:'https://untrusted.example/'+secret}}),503,'OPENALEX_UPSTREAM_REDIRECT'],
-   [()=>new Response(secret,{status:403}),503,'OPENALEX_UPSTREAM_AUTH'],
+   [()=>new Response(secret,{status:403}),503,'OPENALEX_UPSTREAM_AUTH_403_NON_JSON'],
+   [()=>Response.json({error:secret},{status:401}),503,'OPENALEX_UPSTREAM_AUTH_401_JSON'],
+   [()=>new Response(secret,{status:403,headers:{'cf-mitigated':'challenge','content-type':'text/html'}}),503,'OPENALEX_EDGE_CHALLENGE'],
    [()=>new Response(secret,{status:429}),429,'OPENALEX_UPSTREAM_LIMIT'],
    [()=>new Response(secret,{status:400}),503,'OPENALEX_UPSTREAM_HTTP_OTHER'],
    [()=>{throw Error(secret);},503,'OPENALEX_TRANSPORT'],
@@ -139,11 +141,13 @@ test('OpenAlex failure diagnostics are fixed and do not expose request keys, pro
    assert.ok(!body.includes(secret));
    assert.equal(JSON.parse(body).code,code);
  }
- assert.equal(calls,8); // no keyless fallback, parallel fallback, or retry
+ assert.equal(calls,10); // no keyless fallback, parallel fallback, or retry
  assert.deepEqual(logged,[]);
  const {DB}=fixture(t);
  const malformed=await researchAPI(post({}),{...env,DB,OPENALEX_API_KEY:secret+'\n'});
  assert.equal(malformed.status,503);
  assert.equal((await malformed.json()).code,'OPENALEX_CONFIG');
- assert.equal(calls,8);
+ const missing=await researchAPI(post({}),{DB,OPENALEX_PILOT:'true',OPENALEX_REQUIRE_KEY:'true'});
+ assert.equal((await missing.json()).code,'OPENALEX_KEY_BINDING_MISSING');
+ assert.equal(calls,10);
 });

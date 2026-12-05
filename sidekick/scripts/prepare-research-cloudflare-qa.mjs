@@ -44,7 +44,7 @@ function bind(dir,account,id,name,{dryRun=false,providerProbe=false}={}){
     PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',DOI_WORKSPACE:'false',OPENALEX_PILOT:'false'}};
  for(const [file,value] of Object.entries(dryRun?{'dry-run.json':config}:providerProbe?{
   'provider-offline.json':config,
-  'provider-probe.json':{...config,workers_dev:true,vars:{...config.vars,OPENALEX_PILOT:'true'}}
+  'provider-probe.json':{...config,workers_dev:true,vars:{...config.vars,OPENALEX_PILOT:'true',OPENALEX_REQUIRE_KEY:'true'}}
  }:{
   'dark.json':config,'paused.json':{...config,workers_dev:true},
   'active.json':{...config,workers_dev:true,vars:{...config.vars,DOI_WORKSPACE:'true',OPENALEX_PILOT:'true'}}})){
