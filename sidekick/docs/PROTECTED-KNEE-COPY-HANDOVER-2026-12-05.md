@@ -1,6 +1,6 @@
 # Protected knee osteoarthritis wording update
 
-Status: **locally verified; not staged or deployed.** Source change `5f496b7`
+Status: **deployed to the protected preview as `e7de026e` at 100%.** The preparation receipt and gates below are historical; see the deployment addendum. Source change `5f496b7`
 updates one FCP discussion check and bumps that pack's draft version. The
 revised wording received favourable sample feedback, not a whole-pack
 clinical sign-off. The other supplied items, clinical review flags and
@@ -45,3 +45,17 @@ traffic changed. Public registration and live billing remain off.
 Independent clinical review of the remaining content and a separate security
 review remain open. [UK terms and cancellation draft](UK-PAID-LAUNCH-POLICY-DRAFT-2026-12-05.md)
 remains unpublished. No wider access or sales were enabled.
+
+## Deployment addendum
+
+The owner's signed-in Chrome download matched the pinned before-asset
+SHA-256 exactly. Cloudflare's active editor source matched the pinned
+`4abd765a` incumbent SHA-256. The verified candidate was saved as
+`e7de026e` without traffic; the editor was reloaded and the saved bytes
+matched the pinned candidate SHA-256. The deployment table showed the
+candidate Ready and `4abd765a` alone at 100% before promotion.
+After promotion, Cloudflare showed `e7de026e` Ready at 100%, with
+`4abd765a` still Ready as rollback. The 23 post-deploy signed-out
+checks passed. The signed-in after-asset checksum is still pending.
+No settings, bindings, scheduled jobs, credentials, real records,
+public signup or live billing were changed.
