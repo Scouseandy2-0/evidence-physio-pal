@@ -56,9 +56,9 @@ export function verifiedUrl(session,customer,configuration){
    /^\/p\/session\/[A-Za-z0-9_-]+$/.test(u.pathname)),'UNVERIFIED_PORTAL_URL');
  return u.href;
 }
-export async function portalCheck({call=cli,note=()=>{},interact,run=randomBytes(12).toString('hex'),preflight=false}={}){
+export async function portalCheck({call=cli,note=()=>{},interact,isolated=false,run=randomBytes(12).toString('hex'),preflight=false}={}){
  check(/^[a-f0-9]{24}$/.test(run),'INVALID_RUN');
- let phase='sandbox account',customer,subscription,passed=false,reason=null;
+ let phase='sandbox account',customer,subscription,temporaryPortal,passed=false,reason=null;
  const pending=new Set();
  const get=(path,params)=>call('get',path,params);
  const post=(path,params,key)=>call('post',path,params,'psk-portal-cancel-'+run+'-'+key);
@@ -71,12 +71,40 @@ export async function portalCheck({call=cli,note=()=>{},interact,run=randomBytes
   const prices=await get('/v1/prices',{active:true,limit:100});
   check(Array.isArray(prices.data)&&prices.has_more===false,'PRICE_LIST_INCOMPLETE');
   const price=exactPrice(prices.data,799,'month');
-  const config=pickConfiguration(await get('/v1/billing_portal/configurations',{active:true,limit:100}));
-  note('PASS: correct sandbox, £7.99 monthly price and existing period-end cancellation configuration.');
+  const configs=await get('/v1/billing_portal/configurations',{active:true,limit:100});
+  let config;
+  if(isolated){
+   check(configs.has_more===false&&Array.isArray(configs.data)&&configs.data.length===1,'SANDBOX_PORTAL_BASELINE_CHANGED');
+   const base=configs.data[0], cancellation=base.features?.subscription_cancel;
+   check(safeMode(base)&&prefix(base.id,'bpc_')&&base.active===true&&base.is_default===true&&
+    cancellation?.enabled===false&&cancellation.mode==='at_period_end'&&cancellation.proration_behavior==='none','SANDBOX_PORTAL_BASELINE_CHANGED');
+   note('PASS: correct sandbox and price; the existing default portal remains untouched.');
+  }else{
+   config=pickConfiguration(configs);
+   note('PASS: correct sandbox, £7.99 monthly price and existing period-end cancellation configuration.');
+  }
   if(preflight)return {passed:true,phase,reason:null,cleanup:[]};
   check(typeof interact==='function','BROWSER_STEP_REQUIRED');
-  phase='disposable sandbox subscriber';
   const metadata={'metadata[sidekick_portal_cancel_qa]':run};
+  if(isolated){
+   phase='create isolated sandbox portal configuration';
+   pending.add('portal configuration');
+   const created=await post('/v1/billing_portal/configurations',{
+    name:'Sidekick cancellation QA '+run,...metadata,
+    'features[subscription_cancel][enabled]':true,
+    'features[subscription_cancel][mode]':'at_period_end',
+    'features[subscription_cancel][proration_behavior]':'none',
+    'features[subscription_cancel][cancellation_reason][enabled]':false,
+    'login_page[enabled]':false,
+   },'configuration');
+   check(safeMode(created)&&created.is_default===false&&prefix(created.id,'bpc_')&&tag(created),'QA_PORTAL_NOT_SCOPED');
+   temporaryPortal=created.id;
+   pending.delete('portal configuration');
+   check(pickConfiguration({data:[created],has_more:false})===temporaryPortal,'QA_PORTAL_NOT_READY');
+   config=temporaryPortal;
+   note('PASS: isolated test portal has period-end cancellation enabled.');
+  }
+  phase='disposable sandbox subscriber';
   pending.add('customer');
   const c=await post('/v1/customers',{name:'Fictional Sidekick Portal QA',...metadata},'customer');
   check(ownsCustomer(c),'CUSTOMER_NOT_SCOPED');customer=c;pending.delete('customer');
@@ -121,18 +149,29 @@ export async function portalCheck({call=cli,note=()=>{},interact,run=randomBytes
     check(removed.deleted===true&&removed.id===read.id,'CLEANUP_CUSTOMER');
    }catch{pending.add('customer');}
   }
+  if(temporaryPortal){
+   try{
+    const path='/v1/billing_portal/configurations/'+temporaryPortal;
+    const owned=x=>safeMode(x)&&x.id===temporaryPortal&&x.is_default===false&&tag(x);
+    const read=await get(path);
+    check(owned(read),'CLEANUP_PORTAL_NOT_SCOPED');
+    const archived=read.active===false?read:await post(path,{active:false},'archive-configuration');
+    check(owned(archived)&&archived.active===false,'CLEANUP_PORTAL_UNCONFIRMED');
+    note('PASS: isolated sandbox portal configuration deactivated.');
+   }catch{pending.add('portal configuration');}
+  }
  }
  return {passed:passed&&pending.size===0,phase,reason:reason??(pending.size?'CLEANUP_NOT_CONFIRMED':null),
   cleanup:[...pending],run:pending.size?run:null};
 }
 async function main(){
  const mode=process.argv[2]??'--preflight';
- check(process.argv.length<=3&&['--preflight','--run'].includes(mode),'USE_PREFLIGHT_OR_RUN');
+ check((process.argv.length<=3||process.argv.length===4&&process.argv[3]==='--isolated')&&['--preflight','--run'].includes(mode),'USE_PREFLIGHT_OR_RUN');
  if(mode==='--run')check(process.platform==='darwin'&&process.stdin.isTTY,'RUN_IN_MAC_TERMINAL');
  const interruption=new AbortController(),stop=()=>interruption.abort();
  process.once('SIGINT',stop);process.once('SIGTERM',stop);
  try{
-  const r=await portalCheck({preflight:mode==='--preflight',note:console.log,interact:async(url)=>{
+  const r=await portalCheck({preflight:mode==='--preflight',isolated:process.argv[3]==='--isolated',note:console.log,interact:async(url)=>{
    check(!interruption.signal.aborted,'BROWSER_STEP_ABORTED');
    check(spawnSync('/usr/bin/open',[url],{stdio:'ignore',timeout:15000}).status===0,'COULD_NOT_OPEN_PORTAL');
    const rl=createInterface({input:process.stdin,output:process.stdout});

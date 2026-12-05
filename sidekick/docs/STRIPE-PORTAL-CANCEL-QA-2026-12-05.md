@@ -2,6 +2,15 @@
 
 ## Portal cancellation
 
+The Mac read-only check confirmed one active sandbox default: cancellation
+disabled, period end, no proration. V2 uses `--run --isolated` to explicitly
+require that same baseline and create a new tagged non-default configuration
+with only period-end cancellation enabled. It archives only that exact tagged
+configuration after the run; an inactive sandbox record can remain. Do not
+change the default portal or live settings to pass this test. The real portal
+click is still pending. Ten portal tests and seven prior provider harness tests
+passed locally.
+
 The previous hosted QA proved that the app opens a sandbox portal and that the
 return link works. Separately, a real Stripe sandbox API run proved cancellation at
 term end and both refunds. Neither exercised the customer clicking Cancel.
@@ -25,10 +34,7 @@ only its tagged fixture; test payment history can remain. If cleanup is flagged,
 do not retry blindly. Share only PASS/STOP and any cleanup line, not the portal
 URL or raw data.
 
-Seven new mocked checks plus seven prior refund harness checks passed. Real
-portal button and readback remain pending the authorised Mac run. A pass
-covers only this existing sandbox configuration, not live settings or a newly
-deployed app.
+A pass covers only the selected sandbox test configuration, not live settings or a newly deployed app.
 
 ## Durable customer notice: still a launch blocker
 

@@ -67,3 +67,37 @@ test('CLI pinned to sandbox profile and version; cleanup uncertainty is not a pa
  const result=await portalCheck(f);
  assert.equal(result.passed,false);assert.deepEqual(result.cleanup,['customer']);assert.equal(result.run,run);
 });
+test('isolated mode leaves disabled default untouched and deactivates only its own configuration',async()=>{
+ const f=fixture();f.config.features.subscription_cancel.enabled=false;
+ const temp={...f.config,id:'bpc_new',is_default:false,metadata:{sidekick_portal_cancel_qa:run},
+  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'}}};
+ const path='/v1/billing_portal/configurations';
+ f.responses['post '+path]=temp;
+ f.responses['get '+path+'/bpc_new']=temp;
+ f.responses['post '+path+'/bpc_new']={...temp,active:false};
+ f.responses['post /v1/billing_portal/sessions'].configuration=temp.id;
+ assert.equal((await portalCheck({...f,isolated:true,preflight:true})).passed,true);
+ assert.ok(f.calls.every(x=>x.method==='get'));
+ assert.equal((await portalCheck({...f,isolated:true})).passed,true);
+ assert.deepEqual(f.calls.filter(x=>x.path.startsWith(path)&&x.method==='post').map(x=>x.path),[path,path+'/bpc_new']);
+ assert.equal(f.calls.find(x=>x.method==='post'&&x.path===path+'/bpc_new').params.active,false);
+ assert.equal(f.calls.find(x=>x.path==='/v1/billing_portal/sessions').params.configuration,temp.id);
+});
+test('isolated mode refuses to proceed if observed default changed',async()=>{
+ const f=fixture();
+ assert.equal((await portalCheck({...f,isolated:true})).reason,'SANDBOX_PORTAL_BASELINE_CHANGED');
+ assert.ok(f.calls.every(x=>x.method==='get'));
+});
+test('a foreign portal configuration is never archived',async()=>{
+ const f=fixture();f.config.features.subscription_cancel.enabled=false;
+ const temp={...f.config,id:'bpc_new',is_default:false,metadata:{sidekick_portal_cancel_qa:run},
+  features:{subscription_cancel:{enabled:true,mode:'at_period_end',proration_behavior:'none'}}};
+ const path='/v1/billing_portal/configurations';
+ f.responses['post '+path]=temp;
+ f.responses['get '+path+'/bpc_new']={...temp,metadata:{}};
+ f.responses['post /v1/billing_portal/sessions'].configuration=temp.id;
+ const result=await portalCheck({...f,isolated:true});
+ assert.equal(result.passed,false);
+ assert.deepEqual(result.cleanup,['portal configuration']);
+ assert.ok(!f.calls.some(x=>x.method==='post'&&x.path===path+'/bpc_new'));
+});
