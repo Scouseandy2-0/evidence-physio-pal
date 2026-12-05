@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioSidekick • Shoulder study, revision 3</title>
+<link rel="stylesheet" href="./studio.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<body>
+<main class="wrap">
+ <header>
+  <p class="brand"><span aria-hidden="true">PS</span> PhysioSidekick <small>ANATOMY LAB</small></p>
+  <p class="eyebrow">ALVAR V17 / RIGHT SHOULDER / REVISION 03</p>
+  <h1>Rotator cuff in context</h1>
+  <p class="intro">Four separately labelled rotator cuff muscles beside bone tissue from the same Alvar model. Explore relationships without implying attachment points or mixing different skeletons.</p>
+  <p class="notice"><strong>Private research prototype · not independently reviewed.</strong> Bone is an unnamed, cropped tissue layer. Do not use it to identify a bone, teach insertions or make clinical decisions.</p>
+ </header>
+ <div class="loading">
+  <button type="button" class="primary" id="load">Load original detail</button>
+  <button type="button" id="load-light">Load lighter bone trial</button>
+  <p id="status" role="status">No geometry loaded.</p>
+ </div>
+ <div class="workspace" id="workspace" hidden>
+  <section class="viewer card" aria-labelledby="view-title">
+   <div class="pane-head"><div><span class="eyebrow">SHARED SOURCE GRID</span><h2 id="view-title">3D study</h2></div><span id="active-view" class="tag">Anterior oblique</span></div>
+   <div class="scene" id="scene" role="img" aria-label="Optional 3D depiction of four unreviewed muscles and one unnamed bone tissue layer. The controls and source list provide a text alternative."><span id="scene-note"></span><div class="scene-ident" id="scene-ident">Right supraspinatus</div><span class="scale" id="scale" hidden>20 mm</span></div>
+   <p class="help" id="interaction">Drag or pinch in the scene, or use the view buttons. Select a visible muscle anywhere on its surface. The 20 mm bar is display scale, not a clinical measurement tool.</p>
+   <fieldset id="camera"><legend>Source orientation</legend>
+    <div class="tools">
+     <button type="button" data-view="front">Anterior</button><button type="button" data-view="back">Posterior</button>
+     <button type="button" data-view="right">Right lateral</button><button type="button" data-view="top">Superior</button>
+    </div>
+    <div class="tools">
+     <button type="button" id="rotate-left" aria-label="Rotate left">Rotate left</button><button type="button" id="rotate-right" aria-label="Rotate right">Rotate right</button>
+     <button type="button" id="zoom-in">Zoom in</button><button type="button" id="zoom-out">Zoom out</button><button type="button" id="reset">Reset view</button><button type="button" id="whole-crop">Whole crop</button>
+    </div>
+   </fieldset>
+   <details class="bench"><summary>Render benchmark</summary><p class="help">Compare the two bone modes using the same browser and view. This is a short local browser frame-interval measurement, not a device rating.</p><button id="measure" type="button">Measure 12 frames</button><p id="bench-state" role="status"></p></details>
+  </section>
+  <section class="card layers" aria-labelledby="layers-title">
+   <div class="pane-head"><div><span class="eyebrow">LABEL PICKER</span><h2 id="layers-title">Structure layers</h2></div></div>
+   <ul id="layers"></ul>
+   <p id="selected" role="status"></p>
+   <div class="tools">
+    <button type="button" id="isolate" aria-pressed="false">Isolate selected muscle</button>
+    <button type="button" id="all">Show all muscles</button>
+    <button type="button" id="frame-selected">Frame selected</button>
+   </div>
+   <fieldset id="bone-panel"><legend>Native bone context</legend>
+    <div class="tools"><button type="button" id="bone-only">Bone only</button><button type="button" id="hide-bone">Muscles only</button></div>
+    <div class="tools"><button type="button" id="detail-raw">Original bone</button><button type="button" id="detail-light">Lighter bone</button></div>
+    <p id="bone-mode" class="help" role="status"></p>
+    <label class="check"><input type="checkbox" id="bone-visible" checked> Show bone tissue</label>
+    <label class="range">Bone opacity <input type="range" min="10" max="100" value="58" id="bone-opacity"><output id="bone-output" for="bone-opacity">58%</output></label>
+    <p class="help">Cortical + cancellous labels only. Crop edges are open, not reconstructed anatomy. Bone stays on while isolating a muscle unless you turn it off here.</p>
+   </fieldset>
+   <fieldset id="compare-panel"><legend>Compare surfaces</legend>
+    <label class="check"><input type="checkbox" id="comparison"> Show bounded smoothing trial</label>
+    <p class="help" id="mesh-state">Raw muscle coordinates. Lighting and normals do not change the source geometry.</p>
+   </fieldset>
+  </section>
+  <section class="card teaching" aria-labelledby="teaching-title"><p class="eyebrow">DRAFT REFERENCE NOTES · INDEPENDENT REVIEW PENDING</p><h2 id="teaching-title">Reference notes</h2><p class="help">These notes are source-linked descriptions of typical anatomy, not observations or attachment coordinates from the mesh. Tendon and nerve paths are not modelled here.</p><dl id="anatomy-notes"></dl><details open><summary>Sources for independent review</summary><ol id="anatomy-sources"></ol></details></section>
+ </div>
+ <section class="card context" aria-labelledby="slice-title">
+  <details id="source-slice"><summary id="slice-title">Native source plane and review boundary</summary>
+   <p>One native plane in source-array order, not an anatomical landmark map. Light gray = aggregate bone tissue. Muscle colours match the layer names. The original mask labels were not reclassified.</p>
+   <figure id="slice-figure" hidden><canvas id="slice" role="img" aria-label="One Alvar source plane with grey bone tissue and colour-coded cuff labels. Visible labels are listed below."></canvas><figcaption id="slice-caption"></figcaption></figure>
+  </details>
+ </section>
+ <footer>
+  <p>Source: Otto Kangasmaa, <a href="https://zenodo.org/records/14901199" rel="noreferrer">Alvar v17.0.0 (2025)</a>. Derived geometry <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. See asset notices and measured processing receipt in the local folder.</p>
+  <p><a href="./shoulder-review.json.gz" download>Original review surfaces</a> · <a href="./native-context.json.gz" download>Same-grid bone and trial deltas</a> · <a href="./native-context-receipt.json" download>Engineering receipt</a> · <a href="./lighter-bone-receipt.json" download>Bone optimisation measurements</a> · <a href="./ASSET-NOTICES.md" download>Asset notices</a></p>
+ </footer>
+</main>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>
