@@ -83,6 +83,7 @@ explicit combine/recovery controls rather than trying to force a save.
 - Post-deploy: 19 signed-out standard checks and five targeted hosted checks
   passed: sync, CSS, PDF script and billing checkout denied when signed out;
   owner setup preserved the protected return path.
-- Signed-in verification of the patched bytes: **pending**. Exact expected SHA-256:
+- Signed-in verification of the patched bytes: **passed**. Andrew downloaded the hosted
+  file again in his signed-in Chrome session after promotion. His SHA-256 matched:
   `f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164`.
   This is separate from the successful local fictional save-conflict test.
