@@ -18,7 +18,26 @@ asset-only candidate passed with fictional data.
 | 9 | Package verification exercises six limiter/database failure and recovery checks. | Build gate |
 | 10 | Repeatable app.js-only candidate preparation verifies the incumbent, source bytes, anchored changes and package size. | Release tooling |
 
-## Protected app release status
+## Protected app release: deployed
+
+On 5 December 2026 Cloudflare served the app.js-only release as **e8645bc5**
+at **100%**. Before saving, the installed version matched the expected
+incumbent source checksum. The candidate was saved as Ready without moving
+traffic, the saved source was read back and matched the local fingerprint
+exactly, and the original version was confirmed at 100% before promotion.
+Only e8645bc5 was promoted. The prior `8ea98d07` remains the compatible
+rollback target for this release. Both billing flags were false, account
+mode remained multi, DB and limiter bindings matched, version preview URLs
+were off, and no cron triggers were configured.
+
+All 19 standard and four targeted signed-out hosted checks passed. The four
+covered redirect and preserved return path for owner setup, protected CSS
+and portfolio assets, and unauthenticated Checkout denial. Signed-in assets,
+the fictional workspace, and owner setup were tested only in local workerd
+with fictional accounts. No real-account login, signed-in hosted acceptance
+or physical device checks are claimed.
+
+### Scope and reproduction
 
 The supported asset-only lane starts from verified version `8ea98d07` and
 its exact installed Worker fingerprint. Only the new `/app.js` content is
@@ -43,7 +62,6 @@ node scripts/prepare-protected-appjs-release.mjs
 node scripts/check-usability-overlay.mjs --appjs-candidate
 ```
 
-The release candidate is locally verified. Hosted save, exact readback,
-traffic change and smoke checks must be recorded separately. There is no
+These commands reproduce and verify the candidate locally. There is no
 automatic deployment, database migration or production promotion in this
 command.
