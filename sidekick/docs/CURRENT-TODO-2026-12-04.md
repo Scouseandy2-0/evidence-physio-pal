@@ -1,9 +1,10 @@
 # 5 December: ten more improvements and the protected app
 
 [Development and bounded app release evidence](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md).
-All 577 local tests passed. Do not promote the mixed engineering branch,
-point the main app at the QA notice schema, enable live billing or change
-account recovery. The protected release lane is app.js-only.
+All 577 local tests passed. The eligible app.js fixes are live in the protected
+app at e8645bc5 (rollback: 8ea98d07), and 23 signed-out hosted checks passed.
+Do not promote the mixed engineering branch, point the main app at the QA
+notice schema, enable live billing or change account recovery.
 
 ---
 
