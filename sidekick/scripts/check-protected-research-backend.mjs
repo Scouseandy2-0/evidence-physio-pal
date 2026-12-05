@@ -5,12 +5,18 @@ import {randomBytes,randomUUID,pbkdf2Sync} from 'node:crypto';
 import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {sha256} from './protected-preview-release.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {prepareProtectedResearchBackend} from './prepare-protected-research-backend.mjs';
 import {emptyWorkspace} from '../web/workspace-data.js';
 import {openAlexDOIPaper} from '../web/research.js';
 import {newAppraisal,reflectionFromAppraisal} from '../web/appraisal.js';
 const require=createRequire(import.meta.url);
+async function writeStagePackage(folder){
+ const {writeFile}=await import('node:fs/promises');
+ await writeFile(join(folder,'assets','package.json'),'{"type":"module"}',{mode:0o600,flag:'wx'});
+}
 const {Miniflare}=require(process.env.SIDEKICK_MINIFLARE||'miniflare');
 const temporary=await mkdtemp(join(tmpdir(),'psk-protected-research-'));
 const folder=join(temporary,'artifacts');
@@ -19,14 +25,21 @@ const key='fictional-research-key-for-local-test', user='fixture@example.invalid
 const gate='fictional-gate-secret', password='fictional-owner-password', salt=Buffer.alloc(16,2);
 const sessionSecret=randomBytes(32).toString('hex'), cookieJar=new Map();
 const id=randomUUID(), paths=await readdir('drizzle');
-const events=[], artifacts=new Map();
+const events=[], artifacts=new Map(), incumbentAssets=new Map();
+const browser=process.argv.includes('--browser');
+const flagsOff=browser?'research-flags-off.mjs':'backend-flags-off.mjs';
+const localActive=browser?'DO-NOT-DEPLOY-research-active-fixture.mjs':'DO-NOT-DEPLOY-active-local-fixture.mjs';
 let providerMode='ok', mf, resultCount=0;
 
 function options(file,localFixture=false){
  return {modules:true,script:artifacts.get(file),compatibilityDate:'2026-11-30',compatibilityFlags:['nodejs_compat'],
   d1Databases:{DB:id},d1Persist:join(temporary,'db'),
   ratelimits:{PREVIEW_LOGIN_LIMITER:{namespace_id:'511114',simple:{limit:100,period:60}}},
-  serviceBindings:{ASSETS:()=>new Response('<html><body>Fictional preview</body></html>',{headers:{'content-type':'text/html'}})},
+  serviceBindings:{ASSETS:request=>{
+   const name=new URL(request.url).pathname.slice(1);
+   if(incumbentAssets.has(name))return new Response(incumbentAssets.get(name),{headers:{'content-type':'text/javascript; charset=utf-8'}});
+   return new Response('<html><body>Fictional preview</body></html>',{headers:{'content-type':'text/html'}});
+  }},
   outboundService:request=>{
    const u=new URL(request.url);
    events.push(u.hostname);
@@ -59,9 +72,12 @@ const open=(term,provider='openalex')=>({method:'POST',data:{provider,term}});
 const write=(workspace,revision,modern=true)=>({method:'PUT',data:{workspace,revision,...(modern?{doiWorkspaceVersion:1}:{})}});
 const read=async()=>(await status('/api/workspace',{},200)).json();
 try{
- await prepareProtectedResearchBackend(folder);
- for(const file of ['backend-flags-off.mjs','DO-NOT-DEPLOY-active-local-fixture.mjs'])artifacts.set(file,await readFile(join(folder,file),'utf8'));
- mf=new Miniflare(options('backend-flags-off.mjs'));
+ const receipt=browser?await (await import('./prepare-protected-research-browser.mjs')).prepareProtectedResearchBrowser(folder)
+   :await prepareProtectedResearchBackend(folder);
+ if(browser)for(const name of Object.keys(receipt.assets))
+   incumbentAssets.set(name,await readFile(join(folder,'incumbent-assets',name)));
+ for(const file of [flagsOff,localActive])artifacts.set(file,await readFile(join(folder,file),'utf8'));
+ mf=new Miniflare(options(flagsOff));
  const sqlite=new DatabaseSync(':memory:');
  for(const file of paths.filter(x=>x.endsWith('.sql')&&!/^0009|^0012/.test(x)).sort()) sqlite.exec(await readFile('drizzle/'+file,'utf8'));
  const db=await mf.getD1Database('DB');
@@ -73,17 +89,24 @@ try{
   .bind(user,pbkdf2Sync(password,salt,100000,32,'sha256').toString('base64url'),salt.toString('base64url'),now,now).run();
  await status('/api/research',{...open('PMID:123'),anonymous:true,headers:{'oai-authenticated-user-id':'preview-owner','oai-authenticated-user-email':user}},401);
  await status('/api/workspace',{anonymous:true,headers:{'oai-authenticated-user-id':'preview-owner','oai-authenticated-user-email':user}},401);
+ if(browser)for(const name of incumbentAssets.keys())await status('/'+name,{anonymous:true},401);
  await status('/__preview/login',{method:'POST',form:true,data:{password:gate,next:'/'}},303);
  await status('/api/workspace',{},401);
  await status('/__preview/account/login',{method:'POST',form:true,data:{email:user,password,next:'/'}},303);
  assert.equal((await read()).account.id,'preview-owner');
+ if(browser) for(const [name,asset] of Object.entries(receipt.assets)){
+   const served=await status('/'+name,{},200);
+   const bytes=Buffer.from(await served.arrayBuffer());
+   assert.equal(sha256(bytes),asset.after,'Wrong signed-in asset '+name);
+   assert.equal(bytes.length,asset.afterBytes);
+ }
  assert.equal((await (await status('/api/research',open('PMID:123'),503)).json()).code,'OPENALEX_DISABLED');
  const old={...emptyWorkspace(),saved:[{id:'MED:123',pmid:'123',title:'Existing fictional PubMed paper'}]};
  await status('/api/workspace',write(old,0,false),200);
  const before=await read();
- await mf.setOptions(options('DO-NOT-DEPLOY-active-local-fixture.mjs'));
+ await mf.setOptions(options(localActive));
  await status('/api/workspace',{},503);
- await mf.setOptions(options('DO-NOT-DEPLOY-active-local-fixture.mjs',true));
+ await mf.setOptions(options(localActive,true));
  assert.deepEqual(await read(),before);
  const success=await (await status('/api/research',open('PMID:123'),200)).json();
  assert.equal(success.papers[0].pmid,'123'); assert.equal(success.doiWorkspace,true);
@@ -111,7 +134,7 @@ try{
  const mixed={...before.workspace,saved:[...before.workspace.saved,paper],appraisals:[appraisal],reflections:[reflection]};
  await status('/api/workspace',write(mixed,before.revision),200);
  const saved=await read();
- await mf.setOptions(options('backend-flags-off.mjs'));
+ await mf.setOptions(options(flagsOff));
  assert.deepEqual(await read(),saved);
  assert.equal((await (await status('/api/workspace',write(before.workspace,saved.revision,false),409)).json()).code,'DOI_CLIENT_RELOAD');
  const extra=structuredClone(saved.workspace);
@@ -124,5 +147,37 @@ try{
  assert.equal(changed.workspace.reflections[0].outcome,'Fictional follow-up');
  assert.equal(await schema(),beforeSchema);
  await status('/api/billing/checkout',{method:'POST',data:{}},503);
- console.log(JSON.stringify({scope:'exact incumbent-derived backend, local Workerd only, fake provider and fictional D1',httpChecks:resultCount,existingPasswordSignIn:true,normalSearchFallback:true,minuteAndDayQuotas:true,compatibleRollback:true,noSchemaChange:true,deployed:false}));
+ if(browser){
+  const {build}=await import('esbuild');
+  // Its direct import/export graph must still compile without copying the
+  // development app wholesale. Only the verified overlay is substituted.
+  await build({entryPoints:['web/app.js'],bundle:true,write:false,format:'esm',platform:'browser',plugins:[{name:'verify-scoped-assets',
+   setup(b){b.onLoad({filter:/\/web\/[^/]+\.js$/},async({path})=>{
+    const name=path.split('/').at(-1);
+    if(!receipt.assets[name])return;
+    return {contents:await readFile(join(folder,'assets',name),'utf8'),loader:'js'};
+   });}}]});
+  await writeStagePackage(folder);
+  const assets=join(folder,'assets');
+  const {identifyPaper}=await import(pathToFileURL(join(assets,'research.js')));
+  assert.deepEqual(identifyPaper('https://doi.org/10.1234/work'),{kind:'DOI',value:'10.1234/work'});
+  const {validateWorkspace}=await import(pathToFileURL(join(assets,'workspace-data.js')));
+  const model=validateWorkspace(changed.workspace);
+  assert.equal(model.saved.at(-1).doi,'10.1234/work');
+  const evidence={...model,reflections:[...model.reflections,{id:'excluded',title:'EXCLUDED-QA-RECORD',date:'2020-01-01',minutes:19,kind:'Other',learning:'Fictional old record'}]};
+  const {portfolioSections,portfolioPDF,portfolioWord}=await import(pathToFileURL(join(assets,'portfolio-exports.js')));
+  const date=new Date('2026-12-06T12:00:00Z'), filter={from:'2026-12-01'};
+  const sections=portfolioSections(evidence,filter,date);
+  assert.ok(sections.some(x=>x.url==='https://doi.org/10.1234/work'));
+  assert.ok(!sections.some(x=>String(x.text).includes('EXCLUDED-QA-RECORD')));
+  const pdf=Buffer.from(await portfolioPDF(evidence,filter,date)).toString('latin1');
+  assert.match(pdf,/^%PDF-/);
+  assert.ok(pdf.includes('https://doi.org/10.1234/work'));
+  const {unzipSync,strFromU8}=await import('fflate');
+  const doc=unzipSync(await portfolioWord(evidence,filter,date));
+  assert.match(strFromU8(doc['word/document.xml']),/Fictional follow-up/);
+  assert.ok(!strFromU8(doc['word/document.xml']).includes('EXCLUDED-QA-RECORD'));
+  assert.ok(strFromU8(doc['word/_rels/document.xml.rels']).includes('https://doi.org/10.1234/work'));
+ }
+ console.log(JSON.stringify({scope:browser?'exact joined Worker and browser, local Workerd, fake provider and fictional D1':'exact incumbent-derived backend, local Workerd only, fake provider and fictional D1',browserAssetsAndExports:browser,httpChecks:resultCount,existingPasswordSignIn:true,normalSearchFallback:true,minuteAndDayQuotas:true,compatibleRollback:true,noSchemaChange:true,deployed:false}));
 }finally{await mf?.dispose();await rm(temporary,{recursive:true,force:true});}

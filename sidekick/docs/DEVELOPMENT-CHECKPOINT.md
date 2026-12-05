@@ -1,3 +1,5 @@
+> **Combined research package:** [Signed-in browser assets reconciled and locally verified](PROTECTED-RESEARCH-COMBINED-PACKAGE-2026-12-05.md). The matched frontend and approved-login backend now build as one held package; hosted acceptance and staged release checks remain.
+
 > **Disposable QA cleanup verified:** The Mac operator rechecked HTTP 404 and deleted only the disposable Worker's `OPENALEX_API_KEY` secret binding. Readback confirmed it absent on the latest QA version and the route still offline. No Worker or database deleted; no existing preview, provider account or key rotation performed. Preserve the fixture for the scoped release check and never reactivate prior secret-bearing versions.
 
 > **Latest release verification:** [Approved-login-preserving research backend and preview acceptance plan](PROTECTED-RESEARCH-RELEASE-AND-ACCEPTANCE-2026-12-05.md). Local Workerd passes; browser package and protected promotion still on hold.

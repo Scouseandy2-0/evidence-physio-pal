@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
 import {sha256} from './protected-preview-release.mjs';
@@ -27,9 +28,8 @@ function matchHistorical(name,expected){
  }
  throw Error('Archive missing base for '+name);
 }
-function reconstructAsset(name){
- const path='/'+name, policy=policies[path], original=matchHistorical(name,ui.assets[path].before);
- assert.equal(policy.before,ui.assets[path].before);
+export function decodeProtectedAsset(original,policy){
+ assert.equal(sha256(original),policy.before);
  assert.equal(original.length,policy.beforeBytes);
  const delta=gunzipSync(Buffer.from(policy.transfer,'base64'),{maxOutputLength:6000000});
  const bytes=Buffer.alloc(policy.afterBytes);
@@ -42,35 +42,51 @@ function reconstructAsset(name){
   pos+=size;
  }
  assert.equal(pos,bytes.length);
- assert.equal(sha256(bytes),ui.assets[path].after);
+ assert.equal(sha256(bytes),policy.after);
  return bytes;
 }
-const evidence={},mergeConflicts=[];
-const base='1cd57e2ca06bd35789a639c604d4b2b59f780428';
-function compare(name,incumbent){
+function reconstructAsset(name){
+ const path='/'+name,policy=policies[path];
+ assert.equal(policy.before,ui.assets[path].before);
+ assert.equal(policy.after,ui.assets[path].after);
+ return decodeProtectedAsset(matchHistorical(name,policy.before),policy);
+}
+export const researchBranchBase='1cd57e2ca06bd35789a639c604d4b2b59f780428';
+const received={
+ 'appraisal.js':['a88c80782ba6de6bf675cd30443e5f97d231e7ee','5aff49c2cd17379464c0b723c6df2e5cff45a0b5d366e5fe08c90c3005c2fb2d'],
+ 'learning-documents.js':['8dc1e2a56c50b9548335487ca3b1c6035df59660','75ebd1d69505c6e609928e11a7cd34211f54f789338f7535aa395200377366a6'],
+ 'workspace-data.js':['a88c80782ba6de6bf675cd30443e5f97d231e7ee','5b66e1dce20460b439515cfcd464acddd098aa95307f1f16f5fdaa1a0767596a']
+};
+export function incumbentResearchAssets(){
+ const files={};
+ for(const name of ['app.js','research.js','paper-details.js','workspace-search.js'])files[name]=reconstructAsset(name);
+ files['portfolio.js']=fromGit('668b979d7270086b60b563859557fe46e59ea9f3','portfolio.js');
+ assert.equal(sha256(files['portfolio.js']),cpd.assets['/portfolio.js'].after);
+ files['sync.js']=fromGit('7dd7e7c0ac303a4bd25b9647ffc342f4857b4cdc','sync.js');
+ assert.equal(sha256(files['sync.js']),'f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164');
+ for(const [name,[ref,hash]] of Object.entries(received)){
+  files[name]=fromGit(ref,name);
+  assert.equal(sha256(files[name]),hash);
+ }
+ return {files,exportBundle:cpd.assets['/portfolio-exports.js']};
+}
+export function compareResearchAsset(name,incumbent){
  const tmp=mkdtempSync(join(tmpdir(),'psk-research-merge-'));
  try{
   const files=['incumbent','branch-baseline','proposed'].map(f=>join(tmp,f));
-  for(const [i,data] of [incumbent,fromGit(base,name),read('web/'+name)].entries())writeFileSync(files[i],data);
-  const merge=spawnSync('git',['merge-file','-p',...files],{maxBuffer:1048576});
+  for(const [i,data] of [incumbent,fromGit(researchBranchBase,name),read('web/'+name)].entries())writeFileSync(files[i],data);
+  const merge=spawnSync('git',['merge-file','-p','-L','served','-L','baseline','-L','research',...files],{encoding:'utf8',maxBuffer:1048576});
   assert.ok(!merge.error&&merge.status!==null&&merge.status>=0&&merge.status<128,'Could not check three-way merge');
-  if(merge.status>0)mergeConflicts.push(name);
+  return {text:merge.stdout,conflicts:merge.status};
  }finally{rmSync(tmp,{recursive:true,force:true});}
 }
-for(const name of ['app.js','research.js','paper-details.js','workspace-search.js']){
- const bytes=reconstructAsset(name);
- evidence[name]={before:sha256(bytes),bytes:bytes.length,archived:true};
- compare(name,bytes);
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const {files,exportBundle}=incumbentResearchAssets(),expected={},mergeConflicts=[];
+ for(const [name,bytes] of Object.entries(files)){
+  expected[name]={before:sha256(bytes),bytes:bytes.length,archived:!received[name]};
+  if(compareResearchAsset(name,bytes).conflicts)mergeConflicts.push(name);
+ }
+ expected['portfolio-exports.js']={before:exportBundle.after,bytes:exportBundle.afterBytes,archived:true,generatedBundle:true};
+ console.log(JSON.stringify({scope:'archive and signed-in fingerprints; verify fresh signed-in bytes before release',
+  incumbent:receipt.lastVerifiedVersion,expected,mergeConflicts,deploymentAllowed:false}));
 }
-const portfolio=fromGit('668b979d7270086b60b563859557fe46e59ea9f3','portfolio.js');
-assert.equal(sha256(portfolio),cpd.assets['/portfolio.js'].after);
-evidence['portfolio.js']={before:sha256(portfolio),archived:true};
-compare('portfolio.js',portfolio);
-const sync=fromGit('7dd7e7c0ac303a4bd25b9647ffc342f4857b4cdc','sync.js');
-assert.equal(sha256(sync),'f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164');
-evidence['sync.js']={before:sha256(sync),archived:true};
-compare('sync.js',sync);
-evidence['portfolio-exports.js']={before:cpd.assets['/portfolio-exports.js'].after,archived:true,generatedBundle:true};
-console.log(JSON.stringify({scope:'archive evidence only; verify fresh signed-in bytes before any release',incumbent:receipt.lastVerifiedVersion,expected:evidence,
- withhold:['appraisal.js','learning-documents.js','workspace-data.js'],mergeConflicts,
- deploymentAllowed:false}));
