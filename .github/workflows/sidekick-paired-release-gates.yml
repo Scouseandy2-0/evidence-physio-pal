@@ -22,6 +22,11 @@ on:
       - sidekick/scripts/protected-*.mjs
       - sidekick/scripts/check-paired-preview-workflows.mjs
       - sidekick/scripts/check-protected-rollback-workspace.mjs
+      - sidekick/scripts/check-hosted-preview.mjs
+      - sidekick/scripts/verify-d1-export.mjs
+      - sidekick/tests/release-evidence-tools.test.js
+      - sidekick/tests/research-discovery-edges.test.js
+      - sidekick/tests/support-page-ui.test.js
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +45,8 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - name: Verify publication discovery, help routes and release evidence offline
+        run: node --test tests/research-discovery-edges.test.js tests/support-page-ui.test.js tests/release-evidence-tools.test.js
       - run: npm run build
       - run: npm run build:preview
       - name: Exercise paired Worker and served assets with fictional data

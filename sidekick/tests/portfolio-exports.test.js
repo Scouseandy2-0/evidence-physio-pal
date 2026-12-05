@@ -13,7 +13,7 @@ const scope={from:'2026-01-01'};
 test('both binary formats share selected records, linked evidence, warnings and declared reading basis',()=>{
  const workspace=fixture(),before=JSON.stringify(workspace),sections=portfolioSections(workspace,scope,now),text=sections.map(s=>s.text).join('\n');
  assert.match(text,/25 recorded minutes/);assert.match(text,/café £ α/);assert.match(text,/WARNING.*retracted/);assert.match(text,/Abstract only/);assert.match(text,/Reader recorded design/);assert.match(text,/may have changed/);assert.doesNotMatch(text,/EXCLUDED PRIVATE RECORD|Do not export me/);assert.equal(JSON.stringify(workspace),before);
- assert.deepEqual(sections.filter(s=>s.url).map(s=>s.url),['https://pubmed.ncbi.nlm.nih.gov/123/','https://pubmed.ncbi.nlm.nih.gov/123/']);
+ assert.deepEqual(sections.filter(s=>s.url).map(s=>s.url),['https://pubmed.ncbi.nlm.nih.gov/123/','https://pubmed.ncbi.nlm.nih.gov/123/','https://pubmed.ncbi.nlm.nih.gov/123/']);
  assert.throws(()=>portfolioSections(workspace,{from:'2027-01-01'}),/at least one/);assert.throws(()=>portfolioSections(workspace,{from:'bad'}),/valid/);
 });
 test('Word export is real editable OOXML with correct Unicode, XML escaping and safe evidence hyperlinks',async()=>{

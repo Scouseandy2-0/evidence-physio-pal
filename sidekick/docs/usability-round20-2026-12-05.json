@@ -1,0 +1,612 @@
+{
+  "checkedAt": "2026-12-05T12:51:13.911Z",
+  "baseCommit": "502bcd442fb39649674fd487f6dbca58e6eac4b9",
+  "scope": "Local Chromium automation and viewport/root-text emulation on fictional records; local CSP bypass only for axe injection. Not Safari/iPhone, VoiceOver, browser-zoom, native Word or independent accessibility acceptance.",
+  "browser": "148.0.7778.0",
+  "fixtureBrowserClock": "2026-12-05T09:00:00.000Z",
+  "axeVersion": "4.14.1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Keyboard skip link reaches workspace",
+      "passed": true
+    },
+    {
+      "name": "Keyboard route change focuses workspace and marks current route",
+      "passed": true
+    },
+    {
+      "name": "Combined filters select two of seven and keep focus on Apply filters",
+      "passed": true
+    },
+    {
+      "name": "Reset and review-date shortcuts preserve focus including empty selections",
+      "passed": true
+    },
+    {
+      "name": "Invalid date order is announced and prevents binary exports",
+      "passed": true
+    },
+    {
+      "name": "Actual UI exports capture identical selection and focus the Save file link",
+      "passed": true,
+      "formats": [
+        "pdf",
+        "docx"
+      ]
+    },
+    {
+      "name": "60 populated/dialog layout and axe cases at 320–1280px, portrait/landscape, 100–200% text",
+      "passed": true
+    },
+    {
+      "name": "Dialog keyboard wrap, Escape and opener restoration across all 15 viewport/text combinations",
+      "passed": true
+    },
+    {
+      "name": "110 Tab transitions retain visible, unobscured focus on populated desktop/mobile CPD at 200% text",
+      "passed": true
+    },
+    {
+      "name": "Non-anatomy Learn tabs support arrow/Home keys and retain selected-tab focus",
+      "passed": true
+    },
+    {
+      "name": "Checks leave fictional workspace/revision unchanged and make no external requests",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "state": "filtered populated CPD",
+      "width": 320,
+      "height": 740,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 320,
+      "height": 740,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 320,
+      "height": 740,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 320,
+      "height": 740,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 320,
+      "height": 740,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 320,
+      "height": 740,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 320,
+      "height": 740,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 390,
+      "height": 844,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 390,
+      "height": 844,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 390,
+      "height": 844,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 390,
+      "height": 844,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 390,
+      "height": 844,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 390,
+      "height": 844,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 390,
+      "height": 844,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 768,
+      "height": 900,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 768,
+      "height": 900,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 768,
+      "height": 900,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 768,
+      "height": 900,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 768,
+      "height": 900,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 768,
+      "height": 900,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 768,
+      "height": 900,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 1280,
+      "height": 720,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 844,
+      "height": 390,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 844,
+      "height": 390,
+      "textPercent": 100,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 844,
+      "height": 390,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 844,
+      "height": 390,
+      "textPercent": 150,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    },
+    {
+      "state": "filtered populated CPD",
+      "width": 844,
+      "height": 390,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "See where your learning leads.",
+      "violations": []
+    },
+    {
+      "state": "reading dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Reading & iPhone setup",
+      "violations": []
+    },
+    {
+      "state": "fictional review-date dialog",
+      "width": 844,
+      "height": 390,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Set a reflection’s review date",
+      "violations": []
+    },
+    {
+      "state": "populated saved papers",
+      "width": 844,
+      "height": 390,
+      "textPercent": 200,
+      "overflow": false,
+      "heading": "Your saved papers.",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "records": {
+    "total": 7,
+    "included": [
+      "included-end",
+      "included-start"
+    ],
+    "excluded": 5,
+    "minutes": 55
+  }
+}

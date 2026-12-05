@@ -10,16 +10,28 @@ export function identifyPaper(term = '') {
   const text = term.trim();
   const pmid = text.match(/^(?:PMID\s*:?\s*)?([1-9]\d{0,8})$/i);
   if (pmid) return { kind: 'PMID', value: pmid[1] };
-  const doi = text.match(/^(?:DOI\s*:?\s*|https:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^\s"<>\\]+)$/i);
+  const doi = text.match(/^(?:DOI\s*:?\s*)?(10\.\d{4,9}\/[^\s"<>\\\p{Cc}\p{Cf}]+)$/iu);
   if (doi) return { kind: 'DOI', value: doi[1] };
   try {
     const u = new URL(text);
-    if (u.protocol === 'https:' && u.hostname === 'pubmed.ncbi.nlm.nih.gov' && /^\/\d{1,9}\/?$/.test(u.pathname)) return { kind: 'PMID', value: u.pathname.replaceAll('/', '') };
+    if (u.protocol !== 'https:' || u.username || u.password || u.port || /[\r\n\t]/.test(text)) return null;
+    if (u.hostname === 'pubmed.ncbi.nlm.nih.gov' && /^\/[1-9]\d{0,8}\/?$/.test(u.pathname)) return { kind: 'PMID', value: u.pathname.replaceAll('/', '') };
+    if (u.hostname === 'doi.org' || u.hostname === 'dx.doi.org') {
+      const value = decodeURIComponent(u.pathname.slice(1));
+      if (doiURL(value)) return { kind: 'DOI', value };
+    }
   } catch { /* Ordinary keywords are not URLs. */ }
   return null;
 }
 export const defaultFilters = { type: 'all', years: '', openAccess: false, sort: 'relevance', match: 'all', field: 'titleAbstract', author: '' };
 const wordsFor = text => String(text).normalize('NFKC').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+// Clamp a leap-day anniversary to the last day of February.
+export function publicationDateRange(now, years) {
+  const since = new Date(now);
+  since.setUTCFullYear(now.getUTCFullYear() - Number(years));
+  if (since.getUTCMonth() !== now.getUTCMonth()) since.setUTCDate(0);
+  return [since.toISOString().slice(0, 10), now.toISOString().slice(0, 10)];
+}
 export function buildQuery(term, filters = {}, now = new Date()) {
   if (term.length > 250) throw new Error('Use up to 250 characters for your search.');
   const identifier = identifyPaper(term);
@@ -38,31 +50,45 @@ export function buildQuery(term, filters = {}, now = new Date()) {
   if (filters.type === 'trial') query += ' AND PUB_TYPE:"randomized controlled trial"';
   if (filters.openAccess) query += ' AND OPEN_ACCESS:y';
   if (['2', '5'].includes(String(filters.years))) {
-    const since = new Date(now); since.setUTCFullYear(now.getUTCFullYear() - Number(filters.years));
-    query += ` AND FIRST_PDATE:[${since.toISOString().slice(0, 10)} TO ${now.toISOString().slice(0, 10)}]`;
+    const [since, until] = publicationDateRange(now, filters.years);
+    query += ` AND FIRST_PDATE:[${since} TO ${until}]`;
   }
   if (filters.sort === 'newest') query += ' sort_date:y';
   return query;
 }
 export function doiURL(doi) {
-  if (typeof doi !== 'string' || !/^10\.\d{4,9}\/[^\s"<>\\]+$/i.test(doi)) return null;
-  return `https://doi.org/${doi.split('/').map(encodeURIComponent).join('/')}`;
+  if (typeof doi !== 'string' || !/^10\.\d{4,9}\/[^\s"<>\\\p{Cc}\p{Cf}]+$/iu.test(doi)) return null;
+  try { return `https://doi.org/${doi.split('/').map(encodeURIComponent).join('/')}`; }
+  catch { return null; } // An index can supply malformed Unicode.
 }
+const isIndexedPMID = value => (typeof value === 'string' || Number.isSafeInteger(value)) && /^[1-9]\d{0,8}$/.test(String(value));
+const indexedList = value => Array.isArray(value) ? value : [];
+const indexedText = value => typeof value === 'string' ? plain(value) : '';
 export function normalizePaper(p) {
-  if (p.source !== 'MED' || !/^[1-9]\d{0,8}$/.test(String(p.id)) || !p.title) return null;
-  const links = (p.fullTextUrlList?.fullTextUrl || []).filter(l => l.availabilityCode === 'OA' && safeURL(l.url));
-  const uniqueLinks = [...new Map(links.map(l => [safeURL(l.url), { url: safeURL(l.url), style: l.documentStyle || 'full text', provider: plain(l.site || 'Indexed source') }])).values()];
-  const fullText = uniqueLinks.find(l => l.style === 'html') || uniqueLinks[0];
+  const title = indexedText(p?.title);
+  if (p?.source !== 'MED' || !isIndexedPMID(p.id) || !title) return null;
+  const uniqueLinks = new Map();
+  for (const link of indexedList(p.fullTextUrlList?.fullTextUrl)) {
+    const url = link?.availabilityCode === 'OA' && typeof link.url === 'string' && safeURL(link.url);
+    if (!url) continue;
+    const style = indexedText(link.documentStyle).toLowerCase() || 'full text';
+    if (!uniqueLinks.has(url) || (style === 'html' && uniqueLinks.get(url).style !== 'html')) {
+      uniqueLinks.set(url, { url, style, provider: indexedText(link.site) || 'Indexed source' });
+    }
+  }
+  const fullTextLinks = [...uniqueLinks.values()];
+  const fullText = fullTextLinks.find(l => l.style === 'html') || fullTextLinks[0];
+  const types = indexedList(p.pubTypeList?.pubType).map(indexedText).filter(Boolean);
   return {
-    id: `MED:${p.id}`, pmid: String(p.id), title: plain(p.title), authors: plain(p.authorString || ''),
-    authorList: (p.authorList?.author || []).map(a => plain(a.fullName || a.collectiveName)).filter(Boolean),
-    journal: plain(p.journalInfo?.journal?.title || p.journalTitle || ''),
-    year: plain(p.pubYear || ''), date: plain(p.firstPublicationDate || ''),
-    volume: plain(p.journalInfo?.volume || ''), issue: plain(p.journalInfo?.issue || ''), pages: plain(p.pageInfo || ''),
+    id: `MED:${p.id}`, pmid: String(p.id), title, authors: indexedText(p.authorString),
+    authorList: indexedList(p.authorList?.author).map(a => indexedText(a?.fullName) || indexedText(a?.collectiveName)).filter(Boolean),
+    journal: indexedText(p.journalInfo?.journal?.title) || indexedText(p.journalTitle),
+    year: indexedText(p.pubYear), date: indexedText(p.firstPublicationDate),
+    volume: indexedText(p.journalInfo?.volume), issue: indexedText(p.journalInfo?.issue), pages: indexedText(p.pageInfo),
     doi: doiURL(p.doi) ? p.doi : '',
-    abstract: plain(p.abstractText || ''), types: (p.pubTypeList?.pubType || []).map(plain),
-    openAccess: p.isOpenAccess === 'Y', fullText: fullText?.url || null, fullTextLinks: uniqueLinks,
-    retracted: p.isRetracted === 'Y' || (p.pubTypeList?.pubType || []).some(t => /retracted publication/i.test(t)),
+    abstract: indexedText(p.abstractText), types,
+    openAccess: p.isOpenAccess === 'Y', fullText: fullText?.url || null, fullTextLinks,
+    retracted: p.isRetracted === 'Y' || types.some(t => /retracted publication/i.test(t)),
     recordURL: `https://pubmed.ncbi.nlm.nih.gov/${p.id}/`,
     indexedURL: `https://europepmc.org/article/MED/${p.id}`,
     retrievedAt: new Date().toISOString()
@@ -77,7 +103,7 @@ export function europePMCSearchURL(term, filters = {}, cursor = '*') {
 export function validPublicationData(data, term = '') {
   const records=data?.resultList?.result;
   if (!Number.isSafeInteger(data?.hitCount) || data.hitCount < 0 || !Array.isArray(records) || records.length > 8 || records.length > data.hitCount || (data.hitCount > 0 && !records.length) || new Set(records.map(p=>String(p?.id))).size !== records.length) return false;
-  if (!records.every(p=>p?.source==='MED' && /^[1-9]\d{0,8}$/.test(String(p.id)) && typeof p.title==='string' && plain(p.title))) return false;
+  if (!records.every(p=>p?.source==='MED' && isIndexedPMID(p.id) && typeof p.title==='string' && plain(p.title))) return false;
   const exact=identifyPaper(term);
   if (exact?.kind === 'PMID' && data.hitCount > 1) return false;
   return !exact || records.every(p=>exact.kind==='PMID' ? String(p.id)===exact.value : typeof p.doi==='string' && p.doi.toLowerCase()===exact.value.toLowerCase());

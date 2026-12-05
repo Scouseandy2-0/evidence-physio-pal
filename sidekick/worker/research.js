@@ -1,5 +1,5 @@
 import { publicationBudget } from './publication-budget.js';
-import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData } from '../web/research.js';
+import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
 const PAGE_SIZE = 8;
 const cache = new Map();
@@ -18,8 +18,8 @@ export function pubmedQuery(term, filters = {}, now = new Date()) {
   if (filters.type === 'review') clauses.push('"systematic review"[Publication Type]');
   if (filters.type === 'trial') clauses.push('"randomized controlled trial"[Publication Type]');
   if (['2', '5'].includes(String(filters.years))) {
-    const since = new Date(now); since.setUTCFullYear(now.getUTCFullYear() - Number(filters.years));
-    clauses.push(`("${since.toISOString().slice(0, 10)}"[Date - Publication] : "${now.toISOString().slice(0, 10)}"[Date - Publication])`);
+    const [since, until] = publicationDateRange(now, filters.years);
+    clauses.push(`("${since}"[Date - Publication] : "${until}"[Date - Publication])`);
   }
   return clauses.join(' AND ');
 }
@@ -86,9 +86,10 @@ export async function lookupPublications({ term, filters = {}, cursor = '*' }, {
   Object.entries({ db: 'pubmed', term: executedQuery, retmode: 'json', retmax: String(PAGE_SIZE), retstart: String(offset), sort: filters.sort === 'newest' && !exact ? 'pub date' : 'relevance', tool: 'PhysioSidekick' }).forEach(([k, v]) => searchURL.searchParams.set(k, v));
   const data = await upstream(searchURL, fetcher, backupTimeout);
   const result = data.esearchresult;
-  if (data.error || result?.ERROR || result?.errorlist || !/^\d+$/.test(String(result?.count)) || !Array.isArray(result?.idlist) || result.idlist.length > PAGE_SIZE || new Set(result.idlist).size !== result.idlist.length || result.idlist.some(id => !/^[1-9]\d{0,8}$/.test(id))) throw new Error('Invalid PubMed search response');
+  if (data.error || result?.ERROR || result?.errorlist || !/^\d+$/.test(String(result?.count)) || !Array.isArray(result?.idlist) || result.idlist.length > PAGE_SIZE || new Set(result.idlist).size !== result.idlist.length || result.idlist.some(id => typeof id !== 'string' || !/^[1-9]\d{0,8}$/.test(id))) throw new Error('Invalid PubMed search response');
   const count = Number(result.count), ids = result.idlist;
-  if (count > offset && !ids.length) throw new Error('PubMed did not return the requested records');
+  if (!Number.isSafeInteger(count) || ids.length > Math.max(0, count - offset) || (exact?.kind === 'PMID' && count > 1)) throw new Error('PubMed returned an inconsistent result count. Start a new search.');
+  if (!ids.length && (count > 0 || offset > 0)) throw new Error('PubMed did not return the requested records. Start a new search.');
   let records = [];
   if (ids.length) {
     const summaryURL = new URL('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi');
