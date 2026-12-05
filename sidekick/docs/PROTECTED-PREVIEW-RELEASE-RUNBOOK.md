@@ -1,6 +1,6 @@
 # Protected preview: repeatable usability-only releases
 
-**Latest protected release (5 December 2026):** [e8645bc5 at 100%](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md), with 8ea98d07 as its compatible rollback. The app.js-only rehearsal below reconstructs that recorded pair; it does not authorise or select a future incumbent.
+**Latest verified protected release (5 December 2026):** [e7de026e at 100%](PROTECTED-KNEE-COPY-HANDOVER-2026-12-05.md), with `4abd765a` as its compatible rollback. The [CPD pair](NON-CLINICAL-CLOSEOUT-2026-12-05.md) is only a local candidate. The app.js-only rehearsal below reconstructs the older e8645bc5/8ea98d07 pair; it does not authorise or select a future incumbent.
 
 **Historical verified state, 5 December 2026:** Cloudflare shows the protected preview
 on `8ea98d07` at 100%. The previous same-owner usability release

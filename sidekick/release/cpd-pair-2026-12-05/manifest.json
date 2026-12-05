@@ -1,0 +1,22 @@
+{
+  "scope": "two-asset CPD development candidate only",
+  "incumbentVersion": "e7de026e",
+  "incumbentSha256": "9fe35caa16634a8eb4b439602e192f3217a9d5e635c475f24130564e6cff1968",
+  "candidateSha256": "1e97cdfa820550b17d21ede93f2c61fed6b58715936a5845ed0b9e57c579d1e7",
+  "appendixSha256": "05a2b23b0377355d29adca64b14593db2eab8669c6f6d168f1e2c8086266c9f4",
+  "compressedBytes": 410014,
+  "assets": {
+    "/portfolio.js": {
+      "before": "7a64f5215daf3f4573a3a1157f7df50cd81f09c83a95cbdf8084d1121f49dc24",
+      "beforeBytes": 18375,
+      "after": "813c3c06a5c78f10cc61870316fefa05db80acd90d53a4a770af2567ad1f5bfa",
+      "afterBytes": 16123
+    },
+    "/portfolio-exports.js": {
+      "before": "139069587ad81c03b4189e7f34493b9b6239e3b2049d45c7ee90d34cc5b1af6c",
+      "beforeBytes": 1971398,
+      "after": "d99a9dd73ec39c277600c3b020a9439e29de0d93b54111637b05b3e919f86da7",
+      "afterBytes": 1973741
+    }
+  }
+}
