@@ -6,7 +6,7 @@ Scope: PhysioSidekick's owner-controlled test preview and its email/support serv
 
 - Authenticated connector readback confirms the dedicated sending domain is verified in the EU sending region, sending enabled, receiving disabled, open and click tracking disabled. The reported limits are 100 emails/day and 3,000/month. On 5 December 2026 the owner confirmed Billing shows **Free**. Resend's published Free-plan retention is **30 days for email and log data**; flexible retention is listed for Enterprise. No account override or actual purge was independently tested, and there is no need to look for an Enterprise control. The app's real owner recovery email was independently verified through this domain after cutover (see recovery-sender-cutover-2026-12-04.md).
 - Resend publishes US storage of email content and delivery logs and a standard 30-day retention for emails and logs on Free, Pro and Scale. EU routing does not establish EU storage. The official DPA reference is public; Resend says its DPA is pre-signed and effective at signup, and an executed copy is available under Settings > Documents. A copy of the Resend Data Processing Addendum dated 31 December 2025 was supplied by the owner on 4 December 2026 and identified from its title page. The PDF is retained privately, not in the repository. Account-specific execution and authenticity were not independently verified. Sources: https://resend.com/legal/dpa and https://resend.com/security/gdpr.
-- Account-only settings evidence still needed: current personal MFA/team enforcement status. The security connector returned tool-not-found; the private Documents page redirected to sign-in. No mailbox evidence supplied an account copy in the scoped search. Do not enable paid content-retention controls.
+- On 5 December 2026 the owner confirmed personal Resend MFA is **off**. Team enforcement was not independently checked. Treat enabling personal MFA and verifying the resulting status as a security action before wider access, not as a missing evidence check. No security settings were changed.
 
 ## Support mailbox
 
@@ -29,9 +29,9 @@ Read-only dashboard checks targeted the existing PhysioSidekick Worker and its b
 
 Use the existing forwarding alias only for low-risk, owner-managed preview logistics and generic support. No patient information, clinical documents, passwords, passkeys/recovery codes, payment details or identifiable attachments. If sensitive material arrives, don't forward it or paste it into issues, AI tools or GitHub; secure access, record a minimal incident reference separately, and follow the applicable retention and incident/rights process. Keep restricted email out of the repository. Before widening customer support, document the mailbox processing roles and accepted terms, named access, monitoring, retention and deletion. If a processor agreement is needed and unavailable for this inbox, use a suitable provider only after separate approval. [ICO processor contracts](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/)
 
-### Resend owner check remains
+### Account evidence collected
 
-In the PhysioSidekick Resend account, confirm whether personal MFA is on (and whether team enforcement is shown, if applicable). The DPA and Free plan are already recorded. Report only the setting status; do not send secrets.
+Resend: Free plan and personal MFA **off**, both owner-confirmed. The DPA copy was received privately. No paid retention controls are needed for this evidence check.
 Google 2-Step Verification: **on**, owner-confirmed; no repeat check required.
 
 No login, configuration, data, billing or provider changes were made. Do not rerun the already-verified recovery email test for this audit.
