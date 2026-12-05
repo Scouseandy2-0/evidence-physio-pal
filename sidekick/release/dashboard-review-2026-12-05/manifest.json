@@ -1,0 +1,38 @@
+{
+  "kind": "offline-protected-dashboard-review",
+  "deploymentAllowed": false,
+  "incumbent": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "incumbentSha256": "e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42",
+  "assets": {
+    "app.js": {
+      "before": "ebdfc78117b4d02f45abc156b1e8bb884d68320f094359862b786103ad6fd49b",
+      "beforeBytes": 287464,
+      "after": "2e0057a4ee4bbe1202171ccfa869bf28311fbe0838b8847f40c033d62f6720d2",
+      "afterBytes": 291625
+    },
+    "portfolio.js": {
+      "before": "99e767c299648bb108bab3380abd8059969250e2ed6f158136452ef0a4485999",
+      "beforeBytes": 16090,
+      "after": "286b91735fef740292afc844dc52a21bbeca6ac7e2631397126c266b22e5d4ff",
+      "afterBytes": 17624
+    },
+    "paper-details.js": {
+      "before": "b189df559a8f0ef585d8142fbdc2fa9c01c483a8fda54fc065f981bdf47efccc",
+      "beforeBytes": 2909,
+      "after": "6ccef41edb8575b2d58c793d4914c8ce2c59368e1dfcbf7a55204a221a2565b9",
+      "afterBytes": 3375
+    }
+  },
+  "reviewWorker": {
+    "sha256": "f9000b4ce857de5aa75f31d755fb41edfb5d4ca1437102b2aa35125fcabf6448",
+    "bytes": 1134403,
+    "gzipBytes": 527655
+  },
+  "unchanged": [
+    "authentication",
+    "billing",
+    "workspace and DOI write policy",
+    "Crossref and library sync activation",
+    "routes"
+  ]
+}

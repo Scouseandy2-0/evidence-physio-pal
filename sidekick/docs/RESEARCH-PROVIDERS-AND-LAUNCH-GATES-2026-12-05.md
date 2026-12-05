@@ -1,6 +1,8 @@
 # PhysioSidekick: research providers and launch gates
 
-Latest development: [DOI status and account library preference pilot](DOI-STATUS-PREFERENCES-PILOT-2026-12-05.md). The following notes distinguish work on the branch from what serves the protected preview.
+Latest commercial and release review: [capacity model and protected dashboard cut](COMMERCIAL-CAPACITY-AND-NEXT-PREVIEW-2026-12-05.md). No hosted rollout.
+
+Earlier development: [DOI status and account library preference pilot](DOI-STATUS-PREFERENCES-PILOT-2026-12-05.md). The following notes distinguish work on the branch from what serves the protected preview.
 Checked 5 December 2026. Development only: no new accounts or agreements, payment details, paid capacity, supplier emails, database changes or deployment.
 
 ## OpenAlex: free account decision

@@ -154,3 +154,38 @@ export function clearReviewDate(reflections,id) {
   if(!record)throw new Error('Choose a saved reflection.');
   return reflections.map(r=>r.id===id?{...r,followUpDate:''}:r);
 }
+
+export const monthlyGoalOptions=Object.freeze([30,60,120,240,480]);
+function monthlyGoalKey(accountId) {
+  return typeof accountId==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(accountId)
+    ?'physiosidekick-cpd-monthly-goal:v1:'+accountId:null;
+}
+export function readMonthlyGoal(storage,accountId) {
+  const key=monthlyGoalKey(accountId);
+  if(!key)return 0;
+  try{const value=Number(storage.getItem(key));return monthlyGoalOptions.includes(value)?value:0;}
+  catch{return 0;}
+}
+export function saveMonthlyGoal(storage,accountId,minutes) {
+  const key=monthlyGoalKey(accountId);
+  if(!key||(minutes!==0&&!monthlyGoalOptions.includes(minutes)))return false;
+  try{if(minutes)storage.setItem(key,String(minutes));else storage.removeItem(key);return true;}
+  catch{return false;}
+}
+
+export function dashboardLearningMonth(reflections,now=new Date()) {
+  const to=localDay(now),from=to.slice(0,7)+'-01';
+  const records=reflections.filter(r=>validDate(r.date)&&r.date>=from&&r.date<=to);
+  return {from,to,...portfolioSummary(records)};
+}
+export function dashboardLibrary(saved) {
+  const groups=new Map();
+  for(const p of saved) {
+    const name=p.collection;
+    if(typeof name==='string'&&name.trim())groups.set(name,(groups.get(name)??0)+1);
+  }
+  const collections=[...groups].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en-GB')).slice(0,3);
+  const recent=[...saved].filter(p=>Number.isFinite(Date.parse(p.savedAt??'')))
+    .sort((a,b)=>Date.parse(b.savedAt)-Date.parse(a.savedAt)).slice(0,3);
+  return {collections,recent};
+}

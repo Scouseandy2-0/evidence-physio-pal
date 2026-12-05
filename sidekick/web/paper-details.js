@@ -1,3 +1,4 @@
+import {identifyPaper} from './research.js';
 export async function loadOriginalAbstract(pmid, { fetcher = (...args) => globalThis.fetch(...args), timeoutMs = 16000 } = {}) {
   if (!/^[1-9]\d{0,8}$/.test(pmid)) throw new Error('Invalid PMID.');
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -62,4 +63,13 @@ export function saveLibraryChoice(storage, accountId, choice) {
     else storage.setItem(key, choice);
     return true;
   } catch { return false; }
+}
+
+// A user-opened lookup, not a full-text guarantee or server-side provider call.
+export function doajLookupURL(value) {
+  const ref=typeof value==='string'&&value.length<=512?identifyPaper(value):null;
+  if(ref?.kind!=='DOI')return null;
+  const url=new URL('https://doaj.org/openurl');
+  url.search=new URLSearchParams({url_ver:'Z39.88-2004','rft.genre':'article','rft.doi':ref.value}).toString();
+  return url.href;
 }

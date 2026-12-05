@@ -566,3 +566,41 @@ test('overview offers the most recent appraisal without implying reflection or r
   assert.equal(ctx.calls.length,0);assert.equal(ctx.workspaceWrites,0);
  },{workspace:{...emptyWorkspace(),appraisals:[older,newer]}});
 });
+
+test('personal dashboard filters CPD by this month and opens a saved collection without editing records',async()=>{
+ const {localDay}=await import('../web/portfolio.js');
+ const today=localDay(),workspace={...emptyWorkspace(),reflections:[
+  {id:'month-one',title:'Current learning',date:today,minutes:25,kind:'Research reading',learning:'Fictional learning',action:'A follow-up'},
+  {id:'prior-one',title:'Old learning',date:'2020-01-01',minutes:400,kind:'Teaching',learning:'Fictional learning',action:'Earlier follow-up'}
+ ],saved:[
+  {id:'MED:456',pmid:'456',title:'Fictional collection paper',collection:'Shoulder',savedAt:today,authorList:[],fullTextLinks:[],types:[]},
+  {id:'MED:789',pmid:'789',title:'Fictional unfiled paper',collection:'',savedAt:today,authorList:[],fullTextLinks:[],types:[]}
+ ]};
+ await app('#home',async()=>{throw Error('Dashboard must not contact a publication provider');},async ctx=>{
+  const $=s=>ctx.document.querySelector(s);
+  assert.match($('[aria-label="Your personal learning this month"]').textContent,/25 recorded minutes from 1 reflection/);
+  const goal=$('#home-monthly-goal');goal.value='60';goal.dispatchEvent(new ctx.window.Event('change',{bubbles:true}));
+  assert.match($('#home-goal-progress').textContent,/35 minutes to your goal/);
+  $('[data-home-collection="Shoulder"]').click();await tick();
+  assert.equal(ctx.location.hash,'#library');
+  assert.deepEqual([...ctx.document.querySelectorAll('[data-paper]')].map(r=>r.dataset.paper),['MED:456']);
+  ctx.location.hash='#home';await tick();
+  $('#home-monthly-cpd').click();await tick();
+  assert.equal(ctx.location.hash,'#cpd');
+  assert.equal($('#portfolio-filters [name="from"]').value,today.slice(0,7)+'-01');
+  assert.equal($('#portfolio-filters [name="to"]').value,today);
+  assert.equal(ctx.workspaceWrites,0);assert.equal(ctx.calls.length,0);
+ },{workspace});
+});
+
+test('paper without an indexed full-text link offers a DOAJ lookup, not a certified copy',async()=>{
+ await app('#paper/456',async()=>paperWithDOI(),async ctx=>{
+  const link=ctx.document.querySelector('a[href^="https://doaj.org/openurl"]');
+  const u=new URL(link.getAttribute('href'));
+  assert.equal(u.searchParams.get('rft.doi'),'10.1234/doi');
+  assert.equal(u.searchParams.get('rft.genre'),'article');
+  assert.match(link.parentElement.nextElementSibling.textContent,/not a confirmed full-text link/);
+  assert.match(link.getAttribute('rel'),/noreferrer/);
+  assert.equal(ctx.calls.length,1);
+ });
+});
