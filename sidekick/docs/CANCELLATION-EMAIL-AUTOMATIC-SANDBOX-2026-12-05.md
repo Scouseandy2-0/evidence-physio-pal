@@ -1,5 +1,22 @@
 # Cancellation email: automatic sandbox delivery harness
 
+## Actual Stripe-to-inbox sandbox acceptance: PASS, 5 December 2026
+
+At 11:35 UTC, the owner approved the exact fictional cancellation email on
+the Mac. Stripe's real sandbox cancellation reached the locally forwarded,
+signature-verified app webhook. The isolated queue created exactly one
+notice, Resend accepted the automatic dispatch, and the matching email was
+confirmed in Gmail Inbox (paid-through marker 11:35 GMT). The fixture was
+cleaned up. The earlier run stopped at the missing-key preflight and made
+no provider changes. No real payment, customer sending, deployment, or
+change to the protected preview or live billing occurred.
+
+This is end-to-end acceptance of the local sandbox harness, not production
+delivery. Verified customer-recipient mapping, a persistent dispatch ledger
+and retries, monitoring, and a separate production release decision remain
+required. Do not rerun solely to reconfirm; revoke any temporary send key
+created solely for this test.
+
 A single manually dispatched test already reached the owner's verified Gmail
 inbox. This separate harness proves more: a real Stripe sandbox cancellation
 is forwarded by Stripe CLI into the app's actual signature-verifying billing
