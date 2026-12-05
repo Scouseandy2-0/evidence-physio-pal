@@ -4,6 +4,14 @@ Base inspected: d86f8f0f6d1e773e4d4fbc0313e8bbcce2edb4bb. Main deployment
 remains blocked. No hosted code/config/schema/account was changed in this work.
 The twice-passed 17-stage assistance run and earlier iPhone pilot were not rerun.
 
+## 5 December local durability follow-up
+
+[Local durability checkpoint](PASSKEY-OPERATOR-DURABILITY-2026-12-05.md):
+10 new checks and 19 related regressions passed. The offline journal survives
+restart and refuses repeat issuance until the exact grant is reconciled; it
+is not a live issuer. Independent verified delivery and real enrollment stay
+blocked. No hosted trigger, deployment or grant was created.
+
 ## Optional SMS preparation checkpoint
 
 The owner agreed to prepare optional recovery/setup SMS while deferring paid
