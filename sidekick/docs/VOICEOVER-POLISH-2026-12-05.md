@@ -20,3 +20,9 @@ first. Source and app asset transformations are checksum-pinned in the
 selected deployment procedure. The previous usability version d8865c6d
 is the compatible rollback point. No physical VoiceOver acceptance is
 claimed before the owner repeats just these two changed interactions.
+
+## Release evidence
+
+- 63 UI and export regression tests passed; 11 Chromium workflows, 60 emulated layout/axe cases and 28 isolated packaged-overlay checks passed. These exercised a fictional workspace, not a real screen reader.
+- Cloudflare saved and served version **8ea98d07** at 100% on the protected preview. The exact saved source read back as SHA-256 `877c8c05f3d1ff44b0d47d4ca8085a49365b04c6897074b2b80532b7335587b0` before activation. All 19 signed-out hosted smoke checks passed. The previous compatible rollback is **d8865c6d**.
+- One optional physical confirmation remains: on iPhone Safari with VoiceOver, apply a CPD filter to hear the count, then open and cancel Set review date and check focus returns to the initiating button. No record change is needed.
