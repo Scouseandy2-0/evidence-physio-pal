@@ -14,10 +14,7 @@ Hosted unauthenticated smoke passed **19 standard checks and five targeted
 checks**. Owner setup kept its protected return path, the three changed assets
 remained gated, and unauthenticated billing was denied. The successful,
 signed-in delivery of the three patched asset bodies was checked with fictional
-workerd/D1 locally, not from a real owner's hosted session. Signed-in
-iPhone/Safari and VoiceOver acceptance remains to be observed: check CPD
-text size and rotation, filter-summary announcements and return focus after
-closing a dialog. No need to rerun basic export, Zotero, billing or recovery
+workerd/D1 locally, not from a real owner's hosted session. **iPhone Safari device check passed (owner-confirmed, 5 December 2026):** CPD enlargement/zoom and landscape worked on the protected preview. VoiceOver verification remains open: listen for the filter summary and check where focus returns after closing a dialog. No need to rerun basic export, Zotero, billing or recovery
 checks merely to reconfirm.
 
 Work's implementation is c98606c (evidence at 06c3fe5). This separately
