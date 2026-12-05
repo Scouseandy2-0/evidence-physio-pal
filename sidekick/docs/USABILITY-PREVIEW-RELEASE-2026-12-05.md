@@ -1,5 +1,25 @@
 # Protected preview: selected usability release
 
+## Deployment result, 5 December 2026 UTC
+
+Cloudflare confirmed saved version **d8865c6d**, source SHA-256
+`e5a9ac61fb32a0a76a0e79b90e4e3c93d6c6ee1bc8963dd9b400c111b153dfbe`.
+Exact saved editor bytes were read back before promotion. The dashboard then
+showed **100% Ready** on the existing protected preview. The incumbent
+**2d89e1de** remains available as the same-owner, same-recovery-sender
+rollback point. No migrations, account or workspace edits, secret changes,
+billing changes or public exposure changes were performed.
+
+Hosted unauthenticated smoke passed **19 standard checks and five targeted
+checks**. Owner setup kept its protected return path, the three changed assets
+remained gated, and unauthenticated billing was denied. The successful,
+signed-in delivery of the three patched asset bodies was checked with fictional
+workerd/D1 locally, not from a real owner's hosted session. Signed-in
+iPhone/Safari and VoiceOver acceptance remains to be observed: check CPD
+text size and rotation, filter-summary announcements and return focus after
+closing a dialog. No need to rerun basic export, Zotero, billing or recovery
+checks merely to reconfirm.
+
 Work's implementation is c98606c (evidence at 06c3fe5). This separately
 selects only the three changed presentation assets. It does not run the
 default mixed-source auth promotion, any migration, settings update, secret
