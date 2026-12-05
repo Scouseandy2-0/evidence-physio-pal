@@ -1,0 +1,31 @@
+name: PhysioSidekick protected release rehearsal
+on:
+  push:
+    branches: [fix/email-recovery-20261202-163755]
+    paths:
+      - .github/workflows/sidekick-release-rehearsal.yml
+      - sidekick/release/**
+      - sidekick/docs/preview-source-promotion.json
+      - sidekick/qa/deploy/owner-transition-main.mjs
+      - sidekick/wrangler.jsonc
+      - sidekick/scripts/protected-preview-release.mjs
+      - sidekick/tests/protected-preview-release.test.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-release-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: sidekick
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/protected-preview-release.test.js
+      - run: node scripts/protected-preview-release.mjs --rehearse

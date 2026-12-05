@@ -1,3 +1,15 @@
+# 5 December protected preview release checkpoint
+
+[Repeatable usability-only release](PROTECTED-PREVIEW-RELEASE-RUNBOOK.md)
+is prepared and rehearsed. Use it for approved asset-only preview updates,
+not to promote the mixed engineering auth source. The protected preview
+remains at `8ea98d07`; a compatible rollback is available. Earlier notes on
+the initial CPD changes being undeployed are historical. No real accounts
+or billing changes. The independent reviewer briefs remain available without
+any contact or disclosure.
+
+---
+
 # 5 December engineering update: local usability and filtered exports
 
 [Evidence and remaining device checklist](USABILITY-EXPORTS-2026-12-05.md).

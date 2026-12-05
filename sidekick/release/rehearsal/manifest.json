@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scope": "protected-preview-static-usability",
+  "target": "physiosidekick-preview",
+  "origin": "https://physiosidekick-preview.theconfidentphysio.workers.dev",
+  "configurationSha256": "75e9ee2dcafe189cdae45c2a2154618178cdecf2b3a6d884867bb631de8dfb1e",
+  "backendSha256": "d570cb0bf1c05e7dbbc2a751f82b54731c48f2f60135c26b24b780a96921bd8c",
+  "transformerSha256": "b52e438aa8af355199052fb2d9506c869abf86d8ce6e1903e0680491f6902572",
+  "rollback": {
+    "version": "d8865c6d",
+    "appendixSha256": "e6ebbefafd1bf66049a01dca2c0003a67b718991450af590391fcd6d36f1813d",
+    "sourceSha256": "e5a9ac61fb32a0a76a0e79b90e4e3c93d6c6ee1bc8963dd9b400c111b153dfbe"
+  },
+  "accepted": {
+    "version": "8ea98d07",
+    "appendixSha256": "4fe0e103f838f29aca7ddfc02b2e8da08331114cf868b59a2b63cd1e03c3d552",
+    "sourceSha256": "877c8c05f3d1ff44b0d47d4ca8085a49365b04c6897074b2b80532b7335587b0"
+  }
+}

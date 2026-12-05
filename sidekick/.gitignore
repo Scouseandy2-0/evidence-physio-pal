@@ -19,3 +19,6 @@ web/export-third-party.txt
 # Python audit caches
 __pycache__/
 *.pyc
+
+# Reconstructed local preview rehearsal artifacts
+dist-protected-rehearsal/
