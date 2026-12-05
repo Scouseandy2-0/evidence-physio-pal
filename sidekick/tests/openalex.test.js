@@ -60,7 +60,7 @@ test('feature is off by default, cross-origin and anonymous requests cannot call
 });
 test('a provider error consumes a slot, never retries or forwards identities, and excess calls never leave the Worker',async t=>{
  const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;
- globalThis.fetch=async(url,options)=>{calls++;assert.equal(url.hostname,'api.openalex.org');assert.deepEqual(options.headers,{accept:'application/json'});assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');return calls===1?new Response('',{status:429}):Response.json({results:[record]});};
+ globalThis.fetch=async(url,options)=>{calls++;assert.equal(url.hostname,'api.openalex.org');assert.deepEqual(options.headers,{accept:'application/json'});assert.equal(options.credentials,'omit');assert.equal(options.redirect,'manual');return calls===1?new Response('',{status:429}):Response.json({results:[record]});};
  t.after(()=>globalThis.fetch=old);
  const env={DB,OPENALEX_PILOT:'true'};
  assert.equal((await researchAPI(post({}),env)).status,429);
@@ -102,7 +102,7 @@ test('a fictional server key is sent only in the fixed OpenAlex bearer header',a
    assert.ok(!url.href.includes(secret)&&!url.searchParams.has('api_key'));
    assert.deepEqual(opts.headers,{accept:'application/json',authorization:'Bearer '+secret});
    assert.equal(opts.credentials,'omit');
-   assert.equal(opts.redirect,'error');
+   assert.equal(opts.redirect,'manual');
    return Response.json({results:[record]});
  };
  t.after(()=>globalThis.fetch=old);
@@ -123,6 +123,7 @@ test('OpenAlex failure diagnostics are fixed and do not expose request keys, pro
  t.after(()=>{globalThis.fetch=old;console.error=error;console.warn=warn;console.log=log;});
  for(const [mock,status,code] of [
    [()=>new Response(secret,{status:503}),503,'OPENALEX_UPSTREAM_HTTP_5XX'],
+   [()=>new Response(secret,{status:302,headers:{location:'https://untrusted.example/'+secret}}),503,'OPENALEX_UPSTREAM_REDIRECT'],
    [()=>new Response(secret,{status:403}),503,'OPENALEX_UPSTREAM_AUTH'],
    [()=>new Response(secret,{status:429}),429,'OPENALEX_UPSTREAM_LIMIT'],
    [()=>new Response(secret,{status:400}),503,'OPENALEX_UPSTREAM_HTTP_OTHER'],
@@ -138,11 +139,11 @@ test('OpenAlex failure diagnostics are fixed and do not expose request keys, pro
    assert.ok(!body.includes(secret));
    assert.equal(JSON.parse(body).code,code);
  }
- assert.equal(calls,7); // no keyless fallback, parallel fallback, or retry
+ assert.equal(calls,8); // no keyless fallback, parallel fallback, or retry
  assert.deepEqual(logged,[]);
  const {DB}=fixture(t);
  const malformed=await researchAPI(post({}),{...env,DB,OPENALEX_API_KEY:secret+'\n'});
  assert.equal(malformed.status,503);
  assert.equal((await malformed.json()).code,'OPENALEX_CONFIG');
- assert.equal(calls,7);
+ assert.equal(calls,8);
 });

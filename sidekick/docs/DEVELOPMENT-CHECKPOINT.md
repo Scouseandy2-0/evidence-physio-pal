@@ -1,3 +1,5 @@
+> **Latest OpenAlex fix:** [Worker compatibility failure reproduced and fixed](OPENALEX-WORKERS-REDIRECT-CHECK-2026-12-05.md). The disposable route was verified offline after the previous test. Retest one provider lookup only; main preview stays blocked.
+
 > **Current implementation:** [OpenAlex server credential, hosted 503 investigation, and main-preview gate](OPENALEX-SERVER-AND-PREVIEW-GATES-2026-12-05.md). Local mocked authentication passed; hosted provider verification and preview promotion are still blocked.
 
 ## Latest hosted QA receipt — 5 December 2026

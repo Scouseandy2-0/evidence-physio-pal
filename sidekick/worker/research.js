@@ -187,12 +187,15 @@ async function openAlexSearch(request,env,input) {
   try {
     let response;
     try {
-      response=await fetch(query.url,{credentials:'omit',redirect:'error',signal:controller.signal,headers});
+      // The pinned Workers compatibility date does not support redirect:'error'.
+      // Manual mode never follows a redirect or forwards the bearer header.
+      response=await fetch(query.url,{credentials:'omit',redirect:'manual',signal:controller.signal,headers});
     } catch {
       return openAlexFailure(controller.signal.aborted?'OPENALEX_TIMEOUT':'OPENALEX_TRANSPORT');
     }
     if(!response.ok){
       void response.body?.cancel().catch(()=>{});
+      if(response.status>=300&&response.status<400) return openAlexFailure('OPENALEX_UPSTREAM_REDIRECT');
       if(response.status===429) return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429);
       if(response.status===401||response.status===403) return openAlexFailure('OPENALEX_UPSTREAM_AUTH');
       if(response.status>=500) return openAlexFailure('OPENALEX_UPSTREAM_HTTP_5XX');
