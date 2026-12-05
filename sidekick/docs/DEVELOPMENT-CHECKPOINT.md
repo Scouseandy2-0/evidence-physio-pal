@@ -1,3 +1,5 @@
+> **Next release gate:** [Exact combined package hosted rehearsal and device acceptance](PROTECTED-RESEARCH-HOSTED-REHEARSAL-2026-12-05.md). The protected QA adapter, Wrangler byte-for-byte dry run and full verifier passed locally. Awaiting the one authorised Mac hosted run; no existing preview deployment.
+
 > **Combined research package:** [Signed-in browser assets reconciled and locally verified](PROTECTED-RESEARCH-COMBINED-PACKAGE-2026-12-05.md). The matched frontend and approved-login backend now build as one held package; hosted acceptance and staged release checks remain.
 
 > **Disposable QA cleanup verified:** The Mac operator rechecked HTTP 404 and deleted only the disposable Worker's `OPENALEX_API_KEY` secret binding. Readback confirmed it absent on the latest QA version and the route still offline. No Worker or database deleted; no existing preview, provider account or key rotation performed. Preserve the fixture for the scoped release check and never reactivate prior secret-bearing versions.
