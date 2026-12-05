@@ -32,6 +32,14 @@ export async function workspaceAPI(request, env) {
     // Older tabs must not silently remove newer appraisal or abstract provenance.
     const current = await env.DB.prepare('SELECT data FROM workspaces WHERE owner_id = ?').bind(owner).first();
     const prior = current ? JSON.parse(current.data) : null;
+    // Stop introducing new DOI records on rollback/disable, while an updated
+    // reader still allows export and edits of existing DOI records.
+    if (env.DOI_WORKSPACE!=='true') {
+      const hasNewDOI=(collection,key,identity)=>workspace[collection].some(r=>
+        r[key]?.startsWith('DOI:')&&!prior?.[collection]?.some(old=>old[identity]===r[identity]&&old[key]===r[key]));
+      if(hasNewDOI('saved','id','id')||hasNewDOI('appraisals','paperId','id')||hasNewDOI('reflections','paperId','id'))
+        return json({error:'Adding DOI-only records is paused on this copy. Existing data remains available.',code:'DOI_WORKSPACE_PAUSED'},409);
+    }
     const membership=await membershipFor(request,env);
     const violation=plusAccess(membership)?'':freeWorkspaceViolation(workspace,prior||{});
     if(violation)return json({error:violation,code:'PLUS_REQUIRED'},402);

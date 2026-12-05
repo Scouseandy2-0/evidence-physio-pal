@@ -1,6 +1,6 @@
 import { appraisalMarkdown, basisLabels } from './appraisal.js';
 import { workspaceIdentifier } from './workspace-search.js';
-import { doiURL } from './research.js';
+import { doiURL, paperReference } from './research.js';
 export const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export const localDay = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 // The same date validity drives the counters, filters and all export formats.
@@ -71,10 +71,10 @@ export function portfolioSourceLink(text) {
   try { return doiURL(identifier.value); } catch { return null; }
 }
 
-const linkedPMID = reflection => typeof reflection.paperId==='string' ? reflection.paperId.match(/^MED:([1-9]\d{0,8})$/)?.[1] : undefined;
+const linkedReference = reflection => paperReference(reflection.paperId);
 const sameAppraisalReference = (appraisal,reflection) => {
-  const pmid=linkedPMID(reflection);
-  return Boolean(appraisal&&pmid&&appraisal.id===reflection.appraisalId&&appraisal.pmid===pmid&&appraisal.paperId===reflection.paperId);
+  const reference=linkedReference(reflection);
+  return Boolean(appraisal&&reference&&appraisal.id===reflection.appraisalId&&(appraisal.pmid||'')===reference.pmid&&appraisal.paperId===reflection.paperId);
 };
 export const portfolioAppraisalLabel = (reflection,appraisals) => appraisals.some(a=>sameAppraisalReference(a,reflection))
   ? 'Linked appraisal' : 'Linked appraisal unavailable';
@@ -89,26 +89,25 @@ export function portfolioEvidence(workspace, reflections) {
     if(sameAppraisalReference(appraisal,reflection))verified.add(appraisal.id);
   }
   const appraisals=workspace.appraisals.filter(a=>verified.has(a.id));
-  const byPMID = new Map(workspace.saved.map(p=>[p.pmid,p]));
-  const byDOI = new Map();
-  for(const p of workspace.saved){
+  const saved=new Map(workspace.saved.map(p=>[p.id||`MED:${p.pmid}`,p]));
+  const byDOI=new Map();
+  for(const [id,p] of saved){
     const identifier=workspaceIdentifier(p.doi||'');
     if(identifier?.type!=='doi')continue;
-    // An ambiguous DOI must not attach an unrelated saved record.
-    byDOI.set(identifier.value,byDOI.has(identifier.value)?null:p.pmid);
+    byDOI.set(identifier.value,byDOI.has(identifier.value)?null:id);
   }
-  const references = new Map();
+  const references=new Map();
   for(const r of reflections){
-    const linked=linkedPMID(r);
+    const linked=linkedReference(r);
     const source=linked?null:workspaceIdentifier(r.source||'');
-    const pmid=linked||(source?.type==='pmid'?source.value:source?.type==='doi'?byDOI.get(source.value):null);
-    if(pmid)references.set(pmid,references.get(pmid)===true||r.sourceRetracted===true);
+    const id=linked?r.paperId:source?.type==='pmid'?`MED:${source.value}`:source?.type==='doi'?byDOI.get(source.value):null;
+    if(id && paperReference(id))references.set(id,references.get(id)===true||r.sourceRetracted===true);
   }
-  const papers = [...references].map(([pmid,flagged]) => {
-    const paper = byPMID.get(pmid), a = appraisals.find(a=>a.pmid===pmid);
-    return { pmid, title: paper?.title || a?.title || `PubMed record ${pmid}`, citation: a?.citation || '', url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, retracted: paper?.retracted === true || a?.sourceRetracted === true || flagged };
+  const papers=[...references].map(([id,flagged])=>{
+    const ref=paperReference(id),paper=saved.get(id),a=appraisals.find(a=>a.paperId===id);
+    return {pmid:ref.pmid,...(ref.doi?{doi:ref.doi}:{}), title:paper?.title||a?.title||(ref.pmid?`PubMed record ${ref.pmid}`:`DOI ${ref.doi}`),citation:a?.citation||'',url:ref.url,retracted:paper?.retracted===true||a?.sourceRetracted===true||flagged};
   });
-  return { appraisals, papers, missingAppraisals: [...ids].filter(id=>!verified.has(id)) };
+  return {appraisals,papers,missingAppraisals:[...ids].filter(id=>!verified.has(id))};
 }
 export function portfolioScope(filters = {}, now = new Date()) {
   return `Dates: ${filters.from || 'any start'} to ${filters.to || 'any end'}; activity: ${filters.kind || 'all'}; text: ${filters.term || 'any'}; follow-up: ${filters.followUp === 'recorded' ? 'recorded' : filters.followUp === 'missing' ? 'not recorded' : 'all'}${filters.review ? `; review dates: ${{due:'due today or earlier',upcoming:'future dates',undated:'no date'}[filters.review] || filters.review} (evaluated ${localDay(now)})` : ''}`;

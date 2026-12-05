@@ -1,4 +1,4 @@
-import { safeURL, defaultFilters } from './research.js';
+import { safeURL, defaultFilters, paperReference, doiPaperID } from './research.js';
 export const emptyWorkspace = () => ({ saved: [], reflections: [], searches: [], appraisals: [], teachingPlans: [], studySets: [] });
 const fail = message => { throw new Error(message); };
 const str = (v, max, label, required = false) => {
@@ -14,25 +14,30 @@ function unique(items, key, label) {
 export function validateWorkspace(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) fail('Invalid workspace.');
   const saved = list(input.saved, 500, 'saved papers').map(p => {
-    if (!p || !/^\d{1,9}$/.test(p.pmid) || p.id !== `MED:${p.pmid}`) fail('Invalid paper identifier.');
+    const ref=paperReference(p?.id);
+    if (!ref || (p.pmid ?? '')!==ref.pmid || (ref.doi && doiPaperID(p.doi)!==p.id)) fail('Invalid paper identifier.');
     const doi = str(p.doi, 1000, 'DOI');
     if (doi && !/^10\.\d{4,9}\/[^\s"<>\\]+$/i.test(doi)) fail('Invalid DOI.');
     const link = url => { if (!safeURL(url)) fail('Invalid full-text URL.'); return safeURL(url); };
     const paper = {
-      id: p.id, pmid: p.pmid, title: str(p.title, 4000, 'paper title', true), authors: str(p.authors, 12000, 'authors'),
+      id: p.id, pmid: ref.pmid, title: str(p.title, 4000, 'paper title', true), authors: str(p.authors, 12000, 'authors'),
       authorList: list(p.authorList || [], 1000, 'author names').map(a => str(a, 500, 'author name')),
       journal: str(p.journal, 2000, 'journal'), year: str(p.year, 20, 'year'), date: str(p.date, 30, 'date'),
-      volume: str(p.volume, 100, 'volume'), issue: str(p.issue, 100, 'issue'), pages: str(p.pages, 100, 'pages'), doi,
+      volume: str(p.volume, 100, 'volume'), issue: str(p.issue, 100, 'issue'), pages: str(p.pages, 100, 'pages'), doi:ref.doi||doi,
       abstract: str(p.abstract, 80000, 'abstract'), types: list(p.types || [], 100, 'publication types').map(t => str(t, 200, 'publication type')),
       openAccess: p.openAccess === true, retracted: p.retracted === true,
       fullText: p.fullText ? link(p.fullText) : null,
       fullTextLinks: list(p.fullTextLinks || [], 50, 'full-text links').map(l => ({ url: link(l.url), style: str(l.style, 100, 'link style'), provider: str(l.provider, 200, 'link provider') })),
-      recordURL: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`, indexedURL: `https://europepmc.org/article/MED/${p.pmid}`,
+      recordURL: ref.url, indexedURL: ref.pmid?`https://europepmc.org/article/MED/${ref.pmid}`:ref.url,
       retrievedAt: str(p.retrievedAt, 100, 'retrieval time'), savedAt: str(p.savedAt, 100, 'saved time'),
       notes: str(p.notes, 20000, 'paper notes'), collection: str(p.collection, 80, 'collection')
     };
+    if (ref.doi && p.openAlexURL) {
+      if (typeof p.openAlexURL!=='string' || !/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(p.openAlexURL)) fail('Invalid OpenAlex provenance.');
+      Object.assign(paper,{openAlexURL:p.openAlexURL,indexedURL:p.openAlexURL});
+    }
     if (p.abstractSource) {
-      if (p.abstractSource !== 'PubMed (NCBI)' || !['available', 'notIndexed'].includes(p.abstractStatus) || !Number.isFinite(Date.parse(p.abstractRetrievedAt)) || (p.abstractStatus === 'available') !== Boolean(paper.abstract.trim())) fail('Invalid abstract provenance.');
+      if (!ref.pmid || p.abstractSource !== 'PubMed (NCBI)' || !['available', 'notIndexed'].includes(p.abstractStatus) || !Number.isFinite(Date.parse(p.abstractRetrievedAt)) || (p.abstractStatus === 'available') !== Boolean(paper.abstract.trim())) fail('Invalid abstract provenance.');
       Object.assign(paper, { abstractSource: p.abstractSource, abstractStatus: p.abstractStatus, abstractRetrievedAt: str(p.abstractRetrievedAt, 100, 'abstract retrieval time'), abstractCopyright: str(p.abstractCopyright, 10000, 'abstract copyright') });
     }
     return paper;
@@ -42,14 +47,15 @@ export function validateWorkspace(input) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || !Number.isFinite(Date.parse(r.date)) || new Date(r.date).toISOString().slice(0, 10) !== r.date) fail('Invalid reflection date.');
     if (r.followUpDate && (!/^\d{4}-\d{2}-\d{2}$/.test(r.followUpDate) || !Number.isFinite(Date.parse(r.followUpDate)) || new Date(r.followUpDate).toISOString().slice(0,10) !== r.followUpDate || r.followUpDate < r.date)) fail('Choose a valid review date on or after the activity date.');
     if (!Number.isInteger(r.minutes) || r.minutes < 1 || r.minutes > 1440) fail('Invalid learning time.');
-    if (r.appraisalId && (!/^[a-zA-Z0-9_-]{1,100}$/.test(r.appraisalId) || !/^MED:\d{1,9}$/.test(r.paperId) || !['abstract', 'fullText'].includes(r.basis))) fail('Invalid linked appraisal reflection.');
-    return { id: r.id, date: r.date, minutes: r.minutes, title: str(r.title, 180, 'reflection title', true), kind: str(r.kind, 100, 'activity', true), learning: str(r.learning, 10000, 'learning', true), action: str(r.action, 10000, 'next step', true), source: str(r.source, 1000, 'source'), ...(r.sourceRetracted === true || saved.some(p => p.id === r.paperId && p.retracted) ? { sourceRetracted: true } : {}), outcome: str(r.outcome, 6000, 'follow-up outcome'), followUpDate: str(r.followUpDate, 10, 'follow-up date'), ...(r.appraisalId ? { appraisalId: str(r.appraisalId, 100, 'linked appraisal'), paperId: str(r.paperId, 100, 'linked paper'), basis: str(r.basis, 30, 'reflection reading basis') } : {}) };
+    if (r.appraisalId && (!/^[a-zA-Z0-9_-]{1,100}$/.test(r.appraisalId) || !paperReference(r.paperId) || !['abstract', 'fullText'].includes(r.basis))) fail('Invalid linked appraisal reflection.');
+    return { id: r.id, date: r.date, minutes: r.minutes, title: str(r.title, 180, 'reflection title', true), kind: str(r.kind, 100, 'activity', true), learning: str(r.learning, 10000, 'learning', true), action: str(r.action, 10000, 'next step', true), source: str(r.source, 1000, 'source'), ...(r.sourceRetracted === true || saved.some(p => p.id === r.paperId && p.retracted) ? { sourceRetracted: true } : {}), outcome: str(r.outcome, 6000, 'follow-up outcome'), followUpDate: str(r.followUpDate, 10, 'follow-up date'), ...(r.appraisalId ? { appraisalId: str(r.appraisalId, 100, 'linked appraisal'), paperId: str(r.paperId, 484, 'linked paper'), basis: str(r.basis, 30, 'reflection reading basis') } : {}) };
   });
   const appraisals = list(input.appraisals || [], 1000, 'appraisals').map(a => {
-    if (!a || !/^[a-zA-Z0-9_-]{1,100}$/.test(a.id) || !/^\d{1,9}$/.test(a.pmid) || a.paperId !== `MED:${a.pmid}`) fail('Invalid appraisal identifier.');
+    const ref=paperReference(a?.paperId);
+    if (!ref || !/^[a-zA-Z0-9_-]{1,100}$/.test(a.id) || (a.pmid??'')!==ref.pmid) fail('Invalid appraisal identifier.');
     if (!Number.isFinite(Date.parse(a.updatedAt))) fail('Invalid appraisal time.');
     if (!['notRead', 'abstract', 'fullText'].includes(a.basis)) fail('Invalid appraisal reading basis.');
-    const result = { id: a.id, paperId: a.paperId, pmid: a.pmid, sourceRetracted: a.sourceRetracted === true || saved.some(p => p.id === a.paperId && p.retracted), basis: a.basis, title: str(a.title, 4000, 'appraisal paper title', true), citation: str(a.citation, 20000, 'appraisal citation'), design: str(a.design, 200, 'study design'), updatedAt: str(a.updatedAt, 100, 'appraisal time') };
+    const result = { id: a.id, paperId: a.paperId, pmid: ref.pmid, sourceRetracted: a.sourceRetracted === true || saved.some(p => p.id === a.paperId && p.retracted), basis: a.basis, title: str(a.title, 4000, 'appraisal paper title', true), citation: str(a.citation, 20000, 'appraisal citation'), design: str(a.design, 200, 'study design'), updatedAt: str(a.updatedAt, 100, 'appraisal time') };
     for (const key of ['question', 'findings', 'strengths', 'limitations', 'applicability', 'uncertainties', 'nextStep']) result[key] = str(a[key], 5000, 'appraisal notes');
     return result;
   });

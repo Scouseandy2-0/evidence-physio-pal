@@ -1,3 +1,4 @@
+import {paperReference} from './research.js';
 export const workspaceTypes = { all: 'Everything', paper: 'Saved papers', appraisal: 'Appraisals', reflection: 'CPD reflections', teaching: 'Teaching sessions', revision: 'Revision cards' };
 const normalize = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en-GB');
 const compact = value => String(value || '').replace(/\s+/g,' ').trim();
@@ -57,16 +58,16 @@ export function searchWorkspace(workspace, term, { type='all', limit=60 } = {}) 
     :record.references.some(ref=>ref.enteredDOI===identifier.value||(
       /^[1-9]\d{0,8}$/.test(ref.pmid)&&(savedByPMID.get(ref.pmid)??citationSnapshotDOI(ref.citation))===identifier.value));
   const records=[];
-  for(const p of workspace.saved) records.push({type:'paper',id:p.id,references:[{pmid:p.pmid}],title:p.title,text:[p.authors,...(p.authorList||[]),p.journal,p.year,p.date,...(p.types||[]),p.pmid,p.doi,p.collection,p.notes,p.abstract].join(' '),meta:p.collection || p.journal || `PMID ${p.pmid}`});
-  for(const a of workspace.appraisals) records.push({type:'appraisal',id:a.id,references:[{pmid:a.pmid,citation:a.citation}],title:a.title,text:[a.pmid,a.citation,a.design,a.question,a.findings,a.strengths,a.limitations,a.applicability,a.uncertainties,a.nextStep].join(' '),meta:`Appraisal · PMID ${a.pmid}`});
+  for(const p of workspace.saved) records.push({type:'paper',id:p.id,references:[{pmid:p.pmid,...(paperReference(p.id)?.doi?{enteredDOI:paperReference(p.id).doi}:{})}],title:p.title,text:[p.authors,...(p.authorList||[]),p.journal,p.year,p.date,...(p.types||[]),p.pmid,p.doi,p.collection,p.notes,p.abstract].join(' '),meta:p.collection || p.journal || (p.pmid?`PMID ${p.pmid}`:`DOI ${p.doi}`)});
+  for(const a of workspace.appraisals) records.push({type:'appraisal',id:a.id,references:[{pmid:a.pmid,citation:a.citation,enteredDOI:paperReference(a.paperId)?.doi}],title:a.title,text:[a.pmid,a.citation,a.design,a.question,a.findings,a.strengths,a.limitations,a.applicability,a.uncertainties,a.nextStep].join(' '),meta:a.pmid?`Appraisal · PMID ${a.pmid}`:'Appraisal · DOI'});
   for(const r of workspace.reflections){
-    const pmid=r.paperId?.startsWith('MED:')?r.paperId.slice(4):null;
+    const linked=paperReference(r.paperId),pmid=linked?.pmid;
     const linkedAppraisal=appraisalsById?.get(r.appraisalId);
     const citation=linkedAppraisal?.pmid===pmid?linkedAppraisal?.citation:undefined;
     // A standalone reflection may have an exact publication identifier in its
     // Source field, not just in its free text. A formal paper link takes priority.
-    const source=pmid?null:workspaceIdentifier(r.source);
-    const references=pmid?[{pmid,citation}]:source?.type==='pmid'?[{pmid:source.value}]:
+    const source=linked?null:workspaceIdentifier(r.source);
+    const references=pmid?[{pmid,citation}]:linked?.doi?[{enteredDOI:linked.doi}]:source?.type==='pmid'?[{pmid:source.value}]:
       source?.type==='doi'?[{enteredDOI:source.value}]:[];
     records.push({type:'reflection',id:r.id,references,
       title:r.title,text:[r.kind,r.learning,r.action,r.outcome,r.source,r.date,r.followUpDate].join(' '),meta:`${r.date} · ${r.kind}`});

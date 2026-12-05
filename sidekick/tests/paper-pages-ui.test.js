@@ -358,7 +358,7 @@ test('paper access offers an indexed repository copy and external institutional 
   assert.ok([...panel.querySelectorAll('a')].some(a=>a.getAttribute('href')==='https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/'));
   const access=[...document.querySelectorAll('.paper-record details')].find(d=>d.querySelector('summary').textContent==='Check access through your institution');
   assert.match(access.textContent,/Access is not confirmed/);
-  assert.deepEqual([...access.querySelectorAll('a')].map(a=>a.getAttribute('href')),['https://library.nhs.uk/knowledgehub/','https://my.openathens.net/']);
+  assert.deepEqual([...access.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')),['https://library.nhs.uk/knowledgehub/','https://my.openathens.net/']);
   assert.ok([...access.querySelectorAll('a')].every(a=>a.getAttribute('rel')==='noopener noreferrer'&&a.getAttribute('target')==='_blank'));
   assert.equal(calls.length,1);
  });
@@ -377,7 +377,7 @@ test('an exact DOI missing from the PubMed index offers the publisher, not a fal
 test('OpenAlex is user initiated, keeps results separate and opens the existing PMID paper workflow',async()=>{
  await app('#research',async(url,options)=>{
   const search=JSON.parse(options.body);
-  if(search.provider==='openalex')return Response.json({provider:'OpenAlex',papers:[
+  if(search.provider==='openalex')return Response.json({provider:'OpenAlex',doiWorkspace:true,papers:[
     {id:'https://openalex.org/W123',title:'Fictional with PMID',pmid:'456',doi:'10.1234/work'},
     {id:'https://openalex.org/W124',title:'Fictional DOI only',doi:'10.1234/other'}
   ]});
@@ -390,10 +390,35 @@ test('OpenAlex is user initiated, keeps results separate and opens the existing 
   assert.equal(calls.length,1);
   assert.equal(JSON.parse(calls[0].options.body).provider,'openalex');
   const links=[...document.querySelectorAll('#openalex-results a')].filter(a=>a.getAttribute('href').startsWith('#paper/'));
-  assert.equal(links.length,1);assert.match(document.querySelector('#openalex-results').textContent,/cannot yet be saved or appraised/);
+  assert.equal(links.length,2);assert.match(links[1].getAttribute('href'),/^#paper\/doi\//);
   assert.match(document.querySelector('#results').textContent,/Your next discovery/);
   await ctx.follow(links[0]);
   assert.equal(document.querySelector('#paper-heading').textContent,'Fictional paper 456');
   assert.ok(document.querySelector('[data-save]'));assert.ok(document.querySelector('[data-appraise]'));
+ });
+});
+
+test('OpenAlex DOI-only paper is saved and appraised with its DOI, not a synthetic PubMed ID',async()=>{
+ await app('#research',async()=>Response.json({provider:'OpenAlex',doiWorkspace:true,papers:[{id:'https://openalex.org/W124',title:'Fictional DOI only',doi:'10.1234/other'}]}),async ctx=>{
+  const {document}=ctx;document.querySelector('#research-search input').value='fictional';
+  document.querySelector('#openalex-search').click();await tick();await tick();
+  await ctx.follow(document.querySelector('#openalex-results [data-detail]'));
+  assert.match(document.querySelector('#paper-heading').textContent,/Fictional DOI only/);
+  assert.equal(document.querySelector('#paper-abstract-action'),null);
+  document.querySelector('[data-appraise]').click();await tick();await flush(ctx);
+  assert.equal(ctx.stored.saved[0].id,'DOI:10.1234/other');assert.equal(ctx.stored.saved[0].pmid,'');
+  assert.equal(ctx.stored.appraisals[0].paperId,ctx.stored.saved[0].id);
+  assert.equal(ctx.calls.length,1);
+ });
+});
+
+test('library route preference can select or clear an approved institutional entry point',async()=>{
+ await app('#paper/456',async()=>Response.json(payload(['456'])),async({document,window,calls})=>{
+  const choice=document.querySelector('#library-preference'),link=document.querySelector('#preferred-library');
+  choice.value='athens';choice.dispatchEvent(new window.Event('change',{bubbles:true}));
+  assert.equal(link.hidden,false);assert.equal(link.getAttribute('href'),'https://my.openathens.net/');
+  choice.value='';choice.dispatchEvent(new window.Event('change',{bubbles:true}));
+  assert.equal(link.hidden,true);assert.equal(link.getAttribute('href'),null);
+  assert.equal(calls.length,1);
  });
 });

@@ -261,3 +261,28 @@ export function toRIS(papers) {
   });
   return records.length ? records.join('\r\n\r\n') + '\r\n' : '';
 }
+
+// MED keys retain their existing exact form; DOI keys do not invent a PMID.
+export function doiPaperID(doi) {
+  if (typeof doi !== 'string' || doi.length > 480) return null;
+  const canonical=doi.toLowerCase(), url=doiURL(canonical);
+  return url && canonical.length<=480 && url.length<=1000 ? 'DOI:'+canonical : null;
+}
+export function paperReference(id) {
+  if(typeof id!=='string')return null;
+  const p=/^MED:(\d{1,9})$/.exec(id);
+  if(p)return {pmid:p[1],doi:'',url:'https://pubmed.ncbi.nlm.nih.gov/'+p[1]+'/'};
+  const doi=id.startsWith('DOI:')?id.slice(4):'';
+  return doi && doiPaperID(doi)===id ? {pmid:'',doi,url:doiURL(doi)} : null;
+}
+export function openAlexDOIPaper(p, now = new Date()) {
+  const id=doiPaperID(p?.doi);
+  if(!id||p.pmid||typeof p.title!=='string'||!p.title.trim()||typeof p.id!=='string'||!/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(p.id))return null;
+  const ref=paperReference(id), oa=typeof p.oaURL==='string'?safeURL(p.oaURL):null;
+  const authorList=Array.isArray(p.authors)?p.authors.filter(a=>typeof a==='string').slice(0,8).map(a=>a.slice(0,100)):[];
+  return {id,doi:ref.doi,pmid:'',title:p.title.slice(0,500),authors:authorList.join(', '),authorList,
+    journal:typeof p.source==='string'?p.source.slice(0,160):'',year:Number.isInteger(p.year)?String(p.year):'',
+    openAccess:!!oa,retracted:p.retracted===true,fullText:oa,
+    fullTextLinks:oa?[{url:oa,style:'full text',provider:'OpenAlex'}]:[],openAlexURL:p.id,
+    recordURL:ref.url,indexedURL:p.id,retrievedAt:now.toISOString()};
+}

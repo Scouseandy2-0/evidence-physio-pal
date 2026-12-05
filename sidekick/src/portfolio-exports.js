@@ -1,4 +1,5 @@
 // Loaded only when a portfolio PDF or Word document is requested. No remote conversion.
+import {appraisalSourceURL} from '../web/appraisal.js';
 import pdfMake from 'pdfmake/build/pdfmake.js';
 import virtualFonts from 'pdfmake/build/vfs_fonts.js';
 import {Document,Paragraph,TextRun,Bookmark,InternalHyperlink,ExternalHyperlink,HeadingLevel,Packer,Footer,PageNumber,AlignmentType} from 'docx';
@@ -40,7 +41,7 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
  heading('Evidence appendix');text('Appraisals below are current saved notes at export and may have changed since the reflection. They are reader-authored notes, not an app quality assessment.');
  for(const paper of evidence.papers){text(paper.title);sections.push({kind:'link',text:paper.url,url:paper.url});if(paper.citation)text(paper.citation);if(paper.retracted)text('WARNING: source marked as retracted in the saved index record.');}
  for(const a of evidence.appraisals){
-  heading(`Paper appraisal: ${a.title}`,2);if(a.sourceRetracted)text('WARNING: source marked as retracted. Check the original record and retraction notice.');text(a.citation);sections.push({kind:'link',text:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`,url:`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`});text(`Appraisal ID: ${a.id} · Last edited: ${a.updatedAt}`);text(`Reading basis: ${basisLabels[a.basis] || 'Not recorded'}`);field('Study design (recorded by me)',a.design);
+  heading(`Paper appraisal: ${a.title}`,2);if(a.sourceRetracted)text('WARNING: source marked as retracted. Check the original record and retraction notice.');text(a.citation);const source=appraisalSourceURL(a);if(source)sections.push({kind:'link',text:source,url:source});text(`Appraisal ID: ${a.id} · Last edited: ${a.updatedAt}`);text(`Reading basis: ${basisLabels[a.basis] || 'Not recorded'}`);field('Study design (recorded by me)',a.design);
   for(const [key,label]of appraisalFields)field(label,a[key]);
   text('Personal appraisal notes, not an automatic evidence grade or an accredited checklist.');
  }

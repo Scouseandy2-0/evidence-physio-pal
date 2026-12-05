@@ -156,7 +156,7 @@ async function openAlexSearch(request,env,input) {
     const response=await fetch(query.url,{credentials:'omit',redirect:'error',signal:controller.signal,headers:{accept:'application/json'}});
     if(!response.ok){void response.body?.cancel().catch(()=>{});return json({error:response.status===429?'OpenAlex has reached its provider limit. Try the normal search instead.':'OpenAlex is temporarily unavailable.'},response.status===429?429:503);}
     const papers=openAlexResults(await readPublicationJSON(response,256*1024),query.exact);
-    return json({provider:'OpenAlex',papers});
+    return json({provider:'OpenAlex',doiWorkspace:env.DOI_WORKSPACE==='true',papers});
   }catch{return json({error:'OpenAlex could not return results. Your normal search is unchanged.'},503);}
   finally{clearTimeout(timer);}
 }

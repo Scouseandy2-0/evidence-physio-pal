@@ -375,3 +375,20 @@ test('old tabs cannot strip a retained reflection retraction warning after linke
  assert.equal((await workspaceAPI(req('warning-reflection','PUT',{revision:1,workspace}),env)).status,200);
  const stored=await(await workspaceAPI(req('warning-reflection'),env)).json();assert.equal(stored.workspace.reflections[0].sourceRetracted,true);
 });
+
+test('new DOI records are flag-gated; flag-off preserves readback and edits without admitting new linked records', async () => {
+  const DB=database();
+  const p={id:'DOI:10.1234/fiction',doi:'10.1234/fiction',pmid:'',title:'Fictional bibliography'};
+  const workspace={...emptyWorkspace(),saved:[p]};
+  const owner='fictional-doi-owner';
+  const put=(revision,workspace,flag=false)=>workspaceAPI(req(owner,'PUT',{revision,workspace}),{DB,...(flag?{DOI_WORKSPACE:'true'}:{})});
+  assert.equal((await put(0,workspace)).status,409);
+  assert.equal((await put(0,workspace,true)).status,200);
+  const record=await (await workspaceAPI(req(owner),{DB})).json();
+  assert.equal(record.workspace.saved[0].id,p.id);
+  assert.equal((await put(1,{...workspace,saved:[{...p,notes:'A new note'}]})).status,200);
+  const appraisal={id:'doiappr',paperId:p.id,pmid:'',title:p.title,basis:'notRead',updatedAt:'2026-12-05T00:00:00Z'};
+  assert.equal((await put(2,{...workspace,appraisals:[appraisal]})).status,409);
+  assert.equal((await put(2,{...workspace,appraisals:[appraisal]},true)).status,200);
+  assert.equal((await put(2,{...workspace,appraisals:[appraisal]},true)).status,409);
+});

@@ -1,4 +1,4 @@
-import {appraisalFields,basisLabels} from './appraisal.js';
+import {appraisalFields,basisLabels,appraisalSourceURL} from './appraisal.js';
 import {readingLabels,teachingAgendaCheck,teachingSourceCheck} from './teaching.js';
 import {recallLabels,revisionPracticeNote,revisionPracticeQuestions} from './study.js';
 export const learningTitles={appraisal:'My paper appraisal',teaching:'My draft teaching plan',revision:'My personal revision set'};
@@ -7,7 +7,7 @@ export function learningSections(kind,record,now=new Date()){
  const out=[{kind:'title',text:learningTitles[kind]},{kind:'text',text:`PhysioSidekick · Exported ${now.toISOString()}`}];
  const printable=(value,fallback)=>value == null || !String(value).trim() ? fallback : String(value);
  const text=value=>out.push({kind:'text',text:printable(value,'Not recorded')}),heading=(value,level)=>out.push({kind:'heading',text:printable(value,'Untitled'),...(level?{level}:{})}),field=(label,value)=>{out.push({kind:'label',text:label});text(value);};
- const paper=source=>{if(!/^[1-9]\d{0,8}$/.test(source.pmid))throw Error('The source has no valid PMID.');text(source.title);text(source.citation);const url=`https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/`;out.push({kind:'link',text:url,url});if(source.retracted)text('WARNING: marked as retracted in the attached index record. Check the retraction notice.');};
+ const paper=source=>{const url=appraisalSourceURL(source);if(!url)throw Error('The source has no matching DOI or PMID.');text(source.title);text(source.citation);out.push({kind:'link',text:url,url});if(source.retracted)text('WARNING: marked as retracted in the attached index record. Check the retraction notice.');};
  heading(record.title);text(`Last edited: ${record.updatedAt || 'Not recorded'}`);
  if(kind==='appraisal'){
   text('Personal appraisal notes, not an automatic evidence grade or an accredited checklist. Reading basis is self-reported. Check the original paper and use a design-specific checklist where appropriate.');
