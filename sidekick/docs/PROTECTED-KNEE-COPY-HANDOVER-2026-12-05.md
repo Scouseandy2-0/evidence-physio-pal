@@ -56,6 +56,7 @@ matched the pinned candidate SHA-256. The deployment table showed the
 candidate Ready and `4abd765a` alone at 100% before promotion.
 After promotion, Cloudflare showed `e7de026e` Ready at 100%, with
 `4abd765a` still Ready as rollback. The 23 post-deploy signed-out
-checks passed. The signed-in after-asset checksum is still pending.
+checks passed. A fresh signed-in Chrome download matched the pinned after-asset
+SHA-256 exactly, confirming the revised wording bytes are served by the preview.
 No settings, bindings, scheduled jobs, credentials, real records,
 public signup or live billing were changed.
