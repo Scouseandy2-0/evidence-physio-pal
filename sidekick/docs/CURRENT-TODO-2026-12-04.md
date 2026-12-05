@@ -1,3 +1,15 @@
+# 5 December Stripe cancellation and refunds checkpoint
+
+[Stripe sandbox provider receipt](STRIPE-CANCEL-REFUND-REHEARSAL-2026-12-05.md):
+the £7.99 first-charge and £79 annual renewal refunds each posted exactly
+once after retry. Stripe kept the subscription active after stop-renewal
+was scheduled, then ended it without charging again. Fixture cleanup
+passed. Do not repeat Checkout, portal opening, or these provider checks.
+The remaining billing acceptance is self-service portal cancellation and
+durable customer notices. Live billing and public registration stay off.
+
+---
+
 # 5 December support and launch preparation
 
 - [Fictional support, data request and outage drill](SUPPORT-OPS-REHEARSAL-2026-12-05.md)
