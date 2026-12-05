@@ -46,20 +46,29 @@ approval is already recorded and should not be repeated.
 
 ## Qualified independent security review
 
-Use the accepted [preview release](USABILITY-PREVIEW-RELEASE-2026-12-05.md),
-[VoiceOver overlay](VOICEOVER-POLISH-2026-12-05.md),
-[supplier evidence](EMAIL-SUPPLIER-ACCOUNT-EVIDENCE-2026-12-04.md),
-[fictional hosted and restore handover](DOT-QA-HANDOVER-2026-12-03.md) and
-[paused recovery checkpoint](PASSKEY-OPERATOR-DURABILITY-2026-12-05.md).
-Pin the current Worker version and matching source for review. Review
-design and defensive evidence for preview access, per-account data isolation,
-session/owner continuity, passkey and recovery controls, backup/erasure,
-secrets/logging and disabled billing. Use only a separately authorised
-disposable target with fictional accounts and no real credentials or data.
-Record scope, tested controls, findings, impact, fixes and retest results.
-Do not infer an external assessment from developer QA, family pilot or a
-successful browser visit.
+**Status: evidence ready; independent decision outstanding.** This supersedes
+the historical release references for security review, not the original
+owner preview approval. Do not sign off from the owner walkthrough or local
+test results alone.
 
-Status: briefs prepared, family pilot not yet invited, neither formal review
-complete. No names, personal emails, real workspaces, tokens or access details
-belong in this handover.
+| Evidence | What it establishes |
+| --- | --- |
+| [Protected preview e7de026e](PROTECTED-KNEE-COPY-HANDOVER-2026-12-05.md) | Exact Worker and rollback receipts; 23 post-deploy signed-out checks; verified signed-in readback of the changed asset. |
+| [Development checkpoint c6e8761](NEXT-TWENTY-5-2026-12-05.md) | 771 local tests and packaged/fictional browser checks; **not** the currently deployed Worker. |
+| Targeted developer verification, 5 December 2026 | 95 local checks passed across access, accounts, secret-handling boundaries, save recovery, privacy-operation guards and release controls. The npm advisory audit returned zero reported findings for the lockfile; this does not assess application bugs. |
+| Hosted read-only verification, 5 December 2026 | Six anonymous checks passed for the gate, login/security headers and protected resources. No sign-in attempts, real records or writes. |
+| [Supplier evidence](EMAIL-SUPPLIER-ACCOUNT-EVIDENCE-2026-12-04.md) and [paused invited-user recovery](PASSKEY-OPERATOR-DURABILITY-2026-12-05.md) | Recorded supplier boundaries and the separate invited-user recovery hold. Not an independent settings audit. |
+
+Review the exact intended release and its environment as distinct from
+development. Assess the existing evidence for access and private assets,
+per-account separation, session and owner continuity, recovery scope,
+backup/deletion, provider configuration, logging and secrets. Use only a
+separately authorised disposable target with fictional accounts and data.
+No owner credentials, live billing, private recovery data or real records.
+
+A qualified independent reviewer records scope and version, evidence,
+blocked or unreviewed controls, findings, remediation/retest and an explicit
+decision with limitations. Verify any claimed approval against the private
+original; a review of one build is not a sign-off of later changes. Do not
+put reviewer details, real records or secrets in GitHub. No external review
+has been commissioned or completed here; public access and sales stay off.
