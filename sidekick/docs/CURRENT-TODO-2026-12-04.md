@@ -1,8 +1,18 @@
+# 5 December cancellation notice delivery checkpoint
+
+[Provider-to-inbox receipt](CANCELLATION-NOTICE-QA-2026-12-05.md): one approved
+fictional cancellation notice reached the owner's Gmail inbox via Resend.
+No repeat needed. The automatic app workflow remains off: verified customer
+recipient mapping, dispatch and end-to-end webhook-to-inbox acceptance are
+still release gates. No preview or live billing change.
+
+---
+
 # 5 December development handover: ten launch-readiness improvements
 
 [Changes, evidence and remaining gates](LAUNCH-READINESS-TEN-2026-12-05.md).
 Cancellation notice copy, an isolated outbox and no-send verification are in
-development; actual email delivery remains off and unverified. Support,
+development; automated cancellation email remains off. Support,
 saved-paper filtering, privacy operations, release checks and backup import
 were improved locally. No preview deployment, live billing, public
 registration, real account changes or anatomy work.
