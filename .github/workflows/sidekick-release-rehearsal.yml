@@ -9,6 +9,9 @@ on:
       - sidekick/qa/deploy/owner-transition-main.mjs
       - sidekick/wrangler.jsonc
       - sidekick/scripts/protected-preview-release.mjs
+      - sidekick/scripts/protected-appjs-rehearsal.mjs
+      - sidekick/docs/NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md
+      - sidekick/tests/protected-appjs-rehearsal.test.js
       - sidekick/tests/protected-preview-release.test.js
   workflow_dispatch:
 permissions:
@@ -27,5 +30,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/protected-preview-release.test.js
+      - run: node --test tests/protected-preview-release.test.js tests/protected-appjs-rehearsal.test.js
       - run: node scripts/protected-preview-release.mjs --rehearse
+      - name: Reconstruct and check the last verified app.js-only pair
+        run: |
+          node scripts/protected-appjs-rehearsal.mjs --prepare
+          node --check dist-appjs-rehearsal/incumbent-pinned.mjs
+          node --check dist-appjs-rehearsal/compatible-rollback.mjs

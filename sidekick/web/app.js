@@ -1142,20 +1142,97 @@ function downloadWorkspaceBackup(recovery = false) {
 const privacyRequestLabels={access:'Access my personal data',correction:'Correct my personal data',erasure:'Request erasure / close my app workspace',restriction:'Restrict use of my personal data',objection:'Object to use of my personal data',portability:'Request a portable copy'};
 async function privacyRequests(admin=false){
  const signed=!!sync?.account&&sync.mode!=='trial';
- openDialog(`<h2 id="dialog-title">${admin?'Owner privacy inbox':'Privacy requests'}</h2><p>${admin?'Requests are verified through account sign-in. This inbox does not send email or erase learning records. Respond through the support mailbox; close a case only after completing and recording the response.':'You can request access, correction, erasure, restriction, portability or object to data use. This records your account reference, sign-in email, selected request type and date. No portfolio text or identity documents are requested. Submission does not itself erase records or cancel billing.'}</p><p><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a> · <a href="mailto:support@physiosidekick.com?subject=PhysioSidekick%20privacy%20request">Email a privacy request instead</a></p><p class="subtle">Do not email patient information, passwords, verification codes or identity documents. If you already have a request reference, include it instead of private records.</p>${!signed?'<p>Sign in for an account-verified request. Email is available without signing in.</p><a class="button" href="'+accountSignInURL('/')+'" target="_top">Sign in</a>':admin?'<button class="button secondary" id="purge-privacy">Review deleting expired closed requests</button>':`<form id="privacy-request-form"><div class="field"><label for="privacy-kind">Request type</label><select id="privacy-kind" required><option value="">Choose a request</option>${Object.entries(privacyRequestLabels).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><button class="button" type="submit">Submit verified request</button></form><p>For an immediate copy, use Export workspace backup in Your data & privacy. For removal of active learning content, use its confirmed Clear saved learning records control. Those actions do not erase supplier backups or account/eligibility records.</p>`}<p id="privacy-request-status" role="status"></p><div id="privacy-request-list"></div>${!admin&&membership().kind==='owner'?'<button class="text-button" id="privacy-owner-inbox">Open owner privacy inbox</button>':''}`);
+ const ownerTools=admin?`<section aria-labelledby="privacy-triage-heading"><h3 id="privacy-triage-heading">Review open requests</h3><div class="field"><label for="privacy-target-filter">Show cases</label><select id="privacy-target-filter"><option value="all">All loaded open cases</option><option value="target">App target today or earlier</option></select></div><p class="subtle">This filter applies only to loaded cases. App response targets are planning aids, not legal deadlines.</p><p id="privacy-triage-summary" class="subtle"></p><div class="button-row"><button class="button secondary" type="button" id="refresh-privacy-pages">Refresh open requests</button><button class="button secondary" type="button" id="purge-privacy">Review deleting expired closed requests</button></div></section>`:'';
+ openDialog(`<h2 id="dialog-title">${admin?'Owner privacy inbox':'Privacy requests'}</h2><p>${admin?'Requests are verified through account sign-in. This inbox does not send email or erase learning records. Respond through the support mailbox; close a case only after completing and recording the response.':'You can request access, correction, erasure, restriction, portability or object to data use. This records your account reference, sign-in email, selected request type and date. No portfolio text or identity documents are requested. Submission does not itself erase records or cancel billing.'}</p><p><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a> · <a href="mailto:support@physiosidekick.com?subject=PhysioSidekick%20privacy%20request">Email a privacy request instead</a></p><p class="subtle">Do not email patient information, passwords, verification codes or identity documents. If you already have a request reference, include it instead of private records.</p>${!signed?'<p>Sign in for an account-verified request. Email is available without signing in.</p><a class="button" href="'+accountSignInURL('/')+'" target="_top">Sign in</a>':admin?ownerTools:`<form id="privacy-request-form"><div class="field"><label for="privacy-kind">Request type</label><select id="privacy-kind" required><option value="">Choose a request</option>${Object.entries(privacyRequestLabels).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><button class="button" type="submit">Submit verified request</button></form><p>For an immediate copy, use Export workspace backup in Your data & privacy. For removal of active learning content, use its confirmed Clear saved learning records control. Those actions do not erase supplier backups or account/eligibility records.</p>`}<p id="privacy-request-status" role="status"></p>${admin&&signed?'<h3 id="privacy-admin-list-heading" tabindex="-1">Loaded open requests</h3><p id="privacy-page-status" role="status" aria-atomic="true"></p>':''}<div id="privacy-request-list"></div>${admin&&signed?'<button class="button secondary" type="button" id="load-more-privacy" hidden>Load more open requests</button>':''}${!admin&&membership().kind==='owner'?'<button class="text-button" id="privacy-owner-inbox">Open owner privacy inbox</button>':''}`);
  const status=document.querySelector('#privacy-request-status'),list=document.querySelector('#privacy-request-list');
  const endpoint=admin?'/api/privacy-admin':'/api/privacy-requests';
  const call=async(method='GET',body)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch(endpoint,{method,signal:controller.signal,credentials:'same-origin',...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok)throw Error(data.error||'The request could not be confirmed. Email support instead.');return data;}catch(error){if(error.name==='AbortError')throw Error('The request took too long to confirm. Keep any reference and email support instead.');throw error;}finally{clearTimeout(timer);}};
- const load=async()=>{
-  try{const data=await call();if(!list.isConnected)return;list.innerHTML=`<h3>${admin?`Open requests: ${data.totalOpen} (showing up to 50, oldest first)`:'Your most recent requests'}</h3>${data.requests.length?data.requests.map(r=>`<article class="teaching-summary"><h4>${esc(privacyRequestLabels[r.kind]||'Privacy request')} · ${esc(r.status==='reviewing'?'In review':r.status)}</h4><p>Reference: ${esc(r.id)}<br>Received: ${esc(new Date(r.receivedAt).toLocaleString('en-GB'))}<br>Initial response target: ${esc(r.respondBy)}</p>${admin?`<p>Verified email: ${esc(r.email)}<br>Account reference: ${esc(r.owner)}</p><div class="button-row"><button class="button secondary" data-privacy-review="${esc(r.id)}">Mark in review</button><button class="button secondary" data-privacy-close="${esc(r.id)}">Review closing request</button></div>`:''}</article>`).join(''):'<p>No requests to show.</p>'}`;
-   list.querySelectorAll('[data-privacy-review]').forEach(button=>button.onclick=async()=>{button.disabled=true;try{await call('POST',{id:button.dataset.privacyReview,status:'reviewing'});if(status.isConnected){status.textContent='Marked in review. No email was sent.';await load();}}catch(e){if(status.isConnected)status.textContent=e.message;}finally{if(button.isConnected)button.disabled=false;}});
-   list.querySelectorAll('[data-privacy-close]').forEach(button=>button.onclick=()=>{const id=button.dataset.privacyClose;openDialog('<h2 id="dialog-title">Close this privacy request?</h2><p>Only close after you have responded and recorded the outcome. Closing this register entry does not send email, erase workspace data, or cancel subscriptions. A minimal closed record is retained for three years.</p><button class="button" id="confirm-privacy-close">Response completed — close request</button>');document.querySelector('#confirm-privacy-close').onclick=async e=>{e.target.disabled=true;try{await call('POST',{id,status:'closed'});privacyRequests(true);}catch(error){toast(error.message);e.target.disabled=false;}};});
-  }catch(e){if(status.isConnected)status.textContent=e.message;}
+ const requestDetails=r=>`<p>Reference: ${esc(r.id)}<br>Received: ${esc(new Date(r.receivedAt).toLocaleString('en-GB'))}<br>Initial response target: ${esc(r.respondBy)}</p>`;
+ const requestTitle=r=>`${esc(privacyRequestLabels[r.kind]||'Privacy request')} · ${esc(r.status==='reviewing'?'In review':r.status)}`;
+ const loadUser=async()=>{
+  try{const data=await call();if(!list.isConnected)return;list.innerHTML=`<h3>Your most recent requests</h3>${data.requests.length?data.requests.map(r=>`<article class="teaching-summary"><h4>${requestTitle(r)}</h4>${requestDetails(r)}</article>`).join(''):'<p>No requests to show.</p>'}`;}
+  catch(e){if(status.isConnected)status.textContent=e.message;}
  };
- document.querySelector('#privacy-request-form')?.addEventListener('submit',async e=>{e.preventDefault();const kind=document.querySelector('#privacy-kind').value;if(!kind){status.textContent='Choose a request type.';return;}const button=e.currentTarget.querySelector('button');button.disabled=true;status.textContent='Submitting your request…';try{const data=await call('POST',{kind});if(!status.isConnected)return;status.textContent=`${data.alreadyOpen?'An existing request is already open':'Request recorded'}: ${data.request.id}. Initial response target ${data.request.respondBy}. No automatic email was sent. Email support with this reference if you need to add information.`;await load();}catch(error){if(status.isConnected)status.textContent=error.message;}finally{if(button.isConnected)button.disabled=false;}});
- document.querySelector('#privacy-owner-inbox')?.addEventListener('click',()=>privacyRequests(true));
- document.querySelector('#purge-privacy')?.addEventListener('click',()=>{openDialog('<h2 id="dialog-title">Delete expired privacy-register records?</h2><p>Permanently delete only records closed more than three years ago. Open and recently closed requests are kept. This does not erase learning records or emails.</p><button class="danger-button" id="confirm-privacy-purge">Delete expired register records</button>');document.querySelector('#confirm-privacy-purge').onclick=async e=>{e.target.disabled=true;try{const data=await call('POST',{action:'purge_expired'});await privacyRequests(true);toast(`${data.removed} expired privacy-register records deleted.`);}catch(error){toast(error.message);e.target.disabled=false;}};});
- if(signed)await load();
+ if(!admin){
+  document.querySelector('#privacy-request-form')?.addEventListener('submit',async e=>{e.preventDefault();const kind=document.querySelector('#privacy-kind').value;if(!kind){status.textContent='Choose a request type.';return;}const button=e.currentTarget.querySelector('button');button.disabled=true;status.textContent='Submitting your request…';try{const data=await call('POST',{kind});if(!status.isConnected)return;status.textContent=`${data.alreadyOpen?'An existing request is already open':'Request recorded'}: ${data.request.id}. Initial response target ${data.request.respondBy}. No automatic email was sent. Email support with this reference if you need to add information.`;await loadUser();}catch(error){if(status.isConnected)status.textContent=error.message;}finally{if(button.isConnected)button.disabled=false;}});
+  document.querySelector('#privacy-owner-inbox')?.addEventListener('click',()=>privacyRequests(true));
+  if(signed)await loadUser();
+  return;
+ }
+ if(!signed)return;
+ const refresh=document.querySelector('#refresh-privacy-pages'),more=document.querySelector('#load-more-privacy');
+ const purge=document.querySelector('#purge-privacy'),filter=document.querySelector('#privacy-target-filter');
+ const pageStatus=document.querySelector('#privacy-page-status'),summary=document.querySelector('#privacy-triage-summary');
+ const heading=document.querySelector('#privacy-admin-list-heading');
+ let rows=new Map(),cursor=null,total=0,busy=false,modern=false;
+ const isMarker=x=>!!x&&Number.isSafeInteger(x.receivedAt)&&x.receivedAt>=0&&typeof x.id==='string'&&/^privacy_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x.id);
+ const compare=(a,b)=>a.receivedAt-b.receivedAt || (a.id===b.id?0:a.id<b.id?-1:1);
+ const ukDay=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts().map(({type,value})=>[type,value]));return `${parts.year}-${parts.month}-${parts.day}`;};
+ const syncOwnerControls=()=>{
+  refresh.disabled=purge.disabled=filter.disabled=busy;
+  more.disabled=busy;more.hidden=!cursor;
+  list.querySelectorAll('[data-privacy-review],[data-privacy-close]').forEach(button=>{button.disabled=busy;});
+ };
+ const renderOwner=()=>{
+  const today=ukDay(),all=[...rows.values()].sort(compare);
+  const target=r=>typeof r.respondBy==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.respondBy)&&r.respondBy<=today;
+  const due=all.filter(target),visible=filter.value==='target'?due:all;
+  summary.textContent=`Showing ${visible.length} of ${rows.size} loaded open requests. ${due.length} loaded ${due.length===1?'case has':'cases have'} an app target today or earlier.`;
+  list.innerHTML=visible.length?visible.map(r=>`<article class="teaching-summary" data-owner-privacy-case="${esc(r.id)}"><h4 tabindex="-1">${requestTitle(r)}</h4>${target(r)?'<p class="notice">App target today or earlier</p>':''}${requestDetails(r)}<p>Verified email: ${esc(r.email)}<br>Account reference: ${esc(r.owner)}</p><div class="button-row">${r.status==='reviewing'?'':`<button class="button secondary" type="button" data-privacy-review="${esc(r.id)}">Mark in review</button>`}<button class="button secondary" type="button" data-privacy-close="${esc(r.id)}">Review closing request</button></div></article>`).join(''):`<p>${rows.size?'None of the loaded cases has this app target. Use All loaded open cases or load more if available.':'No open requests to show.'}</p>`;
+  list.querySelectorAll('[data-privacy-review]').forEach(button=>button.onclick=async()=>{
+   if(busy)return;
+   const id=button.dataset.privacyReview;
+   busy=true;syncOwnerControls();
+   try{
+    const data=await call('POST',{id,status:'reviewing'});
+    if(!list.isConnected)return;
+    if(data.updated!==true)throw Error('The review status could not be confirmed. Refresh before retrying.');
+    rows.get(id).status='reviewing';renderOwner();
+    if(document.activeElement===document.body||document.activeElement===button)list.querySelector(`[data-owner-privacy-case="${id}"] h4`)?.focus({preventScroll:true});
+    status.textContent='Marked in review. No email was sent.';
+   }catch(e){if(status.isConnected)status.textContent=e.message;}
+   finally{if(list.isConnected){busy=false;syncOwnerControls();}}
+  });
+  list.querySelectorAll('[data-privacy-close]').forEach(button=>button.onclick=()=>{
+   if(busy)return;
+   const id=button.dataset.privacyClose;
+   openDialog('<h2 id="dialog-title">Close this privacy request?</h2><p>Only close after you have responded and recorded the outcome. Closing this register entry does not send email, erase workspace data, or cancel subscriptions. A minimal closed record is retained for three years.</p><button class="button" id="confirm-privacy-close">Response completed — close request</button>');
+   document.querySelector('#confirm-privacy-close').onclick=async e=>{const control=e.currentTarget;control.disabled=true;try{await call('POST',{id,status:'closed'});privacyRequests(true);}catch(error){toast(error.message);control.disabled=false;}};
+  });
+  syncOwnerControls();
+ };
+ const loadOwner=async(append=false)=>{
+  if(busy||append&&!cursor)return;
+  const requested=append?cursor:null;
+  busy=true;syncOwnerControls();
+  pageStatus.textContent=append?'Loading more open requests…':'Loading open requests…';
+  try{
+   const data=append?await call('POST',{action:'list',cursor:requested}):await call();
+   if(!list.isConnected)return;
+   if(!Array.isArray(data.requests)||!Number.isSafeInteger(data.totalOpen)||data.totalOpen<0||
+      data.requests.some(record=>!isMarker(record)||!['received','reviewing'].includes(record.status)))throw Error('The register page could not be confirmed.');
+   const hasCursorField=Object.hasOwn(data,'nextCursor'),next=hasCursorField?data.nextCursor:null;
+   if(next!==null&&(!isMarker(next)||next.id!==data.requests.at(-1)?.id||next.receivedAt!==data.requests.at(-1)?.receivedAt||requested&&compare(next,requested)<=0)){
+    throw Error('The next page could not be confirmed.');
+   }
+   const merged=append?new Map(rows):new Map();
+   let added=0;
+   for(const r of data.requests){if(!merged.has(r.id)){merged.set(r.id,{...r});added++;}}
+   if(append && next && added===0)throw Error('The next page did not add any open requests.');
+   const returnFocus=append&&!next&&document.activeElement===more;
+   rows=merged;cursor=next;total=data.totalOpen;modern=hasCursorField;
+   pageStatus.textContent=`${rows.size} loaded · ${total} open at last refresh.${!cursor&&rows.size<total?(modern?' The register may have changed; refresh to recheck from the oldest case.':' This version only shows the first page; more open requests are not shown.'):' Oldest received first.'}`;
+   renderOwner();
+   if(returnFocus)heading.focus({preventScroll:true});
+  }catch{
+   if(list.isConnected)pageStatus.textContent=append?'More requests could not be confirmed. Previously loaded cases are kept. Retry or refresh.':'The register could not be refreshed. Previously loaded cases, if any, are kept.';
+  }finally{if(list.isConnected){busy=false;syncOwnerControls();}}
+ };
+ filter.onchange=renderOwner;
+ more.onclick=()=>loadOwner(true);
+ refresh.onclick=()=>loadOwner();
+ purge.onclick=()=>{openDialog('<h2 id="dialog-title">Delete expired privacy-register records?</h2><p>Permanently delete only records closed more than three years ago. Open and recently closed requests are kept. This does not erase learning records or emails.</p><button class="danger-button" id="confirm-privacy-purge">Delete expired register records</button>');document.querySelector('#confirm-privacy-purge').onclick=async e=>{const control=e.currentTarget;control.disabled=true;try{const data=await call('POST',{action:'purge_expired'});await privacyRequests(true);toast(`${data.removed} expired privacy-register records deleted.`);}catch(error){toast(error.message);control.disabled=false;}};};
+ await loadOwner();
 }
 
 function trialPrivacy() {

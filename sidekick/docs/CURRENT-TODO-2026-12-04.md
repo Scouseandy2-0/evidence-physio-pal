@@ -1,3 +1,12 @@
+# 5 December: third set of ten improvements
+
+[Development evidence and release boundaries](TEN-RECOMMENDATIONS-ROUND-3-2026-12-05.md).
+Privacy inbox, backup and workspace search improvements are in development;
+release and billing-readiness checks are local or CI only. The protected app
+remains on e8645bc5. No deployment or live billing/customer email change.
+
+---
+
 # 5 December: ten more improvements and the protected app
 
 [Development and bounded app release evidence](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md).

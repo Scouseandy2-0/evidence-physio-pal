@@ -22,6 +22,7 @@ __pycache__/
 
 # Reconstructed local preview rehearsal artifacts
 dist-protected-rehearsal/
+dist-appjs-rehearsal/
 
 # Local protected app.js release candidate
 dist-appjs-candidate/

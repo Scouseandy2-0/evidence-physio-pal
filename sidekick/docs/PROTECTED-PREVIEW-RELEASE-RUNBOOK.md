@@ -1,6 +1,6 @@
 # Protected preview: repeatable usability-only releases
 
-**Latest protected release (5 December 2026):** [e8645bc5 at 100%](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md), with 8ea98d07 as its compatible rollback. The pinned rehearsal below intentionally continues to cover the previous pair; it does not authorise or select a future incumbent.
+**Latest protected release (5 December 2026):** [e8645bc5 at 100%](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md), with 8ea98d07 as its compatible rollback. The app.js-only rehearsal below reconstructs that recorded pair; it does not authorise or select a future incumbent.
 
 **Historical verified state, 5 December 2026:** Cloudflare shows the protected preview
 on `8ea98d07` at 100%. The previous same-owner usability release
@@ -9,7 +9,28 @@ Both packages preserve the byte-for-byte accepted owner backend and the
 recovery sender configuration. This check did not deploy or roll back live
 traffic. Do not infer external security sign-off or public readiness.
 
-## One local command path
+## Reconstruct the last verified app.js-only pair
+
+From `sidekick/` using Node 24:
+
+```sh
+node --test tests/protected-appjs-rehearsal.test.js
+node scripts/protected-appjs-rehearsal.mjs --rehearse
+node scripts/protected-appjs-rehearsal.mjs --prepare
+```
+
+The new script starts from the verified `8ea98d07` artifact and applies only
+the historical `/app.js` additions. It cross-checks the transfer copy against
+its JSON anchors. It requires exact source hashes for `e8645bc5` and
+`8ea98d07`, keeps their shared owner backend, and writes a fresh
+`dist-appjs-rehearsal/` only for `--prepare`. The script uses no provider
+client or Git history and does not compare against today's changing app.js.
+The release workflow runs the drift tests, reconstructs both packages in
+a fresh workspace and syntax-checks each. Workflow runs are local rehearsal
+evidence only; GitHub does not contact Cloudflare, change traffic, or use
+account credentials for these steps.
+
+## Historical local rehearsal (8ea98d07 and d8865c6d)
 
 From `sidekick/` using Node 24:
 
