@@ -1,0 +1,24 @@
+PHYSIOSIDEKICK — LOCAL SHOULDER STUDY, REVISION 2
+
+This separate kit is not installed in PhysioSidekick. No clinical or
+anatomical approval is claimed. The bone layer is unnamed source tissue.
+
+1. Unzip this folder. In your Mac Terminal, type "cd " (with one space),
+   drag the new unzipped folder onto Terminal, then press Return.
+2. Paste:
+   python3 -m http.server 8765 --bind 127.0.0.1
+3. Open http://127.0.0.1:8765/ in Chrome or Safari and click
+   "Load local shoulder study". If the older viewer is already running,
+   stop it first with Control+C in that Terminal. When finished, stop this
+   one the same way. Do not bind publicly or upload the folder.
+
+Start with Anterior and Right lateral. With bone visible, isolate one
+muscle, lower its opacity, then toggle the smoothing comparison once
+to see whether it helps visually. The default is raw geometry.
+Independently verify shape and names before any educational use. Bone
+tissue has not been divided into scapula, humerus or clavicle. The
+source-plane alternative works without a 3D renderer.
+
+No browser sign-in, app install or new packages are needed to view the
+prebuilt kit if your Mac already has Python 3. Direct file:// loading
+isn't supported. ASSET-NOTICES.md preserves attribution and licence.
