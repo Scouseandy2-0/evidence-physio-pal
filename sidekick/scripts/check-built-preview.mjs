@@ -64,3 +64,6 @@ const denied=await worker.fetch(new Request(origin+'/__preview/login',{method:'P
 assert.equal(denied.status,429);
 assert.equal(denied.headers.get('set-cookie'),null);
 console.log(JSON.stringify({scope:'packaged independent PhysioSidekick Worker with fake storage and credentials',checks,ownerWorkspace:workspace.status,protectedModel:model.status,throttle:denied.status,billingEnabled:false}));
+// Check real multi-account admission separately from the compatibility path
+// above. This is local SQLite and does not create or contact any account.
+await import('./check-preview-admission.mjs');

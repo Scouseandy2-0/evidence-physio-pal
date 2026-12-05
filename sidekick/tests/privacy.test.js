@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
 import {privacyAPI,privacyDueDate} from '../worker/privacy.js';
-function db(){const sqlite=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sqlite.exec(readFileSync('drizzle/'+f,'utf8'));return{sqlite,prepare(sql){return{bind(...args){return{async first(){return sqlite.prepare(sql).get(...args)||null;}};}};}};}
+function db(){const sqlite=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sqlite.exec(readFileSync('drizzle/'+f,'utf8'));return{sqlite,prepare(sql){return{bind(...args){return{async first(){return sqlite.prepare(sql).get(...args)||null;},async run(){const result=sqlite.prepare(sql).run(...args);return{success:true,meta:{changes:Number(result.changes)}};}};}};}};}
 function req(path='/api/privacy-requests',owner='a',method='GET',body,headers={}){return new Request('https://app.example'+path,{method,headers:{...(owner?{'oai-authenticated-user-id':owner,'oai-authenticated-user-email':owner+'@example.invalid'}:{}),origin:'https://app.example','content-type':'application/json',...headers},...(method==='POST'?{body:JSON.stringify(body)}:{})});}
 const setup=()=>({DB:db(),PLUS_OWNER_EMAILS:'operator@example.invalid'});
 test('privacy requests require verified identity, origin and bounded supported JSON',async()=>{

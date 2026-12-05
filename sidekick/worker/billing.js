@@ -1,13 +1,14 @@
 import Stripe from 'stripe';
 import {billingReady,billingConfigured,memberJSON,signedOwner,sameOrigin,memberRow,membershipFor} from './membership.js';
 import {plusPrices} from '../web/plans.js';
+import {captureCancellationNotice} from './billing-cancellation-notices.js';
 const idOf=x=>typeof x==='string'?x:x?.id;
 const stripeClient=env=>new Stripe(env.STRIPE_SECRET_KEY,{apiVersion:'2026-11-18.endive',httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:1,timeout:10000});
 async function verifyStripeAccount(stripe,env){const account=await stripe.accounts.retrieve();if(account.id!==env.STRIPE_ACCOUNT_ID)throw Error('Stripe account does not match this app.');}
 const acceptedTypes=new Set(['checkout.session.completed','checkout.session.async_payment_succeeded','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','customer.subscription.paused','customer.subscription.resumed','invoice.paid','invoice.payment_failed','charge.dispute.created','charge.refunded','radar.early_fraud_warning.created']);
 async function fingerprint(text){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function readBounded(request,limit){const reader=request.body?.getReader();if(!reader)throw Error('Missing body');let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw Error('Request too large');}chunks.push(value);}const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}return new TextDecoder().decode(bytes);}
-export async function reconcileCustomer(stripe,env,customer){
+export async function reconcileCustomer(stripe,env,customer,event){
  const checked=Date.now(),row=await env.DB.prepare('SELECT * FROM memberships WHERE stripe_customer_id = ?').bind(customer).first();if(!row)return {hasSubscription:false};
  const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100,expand:['data.latest_invoice']});
  if(subscriptions.has_more)throw Error('Unexpected subscription volume');
@@ -26,6 +27,7 @@ export async function reconcileCustomer(stripe,env,customer){
   }
  }
  await env.DB.prepare('UPDATE memberships SET paid_until = ?, checked_at = ? WHERE owner_id = ? AND checked_at <= ? RETURNING owner_id').bind(until,checked,row.owner_id,checked).first();
+ if(event)await captureCancellationNotice(env,event,row,customer,subscriptions.data,checked);
  return {hasSubscription};
 }
 export async function processBillingEvent(event,stripe,env){
@@ -38,7 +40,7 @@ export async function processBillingEvent(event,stripe,env){
  if(customer){
   const hold=event.type==='charge.dispute.created'||event.type==='radar.early_fraud_warning.created'||(event.type==='charge.refunded'&&object.refunded===true);
   if(hold)await env.DB.prepare('UPDATE memberships SET risk_hold = 1, paid_until = 0 WHERE stripe_customer_id = ? RETURNING owner_id').bind(customer).first();
-  else await reconcileCustomer(stripe,env,customer);
+  else await reconcileCustomer(stripe,env,customer,event);
  }
  // Only event ID/time are retained, never payment/card or complete event data.
  await env.DB.prepare('INSERT INTO billing_events (event_id, received_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id').bind(event.id,Date.now()).first();

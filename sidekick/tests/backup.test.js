@@ -31,3 +31,27 @@ test('normal and recovery exports have distinct timestamped filenames safe for i
  assert.equal(backupFilename(now),'physiosidekick-workspace-2026-11-28T01-45-12-123Z.json');
  assert.equal(backupFilename(now,true),'physiosidekick-device-recovery-2026-11-28T01-45-12-123Z.json');
 });
+
+test('current-version imports reject missing sections instead of treating lost records as empty',()=>{
+ for(const key of Object.keys(emptyWorkspace())){
+  const workspace=emptyWorkspace();delete workspace[key];
+  assert.throws(()=>parseWorkspaceBackup(workspaceBackup(workspace)),/backup is incomplete/);
+ }
+});
+test('older backups may omit newer sections but may not contain malformed present sections',()=>{
+ const legacy={saved:[],reflections:[]};
+ assert.deepEqual(parseWorkspaceBackup(JSON.stringify(legacy)),emptyWorkspace());
+ assert.deepEqual(parseWorkspaceBackup(JSON.stringify({version:3,workspace:legacy})),emptyWorkspace());
+ for(const invalid of [null,false,0,'',{},'not an array']){
+  const workspace={...legacy,studySets:invalid};
+  assert.throws(()=>parseWorkspaceBackup(JSON.stringify({version:3,workspace})),/invalid record section/);
+ }
+});
+test('an edited backup with a UTF-8 marker round trips and preserves fictional records',()=>{
+ const now=new Date('2026-12-05T10:00:00Z');
+ const workspace={...emptyWorkspace(),reflections:[{id:'fixture',date:'2026-12-04',minutes:15,
+  title:'Révision – practice',kind:'Reading',learning:'Learning',action:'Review'}]};
+ const text=workspaceBackup(workspace,now);
+ assert.deepEqual(parseWorkspaceBackup('\uFEFF'+text),parseWorkspaceBackup(text));
+ assert.equal(parseWorkspaceBackup('\uFEFF'+text).reflections[0].title,'Révision – practice');
+});

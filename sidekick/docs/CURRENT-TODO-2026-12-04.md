@@ -1,3 +1,14 @@
+# 5 December development handover: ten launch-readiness improvements
+
+[Changes, evidence and remaining gates](LAUNCH-READINESS-TEN-2026-12-05.md).
+Cancellation notice copy, an isolated outbox and no-send verification are in
+development; actual email delivery remains off and unverified. Support,
+saved-paper filtering, privacy operations, release checks and backup import
+were improved locally. No preview deployment, live billing, public
+registration, real account changes or anatomy work.
+
+---
+
 # 5 December self-service cancellation checkpoint
 
 [Portal cancellation and customer-notice QA](STRIPE-PORTAL-CANCEL-QA-2026-12-05.md):
