@@ -1,0 +1,25 @@
+{
+  "changes": {
+    "/app.js": [
+      [
+        "<p>${records.length} of ${workspace.reflections.length} reflections selected. Only recorded learning time is included.</p>",
+        "<p id=\"portfolio-selection\" tabindex=\"-1\">${filterError ? esc(filterError) + ' ' : ''}${records.length} of ${workspace.reflections.length} reflections selected. Only recorded learning time is included.</p>"
+      ],
+      [
+        "  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate));\n  for(const [id,review] of [['show-due-reviews','due'],['show-future-reviews','upcoming'],['show-undated-reviews','undated']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};cpd();};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); cpd(); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; cpd(); };\n",
+        "  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate));\n  // Rebuilding the filtered view removes its controls. Move focus to the new\n  // selection summary so keyboard/screen-reader users keep their place.\n  const filteredView = () => { cpd(); document.querySelector('#portfolio-selection').focus(); };\n  for(const [id,review] of [['show-due-reviews','due'],['show-future-reviews','upcoming'],['show-undated-reviews','undated']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};filteredView();};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); filteredView(); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; filteredView(); };\n"
+      ],
+      [
+        "dialog.addEventListener('close',()=>{const opener=dialogReturnFocus;dialogReturnFocus=null;if(!dialog.open){if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});else main.focus({preventScroll:true});}if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}});\n",
+        "dialog.addEventListener('close',()=>{\n  // Native close events are queued. A previous dialog may have been replaced\n  // before its event arrives; keep the new dialog's opener and download intact.\n  if(dialog.open)return;\n  const opener=dialogReturnFocus;dialogReturnFocus=null;\n  // The browser may already have restored focus, or the user/action may have\n  // moved to another control since close(). Do not steal that newer focus.\n  if(document.activeElement===document.body || dialog.contains(document.activeElement)){\n    if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});\n    else main.focus({preventScroll:true});\n  }\n  if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}\n});\n"
+      ]
+    ],
+    "/portfolio-exports.js": [
+      [
+        "pageSize:\"A4\",pageMargins:[45,48,45,48],info:{title:a,author:\"\",creator:\"PhysioSidekick\"},defaultStyle:{font:\"Roboto\",fontSize:11,lineHeight:1.25,color:\"#173550\"},content:i.map(h=>({text:h.text,...",
+        "pageSize:\"A4\",pageMargins:[45,48,45,48],info:{title:a,author:\"\",creator:\"PhysioSidekick\"},defaultStyle:{font:\"Roboto\",fontSize:11,lineHeight:1.25,color:\"#173550\"},pageBreakBefore:(h,Q)=>!!h.headlineLevel&&Q.getFollowingNodesOnPage().length===0,content:i.map(h=>({text:h.text,...[\"heading\",\"label\"].includes(h.kind)?{headlineLevel:1}:{},..."
+      ]
+    ]
+  },
+  "extraCSS": "\n/* Keep enlarged-text navigation and page actions within their own columns. */\n.sidebar{overflow-y:auto;overscroll-behavior:contain}\n.sidebar>*{flex-shrink:0}\n.brand{white-space:normal}\n.brand>span:last-child,.nav-item>span{min-width:0;overflow-wrap:anywhere}\n.nav-item{min-width:0}\n.profile>div{min-width:0;overflow-wrap:anywhere}\n.title-row{flex-wrap:wrap;align-items:flex-start}\n.title-row h1{flex:1 1 18rem;min-width:0}\n.title-row>.button{flex-shrink:0;max-width:100%}\n#portfolio-selection:focus{outline:3px solid #4e729d;outline-offset:3px;scroll-margin-block:12rem}\n/* Native date fields can focus an internal segment without :focus-visible\n   matching the outer input in Chromium. Keep the whole control identifiable. */\n.field input[type=\"date\"]:focus-within{outline:3px solid #4e729d;outline-offset:3px}\n"
+}

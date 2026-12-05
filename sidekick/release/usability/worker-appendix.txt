@@ -1,0 +1,60 @@
+
+;{
+// Edge assets only. The exact incumbent handler still answers first.
+function usabilityAssets(incumbent,{changes,extraCSS}) {
+ const origin='https://physiosidekick-preview.theconfidentphysio.workers.dev';
+ const tag='2026-12-05-usability-c98606c';
+ const types={'/app.js':/(?:java|ecma)script/i,'/styles.css':/^text\/css/i,'/portfolio-exports.js':/(?:java|ecma)script/i};
+ const apply=(source,pairs)=>{
+  let next=source;
+  for(const [from,to] of pairs){
+   const i=next.indexOf(from);
+   if(i<0||i!==next.lastIndexOf(from))return source;
+   next=next.slice(0,i)+to+next.slice(i+from.length);
+  }
+  return next;
+ };
+ return async function(request,env,ctx){
+  const response=await incumbent(request,env,ctx);
+  const url=new URL(request.url),path=url.pathname;
+  if(url.origin!==origin||request.method!=='GET'||!Object.hasOwn(types,path)||
+    response.status!==200||!response.body||!types[path].test(response.headers.get('content-type')||'')||
+    !response.headers.get('cache-control')?.includes('no-store')||response.headers.has('content-encoding')) return response;
+  const headers=new Headers(response.headers);
+  for(const name of ['content-length','etag','last-modified','accept-ranges','content-range','content-digest','digest'])headers.delete(name);
+  if(path==='/portfolio-exports.js'){
+   // Process only the tail containing the exact renderer snippet. Stream the
+   // dependency bytes unchanged; do not decode or rebuild the ~2 MB module.
+   const n=16500, encoder=new TextEncoder(), decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+   let tail=new Uint8Array(0);
+   const transport=new TransformStream({
+    transform(bytes,controller) {
+     if(tail.length+bytes.length<=n){const joined=new Uint8Array(tail.length+bytes.length);joined.set(tail);joined.set(bytes,tail.length);tail=joined;return;}
+     if(bytes.length>=n){if(tail.length)controller.enqueue(tail);if(bytes.length>n)controller.enqueue(bytes.subarray(0,bytes.length-n));tail=bytes.slice(-n);return;}
+     const drop=tail.length+bytes.length-n;controller.enqueue(tail.subarray(0,drop));
+     const joined=new Uint8Array(n);joined.set(tail.subarray(drop));joined.set(bytes,n-bytes.length);tail=joined;
+    },
+    flush(controller){
+     let i=0; while(i<tail.length&&(tail[i]&192)===128)i++;
+     try {
+      const previous=decoder.decode(tail.subarray(i));const patched=apply(previous,changes[path]);
+      if(previous!==patched){if(i)controller.enqueue(tail.subarray(0,i));controller.enqueue(encoder.encode(patched));return;}
+     }catch{}
+     controller.enqueue(tail);
+    }
+   });
+   return new Response(response.body.pipeThrough(transport),{status:200,statusText:response.statusText,headers});
+  }
+  // This branch is for two known static text assets only (never account data).
+  if(Number(response.headers.get('content-length')||0)>600000)return response;
+  const original=await response.text();
+  const value=path==='/styles.css'
+    ?original.includes('.portfolio-stats')&&!original.includes('#portfolio-selection:focus')?original+extraCSS:original
+    :apply(original,changes[path]);
+  if(value!==original)headers.set('x-physiosidekick-usability',tag);
+  return new Response(value,{status:200,statusText:response.statusText,headers});
+ };
+}
+
+Cq.fetch=usabilityAssets(Cq.fetch.bind(Cq),{"changes":{"/app.js":[["<p>${records.length} of ${workspace.reflections.length} reflections selected. Only recorded learning time is included.</p>","<p id=\"portfolio-selection\" tabindex=\"-1\">${filterError ? esc(filterError) + ' ' : ''}${records.length} of ${workspace.reflections.length} reflections selected. Only recorded learning time is included.</p>"],["  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate));\n  for(const [id,review] of [['show-due-reviews','due'],['show-future-reviews','upcoming'],['show-undated-reviews','undated']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};cpd();};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); cpd(); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; cpd(); };\n","  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate));\n  // Rebuilding the filtered view removes its controls. Move focus to the new\n  // selection summary so keyboard/screen-reader users keep their place.\n  const filteredView = () => { cpd(); document.querySelector('#portfolio-selection').focus(); };\n  for(const [id,review] of [['show-due-reviews','due'],['show-future-reviews','upcoming'],['show-undated-reviews','undated']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};filteredView();};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); filteredView(); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; filteredView(); };\n"],["dialog.addEventListener('close',()=>{const opener=dialogReturnFocus;dialogReturnFocus=null;if(!dialog.open){if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});else main.focus({preventScroll:true});}if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}});\n","dialog.addEventListener('close',()=>{\n  // Native close events are queued. A previous dialog may have been replaced\n  // before its event arrives; keep the new dialog's opener and download intact.\n  if(dialog.open)return;\n  const opener=dialogReturnFocus;dialogReturnFocus=null;\n  // The browser may already have restored focus, or the user/action may have\n  // moved to another control since close(). Do not steal that newer focus.\n  if(document.activeElement===document.body || dialog.contains(document.activeElement)){\n    if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});\n    else main.focus({preventScroll:true});\n  }\n  if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}\n});\n"]],"/portfolio-exports.js":[["pageSize:\"A4\",pageMargins:[45,48,45,48],info:{title:a,author:\"\",creator:\"PhysioSidekick\"},defaultStyle:{font:\"Roboto\",fontSize:11,lineHeight:1.25,color:\"#173550\"},content:i.map(h=>({text:h.text,...","pageSize:\"A4\",pageMargins:[45,48,45,48],info:{title:a,author:\"\",creator:\"PhysioSidekick\"},defaultStyle:{font:\"Roboto\",fontSize:11,lineHeight:1.25,color:\"#173550\"},pageBreakBefore:(h,Q)=>!!h.headlineLevel&&Q.getFollowingNodesOnPage().length===0,content:i.map(h=>({text:h.text,...[\"heading\",\"label\"].includes(h.kind)?{headlineLevel:1}:{},..."]]},"extraCSS":"\n/* Keep enlarged-text navigation and page actions within their own columns. */\n.sidebar{overflow-y:auto;overscroll-behavior:contain}\n.sidebar>*{flex-shrink:0}\n.brand{white-space:normal}\n.brand>span:last-child,.nav-item>span{min-width:0;overflow-wrap:anywhere}\n.nav-item{min-width:0}\n.profile>div{min-width:0;overflow-wrap:anywhere}\n.title-row{flex-wrap:wrap;align-items:flex-start}\n.title-row h1{flex:1 1 18rem;min-width:0}\n.title-row>.button{flex-shrink:0;max-width:100%}\n#portfolio-selection:focus{outline:3px solid #4e729d;outline-offset:3px;scroll-margin-block:12rem}\n/* Native date fields can focus an internal segment without :focus-visible\n   matching the outer input in Chromium. Keep the whole control identifiable. */\n.field input[type=\"date\"]:focus-within{outline:3px solid #4e729d;outline-offset:3px}\n"});
+}

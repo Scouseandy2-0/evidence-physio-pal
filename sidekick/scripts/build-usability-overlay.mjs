@@ -1,0 +1,14 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const base=await readFile('qa/deploy/owner-transition-main.mjs','utf8');
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const expected='d570cb0bf1c05e7dbbc2a751f82b54731c48f2f60135c26b24b780a96921bd8c';
+if(sha(base)!==expected||!base.includes('export{Cq as default}'))throw Error('Incumbent source changed');
+const source=await readFile('release/usability/overlay.mjs','utf8');
+const inputs=JSON.parse(await readFile('release/usability/patch-input.json','utf8'));
+const appendix='\n;{\n'+source.replace('export function usabilityAssets','function usabilityAssets')+'\nCq.fetch=usabilityAssets(Cq.fetch.bind(Cq),'+JSON.stringify(inputs)+');\n}\n';
+const result=base+appendix;
+await mkdir('dist-usability',{recursive:true});
+await writeFile('dist-usability/appendix.txt',appendix);
+await writeFile('dist-usability/index.mjs',result);
+console.log(JSON.stringify({baseHash:expected,appendixHash:sha(appendix),sourceHash:sha(result),appendixBytes:Buffer.byteLength(appendix),sourceBytes:Buffer.byteLength(result)}));
