@@ -1,0 +1,41 @@
+// Local-only helper: preserve the prior QA binding and generate a separate runtime config.
+import assert from 'node:assert/strict';
+import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+const [work,name,id]=process.argv.slice(2);
+assert.match(name,/^physiosidekick-runtime-qa-[a-f0-9]{16}$/);
+assert.match(id,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+const read=async file=>JSON.parse(await readFile(join(work,file),'utf8'));
+const on=await read('on.json'),off=await read('off.json'),receipt=await read('fixture-receipt.json');
+assert.equal(on.name,off.name);
+assert.match(on.name,/^physiosidekick-research-qa-[a-f0-9]{16}$/);
+assert.equal(on.account_id,'671951196d158c64338d275cbf853653');
+assert.deepEqual(on.d1_databases,[{binding:'DB',database_name:receipt.database,database_id:receipt.databaseId}]);
+assert.deepEqual(on.d1_databases,off.d1_databases);
+assert.notEqual(id,receipt.databaseId);
+assert.notEqual(id,'c8e0f027-6af8-420a-891d-5a6bd80b1fbd');
+assert.equal(on.workers_dev,true);
+assert.equal(off.workers_dev,false);
+assert.equal(on.preview_urls,false);
+assert.equal(off.preview_urls,false);
+assert.deepEqual(on.compatibility_flags,[]);
+assert.equal(on.compatibility_date,'2026-11-30');
+assert.equal(on.assets.run_worker_first,true);
+assert.equal(on.vars.PLUS_BILLING_ENABLED,'false');
+assert.equal(on.vars.PLUS_MERCHANT_READY,'false');
+assert.equal(on.vars.PREVIEW_OWNER_ID,'preview-owner');
+const db=new DatabaseSync(':memory:');
+try {
+ const migrations=(await readdir('drizzle')).filter(n=>n.endsWith('.sql')&&!/^0009|^0012/.test(n)).sort();
+ for(const file of migrations)db.exec(await readFile(join('drizzle',file),'utf8'));
+ const schema=db.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END").all().map(x=>x.sql+';').join('\n');
+ const seed=await readFile(join(work,'seed.sql'),'utf8');
+ db.exec(seed);
+ assert.equal(db.prepare('SELECT COUNT(*) AS records FROM accounts').get().records,1);
+ assert.equal(db.prepare('SELECT COUNT(*) AS records FROM workspaces').get().records,1);
+ await writeFile(join(work,'schema-and-seed.sql'),schema+'\n'+seed,{mode:0o600,flag:'wx'});
+ const config={...on,d1_databases:[{binding:'DB',database_name:name,database_id:id}]};
+ await writeFile(join(work,'runtime-on.json'),JSON.stringify(config),{mode:0o600,flag:'wx'});
+}finally{ db.close(); }
+console.log('Prepared fresh fictional D1 for the exact preview runtime.');

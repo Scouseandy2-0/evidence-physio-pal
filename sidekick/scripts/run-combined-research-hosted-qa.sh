@@ -1,5 +1,5 @@
 #!/bin/bash
-# Owner's Mac, existing verified disposable QA only. No main preview mutation.
+# Owner's Mac, existing disposable QA Worker and newly created throwaway D1 only.
 set +x
 set -euo pipefail
 umask 077
@@ -21,13 +21,18 @@ case "$fixture" in "$state"/sidekick-research-qa-*) ;; *) echo 'STOP: Unexpected
 temp="$(mktemp -d "$state/combined-stage.XXXXXX")"
 work="$temp/probe"
 route_attempted=0
+database_id=
+database_name=
+lock="$state/.combined-qa.lock"
+if ! mkdir "$lock"; then echo 'STOP: A combined QA run is already locked.'; exit 1; fi
+export WRANGLER_LOG_PATH="$temp/wrangler.log"
 wr() { npx --yes wrangler@4.169.1 "$@"; }
 route_status() { curl -s --max-time 8 -o /dev/null -w '%{http_code}' "$origin/api/workspace"; }
 cleanup(){
   rc=$?
   trap - EXIT
   if [ "$route_attempted" = 1 ]; then
-    if wr deploy --config "$work/off.json" --secrets-file "$work/secrets.json" >/dev/null 2>&1; then
+    if wr deploy --config "$work/off.json" --secrets-file "$fixture/secrets.json" >/dev/null 2>&1; then
       offline=0
       for attempt in 1 2 3 4 5 6 7 8; do
         code="$(route_status)" || code=000
@@ -45,7 +50,25 @@ cleanup(){
       rc=1
     fi
   fi
-  rm -f "$work/credentials.json" "$work/seed.sql" "$work/secrets.json" "$work/fixture-receipt.json"
+  if [ -n "$database_id" ]; then
+    if [ "$route_attempted" = 0 ] || [ "${offline:-0}" = 1 ]; then
+      if database_identity "$database_name" "$database_id" >/dev/null \
+        && wr d1 delete "$database_name" --config "$work/off.json" --skip-confirmation >/dev/null 2>&1 \
+        && database_absent "$database_name" "$database_id"; then
+        echo 'TEMPORARY QA DATABASE REMOVED. Original QA database unchanged.'
+      else
+        echo "STOP: Temporary QA database cleanup unverified: $database_name"
+        rc=1
+      fi
+    else
+      echo "STOP: Retained temporary QA database while route status is uncertain: $database_name"
+      rc=1
+    fi
+  elif [ -n "$database_name" ]; then
+    echo "STOP: Review whether this temporary QA database exists: $database_name"
+  fi
+  rm -f "$work/credentials.json" "$work/seed.sql" "$work/secrets.json" "$work/fixture-receipt.json" "$work/schema-and-seed.sql" "$temp/wrangler.log"
+  rmdir "$lock" || rc=1
   exit "$rc"
 }
 trap cleanup EXIT
@@ -82,18 +105,42 @@ const rows=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
 if(!Array.isArray(rows)||rows.some(x=>x.name==="OPENALEX_API_KEY")){
  console.error("STOP: Could not confirm there is no OpenAlex credential on QA."); process.exit(1);
 }'
-# Fail rather than touch an existing account or workspace with this ID.
-wr d1 execute DB --remote --json --config "$work/off.json" --command \
- "SELECT ((SELECT COUNT(*) FROM accounts WHERE id='preview-owner')+(SELECT COUNT(*) FROM workspaces WHERE owner_id='preview-owner')) AS collisions" |
- node -e 'const d=JSON.parse(require("node:fs").readFileSync(0,"utf8"));if(d?.[0]?.results?.[0]?.collisions!==0){console.error("STOP: QA synthetic owner already exists or preflight unavailable.");process.exit(1);}'
-if ! wr d1 execute DB --remote --config "$work/off.json" --file "$work/seed.sql" --yes >/dev/null 2>&1; then
- echo 'STOP: Fictional QA fixture setup failed. Nothing deployed.'
- exit 1
+# The previous hosted run used the hard-pinned fictional owner ID. Use fresh D1
+# rather than replace that record or touch the earlier QA database.
+database_list(){ wr d1 list --json --config "$work/off.json" 2>/dev/null; }
+database_identity(){
+  database_list | node -e '
+  const d=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
+  const [name,expected]=process.argv.slice(1);
+  const hits=Array.isArray(d)?d.filter(x=>x.name===name):[];
+  if(hits.length!==1||!/^[a-f0-9-]{36}$/.test(hits[0].uuid)||expected&&hits[0].uuid!==expected)process.exit(1);
+  console.log(hits[0].uuid);' "$@"
+}
+database_absent(){
+  database_list | node -e 'const d=JSON.parse(require("node:fs").readFileSync(0,"utf8"));if(!Array.isArray(d)||d.some(x=>x.name===process.argv[1]||x.uuid===process.argv[2]))process.exit(1)' "$@"
+}
+new_name="physiosidekick-runtime-qa-$(node -p "require('node:crypto').randomBytes(8).toString('hex')")"
+if ! database_list | node -e '
+const d=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
+if (!Array.isArray(d)||d.length>=10||d.some(x=>x.name===process.argv[1]))process.exit(1);' "$new_name"; then
+  echo 'STOP: No verified spare D1 slot within the Free plan limit.'; exit 1
 fi
-rm -f "$work/seed.sql"
+database_name="$new_name"
+if ! wr d1 create "$database_name" --config "$work/off.json" --update-config=false >/dev/null 2>&1; then
+  echo 'STOP: Could not create the temporary QA database.'; exit 1
+fi
+if ! database_id="$(database_identity "$database_name")"; then
+  echo 'STOP: Temporary database identity could not be verified.'; exit 1
+fi
+node scripts/configure-combined-research-runtime-recheck.mjs "$work" "$database_name" "$database_id"
+if ! wr d1 execute DB --remote --config "$work/runtime-on.json" --file "$work/schema-and-seed.sql" --yes >/dev/null 2>&1; then
+  echo 'STOP: Temporary QA schema or fictional seed failed. Main preview unchanged.'
+  exit 1
+fi
+rm -f "$work/seed.sql" "$work/schema-and-seed.sql"
 
 route_attempted=1
-if ! wr deploy --config "$work/on.json" --secrets-file "$work/secrets.json" >/dev/null 2>&1; then
+if ! wr deploy --config "$work/runtime-on.json" --secrets-file "$work/secrets.json" >/dev/null 2>&1; then
  echo 'STOP: Protected disposable combined package could not be deployed.'
  exit 1
 fi
@@ -107,4 +154,22 @@ for attempt in 1 2 3 4 5 6 7 8; do
  esac
 done
 if [ "$ready" != 1 ]; then echo 'STOP: Protected QA route did not become ready.';exit 1;fi
+# Read the active QA version back from Cloudflare; local config is not enough.
+if ! version="$(wr deployments status --config "$work/runtime-on.json" --json 2>/dev/null | node --input-type=module -e '
+import {readFileSync} from "node:fs";
+try{
+ const rows=JSON.parse(readFileSync(0,"utf8")).versions;
+ if(rows.length!==1||rows[0].percentage!==100||!(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(rows[0].version_id)))throw Error();
+ console.log(rows[0].version_id);
+}catch{process.exitCode=1;}
+')"; then echo 'STOP: Active disposable QA version was not confirmed.'; exit 1; fi
+if ! wr versions view "$version" --config "$work/runtime-on.json" --json 2>/dev/null |
+ node --input-type=module -e '
+ import {readFileSync} from "node:fs";
+ try{
+  const payload=JSON.parse(readFileSync(0,"utf8")), data=payload.result??payload, r=data.resources?.script_runtime;
+  if(data.id!==process.argv[1]||String(r?.compatibility_date).slice(0,10)!=="2026-11-30"||(r.compatibility_flags??[]).length!==0)throw Error();
+ }catch{process.exitCode=1;}' "$version"
+then echo 'STOP: Disposable QA runtime differs from the approved settings or could not be read.'; exit 1; fi
+echo 'HOSTED QA RUNTIME MATCHED: 2026-11-30, no compatibility flags.'
 node scripts/check-combined-research-hosted-qa.mjs "$work"
