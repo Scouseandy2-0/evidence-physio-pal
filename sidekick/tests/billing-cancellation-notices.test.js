@@ -5,6 +5,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import Stripe from 'stripe';
 import {billingAPI} from '../worker/billing.js';
+import {buildWebhookHandler} from '../scripts/check-stripe-cancellation-email.mjs';
 import {composeCancellationNotice,verifyPendingCancellationNotices} from '../worker/billing-cancellation-notices.js';
 
 const run = 'baafbbaafbbaafbbaafbbaaf', otherRun = 'b'.repeat(24), secret = 'whsec_fixture_only';
@@ -39,7 +40,7 @@ function fixture(t, {withSchema=true, feature=true, ownerRun=run}={}) {
       method:'POST',body:payload,headers:{'stripe-signature':sig}}),env,()=>stripe);
   };
   const queued = ()=>db.prepare('SELECT status FROM billing_cancel_notices ORDER BY rowid').all().map(x=>x.status);
-  return {env,db,states,sub,end,now,send,queued};
+  return {env,db,states,sub,end,now,send,queued,stripe};
 }
 
 test('message is durable plain text, UK timed, explicit about access and separate from refunds',()=>{
@@ -125,4 +126,17 @@ test('expired and withdrawn messages never verify; another fixture cannot see qu
   await f.send('undo',{created:f.now+1,object:f.states.sub});
   assert.deepEqual(await verifyPendingCancellationNotices(f.env),{verified:0});
   assert.deepEqual(f.queued(),['withdrawn']);
+});
+
+test('local forwarding handler checks the actual signed webhook before queuing and ignores unrelated snapshots',async t=>{
+ const f=fixture(t);
+ const incoming=buildWebhookHandler(f.env,f.stripe,()=>f.sub.customer,()=>f.sub.id,run);
+ const payload=JSON.stringify({type:'customer.subscription.updated',id:'evt_forwarded',created:f.now,livemode:false,data:{object:f.sub}});
+ assert.equal((await incoming(payload,'wrong')).status,400);
+ assert.equal((await incoming(payload.replace(f.sub.id,'sub_other'),'wrong')).status,204);
+ assert.deepEqual(f.queued(),[]);
+ const signature=Stripe.webhooks.generateTestHeaderString({payload,secret});
+ assert.equal((await incoming(payload,signature)).status,200);
+ assert.equal((await incoming(payload,signature)).status,200);
+ assert.deepEqual(f.queued(),['pending']);
 });
