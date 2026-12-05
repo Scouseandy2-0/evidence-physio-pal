@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {realpathSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
 const target='physiosidekick-preview';
@@ -12,18 +13,32 @@ const settingsKeys=['accountMode','assetsBinding','billingEnabled','cronCount','
 const expectedSettings={accountMode:'multi',assetsBinding:'ASSETS',billingEnabled:false,cronCount:0,
   databaseId:'c8e0f027-6af8-420a-891d-5a6bd80b1fbd',dbBinding:'DB',merchantReady:false,previewUrls:false,rateLimiterNamespace:'76030191'};
 const scope='protected-preview-static-usability';
-const keyset=(o,l)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join(',')===[...l].sort().join(',');
+const keyset=(o,l)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===l.length&&l.every(k=>Object.hasOwn(o,k));
+const hasVersion=value=>typeof value==='string'&&version.test(value);
+const hasDigest=value=>typeof value==='string'&&digest.test(value);
+const releaseReference=value=>(
+ keyset(value,['version','sourceSha256'])||
+ keyset(value,['version','sourceSha256','appendixSha256'])&&hasDigest(value.appendixSha256)
+)&&hasVersion(value.version)&&hasDigest(value.sourceSha256);
 const fail=(ok,code)=>{if(!ok)throw Error(code);};
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
-const matches=(a,b)=>version.test(a??'')&&version.test(b??'')&&(a===b||(b.length===8&&a.startsWith(b+'-')));
+const matches=(a,b)=>hasVersion(a)&&hasVersion(b)&&(a===b||(b.length===8&&a.startsWith(b+'-')));
+function utcObservationTime(input){
+ if(typeof input!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(input))return NaN;
+ const time=Date.parse(input);
+ if(!Number.isFinite(time))return NaN;
+ const expected=input.length===20?input.slice(0,-1)+'.000Z':input;
+ return new Date(time).toISOString()===expected?time:NaN;
+}
 
 export async function loadRehearsal(read=readFile) {
  const manifest=JSON.parse(await read('release/rehearsal/manifest.json','utf8'));
  const block=JSON.parse(await read('docs/preview-source-promotion.json','utf8'));
  fail(manifest.schemaVersion===1&&manifest.scope===scope&&manifest.target===target&&manifest.origin===origin,'INCORRECT_RELEASE_SCOPE');
  fail(block.sourceBuildAllowed===false,'DEFAULT_SOURCE_GUARD_NOT_CLOSED');
- fail(version.test(manifest.accepted?.version??'')&&version.test(manifest.rollback?.version??'')&&
-   manifest.rollback.version!==manifest.accepted.version,'INVALID_COMPATIBLE_PAIR');
+ fail(releaseReference(manifest.accepted)&&releaseReference(manifest.rollback)&&
+   manifest.rollback.version.slice(0,8)!==manifest.accepted.version.slice(0,8)&&
+   manifest.rollback.sourceSha256!==manifest.accepted.sourceSha256,'INVALID_COMPATIBLE_PAIR');
  const config=await read('wrangler.jsonc');
  fail(sha256(config)===manifest.configurationSha256,'WRANGLER_CONFIGURATION_DRIFT');
  const parsed=JSON.parse(config);
@@ -59,15 +74,15 @@ export async function loadRehearsal(read=readFile) {
 // the currently selected provider and copy exact code again each time.
 export function checkReleaseObservation({policy,observation,phase,now=Date.now()}) {
  fail(['before','staged','after','rollback'].includes(phase),'UNSUPPORTED_PHASE');
- fail(policy?.target===target&&policy?.origin===origin&&digest.test(policy.incumbent?.sourceSha256??'')&&
-   digest.test(policy.candidate?.sourceSha256??'')&&version.test(policy.incumbent?.version??'')&&
-   version.test(policy.candidate?.version??'')&&policy.incumbent.version.slice(0,8)!==policy.candidate.version.slice(0,8)&&
+ fail(keyset(policy,['target','origin','incumbent','candidate'])&&policy.target===target&&policy.origin===origin&&
+   releaseReference(policy.incumbent)&&releaseReference(policy.candidate)&&
+   policy.incumbent.version.slice(0,8)!==policy.candidate.version.slice(0,8)&&
    policy.incumbent.sourceSha256!==policy.candidate.sourceSha256,'INVALID_RELEASE_PLAN');
  fail(keyset(observation,['worker','origin','observedAt','active','savedVersion','settings','smokeChecksPassed']),
   'OBSERVATION_NOT_SANITISED');
  fail(observation.worker===target&&observation.origin===origin,'WRONG_HOSTED_TARGET');
- const time=Date.parse(observation.observedAt);
- fail(Number.isSafeInteger(time)&&time<=now&&now-time<=5*60000,'STALE_PROVIDER_OBSERVATION');
+ const time=utcObservationTime(observation.observedAt);
+ fail(Number.isSafeInteger(now)&&Number.isSafeInteger(time)&&time<=now&&now-time<=5*60000,'STALE_PROVIDER_OBSERVATION');
  fail(keyset(observation.settings,settingsKeys)&&settingsKeys.every(k=>observation.settings[k]===expectedSettings[k]),
   'PREVIEW_SETTINGS_DRIFT');
  fail(Array.isArray(observation.active)&&observation.active.length===1&&
@@ -79,6 +94,9 @@ export function checkReleaseObservation({policy,observation,phase,now=Date.now()
   const s=observation.savedVersion;
   fail(keyset(s,['version','sourceSha256','ready'])&&s.ready===true&&matches(s.version,policy.candidate.version)&&
    s.sourceSha256===policy.candidate.sourceSha256,'STAGED_VERSION_OR_SOURCE_DRIFT');
+  // The manual report must agree on the same readback, not merely two
+  // independent matches to an eight-character historical prefix.
+  if(phase==='after')fail(actual.version===s.version,'ACTIVE_SAVED_VERSION_MISMATCH');
  } else fail(observation.savedVersion===null,'UNEXPECTED_SAVED_VERSION');
  if(phase==='after'||phase==='rollback')fail(observation.smokeChecksPassed===true,'POST_CHANGE_SMOKE_NOT_PASSED');
  else fail(observation.smokeChecksPassed===false,'UNEXPECTED_PRE_CHANGE_SMOKE_STATE');
@@ -101,6 +119,27 @@ export function rehearseTransitions(manifest) {
  return phases;
 }
 
+export async function writeRehearsalArtifacts(folder,{manifest,code,rollback},report,io={mkdir,readFile,writeFile}){
+ const pair=[
+  ['current-pinned.mjs',code,manifest.accepted],
+  ['compatible-rollback.mjs',rollback,manifest.rollback]
+ ];
+ fail(pair.every(([,bytes,item])=>releaseReference(item)&&sha256(bytes)===item.sourceSha256),'ARTIFACT_CHECKSUM_MISMATCH');
+ await io.mkdir(folder,{mode:0o700}); // reserve a fresh destination before any write
+ const artifacts=[];
+ for(const [file,bytes,item] of pair){
+  const path=resolve(folder,file);
+  await io.writeFile(path,bytes,{mode:0o600,flag:'wx'});
+  const readback=await io.readFile(path);
+  fail(readback.length===bytes.length&&sha256(readback)===item.sourceSha256,'WRITTEN_ARTIFACT_CHECKSUM_MISMATCH');
+  artifacts.push({file,version:item.version,bytes:readback.length,sha256:item.sourceSha256});
+ }
+ // A receipt is published only after both files exist and were read back.
+ const complete={...report,artifacts,readbackVerified:true};
+ await io.writeFile(resolve(folder,'receipt.json'),JSON.stringify(complete,null,2)+'\n',{mode:0o600,flag:'wx'});
+ return complete;
+}
+
 async function main(args) {
  fail(args.length===1||args.length===3,'USE_REHEARSE_PREPARE_OR_CHECK');
  if(args[0]==='--check'){
@@ -115,14 +154,12 @@ async function main(args) {
  const {manifest,code,rollback}=await loadRehearsal();
  const phases=rehearseTransitions(manifest);
  const report={ok:true,scope,phases,mode:args[0]==='--rehearse'?'local-rehearsal':'local-artifacts',hostedRead:false,hostedWrite:false,defaultSourcePromotion:false};
- if(args[0]==='--prepare'){
-  const folder=resolve('dist-protected-rehearsal');
-  await mkdir(folder,{mode:0o700}); // no silent replacement of an earlier package
-  for(const [file,bytes] of [['current-pinned.mjs',code],['compatible-rollback.mjs',rollback],
-   ['receipt.json',JSON.stringify(report,null,2)+'\n']])await writeFile(resolve(folder,file),bytes,{mode:0o600,flag:'wx'});
- }
- console.log(JSON.stringify(report));
+ const result=args[0]==='--prepare'
+   ? await writeRehearsalArtifacts(resolve('dist-protected-rehearsal'),{manifest,code,rollback},report)
+   : report;
+ console.log(JSON.stringify(result));
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+function directly(){try{return !!process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href;}catch{return false;}}
+if(directly()){
  main(process.argv.slice(2)).catch(e=>{process.exitCode=1;const m=e?.message??'';console.error('STOP: '+(/^[A-Z_]+$/.test(m)?m:'INVALID_OR_UNAVAILABLE_LOCAL_INPUT'));});
 }

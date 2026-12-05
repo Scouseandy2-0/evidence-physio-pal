@@ -1,6 +1,6 @@
 // Read-only source-delta inventory for an operator. Never use this report as
 // release approval or as a substitute for exact artifact and hosted checks.
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
@@ -70,8 +70,9 @@ export function summarizeDelta(records){
   groups:touched.map(category=>({category,changes:groups.get(category)})),releaseApproved:false,hostedChecksPerformed:false};
 }
 
-export function previewSourceDelta(base,next,{run=(args)=>execFileSync('git',args,{cwd:checkout,encoding:'utf8',
- env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1',GIT_OPTIONAL_LOCKS:'0'},stdio:['ignore','pipe','ignore'],maxBuffer:4*1024*1024})}={}){
+const localGitOptions={cwd:checkout,encoding:'utf8',
+ env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1',GIT_OPTIONAL_LOCKS:'0'},stdio:['ignore','pipe','ignore'],maxBuffer:4*1024*1024};
+export function previewSourceDelta(base,next,{run=(args)=>execFileSync('git',args,localGitOptions)}={}){
  if(!sha.test(base??'')||!sha.test(next??'')||base===next)fail('TWO_DISTINCT_FULL_COMMIT_IDS_REQUIRED');
  try{
   for(const commit of [base,next])if(run(['cat-file','-t',commit]).trim()!=='commit')fail('COMMIT_OBJECT_REQUIRED');
@@ -80,11 +81,34 @@ export function previewSourceDelta(base,next,{run=(args)=>execFileSync('git',arg
  }catch(error){if(/^[A-Z_]+$/.test(error?.message??''))throw error;fail('LOCAL_COMMIT_DIFF_UNAVAILABLE');}
 }
 
+// Keep tree/path scope separate from direction. A shallow clone can prove
+// ancestry it can see, but lack of a path there does not prove divergence.
+export function previewDeltaOrientation(base,next,{run=args=>spawnSync('git',args,localGitOptions)}={}){
+ if(!sha.test(base??'')||!sha.test(next??'')||base===next)fail('TWO_DISTINCT_FULL_COMMIT_IDS_REQUIRED');
+ const forward=run(['merge-base','--is-ancestor',base,next]);
+ if(forward.status===0)return 'forward-ancestry-confirmed';
+ if(forward.status!==1)fail('LOCAL_COMMIT_ANCESTRY_UNAVAILABLE');
+ const reverse=run(['merge-base','--is-ancestor',next,base]);
+ if(reverse.status===0)return 'reversed-ancestry-confirmed';
+ if(reverse.status!==1)fail('LOCAL_COMMIT_ANCESTRY_UNAVAILABLE');
+ const shallow=run(['rev-parse','--is-shallow-repository']);
+ const state=shallow.stdout?.trim();
+ if(shallow.status!==0||!['true','false'].includes(state))fail('LOCAL_COMMIT_ANCESTRY_UNAVAILABLE');
+ return state==='true'?'ancestry-unknown-in-shallow-checkout':'diverged-or-unrelated-history';
+}
+export function previewReleaseDelta(base,next,options={}){
+ const report=previewSourceDelta(base,next,options);
+ const ancestry=previewDeltaOrientation(base,next,{run:options.ancestryRunner});
+ // Preserve the inventory, but don't imply a forward candidate for a
+ // backward or insufficiently evidenced comparison.
+ return {...report,ancestry,baseIsAncestor:ancestry==='forward-ancestry-confirmed'};
+}
+
 const invokedDirectly=()=>{try{return !!process.argv[1]&&realpathSync(process.argv[1])===fileURLToPath(import.meta.url);}catch{return false;}};
 if(invokedDirectly()){
  try{
   if(process.argv.length!==4)fail('TWO_DISTINCT_FULL_COMMIT_IDS_REQUIRED');
-  console.log(JSON.stringify(previewSourceDelta(process.argv[2],process.argv[3]),null,2));
+  console.log(JSON.stringify(previewReleaseDelta(process.argv[2],process.argv[3]),null,2));
  }catch(error){
   process.exitCode=1;
   console.error('STOP: '+error.message);

@@ -2,24 +2,52 @@ import { validateWorkspace } from './workspace-data.js';
 export const backupVersion=7, backupLimit=4*1024*1024;
 const sections=['saved','reflections','searches','appraisals','teachingPlans','studySets'];
 const envelopeFields=['version','exportedAt','workspace'];
+const accountExportFields=['exportedAt','account','membership','workspace','revision','updatedAt','privacyRequests'];
 const nestingLimit=16;
 const keepOriginal='Keep the original file; no records have been imported.';
 const unsupportedField=()=>new Error('This backup contains an unsupported record field. '+keepOriginal);
+const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const utf8Bytes=text=>new TextEncoder().encode(text).length;
 export function parseWorkspaceBackup(text) {
-  if(typeof text!=='string'||new TextEncoder().encode(text).length>backupLimit)throw new Error('Use a workspace export file no larger than 4 MB.');
+  if(typeof text!=='string'||utf8Bytes(text)>backupLimit)throw new Error('Use a workspace export file no larger than 4 MB.');
   const json=text.replace(/^\uFEFF/,'');
   let raw;try{raw=JSON.parse(json);}catch{throw new Error('This file is not valid JSON. The account copy has not been changed.');}
   checkDuplicateKeys(json);
   if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('This file does not contain a workspace.');
   if(Object.hasOwn(raw,'workspace')) {
+    if(!Object.hasOwn(raw,'version')&&Object.hasOwn(raw,'account'))return accountExportWorkspace(raw);
     if(!Number.isInteger(raw.version)||raw.version<1||raw.version>backupVersion)throw new Error('This backup version is not supported. Keep the original file and use a matching app version.');
     if(Object.keys(raw).some(key=>!envelopeFields.includes(key)))throw unsupportedField();
     return checkedWorkspace(raw.workspace,raw.version===backupVersion);
   }
   return checkedWorkspace(raw);
 }
+function accountExportWorkspace(input) {
+  // The existing signed-in account download is a separate unversioned envelope.
+  // Recognise that exact storage format, but restore learning records only.
+  // None of the enclosing identity, membership, revision or privacy data is
+  // used as authority, copied to the workspace or returned to the importer.
+  const valid=Object.keys(input).length===accountExportFields.length&&accountExportFields.every(key=>Object.hasOwn(input,key))&&
+    typeof input.exportedAt==='string'&&Number.isFinite(Date.parse(input.exportedAt))&&isObject(input.account)&&
+    typeof input.account.id==='string'&&input.account.id.length>0&&typeof input.account.email==='string'&&
+    typeof input.account.name==='string'&&['owner','member'].includes(input.account.role)&&
+    (input.membership===null||isObject(input.membership))&&Array.isArray(input.privacyRequests)&&
+    Number.isSafeInteger(input.revision)&&input.revision>=0&&(input.updatedAt===null||typeof input.updatedAt==='string');
+  if(!valid)throw new Error('This is not a recognised PhysioSidekick account export. '+keepOriginal);
+  if(input.workspace===null)throw new Error('This account export contains no saved learning workspace. '+keepOriginal);
+  // The account dump is a stored snapshot (including any valid legacy shape),
+  // so use the existing legacy-section compatibility rather than zeroing data.
+  return checkedWorkspace(input.workspace);
+}
+
 export function workspaceBackup(workspace,now=new Date()) {
-  return JSON.stringify({version:backupVersion,exportedAt:now.toISOString(),workspace},null,2);
+  const envelope={version:backupVersion,exportedAt:now.toISOString(),workspace};
+  const formatted=JSON.stringify(envelope,null,2);
+  // Large valid workspaces with densely nested records can be under the
+  // account limit while indentation alone exceeds the import file limit.
+  // Never discard records to make a file fit. Recovery downloads retain all
+  // supplied content even if the original data already exceeds limits.
+  return utf8Bytes(formatted)<=backupLimit?formatted:JSON.stringify(envelope);
 }
 
 // JSON.parse accepts duplicate object keys and keeps only the last value.
@@ -50,6 +78,8 @@ function checkDuplicateKeys(json) {
 // The only deliberately omitted fields are empty optional reflection linkage
 // and retraction flags when no linked information was recorded.
 function checkRecordShape(input,canonical,section) {
+  if(typeof canonical==='boolean'&&typeof input!=='boolean')
+    throw new Error('This backup contains an invalid true/false flag. '+keepOriginal);
   if(Array.isArray(input)){
     if(!Array.isArray(canonical)||input.length!==canonical.length)throw unsupportedField();
     input.forEach((value,i)=>checkRecordShape(value,canonical[i],section));
@@ -66,8 +96,9 @@ function checkRecordShape(input,canonical,section) {
       }
       checkRecordShape(input[key],canonical[key],section);
     }
-  }else if(input!==null&&canonical!==null&&typeof canonical==='object'){
-    // A string/false value in a nested object or list is not an empty record.
+  }else if(canonical!==null&&typeof canonical==='object'){
+    // Explicit null, a string or false is not an empty record or list.
+    // Omitted keys never enter this comparison, preserving older exports.
     throw unsupportedField();
   }
 }
@@ -81,7 +112,7 @@ function checkedWorkspace(input,complete=false) {
   if(sections.some(key=>Object.hasOwn(input,key)&&!Array.isArray(input[key])))throw new Error('This workspace backup has an invalid record section. Keep the original file; no records have been imported.');
   const workspace=validateWorkspace(input);
   for(const section of sections)if(Object.hasOwn(input,section))checkRecordShape(input[section],workspace[section],section);
-  if(new TextEncoder().encode(JSON.stringify(workspace)).length>2*1024*1024)throw new Error('The workspace exceeds the 2 MB account limit. Keep the original file and reduce a copy before importing.');
+  if(utf8Bytes(JSON.stringify(workspace))>2*1024*1024)throw new Error('The workspace exceeds the 2 MB account limit. Keep the original file and reduce a copy before importing.');
   return workspace;
 }
 

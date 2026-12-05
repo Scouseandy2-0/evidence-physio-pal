@@ -1,4 +1,4 @@
-const routes = new Set(['home','research','learn','library','cpd','fcp','practice','appraisal','study','teaching','workspace-search','paper']);
+const routes = new Set(['home','research','learn','library','cpd','fcp','practice','appraisal','study','teaching','workspace-search','paper','plans','account-settings']);
 const controls = new Set(['paper-title','paper-record','paper-return','workspace-navigation','external-source','paper-heading','main']);
 const activations = new Set(['no-pointer-count','pointer-click','unknown']);
 export function navigationRoute(value) {

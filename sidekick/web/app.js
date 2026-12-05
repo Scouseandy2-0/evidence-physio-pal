@@ -65,7 +65,7 @@ let guideHiddenForVisit=null;
 let readingSettings = {...readingDefaults};
 try { readingSettings = loadReading(localStorage); } catch {}
 applyReading(readingSettings,document.documentElement);
-let workspaceQuery = '', workspaceType = 'all', workspaceMatches = [], workspaceFocus = null;
+let workspaceQuery = '', workspaceType = 'all', workspaceMatches = [], workspaceFocus = null, workspaceResultReturn=null;
 const KEY = 'physiosidekick.workspace.v1';
 let storageFailed = false;
 let legacyWorkspace = null;
@@ -95,7 +95,7 @@ let learnTab = 'units';
 let learningTabsCleanup=null;
 let quizIndex = 0;
 let quizAnswered = false;
-let libraryFilter = '', libraryCollection = '';
+let libraryFilter = '', libraryCollection = '', libraryUnfiled=false, librarySort='saved';
 let cpdFormOpen = false;
 let reflectionEditing = null;
 let portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' };
@@ -200,7 +200,7 @@ function updateEditorDrafts(){
   for(const [key] of editDrafts.entries){
     const [collection,...parts]=key.split(':'),id=parts.join(':'),labels={saved:'paper notes',appraisals:'appraisal',teachingPlans:'teaching session',studySets:'revision title'};
     const button=document.createElement('button');button.type='button';button.className='text-button';button.textContent=`Review unsaved ${labels[collection]}`;
-    button.onclick=()=>{if(collection==='saved'){libraryFilter='';libraryCollection='';navigate('library');}else{if(collection==='appraisals')activeAppraisal=id;if(collection==='teachingPlans')activeTeaching=id;if(collection==='studySets'){activeStudy=id;studyPractice=null;}navigate({appraisals:'appraisal',teachingPlans:'teaching',studySets:'study'}[collection]);}};summary.append(button);
+    button.onclick=()=>{if(collection==='saved'){libraryFilter='';libraryCollection='';libraryUnfiled=false;navigate('library');}else{if(collection==='appraisals')activeAppraisal=id;if(collection==='teachingPlans')activeTeaching=id;if(collection==='studySets'){activeStudy=id;studyPractice=null;}navigate({appraisals:'appraisal',teachingPlans:'teaching',studySets:'study'}[collection]);}};summary.append(button);
   }
   const exportButton=document.createElement('button');exportButton.type='button';exportButton.className='button secondary';exportButton.textContent='Download all unsaved text';exportButton.onclick=downloadUnsavedEdits;summary.append(exportButton);
 }
@@ -228,7 +228,8 @@ function updateNav() {
   document.querySelector('#breadcrumb').textContent = nav.find(([id]) => route === id)?.[1] || (route === 'paper' ? 'Paper details' : route === 'appraisal' ? 'Paper appraisal' : route === 'teaching' ? 'Teaching session' : route === 'study' ? 'My revision' : route === 'workspace-search' ? 'Search workspace' : 'Overview');
 }
 function intro(eyebrow, title, description, action = '') {
-  return `<div class="page-intro"><span class="eyebrow">${eyebrow}</span><div class="title-row"><h1>${title}</h1>${action}</div><p>${description}</p></div>`;
+  const back=workspaceResultReturn?.route===route?'<nav aria-label="Return to workspace search"><a class="text-button" id="back-to-workspace-results" href="#workspace-search">Back to workspace results</a></nav>':'';
+  return `<div class="page-intro"><span class="eyebrow">${eyebrow}</span><div class="title-row"><h1>${title}</h1>${action}</div>${back}<p>${description}</p></div>`;
 }
 function searchForm(id, value = '', hero = false) {
   return `<form id="${id}" class="${hero ? '' : 'searchbox research-search'}">${hero ? '<div class="searchbox">' : ''}${icon('research')}<input type="search" name="topic" aria-label="Search research papers" placeholder="${hero ? 'What are you curious about?' : 'Topic, author, DOI or PMID…'}" value="${esc(value)}" maxlength="250" ${hero ? 'required' : ''}><button class="button ${hero ? 'light' : ''}" type="submit">Search</button>${hero ? '</div>' : ''}</form>`;
@@ -262,13 +263,16 @@ function renderWorkspaceMatches() {
   try { data = searchWorkspace(workspace,workspaceQuery,{type:workspaceType}); } catch(e) { status.textContent=e.message;area.replaceChildren();return; }
   workspaceMatches = data.results;
   status.textContent = `${data.total} matching ${data.total === 1 ? 'record' : 'records'}${data.total > data.results.length ? ` · Showing ${data.results.length}; narrow your words or record type to see specific matches` : ''}`;
-  area.innerHTML = data.results.length ? `<div class="paper-list">${data.results.map((result,index) => `<article class="card"><span class="badge">${esc(workspaceTypes[result.type])}</span><h2>${esc(result.title)}</h2><p class="subtle">${esc(result.meta)}</p><p>${esc(result.snippet)}</p><button class="button secondary" data-open-workspace-result="${index}" ${result.type==='paper'?`data-workspace-paper-return="${esc(result.id)}"`:''} aria-label="Open ${esc(result.title)}">Open matching record</button></article>`).join('')}</div>` : `<div class="empty"><h2>No saved records match</h2><p>Try fewer words or look in a different type of record. New publication searches are in Research.</p>${workspaceType==='all'?'':'<button class="button secondary" type="button" id="broaden-workspace-search">Search all record types</button>'}</div>`;
+  area.innerHTML = data.results.length ? `<div class="paper-list">${data.results.map((result,index) => `<article class="card"><span class="badge">${esc(workspaceTypes[result.type])}</span><h2>${esc(result.title)}</h2><p class="subtle">${esc(result.meta)}</p><p>${esc(result.snippet)}</p><button class="button secondary" data-open-workspace-result="${index}" data-workspace-result-key="${esc(workspaceResultKey(result))}" ${result.type==='paper'?`data-workspace-paper-return="${esc(result.id)}"`:''} aria-label="Open ${esc(result.title)}">Open matching record</button></article>`).join('')}</div>` : `<div class="empty"><h2>No saved records match</h2><p>Try fewer words or look in a different type of record. New publication searches are in Research.</p>${workspaceType==='all'?'':'<button class="button secondary" type="button" id="broaden-workspace-search">Search all record types</button>'}</div>`;
 }
+const workspaceResultKey=result=>JSON.stringify([result.type,result.id,result.childId||'']);
 function openWorkspaceResult(result) {
   if (!result) return;
   if (studyDraft?.dirty) { activeStudy = studyDraft.setId; navigate('study'); toast('Save or cancel the current revision card first.'); return; }
   if (cpdFormOpen && reflectionDraft) { navigate('cpd'); toast('Save or cancel the current reflection first.'); return; }
   if (result.type === 'paper') { paperDetail(result.id); return; }
+  const resultRoute={appraisal:'appraisal',reflection:'cpd',teaching:'teaching',revision:'study'}[result.type];
+  if(resultRoute)workspaceResultReturn={route:resultRoute,key:workspaceResultKey(result),scrollY:window.scrollY||0};
   if (result.type === 'appraisal') { activeAppraisal = result.id; navigate('appraisal'); return; }
   if (result.type === 'reflection') { portfolioFilters = {from:'',to:'',kind:'',term:'',followUp:''}; workspaceFocus = {selector:`[data-reflection="${result.id}"]`}; navigate('cpd'); return; }
   if (result.type === 'teaching') { activeTeaching = result.id; navigate('teaching'); return; }
@@ -599,31 +603,44 @@ function finishSave(message,paperId) {
   (equivalent||fallback)?.focus({preventScroll:true});
   toast(message);
 }
-function library() {
-  const collections = [...new Set(workspace.saved.map(p => p.collection).filter(Boolean))].sort();
-  if(libraryCollection && !collections.includes(libraryCollection))libraryCollection='';
+function library(editedId='') {
+  const collections = [...new Set(workspace.saved.map(p => p.collection).filter(c=>c?.trim()))].sort();
+  const emptyRetained=libraryCollection&&!collections.includes(libraryCollection)?libraryCollection:'';
+  if(emptyRetained&&!editedId)libraryCollection='';
+  const collectionOptions=emptyRetained&&editedId?[...collections,emptyRetained]:collections;
   main.innerHTML = `${intro('KEEP WHAT MATTERS', 'Your saved papers.', 'Build collections for a module, a clinical question or your next teaching session.')}<h2 class="visually-hidden">Saved papers</h2>
   <div class="collection-bar"><input type="search" aria-label="Search saved papers" id="library-search" placeholder="Search your papers, collections and notes…" value="${esc(libraryFilter)}"><button type="button" class="button secondary" id="clear-library-filters">Clear filters</button><span class="subtle" id="library-result-count" role="status"></span></div>
-  ${collections.length ? `<div class="pill-list" role="group" aria-label="Filter by collection"><button type="button" class="pill" data-library-collection="">All collections</button>${collections.map(c => `<button type="button" class="pill" data-library-collection="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+  ${workspace.saved.length?`<div class="pill-list" role="group" aria-label="Filter by collection"><button type="button" class="pill" data-library-collection="">All collections</button><button type="button" class="pill" id="library-without-collection">Without a collection</button>${collectionOptions.map(c=>`<button type="button" class="pill" data-library-collection="${esc(c)}">${esc(c)}${c.trim().toLocaleLowerCase('en-GB')==='without a collection'?' (named collection)':''}${c===emptyRetained?' (empty)':''}</button>`).join('')}</div><div class="field"><label for="library-sort">Sort saved papers</label><select id="library-sort"><option value="saved">Saved order</option><option value="title">Title A to Z</option><option value="year">Publication year, newest first</option></select></div>`:''}
   <div class="library-header"><button class="button secondary" id="export-ris"></button><button class="text-button" id="export-citations">Download citations</button><span class="subtle">Exports include only the papers shown here. Import .ris into a reference manager, or choose plain-text citations.</span></div><p id="library-export-status" class="subtle" role="status" aria-atomic="true"></p>
   <div class="button-row" style="margin-bottom:20px"><a class="button secondary" href="#appraisal" data-all-appraisals>My appraisals (${workspace.appraisals.length})</a>${collections.length?'<button class="button secondary" id="rename-library-collection" type="button" hidden>Rename selected collection</button>':''}</div><datalist id="collection-options">${collections.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
-  <div class="paper-list" id="library-results"></div><div class="notice">Your papers and notes save to your signed-in account. On another device, open this same private app and use “Refresh from account” to load the latest saved version. Keep a workspace export as an additional copy.</div>`;
+  <div id="library-edit-feedback" hidden></div><div class="paper-list" id="library-results"></div><div class="notice">Your papers and notes save to your signed-in account. On another device, open this same private app and use “Refresh from account” to load the latest saved version. Keep a workspace export as an additional copy.</div>`;
   const search=main.querySelector('#library-search'), reset=main.querySelector('#clear-library-filters');
   const count=main.querySelector('#library-result-count'),results=main.querySelector('#library-results');
   const ris=main.querySelector('#export-ris'),citations=main.querySelector('#export-citations');
   const exportStatus=main.querySelector('#library-export-status'), rename=main.querySelector('#rename-library-collection');
   const collectionButtons=[...main.querySelectorAll('[data-library-collection]')];
+  const unfiled=main.querySelector('#library-without-collection'),sort=main.querySelector('#library-sort');
+  const editFeedback=main.querySelector('#library-edit-feedback');
+  if(sort)sort.value=librarySort;
+  const paperYear=p=>/^\d{4}$/.test(p.year)?Number(p.year):-Infinity;
   let papers=[];
   function showPapers(){
-    exportStatus.textContent='';
+    exportStatus.textContent='';editFeedback.hidden=true;editFeedback.replaceChildren();
     const term=libraryFilter.trim().toLowerCase();
-    papers=workspace.saved.filter(p=>(!libraryCollection||p.collection===libraryCollection)&&
+    papers=workspace.saved.filter(p=>(libraryUnfiled?!p.collection?.trim():!libraryCollection||p.collection===libraryCollection)&&
       (!term||[p.title,p.authors,p.collection,p.notes,p.pmid,p.doi].filter(Boolean).some(field=>String(field).toLowerCase().includes(term))));
+    if(librarySort==='title')papers.sort((a,b)=>a.title.localeCompare(b.title,'en-GB',{sensitivity:'base',numeric:true}));
+    if(librarySort==='year')papers.sort((a,b)=>{
+      const left=paperYear(a),right=paperYear(b);
+      return left===right?0:left>right?-1:1;
+    });
     count.textContent=`${papers.length} of ${workspace.saved.length} saved ${workspace.saved.length===1?'paper':'papers'} shown`;
-    reset.disabled=!libraryFilter&&!libraryCollection;
-    if(rename)rename.hidden=!libraryCollection;
+    reset.disabled=!libraryFilter&&!libraryCollection&&!libraryUnfiled;
+    if(rename)rename.hidden=!collections.includes(libraryCollection);
+    if(unfiled){unfiled.setAttribute('aria-pressed',String(libraryUnfiled));unfiled.classList.toggle('active',libraryUnfiled);}
     for(const button of collectionButtons){
-      const active=libraryCollection===button.dataset.libraryCollection;
+      const active=!libraryUnfiled&&libraryCollection===button.dataset.libraryCollection;
+      if(emptyRetained&&button.dataset.libraryCollection===emptyRetained)button.hidden=!active;
       button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
     }
     ris.disabled=citations.disabled=!papers.length;
@@ -635,10 +652,12 @@ function library() {
   const applySearch=()=>{if(libraryFilter!==search.value){libraryFilter=search.value;showPapers();}};
   search.addEventListener('input',e=>{if(!e.isComposing)applySearch();});
   search.addEventListener('compositionend',applySearch);
-  reset.onclick=()=>{libraryFilter=libraryCollection='';search.value='';search.focus({preventScroll:true});showPapers();};
+  reset.onclick=()=>{libraryFilter=libraryCollection='';libraryUnfiled=false;search.value='';search.focus({preventScroll:true});showPapers();};
   for(const button of collectionButtons)button.onclick=()=>{
-    libraryCollection=button.dataset.libraryCollection;showPapers();
+    libraryUnfiled=false;libraryCollection=button.dataset.libraryCollection;showPapers();
   };
+  if(unfiled)unfiled.onclick=()=>{libraryUnfiled=true;libraryCollection='';showPapers();};
+  if(sort)sort.onchange=()=>{librarySort=sort.value;showPapers();};
   rename?.addEventListener('click',()=>renameLibraryCollection(libraryCollection,rename));
   const exportPapers=format=>{
     const count=papers.length;
@@ -655,6 +674,21 @@ function library() {
   ris.onclick=()=>exportPapers('ris');
   citations.onclick=()=>exportPapers('text');
   showPapers();
+  if(editedId){
+    const findAction=()=>[...results.querySelectorAll('[data-save-notes]')].find(button=>button.dataset.saveNotes===editedId);
+    const action=findAction();
+    if(action){action.focus({preventScroll:true});return;}
+    if(!workspace.saved.some(p=>p.id===editedId))return;
+    editFeedback.hidden=false;editFeedback.className='notice';
+    editFeedback.innerHTML='<p id="hidden-edited-paper">Collection and notes queued for saving. Your current filters hide this paper.</p><button class="button secondary" type="button" id="reveal-edited-paper" aria-describedby="hidden-edited-paper">Clear filters and show the paper</button>';
+    const reveal=editFeedback.querySelector('button');
+    reveal.onclick=()=>{
+      libraryFilter=libraryCollection='';libraryUnfiled=false;search.value='';showPapers();
+      const button=findAction();
+      (button||search).focus({preventScroll:true});button?.scrollIntoView?.({block:'center'});
+    };
+    reveal.focus({preventScroll:true});reveal.scrollIntoView?.({block:'center'});
+  }
 }
 function renameLibraryCollection(collection,opener) {
   if(!collection)return;
@@ -682,7 +716,7 @@ function renameLibraryCollection(collection,opener) {
     const updated=workspace.saved.map(p=>p.collection===collection?{...p,collection:nextName}:p);
     if(!queueRecordChanges({saved:updated})){status.textContent='The rename could not be queued. Your collection is unchanged.';return;}
     for(const p of updated)if(p.collection===nextName)paperMap.set(p.id,p);
-    libraryFilter='';libraryCollection=nextName;
+    libraryFilter='';libraryCollection=nextName;libraryUnfiled=false;
     dialog.close();library();
     [...main.querySelectorAll('[data-library-collection]')].find(button=>button.dataset.libraryCollection===nextName)?.focus({preventScroll:true});
     toast('Collection rename queued for saving.');
@@ -1437,8 +1471,8 @@ function privacy() {
 }
 function resetOpenRecords() {
   teachingDurationDrafts.clear();editDrafts.clear();
-  libraryFilter=libraryCollection='';
-  workspaceQuery='';workspaceType='all';
+  libraryFilter=libraryCollection='';libraryUnfiled=false;librarySort='saved';
+  workspaceQuery='';workspaceType='all';workspaceResultReturn=null;
   updateEditorDrafts();
   problemReportDraft=emptyProblemReport();
   activeAppraisal = null; activeTeaching = null; activeStudy = null; studyDraft = null; studyPractice = null;
@@ -1761,7 +1795,7 @@ document.addEventListener('click', e => {
     const card = target.closest('[data-paper]');
     const p = workspace.saved.find(p => p.id === target.dataset.saveNotes);
     if (p) {
-      if(saveEditorFields('saved',p,{collection:card.querySelector('[data-collection]').value.trim(),notes:card.querySelector('[data-note]').value})){paperMap.set(p.id,p);toast('Collection and notes queued for saving');}
+      if(saveEditorFields('saved',p,{collection:card.querySelector('[data-collection]').value.trim(),notes:card.querySelector('[data-note]').value})){paperMap.set(p.id,p);if(route==='library')library(p.id);toast('Collection and notes queued for saving');}
     }
   }
   if (target.dataset.learnTab) { learnTab = target.dataset.learnTab; learn(); document.querySelector(`#tab-${learnTab}`).focus({preventScroll:true}); }
@@ -1833,7 +1867,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('focusin',e=>{const control=diagnosticControl(e.target);if(control)navigationDiagnostics.record({kind:'focus',route:location.hash,control});});
 window.addEventListener('hashchange', () => {
   navigationDiagnostics.record({kind:'route',from:route,to:location.hash});
-  const wasPaper=route==='paper';if(dialog.open)dialog.close();render();if(location.hash==='#account-settings')accountDialog();
+  const previousRoute=route,wasPaper=previousRoute==='paper';
+  if(dialog.open)dialog.close();render();if(location.hash==='#account-settings')accountDialog();
+  if(workspaceResultReturn&&route==='workspace-search'&&previousRoute===workspaceResultReturn.route){
+    const {key,scrollY}=workspaceResultReturn;workspaceResultReturn=null;
+    window.scrollTo(0,scrollY);
+    const opener=[...main.querySelectorAll('[data-workspace-result-key]')].find(el=>el.dataset.workspaceResultKey===key);
+    (opener||main.querySelector('#workspace-query')||main).focus({preventScroll:true});
+    return;
+  }
+  if(workspaceResultReturn&&route!==workspaceResultReturn.route)workspaceResultReturn=null;
   if(wasPaper && route===paperReturn.route){
     window.scrollTo(0,paperReturn.scrollY);
     const opener=route==='workspace-search'
