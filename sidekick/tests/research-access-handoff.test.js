@@ -21,3 +21,29 @@ test('exact public handoffs preserve identifiers without URL traversal',()=>{
  assert.equal(doiURL('10.1234/a/../b'),null);
  assert.equal(identifyPaper('10.1234/a/../b'),null);
 });
+
+import {libraryRouteURL,readLibraryChoice,saveLibraryChoice} from '../web/paper-details.js';
+import {appraisalReadingLinks} from '../web/appraisal.js';
+test('library shortcuts are fixed, removable and isolated per account on a shared browser',()=>{
+ const map=new Map([['physiosidekick-library-route','athens']]);
+ const storage={getItem:key=>map.get(key),setItem:(k,v)=>map.set(k,v),removeItem:key=>map.delete(key)};
+ assert.equal(readLibraryChoice(storage,'account-a'),''); // legacy choice was shared, not safely attributable
+ assert.equal(saveLibraryChoice(storage,'account-a','nhs'),true);
+ assert.equal(readLibraryChoice(storage,'account-a'),'nhs');
+ assert.equal(readLibraryChoice(storage,'account-b'),'');
+ assert.equal(saveLibraryChoice(storage,'account-b','https://example.test/'),false);
+ assert.equal(libraryRouteURL('constructor'),null);
+ assert.equal(saveLibraryChoice(storage,'account-a',''),true);
+ assert.equal(readLibraryChoice(storage,'account-a'),'');
+ assert.equal(readLibraryChoice(undefined,'account-a'),'');
+});
+test('appraisal reading links distinguish DOI from PubMed and avoid unrelated or unsafe links',()=>{
+ const paper={id:'DOI:10.1234/qa',pmid:'',fullText:'https://example.test/open-paper'};
+ const a={paperId:paper.id,pmid:''};
+ assert.deepEqual(appraisalReadingLinks(a,paper),{original:'https://doi.org/10.1234/qa',label:'Open publisher via DOI',fullText:'https://example.test/open-paper',linked:true});
+ for(const source of [{...paper,fullText:'javascript:alert(1)'},{...paper,fullText:'https://u:p@example.test/'},{...paper,id:'MED:999'}]){
+  assert.equal(appraisalReadingLinks(a,source).fullText,null);
+ }
+ assert.equal(appraisalReadingLinks({paperId:'MED:123',pmid:'123'}).label,'Open original PubMed record');
+ assert.equal(appraisalReadingLinks({paperId:'MED:123',pmid:'999'}).original,null);
+});

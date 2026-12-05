@@ -1,4 +1,4 @@
-import { citation, paperReference } from './research.js';
+import { citation, paperReference, safeURL } from './research.js';
 export const basisLabels = { notRead: 'Not yet read', abstract: 'Abstract only', fullText: 'Full text' };
 export const appraisalFields = [
   ['question', 'Your question', 'Who or what are you investigating? Record the population, intervention or exposure, comparison and outcomes where relevant.'],
@@ -16,6 +16,17 @@ const recordedDesign = a => a.design?.trim() ? `Study design (recorded by me): $
 export function appraisalSourceURL(a) {
   const ref=paperReference(a?.paperId || ('MED:'+(a?.pmid??'')));
   return ref && (a?.pmid??'')===ref.pmid ? ref.url : null;
+}
+export function appraisalReadingLinks(appraisal, paper) {
+  const original = appraisalSourceURL(appraisal);
+  const linked = Boolean(original && paper?.id === appraisal?.paperId);
+  const fullText = linked ? safeURL(paper.fullText) : null;
+  return {
+    original,
+    label: original ? appraisal.pmid ? 'Open original PubMed record' : 'Open publisher via DOI' : '',
+    fullText: fullText !== original ? fullText : null,
+    linked
+  };
 }
 export function appraisalMarkdown(a) {
   return `# My paper appraisal\n\n${a.title}\n\n${a.citation}\n\n${appraisalSourceURL(a) || 'Original source unavailable'}\n\n${a.sourceRetracted ? 'WARNING: source marked as retracted in the saved index record. Investigate the retraction notice.\n\n' : ''}Reading basis: ${basisLabels[a.basis]}\n${recordedDesign(a) || 'Study design (recorded by me): Not recorded'}\nLast edited: ${a.updatedAt}\n\n${appraisalFields.map(([key, label]) => `## ${label}\n${a[key] || 'Not recorded'}`).join('\n\n')}\n\nPersonal appraisal notes, not an automatic evidence grade or an accredited checklist.\n`;

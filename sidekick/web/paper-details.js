@@ -29,3 +29,37 @@ export function retainSourceWarning(workspace, paper) {
   for (const source of sources) if (paper.pmid && source.pmid === paper.pmid && !source.retracted) { source.retracted = true; changed = true; }
   return changed;
 }
+
+// Fixed institutional destinations; store no institution credentials or session data.
+const routes = Object.freeze({
+  nhs: 'https://library.nhs.uk/knowledgehub/',
+  athens: 'https://my.openathens.net/'
+});
+
+export function libraryRouteURL(choice) {
+  return Object.hasOwn(routes, choice) ? routes[choice] : null;
+}
+
+function preferenceKey(accountId) {
+  if (typeof accountId !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(accountId)) return null;
+  return 'physiosidekick-library-route:account:v1:' + accountId;
+}
+
+export function readLibraryChoice(storage, accountId) {
+  const key = preferenceKey(accountId);
+  if (!key) return '';
+  try {
+    const choice = storage.getItem(key);
+    return libraryRouteURL(choice) ? choice : '';
+  } catch { return ''; }
+}
+
+export function saveLibraryChoice(storage, accountId, choice) {
+  const key = preferenceKey(accountId);
+  if (!key || (choice !== '' && !libraryRouteURL(choice))) return false;
+  try {
+    if (choice === '') storage.removeItem(key);
+    else storage.setItem(key, choice);
+    return true;
+  } catch { return false; }
+}

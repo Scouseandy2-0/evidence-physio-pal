@@ -460,3 +460,39 @@ test('OpenAlex keeps previous results on failure and clearing a search discards 
   assert.equal(document.querySelector('#openalex-status').textContent,'');
  });
 });
+
+test('open paper access from an existing appraisal and return to the same appraisal without a fetch or write',async()=>{
+ const w=emptyWorkspace();
+ const paper={id:'MED:456',pmid:'456',title:'Existing fictional paper',recordURL:'https://pubmed.ncbi.nlm.nih.gov/456/',indexedURL:'https://europepmc.org/article/MED/456',fullText:'https://example.test/open',fullTextLinks:[],retrievedAt:'2026-12-05T00:00:00Z',doi:'10.1234/qa'};
+ w.saved=[paper];
+ w.appraisals=[{...newAppraisal(paper,'qa-appraisal'),basis:'fullText',findings:'Existing fictional findings',nextStep:'Read another study'}];
+ await app('#appraisal',async()=>{throw Error('No publication or external library request expected');},async ctx=>{
+  const $=s=>ctx.document.querySelector(s);
+  $('[data-open-appraisal]').click();await tick();
+  const full=[...ctx.document.querySelectorAll('.appraisal-source a')].find(a=>a.textContent.includes('full-text'));
+  assert.equal(full.getAttribute('href'),'https://example.test/open');
+  assert.match(full.getAttribute('rel'),/noreferrer/);
+  await ctx.follow($('#appraisal-paper-access'));
+  assert.equal($('#paper-back-top').textContent,'Back to your appraisal');
+  await ctx.follow($('#paper-back-top'));
+  assert.equal($('#appraisal-findings').value,'Existing fictional findings');
+  assert.equal(ctx.focus.id,'appraisal-paper-access');
+  assert.equal(ctx.workspaceWrites,0);assert.equal(ctx.calls.length,0);
+ },{workspace:w});
+});
+
+test('overview reopens a deliberately chosen saved search with its filters and no background requests',async()=>{
+ let search;
+ const workspace={...emptyWorkspace(),searches:[{term:'fictional exercise query',filters:{author:'Fictional A',openAccess:true,type:'review'},savedAt:'2026-12-05T00:00:00Z'}]};
+ await app('#home',async(url,options)=>{assert.equal(url,'/api/research');search=JSON.parse(options.body);return Response.json(payload(['456']));},async ctx=>{
+  assert.equal(ctx.calls.length,0);
+  const btn=ctx.document.querySelector('[aria-labelledby="home-research-shortcuts"] [data-run-search]');
+  assert.equal(btn.textContent,'fictional exercise query');btn.click();
+  await tick();await tick();
+  assert.equal(ctx.location.hash,'#research');
+  assert.equal(ctx.calls.length,1);assert.equal(ctx.workspaceWrites,0);
+  assert.equal(search.term,'fictional exercise query');
+  assert.equal(search.filters.author,'Fictional A');
+  assert.equal(search.filters.openAccess,true);assert.equal(search.filters.type,'review');
+ },{workspace});
+});
