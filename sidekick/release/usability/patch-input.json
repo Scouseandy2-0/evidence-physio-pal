@@ -12,6 +12,38 @@
       [
         "dialog.addEventListener('close',()=>{const opener=dialogReturnFocus;dialogReturnFocus=null;if(!dialog.open){if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});else main.focus({preventScroll:true});}if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}});\n",
         "dialog.addEventListener('close',()=>{\n  // Native close events are queued. A previous dialog may have been replaced\n  // before its event arrives; keep the new dialog's opener and download intact.\n  if(dialog.open)return;\n  const opener=dialogReturnFocus;dialogReturnFocus=null;\n  // The browser may already have restored focus, or the user/action may have\n  // moved to another control since close(). Do not steal that newer focus.\n  if(document.activeElement===document.body || dialog.contains(document.activeElement)){\n    if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});\n    else main.focus({preventScroll:true});\n  }\n  if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}\n});\n"
+      ],
+      [
+        "if(heading){heading.tabIndex=-1;heading.focus();}",
+        "if(heading){heading.tabIndex=-1;if(document.activeElement!==heading)heading.focus({preventScroll:true});}"
+      ],
+      [
+        "id=\"portfolio-selection\" tabindex=\"-1\">",
+        "id=\"portfolio-selection\" tabindex=\"-1\" ${filterError ? 'class=\"notice error\"' : ''}>"
+      ],
+      [
+        "type=\"submit\">Apply portfolio filters",
+        "type=\"submit\" id=\"apply-portfolio-filters\">Apply portfolio filters"
+      ],
+      [
+        "${filterError ? `<div class=\"notice error\">${esc(filterError)}</div>` : ''}<div class=\"stat-line portfolio-stats\">",
+        "<div class=\"stat-line portfolio-stats\">"
+      ],
+      [
+        "  document.querySelector('#set-review-date').onclick=()=>reviewDateDialog();\n  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate));\n  // Rebuilding the filtered view removes its controls. Move focus to the new\n  // selection summary so keyboard/screen-reader users keep their place.\n  const filteredView = () => { cpd(); document.querySelector('#portfolio-selection').focus(); };\n  for(const [id,review] of [['show-due-reviews','due'],['show-future-reviews','upcoming'],['show-undated-reviews','undated']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};filteredView();};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); filteredView(); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; filteredView(); };\n",
+        "  document.querySelector('#set-review-date').onclick=e=>reviewDateDialog('',e.currentTarget);\n  document.querySelectorAll('[data-set-review-date]').forEach(button=>button.onclick=()=>reviewDateDialog(button.dataset.setReviewDate,button));\n  // Restore the equivalent control without scrolling, and speak the result\n  // through a persistent status outside the part of the page that is rebuilt.\n  const filteredView = (selector,action) => {\n    cpd();\n    (main.querySelector(selector)||main.querySelector('#portfolio-selection'))?.focus({preventScroll:true});\n    const summary=main.querySelector('#portfolio-selection')?.textContent||'';\n    announcePortfolioStatus(action+' '+summary);\n  };\n  for(const [id,review,label] of [['show-due-reviews','due','Due reviews.'],['show-future-reviews','upcoming','Future reviews.'],['show-undated-reviews','undated','No review date.']]) document.querySelector('#'+id).onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review};filteredView('#'+id,label);};\n  document.querySelector('#portfolio-filters').onsubmit = e => { e.preventDefault(); portfolioFilters = Object.fromEntries(new FormData(e.currentTarget)); filteredView('#apply-portfolio-filters','Filters applied.'); };\n  document.querySelector('#reset-portfolio').onclick = () => { portfolioFilters = { from:'', to:'', kind:'', term:'', followUp:'' }; filteredView('#reset-portfolio','Filters cleared.'); };\n"
+      ],
+      [
+        "function reviewDateDialog(id='') {\n",
+        "let portfolioStatusTimer;\nfunction announcePortfolioStatus(message) {\n  let status=document.querySelector('#portfolio-live-status');\n  if(!status){\n    status=document.createElement('div');status.id='portfolio-live-status';\n    status.className='sr-only';status.setAttribute('role','status');\n    status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');\n    document.body.append(status);\n  }\n  clearTimeout(portfolioStatusTimer);\n  status.textContent='';\n  // Allow the empty, already-mounted region to be registered before updating.\n  portfolioStatusTimer=setTimeout(()=>{if(route==='cpd')status.textContent=message;},80);\n}\n\nfunction reviewDateDialog(id='', opener=null) {\n"
+      ],
+      [
+        "<h2 id=\"dialog-title\">Set a reflection’s review date",
+        "<h2 id=\"dialog-title\" tabindex=\"-1\" autofocus>Set a reflection’s review date"
+      ],
+      [
+        "id=\"cancel-review-date\">Cancel</button></div></form>`);",
+        "id=\"cancel-review-date\">Cancel</button></div></form>`,opener);"
       ]
     ],
     "/portfolio-exports.js": [

@@ -23,7 +23,7 @@ const allowed=usabilityAssets(assets,input);
 let checks=0;
 for(const file of ['/app.js','/styles.css']){
  const r=await allowed(new Request(origin+file+'?v=example'));assert.equal(await r.text(),await readFile('web'+file,'utf8'));
- assert.equal(r.headers.get('x-physiosidekick-usability'),'2026-12-05-usability-c98606c');assert.equal(r.headers.get('content-security-policy'),headersBase['content-security-policy']);assert.equal(r.headers.get('etag'),null);checks++;
+ assert.equal(r.headers.get('x-physiosidekick-usability'),'2026-12-05-voiceover-polish');assert.equal(r.headers.get('content-security-policy'),headersBase['content-security-policy']);assert.equal(r.headers.get('etag'),null);checks++;
 }
 for(const status of [302,401,403,404,503]){
  const deny=new Response('gated',{status,headers:{...headersBase,'content-type':'text/javascript'}});

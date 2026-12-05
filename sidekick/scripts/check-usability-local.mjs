@@ -27,7 +27,7 @@ try {
   server.stdout.on('data',data=>{if(data.toString().includes('Local app preview')){clearTimeout(timer);ready();}});
   server.once('exit',code=>{clearTimeout(timer);reject(Error(`Local server exited (${code})`));});
  });
- let launch={headless:true};
+ let launch={headless:true,...(process.env.PHYSIOSIDEKICK_QA_CHROMIUM?{executablePath:process.env.PHYSIOSIDEKICK_QA_CHROMIUM}:{})};
  try {const module=qa('@sparticuz/chromium'),binary=module.default||module;launch={...launch,executablePath:await binary.executablePath(),args:binary.args};}
  catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;}
  browser=await chromium.launch(launch);
@@ -56,7 +56,7 @@ try {
   }
   await page.locator('#portfolio-filters button[type="submit"]').focus();await page.keyboard.press('Enter');
   assert.deepEqual(await page.locator('[data-reflection]').evaluateAll(nodes=>nodes.map(n=>n.dataset.reflection)),['included-end','included-start']);
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'portfolio-selection');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'apply-portfolio-filters');
  }
  function checked(name,details={}){checks.push({name,passed:true,...details});}
  async function focusVisible(){
@@ -74,17 +74,19 @@ try {
  await page.waitForURL('**/#library');await page.waitForFunction(()=>document.activeElement.id==='main',{},{timeout:2000});
  assert.equal(await page.locator('#desktop-nav [aria-current="page"]').getAttribute('href'),'#library');checked('Keyboard route change focuses workspace and marks current route');
  await page.locator('#desktop-nav a[href="#cpd"]').focus();await page.keyboard.press('Enter');await page.waitForURL('**/#cpd');
- await selected();checked('Combined inclusive filters select exactly two of seven and focus the new summary');
+ await selected();checked('Combined filters select two of seven and keep focus on Apply filters');
  for(const [control,count]of [['#reset-portfolio',7],['#show-undated-reviews',0],['#show-future-reviews',7],['#show-due-reviews',0]]){
   await page.locator(control).focus();await page.keyboard.press('Enter');
-  assert.equal(await page.locator('[data-reflection]').count(),count);assert.equal(await page.evaluate(()=>document.activeElement.id),'portfolio-selection');
+  assert.equal(await page.locator('[data-reflection]').count(),count);assert.equal(await page.evaluate(()=>document.activeElement.id),control.slice(1));
+  await page.waitForFunction(({count})=>document.querySelector('#portfolio-live-status')?.textContent.includes(count+' of 7'),{count});
  }
  checked('Reset and review-date shortcuts preserve focus including empty selections');
  await page.locator('#portfolio-from').fill('2026-12-01');await page.locator('#portfolio-to').fill('2026-11-01');
  await page.locator('#portfolio-filters button[type="submit"]').focus();await page.keyboard.press('Enter');
  assert.match(await page.locator('#portfolio-selection').innerText(),/start date must be on or before/);
+ await page.waitForFunction(()=>document.querySelector('#portfolio-live-status')?.textContent.includes('start date must be on or before'));
  assert.equal(await page.locator('#export-portfolio-pdf').isDisabled(),true);assert.equal(await page.locator('#export-portfolio-word').isDisabled(),true);
- checked('Invalid date order is focused and prevents binary exports');
+ checked('Invalid date order is announced and prevents binary exports');
  await selected();
  for(const format of ['pdf','docx']){
   await page.locator(format==='pdf'?'#export-portfolio-pdf':'#export-portfolio-word').focus();await page.keyboard.press('Enter');

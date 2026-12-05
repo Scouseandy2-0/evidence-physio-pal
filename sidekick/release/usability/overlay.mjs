@@ -1,7 +1,7 @@
 // Edge assets only. The exact incumbent handler still answers first.
 export function usabilityAssets(incumbent,{changes,extraCSS}) {
  const origin='https://physiosidekick-preview.theconfidentphysio.workers.dev';
- const tag='2026-12-05-usability-c98606c';
+ const tag='2026-12-05-voiceover-polish';
  const types={'/app.js':/(?:java|ecma)script/i,'/styles.css':/^text\/css/i,'/portfolio-exports.js':/(?:java|ecma)script/i};
  const apply=(source,pairs)=>{
   let next=source;
