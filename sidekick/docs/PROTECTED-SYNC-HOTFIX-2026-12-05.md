@@ -1,6 +1,6 @@
 # Protected sync conflict hotfix candidate | 5 December 2026
 
-**Prepared and checked locally; not deployed.** This isolates the prior
+**Saved inactive in Cloudflare as `154e8f2f`; not deployed.** This isolates the prior
 verified cross-device save fix from the rest of the development branch.
 The incumbent is the last verified protected app version `e8645bc5`. No
 new in-progress sync changes are included in this candidate. Its rollback
@@ -39,6 +39,18 @@ node scripts/check-protected-sync-hotfix.mjs
 Historical source refs: `310cfe26e3931d79843e33d816405e3413bcb439`
 and `7dd7e7c0ac303a4bd25b9647ffc342f4857b4cdc`. The scripts do not
 make provider calls or move traffic.
+
+## Cloudflare staging, 5 December 2026
+
+Cloudflare confirmed `e8645bc5` had 100% of traffic and its editor source
+matched the pinned incumbent bytes before staging. `154e8f2f` was saved as
+Ready without promotion, and reloading the saved source matched the
+candidate checksum. The protected asset itself redirected to preview
+sign-in in the cloud session; authenticated `/sync.js` readback, provider
+settings review and promotion are still pending. All four CI workflows for
+the candidate's development checkpoint passed; the 19 local candidate
+checks were rerun successfully. No traffic, bindings, recovery or billing
+settings were changed.
 
 ## Release gate and current workaround
 
