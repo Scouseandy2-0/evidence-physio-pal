@@ -1,3 +1,5 @@
+> **Current development checkpoint:** [Operation Skynet: research access, provider decisions and launch gates](DEVELOPMENT-CHECKPOINT.md). The older entries below remain historical.
+
 > **Current non-clinical checkpoint (5 December 2026):** see the [closeout and CPD pair candidate](NON-CLINICAL-CLOSEOUT-2026-12-05.md). Historical releases and open items below are superseded where the checkpoint records newer evidence.
 
 # 5 December: sixth set of ten improvements

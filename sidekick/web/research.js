@@ -20,7 +20,7 @@ export function identifyPaper(term = '') {
   const pmid = text.match(/^(?:PMID\s*:?\s*|MED:\s*)?([1-9]\d{0,8})$/i);
   if (pmid) return { kind: 'PMID', value: pmid[1] };
   const doi = text.match(/^(?:DOI\s*:?\s*)?(10\.\d{4,9}\/[^\s"<>\\\p{Cc}\p{Cf}]+)$/iu);
-  if (doi) return { kind: 'DOI', value: doi[1] };
+  if (doi && doiURL(doi[1])) return { kind: 'DOI', value: doi[1] };
   try {
     const u = new URL(text);
     if (u.protocol !== 'https:' || u.username || u.password || u.port || /[\\\s\p{Cc}\p{Cf}]/u.test(text)) return null;
@@ -73,6 +73,7 @@ export function buildQuery(term, filters = {}, now = new Date()) {
 }
 export function doiURL(doi) {
   if (typeof doi !== 'string' || !/^10\.\d{4,9}\/[^\s"<>\\\p{Cc}\p{Cf}]+$/iu.test(doi)) return null;
+  if (doi.split('/').some(part => part === '.' || part === '..')) return null;
   try { return `https://doi.org/${doi.split('/').map(encodeURIComponent).join('/')}`; }
   catch { return null; } // An index can supply malformed Unicode.
 }
@@ -89,6 +90,13 @@ export function normalizePaper(p) {
     const style = indexedText(link.documentStyle).toLowerCase() || 'full text';
     if (!uniqueLinks.has(url) || (style === 'html' && uniqueLinks.get(url).style !== 'html')) {
       uniqueLinks.set(url, { url, style, provider: indexedText(link.site) || 'Indexed source' });
+    }
+  }
+  // A repository identifier alone does not establish open access.
+  if (p.isOpenAccess === 'Y' && p.inPMC === 'Y' && typeof p.pmcid === 'string' && /^PMC[1-9]\d{0,11}$/.test(p.pmcid)) {
+    const url = `https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`;
+    if (![...uniqueLinks.values()].some(link => link.url.replace(/\/$/, '') === url.slice(0, -1))) {
+      uniqueLinks.set(url, { url, style: 'html', provider: 'PubMed Central' });
     }
   }
   const fullTextLinks = [...uniqueLinks.values()];
@@ -129,7 +137,12 @@ export function publicationCursor(data, current = '*') {
 }
 export function externalResearchLinks(term, filters = {}) {
   const query=buildQuery(term,filters);
-  return { europePMC: `https://europepmc.org/search?query=${encodeURIComponent(query)}` };
+  const exact = identifyPaper(term);
+  return {
+    europePMC: `https://europepmc.org/search?query=${encodeURIComponent(query)}`,
+    publisher: exact?.kind === 'DOI' ? doiURL(exact.value) : null,
+    pubmed: exact?.kind === 'PMID' ? `https://pubmed.ncbi.nlm.nih.gov/${exact.value}/` : null
+  };
 }
 const lostSearchPage = 'The result list changed before more papers could load. Start a new search. No result count was returned.';
 const emptyFollowUp = (data,cursor) => cursor!=='*' && data?.hitCount===0 &&

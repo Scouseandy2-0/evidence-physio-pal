@@ -349,3 +349,27 @@ test('IME edits stay local until committed; draft review keeps focus and recover
   assert.equal(summary.hidden,true);assert.equal(ctx.workspaceWrites,1);assert.deepEqual(ctx.stored.saved,[other]);
  },{workspace:{...emptyWorkspace(),saved:[teachingPaper,other]}});
 });
+
+test('paper access offers an indexed repository copy and external institutional routes without account data',async()=>{
+ const data=payload(['456']);
+ Object.assign(data.resultList.result[0],{isOpenAccess:'Y',inPMC:'Y',pmcid:'PMC123456',doi:'10.1234/fixture'});
+ await app('#paper/456',async()=>Response.json(data),async({document,calls})=>{
+  const panel=document.querySelector('.access-panel');
+  assert.ok([...panel.querySelectorAll('a')].some(a=>a.getAttribute('href')==='https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/'));
+  const access=[...document.querySelectorAll('.paper-record details')].find(d=>d.querySelector('summary').textContent==='Check access through your institution');
+  assert.match(access.textContent,/Access is not confirmed/);
+  assert.deepEqual([...access.querySelectorAll('a')].map(a=>a.getAttribute('href')),['https://library.nhs.uk/knowledgehub/','https://my.openathens.net/']);
+  assert.ok([...access.querySelectorAll('a')].every(a=>a.getAttribute('rel')==='noopener noreferrer'&&a.getAttribute('target')==='_blank'));
+  assert.equal(calls.length,1);
+ });
+});
+test('an exact DOI missing from the PubMed index offers the publisher, not a falsely matching record',async()=>{
+ await app('#research',async()=>Response.json(payload([])),async({document,window})=>{
+  document.querySelector('#research-search input').value='10.1234/missing';
+  document.querySelector('#research-search').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
+  await tick();await tick();
+  const fallback=[...document.querySelectorAll('#results a')].find(a=>a.textContent.includes('Check publisher via DOI'));
+  assert.equal(fallback?.getAttribute('href'),'https://doi.org/10.1234/missing');
+  assert.match(document.querySelector('#results .empty').textContent,/paper may still exist/);
+ });
+});
