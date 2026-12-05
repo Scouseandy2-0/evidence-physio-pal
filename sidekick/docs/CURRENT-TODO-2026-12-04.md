@@ -1,3 +1,12 @@
+# 5 December self-service cancellation checkpoint
+
+[Portal cancellation and customer-notice QA](STRIPE-PORTAL-CANCEL-QA-2026-12-05.md):
+fixture and readback prepared and tested against fake Stripe responses. Real
+browser cancellation remains pending. Durable customer notices are not wired
+into the app; draft and acceptance criteria are documented. No email sent.
+
+---
+
 # 5 December Stripe cancellation and refunds checkpoint
 
 [Stripe sandbox provider receipt](STRIPE-CANCEL-REFUND-REHEARSAL-2026-12-05.md):
