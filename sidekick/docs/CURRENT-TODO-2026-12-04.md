@@ -1,9 +1,11 @@
 # 5 December automatic cancellation email QA
 
 [Isolated automatic notice harness](CANCELLATION-EMAIL-AUTOMATIC-SANDBOX-2026-12-05.md)
-prepared and passed local loopback rehearsal with simulated Stripe and Resend.
-Real acceptance requires the owner-authorised Mac sandbox run and inbox
-readback. No normal preview or live billing change.
+passed: a real Stripe sandbox cancellation reached the signed local webhook,
+queued one notice, dispatched via Resend, and reached Gmail Inbox. Fixture
+cleanup passed. No repeat needed. Production recipient mapping, durable
+dispatch operations, and release approval remain gates. No normal preview
+or live billing change.
 
 ---
 
