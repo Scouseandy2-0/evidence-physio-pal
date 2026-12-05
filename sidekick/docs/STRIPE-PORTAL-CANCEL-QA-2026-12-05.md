@@ -1,6 +1,23 @@
 # Self-service cancellation and customer notices: QA checkpoint
 
-## Portal cancellation
+## Portal cancellation: PASS, real sandbox, 5 December 2026
+
+The v4 fixture opened the sandbox portal. After Andrew confirmed cancellation,
+Stripe's tagged event history showed the subscription move from active with
+no cancellation date to active with `cancel_at` equal to the original paid
+period end (`1799147482` in both fields). Stripe kept
+`cancel_at_period_end=false`; the v4 launcher incorrectly required that
+specific flag, leading to a false negative. The final deletion event was
+fixture cleanup, not immediate portal cancellation. The temporary test
+configuration was deactivated. No real payments, email, deployment, or
+change to the original sandbox default.
+
+The checker now verifies the original date, item, price, invoice and active
+state, rather than insisting on the flag. A signed synthetic app test replayed
+this response and kept Paid until the paid term ended, then verified Free
+reading and exports. This app result is local, not a new hosted webhook test.
+Do not rerun the portal just to reconfirm. Scheduled expiry with no further
+invoice was previously verified independently in the provider API rehearsal.
 
 **Mac v2 attempt rejected:** the sandbox Workbench receipt confirmed HTTP
 400 `parameter_missing` for
@@ -16,9 +33,7 @@ disabled, period end, no proration. V2 uses `--run --isolated` to explicitly
 require that same baseline and create a new tagged non-default configuration
 with only period-end cancellation enabled. It archives only that exact tagged
 configuration after the run; an inactive sandbox record can remain. Do not
-change the default portal or live settings to pass this test. The real portal
-click is still pending. Ten portal tests and seven prior provider harness tests
-passed locally.
+change the default portal or live settings to pass this test. The subsequent real portal cancellation passed as documented above.
 
 The previous hosted QA proved that the app opens a sandbox portal and that the
 return link works. Separately, a real Stripe sandbox API run proved cancellation at

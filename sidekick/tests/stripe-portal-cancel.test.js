@@ -108,3 +108,23 @@ test('a foreign portal configuration is never archived',async()=>{
  assert.deepEqual(result.cleanup,['portal configuration']);
  assert.ok(!f.calls.some(x=>x.method==='post'&&x.path===path+'/bpc_new'));
 });
+
+test('observed Stripe portal event sets exact cancel_at even when the period-end boolean remains false',async()=>{
+ const f=fixture();
+ const interact=async url=>{
+  await f.interact(url);
+  f.responses['get /v1/subscriptions/sub_qa'].cancel_at_period_end=false;
+ };
+ assert.equal((await portalCheck({...f,interact})).passed,true);
+});
+test('early date, altered paid term or changed invoice are rejected in provider readback',async()=>{
+ for(const wrong of [
+  s=>s.cancel_at--,
+  s=>s.items={data:[{...s.items.data[0],current_period_end:s.cancel_at-1}]},
+  s=>s.latest_invoice='in_other'
+ ]){
+  const f=fixture();
+  const interact=async url=>{await f.interact(url);wrong(f.responses['get /v1/subscriptions/sub_qa']);};
+  assert.equal((await portalCheck({...f,interact})).reason,'PORTAL_STOP_RENEWAL_NOT_CONFIRMED');
+ }
+});

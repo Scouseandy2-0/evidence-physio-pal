@@ -81,3 +81,15 @@ test('full refunds are isolated, replay-safe and do not erase or reopen held wor
  await x.event('charge.refunded','cus_b',{refunded:true});
  await remainsFreeReadable(x,'b');
 });
+
+test('portal cancel_at with false flag preserves the paid term, then Free reading and exports',async t=>{
+ const x=setup(t);await x.event('invoice.paid','cus_a');
+ const s=x.states.get('cus_a')[0];
+ s.cancel_at=x.end;
+ await x.event('customer.subscription.updated','cus_a',{status:'active',cancel_at:s.cancel_at,cancel_at_period_end:false});
+ assert.equal((await membershipFor(req('a'),x.env)).kind,'paid');
+ assert.equal((await membershipFor(req('a'),x.env,x.end*1000+1)).kind,'free');
+ x.states.set('cus_a',[]);
+ await x.event('customer.subscription.deleted','cus_a');
+ await remainsFreeReadable(x,'a');
+});

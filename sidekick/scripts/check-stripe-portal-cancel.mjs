@@ -120,7 +120,7 @@ export async function portalCheck({call=cli,note=()=>{},interact,isolated=false,
     collection_method:'charge_automatically',payment_behavior:'error_if_incomplete',...metadata},'subscription');
   check(ownsSub(sub),'SUBSCRIPTION_NOT_SCOPED');subscription=sub;pending.delete('subscription');
   const periodEnd=sub.items?.data?.[0]?.current_period_end,invoiceId=id(sub.latest_invoice);
-  check(sub.status==='active'&&sub.cancel_at_period_end===false&&sub.items?.data?.length===1&&
+  check(sub.status==='active'&&sub.cancel_at_period_end===false&&sub.cancel_at==null&&sub.items?.data?.length===1&&
    sub.items.data[0].price?.id===price&&Number.isSafeInteger(periodEnd)&&periodEnd>Date.now()/1000&&prefix(invoiceId,'in_'),'FIXTURE_NOT_ACTIVE');
   const invoice=await get('/v1/invoices/'+invoiceId);
   check(safeMode(invoice)&&invoice.status==='paid'&&invoice.amount_paid===799&&invoice.currency==='gbp'&&
@@ -129,8 +129,10 @@ export async function portalCheck({call=cli,note=()=>{},interact,isolated=false,
   const session=await post('/v1/billing_portal/sessions',{customer:c.id,configuration:config,return_url:RETURN_URL,locale:'en-GB'},'portal');
   await interact(verifiedUrl(session,c.id,config));
   const read=await get('/v1/subscriptions/'+sub.id);
-  check(ownsSub(read)&&read.id===sub.id&&read.status==='active'&&read.cancel_at_period_end===true&&
-   read.cancel_at===periodEnd&&id(read.latest_invoice)===invoiceId,'PORTAL_STOP_RENEWAL_NOT_CONFIRMED');
+  // Stripe Portal may set cancel_at to the paid term end without setting cancel_at_period_end.
+  check(ownsSub(read)&&read.id===sub.id&&read.status==='active'&&
+   read.cancel_at===periodEnd&&read.items?.data?.length===1&&read.items.data[0].current_period_end===periodEnd&&
+   read.items.data[0].price?.id===price&&id(read.latest_invoice)===invoiceId,'PORTAL_STOP_RENEWAL_NOT_CONFIRMED');
   note('PASS: customer portal stopped renewal; Stripe confirmed the subscription stays active through the existing term.');
   note('PASS: no new invoice or immediate cancellation.');
   passed=true;

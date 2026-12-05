@@ -1,9 +1,10 @@
 # 5 December self-service cancellation checkpoint
 
 [Portal cancellation and customer-notice QA](STRIPE-PORTAL-CANCEL-QA-2026-12-05.md):
-fixture and readback prepared and tested against fake Stripe responses. Real
-browser cancellation remains pending. Durable customer notices are not wired
-into the app; draft and acceptance criteria are documented. No email sent.
+real Stripe sandbox confirmed the customer portal scheduled cancellation for
+the original paid term end and left the subscription active. Fixture cleanup
+passed. Do not repeat. Durable customer notices remain unimplemented; draft
+and acceptance criteria are documented. No email sent.
 
 ---
 
@@ -14,8 +15,8 @@ the £7.99 first-charge and £79 annual renewal refunds each posted exactly
 once after retry. Stripe kept the subscription active after stop-renewal
 was scheduled, then ended it without charging again. Fixture cleanup
 passed. Do not repeat Checkout, portal opening, or these provider checks.
-The remaining billing acceptance is self-service portal cancellation and
-durable customer notices. Live billing and public registration stay off.
+The subsequent portal cancellation passed above; durable customer notices
+remain a paid-launch blocker. Live billing and public registration stay off.
 
 ---
 
