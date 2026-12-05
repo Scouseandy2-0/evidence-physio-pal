@@ -1,10 +1,15 @@
 # Stripe cancellation and refunds | protected preview QA
 
-Provider execution pending a signed-in **PhysioSidekick sandbox**. The
-connected Stripe account enumeration exposed live mode only and was not
-used for read/write calls against billing data. No Stripe resources or real
-charges/refunds were created by the local rehearsal. Do not rerun the prior
-checkout, hosted webhook or portal-opening tests just to reconfirm.
+## Stripe sandbox provider run: PASS, 5 December 2026
+
+Andrew's Mac Terminal receipt confirmed the exact PhysioSidekick sandbox and
+both test prices. The £7.99 first-charge refund and £79 annual renewal refund
+each read back as one refund after an idempotent retry. Stripe scheduled
+cancellation while the subscription was active, then confirmed that it ended
+without a further renewal invoice. The successful final result also means
+fixture cleanup checks passed. No real payments and no preview changes.
+This verifies Stripe API behaviour, not the Customer Portal cancellation
+flow or receipt of customer notices. Do not rerun the passed scenarios.
 
 ## Passed locally
 
@@ -20,10 +25,9 @@ not a fresh hosted webhook result, portal cancellation, or provider refund.
 The mocked provider harness exercised first-charge and renewal refunds,
 idempotent replay, no further renewal after cancellation and scoped cleanup.
 Wrong account, live mode, wrong charge ownership, duplicate refunds and
-foreign cleanup targets failed closed. A provider reply still has to be
-observed.
+foreign cleanup targets failed closed. Provider acceptance was subsequently confirmed above.
 
-## Real sandbox-only provider run when the Mac is available
+## Reproduction instructions, only if needed
 
 From `sidekick/`: `node scripts/check-stripe-sandbox-cancel-refunds.mjs --run`.
 Uses the named existing Stripe CLI profile `physiosidekick-qa`, first checking
@@ -32,6 +36,10 @@ the exact authorised sandbox, its test balance and the existing catalog.
 command arguments, no live flag, card entry, browser Checkout, recipients,
 Cloudflare or normal preview changes. If CLI access is stale, securely
 reauthorize only the named sandbox profile on the Mac, not the live account.
+
+The confirmed run used the original pinned launcher with a physical temporary
+path (`TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)"`) to avoid a silent exit on
+symlinked macOS paths. The source fix is in commit `003a3f4`.
 
 The run uses two tagged test subscribers with no email addresses, Stripe's
 built-in test payment method, and a disposable test clock for the annual
