@@ -51,9 +51,22 @@ application Stripe key and signed webhook are required, without changing
 the normal preview. The state stores no recipient, full webhook, card,
 clinical content, or notice body.
 
+## One-off provider-to-inbox delivery: PASS, 5 December 2026
+
+At 11:25 UTC, the owner-approved, visibly test-labelled fictional notice was
+sent once through Resend from the verified PhysioSidekick notifications
+sender to the owner's confirmed Gmail inbox. Resend reported delivered and
+Gmail confirmed the message in Inbox. No actual subscriber data, payment,
+or account records were used. No recipient address or provider message
+identifier is stored in this GitHub receipt.
+
+This proves provider-to-inbox delivery for the test copy. The send was
+manual, not triggered by a Stripe webhook or dispatched from the app
+outbox. The protected preview and live billing were unchanged.
+
 ## Remaining release gate
 
-Actual cancellation-confirmation delivery is not enabled. Before any
+Automatic cancellation-confirmation delivery is not enabled. Before any
 delivery work, establish a verified billing recipient independent of app
 recovery, choose a durable sender and outbox retry/idempotency policy, and
 validate retention, revocation, message observability and end-to-end delivery.
