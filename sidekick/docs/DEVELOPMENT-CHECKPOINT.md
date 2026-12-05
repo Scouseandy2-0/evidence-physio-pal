@@ -1,3 +1,10 @@
+## Current hosted OpenAlex acceptance — 5 December 2026
+
+- Hosted provider-only QA passed on source `aaf89c975ed9f9f0767b923f0236e8659704fdac`, using the existing free app key stored only as a disposable Worker secret. It returned the expected exact PMID, with anonymous requests blocked, fictional account login confirmed, billing disabled and DOI writes off. No workspace records were written and the earlier successful hosted DOI rollback was not repeated.
+- The runner confirmed the disposable QA route returned HTTP 404 after cleanup. The disposable Worker and D1 were not deleted. No preview deployment, real account or record changes, payment details, or additional expenditure. No secrets, hostnames, or identifiable account details recorded here.
+- Direct key and exact search checks already passed. The original transport error was reproduced as a Workers redirect compatibility failure and fixed; the later upstream authentication denial did not recur on the final run, but its specific cause remains unverified. Do not claim that live quota exhaustion or multiple distinct search paths were tested: 40 requests/day and four/minute, secret non-disclosure and failure/fallback behavior were verified locally with mocks, not by burning the hosted allowance.
+- **Main preview remains gated:** exact incumbent-derived package preserving accepted authentication and avoiding the rejected password KDF/migration has not been verified or promoted. Keep the existing Worker unchanged until the narrow candidate, flags-off DOI-compatible rollback, exact readback, and required safety checks pass. The hosted provider result and separate DOI rollback evidence stand; don't rerun them unless affected by a code or configuration change.
+
 ## Latest OpenAlex hosted-auth discriminator
 
 - Release audit: the separately accepted clean owner artifact and the historical serving bytes both verify. The default engineering bundle still fails the intentional source-promotion and main-auth gates. Do not weaken them; this diagnostic is not a main-preview package.
