@@ -1,8 +1,8 @@
-# Protected sync conflict hotfix candidate | 5 December 2026
+# Protected sync conflict hotfix | 5 December 2026
 
-**Saved inactive in Cloudflare as `154e8f2f`; not deployed.** This isolates the prior
+**Deployed to the protected preview as `154e8f2f` at 100%.** This isolates the prior
 verified cross-device save fix from the rest of the development branch.
-The incumbent is the last verified protected app version `e8645bc5`. No
+The previous protected app version was `e8645bc5`. No
 new in-progress sync changes are included in this candidate. Its rollback
 is the exact incumbent, not the older password-only Worker or an old backup.
 
@@ -52,7 +52,7 @@ the candidate's development checkpoint passed; the 19 local candidate
 checks were rerun successfully. No traffic, bindings, recovery or billing
 settings were changed.
 
-## Release gate and current workaround
+## Release gate and recovery workaround
 
 This is a **sync.js** candidate, not reusable approval to alter the
 existing app.js-only lane. Before promoting, verify the exact hosted
@@ -64,6 +64,25 @@ asset actually changed, since an unexpected input intentionally leaves
 the old asset untouched. Do not treat the local rehearsal as hosted
 evidence. Do not promote the mixed development Worker.
 
-Until then, if the protected app shows a sync conflict, save the device
+If the protected app shows a sync conflict, save the device
 recovery export before reloading or switching devices, and use the
 explicit combine/recovery controls rather than trying to force a save.
+
+## Protected deployment, 5 December 2026
+
+- Andrew used his own authenticated Chrome session to download the hosted incumbent
+  `/sync.js`. Its SHA-256 matched the pinned old asset:
+  `7cbc93b32b53aeb1d1c04b5662e1d0e57e4bcbee7e93ab405aa1f98c319f2f4d`.
+- The saved source was independently read back and matched the candidate checksum.
+  Cloudflare showed `e8645bc5` at 100% immediately before promotion and
+  `154e8f2f` Ready at 100% after promotion. Restore only `e8645bc5` if this
+  asset-only release needs rollback. No database rollback is part of this release.
+- Account mode remains multi; billing and merchant readiness remain off. No
+  cron configured; version preview URLs remain disabled. No bindings, secrets,
+  database schema, recovery flows, real records or public registration changed.
+- Post-deploy: 19 signed-out standard checks and five targeted hosted checks
+  passed: sync, CSS, PDF script and billing checkout denied when signed out;
+  owner setup preserved the protected return path.
+- Signed-in verification of the patched bytes: **pending**. Exact expected SHA-256:
+  `f03d22b051bbbd11ec0cf16bf24bec3bb96ea38486802eebdc267da6dbdc0164`.
+  This is separate from the successful local fictional save-conflict test.
