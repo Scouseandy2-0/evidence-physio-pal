@@ -1,3 +1,12 @@
+# 5 December: fourth set of ten improvements
+
+[Development changes and evidence](TEN-RECOMMENDATIONS-ROUND-4-2026-12-05.md).
+Improved CPD and library workflows, evidence resolution and privacy request
+consistency; rehearsed the paired protected package and added further local
+billing safeguards. Main protected app stays on e8645bc5. No live changes.
+
+---
+
 # 5 December: third set of ten improvements
 
 [Development evidence and release boundaries](TEN-RECOMMENDATIONS-ROUND-3-2026-12-05.md).

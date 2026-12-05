@@ -1,4 +1,5 @@
 import { appraisalMarkdown, basisLabels } from './appraisal.js';
+import { workspaceIdentifier } from './workspace-search.js';
 export const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export const localDay = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 export function followUpSummary(reflections,now=new Date()) {
@@ -20,10 +21,24 @@ export function portfolioSummary(reflections) {
 export function portfolioEvidence(workspace, reflections) {
   const ids = new Set(reflections.map(r=>r.appraisalId).filter(Boolean));
   const appraisals = workspace.appraisals.filter(a=>ids.has(a.id));
-  const paperIds = new Set(reflections.map(r=>r.paperId?.match(/^MED:(\d{1,9})$/)?.[1] || r.source?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{1,9})\/?$/)?.[1]).filter(Boolean));
-  const papers = [...paperIds].map(pmid => {
-    const paper = workspace.saved.find(p=>p.pmid===pmid), a = appraisals.find(a=>a.pmid===pmid);
-    return { pmid, title: paper?.title || a?.title || `PubMed record ${pmid}`, citation: a?.citation || '', url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, retracted: paper?.retracted === true || a?.sourceRetracted === true || reflections.some(r => r.sourceRetracted && (r.paperId === `MED:${pmid}` || r.source === `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`)) };
+  const byPMID = new Map(workspace.saved.map(p=>[p.pmid,p]));
+  const byDOI = new Map();
+  for(const p of workspace.saved){
+    const identifier=workspaceIdentifier(p.doi||'');
+    if(identifier?.type!=='doi')continue;
+    // An ambiguous DOI must not attach an unrelated saved record.
+    byDOI.set(identifier.value,byDOI.has(identifier.value)?null:p.pmid);
+  }
+  const references = new Map();
+  for(const r of reflections){
+    const linked=r.paperId?.match(/^MED:(\d{1,9})$/)?.[1];
+    const source=linked?null:workspaceIdentifier(r.source||'');
+    const pmid=linked||(source?.type==='pmid'?source.value:source?.type==='doi'?byDOI.get(source.value):null);
+    if(pmid)references.set(pmid,references.get(pmid)===true||r.sourceRetracted===true);
+  }
+  const papers = [...references].map(([pmid,flagged]) => {
+    const paper = byPMID.get(pmid), a = appraisals.find(a=>a.pmid===pmid);
+    return { pmid, title: paper?.title || a?.title || `PubMed record ${pmid}`, citation: a?.citation || '', url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, retracted: paper?.retracted === true || a?.sourceRetracted === true || flagged };
   });
   return { appraisals, papers, missingAppraisals: [...ids].filter(id=>!appraisals.some(a=>a.id===id)) };
 }

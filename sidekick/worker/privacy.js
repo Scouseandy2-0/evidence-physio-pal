@@ -74,15 +74,34 @@ export async function privacyAPI(request,env){
     return memberJSON({removed});
    }
    if(!exactFields(body,['id','status'])||!['reviewing','closed'].includes(body.status)||!isReference(body.id))return memberJSON({error:'Choose a valid request and status.'},400);
-   const row=await env.DB.prepare("UPDATE privacy_requests SET status = ?, updated_at = ?, closed_at = ?, open_key = CASE WHEN ? = 'closed' THEN NULL ELSE open_key END WHERE id = ? AND status != 'closed' RETURNING id").bind(body.status,now,body.status==='closed'?now:null,body.status,body.id).first();
-   return row?memberJSON({updated:true}):memberJSON({error:'The request is no longer open. Refresh the inbox.'},409);
+   // A stale status click must not mutate a closed/corrupt register item
+   // or make a previous review look like another action just took place.
+   if(body.status==='reviewing'){
+    const reviewed=await env.DB.prepare("UPDATE privacy_requests SET status='reviewing',updated_at=MAX(?,received_at,updated_at) WHERE id=? AND status='received' AND closed_at IS NULL RETURNING id").bind(now,body.id).first();
+    if(reviewed)return memberJSON({updated:true});
+    const current=await env.DB.prepare("SELECT id FROM privacy_requests WHERE id=? AND status='reviewing' AND closed_at IS NULL").bind(body.id).first();
+    if(current)return memberJSON({updated:false,alreadyReviewing:true});
+   }else{
+    const closed=await env.DB.prepare("UPDATE privacy_requests SET status='closed',updated_at=MAX(?,received_at,updated_at),closed_at=MAX(?,received_at,updated_at),open_key=NULL WHERE id=? AND status IN ('received','reviewing') AND closed_at IS NULL RETURNING id").bind(now,now,body.id).first();
+    if(closed)return memberJSON({updated:true});
+   }
+   return memberJSON({error:'The request is no longer open. Refresh the inbox.'},409);
   }
-  if(!Object.hasOwn(privacyKinds,body.kind)||Object.keys(body).some(k=>k!=='kind'))return memberJSON({error:'Choose a supported request type. Do not include notes or identity documents.'},400);
+  if(!exactFields(body,['kind'])||typeof body.kind!=='string'||!Object.hasOwn(privacyKinds,body.kind))return memberJSON({error:'Choose a supported request type. Do not include notes or identity documents.'},400);
   if(email.length>254||!/^\S+@\S+\.\S+$/.test(email))return memberJSON({error:'Your sign-in email could not be verified. Email support instead.'},400);
   const id='privacy_'+crypto.randomUUID(),key=owner+':'+body.kind;
-  const inserted=await env.DB.prepare('INSERT INTO privacy_requests (id, owner_id, contact_email, kind, status, received_at, updated_at, open_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(open_key) DO NOTHING RETURNING id').bind(id,owner,email,body.kind,'received',now,now,key).first();
-  const row=await env.DB.prepare('SELECT id, kind, status, received_at AS receivedAt FROM privacy_requests WHERE open_key = ? AND owner_id = ?').bind(key,owner).first();
-  if(!row)throw Error();return memberJSON({request:{...row,respondBy:privacyDueDate(row.receivedAt)},alreadyOpen:!inserted},inserted?201:200);
+  // Returning the original row in the same statement removes the gap in
+  // which an owner could close the request before the receipt's readback.
+  // A duplicate confirms the existing ticket without changing its details.
+  const row=await env.DB.prepare(`INSERT INTO privacy_requests (id,owner_id,contact_email,kind,status,received_at,updated_at,open_key)
+   VALUES (?,?,?,?,'received',?,?,?)
+   ON CONFLICT(open_key) DO UPDATE SET open_key=privacy_requests.open_key
+   WHERE privacy_requests.owner_id=excluded.owner_id AND privacy_requests.kind=excluded.kind
+     AND privacy_requests.status IN ('received','reviewing') AND privacy_requests.closed_at IS NULL
+   RETURNING id,kind,status,received_at AS receivedAt`).bind(id,owner,email,body.kind,now,now,key).first();
+  if(!row)throw Error('Intake not confirmed.');
+  const alreadyOpen=row.id!==id;
+  return memberJSON({request:{...row,respondBy:privacyDueDate(row.receivedAt)},alreadyOpen},alreadyOpen?200:201);
  }catch{
   if(admin)return memberJSON({error:'The register operation could not be confirmed. Refresh before retrying. No automatic email was sent.'},503);
   return memberJSON({error:`Your request could not be confirmed. Keep any existing reference and email ${supportEmail}; no automatic email has been sent.`},503);
