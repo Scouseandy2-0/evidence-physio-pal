@@ -94,6 +94,8 @@ function checkRecordShape(input,canonical,section) {
           (['appraisalId','paperId','basis'].includes(key)&&(value==null||value===''))))continue;
         throw unsupportedField();
       }
+      if(section==='saved'&&key==='fullText'&&canonical[key]===null&&input[key]!==null&&input[key]!=='')
+        throw new Error('This backup contains an invalid full-text link. '+keepOriginal);
       checkRecordShape(input[key],canonical[key],section);
     }
   }else if(canonical!==null&&typeof canonical==='object'){
@@ -106,6 +108,7 @@ function checkRecordShape(input,canonical,section) {
 function checkedWorkspace(input,complete=false) {
   if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('This backup does not contain a workspace. The account copy has not been changed.');
   if(Object.keys(input).some(key=>!sections.includes(key)))throw new Error('This backup contains an unsupported record type. Keep the original file; no records have been imported.');
+  if(!Object.keys(input).length)throw new Error('This file has no workspace record sections. '+keepOriginal);
   // Older exports can omit sections added later. A current export must contain all
   // sections, and a present section must never silently become an empty list.
   if(complete&&sections.some(key=>!Object.hasOwn(input,key)))throw new Error('This workspace backup is incomplete. Keep the original file; no records have been imported.');

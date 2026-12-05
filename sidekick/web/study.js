@@ -1,4 +1,5 @@
 import { readingLabels, teachingSource } from './teaching.js';
+import {workspaceIdentifier} from './workspace-search.js';
 export const recallLabels = { again: 'Needs another look', recalled: 'Recalled (self-rated)', unrated: 'Not rated' };
 export const newStudySet = (id = crypto.randomUUID(), now = new Date()) => ({ id, title: 'Untitled study set', cards: [], updatedAt: now.toISOString() });
 export function cardFromNotes(appraisal) {
@@ -7,6 +8,10 @@ export function cardFromNotes(appraisal) {
   if (answer.length > 6000) throw new Error('These notes exceed the card limit. Write a shorter answer in your own words.');
   return { question: 'What did I learn from this paper, and what limitations should I remember?', answer };
 }
+// Clipboard/platform line endings and trailing whitespace do not change the
+// learning content. Keep the new formatting without discarding existing recall.
+const revisionContent = value => value.normalize('NFC').split(/\r\n|\r|\n/)
+  .map(line=>line.trimEnd()).join('\n').trim();
 export function saveStudyCard({ question, answer, paper, appraisal, source, existing, id = crypto.randomUUID(), now = new Date() }) {
   if (!question.trim() || question.length > 1000 || !answer.trim() || answer.length > 6000) throw new Error('Complete a question (up to 1,000 characters) and answer (up to 6,000 characters).');
   const candidate = source || (paper ? teachingSource(paper, appraisal) : null);
@@ -18,21 +23,41 @@ export function saveStudyCard({ question, answer, paper, appraisal, source, exis
   const updatedSource = knownRetracted && !candidate.retracted ? { ...candidate, retracted: true } : candidate;
   const sourceChanged = !existing || ['pmid', 'title', 'citation', 'readingBasis', 'retracted'].some(key => existing.source[key] !== updatedSource[key]);
   const reference = sourceChanged ? updatedSource : existing.source;
-  const changed = sourceChanged || existing.question !== question || existing.answer !== answer;
-  return { id: existing?.id || id, question, answer, source: structuredClone(reference), updatedAt: changed ? now.toISOString() : existing.updatedAt, rating: changed ? 'unrated' : existing.rating, reviewedAt: changed ? '' : existing.reviewedAt, reviews: existing?.reviews || 0 };
+  const savedEdit = sourceChanged || existing.question !== question || existing.answer !== answer;
+  const learningEdit = sourceChanged || revisionContent(existing.question)!==revisionContent(question) ||
+    revisionContent(existing.answer)!==revisionContent(answer);
+  return { id: existing?.id || id, question, answer, source: structuredClone(reference), updatedAt: savedEdit ? now.toISOString() : existing.updatedAt, rating: learningEdit ? 'unrated' : existing.rating, reviewedAt: learningEdit ? '' : existing.reviewedAt, reviews: existing?.reviews || 0 };
 }
 export function rateStudyCard(card, rating, now = new Date()) {
   if (!['again', 'recalled'].includes(rating)) throw new Error('Choose a recall rating.');
   return { ...card, rating, reviewedAt: now.toISOString(), reviews: Math.min(1000000, card.reviews + 1) };
 }
+export const revisionPracticeNote='Try these prompts before reading your saved answers later in this export.';
+export const revisionPracticeQuestions=set=>set.cards.map((card,index)=>`${index+1}. ${card.question.replace(/\s+/g,' ').trim()}`);
 export function studyMarkdown(set) {
-  return `# ${set.title || 'Untitled study set'}\n\nPersonal revision cards; answers are written by the user and are not verified clinical guidance.\nRecall ratings are self-reported, not competency scores.\n\n${set.cards.map((card,i) => `## ${i+1}. ${card.question}\n\n${card.answer}\n\nSource: ${card.source.citation}\nhttps://pubmed.ncbi.nlm.nih.gov/${card.source.pmid}/\nReading basis: ${readingLabels[card.source.readingBasis]}${card.source.retracted ? '\nWARNING: source marked as retracted in the attached index record.' : ''}\nLast recall rating: ${recallLabels[card.rating]}\nLast reviewed: ${card.reviewedAt || 'Not reviewed'}\nReview attempts: ${card.reviews}\nCard last edited: ${card.updatedAt}`).join('\n\n---\n\n')}\n`;
+  const questions=revisionPracticeQuestions(set);
+  const practice=questions.length?`## Questions for practice\n\n${revisionPracticeNote}\n\n${questions.join('\n\n')}\n\n## Saved answers and sources\n\n`:'No revision cards recorded.\n';
+  return `# ${set.title || 'Untitled study set'}\n\nPersonal revision cards; answers are written by the user and are not verified clinical guidance.\nRecall ratings are self-reported, not competency scores.\n\n${practice}${set.cards.map((card,i) => `### ${i+1}. ${card.question}\n\n${card.answer}\n\nSource: ${card.source.citation}\nhttps://pubmed.ncbi.nlm.nih.gov/${card.source.pmid}/\nReading basis: ${readingLabels[card.source.readingBasis]}${card.source.retracted ? '\nWARNING: source marked as retracted in the attached index record.' : ''}\nLast recall rating: ${recallLabels[card.rating]}\nLast reviewed: ${card.reviewedAt || 'Not reviewed'}\nReview attempts: ${card.reviews}\nCard last edited: ${card.updatedAt}`).join('\n\n---\n\n')}\n`;
 }
 
+// A saved citation snapshot ends in its original DOI resolver link when
+// available. References mentioned in the question/answer are not its source.
+function revisionSourceDOI(source) {
+ const terminal=/(?:^|\s)(https:\/\/(?:dx\.)?doi\.org\/[^\s?#]+)\s*$/i.exec(source.citation||'');
+ const identifier=terminal&&workspaceIdentifier(terminal[1]);
+ return identifier?.type==='doi'?identifier.value:null;
+}
 export function filterStudyCards(cards,{term='',rating='all'}={}){
  if(!['all','unrated','again','recalled'].includes(rating))throw Error('Choose a valid recall-rating filter.');
  if(typeof term!=='string'||term.length>250)throw Error('Use up to 250 characters to find cards.');
  const normalize=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en-GB');
- const words=normalize(term).trim().split(/\s+/).filter(Boolean);
- return cards.filter(card=>(rating==='all'||card.rating===rating)&&words.every(word=>normalize([card.question,card.answer,card.source.title,card.source.citation,card.source.pmid].join(' ')).includes(word)));
+ const words=normalize(term).trim().split(/\s+/).filter(Boolean),identifier=workspaceIdentifier(term);
+ return cards.filter(card=>{
+  if(rating!=='all'&&card.rating!==rating)return false;
+  if(identifier?.type==='pmid')return card.source.pmid===identifier.value;
+  if(identifier?.type==='doi')return revisionSourceDOI(card.source)===identifier.value;
+  if(!words.length)return true;
+  const value=normalize([card.question,card.answer,card.source.title,card.source.citation,card.source.pmid].join(' '));
+  return words.every(word=>value.includes(word));
+ });
 }

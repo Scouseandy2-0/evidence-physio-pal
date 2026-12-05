@@ -1,4 +1,5 @@
-// Rejected edits stay in memory, separate from the last accepted workspace.
+// Unsubmitted or rejected edits stay in memory, separate from the last accepted workspace.
+const sameValue=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
 export class EditDrafts {
   constructor(){this.entries=new Map();}
   get size(){return this.entries.size;}
@@ -6,15 +7,17 @@ export class EditDrafts {
   stage(key,record,fields){
     const entry=this.entries.get(key)||{base:{},fields:{},error:''};
     for(const [field,value] of Object.entries(fields)){
+      if(sameValue(value,record[field])){delete entry.base[field];delete entry.fields[field];continue;}
       if(!Object.hasOwn(entry.base,field))entry.base[field]=record[field];
       entry.fields[field]=value;
     }
-    this.entries.set(key,entry);return this.view(key,record);
+    if(Object.keys(entry.fields).length)this.entries.set(key,entry);else this.entries.delete(key);
+    return this.view(key,record);
   }
   view(key,record){return {...record,...this.entries.get(key)?.fields};}
   attempt(key,record,commit){
     const entry=this.entries.get(key);if(!entry)return true;
-    if(Object.entries(entry.base).some(([field,value])=>JSON.stringify(record[field])!==JSON.stringify(value))){entry.error='The saved record changed while this draft was open. Download your draft, then discard it and compare with the saved record.';return false;}
+    if(Object.entries(entry.base).some(([field,value])=>!sameValue(record[field],value))){entry.error='The saved record changed while this draft was open. Download your draft, then discard it and compare with the saved record.';return false;}
     try{
       if(!commit(this.view(key,record))){entry.error='These edits could not be queued. Check account saving, then retry. Your text is kept in this tab.';return false;}
       this.entries.delete(key);return true;

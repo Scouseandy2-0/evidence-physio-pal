@@ -22,3 +22,18 @@ test('lifecycle events never submit unqueued drafts, conflicts or invalid recove
  sync.pending=workspace();sync.status='conflict';x.window.dispatchEvent(new Event('pagehide'));assert.equal(calls,0);sync.status='error';sync.invalidPending={};x.window.dispatchEvent(new Event('pagehide'));assert.equal(calls,0);
  x.cleanup();sync.invalidPending=null;sync.status='pending';x.window.dispatchEvent(new Event('pagehide'));assert.equal(calls,0);
 });
+test('only one lifecycle attempt runs at a time; foreground retries interrupted recovery without changing its provenance',async()=>{
+ let calls=0,finish;
+ const original=workspace();
+ const sync={account:{id:'qa'},pending:original,status:'offline',flush(){calls++;return new Promise(r=>{finish=r;});}};
+ const x=lifecycle(sync);
+ x.document.dispatchEvent(new Event('visibilitychange'));
+ x.window.dispatchEvent(new Event('online'));x.window.dispatchEvent(new Event('pagehide'));
+ assert.equal(calls,1);finish();await tick();assert.equal(sync.pending,original);
+ for(const field of ['refreshing','combining','replacing','cacheReadBlocked','invalidPending']){
+  sync[field]=true;x.window.dispatchEvent(new Event('online'));sync[field]=false;
+ }
+ assert.equal(calls,1);sync.status='conflict';x.window.dispatchEvent(new Event('online'));assert.equal(calls,1);
+ sync.status='offline';x.window.dispatchEvent(new Event('online'));assert.equal(calls,2);finish();await tick();
+ x.cleanup();x.window.dispatchEvent(new Event('online'));assert.equal(calls,2);
+});

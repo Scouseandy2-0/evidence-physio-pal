@@ -14,7 +14,7 @@ function refuseQueue(action){const original=WorkspaceSync.prototype.queue;try{Wo
 async function app(hash,publicationFetch,run,options={}){
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8'));
  const keys=['window','document','location','localStorage','fetch','FormData','requestAnimationFrame'],old=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
- let currentHash=hash,focus=null,scrolled=null,accountWorkspace=structuredClone(options.workspace||emptyWorkspace()),revision=0,workspaceWrites=0;const calls=[];
+ let currentHash=hash,focus=null,scrolled=null,accountWorkspace=structuredClone(options.workspace||emptyWorkspace()),revision=0,workspaceWrites=0,waitForRead=null;const calls=[];
  const location={get hash(){return currentHash;},set hash(value){currentHash=value.startsWith('#')?value:'#'+value;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
  Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
@@ -22,9 +22,9 @@ async function app(hash,publicationFetch,run,options={}){
  const selected=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selected.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(v){selected.set(this,String(v));}});
  const dialog=document.querySelector('dialog');dialog.open=false;dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
  const fixtureMembership=options.membership;
- globalThis.fetch=async(url,options={})=>{if(url==='/api/account')return Response.json({mode:'single'});if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}return Response.json({membership:fixtureMembership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
+ globalThis.fetch=async(url,options={})=>{if(url==='/api/account')return Response.json({mode:'single'});if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}if(waitForRead)await waitForRead;return Response.json({membership:fixtureMembership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
  const follow=async link=>{link.click();location.hash=link.getAttribute('href');await tick();await new Promise(r=>setTimeout(r,5));};
- try{await import(`../web/app.js?paper-pages-${serial++}`);await tick();await tick();await run({window,document,location,calls,follow,get focus(){return focus;},get scrolled(){return scrolled;},get workspaceWrites(){return workspaceWrites;},get stored(){return accountWorkspace;}});}
+ try{await import(`../web/app.js?paper-pages-${serial++}`);await tick();await tick();await run({window,document,location,calls,follow,get focus(){return focus;},get scrolled(){return scrolled;},get workspaceWrites(){return workspaceWrites;},get stored(){return accountWorkspace;},holdFixtureRead(){let release;waitForRead=new Promise(r=>{release=r;});return (next)=>{accountWorkspace=next;revision++;waitForRead=null;release();};}});}
  finally{for(const key of keys){if(old[key]===undefined)delete globalThis[key];else globalThis[key]=old[key];}}
 }
 test('five distinct paper titles open native pages, retain search state and return focus to the matching result',async()=>{
@@ -303,4 +303,49 @@ test('failed privacy request does not claim receipt and offers email; trial neve
  await app('#home',async()=>Response.json({error:'Request could not be confirmed. Email support instead.'},{status:503}),async ctx=>{
   ctx.document.querySelector('#privacy-requests-button').click();await tick();await tick();input(ctx,'#privacy-kind','access','change');submit(ctx,'#privacy-request-form');await tick();await tick();assert.match(ctx.document.querySelector('#privacy-request-status').textContent,/could not be confirmed/);assert.doesNotMatch(ctx.document.querySelector('#privacy-request-status').textContent,/Request recorded/);
  });
+});
+
+test('IME edits stay local until committed; draft review keeps focus and recovers a missing record without writing',async()=>{
+ const other={...teachingPaper,id:'MED:45678',pmid:'45678',title:'Different fictional paper'};
+ await app('#library',async()=>{throw Error('No publication calls expected');},async ctx=>{
+  const {document,window}=ctx, $=s=>document.querySelector(s);
+  const note=$(`[data-note="${teachingPaper.id}"]`);
+  function compose(value) {
+   note.value=value;const ev=new window.Event('input',{bubbles:true});
+   Object.defineProperty(ev,'isComposing',{value:true});note.dispatchEvent(ev);
+  }
+  compose('A fictional in-progress draft');
+  const summary=$('#unsubmitted-drafts'),review=summary.querySelector('button'),status=$(`[data-edit-draft="${teachingPaper.id.replace(/^/,'saved:')}"] [role="status"]`);
+  compose('A fictional complete draft');
+  assert.equal(summary.querySelector('button'),review);assert.equal(status.textContent,'Unsaved text: This text is not yet queued. Use Save collection & notes to save it now.');
+  await flush(ctx);assert.equal(ctx.workspaceWrites,0);
+  note.dispatchEvent(new window.Event('compositionend',{bubbles:true}));await flush(ctx);
+  assert.equal(ctx.stored.saved[0].notes,'A fictional complete draft');assert.equal(ctx.workspaceWrites,1);
+  assert.equal(summary.hidden,true);$('[data-save-notes]').click();await flush(ctx);assert.equal(ctx.workspaceWrites,1);
+  refuseQueue(()=>input(ctx,`[data-note="${teachingPaper.id}"]`,'Recover this fictional note'));
+  input(ctx,'#library-search',teachingPaper.title);
+  summary.querySelector('button').click();
+  assert.equal($('#library-search').value,teachingPaper.title);
+  assert.equal(ctx.focus.closest('[data-edit-draft]').dataset.editDraft,'saved:'+teachingPaper.id);
+  ctx.location.hash='#home';await tick();summary.querySelector('button').click();await tick();
+  assert.equal(ctx.focus.closest('[data-edit-draft]').dataset.editDraft,'saved:'+teachingPaper.id);
+  assert.equal($(`[data-note="${teachingPaper.id}"]`).value,'Recover this fictional note');
+  // Refresh remains blocked when a draft already exists. Re-create the draft
+  // while a previously requested account read is waiting for its response.
+  $('[data-edit-draft]').querySelectorAll('button')[2].click();$('#discard-draft').click();
+  const finishRead=ctx.holdFixtureRead();
+  $('#sync-status').click();$('#refresh-account').click();
+  refuseQueue(()=>input(ctx,`[data-note="${teachingPaper.id}"]`,'Recover this fictional note'));
+  finishRead({...emptyWorkspace(),saved:[other]});await tick();await tick();
+  assert.match(summary.textContent,/no longer available/);
+  assert.equal(ctx.workspaceWrites,1);
+  let downloaded;
+  const original=URL.createObjectURL;
+  try{URL.createObjectURL=blob=>{downloaded=blob;return 'blob:https://fixture.invalid/draft';};summary.querySelector('button').click();}
+  finally{URL.createObjectURL=original;}
+  assert.match(await downloaded.text(),/Recover this fictional note/);
+  summary.querySelectorAll('button')[1].click();$('#keep-draft').click();assert.equal(summary.hidden,false);
+  summary.querySelectorAll('button')[1].click();$('#discard-draft').click();
+  assert.equal(summary.hidden,true);assert.equal(ctx.workspaceWrites,1);assert.deepEqual(ctx.stored.saved,[other]);
+ },{workspace:{...emptyWorkspace(),saved:[teachingPaper,other]}});
 });

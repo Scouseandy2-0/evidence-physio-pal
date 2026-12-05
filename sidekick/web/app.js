@@ -174,6 +174,14 @@ function queueObjectChanges(record, changes) {
   return false;
 }
 const editKey=(collection,record)=>`${collection}:${record.id}`;
+let draftReviewFocus='',draftSummarySignature='';
+function focusDraftReview(){
+  if(!draftReviewFocus)return false;
+  const key=draftReviewFocus;draftReviewFocus='';
+  const heading=[...main.querySelectorAll('[data-edit-draft]')].find(el=>el.dataset.editDraft===key&&!el.hidden)?.querySelector('[role="status"]');
+  if(!heading)return false;
+  heading.tabIndex=-1;heading.scrollIntoView?.({block:'nearest'});heading.focus({preventScroll:true});return true;
+}
 function saveEditorFields(collection,record,fields){
   const key=editKey(collection,record);
   editDrafts.stage(key,record,fields);
@@ -204,15 +212,52 @@ function editorDraftPanel(collection,record,anchor){
   anchor.append(panel);updateEditorDrafts();
 }
 function updateEditorDrafts(){
-  document.querySelectorAll('[data-edit-draft]').forEach(panel=>{const key=panel.dataset.editDraft;panel.hidden=!editDrafts.has(key);panel.querySelector('[role="status"]').textContent=editDrafts.has(key)?`Unsaved text: ${editDrafts.error(key)}`:'';});
+  document.querySelectorAll('[data-edit-draft]').forEach(panel=>{
+    const key=panel.dataset.editDraft,visible=editDrafts.has(key),status=panel.querySelector('[role="status"]');
+    panel.hidden=!visible;
+    const message=visible?`Unsaved text: ${editDrafts.error(key)||'This text is not yet queued. Use Save collection & notes to save it now.'}`:'';
+    if(status.textContent!==message)status.textContent=message;
+  });
   let summary=document.querySelector('#unsubmitted-drafts');
   if(!summary){summary=document.createElement('section');summary.id='unsubmitted-drafts';summary.className='notice error';main.before(summary);}
-  summary.hidden=!editDrafts.size;summary.replaceChildren();if(!editDrafts.size)return;
-  const status=document.createElement('p');status.setAttribute('role','status');status.textContent=`${editDrafts.size} ${editDrafts.size===1?'record has':'records have'} unsaved text in this tab. Download it before closing or reloading. Workspace backups include accepted records, not these drafts.`;summary.append(status);
-  for(const [key] of editDrafts.entries){
-    const [collection,...parts]=key.split(':'),id=parts.join(':'),labels={saved:'paper notes',appraisals:'appraisal',teachingPlans:'teaching session',studySets:'revision title'};
-    const button=document.createElement('button');button.type='button';button.className='text-button';button.textContent=`Review unsaved ${labels[collection]}`;
-    button.onclick=()=>{if(collection==='saved'){libraryFilter='';libraryCollection='';libraryUnfiled=false;navigate('library');}else{if(collection==='appraisals')activeAppraisal=id;if(collection==='teachingPlans')activeTeaching=id;if(collection==='studySets'){activeStudy=id;studyPractice=null;}navigate({appraisals:'appraisal',teachingPlans:'teaching',studySets:'study'}[collection]);}};summary.append(button);
+  const rows=[...editDrafts.entries.keys()].map(key=>{
+    const [collection,...parts]=key.split(':'),id=parts.join(':');
+    const record=workspace[collection]?.find(item=>item.id===id)??null;
+    const label=record?.title||record?.paperTitle||record?.source?.title||'';
+    return {key,collection,id,available:!!record,label};
+  });
+  const signature=JSON.stringify(rows);
+  if(draftSummarySignature===signature)return;
+  draftSummarySignature=signature;
+  summary.hidden=!rows.length;summary.replaceChildren();if(!rows.length)return;
+  const status=document.createElement('p');status.setAttribute('role','status');status.textContent=`${rows.length} ${rows.length===1?'record has':'records have'} unsaved text in this tab. Download it before closing or reloading. Workspace backups include accepted records, not these drafts.`;summary.append(status);
+  const labels={saved:'paper notes',appraisals:'appraisal',teachingPlans:'teaching session',studySets:'revision title'};
+  for(const {key,collection,id,available,label} of rows){
+    const row=document.createElement('div');row.className='button-row';summary.append(row);
+    const button=document.createElement('button');button.type='button';button.className='text-button';
+    if(!available){
+      const note=document.createElement('span');note.textContent=`Saved ${labels[collection]} no longer available. The draft is still here.`;row.append(note);
+      button.textContent=`Download this ${labels[collection]} draft`;
+      button.onclick=()=>download('physiosidekick-unsaved-edit.txt',editDrafts.text(key),'text/plain');
+      const discard=document.createElement('button');discard.type='button';discard.className='text-button';discard.textContent='Discard this unavailable record’s draft';
+      discard.onclick=()=>confirmDraftDiscard('unsaved text',()=>{editDrafts.forget(key);updateEditorDrafts();(summary.querySelector('button')||main).focus({preventScroll:true});});
+      row.append(button,discard);continue;
+    }
+    button.textContent=`Review unsaved ${labels[collection]}${label?`: ${label}`:''}`;
+    button.onclick=()=>{
+      draftReviewFocus=key;
+      if(collection==='saved'){
+        const visible=[...main.querySelectorAll('[data-edit-draft]')].some(el=>el.dataset.editDraft===key&&!el.hidden);
+        if(!visible){libraryFilter='';libraryCollection='';libraryUnfiled=false;}
+      }else{
+        if(collection==='appraisals')activeAppraisal=id;
+        if(collection==='teachingPlans')activeTeaching=id;
+        if(collection==='studySets'){activeStudy=id;studyPractice=null;}
+      }
+      const next={saved:'library',appraisals:'appraisal',teachingPlans:'teaching',studySets:'study'}[collection];
+      const sameRoute=location.hash===`#${next}`;navigate(next);if(sameRoute&&!focusDraftReview())main.focus({preventScroll:true});
+    };
+    row.append(button);
   }
   const exportButton=document.createElement('button');exportButton.type='button';exportButton.className='button secondary';exportButton.textContent='Download all unsaved text';exportButton.onclick=downloadUnsavedEdits;summary.append(exportButton);
 }
@@ -1553,7 +1598,7 @@ function privacy() {
   };
 }
 function resetOpenRecords() {
-  teachingDurationDrafts.clear();editDrafts.clear();
+  teachingDurationDrafts.clear();editDrafts.clear();draftReviewFocus='';
   libraryFilter=libraryCollection='';libraryUnfiled=false;librarySort='saved';
   workspaceQuery='';workspaceType='all';workspaceResultReturn=null;
   updateEditorDrafts();
@@ -1823,6 +1868,7 @@ function render() {
   route = /^paper\/[1-9]\d{0,8}$/.test(location.hash.slice(1)) ? 'paper' : (['appraisal','teaching','study','workspace-search'].includes(location.hash.slice(1)) || nav.some(([id]) => id === location.hash.slice(1))) ? location.hash.slice(1) : 'home';
   updateNav(); ({ plans, home, research, library, learn, practice, cpd, fcp, appraisal, paper:paperPage, teaching: teachingEditor, study: studyEditor, 'workspace-search': workspaceSearchPage }[route])();
   document.title = `${(nav.find(([id]) => id === route)?.[1] || (route === 'paper' ? (document.querySelector('#paper-heading')?.textContent || 'Paper details') : route === 'teaching' ? 'Teaching session' : route === 'study' ? 'My revision' : route === 'workspace-search' ? 'Search workspace' : 'Paper appraisal'))} · PhysioSidekick`;
+  updateEditorDrafts();
   if (workspaceFocus) requestAnimationFrame(applyWorkspaceFocus);
 }
 document.addEventListener('click',e=>{
@@ -1876,7 +1922,10 @@ document.addEventListener('click', e => {
     const card = target.closest('[data-paper]');
     const p = workspace.saved.find(p => p.id === target.dataset.saveNotes);
     if (p) {
-      if(saveEditorFields('saved',p,{collection:card.querySelector('[data-collection]').value.trim(),notes:card.querySelector('[data-note]').value})){paperMap.set(p.id,p);if(route==='library')library(p.id);toast('Collection and notes queued for saving');}
+      const fields={collection:card.querySelector('[data-collection]').value.trim(),notes:card.querySelector('[data-note]').value};
+      editDrafts.stage(editKey('saved',p),p,fields);
+      if(!editDrafts.has(editKey('saved',p))){if(route==='library')library(p.id);updateEditorDrafts();toast('No new changes to queue');return;}
+      if(retryEditorFields('saved',p)){paperMap.set(p.id,p);if(route==='library')library(p.id);toast('Collection and notes queued for saving');}
     }
   }
   if (target.dataset.learnTab) { learnTab = target.dataset.learnTab; learn(); document.querySelector(`#tab-${learnTab}`).focus({preventScroll:true}); }
@@ -1896,12 +1945,19 @@ document.addEventListener('click', e => {
     document.querySelector('#confirm-delete').onclick = () => { if(!queueRecordChanges({reflections:workspace.reflections.filter(r => r.id !== id)}))return; dialog.close(); cpd();main.focus({preventScroll:true}); toast('Reflection removal queued for saving'); };
   }
 });
-document.addEventListener('input', e => {
-  const id = e.target.dataset.note || e.target.dataset.collection; if (!id) return;
-  const p = workspace.saved.find(p => p.id === id); if (!p) return;
-  const fields='note' in e.target.dataset?{notes:e.target.value}:{collection:e.target.value.trim()};
+function handlePaperNoteInput(e){
+  const id=e.target.dataset.note||e.target.dataset.collection;if(!id)return;
+  const p=workspace.saved.find(p=>p.id===id);if(!p)return;
+  const field='note' in e.target.dataset?'notes':'collection',raw=e.target.value;
+  const key=editKey('saved',p);
+  if(e.isComposing){
+    editDrafts.stage(key,p,{[field]:raw});updateEditorDrafts();return;
+  }
+  const fields={[field]:field==='collection'?raw.trim():raw};
   if(saveEditorFields('saved',p,fields))paperMap.set(id,p);
-});
+}
+document.addEventListener('input',handlePaperNoteInput);
+document.addEventListener('compositionend',handlePaperNoteInput);
 document.querySelector('.skip').onclick = e => { e.preventDefault(); main.focus({preventScroll:true}); window.scrollTo(0,0); };
 document.querySelector('.dialog-close').onclick = () => dialog.close();
 dialog.addEventListener('close',()=>{
@@ -1950,6 +2006,7 @@ window.addEventListener('hashchange', () => {
   navigationDiagnostics.record({kind:'route',from:route,to:location.hash});
   const previousRoute=route,wasPaper=previousRoute==='paper';
   if(dialog.open)dialog.close();render();if(location.hash==='#account-settings')accountDialog();
+  if(focusDraftReview())return;
   if(workspaceResultReturn&&route==='workspace-search'&&previousRoute===workspaceResultReturn.route){
     const {key,scrollY}=workspaceResultReturn;workspaceResultReturn=null;
     window.scrollTo(0,scrollY);
@@ -1979,6 +2036,5 @@ sync = new WorkspaceSync({
 syncStatus(sync);
 loadAccount().finally(async () => {await sync.init();if(location.hash==='#account-settings')accountDialog();});
 registerPendingSaveLifecycle({document,window,getSync:()=>sync});
-window.addEventListener('online', () => { if (sync.account && sync.pending && sync.status !== 'conflict') sync.flush(); });
 
 window.addEventListener('beforeunload', e => { if (sync?.pending || sync?.invalidPending || sync?.replacing || editDrafts.size>0 || teachingDurationDrafts.size>0 || studyDraft?.dirty || (cpdFormOpen && reflectionDraft)) { e.preventDefault(); e.returnValue = ''; } });

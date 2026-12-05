@@ -18,3 +18,12 @@ test('validation errors and account pauses keep drafts downloadable until explic
  assert.equal(d.attempt('one',r,()=>{throw Error('Title too long');}),false);assert.equal(d.error('one'),'Title too long');assert.equal(r.title,'Saved');
  d.stage('two',r,{title:'Another draft'});assert.equal(d.size,2);d.clear();assert.equal(d.size,0);assert.equal(d.text('one'),'');
 });
+test('reverting one unsaved field keeps the other and reverting all never queues a write',()=>{
+ const drafts=new EditDrafts(),saved={notes:'Saved',collection:'Knee'};let calls=0;
+ drafts.stage('paper',saved,{notes:'Draft',collection:'Hip'});drafts.stage('paper',saved,{notes:'Saved'});
+ assert.doesNotMatch(drafts.text('paper'),/notes:/);
+ assert.match(drafts.text('paper'),/Hip/);
+ drafts.stage('paper',saved,{collection:'Knee'});
+ assert.equal(drafts.size,0);assert.equal(drafts.attempt('paper',saved,()=>{calls++;return true;}),true);
+ assert.equal(calls,0);
+});
