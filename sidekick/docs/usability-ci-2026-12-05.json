@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-05T09:29:22.417878+00:00",
+  "repository": "Scouseandy2-0/evidence-physio-pal",
+  "branch": "fix/email-recovery-20261202-163755",
+  "implementationCommit": "c98606c3a1d4d8be623c475df7549ad2d9b6c62e",
+  "workflow": "PhysioSidekick local usability checks",
+  "runId": 47504347970,
+  "jobId": 145625158731,
+  "status": "completed",
+  "conclusion": "success",
+  "passedSteps": [
+    "Affected UI and export regressions",
+    "Local populated accessibility and filtered export workflows",
+    "Open and inspect actual fictional PDF and Word downloads"
+  ],
+  "localEvidence": {
+    "affectedTests": 63,
+    "layoutCases": 60,
+    "tabTransitions": 110,
+    "pdfPagesVisuallyReviewed": 4,
+    "wordRenderedPagesVisuallyReviewed": 3
+  },
+  "physicalDeviceAcceptance": false,
+  "mainDeploymentPerformed": false,
+  "realAccountChanges": false,
+  "externalSending": false,
+  "anatomyWork": false,
+  "liveBilling": false
+}

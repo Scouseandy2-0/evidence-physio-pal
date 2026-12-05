@@ -55,7 +55,10 @@ was used. Invited-user recovery remains off and anatomy remains paused.
   passkey/recovery implementation was not changed.
 - Added a development-branch CI workflow for these local fictional checks. It
   has read-only repository permissions and no deployment step/provider secrets.
-  CI execution must be checked separately; a local pass is not a CI receipt.
+  [CI run 47504347970](https://github.com/Scouseandy2-0/evidence-physio-pal/actions/runs/47504347970)
+  passed for implementation commit `c98606c3a1d4d8be623c475df7549ad2d9b6c62e`: all
+  affected tests, browser workflows and actual download inspection succeeded.
+  [Sanitised CI receipt](usability-ci-2026-12-05.json).
 
 ## Reproduce without hosted access
 
