@@ -1,0 +1,5 @@
+source_version,source_label_id,source_name,side,geometry_hash,reviewer_evidence_reference,reference_atlas_or_section,name_and_side,extent,geometry,neighbours,attachments_can_be_checked,confidence,decision,limitations,reviewed_on
+17.0.0,121,Right supraspinatus,right,,,,,,,,,,,,
+17.0.0,56,Right infraspinatus,right,,,,,,,,,,,,
+17.0.0,107,Right subscapularis,right,,,,,,,,,,,,
+17.0.0,123,Right teres minor,right,,,,,,,,,,,,

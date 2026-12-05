@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alvar shoulder | Independent review pilot</title>
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#142a43;background:#eef5fe}
+body{max-width:64rem;margin:auto;padding:1rem}
+h1,h2{line-height:1.2} .card{background:white;border:1px solid #c6d7eb;border-radius:.75rem;padding:1rem;margin-block:1rem}
+p{max-width:64ch}.caution{border-left:.3rem solid #855700;padding-left:1rem}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #7795b4;border-radius:.35rem;min-height:2.75rem;padding:.4rem .75rem;max-width:100%}
+button[aria-pressed="true"]{background:#c9e6ff} button:disabled{opacity:.65}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:.2rem solid #005ea8;outline-offset:.2rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.5rem}
+#scene{height:clamp(15rem,52vh,33rem);width:100%;position:relative;background:#e9f3fe;overflow:hidden}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#slice{display:block;width:min(100%,32rem);height:auto;background:#11273e}
+figcaption{max-width:58ch}figure{margin:1rem 0}.legend{padding-inline-start:1.4rem}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<main>
+<h1>Right rotator cuff: review pilot</h1>
+<p class="caution"><strong>Experimental. Not independently reviewed.</strong> These four voxel-derived surfaces are for an anatomist to inspect, not clinical decisions, attachment teaching or patient-specific use. No combined skeleton, inferred tendon, or alignment to another dataset.</p>
+<section class="card" aria-labelledby="viewer-title">
+<h2 id="viewer-title">Explore the source labels</h2>
+<p>This local test uses the raw Alvar v17 crop. It preserves small components. Controls outside the viewer work without a mouse. Drag or pinch on the viewer; scroll the page from outside it.</p>
+<button type="button" id="load">Load the local reviewer data</button>
+<p id="status" role="status">No model loaded.</p>
+<div id="controls" hidden>
+ <div class="row"><label for="structure">Select a structure</label><select id="structure"></select></div>
+ <p id="selected" role="status"></p>
+ <div class="row">
+  <button type="button" id="isolate" aria-pressed="false">Isolate selection</button>
+  <button type="button" id="toggle">Hide selected</button>
+  <button type="button" id="all">Show all</button>
+ </div>
+ <div class="row" id="camera">
+  <button type="button" id="left">Rotate left</button>
+  <button type="button" id="right">Rotate right</button>
+  <button type="button" id="up">Rotate up</button>
+  <button type="button" id="down">Rotate down</button>
+  <button type="button" id="zoom-in">Zoom in</button>
+  <button type="button" id="zoom-out">Zoom out</button>
+  <button type="button" id="reset">Reset view</button>
+ </div>
+</div>
+<div id="scene" role="img" aria-label="Optional interactive 3D view of four experimental muscle surfaces. Use the preceding controls or the labelled source list."></div>
+</section>
+<section class="card" aria-labelledby="slice-title">
+<h2 id="slice-title">Same-source tissue context (2D only)</h2>
+<p>One plane from the native Alvar grid, with Alvar muscle codes and generic cortical/cancellous bone tissue in light grey. Not named bones or a verified insertion map. Orientation is source-array order; it is not a clinical image.</p>
+<figure id="slice-figure" hidden><canvas id="slice" role="img" aria-label="One sampled Alvar plane with four possible muscle labels and unnamed bone tissue. The exact visible labels are listed below."></canvas><figcaption id="slice-caption"></figcaption></figure>
+<ul id="legend" class="legend" aria-label="Available source labels"></ul>
+</section>
+<section class="card"><h2>Source, rights and limitations</h2>
+<p>Adapted from Otto Kangasmaa, <a href="https://zenodo.org/records/14901199">Alvar v17.0.0, Zenodo, 2025</a>. Credits also to Ilkka Laakso and Tuukka Lehtinen (Alvar v16), and BodyParts3D / Database Center for Life Science, as identified in the upstream paper. Muscle masks extracted, cropped, converted to surfaces and displayed in illustrative colours. No anatomical smoothing, automated filling or registration was applied to the displayed surfaces.</p>
+<p>The derived data are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; download the separate <a href="./shoulder-review.json.gz" download>raw derived review data</a> and <a href="./muscle-label-audit.csv" download>label inventory</a>. No device/cloud analytics. The actual controls are engineering scaffolding, not independent review or endorsements.</p>
+</section></main>
+<script type="module" src="./viewer.js"></script>
+</html>
