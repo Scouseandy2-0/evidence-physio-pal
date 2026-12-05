@@ -1,3 +1,6 @@
+import {studentUnits} from '../web/student-units.js';
+import {learningPacks} from '../web/learning-packs.js';
+
 // Operational signals contain fixed categories and status only. Never serialize
 // a Request, URL, exception, account identity, request body or response body.
 // Keep paths explicit: a missing DB can return 503 before routing unknown
@@ -15,6 +18,11 @@ const accountRoutes=new Set([
     .map(suffix=>'/api/account/passkeys'+suffix)
 ]);
 
+const learningRoutes=new Set([
+  ...studentUnits.map(({id})=>'/api/learning/unit/'+id),
+  ...learningPacks.map(({id})=>'/api/learning/pack/'+id)
+]);
+
 export function serviceFailure(request, response) {
   if (response.status < 500) return null;
   const path = new URL(request.url).pathname;
@@ -23,6 +31,7 @@ export function serviceFailure(request, response) {
     : accountRoutes.has(path) ? 'accounts'
     : ['/api/privacy-requests','/api/privacy-admin'].includes(path) ? 'privacy'
     : ['/api/membership','/api/membership/trial'].includes(path) ? 'membership'
+    : request.method === 'GET' && learningRoutes.has(path) ? 'learning'
     : path === '/__preview/login' ? 'preview_gate' : null;
   // Disabled preview billing, arbitrary asset misses and user input failures are
   // deliberately outside this signal; they must not trigger outage alerts.

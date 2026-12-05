@@ -7,7 +7,9 @@ import {randomUUID,pbkdf2Sync} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {build} from 'esbuild';
 import {usabilityAssets} from '../release/usability/overlay.mjs';
-const input=JSON.parse(await readFile('release/usability/patch-input.json','utf8'));
+const candidate=process.argv[2]==='--appjs-candidate';
+assert.ok(process.argv.length===2||(candidate&&process.argv.length===3),'Unexpected overlay verifier arguments');
+const input=JSON.parse(await readFile(candidate?'dist-appjs-candidate/patch-input.json':'release/usability/patch-input.json','utf8'));
 const origin='https://physiosidekick-preview.theconfidentphysio.workers.dev';
 const baseline='310cfe26e3931d79843e33d816405e3413bcb439';
 const base=p=>execFileSync('git',['show',baseline+':sidekick/'+p],{encoding:'utf8'});
@@ -53,7 +55,7 @@ const requireRuntime=createRequire(resolve('qa/passkey-runtime/node_modules/pack
 const dir=await mkdtemp(join(tmpdir(),'psk-overlay-workerd-'));let mf;
 try{
  const scriptPath=join(dir,'index.mjs');
- await writeFile(scriptPath,await readFile('dist-usability/index.mjs'));
+ await writeFile(scriptPath,await readFile(candidate?'dist-appjs-candidate/index.mjs':'dist-usability/index.mjs'));
  const options={rootPath:dir,modules:true,scriptPath,compatibilityDate:'2026-11-30',compatibilityFlags:['nodejs_compat'],
   d1Databases:{DB:randomUUID()},ratelimits:{PREVIEW_LOGIN_LIMITER:{namespace_id:'445566',simple:{limit:100,period:60}}},
   serviceBindings:{ASSETS:assets},outboundService:()=>{throw Error('Provider access forbidden');},

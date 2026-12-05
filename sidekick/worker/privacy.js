@@ -10,9 +10,35 @@ export function privacyRetentionCutoff(timestamp){
  cutoff.setUTCDate(Math.min(day,lastDay));
  return cutoff.getTime();
 }
+const isReference=id=>typeof id==='string'&&/^privacy_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id);
 const exactFields=(body,fields)=>Object.keys(body).length===fields.length&&fields.every(field=>Object.hasOwn(body,field));
 async function readBody(request){if(!request.headers.get('content-type')?.startsWith('application/json'))throw Error('Expected JSON.');const reader=request.body?.getReader();if(!reader)throw Error('Missing request.');const chunks=[];let size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>2048){await reader.cancel();throw Error('Request is too large.');}chunks.push(value);}const bytes=new Uint8Array(size);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
 function requestList(row){return JSON.parse(row?.items||'[]').map(r=>({...r,respondBy:privacyDueDate(r.receivedAt)}));}
+const adminPageSize=50;
+function validCursor(cursor){
+ return !!cursor&&typeof cursor==='object'&&!Array.isArray(cursor)&&exactFields(cursor,['receivedAt','id'])&&
+  Number.isSafeInteger(cursor.receivedAt)&&cursor.receivedAt>=0&&isReference(cursor.id);
+}
+async function adminPage(env,cursor){
+ const receivedAt=cursor?.receivedAt??null,id=cursor?.id??null;
+ // One SQLite statement gives a consistent count and page at this read. The
+ // tuple uses the original receipt time so internal status updates do not move
+ // records between pages. The marker row needn't remain open.
+ const row=await env.DB.prepare(`WITH next_requests AS (
+   SELECT id, owner_id, contact_email, kind, status, received_at, updated_at
+   FROM privacy_requests WHERE status != 'closed'
+   AND (? IS NULL OR received_at > ? OR (received_at = ? AND id > ?))
+   ORDER BY received_at, id LIMIT ?
+ ) SELECT
+   (SELECT count(*) FROM privacy_requests WHERE status != 'closed') AS count,
+   (SELECT json_group_array(json_object('id',id,'owner',owner_id,'email',contact_email,'kind',kind,
+     'status',status,'receivedAt',received_at,'updatedAt',updated_at)) FROM next_requests) AS items`)
+ .bind(receivedAt,receivedAt,receivedAt,id,adminPageSize+1).first();
+ if(!Number.isSafeInteger(row?.count)||row.count<0)throw Error('Register listing not confirmed.');
+ const all=requestList(row);
+ const requests=all.slice(0,adminPageSize),last=requests.at(-1);
+ return memberJSON({requests,totalOpen:row.count,nextCursor:all.length>adminPageSize?{receivedAt:last.receivedAt,id:last.id}:null});
+}
 export async function privacyAPI(request,env){
  const path=new URL(request.url).pathname,admin=path==='/api/privacy-admin';
  if(!['/api/privacy-requests','/api/privacy-admin'].includes(path))return memberJSON({error:'Not found'},404);
@@ -26,13 +52,19 @@ export async function privacyAPI(request,env){
  if(!env.DB)return memberJSON({error:admin?'Privacy register storage is unavailable. Refresh before retrying.':`Privacy requests are unavailable here. Email ${supportEmail} instead.`},503);
  try{
   if(request.method==='GET'){
-   const row=admin?await env.DB.prepare("SELECT json_group_array(json_object('id',id,'owner',owner_id,'email',contact_email,'kind',kind,'status',status,'receivedAt',received_at,'updatedAt',updated_at)) AS items FROM (SELECT * FROM privacy_requests WHERE status != 'closed' ORDER BY received_at LIMIT 50)").bind().first():await env.DB.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'status',status,'receivedAt',received_at,'updatedAt',updated_at)) AS items FROM (SELECT * FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC LIMIT 20)").bind(owner).first();
-   return memberJSON({requests:requestList(row),...(admin?{totalOpen:(await env.DB.prepare("SELECT count(*) AS count FROM privacy_requests WHERE status != 'closed'").bind().first()).count}:{})});
+   if(admin)return await adminPage(env);
+   const row=await env.DB.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'status',status,'receivedAt',received_at,'updatedAt',updated_at)) AS items FROM (SELECT * FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC LIMIT 20)").bind(owner).first();
+   return memberJSON({requests:requestList(row)});
   }
   let body;try{body=await readBody(request);}catch{return memberJSON({error:'Use a valid JSON request no larger than 2 KB.'},400);}
   if(!body||typeof body!=='object'||Array.isArray(body))return memberJSON({error:'Use a valid request object.'},400);
   const now=Date.now();
   if(admin){
+   if(body.action==='list'){
+    // Keep internal references and timestamp markers out of request URLs.
+    if(!exactFields(body,['action','cursor'])||!validCursor(body.cursor))return memberJSON({error:'Use a valid register page marker.'},400);
+    return await adminPage(env,body.cursor);
+   }
    if(body.action==='purge_expired'){
     if(!exactFields(body,['action']))return memberJSON({error:'Use only the expired register purge action.'},400);
     // One statement establishes both scope and the actual number removed.
@@ -41,7 +73,7 @@ export async function privacyAPI(request,env){
     if(result?.success!==true||!Number.isSafeInteger(removed)||removed<0)throw Error('Purge not confirmed.');
     return memberJSON({removed});
    }
-   if(!exactFields(body,['id','status'])||!['reviewing','closed'].includes(body.status)||typeof body.id!=='string'||!/^privacy_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(body.id))return memberJSON({error:'Choose a valid request and status.'},400);
+   if(!exactFields(body,['id','status'])||!['reviewing','closed'].includes(body.status)||!isReference(body.id))return memberJSON({error:'Choose a valid request and status.'},400);
    const row=await env.DB.prepare("UPDATE privacy_requests SET status = ?, updated_at = ?, closed_at = ?, open_key = CASE WHEN ? = 'closed' THEN NULL ELSE open_key END WHERE id = ? AND status != 'closed' RETURNING id").bind(body.status,now,body.status==='closed'?now:null,body.status,body.id).first();
    return row?memberJSON({updated:true}):memberJSON({error:'The request is no longer open. Refresh the inbox.'},409);
   }

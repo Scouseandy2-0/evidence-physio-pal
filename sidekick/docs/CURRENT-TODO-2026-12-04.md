@@ -1,3 +1,12 @@
+# 5 December: ten more improvements and the protected app
+
+[Development and bounded app release evidence](NEXT-TEN-AND-PROTECTED-APP-2026-12-05.md).
+All 577 local tests passed. Do not promote the mixed engineering branch,
+point the main app at the QA notice schema, enable live billing or change
+account recovery. The protected release lane is app.js-only.
+
+---
+
 # 5 December automatic cancellation email QA
 
 [Isolated automatic notice harness](CANCELLATION-EMAIL-AUTOMATIC-SANDBOX-2026-12-05.md)

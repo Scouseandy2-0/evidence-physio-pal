@@ -67,3 +67,7 @@ console.log(JSON.stringify({scope:'packaged independent PhysioSidekick Worker wi
 // Check real multi-account admission separately from the compatibility path
 // above. This is local SQLite and does not create or contact any account.
 await import('./check-preview-admission.mjs');
+// Verify the packaged app shell's JS/CSS graph and dependency-outage behavior
+// before a release candidate can proceed. Both checks are offline.
+await import('./check-packaged-web-assets.mjs');
+await import('./check-packaged-preview-degradation.mjs');
