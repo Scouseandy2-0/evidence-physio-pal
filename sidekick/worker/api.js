@@ -32,6 +32,12 @@ export async function workspaceAPI(request, env) {
     // Older tabs must not silently remove newer appraisal or abstract provenance.
     const current = await env.DB.prepare('SELECT data FROM workspaces WHERE owner_id = ?').bind(owner).first();
     const prior = current ? JSON.parse(current.data) : null;
+    // An older editor must not replace a mixed workspace with its PMID-only view.
+    // This is a compatibility guard, not authentication; identity/revision still apply.
+    const hasDOI=records=>Boolean(records?.saved?.some(r=>r.id?.startsWith('DOI:'))||
+      records?.appraisals?.some(r=>r.paperId?.startsWith('DOI:'))||records?.reflections?.some(r=>r.paperId?.startsWith('DOI:')));
+    if ((hasDOI(prior)||hasDOI(workspace)) && body.doiWorkspaceVersion!==1)
+      return json({error:'This tab cannot safely save a workspace with DOI-only records. Export pending changes and reload; your saved workspace has not changed.',code:'DOI_CLIENT_RELOAD'},409);
     // Stop introducing new DOI records on rollback/disable, while an updated
     // reader still allows export and edits of existing DOI records.
     if (env.DOI_WORKSPACE!=='true') {

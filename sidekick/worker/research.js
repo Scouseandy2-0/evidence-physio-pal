@@ -141,6 +141,16 @@ export async function researchAPI(request, env = {}) {
   } catch (e) { return json({ error: e.message.startsWith('The ') || e.message.startsWith('PubMed') || e.message.startsWith('Start ') || e.message.startsWith('Invalid publication page') ? e.message : 'Both publication connections are unavailable. Your search has not returned a result count. Please retry shortly.' }, 503); }
 }
 
+// Exact public identifiers only, process-local and bounded. No shared promises
+// across Worker invocations and no keyword queries, account IDs or raw replies.
+const openAlexExactCache=new Map();
+function openAlexTTL(headers){
+  const policy=headers.get('cache-control')||'';
+  if(/(?:^|,)\s*(?:private|no-store|no-cache)(?:\s*[,=]|\s*$)/i.test(policy))return 0;
+  const ages=[...policy.matchAll(/(?:^|,)\s*(?:s-maxage|max-age)=(?:"(\d+)"|(\d+))/gi)].map(m=>Number(m[1]||m[2]));
+  const age=Number(headers.get('age')||0);
+  return Number.isFinite(age)&&age>=0?Math.max(0,Math.min(60,...ages.map(x=>x-age)))*1000:0;
+}
 async function openAlexSearch(request,env,input) {
   if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email'))
     return json({error:'Sign in to use the OpenAlex pilot.'},401);
@@ -148,6 +158,11 @@ async function openAlexSearch(request,env,input) {
   if (input.cursor!=='*' || Object.keys(input.filters).length) return json({error:'OpenAlex uses a separate first page without PubMed-specific filters.'},400);
   let query;try {query=openAlexQuery(input.term);}catch(error){return json({error:error.message},400);}
   const denied=await publicationBudget(request,env);if(denied)return denied;
+  const key=query.exact?`${query.exact.kind}:${query.exact.value.toLowerCase()}`:null;
+  const ready=key&&openAlexExactCache.get(key);
+  const reply=papers=>json({provider:'OpenAlex',doiWorkspace:env.DOI_WORKSPACE==='true',papers});
+  if(ready && ready.until>Date.now())return reply(ready.papers);
+  if(ready)openAlexExactCache.delete(key);
   try {
     if (!await reserveOpenAlex(env.DB)) return json({error:'The shared OpenAlex pilot limit is reached. Retry later or use the normal search.'},429);
   }catch{return json({error:'OpenAlex is paused because its request limit could not be checked.'},503);}
@@ -156,7 +171,12 @@ async function openAlexSearch(request,env,input) {
     const response=await fetch(query.url,{credentials:'omit',redirect:'error',signal:controller.signal,headers:{accept:'application/json'}});
     if(!response.ok){void response.body?.cancel().catch(()=>{});return json({error:response.status===429?'OpenAlex has reached its provider limit. Try the normal search instead.':'OpenAlex is temporarily unavailable.'},response.status===429?429:503);}
     const papers=openAlexResults(await readPublicationJSON(response,256*1024),query.exact);
-    return json({provider:'OpenAlex',doiWorkspace:env.DOI_WORKSPACE==='true',papers});
+    const ttl=key&&papers.length?openAlexTTL(response.headers):0;
+    if(ttl){
+      if(openAlexExactCache.size>=64)openAlexExactCache.delete(openAlexExactCache.keys().next().value);
+      openAlexExactCache.set(key,{until:Date.now()+ttl,papers});
+    }
+    return reply(papers);
   }catch{return json({error:'OpenAlex could not return results. Your normal search is unchanged.'},503);}
   finally{clearTimeout(timer);}
 }

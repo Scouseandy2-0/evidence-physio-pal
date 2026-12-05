@@ -1,3 +1,5 @@
+> **Latest handover:** [DOI rollback, secure Cloudflare QA and provider status](DOI-ROLLBACK-AND-HOSTED-QA-2026-12-05.md). The protected preview remains on its existing release.
+
 > **Current milestone:** [DOI-only workspace and release reconciliation](DOI-WORKSPACE-CHECKPOINT-2026-12-05.md). The earlier OpenAlex pilot and research notes remain historical.
 
 > **Latest milestone:** [OpenAlex pilot, protected-release reconciliation, and institutional onboarding](RESEARCH-PILOT-RELEASE-2026-12-05.md). This supersedes the previous plan to prototype OpenAlex; the earlier research-access milestones below remain historical.

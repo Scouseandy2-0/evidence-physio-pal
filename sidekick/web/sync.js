@@ -41,7 +41,7 @@ export class WorkspaceSync {
   async request(method = 'GET', body) {
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await this.fetcher('/api/workspace', { method, signal: controller.signal, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+      const response = await this.fetcher('/api/workspace', { method, signal: controller.signal, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(method==='PUT'?{...body,doiWorkspaceVersion:1}:body) } : {}) });
       const data = await response.json();
       if (!response.ok) { const error = new Error(data.error || 'Account storage is unavailable.'); error.status = response.status; throw error; }
       return data;

@@ -68,3 +68,26 @@ test('a provider error consumes a slot, never retries or forwards identities, an
  assert.equal((await researchAPI(post({}),env)).status,429);
  assert.equal(calls,4);
 });
+
+test('bounded exact metadata cache avoids provider quota writes but respects no-store and per-account controls',async t=>{
+ const {DB,sql}=fixture(t),old=globalThis.fetch;
+ let calls=0;globalThis.fetch=async url=>{
+   calls++;
+   const pmid=url.searchParams.get('filter').split(':')[1];
+   return Response.json({results:[{...record,ids:{pmid:'https://pubmed.ncbi.nlm.nih.gov/'+pmid+'/'}}]},
+     {headers:{'cache-control':pmid==='56789'?'public, max-age=60, no-store':'public, max-age=60'}});
+ };
+ t.after(()=>{globalThis.fetch=old;});
+ const env={DB,OPENALEX_PILOT:'true'};
+ assert.equal((await researchAPI(post({term:'PMID:56788'}),env)).status,200);
+ const cached=await (await researchAPI(post({term:'56788'}),{...env,DOI_WORKSPACE:'true'})).json();
+ assert.equal(cached.doiWorkspace,true);assert.equal(cached.papers[0].pmid,'56788');
+ assert.equal(calls,1);
+ for(let i=0;i<2;i++)assert.equal((await researchAPI(post({term:'56789'}),env)).status,200);
+ assert.equal(calls,3);
+ assert.equal(sql.prepare("SELECT day_requests FROM publication_budgets WHERE subject_hash LIKE 'provider:%'").get().day_requests,3);
+ assert.equal(sql.prepare("SELECT day_requests FROM publication_budgets WHERE subject_hash NOT LIKE 'provider:%'").get().day_requests,4);
+ assert.equal((await researchAPI(post({term:'56788'},false),env)).status,401);
+ assert.equal((await researchAPI(post({term:'56788'}),{})).status,503);
+ assert.equal(calls,3);
+});

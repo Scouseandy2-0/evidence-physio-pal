@@ -381,7 +381,7 @@ test('new DOI records are flag-gated; flag-off preserves readback and edits with
   const p={id:'DOI:10.1234/fiction',doi:'10.1234/fiction',pmid:'',title:'Fictional bibliography'};
   const workspace={...emptyWorkspace(),saved:[p]};
   const owner='fictional-doi-owner';
-  const put=(revision,workspace,flag=false)=>workspaceAPI(req(owner,'PUT',{revision,workspace}),{DB,...(flag?{DOI_WORKSPACE:'true'}:{})});
+  const put=(revision,workspace,flag=false)=>workspaceAPI(req(owner,'PUT',{revision,workspace,doiWorkspaceVersion:1}),{DB,...(flag?{DOI_WORKSPACE:'true'}:{})});
   assert.equal((await put(0,workspace)).status,409);
   assert.equal((await put(0,workspace,true)).status,200);
   const record=await (await workspaceAPI(req(owner),{DB})).json();
@@ -391,4 +391,31 @@ test('new DOI records are flag-gated; flag-off preserves readback and edits with
   assert.equal((await put(2,{...workspace,appraisals:[appraisal]})).status,409);
   assert.equal((await put(2,{...workspace,appraisals:[appraisal]},true)).status,200);
   assert.equal((await put(2,{...workspace,appraisals:[appraisal]},true)).status,409);
+});
+
+test('a rollback-compatible reader protects mixed saved records from a legacy client at the current revision', async()=>{
+ const DB=database(), owner='rollback-fictional', other='rollback-separate';
+ const doi=Object.assign(paper('DOI note'),{pmid:'',id:'DOI:10.1234/fiction',doi:'10.1234/fiction'});
+ const media=paper('PMID note');
+ const app={id:'app-fixture',paperId:doi.id,pmid:'',title:doi.title,basis:'fullText',updatedAt:'2026-12-05T00:00:00Z'};
+ const cpd={...reflection(),paperId:doi.id,appraisalId:app.id,basis:'fullText',source:'https://doi.org/10.1234/fiction'};
+ const records={...emptyWorkspace(),saved:[media,doi],reflections:[cpd],appraisals:[app]};
+ const write=(who,revision,workspace,feature=false,modern=true)=>workspaceAPI(req(who,'PUT',{revision,workspace,...(modern?{doiWorkspaceVersion:1}:{})}),{DB,...(feature?{DOI_WORKSPACE:'true'}:{})});
+ const read=async who=>(await workspaceAPI(req(who),{DB})).json();
+ assert.equal((await write(other,0,{...emptyWorkspace(),saved:[paper('separate account')]})).status,200);
+ assert.equal((await write(owner,0,records,true)).status,200);
+ const before=await read(owner), beforeOther=await read(other);
+ const deny=await write(owner,before.revision,{...emptyWorkspace(),saved:[media]},false,false);
+ assert.equal(deny.status,409);assert.equal((await deny.json()).code,'DOI_CLIENT_RELOAD');
+ assert.deepEqual(await read(owner),before);
+ const change=structuredClone(before.workspace);change.reflections[0].outcome='Fictional follow-up';
+ assert.equal((await write(owner,before.revision,change)).status,200);
+ const after=await read(owner);
+ assert.equal(after.revision,before.revision+1);
+ assert.deepEqual(after.workspace.saved,before.workspace.saved);
+ assert.deepEqual(after.workspace.appraisals,before.workspace.appraisals);
+ assert.equal(after.workspace.reflections[0].paperId,doi.id);
+ assert.equal(after.workspace.reflections[0].outcome,'Fictional follow-up');
+ assert.deepEqual(await read(other),beforeOther);
+ assert.equal((await write(owner,after.revision,{...after.workspace,saved:[...after.workspace.saved,{...doi,id:'DOI:10.1234/other',doi:'10.1234/other'}]})).status,409);
 });
