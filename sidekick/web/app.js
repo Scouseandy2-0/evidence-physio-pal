@@ -16,7 +16,7 @@ import { anatomySystems, filterAnatomy, anatomyResearchTerm, anatomyLearningDraf
 import { searchWorkspace, workspaceTypes } from './workspace-search.js';
 import { readingDefaults, loadReading, saveReading, applyReading, watchReadingStorage } from './reading.js';
 import { filterReflections, portfolioSummary, portfolioHTML, portfolioMarkdown, followUpSummary, assignReviewDate, clearReviewDate, localDay, dashboardLearningMonth, dashboardLibrary, monthlyGoalOptions, readMonthlyGoal, saveMonthlyGoal } from './portfolio.js';
-import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards } from './study.js';
+import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards, revisionReturn, learningBookmarks, toggleLearningBookmark } from './study.js';
 import { newTeachingPlan, teachingSource, teachingMarkdown, suggestedAgenda, readingLabels } from './teaching.js';
 import { loadOriginalAbstract, applyOriginalAbstract, retainSourceWarning, libraryRouteURL, readLibraryChoice, saveLibraryChoice, doajLookupURL } from './paper-details.js';
 import { newAppraisal, appraisalFields, basisLabels, reflectionFromAppraisal, appraisalMarkdown, appraisalReadingLinks } from './appraisal.js';
@@ -1153,10 +1153,54 @@ function learn() {
   else if (learnTab === 'sources') area.innerHTML = `<h2 class="visually-hidden">Research sources</h2><div class="resource-grid">${resources.filter(r => r.area === 'research').map(resourceCard).join('')}</div>`;
   else { area.innerHTML = `<div class="two-col"><section class="card" id="quiz-area"></section><article class="card resource-card"><span class="badge">Start a useful habit</span><h3>Read. Question. Reflect.</h3><p>A summary is a starting point. Check the original source, write down what remains uncertain and decide what you need to learn next.</p><a href="#cpd" class="text-button">Capture a reflection</a><div class="notice">These short learning checks are introductory exercises, not accredited training or a clinical competency assessment.</div><a class="text-button" href="${resources[3].url}" target="_blank" rel="noopener noreferrer">Explore CASP appraisal checklists</a></article></div>`; renderQuiz(); }
 }
+function bookmarkStorage(){try{return localStorage;}catch{return null;}}
+function bookmarkButtons(root,kind,items,open){
+  const account=sync?.mode==='trial'?null:sync?.account?.id;
+  if(!account)return;
+  const ids=items.map(item=>item.id);
+  const allowed=id=>isPlus()||id===items[0].id;
+  const status=root.querySelector('[data-bookmark-status]');
+  const shelf=root.querySelector('[data-bookmark-shelf]');
+  const buttons=root.querySelectorAll('[data-bookmark]');
+  const draw=values=>{
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(values.includes(button.dataset.bookmark))));
+    const links=values.map(id=>items.find(item=>item.id===id)).filter(Boolean);
+    shelf.replaceChildren();
+    if(!links.length){shelf.textContent='No bookmarks yet.';return;}
+    const list=document.createElement('ul');
+    for(const item of links){
+      const row=document.createElement('li'),button=document.createElement('button');
+      button.type='button';button.className='text-button';
+      button.textContent=item.title+(allowed(item.id)?'':' (requires +)');
+      button.onclick=()=>{if(sync?.account?.id===account)open(item.id);};
+      row.append(button);list.append(row);
+    }
+    shelf.append(list);
+  };
+  draw(learningBookmarks(bookmarkStorage(),account,kind,ids));
+  for(const button of buttons){
+    button.disabled=!allowed(button.dataset.bookmark)&&button.getAttribute('aria-pressed')!=='true';
+    button.onclick=()=>{
+      if(sync?.account?.id!==account||(!allowed(button.dataset.bookmark)&&button.getAttribute('aria-pressed')!=='true'))return;
+      const values=toggleLearningBookmark(bookmarkStorage(),account,kind,button.dataset.bookmark,ids);
+      if(!values){status.textContent='This browser could not change the bookmark.';return;}
+      draw(values);status.textContent=values.includes(button.dataset.bookmark)?'Bookmarked on this browser.':'Bookmark removed.';
+      // Keep focus when removing a locked bookmark; do not allow adding it again.
+      if(!allowed(button.dataset.bookmark)&&!values.includes(button.dataset.bookmark)){
+        const openButton=button.parentElement.querySelector('[data-open-pack],[data-open-unit]');
+        openButton?.focus();button.disabled=true;
+      }
+    };
+  }
+}
+const showLearningBookmarks=()=>sync?.mode!=='trial'&&!!sync?.account;
+const bookmarkShelf=()=>showLearningBookmarks()?'<section class="card" aria-label="Learning bookmarks"><h3>Bookmarked for later</h3><p class="subtle">Saved on this browser for this account. A bookmark does not track course completion or unlock a resource.</p><div data-bookmark-shelf></div><p data-bookmark-status role="status"></p></section>':'';
+const bookmarkButton=item=>showLearningBookmarks()?`<button type="button" class="text-button" data-bookmark="${esc(item.id)}" aria-pressed="false" aria-label="Bookmark ${esc(item.title)}">Bookmark</button>`:'';
 function renderStudentUnits(area) {
   const counts=studentUnitCounts();
-  area.innerHTML=`<section class="card"><span class="eyebrow">FROM FINDING TO UNDERSTANDING</span><h2>Student starter units</h2><p>${counts.units} units · ${counts.questions} source-linked questions · ${counts.reviewed} units with a completed independent review</p><p>Try each question before revealing its explanation. The numbered path builds from finding a paper to using anatomy thoughtfully. Examples labelled fictional are learning exercises, not published results.</p><div class="notice">Independent content review pending. These introductory exercises do not award a qualification, competency score or CPD time. Your personal revision answers remain separate.</div></section><div class="resource-grid student-units">${studentUnits.map((u,i)=>`<article class="card"><span class="eyebrow">UNIT ${i+1} · ${u.questions.length} QUESTIONS</span><h2>${esc(u.title)}</h2><p>${esc(u.objective)}</p><button class="button" data-open-unit="${u.id}" aria-label="Open unit: ${esc(u.title)}">${i===0||isPlus()?'Open unit':'Unlock with +'}</button></article>`).join('')}</div>`;
+  area.innerHTML=`<section class="card"><span class="eyebrow">FROM FINDING TO UNDERSTANDING</span><h2>Student starter units</h2><p>${counts.units} units · ${counts.questions} source-linked questions · ${counts.reviewed} units with a completed independent review</p><p>Try each question before revealing its explanation. The numbered path builds from finding a paper to using anatomy thoughtfully. Examples labelled fictional are learning exercises, not published results.</p><div class="notice">Independent content review pending. These introductory exercises do not award a qualification, competency score or CPD time. Your personal revision answers remain separate.</div></section>${bookmarkShelf()}<div class="resource-grid student-units">${studentUnits.map((u,i)=>`<article class="card"><span class="eyebrow">UNIT ${i+1} · ${u.questions.length} QUESTIONS</span><h2>${esc(u.title)}</h2><p>${esc(u.objective)}</p><button class="button" data-open-unit="${u.id}" aria-label="Open unit: ${esc(u.title)}">${i===0||isPlus()?'Open unit':'Unlock with +'}</button>${bookmarkButton(u)}</article>`).join('')}</div>`;
   area.querySelectorAll('[data-open-unit]').forEach(b=>b.onclick=()=>openStudentUnit(b.dataset.openUnit));
+  bookmarkButtons(area,'unit',studentUnits,openStudentUnit);
 }
 async function loadLibraryItem(kind,id){
  const epoch=workspaceEpoch,hash=location.hash,generation=dialogGeneration;
@@ -1182,7 +1226,16 @@ async function openStudentUnit(id) {
   };
 }
 function renderStudySets(area) {
-  area.innerHTML = `<div class="card"><div class="split-heading"><h2>Your revision sets</h2><button class="button" data-new-study>New study set</button></div><p>Turn your reading into questions you can practise. Answers are your own notes; check the original paper before relying on them.</p>${workspace.studySets.length ? workspace.studySets.map(set => `<article class="teaching-summary"><h3>${esc(set.title || 'Untitled study set')}</h3><p class="subtle">${set.cards.length} ${set.cards.length === 1 ? 'card' : 'cards'} · ${set.cards.filter(c => c.rating === 'again').length} marked for another look</p><button class="button secondary" data-open-study="${esc(set.id)}">Open study set</button></article>`).join('') : '<p class="subtle">Create a set, choose a saved paper and write a question and answer. You can also bring in your own appraisal notes.</p>'}</div>`;
+  const rows=revisionReturn(workspace.studySets);
+  const day=value=>new Date(value).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  area.innerHTML = `<div class="card"><div class="split-heading"><h2>Your revision sets</h2><button class="button" data-new-study>New study set</button></div><p>Sets with cards you marked for another look appear first. Ratings come from your own recall practice, not a test of competence.</p>${rows.length ? rows.map(({set,again,unrated,last,attempts})=>`<article class="teaching-summary"><h3>${esc(set.title || 'Untitled study set')}</h3><p class="subtle">${set.cards.length} ${set.cards.length===1?'card':'cards'} · ${again} marked for another look · ${unrated} not rated</p><p class="subtle">${last?'Last rated '+esc(day(last)):'No current recall rating date'} · ${attempts} ratings on saved cards</p><div class="button-row"><button class="button secondary" data-open-study="${esc(set.id)}">Open study set</button>${again?`<button type="button" class="text-button" data-review-study="${esc(set.id)}" aria-label="Practise again: ${esc(set.title || 'Untitled study set')}">Practise again (${again})</button>`:''}</div></article>`).join('') : '<p class="subtle">Create a set, choose a saved paper and write a question and answer. You can also bring in your own appraisal notes.</p>'}</div>`;
+  for(const button of area.querySelectorAll('[data-review-study]'))button.onclick=()=>{
+    if(studyDraft?.dirty){toast('Save or cancel your current revision card before practising.');return;}
+    const set=workspace.studySets.find(item=>item.id===button.dataset.reviewStudy);
+    const ids=set?.cards.filter(card=>card.rating==='again').map(card=>card.id);
+    if(!ids?.length)return;
+    activeStudy=set.id;studyPractice={setId:set.id,ids,at:0,revealed:false};navigate('study');
+  };
 }
 function studyEditor() {
   const set = workspace.studySets.find(set => set.id === activeStudy);
@@ -1258,14 +1311,14 @@ function renderStudyCardForm(set) {
 }
 function renderStudyPractice(set) {
   const session = studyPractice, card = set.cards.find(c => c.id === session.ids[session.at]);
-  main.innerHTML = `${intro('TRY BEFORE YOU REVEAL', 'Recall in your own words.', 'Think of your answer first, then reveal your saved notes and rate your recall.')}<button class="text-button" id="end-study-practice">Back to study set</button><section class="card recall-card" style="margin-top:20px">${card ? `${card.source.retracted ? '<div class="notice error">Source marked as retracted. Check the original record before studying these notes.</div>' : ''}<span class="eyebrow">CARD ${session.at+1} OF ${session.ids.length}</span><h2>${esc(card.question)}</h2>${session.revealed ? `<h3>Your saved answer</h3><p class="reflection-content">${esc(card.answer)}</p><p class="subtle">${esc(card.source.title)} · ${esc(readingLabels[card.source.readingBasis])}</p><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(card.source.pmid)}/" target="_blank" rel="noopener noreferrer">Check original source</a>${card.source.retracted ? '<div class="notice error">Source marked as retracted. Investigate the retraction notice.</div>' : ''}<div class="button-row" style="margin-top:20px"><button class="button secondary" id="rate-again">Needs another look</button><button class="button" id="rate-recalled">I recalled it</button></div>` : '<button class="button" id="reveal-study-answer">Reveal my answer</button>'}` : '<h2>This round is complete.</h2><p>Your recall ratings have been queued for account saving. You can return to cards marked for another look.</p>'}</section><div class="notice">This compares your recall with your own notes. It does not verify the answer, establish competence or log CPD time.</div>`;
+  main.innerHTML = `${intro('TRY BEFORE YOU REVEAL', 'Recall in your own words.', 'Think of your answer first, then reveal your saved notes and rate your recall.')}<button class="text-button" id="end-study-practice">Back to study set</button><section class="card recall-card" style="margin-top:20px">${card ? `${card.source.retracted ? '<div class="notice error">Source marked as retracted. Check the original record before studying these notes.</div>' : ''}<span class="eyebrow">CARD ${session.at+1} OF ${session.ids.length}</span><h2 id="recall-question" tabindex="-1">${esc(card.question)}</h2>${session.revealed ? `<h3 id="recall-answer" tabindex="-1">Your saved answer</h3><p class="reflection-content">${esc(card.answer)}</p><p class="subtle">${esc(card.source.title)} · ${esc(readingLabels[card.source.readingBasis])}</p><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(card.source.pmid)}/" target="_blank" rel="noopener noreferrer">Check original source</a>${card.source.retracted ? '<div class="notice error">Source marked as retracted. Investigate the retraction notice.</div>' : ''}<div class="button-row" style="margin-top:20px"><button class="button secondary" id="rate-again">Needs another look</button><button class="button" id="rate-recalled">I recalled it</button></div>` : '<button class="button" id="reveal-study-answer">Reveal my answer</button>'}` : '<h2 id="recall-question" tabindex="-1">This round is complete.</h2><p>Your recall ratings have been queued for account saving. You can return to cards marked for another look.</p>'}</section><div class="notice">This compares your recall with your own notes. It does not verify the answer, establish competence or log CPD time.</div>`;
   document.querySelector('#end-study-practice').onclick = () => { studyPractice = null; studyEditor(); };
-  document.querySelector('#reveal-study-answer')?.addEventListener('click', () => { session.revealed = true; renderStudyPractice(set); });
+  document.querySelector('#reveal-study-answer')?.addEventListener('click', () => { session.revealed = true; renderStudyPractice(set); document.querySelector('#recall-answer')?.focus(); });
   const rate = rating => {
     if (!session.revealed || !card || !sync?.account || sync.combining || sync.status === 'loading') return;
     const next={...set,cards:set.cards.map(c=>c.id===card.id?rateStudyCard(c,rating):c),updatedAt:new Date().toISOString()};
     if(!queueRecordChanges({studySets:workspace.studySets.map(s=>s.id===set.id?next:s)}))return;
-    session.at++; session.revealed = false; renderStudyPractice(next);
+    session.at++; session.revealed = false; renderStudyPractice(next); document.querySelector('#recall-question')?.focus();
   };
   document.querySelector('#rate-again')?.addEventListener('click', () => rate('again'));
   document.querySelector('#rate-recalled')?.addEventListener('click', () => rate('recalled'));
@@ -1273,8 +1326,8 @@ function renderStudyPractice(set) {
 
 function renderQuiz() {
   quizAnswered = false; const q = questions[quizIndex];
-  document.querySelector('#quiz-area').innerHTML = `<span class="eyebrow">A MOMENT TO THINK · ${quizIndex + 1} OF ${questions.length}</span><h2 style="margin:18px 0;font-size:1.2rem;line-height:1.5">${q.question}</h2><div>${q.options.map((o, i) => `<button class="quiz-option" data-answer="${i}">${o}</button>`).join('')}</div><div id="quiz-feedback" aria-live="polite"></div><button class="text-button" id="next-question" hidden>Next learning check</button>`;
-  document.querySelector('#next-question').onclick = () => { quizIndex = (quizIndex + 1) % questions.length; renderQuiz(); };
+  document.querySelector('#quiz-area').innerHTML = `<span class="eyebrow">A MOMENT TO THINK · ${quizIndex + 1} OF ${questions.length}</span><h2 id="quiz-question" tabindex="-1" style="margin:18px 0;font-size:1.2rem;line-height:1.5">${q.question}</h2><div>${q.options.map((o, i) => `<button class="quiz-option" data-answer="${i}">${o}</button>`).join('')}</div><div id="quiz-feedback" tabindex="-1"></div><button class="text-button" id="next-question" hidden>Next learning check</button>`;
+  document.querySelector('#next-question').onclick = () => { quizIndex = (quizIndex + 1) % questions.length; renderQuiz(); document.querySelector('#quiz-question').focus(); };
 }
 function practice() {
   main.innerHTML = `${intro('PRACTICE RESOURCES', 'Go straight to the source.', 'A starting shelf of original professional resources. Always check scope, currency and local pathways.')}<h2 class="visually-hidden">Professional resource shelf</h2><div class="resource-grid">${resources.filter(r => r.area === 'practice').map(resourceCard).join('')}<article class="card resource-card"><span class="badge">Research in context</span><h3>Find the evidence behind a question</h3><p>Look up original publications, examine their limitations and save the ones relevant to your learning.</p><a class="text-button" href="#research">Search research</a></article></div><div class="notice">Validated outcome measures and assessment resources will be added after their exact versions, scoring methods and permissions are verified. No generic assessment scores are used here.</div>`;
@@ -1592,7 +1645,8 @@ function renderReflectionForm(focusOutcome=false) {
   focusReflectionInput(focusOutcome);
 }
 function fcp() {
-  main.innerHTML = `${intro('FIRST CONTACT PRACTICE', 'Teach with a purpose.', 'A dedicated space for FCP learning, reflection and team teaching.')}<section class="fcp-banner"><span class="eyebrow">SPECIALIST AREA · PROTOTYPE PREVIEW</span><h2 style="margin-top:12px">Your next teaching session starts here.</h2><p>Build a discussion plan, add a verified source and make the learning practical. Explore the current draft learning packs and build your own sessions. Expanded learning features are part of PhysioSidekick+.</p></section><section class="card" style="margin-bottom:20px"><span class="eyebrow">V1-F · SUPPLIED LEARNING CONTENT</span><h2>FCP learning packs</h2><p>${learningPackCounts().drafts} source-linked drafts prepared toward the six-pack V1 content floor. ${learningPackCounts().reviewed} packs have a recorded completed review. Review status is shown on each pack.</p>${learningPacks.map(pack=>`<article class="teaching-summary"><h3>${esc(pack.title)}</h3><p>${esc(pack.summary)}</p><p class="subtle">${esc(pack.status)} · Version ${pack.version} · ${pack.minutes} planned minutes</p><button class="button secondary" data-open-pack="${pack.id}" aria-label="Open learning pack: ${esc(pack.title)}">${pack.id===learningPacks[0].id||isPlus()?'Open learning pack':'Unlock with +'}</button></article>`).join('')}</section><section class="card" style="margin-bottom:20px"><div class="split-heading"><h2>Your teaching sessions</h2><button class="button" data-new-teaching>New session</button></div><p>Plans and paper references save to your current workspace. Return here to continue or adapt a session.</p>${workspace.teachingPlans.length ? workspace.teachingPlans.map(t => `<article class="teaching-summary"><h3>${esc(t.title || 'Untitled teaching session')}</h3><p class="subtle">${esc(t.audience || 'Audience not recorded')} · ${t.minutes} minutes · ${t.sources.length} attached papers · Draft</p><div class="button-row"><button class="text-button" data-open-teaching="${esc(t.id)}">Open session</button><button class="text-button" data-copy-teaching="${esc(t.id)}">Duplicate session</button></div></article>`).join('') : '<p class="subtle">Start a blank session or use one of the frameworks below.</p>'}</section><div class="resource-grid">${teachingTopics.map((t, i) => `<article class="card resource-card"><span class="badge">Teaching framework · 15 minutes</span><h3>${t.title}</h3><p>${t.summary}</p><button class="text-button" data-teaching="${i}">Create teaching outline</button></article>`).join('')}<article class="card resource-card"><span class="badge">Source shelf</span><h3>Start from the current guidance</h3><p>Use the original recommendation, check its scope and add your local pathway before delivering a session.</p><a class="text-button" href="#practice">Open practice resources</a></article></div><div class="notice">These are editable planning frameworks, not reviewed clinical teaching packs, prescribing advice, accredited training or competency sign-off. Clinical teaching content needs professional review before use.</div>`;
+  main.innerHTML = `${intro('FIRST CONTACT PRACTICE', 'Teach with a purpose.', 'A dedicated space for FCP learning, reflection and team teaching.')}<section class="fcp-banner"><span class="eyebrow">SPECIALIST AREA · PROTOTYPE PREVIEW</span><h2 style="margin-top:12px">Your next teaching session starts here.</h2><p>Build a discussion plan, add a verified source and make the learning practical. Explore the current draft learning packs and build your own sessions. Expanded learning features are part of PhysioSidekick+.</p></section><section class="card" style="margin-bottom:20px"><span class="eyebrow">V1-F · SUPPLIED LEARNING CONTENT</span><h2>FCP learning packs</h2><p>${learningPackCounts().drafts} source-linked drafts prepared toward the six-pack V1 content floor. ${learningPackCounts().reviewed} packs have a recorded completed review. Review status is shown on each pack.</p> ${bookmarkShelf()}${learningPacks.map(pack=>`<article class="teaching-summary"><h3>${esc(pack.title)}</h3><p>${esc(pack.summary)}</p><p class="subtle">${esc(pack.status)} · Version ${pack.version} · ${pack.minutes} planned minutes</p><button class="button secondary" data-open-pack="${pack.id}" aria-label="Open learning pack: ${esc(pack.title)}">${pack.id===learningPacks[0].id||isPlus()?'Open learning pack':'Unlock with +'}</button>${bookmarkButton(pack)}</article>`).join('')}</section><section class="card" style="margin-bottom:20px"><div class="split-heading"><h2>Your teaching sessions</h2><button class="button" data-new-teaching>New session</button></div><p>Plans and paper references save to your current workspace. Return here to continue or adapt a session.</p>${workspace.teachingPlans.length ? workspace.teachingPlans.map(t => `<article class="teaching-summary"><h3>${esc(t.title || 'Untitled teaching session')}</h3><p class="subtle">${esc(t.audience || 'Audience not recorded')} · ${t.minutes} minutes · ${t.sources.length} attached papers · Draft</p><div class="button-row"><button class="text-button" data-open-teaching="${esc(t.id)}">Open session</button><button class="text-button" data-copy-teaching="${esc(t.id)}">Duplicate session</button></div></article>`).join('') : '<p class="subtle">Start a blank session or use one of the frameworks below.</p>'}</section><div class="resource-grid">${teachingTopics.map((t, i) => `<article class="card resource-card"><span class="badge">Teaching framework · 15 minutes</span><h3>${t.title}</h3><p>${t.summary}</p><button class="text-button" data-teaching="${i}">Create teaching outline</button></article>`).join('')}<article class="card resource-card"><span class="badge">Source shelf</span><h3>Start from the current guidance</h3><p>Use the original recommendation, check its scope and add your local pathway before delivering a session.</p><a class="text-button" href="#practice">Open practice resources</a></article></div><div class="notice">These are editable planning frameworks, not reviewed clinical teaching packs, prescribing advice, accredited training or competency sign-off. Clinical teaching content needs professional review before use.</div>`;
+  bookmarkButtons(main,'pack',learningPacks,openLearningPack);
 }
 async function openLearningPack(id) {
   if(id!==learningPacks[0].id&&!isPlus()){showUpgrade('The first learning pack is a free sample. The remaining current draft packs are included with PhysioSidekick+.');return;}
@@ -2210,6 +2264,7 @@ document.addEventListener('click', e => {
     document.querySelectorAll('[data-answer]').forEach((b, i) => { b.disabled = true; if (i === q.correct) b.classList.add('correct'); else if (i === answer) b.classList.add('incorrect'); });
     document.querySelector('#quiz-feedback').innerHTML = `<div class="notice">${answer === q.correct ? 'That’s right. ' : 'A useful distinction: '}${q.explanation}</div>`;
     document.querySelector('#next-question').hidden = false;
+    document.querySelector('#quiz-feedback').focus();
   }
   if ('teaching' in target.dataset) teaching(Number(target.dataset.teaching));
   if (target.dataset.editReflection && cpdFormOpen) { toast('Save or cancel the current reflection first.'); return; }

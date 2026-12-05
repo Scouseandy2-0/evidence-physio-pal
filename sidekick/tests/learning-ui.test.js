@@ -15,8 +15,9 @@ test('learning screens expose real PDF/Word actions, card filters/practice work,
  const day=new Date(),today=`${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}`;
  const base={date:today,minutes:15,kind:'Teaching',learning:'Fixture',action:'Review',source:''};
  const workspace={...emptyWorkspace(),saved:[paper],appraisals:[newAppraisal(paper,'a')],teachingPlans:[teaching],studySets:[set],reflections:[{...base,id:'due',title:'DUE QA record',followUpDate:today},{...base,id:'undated',title:'UNDATED QA record'}]};
+ const local=new Map();
  let currentHash='#home';const pageLocation={get hash(){return currentHash;},set hash(value){currentHash=value.startsWith('#')?value:'#'+value;}};
- Object.assign(globalThis,{window,document,location:pageLocation,localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
+ Object.assign(globalThis,{window,document,location:pageLocation,localStorage:{getItem(k){return local.get(k)??null},setItem(k,v){local.set(k,v)},removeItem(k){local.delete(k)}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  const selects=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selects.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(value){selects.set(this,String(value));}});
  let focusedId=null;window.HTMLElement.prototype.focus=function(){focusedId=this.id;};window.scrollTo=()=>{};window.matchMedia=()=>({matches:false});const dialog=document.querySelector('dialog');dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
  globalThis.fetch=async()=>Response.json({account:{id:'qa'},revision:0,workspace});
@@ -24,6 +25,20 @@ test('learning screens expose real PDF/Word actions, card filters/practice work,
  try{
   await import('../web/app.js?learning-five-ui');await new Promise(r=>setImmediate(r));
   document.querySelector('#home-due-followups').click();window.dispatchEvent(new window.Event('hashchange'));assert.ok(document.querySelector('.paper-list'),document.querySelector('main').textContent);assert.match(document.querySelector('.paper-list').textContent,/DUE QA/);assert.doesNotMatch(document.querySelector('.paper-list').textContent,/UNDATED QA/);
+  route('#learn');document.querySelector('[data-learn-tab="units"]').click();
+  const bookmark=document.querySelector('[data-bookmark]:not([disabled])');
+  assert.equal(bookmark.getAttribute('aria-pressed'),'false');bookmark.click();assert.equal(bookmark.getAttribute('aria-pressed'),'true');assert.equal(document.querySelector('[data-bookmark-shelf] button').textContent,document.querySelector('.student-units article h2').textContent);
+  document.querySelector('[data-learn-tab="appraisal"]').click();
+  document.querySelector('#quiz-area [data-answer]').dispatchEvent(new window.Event('click',{bubbles:true}));assert.equal(focusedId,'quiz-feedback');
+  document.querySelector('#next-question').click();assert.equal(focusedId,'quiz-question');
+  document.querySelector('[data-learn-tab="units"]').click();
+  assert.equal(document.querySelector('[data-bookmark]:not([disabled])').getAttribute('aria-pressed'),'true');
+  document.querySelector('[data-bookmark]:not([disabled])').click();assert.match(document.querySelector('[data-bookmark-shelf]').textContent,/No bookmarks/);
+  document.querySelector('[data-learn-tab="revision"]').click();
+  document.querySelector('[data-review-study="s"]').click();window.dispatchEvent(new window.Event('hashchange'));
+  assert.match(document.querySelector('.recall-card').textContent,/Second question/);assert.match(document.querySelector('.recall-card').textContent,/CARD 1 OF 1/);
+  document.querySelector('#reveal-study-answer').click();assert.equal(focusedId,'recall-answer');
+  document.querySelector('#end-study-practice').click();
   route('#learn');document.querySelector('[data-learn-tab="revision"]').click();document.querySelector('[data-open-study="s"]').click();window.dispatchEvent(new window.Event('hashchange'));
   assert.equal(document.querySelectorAll('.learning-exports [data-document-format]').length,2);
   document.querySelector('#study-filter-term').value='second';document.querySelector('#study-filter-rating').value='again';document.querySelector('#study-filters').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));assert.equal(document.querySelectorAll('[data-study-card]').length,1);assert.ok(document.querySelector('[data-study-card="c2"]'));

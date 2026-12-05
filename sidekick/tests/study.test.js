@@ -35,3 +35,28 @@ test('old workspaces load and invalid, oversized or source-less cards are reject
  assert.throws(()=>saveStudyCard({question:'Q',answer:'A'}),/source/);
  for(const bad of [{answer:''},{question:'x'.repeat(1001)},{rating:'clinically verified'},{reviews:-1},{reviewedAt:'bad',rating:'recalled'},{source:{...card().source,pmid:'https://bad.example'}}]) assert.throws(()=>validateWorkspace({...emptyWorkspace(),studySets:[{...set(),cards:[{...card(),...bad}]}]}));
 });
+
+test('revision queue reflects saved cards, sorts without mutation and counts only current ratings and attempts',async()=>{
+ const {revisionReturn}=await import('../web/study.js');
+ const sets=[
+  {id:'new',updatedAt:'2026-12-03',cards:[{rating:'unrated',reviews:0,reviewedAt:''}]},
+  {id:'reviewed',updatedAt:'2026-12-01',cards:[{rating:'recalled',reviews:2,reviewedAt:'2026-12-02'}]},
+  {id:'again',updatedAt:'2026-11-01',cards:[{rating:'again',reviews:1,reviewedAt:'2026-11-01'},{rating:'unrated',reviews:2,reviewedAt:''}]}
+ ];
+ assert.deepEqual(revisionReturn(sets).map(({set,again,unrated,last,attempts})=>[set.id,again,unrated,last,attempts]),[
+  ['again',1,1,'2026-11-01',3],['reviewed',0,0,'2026-12-02',2],['new',0,1,'',0]
+ ]);
+ assert.equal(sets[0].id,'new');
+});
+
+test('learning bookmarks isolate browser accounts and resource types and strip unknown IDs',async()=>{
+ const {learningBookmarks,toggleLearningBookmark}=await import('../web/study.js');
+ const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+ assert.deepEqual(toggleLearningBookmark(storage,'a','unit','sample',['sample']),['sample']);
+ assert.deepEqual(learningBookmarks(storage,'b','unit',['sample']),[]);
+ assert.deepEqual(learningBookmarks(storage,'a','pack',['sample']),[]);
+ assert.deepEqual(learningBookmarks(storage,'a','unit',['different']),[]);
+ assert.equal(toggleLearningBookmark(storage,'a','unit','unexpected',['sample']),null);
+ assert.equal(toggleLearningBookmark({setItem(){throw Error()}},'a','unit','sample',['sample']),null);
+ assert.deepEqual(toggleLearningBookmark(storage,'a','unit','sample',['sample']),[]);
+});

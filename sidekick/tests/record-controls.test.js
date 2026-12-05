@@ -13,6 +13,8 @@ async function application(cached,run){
  let workspace={...emptyWorkspace(),reflections:[record]},revision=1,writes=0;
  const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
  Object.assign(globalThis,{window,document,location:{hash:'#home'},localStorage:storage,requestAnimationFrame:fn=>setTimeout(fn,0)});
+ // Linkedom does not implement assigning select.value as native browsers do.
+ const selects=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{configurable:true,get(){return selects.get(this)??this.querySelector('option')?.getAttribute('value')??'';},set(value){selects.set(this,String(value));}});
  window.HTMLElement.prototype.focus=function(){};window.scrollTo=()=>{};window.matchMedia=()=>({matches:false});
  const modal=document.querySelector('dialog');modal.showModal=()=>{modal.open=true;};modal.close=()=>{modal.open=false;};
  globalThis.fetch=async(u,options={})=>{

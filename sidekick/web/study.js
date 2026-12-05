@@ -61,3 +61,35 @@ export function filterStudyCards(cards,{term='',rating='all'}={}){
   return words.every(word=>value.includes(word));
  });
 }
+
+// Derived solely from saved, self-rated cards. No automatic scheduling,
+// proficiency judgement, or additional account writes.
+export function revisionReturn(sets) {
+ return sets.map(set=>{
+  const again=set.cards.filter(card=>card.rating==='again').length;
+  const unrated=set.cards.filter(card=>card.rating==='unrated').length;
+  const last=set.cards.reduce((latest,card)=>card.reviewedAt>latest?card.reviewedAt:latest,'');
+  const attempts=set.cards.reduce((n,card)=>n+card.reviews,0);
+  return {set,again,unrated,last,attempts};
+ }).sort((a,b)=>Number(b.again>0)-Number(a.again>0)||b.last.localeCompare(a.last)||b.set.updatedAt.localeCompare(a.set.updatedAt));
+}
+
+// Only existing catalogue IDs are stored. The bookmark is not an entitlement.
+const bookmarkKey=(account,kind)=>typeof account==='string'&&account&&['unit','pack'].includes(kind)
+ ? 'physiosidekick.learning-bookmarks.v1:'+kind+':'+encodeURIComponent(account):null;
+export function learningBookmarks(storage,account,kind,allowed) {
+ const key=bookmarkKey(account,kind);
+ if(!key)return [];
+ try {
+  const raw=storage?.getItem(key);
+  const ids=raw&&raw.length<=4096?JSON.parse(raw):[];
+  return Array.isArray(ids)?[...new Set(ids.filter(id=>allowed.includes(id)))]:[];
+ }catch{return [];}
+}
+export function toggleLearningBookmark(storage,account,kind,id,allowed) {
+ const key=bookmarkKey(account,kind);
+ if(!key||!allowed.includes(id)||!storage)return null;
+ const ids=learningBookmarks(storage,account,kind,allowed);
+ const next=ids.includes(id)?ids.filter(value=>value!==id):[id,...ids];
+ try{storage.setItem(key,JSON.stringify(next));return next;}catch{return null;}
+}
