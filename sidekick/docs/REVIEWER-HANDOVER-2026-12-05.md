@@ -4,7 +4,18 @@ Scope: non-anatomy protected educational preview; no actual patient data,
 public access, sales, external contact or provision of credentials. The
 clinical/source and security gates need their own evidence and decisions.
 
-## First-time pilot with a clinician
+## Completed first-use pilot
+
+On 5 December 2026 the owner reported that a separate tester used an invite
+on the isolated test copy, created their own login, saved a fictional CPD
+reflection, then signed out and back in. The reflection was still present.
+Initial confusion between the invite code and password was resolved by using
+the account creation form. This is owner-reported device/workflow acceptance,
+not an independent access-control review. No repeat of this walkthrough is
+needed. No credentials, tester details or test-copy access information are
+recorded here.
+
+## First-time pilot checklist (reference)
 
 One short session on a verified, isolated copy containing only fictional
 sample records. Before arranging access, confirm the exact URL, that no real
