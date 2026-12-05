@@ -5,12 +5,14 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const dir='release/';
 const file=(path)=>readFileSync(dir+path);
 const info=(path)=>JSON.parse(file(path+'/manifest.json'));
 const digest=(b)=>createHash('sha256').update(b).digest('hex');
 const verify=(bytes,expected,label)=>{assert.equal(digest(bytes),expected,label);return bytes;};
+export function reconstructProtectedHistory(){
 const temp=mkdtempSync(join(tmpdir(),'sidekick-history-'));
 let source;
 try {
@@ -24,4 +26,6 @@ source=verify(Buffer.concat([source,verify(Buffer.from(file('ui-batch-2026-12-05
 const cpd=info('cpd-pair-2026-12-05');
 source=verify(Buffer.concat([source,file('knee-copy-2026-12-05/appendix.txt')]),cpd.incumbentSha256,'knee-only overlay');
 source=verify(Buffer.concat([source,verify(file('cpd-pair-2026-12-05/appendix.txt'),cpd.appendixSha256,'CPD append')]),cpd.candidateSha256,'CPD pair');
-console.log(JSON.stringify({scope:'local reconstruction; not Cloudflare observation',lastVerifiedVersion:'c70efc94',codeRollback:cpd.incumbentVersion,workerSha256:digest(source),workerBytes:source.length,appJS:ui.assets['/app.js'].after,researchJS:ui.assets['/research.js'].after}));
+return {source,receipt:{scope:'local reconstruction; not Cloudflare observation',lastVerifiedVersion:'c70efc94',codeRollback:cpd.incumbentVersion,workerSha256:digest(source),workerBytes:source.length,appJS:ui.assets['/app.js'].after,researchJS:ui.assets['/research.js'].after}};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(JSON.stringify(reconstructProtectedHistory().receipt));

@@ -1,3 +1,5 @@
+> **Latest release verification:** [Approved-login-preserving research backend and preview acceptance plan](PROTECTED-RESEARCH-RELEASE-AND-ACCEPTANCE-2026-12-05.md). Local Workerd passes; browser package and protected promotion still on hold.
+
 ## Current hosted OpenAlex acceptance — 5 December 2026
 
 - Hosted provider-only QA passed on source `aaf89c975ed9f9f0767b923f0236e8659704fdac`, using the existing free app key stored only as a disposable Worker secret. It returned the expected exact PMID, with anonymous requests blocked, fictional account login confirmed, billing disabled and DOI writes off. No workspace records were written and the earlier successful hosted DOI rollback was not repeated.
