@@ -26,3 +26,9 @@ This is hosted package verification on a disposable Worker, not physical-device 
 ## Mac compression preflight correction
 
 The first Mac run stopped locally before provisioning: the exact Worker SHA-256 and length matched, but gzip measured 531,942 bytes on that Mac versus 531,069 in the pinned Linux receipt. Only this platform-dependent size estimate is excluded from exact identity comparison. The pinned manifest hash, uncompressed Worker hash and length, app asset hash and flags remain exact, and the locally compressed build must still be below 3 MiB. A local simulated 873-byte gzip variance passed with unchanged Worker hash; an over-limit measurement was rejected. This is a packaging fix, not a new candidate or hosted pass.
+
+## Hosted route readiness follow-up
+
+The next hosted attempt matched the exact module and compatibility runtime, then stopped at an anonymous `research.js` 404 (expected 401). QA shut down and the temporary database was removed; main traffic stayed `49165ebf` at 100%. A 404 is not a passing protection check. [Cloudflare documents rollout propagation](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/), but the single observed response does not establish that propagation caused this result.
+
+The revised disposable verifier permits one bounded wait window (five delays, total 22.5 seconds, per anonymous allowlisted asset) only for unmarked 404 responses. The disposable wrapper labels its own allowlist rejects and candidate-originated 404s, which stop immediately. A 401 is still mandatory; a 200 or other wrong status stops without retry, and login attempts and signed-in checks are unchanged. If a 404 persists after the next run, stop and use its diagnostic instead of repeating deployments. The candidate hash, main version guard, temporary D1 and cleanup policy are unchanged.

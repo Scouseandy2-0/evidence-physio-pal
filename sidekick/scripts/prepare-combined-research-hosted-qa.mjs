@@ -73,7 +73,7 @@ const rules={
  '/api/workspace':['GET','PUT'], '/api/research':['POST'], '/api/billing/checkout':['POST'],
  '/__preview/login':['GET','POST'], '/__preview/account/login':['GET','POST'], '/':['GET']
 };
-function denied(){return new Response(null,{status:404,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow'}});}
+function denied(){return new Response(null,{status:404,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow','x-psk-qa-404':'adapter'}});}
 export default {async fetch(request,env,ctx){
  const pathname=new URL(request.url);
  if(pathname.origin!==fixture || pathname.search || !((assets.has(pathname.pathname)&&request.method==='GET')||
@@ -84,6 +84,7 @@ export default {async fetch(request,env,ctx){
    body:request.body,redirect:'manual'});
  const response=await candidate.fetch(mapped,env,ctx);
  const out=new Headers(response.headers);
+ if(response.status===404)out.set('x-psk-qa-404','candidate');
  const loc=out.get('location');
  if(loc&&loc.startsWith(canonical+'/'))out.set('location',fixture+loc.slice(canonical.length));
  return new Response(response.body,{status:response.status,statusText:response.statusText,headers:out});

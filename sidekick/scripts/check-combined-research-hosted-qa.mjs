@@ -6,6 +6,8 @@ import {pathToFileURL} from 'node:url';
 import {unzipSync,strFromU8} from 'fflate';
 import {sha256} from './protected-preview-release.mjs';
 import {emptyWorkspace} from '../web/workspace-data.js';
+import {expectAnonymousGate} from './hosted-qa-readiness.mjs';
+import {setTimeout as wait} from 'node:timers/promises';
 
 const [work,mode]=process.argv.slice(2);
 assert.ok(mode===undefined||mode==='--local-rehearsal');
@@ -27,7 +29,7 @@ async function rq(path,{method='GET',body,form=false,cookie=true,headers={}}={})
    ...(body?{body:form?new URLSearchParams(body):JSON.stringify(body)}:{})});
  for(const raw of res.headers.getSetCookie()){
   const item=raw.split(';',1)[0],at=item.indexOf('=');
-  if(at>0)cookies.set(item.slice(0,at),item.slice(at+1));
+  if(cookie&&at>0)cookies.set(item.slice(0,at),item.slice(at+1));
  }
  return res;
 }
@@ -46,7 +48,9 @@ try{
  for(const name of assetNames){
   assert.match(name,/^[a-z-]+\.js$/);
   step='signed-out asset '+name;
-  await expect('/'+name,{cookie:false},401);counters.negativeAssets++;
+  const {retries}=await expectAnonymousGate(()=>rq('/'+name,{cookie:false,headers:{'cache-control':'no-cache'}}),{wait});
+  if(retries)console.log('QA anonymous gate ready after '+retries+' wait(s): '+name+'.');
+  counters.negativeAssets++;
  }
  step='signed-out workspace and preview gate';
  await expect('/api/workspace',{cookie:false},401);
