@@ -24,13 +24,13 @@ const assetURL=(name,from='/')=>{
  return u.pathname;
 };
 const readWeb=name=>readFile(new URL('web/'+name,root));
-async function assetSet(){
+export async function assetSet(readAsset=readWeb,pins=pinned){
  const assets=new Map();
  const include=async path=>{
   const name=path.slice(1);
   assert.match(name,fileName);
   if(!assets.has(name)){
-   const b=await readWeb(name);
+   const b=await readAsset(name);
    assert.ok(b.length>0&&b.length<=3*1024*1024,'Unexpected asset length.');
    assets.set(name,b);
   }
@@ -56,7 +56,7 @@ async function assetSet(){
    'icon.svg','icon-180.png','icon-192.png','icon-512.png','export-third-party.txt'])await include('/'+name);
  for(const name of requiredAssets){
   const asset=assets.get(name);
-  assert.ok(asset&&hash(asset)===pinned.files['web/'+name]?.sha256,'Separate candidate asset did not match its pin.');
+  assert.ok(asset&&hash(asset)===pins.files['web/'+name]?.sha256,'Separate candidate asset did not match its pin.');
  }
  return assets;
 }

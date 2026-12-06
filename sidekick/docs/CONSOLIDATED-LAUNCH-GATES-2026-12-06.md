@@ -2,7 +2,20 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: independent release preparation complete
+## Current checkpoint: private Cloudflare session prepared
+
+The [single MacBook session](MAC-PROTECTED-QA-SESSION-2026-12-06.md)
+now includes an exact-candidate adapter, a separate expiring operator
+guard, fictional D1 seed, automated smoke and data checks, compatible
+rollback assets from `bb06f49`, and guarded cleanup. Both packages
+passed a local rehearsal and Wrangler dry run. The Worker bytes are
+unchanged. Hosted identities, bindings, versions and end-to-end
+behaviour are **not yet verified**; the script checks them in the
+authorised session before it proceeds. The approved main preview is
+never a write target. Stripe is excluded pending verification of the
+dedicated sandbox signed test handler. £0 extra spend.
+
+## Earlier checkpoint: independent release preparation complete
 
 Starting source `5552615bd2e11dfd4a83d6ac178d1b4d2c16f8de`. The
 existing candidate's application bytes, auth, schema and billing flags
@@ -290,7 +303,7 @@ rollback version cannot read the active workspace schema, stop instead.
 
 ### Current consolidated owner action checklist
 
-1. **Next: one controlled Mac hosting session, when ready.** Once the protected fixture configuration and compatible rollback version are approved, use the [Mac runbook](MAC-PRIVATE-BETA-EXECUTION-2026-12-06.md) for isolated exact-candidate QA and teardown. If the signed test-only Stripe handler and named sandbox are also ready, batch the separate renewal/failure checks in the same session. No credentials in chat, no promotion and no live billing.
+1. **Next: one controlled Mac hosting session, when ready.** Approve the exact temporary scope once, then use the [MacBook session](MAC-PROTECTED-QA-SESSION-2026-12-06.md) for isolated exact-candidate QA, compatible rollback and teardown. Stripe is excluded pending its separate handler approval. No credentials in chat, no promotion and no live billing.
 2. **Before inviting the private cohort:** review protected QA evidence and operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Physical Mac/iPhone walkthrough stays deferred until requested.
 3. **Before presenting the learning packs as reviewed or opening public/paid access:** obtain independent educational and security review within exact scope, approve retention/erasure and support operations, settle permissions for any suppliers used, resolve commercial/IP and insolvency clearance, and validate willingness to pay and repeat use. Live billing and public launch require explicit approval.
 

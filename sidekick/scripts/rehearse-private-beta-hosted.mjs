@@ -1,0 +1,35 @@
+// Local-only: two generated wrapper versions, one fictional SQLite fixture and no network.
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {verify} from './check-private-beta-hosted.mjs';
+const dir=await mkdtemp(join(tmpdir(),'sidekick-hosted-rehearsal-')), pkg=join(dir,'pkg');
+const db=new DatabaseSync(':memory:');
+const network=globalThis.fetch;
+globalThis.fetch=()=>{throw Error('No network in rehearsal');};
+try{
+ execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,'physiosidekick-research-qa-00aabbccdd112233','11111111-1111-1111-8111-111111111111'],{stdio:'pipe'});
+ db.exec(await readFile(join(pkg,'seed.sql'),'utf8'));
+ const secrets=JSON.parse(await readFile(join(pkg,'secrets.json'),'utf8'));
+ for(const variant of ['candidate','rollback']){
+  const module=await import(pathToFileURL(join(pkg,variant,'worker.mjs')));
+  const env={...secrets,PREVIEW_LOGIN_LIMITER:{limit:async()=>({success:true})},
+   ASSETS:{fetch:async req=>{
+    const n=new URL(req.url).pathname.slice(1)||'index.html';
+    return new Response(await readFile(join(pkg,variant,'assets',n)),{headers:{'content-type':n.endsWith('.js')?'application/javascript':'text/plain'}});
+   }},
+   DB:{prepare(sql){return{bind(...args){return{
+    first:async()=>db.prepare(sql).get(...args)??null,
+    all:async()=>({results:db.prepare(sql).all(...args)}),
+    run:async()=>({meta:{changes:db.prepare(sql).run(...args).changes}})
+   };}};}}};
+  assert.equal((await module.default.fetch(new Request('https://physiosidekick-preview.theconfidentphysio.workers.dev/app.js',
+   {headers:{'x-sidekick-qa':secrets.QA_RUN_TOKEN}}),env,{})).status,404);
+  console.log(await verify(pkg,variant,req=>module.default.fetch(req,env,{})));
+ }
+ console.log('LOCAL REHEARSAL ONLY: no Cloudflare or Stripe operation.');
+}finally{globalThis.fetch=network;db.close();await rm(dir,{recursive:true,force:true});}
