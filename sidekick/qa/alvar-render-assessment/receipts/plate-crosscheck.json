@@ -1,0 +1,10 @@
+{
+  "posteriorAreaAtHalfAlpha": [
+    19325,
+    19200
+  ],
+  "intersection": 19200,
+  "union": 19325,
+  "intersectionOverUnion": 0.9935316946959897,
+  "note": "Cross-engine rasterization comparison; exact source positions and render index hashes match."
+}

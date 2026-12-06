@@ -1,0 +1,31 @@
+{
+  "version": "4.3.2",
+  "engine": "Cycles CPU",
+  "samples": 64,
+  "denoised": false,
+  "view": "AgX",
+  "cameraMatrix": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0.9982048454657787,
+    0.059892290727946725,
+    0,
+    0,
+    0.059892290727946725,
+    -0.9982048454657788,
+    0,
+    -25.0697660446167,
+    15.938230324146627,
+    -283.97047997112867,
+    1
+  ],
+  "orthographicWidth": 233.63983154296875,
+  "vertices": 57036,
+  "triangles": 114248,
+  "positionsSha256": "38703036f8bc7296bef1bbe6bcde1a982252194bfa87484b569427ddf2f31f32",
+  "indicesSha256": "da0278651866636ba5dece547f123034a3c61f5c8ce4193ae187d500c33f777b",
+  "limits": "Offline comparison; materials, lighting, tone mapping, smooth normal implementation and rasterization may differ between engines."
+}
