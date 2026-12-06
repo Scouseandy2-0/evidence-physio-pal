@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
 import {randomBytes,randomUUID,pbkdf2Sync} from 'node:crypto';
 import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {setTimeout as delay} from 'node:timers/promises';
 import {tmpdir} from 'node:os';
 import {join,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -31,11 +32,23 @@ const spec=launch?{
   expected:'9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7'
 };
 const {expected}=spec;
+const verifyJourney=launch && process.env.SIDEKICK_RESEARCH_JOURNEY==='1';
+const paper={id:'999999987',source:'MED',title:'Fictional research journey fixture',pubYear:'2026',
+ isOpenAccess:'Y',inPMC:'Y',pmcid:'PMC9999999',
+ abstractText:'Fictional abstract for software QA only.',
+ pubTypeList:{pubType:['Journal Article']}};
+let providerCalls=0;
 const email='learning-browser-fixture@example.invalid';
 const gate='fictional-gate-'+randomBytes(12).toString('hex'),password='fictional-owner-'+randomBytes(10).toString('hex');
 const live=[], errors=[];
 let mf,browser,bridge;
 const checks=[];
+// Use the actual browser cookie jar for authenticated checks, including
+// loopback Secure-cookie handling. Playwright's standalone client may differ.
+const readBrowser=async(page,path)=>page.evaluate(async url=>{
+ const r=await fetch(url,{cache:'no-store'});
+ return {status:r.status,body:await r.text()};
+},path);
 const pass=(test)=>{checks.push(test);console.log('PASS: '+test);};
 try{
  const manifest=JSON.parse(execFileSync(process.execPath,['scripts/'+spec.script,target,'--pinned'],{encoding:'utf8'}));
@@ -54,7 +67,19 @@ try{
      try{return new Response(assets[name]??await readFile('web/'+name),{headers:{'content-type':types[name.split('.').at(-1)],'cache-control':'no-store'}});}
      catch{return new Response('',{status:404});}
    }},
-   outboundService:req=>{live.push(new URL(req.url).origin);return new Response('',{status:503});},
+   outboundService:req=>{
+     const url=new URL(req.url);
+     if(verifyJourney && url.origin==='https://www.ebi.ac.uk'
+        && url.pathname==='/europepmc/webservices/rest/search'
+        && url.searchParams.get('query')?.includes(paper.id)){
+       assert.equal(req.headers.get('cookie'),null);
+       assert.equal(req.headers.get('authorization'),null);
+       providerCalls++;
+       return Response.json({hitCount:1,resultList:{result:[paper]}});
+     }
+     live.push(url.origin);
+     return new Response('',{status:503});
+   },
    bindings:{ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'preview-owner',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
      PREVIEW_SESSION_SECRET:randomBytes(32).toString('hex'),PREVIEW_PASSWORD:gate}};
  mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
@@ -97,7 +122,7 @@ try{
    reviewedAt:new Date(now-hours*3600000).toISOString(),reviews:1,source});
  const fixture=validateWorkspace({...emptyWorkspace(),studySets:[{id:'local-revision-set',title:'Fictional test set',
    updatedAt:stamp,cards:[recall('due-fixture','Fictional due prompt','again',26),recall('recent-fixture','Fictional recent prompt','recalled',2)]}],
-   reflections:[{id:'fixture-cpd',date,minutes:17,title:'Fictional baseline learning',kind:'Reading',learning:'Fictional note only',action:'A fictional follow-up'}]});
+   reflections:[{id:'fixture-cpd',date:'2025-01-01',minutes:17,title:'Fictional baseline learning',kind:'Reading',learning:'Fictional note only',action:'A fictional follow-up'}]});
  await db.prepare("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,recovery_code_hash,created_at,updated_at) VALUES('preview-owner',?,'Fictional', 'owner',?,?,100000,'unused-fictional-hash',?,?)")
    .bind(email,pbkdf2Sync(password,salt,100000,32,'sha256').toString('base64url'),salt.toString('base64url'),now,now).run();
  await db.prepare("INSERT INTO workspaces(owner_id,data,revision,updated_at) VALUES('preview-owner',?,1,?)").bind(JSON.stringify(fixture),stamp).run();
@@ -115,8 +140,8 @@ try{
  await page.locator('input[name=password]').fill(password);
  await page.locator('button[type=submit],input[type=submit]').first().click();
  await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
- const served=await context.request.get(origin+'/app.js');
- assert.equal(served.status(),200);assert.equal(sha256(await served.body()),manifest.asset.after);
+ const served=await readBrowser(page,'/app.js');
+ assert.equal(served.status,200);assert.equal(sha256(served.body),manifest.asset.after);
  pass('Both private sign-ins accepted; signed-out workspace denied; browser script matches exact pin.');
  if(launch){
   await page.goto(origin+'/#plans');
@@ -128,8 +153,8 @@ try{
   const research=JSON.parse(await readFile('release/research-combined-2026-12-05/manifest.json','utf8'));
   for(const [file,digest] of [['portfolio.js',dashboard.assets['portfolio.js'].after],
      ['portfolio-exports.js',research.assets['portfolio-exports.js'].after]]){
-   const r=await context.request.get(origin+'/'+file);
-   assert.equal(r.status(),200);assert.equal(sha256(await r.body()),digest);
+   const r=await readBrowser(page,'/'+file);
+   assert.equal(r.status,200);assert.equal(sha256(r.body),digest);
   }
   pass('Plans exclude the atlas, billing stays off, saved-record copy stays intact and both CPD assets match the scoped release lineage.');
  }
@@ -163,11 +188,72 @@ try{
  await page.getByRole('tab',{name:'My revision'}).click();
  await page.getByText('Nothing due now.',{exact:false}).waitFor();
  assert.equal(await due.count(),0);
- const persisted=(await (await context.request.get(origin+'/api/workspace')).json()).workspace;
+ const persisted=JSON.parse((await readBrowser(page,'/api/workspace')).body).workspace;
  assert.equal(persisted.studySets[0].cards[1].reviews,1);
  assert.deepEqual(persisted.reflections,fixture.reflections);
- assert.equal((await context.request.get(origin+'/api/learning-preferences')).status(),404);
+ assert.equal((await readBrowser(page,'/api/learning-preferences')).status,404);
  pass('Browser bookmark survives reload; due round shows only the eligible card, reveal moves focus, rating syncs, CPD untouched.');
+ if(verifyJourney){
+  const workspace=async()=>{
+    const r=await readBrowser(page,'/api/workspace');
+    assert.equal(r.status,200);
+    return JSON.parse(r.body).workspace;
+  };
+  const waitForSaved=async(predicate,label)=>{
+    for(let i=0;i<60;i++){
+      const w=await workspace();
+      const record=predicate(w);
+      if(record)return record;
+      await delay(200);
+    }
+    assert.fail('Workspace did not persist '+label);
+  };
+  await page.goto(origin+'/#research');
+  await page.locator('#research-search input').fill('PMID '+paper.id);
+  await page.locator('#research-search button[type=submit]').click();
+  const card=page.locator(`[data-paper="MED:${paper.id}"]`);
+  await card.getByText(paper.title).first().waitFor();
+  const open=card.getByRole('link',{name:'Read free full text'});
+  assert.equal(await open.getAttribute('href'),'https://pmc.ncbi.nlm.nih.gov/articles/'+paper.pmcid+'/');
+  assert.equal(await open.getAttribute('target'),'_blank');
+  await card.locator('[data-save]').click();
+  await waitForSaved(w=>w.saved.find(p=>p.pmid===paper.id),'saved paper');
+  await page.goto(origin+'/#library');
+  await page.locator(`[data-appraise="MED:${paper.id}"]`).click();
+  await page.locator('#appraisal-basis').selectOption('abstract');
+  await page.locator('#appraisal-design').fill('Fictional design');
+  await page.locator('#appraisal-question').fill('Fictional question');
+  await page.locator('#appraisal-findings').fill('A fictional learning finding');
+  await page.locator('#appraisal-limitations').fill('Abstract only; no clinical conclusions');
+  await page.locator('#appraisal-nextStep').fill('Review the methods in an authorised copy');
+  await waitForSaved(w=>w.appraisals.find(a=>a.nextStep?.startsWith('Review the methods')),'appraisal');
+  await page.locator('#appraisal-reflect').click();
+  assert.equal(await page.locator('#reflection-minutes').inputValue(),'');
+  await page.locator('#reflection-title').fill('Fictional accepted CPD reflection');
+  await page.locator('#reflection-minutes').fill('12');
+  await page.locator('#reflection-action').fill('A fictional CPD follow-up');
+  await page.locator('#reflection-form button[type=submit]').click();
+  const reflection=await waitForSaved(w=>w.reflections.find(p=>p.title==='Fictional accepted CPD reflection'),'reflection');
+  assert.equal(reflection.basis,'abstract');
+  assert.equal(reflection.minutes,12);
+  await page.goto(origin+'/#cpd');
+  await page.locator('#portfolio-from').fill(date);
+  await page.locator('#portfolio-filters button[type=submit]').click();
+  for(const format of ['pdf','word']){
+    await page.locator('#export-portfolio-'+format).click();
+    const download=page.waitForEvent('download');
+    await page.locator('#portfolio-download a[download]').click();
+    const file=await (await download).path();
+    const contents=format==='pdf'?execFileSync('pdftotext',[file,'-'],{encoding:'utf8'})
+      :execFileSync('unzip',['-p',file,'word/document.xml'],{encoding:'utf8'});
+    assert.match(contents,/Fictional accepted CPD reflection/);
+    assert.match(contents,/Fictional research journey fixture/);
+    assert.match(contents,/Abstract only/);
+    assert.doesNotMatch(contents,/Fictional baseline learning/);
+  }
+  assert.equal(providerCalls,1);
+  pass('Exact pinned Worker: mocked provider search, source link, saved paper, abstract appraisal, linked CPD and filtered PDF/Word downloads.');
+ }
  if(launch){
   const second=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await second.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
@@ -186,12 +272,20 @@ try{
   assert.equal(await mobile.locator('[data-bookmark]').first().getAttribute('aria-pressed'),'false');
   await mobile.getByRole('tab',{name:'My revision'}).click();
   await mobile.getByText('Nothing due now.',{exact:false}).waitFor();
+  if(verifyJourney){
+   const r=await readBrowser(mobile,'/api/workspace');
+   assert.equal(r.status,200);
+   const w=JSON.parse(r.body).workspace;
+   assert.ok(w.saved.some(p=>p.pmid===paper.id));
+   assert.ok(w.reflections.some(r=>r.title==='Fictional accepted CPD reflection'&&r.minutes===12&&r.basis==='abstract'));
+  }
   await mobile.locator('#account-button').click();
   await mobile.locator('#account-signout').click();
   await mobile.waitForURL('**/__preview/account/login**');
-  assert.equal((await second.request.get(origin+'/api/workspace')).status(),401);
-  assert.equal((await context.request.get(origin+'/api/workspace')).status(),200);
+  assert.equal((await readBrowser(mobile,'/api/workspace')).status,401);
+  assert.equal((await readBrowser(page,'/api/workspace')).status,200);
   pass('Second mobile-sized browser session sees saved recall but not browser-only bookmarks; logout revokes that session only.');
+  if(verifyJourney)pass('A separate mobile-sized sign-in sees the saved paper and linked CPD reflection.');
   await second.close();
  }
  assert.deepEqual(errors,[]);

@@ -2,6 +2,56 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
+## Latest verification: signed-in research to CPD
+
+Starting branch head: `08c601d0fc5dacadf84dfa4814e091581c5bda76`.
+The successful hosted run supersedes the earlier signed-out `research.js`
+404; the earlier cause remains unconfirmed. No rerun for unchanged bytes
+and runtime. The main protected preview still has the last verified
+`49165ebf` rollout; neither this change nor the newer candidate was promoted.
+
+The existing local Chromium/Workerd check now optionally runs the complete
+signed-in research journey on the sealed Worker with temporary D1 and a
+repository checkout shell. One fictional Europe PMC response was injected
+at the Worker boundary; all actual external network calls were blocked.
+The browser verified exact PMC link construction, saved the paper through
+the real workspace API, recorded an abstract-basis appraisal and created
+a linked CPD entry without pre-filled time. Both downloaded files were
+parsed (PDF via `pdftotext`, DOCX via `unzip`): citation, abstract basis and
+the included reflection were present; an out-of-range reflection was
+absent. A separate mobile-sized session saw the paper and reflection;
+sign-out revoked only that session. This is not live-provider, hosted
+full-shell or physical-device evidence.
+
+Reproduce using the dependencies in
+[the local runbook](NON-ANATOMY-LAUNCH-RESUME-2026-12-06.md) plus
+`pdftotext` and `unzip` on PATH:
+`SIDEKICK_RESEARCH_JOURNEY=1 node scripts/check-learning-cycle-browser-local.mjs --launch-review`.
+The 31 focused research, workspace, revision, export, content-pack and
+Stripe contract tests and `npm run check` passed locally. No application,
+authentication, record, API cap or deployment changes. Additional spend £0.
+A scoped supplier inbox search found no GetFTR reply; existing monitoring
+continues. No outreach sent.
+
+### Owner actions, in order
+
+1. **None for continued local development.** The hosted pass stands.
+2. **Protected device acceptance only:** prepare the full app shell against
+   the exact sealed candidate, isolated fictional D1 and existing gated QA
+   Worker. Verify authentication/access controls before giving out the URL;
+   the old QA URL is offline. If Mac-only provisioning is unavoidable,
+   batch it with teardown and incumbent readback in one controlled session.
+   On Mac do one paper-to-reflection-to-export walkthrough. On iPhone
+   confirm the saved entry appears, then check largest text, VoiceOver
+   focus, and Home Screen launch/sign-out. Only report pass/fail and device,
+   never passwords, account tokens or personal data.
+3. **Optional features held separately:** validate the sync pilot on
+   two fictional accounts before activation. Do not switch on OpenAlex,
+   Crossref or DOI-only writes merely because the base candidate passed.
+4. **Before commercial launch:** independent education and security review,
+   privacy/support and commercial policies, IP/insolvency clarification,
+   demand validation and explicit release approval. Live Stripe stays off.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |
