@@ -154,7 +154,27 @@ function mergePaper(current,alternate){
     if(!containsDeviceAnnotation(current.notes,entry))current.notes+='\n\n'+entry;
   }
 }
-export function mergeWorkspaces(remote, device, newId = () => crypto.randomUUID()) {
+// A repeat import must reuse the copy it made, not grow the workspace
+// with duplicates. The short digest is only an address; full equality is
+// required before reusing a record, and occupied different records survive.
+function deviceCopyKey(record){
+  let hash=2166136261;
+  const text=JSON.stringify(record);
+  for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return 'device_'+record.id.slice(0,65)+'_'+(hash>>>0).toString(36);
+}
+function preserveDeviceCopy(records,entry,reserved,newId) {
+  const address=deviceCopyKey(entry);
+  for(let n=0;n<=records.size+reserved.size;n++){
+    const id=newId?newId():address+(n?'_'+n:'');
+    if(reserved.has(id))continue;
+    const candidate={...entry,id}, prior=records.get(id);
+    if(!prior){records.set(id,candidate);return id;}
+    if(JSON.stringify(prior)===JSON.stringify(candidate))return id;
+  }
+  fail('Could not keep a separate copy of a conflicting device record. Account records have not been changed.');
+}
+export function mergeWorkspaces(remote, device, newId = null) {
   const a = validateWorkspace(remote), b = validateWorkspace(device);
   const papers = new Map(a.saved.map(p => [p.id, p]));
   for (const p of b.saved) {
@@ -163,29 +183,29 @@ export function mergeWorkspaces(remote, device, newId = () => crypto.randomUUID(
     else mergePaper(existing,p);
   }
   const appraisals = new Map(a.appraisals.map(entry => [entry.id, entry]));
-  const remapped = new Map();
+  const remapped = new Map(), reservedAppraisals=new Set(b.appraisals.map(r=>r.id));
   for (const entry of b.appraisals) {
     const existing = appraisals.get(entry.id);
     if (!existing) appraisals.set(entry.id, entry);
     else if (JSON.stringify(existing) !== JSON.stringify(entry)) {
-      const copy = { ...entry, id: newId() }; appraisals.set(copy.id, copy); remapped.set(entry.id, copy.id);
+      remapped.set(entry.id,preserveDeviceCopy(appraisals,entry,reservedAppraisals,newId));
     }
   }
-  const reflections = new Map(a.reflections.map(r => [r.id, r]));
+  const reflections = new Map(a.reflections.map(r => [r.id, r])),reservedReflections=new Set(b.reflections.map(r=>r.id));
   for (const original of b.reflections) {
     const r = remapped.has(original.appraisalId) ? { ...original, appraisalId: remapped.get(original.appraisalId) } : original;
     if (!reflections.has(r.id)) reflections.set(r.id, r);
-    else if (JSON.stringify(reflections.get(r.id)) !== JSON.stringify(r)) { const copy = { ...r, id: newId() }; reflections.set(copy.id, copy); }
+    else if (JSON.stringify(reflections.get(r.id)) !== JSON.stringify(r)) preserveDeviceCopy(reflections,r,reservedReflections,newId);
   }
-  const teachingPlans = new Map(a.teachingPlans.map(t => [t.id, t]));
+  const teachingPlans = new Map(a.teachingPlans.map(t => [t.id, t])),reservedPlans=new Set(b.teachingPlans.map(r=>r.id));
   for (const t of b.teachingPlans) {
     if (!teachingPlans.has(t.id)) teachingPlans.set(t.id, t);
-    else if (JSON.stringify(teachingPlans.get(t.id)) !== JSON.stringify(t)) { const copy = { ...t, id: newId() }; teachingPlans.set(copy.id, copy); }
+    else if (JSON.stringify(teachingPlans.get(t.id)) !== JSON.stringify(t)) preserveDeviceCopy(teachingPlans,t,reservedPlans,newId);
   }
-  const studySets = new Map(a.studySets.map(set => [set.id, set]));
+  const studySets = new Map(a.studySets.map(set => [set.id, set])),reservedSets=new Set(b.studySets.map(r=>r.id));
   for (const set of b.studySets) {
     if (!studySets.has(set.id)) studySets.set(set.id, set);
-    else if (JSON.stringify(studySets.get(set.id)) !== JSON.stringify(set)) { const copy = { ...set, id: newId() }; studySets.set(copy.id, copy); }
+    else if (JSON.stringify(studySets.get(set.id)) !== JSON.stringify(set)) preserveDeviceCopy(studySets,set,reservedSets,newId);
   }
   const searches = new Map([...a.searches, ...b.searches].map(s => [JSON.stringify([s.term, s.filters]), s]));
   return validateWorkspace({ saved: [...papers.values()], reflections: [...reflections.values()], searches: [...searches.values()], appraisals: [...appraisals.values()], teachingPlans: [...teachingPlans.values()], studySets: [...studySets.values()] });

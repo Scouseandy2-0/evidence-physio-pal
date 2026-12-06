@@ -83,3 +83,34 @@ test('the actual import parser and workspace merge keep both copies of conflicti
  assert.deepEqual(merged.studySets.map(x=>x.cards[0].answer),['Existing card answer','A fictional study question.']);
  assert.deepEqual(parseWorkspaceBackup(workspaceBackup(merged)),merged);
 });
+
+test('re-importing the same conflicting backup reuses each device copy and its CPD link',()=>{
+ const account=records(), backup=records();
+ account.appraisals[0].findings='Account edit';
+ account.reflections[0].learning='Account learning';
+ account.teachingPlans[0].title='Account title';
+ account.studySets[0].cards[0].answer='Account answer';
+ const input=parseWorkspaceBackup(workspaceBackup(backup));
+ const once=mergeWorkspaces(account,input);
+ assert.deepEqual([once.appraisals.length,once.reflections.length,once.teachingPlans.length,once.studySets.length],[2,2,2,2]);
+ assert.equal(once.reflections[1].appraisalId,once.appraisals[1].id);
+ const twice=mergeWorkspaces(parseWorkspaceBackup(workspaceBackup(once)),input);
+ assert.deepEqual(twice,once);
+});
+
+test('occupied copy IDs never replace an edited version or a later imported record',()=>{
+ const account=records(), backup=records();
+ account.teachingPlans[0].title='Original account edit';
+ const once=mergeWorkspaces(account,backup);
+ const copy=once.teachingPlans[1];
+ copy.title='A later change to the recovered plan';
+ const next=mergeWorkspaces(once,backup);
+ assert.equal(next.teachingPlans.find(t=>t.id===copy.id).title,copy.title);
+ assert.equal(next.teachingPlans.length,3);
+ assert.deepEqual(mergeWorkspaces(next,backup),next);
+ const alongside=structuredClone(backup);
+ alongside.teachingPlans.push({...copy,title:'A separate record with the generated ID'});
+ const coexist=mergeWorkspaces(account,alongside);
+ assert.equal(coexist.teachingPlans.find(t=>t.id===copy.id).title,'A separate record with the generated ID');
+ assert.equal(coexist.teachingPlans.length,3);
+});

@@ -171,3 +171,22 @@ test('unparseable disk text and pending in-tab workspace both survive reconnect 
  assert.equal(f.sync.pending,null);
  assert.deepEqual(f.writes,[]);
 });
+
+test('repeated import through account sync retains one copy of the conflicting reflection',async t=>{
+ const f=fixture(t);
+ await f.sync.init();
+ const account=record('same-reflection');
+ account.reflections[0].learning='Account notes';
+ f.sync.queue(account);
+ await f.sync.flush();
+ const backup=record('same-reflection');
+ backup.reflections[0].learning='Different backup notes';
+ await f.sync.combine(backup,true,false);
+ assert.equal(f.sync.status,'saved');
+ assert.equal(f.data.reflections.length,2);
+ const first=structuredClone(f.data);
+ await f.sync.combine(backup,true,false);
+ assert.equal(f.sync.status,'saved');
+ assert.deepEqual(f.data,first);
+ assert.deepEqual(f.writes.at(-1).workspace,first);
+});

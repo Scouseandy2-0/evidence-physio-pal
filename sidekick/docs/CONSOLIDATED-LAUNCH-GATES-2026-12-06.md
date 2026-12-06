@@ -2,7 +2,31 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current local candidate: DOI teaching and revision rollback reader
+## Latest local delta: repeat-safe backup conflict recovery
+
+Starting commit `bb06f494c52ab5e08174e1f3f94a1587610bacb1`. Re-importing
+an unchanged backup that previously conflicted no longer creates another
+set of copies of the same reflections, appraisals, plans or revision
+sets. Linked CPD continues to point to the right recovered appraisal. A
+copy edited after the first import is not overwritten, and an occupied
+copy identifier is never reason to replace a different record. Copies
+created by older builds without this convention are not silently merged
+or deleted. The feature does not change backup format, D1 schema, DOI
+creation gates, account/auth settings or plan caps.
+
+Independent evidence: targeted tests cover repeat import through the
+actual local workspace API and collision handling; fresh local builds
+and packaged checks succeeded. The [latest local pins](../release/private-beta-repeat-safe-import-2026-12-06.json)
+verify with `node scripts/verify-private-beta-candidate.mjs --repeat-safe-import`.
+The local Workerd runner, `--private-beta-repeat-safe-import`, passed
+signed-out denial, exact hashes, two fictional accounts, typed revision
+readback and member-only logout, with no external calls. This has not
+been promoted, hosted or physically accepted. Before any deployment,
+verify the existing approved authentication configuration and protected QA
+gate; no default scrypt upgrade was assumed. The owner action checklist
+is unchanged. £0 additional expenditure.
+
+## Earlier pinned local candidate: DOI teaching and revision rollback reader
 
 Starting commit: `d6de02882ec8c0260b4beb8ccf939a7f63fa921c`. This
 candidate can read, edit and export existing typed DOI learning snapshots
