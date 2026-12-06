@@ -14,7 +14,7 @@ export async function checkAcceptanceAccess(folder,send=req=>fetch(req,{signal:A
   if(jar.size)headers.cookie=[...jar].map(x=>x.join('=')).join('; ');
   if(form||json)headers['content-type']=form?'application/x-www-form-urlencoded':'application/json';
   const r=await send(new Request(host+path,{method,headers,redirect:'manual',body:form?new URLSearchParams(form):json?JSON.stringify(json):undefined}));
-  assert.equal(r.status,status,path+' status');
+  assert.ok((Array.isArray(status)?status:[status]).includes(r.status),path+' status: '+r.status);
   for(const entry of r.headers.getSetCookie()){
    const pair=entry.split(';',1)[0],at=pair.indexOf('='); if(at>0)jar.set(pair.slice(0,at),pair.slice(at+1));
   }
@@ -22,12 +22,33 @@ export async function checkAcceptanceAccess(folder,send=req=>fetch(req,{signal:A
  };
  const first=await hit('/',302,{html:true});assert.equal(new URL(first.headers.get('location')).pathname,'/__preview/login');
  await hit('/app.js',401);await hit('/api/workspace',401);
+ for(const path of ['/support.html','/support','/terms.html','/terms','/cancellation.html','/cancellation'])
+  await hit(path,401);
  await hit('/__preview/login',303,{method:'POST',form:{password:gate,next:'/'}});
  await hit('/api/workspace',401);
  const member=accounts.find(a=>a.role==='member');
  await hit('/__preview/account/login',303,{method:'POST',form:{email:member.email,password:member.password,next:'/'}});
  const page=await hit('/',200,{html:true});
- assert.match(await page.text(),/PhysioSidekick/);
+ const shell=await page.text();
+ assert.match(shell,/PhysioSidekick/);
+ for(const [path,canonical,heading] of [
+  ['/support.html','/support',/<h1>Help & support<\/h1>/],
+  ['/terms.html','/terms',/<h1>Terms of use<\/h1>/],
+  ['/cancellation.html','/cancellation',/<h1>[^<]*(?:Cancellation|Refund)[^<]*<\/h1>/i]
+ ]){
+  // Static Assets may canonicalize .html after the auth gate has run.
+  const linked=await hit(path,[200,307],{html:true});
+  let final=linked;
+  if(linked.status===307){
+   const target=new URL(linked.headers.get('location')??'invalid',host);
+   assert.equal(target.origin,host);
+   assert.equal(target.pathname,canonical);
+   assert.equal(target.search+target.hash,'');
+   final=await hit(canonical,200,{html:true});
+  }
+  assert.match(final.headers.get('content-type')??'',/text\/html/i);
+  assert.match(await final.text(),heading);
+ }
  const a=await hit('/app.js',200);
  assert.equal(createHash('sha256').update(Buffer.from(await a.arrayBuffer())).digest('hex'),assets['app.js'].sha256);
  const w=await (await hit('/api/workspace',200)).json();

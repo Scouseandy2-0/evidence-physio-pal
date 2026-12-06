@@ -2,6 +2,12 @@
 // session, CSRF, access and workspace rules. This adds scope and expiry.
 export function acceptanceGate(candidate,{origin,until,paths,learning}){
  const assets=new Set(paths), educational=new Set(learning);
+ // Cloudflare Static Assets redirects known .html documents to their
+ // extensionless names. Admit only those exact names; both shapes still
+ // pass through the candidate's normal sign-in and session checks.
+ for(const slug of ['support','terms','cancellation','privacy','storage']){
+  if(assets.has('/'+slug+'.html'))assets.add('/'+slug);
+ }
  const readOnlyRoutes=new Set(['/api/account','/api/account/export','/api/membership','/api/paper','/api/library-preference','/api/learning-preferences']);
  const sessionPages=new Set(['/__preview/login','/__preview/account/login','/__preview/logout']);
  const postRoutes=new Set(['/api/account/login','/api/account/logout','/api/research']);

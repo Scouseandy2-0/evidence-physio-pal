@@ -27,3 +27,12 @@ test('allowed browser routes preserve origin for native security, without forwar
  assert.equal(await (await hit(acceptanceGate(candidate,conf()),'/api/learning/unit/finding-papers','GET',
   {origin,'oai-authenticated-user-id':'bad',authorization:'bad'})).text(),'Candidate');
 });
+
+test('only included footer pages admit the canonical redirect target',async()=>{
+ const candidate={fetch:r=>new Response(new URL(r.url).pathname,{status:401})};
+ const gate=acceptanceGate(candidate,{...conf(),paths:['/','/support.html','/terms.html','/cancellation.html']});
+ for(const path of ['/support.html','/support','/terms.html','/terms','/cancellation.html','/cancellation'])
+  assert.equal((await hit(gate,path)).status,401);
+ for(const path of ['/storage','/terms/another-page','/other'])
+  assert.equal((await hit(gate,path)).status,404);
+});

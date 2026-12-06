@@ -21,8 +21,13 @@ try{
   const module=await import(pathToFileURL(join(pkg,variant,'worker.mjs')));
   const env={...secrets,PREVIEW_LOGIN_LIMITER:{limit:async()=>({success:true})},
    ASSETS:{fetch:async req=>{
-    const n=new URL(req.url).pathname.slice(1)||'index.html';
-    return new Response(await readFile(join(pkg,variant,'assets',n)),{headers:{'content-type':n.endsWith('.js')?'application/javascript':'text/plain'}});
+    let n=new URL(req.url).pathname.slice(1)||'index.html';
+    // Model Cloudflare's default HTML canonicalization for these footer pages.
+    const docs=new Set(['support','terms','cancellation']);
+    if(acceptance&&n.endsWith('.html')&&docs.has(n.slice(0,-5)))
+      return new Response(null,{status:307,headers:{location:'/'+n.slice(0,-5)}});
+    if(acceptance&&docs.has(n))n+='.html';
+    return new Response(await readFile(join(pkg,variant,'assets',n)),{headers:{'content-type':n.endsWith('.js')?'application/javascript':n.endsWith('.html')?'text/html':'text/plain'}});
    }},
    DB:{prepare(sql){return{bind(...args){return{
     first:async()=>db.prepare(sql).get(...args)??null,

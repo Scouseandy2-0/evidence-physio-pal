@@ -2,7 +2,21 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: private device acceptance prepared
+## Current checkpoint: cross-device saves accepted; footer issue fixed in fixture
+
+The owner reported that saves appeared on iPhone after using the private
+acceptance copy. Help & support and Terms & cancellation opened blank.
+The acceptance-only allowlist permitted the .html links but not the
+extensionless destinations used by Cloudflare Static Assets. The failure
+was reproduced locally and only those known documentation routes were
+added to the wrapper, still through normal sign-in. The targeted
+rehearsal checks the footer and cancellation destination and denial
+when signed out. Candidate Worker and app assets are unchanged. Do
+not treat this as a live footer retest or promote without separate
+approval. Device acceptance evidence here is limited to the results
+the owner reported.
+
+## Earlier checkpoint: private device acceptance prepared
 
 The [MacBook and iPhone checklist](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
 covers the same protected candidate bytes already verified in Cloudflare
