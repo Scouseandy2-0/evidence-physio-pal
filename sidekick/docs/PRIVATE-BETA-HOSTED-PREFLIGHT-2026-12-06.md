@@ -40,6 +40,21 @@ incumbent settings and exact bindings. A connection, deployment, traffic
 change, billing activation or test participant invitation is not implied
 by these steps.
 
+## Optional local fixture check
+
+After verifying the clean pins, run
+`node scripts/check-private-beta-local-fixture.mjs`. It builds and
+removes a disposable local fixture, checks both fictional accounts and
+compares the ten protected app asset hashes. To inspect the generated
+files separately, use
+`node scripts/prepare-private-beta-local-fixture.mjs "$(mktemp -d)/fixture"`.
+The destination must not exist. The fixture does not contain deployment
+configuration, provider keys or credentials. It accepts only its reserved
+`.invalid` origin and an explicit local-only binding, not the real
+preview or a hosted services URL. The existing credentials and database
+must never be mounted into it. This is not the forthcoming operator's
+approved hosted-stage package.
+
 ## Gate an eventual authorised disposable run
 
 Preflight, active testing, and teardown are three separate checks. For

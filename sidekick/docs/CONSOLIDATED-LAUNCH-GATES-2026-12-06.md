@@ -2,7 +2,33 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Latest checkpoint: opt-in preferences lifecycle (local only)
+## Latest checkpoint: pinned local disposable fixture
+
+Starting source `18123a23146847bac44be472133e72ebd1fc4ed7`. A local
+fixture can be prepared from the exact clean Worker and allowlisted app
+assets, without Wrangler settings, a deploy command, keys or hosted
+data. The wrapper requires an explicit local-only binding and a reserved
+`.invalid` origin. Research and provider routes, invitations, billing,
+pilot APIs and anatomy geometry are outside its route list. The private
+gate and individual sign-in still run through the original Worker.
+
+`node scripts/check-private-beta-local-fixture.mjs` invoked the actual
+generated adapter with fictional SQLite and checked 44 packaged assets,
+ten signed-out 401s and signed-in exact hashes, two isolated accounts
+and zero external requests. Existing packaged admission, asset graph and
+service fallback checks also passed. This is evidence for a local fixture,
+not a candidate hosted QA receipt or permission to change a deployed
+Worker. [Preparation and limits](PRIVATE-BETA-HOSTED-PREFLIGHT-2026-12-06.md).
+
+An additional fixture isolated a backup re-import edge: if the account
+already knows a paper is retracted but the backup does not, the saved
+copy inherits the warning; importing the identical backup can then
+create a duplicate appraisal again. No warning was lost or real data
+touched. Treat this edge as unfinished beta work (preserve the warning
+and genuinely distinct edits while making the repeat idempotent). Do
+not broaden any release gate. £0 spend and owner actions unchanged.
+
+## Earlier checkpoint: opt-in preferences lifecycle (local only)
 
 Starting source `55a5aac7e36f6deb6be3e4cf1dc71d48e976858a`. The exact
 clean-build preview Worker (`253778cf…`) passed a Workerd rehearsal with
