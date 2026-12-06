@@ -3,8 +3,9 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {homedir,tmpdir} from 'node:os';
 import {buildMainScopedPromotion} from './prepare-main-scoped-promotion.mjs';
 import {buildMainTypedRollbackFloor} from './prepare-main-typed-rollback-floor.mjs';
 import {inspectMainReadback,incumbent} from './read-main-scoped-promotion-preflight.mjs';
@@ -12,6 +13,7 @@ import {inspectMainReadback,incumbent} from './read-main-scoped-promotion-prefli
 const [op,suppliedPath]=process.argv.slice(2);
 const scope=['--copy-rollback','--verify-rollback-then-copy-candidate','--verify-candidate'];
 let stage='local argument and package checks';
+let logDir,readStep;
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 function canon(value){
@@ -38,10 +40,19 @@ try{
  const dir=resolve(suppliedPath);
  const input=JSON.parse(await readFile('release/main-scoped-promotion-2026-12-06.json','utf8'));
  assert.equal(input.deploymentAllowed,false);assert.equal(input.incumbent,incumbent);
- const keyEnv={...process.env,CLOUDFLARE_ACCOUNT_ID:'671951196d158c64338d275cbf853653',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',WRANGLER_LOG_PATH:'/dev/null'};
+ logDir=await mkdtemp(join(tmpdir(),'sidekick-staging-read-'));
+ const keyEnv={...process.env,CLOUDFLARE_ACCOUNT_ID:'671951196d158c64338d275cbf853653',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',WRANGLER_LOG_PATH:join(logDir,'wrangler.log')};
  for(const k of ['CLOUDFLARE_API_TOKEN','CLOUDFLARE_API_KEY','CLOUDFLARE_EMAIL','CF_API_TOKEN','CF_API_KEY','CF_EMAIL','CF_ACCOUNT_ID'])delete keyEnv[k];
- const get=(...args)=>JSON.parse(execFileSync('npx',['--yes','wrangler@4.169.1',...args,'--name','physiosidekick-preview','--json'],
-  {env:keyEnv,stdio:['ignore','pipe','pipe'],encoding:'utf8',timeout:90000,maxBuffer:2*1024*1024}));
+ // Match the working standalone Mac invocation; avoid repository Wrangler
+ // config discovery. Do not print raw status output or child process errors.
+ const get=(...args)=>{
+  readStep=args.slice(0,2).join(' ');
+  const data=execFileSync('npx',['--yes','wrangler@4.169.1',...args,'--name','physiosidekick-preview','--json'],
+   {cwd:homedir(),env:keyEnv,stdio:['ignore','pipe','pipe'],encoding:'utf8',timeout:90000,maxBuffer:2*1024*1024});
+  const decoded=JSON.parse(data);
+  readStep=undefined;
+  return decoded;
+ };
  const view=id=>{assert.match(id,uuid);const raw=get('versions','view',id);const v=raw.result??raw;assert.equal(v.id,id);return v;};
  const list=()=>{const rows=get('versions','list');assert.ok(Array.isArray(rows)&&rows.length);
   const ids=rows.map(x=>x.id);assert.ok(ids.every(x=>uuid.test(x))&&new Set(ids).size===ids.length);return ids;};
@@ -94,6 +105,8 @@ try{
   }
  }
 }catch{
- console.error('STOP: '+stage+' could not be verified. Do not click Deploy or change settings.');
+ console.error('STOP: '+stage+' could not be verified'+(readStep?' (Wrangler '+readStep+')':'')+'. Do not click Deploy or change settings.');
  process.exitCode=1;
+}finally{
+ if(logDir)await rm(logDir,{recursive:true,force:true}).catch(()=>{});
 }
