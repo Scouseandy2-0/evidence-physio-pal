@@ -1,7 +1,7 @@
 {
   "kind": "private-beta-hosted-preflight",
   "deploymentAllowed": false,
-  "parent": "5a32f48caa3ec32e783f2c4cd39c06415bafbbc8",
+  "parent": "9f2b8bb1e9fafc113d04845224e990ca3dfb2ec5",
   "node": "24.22.3",
   "files": {
     "package-lock.json": {
@@ -21,8 +21,8 @@
       "bytes": 2281
     },
     "dist/server/index.js": {
-      "sha256": "462fce50f04dc77f674f4ce47c99302a42bbc9dbc59882cd1042e8a7ab8594dd",
-      "bytes": 19211950
+      "sha256": "9aed2e3a85b652923f8d35429d1a9eb76181dd87650510e97b726cc86f58f434",
+      "bytes": 19212728
     },
     "dist-preview/server/index.js": {
       "sha256": "253778cfe7adca71b2e59ad8029c40bda24e4601ea47b37078282a68c6bf1723",
@@ -77,8 +77,8 @@
       "bytes": 6692
     },
     "web/workspace-data.js": {
-      "sha256": "4917a6bf7293043f6cc1c1fd6e422eb2ee1b2e42430e6a3d120b9db843921a8e",
-      "bytes": 16516
+      "sha256": "565c92e88dee14deec5ba79d5c1c62f66d471cfb63f4fdbed8632be721a4e25c",
+      "bytes": 17281
     },
     "web/workspace-search.js": {
       "sha256": "93ed54a19b305b76e50b852124b42a17cead2d178e9f925612cc15d6e0f38d92",

@@ -163,6 +163,19 @@ function deviceCopyKey(record){
   for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
   return 'device_'+record.id.slice(0,65)+'_'+(hash>>>0).toString(36);
 }
+// A prior recovered copy may have gained a warning from the account's
+// newer source record. It is the same copy only if every other field
+// matches and no warning in the incoming copy would be lost by reuse.
+function sameOrStrongerWarnings(prior,candidate) {
+  const warning=key=>key==='retracted'||key==='sourceRetracted';
+  const nonWarning=(key,value)=>warning(key)?undefined:value;
+  if(JSON.stringify(prior,nonWarning)!==JSON.stringify(candidate,nonWarning))return false;
+  const retained=(a,b)=>Object.entries(b).every(([key,value])=>{
+    if(warning(key))return value!==true||a?.[key]===true;
+    return value===null||typeof value!=='object'||retained(a?.[key],value);
+  });
+  return retained(prior,candidate);
+}
 function preserveDeviceCopy(records,entry,reserved,newId) {
   const address=deviceCopyKey(entry);
   for(let n=0;n<=records.size+reserved.size;n++){
@@ -170,7 +183,7 @@ function preserveDeviceCopy(records,entry,reserved,newId) {
     if(reserved.has(id))continue;
     const candidate={...entry,id}, prior=records.get(id);
     if(!prior){records.set(id,candidate);return id;}
-    if(JSON.stringify(prior)===JSON.stringify(candidate))return id;
+    if(JSON.stringify(prior)===JSON.stringify(candidate)||sameOrStrongerWarnings(prior,candidate))return id;
   }
   fail('Could not keep a separate copy of a conflicting device record. Account records have not been changed.');
 }

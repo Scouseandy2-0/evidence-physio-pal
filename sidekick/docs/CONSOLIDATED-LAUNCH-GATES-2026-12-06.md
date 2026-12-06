@@ -2,7 +2,32 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Latest checkpoint: pinned local disposable fixture
+## Current checkpoint: repeat imports retain newer retraction warnings
+
+Starting source `9f2b8bb1e9fafc113d04845224e990ca3dfb2ec5`. A fixture
+reproduced the corner case in the prior checkpoint: re-importing a backup
+from before a retraction warning was known could create another linked
+appraisal and reflection. The repeat now keeps the existing recovered
+copy if all other fields match and that copy retains every incoming
+warning. The same check covers teaching and revision snapshots. A
+genuinely different edit still stays separate. No research-provider
+metadata, application auth, storage schema or billing setting changed.
+
+The clean preflight manifest is updated for the changed workspace asset
+and Sites bundle; protected preview Worker module bytes did not change.
+[Local-only fixture](PRIVATE-BETA-HOSTED-PREFLIGHT-2026-12-06.md) passed
+against the new asset hashes; all 857 regression tests passed.
+Only the stated local package was tested;
+nothing deployed, no real data or external requests, £0 spent. Do not
+reuse any hosted evidence for earlier asset bytes.
+
+The next release gate is authentic protected, disposable hosted QA using
+approved current settings. The old hosted runner is not authorised for
+this package. Do not enable preference pilots or typed DOI writes, or
+promote the main preview. Independent review and device acceptance
+remain separate; the single owner checklist below is unchanged.
+
+## Earlier checkpoint: pinned local disposable fixture
 
 Starting source `18123a23146847bac44be472133e72ebd1fc4ed7`. A local
 fixture can be prepared from the exact clean Worker and allowlisted app
@@ -24,9 +49,8 @@ An additional fixture isolated a backup re-import edge: if the account
 already knows a paper is retracted but the backup does not, the saved
 copy inherits the warning; importing the identical backup can then
 create a duplicate appraisal again. No warning was lost or real data
-touched. Treat this edge as unfinished beta work (preserve the warning
-and genuinely distinct edits while making the repeat idempotent). Do
-not broaden any release gate. £0 spend and owner actions unchanged.
+touched. This edge is resolved in the current checkpoint above. Do not broaden
+any release gate. £0 spend and owner actions unchanged.
 
 ## Earlier checkpoint: opt-in preferences lifecycle (local only)
 

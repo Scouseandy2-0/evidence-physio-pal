@@ -114,3 +114,45 @@ test('occupied copy IDs never replace an edited version or a later imported reco
  assert.equal(coexist.teachingPlans.find(t=>t.id===copy.id).title,'A separate record with the generated ID');
  assert.equal(coexist.teachingPlans.length,3);
 });
+
+test('re-import preserves the stronger account warning without duplicating appraisals or linked CPD',()=>{
+ const account=records(), old=records();
+ account.saved[0].retracted=true;
+ account.appraisals[0].findings='Newer notes with a known retracted source';
+ account.reflections[0].learning='Latest notes';
+ const original=parseWorkspaceBackup(workspaceBackup(old));
+ const once=mergeWorkspaces(account,original);
+ assert.equal(once.appraisals.length,2);
+ assert.equal(once.reflections.length,2);
+ assert.ok(once.appraisals.every(a=>a.sourceRetracted));
+ assert.ok(once.reflections.every(r=>r.sourceRetracted));
+ const twice=mergeWorkspaces(parseWorkspaceBackup(workspaceBackup(once)),original);
+ assert.deepEqual(twice,once);
+ assert.equal(twice.reflections[1].appraisalId,twice.appraisals[1].id);
+ // A genuine edit still remains a separate distinct copy.
+ const changed=structuredClone(original);
+ changed.appraisals[0].findings='A distinct earlier appraisal';
+ const different=mergeWorkspaces(twice,changed);
+ assert.equal(different.appraisals.length,3);
+ assert.ok(different.appraisals.every(a=>a.sourceRetracted));
+});
+
+test('a warning on a typed learning snapshot survives repeat import without creating extra copies',()=>{
+ const account=records(), old=records();
+ const doi={id:'DOI:10.1234/fictional',doi:'10.1234/fictional',pmid:'',title:'Fictional DOI'};
+ account.saved=[{...doi,retracted:true}];old.saved=[doi];
+ const typed={...source,pmid:'',paperId:doi.id};
+ for(const w of [account,old]){
+  w.reflections=[];w.appraisals=[];
+  w.teachingPlans[0].sources=[typed];
+  w.studySets[0].cards[0].source=typed;
+ }
+ account.teachingPlans[0].title='Changed account plan';
+ account.studySets[0].cards[0].answer='Changed account answer';
+ const once=mergeWorkspaces(account,old), twice=mergeWorkspaces(once,old);
+ assert.equal(once.teachingPlans.length,2);
+ assert.equal(once.studySets.length,2);
+ assert.ok(once.teachingPlans.flatMap(p=>p.sources).every(s=>s.retracted));
+ assert.ok(once.studySets.flatMap(w=>w.cards).every(c=>c.source.retracted));
+ assert.deepEqual(twice,once);
+});
