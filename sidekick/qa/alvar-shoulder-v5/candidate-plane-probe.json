@@ -1,0 +1,271 @@
+{
+  "sourceVersion": "17.0.0",
+  "readBytes": 3670016,
+  "targetNames": {
+    "31": "Spinal part of right deltoid",
+    "59": "Acromial part of right deltoid",
+    "88": "Clavicular part of right deltoid",
+    "118": "Right teres major",
+    "57": "Long head of right biceps brachii",
+    "69": "Short head of right biceps brachii",
+    "39": "Long head of right triceps brachii",
+    "43": "Lateral head of right triceps brachii",
+    "75": "Medial head of right triceps brachii"
+  },
+  "planes": [
+    {
+      "z": 2490,
+      "planesOutsideExistingBoneEdge": true,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "59": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "88": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "118": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "57": {
+          "acrossPlane": 3733,
+          "withinExistingYXWindow": 3644
+        },
+        "69": {
+          "acrossPlane": 3052,
+          "withinExistingYXWindow": 3052
+        },
+        "39": {
+          "acrossPlane": 4760,
+          "withinExistingYXWindow": 4760
+        },
+        "43": {
+          "acrossPlane": 4219,
+          "withinExistingYXWindow": 3781
+        },
+        "75": {
+          "acrossPlane": 1478,
+          "withinExistingYXWindow": 1478
+        }
+      }
+    },
+    {
+      "z": 2520,
+      "planesOutsideExistingBoneEdge": false,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "59": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "88": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "118": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "57": {
+          "acrossPlane": 3557,
+          "withinExistingYXWindow": 3557
+        },
+        "69": {
+          "acrossPlane": 2991,
+          "withinExistingYXWindow": 2991
+        },
+        "39": {
+          "acrossPlane": 4777,
+          "withinExistingYXWindow": 4777
+        },
+        "43": {
+          "acrossPlane": 4672,
+          "withinExistingYXWindow": 4388
+        },
+        "75": {
+          "acrossPlane": 1232,
+          "withinExistingYXWindow": 1232
+        }
+      }
+    },
+    {
+      "z": 2570,
+      "planesOutsideExistingBoneEdge": false,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 803,
+          "withinExistingYXWindow": 803
+        },
+        "59": {
+          "acrossPlane": 71,
+          "withinExistingYXWindow": 71
+        },
+        "88": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "118": {
+          "acrossPlane": 2179,
+          "withinExistingYXWindow": 2179
+        },
+        "57": {
+          "acrossPlane": 2724,
+          "withinExistingYXWindow": 2724
+        },
+        "69": {
+          "acrossPlane": 2371,
+          "withinExistingYXWindow": 2371
+        },
+        "39": {
+          "acrossPlane": 4159,
+          "withinExistingYXWindow": 4159
+        },
+        "43": {
+          "acrossPlane": 4469,
+          "withinExistingYXWindow": 4469
+        },
+        "75": {
+          "acrossPlane": 848,
+          "withinExistingYXWindow": 848
+        }
+      }
+    },
+    {
+      "z": 2660,
+      "planesOutsideExistingBoneEdge": false,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 7632,
+          "withinExistingYXWindow": 7632
+        },
+        "59": {
+          "acrossPlane": 3200,
+          "withinExistingYXWindow": 2689
+        },
+        "88": {
+          "acrossPlane": 1361,
+          "withinExistingYXWindow": 1361
+        },
+        "118": {
+          "acrossPlane": 2844,
+          "withinExistingYXWindow": 2844
+        },
+        "57": {
+          "acrossPlane": 109,
+          "withinExistingYXWindow": 109
+        },
+        "69": {
+          "acrossPlane": 536,
+          "withinExistingYXWindow": 536
+        },
+        "39": {
+          "acrossPlane": 1765,
+          "withinExistingYXWindow": 1765
+        },
+        "43": {
+          "acrossPlane": 1790,
+          "withinExistingYXWindow": 1790
+        },
+        "75": {
+          "acrossPlane": 84,
+          "withinExistingYXWindow": 84
+        }
+      }
+    },
+    {
+      "z": 2750,
+      "planesOutsideExistingBoneEdge": false,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 10777,
+          "withinExistingYXWindow": 10777
+        },
+        "59": {
+          "acrossPlane": 5155,
+          "withinExistingYXWindow": 4922
+        },
+        "88": {
+          "acrossPlane": 2866,
+          "withinExistingYXWindow": 2855
+        },
+        "118": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "57": {
+          "acrossPlane": 209,
+          "withinExistingYXWindow": 209
+        },
+        "69": {
+          "acrossPlane": 509,
+          "withinExistingYXWindow": 509
+        },
+        "39": {
+          "acrossPlane": 90,
+          "withinExistingYXWindow": 90
+        },
+        "43": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "75": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        }
+      }
+    },
+    {
+      "z": 2800,
+      "planesOutsideExistingBoneEdge": false,
+      "pixelsByLabel": {
+        "31": {
+          "acrossPlane": 5736,
+          "withinExistingYXWindow": 5736
+        },
+        "59": {
+          "acrossPlane": 4342,
+          "withinExistingYXWindow": 4342
+        },
+        "88": {
+          "acrossPlane": 3877,
+          "withinExistingYXWindow": 3877
+        },
+        "118": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "57": {
+          "acrossPlane": 161,
+          "withinExistingYXWindow": 161
+        },
+        "69": {
+          "acrossPlane": 234,
+          "withinExistingYXWindow": 234
+        },
+        "39": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "43": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        },
+        "75": {
+          "acrossPlane": 0,
+          "withinExistingYXWindow": 0
+        }
+      }
+    }
+  ],
+  "anatomicalVerification": false,
+  "meshesAdded": 0
+}
