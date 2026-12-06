@@ -1,0 +1,24 @@
+{
+  "kind": "offline-protected-typed-workspace-rollback-floor",
+  "incumbentVersion": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "incumbentSHA": "e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42",
+  "floorSHA": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "bytes": 1163093,
+  "inputModules": [
+    "<stdin>",
+    "web/learning-library.js",
+    "web/plans.js",
+    "web/research.js",
+    "web/teaching.js",
+    "web/workspace-data.js",
+    "worker/api.js",
+    "worker/learning-preferences.js",
+    "worker/library-preferences.js",
+    "worker/membership.js"
+  ],
+  "changedRoute": "/api/workspace",
+  "existingAuthRetained": true,
+  "changesAssets": false,
+  "migrations": false,
+  "deploymentAllowed": false
+}

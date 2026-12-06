@@ -1,62 +1,91 @@
-# Protected preview promotion · hold, no deployment
+# Protected preview promotion · prepared locally, not authorised
 
-## What passed
+## Decision and exact scope
 
-The exact non-anatomy candidate passed isolated Cloudflare QA and
-same-D1 rollback. The owner then verified that saved work appeared on
-iPhone. The two blank footer links were a documented Static Assets
-redirect into an acceptance-only route allowlist; a targeted local
-rehearsal now opens those pages signed in, without changing candidate
-app assets. The Mac session reported verified teardown and an unchanged
-main preview. This does not assert a second live footer retest or
-approve public, paid, or tester access.
+Accept the owner-reported MacBook/iPhone save and cross-device readback,
+the isolated Cloudflare QA/rollback, fixture removal and both temporary
+token revocations. Do not repeat those checks. The blank Help & support
+and Terms links were a fixture route-allowlist problem. The scoped
+promotion artifact now serves Help & support, Terms and Cancellation
+directly at both expected path forms, through existing authentication.
+The exact deployed-style package was checked locally for full HTML,
+signed-out denial, and asset bytes. No claim of a main hosted retest.
 
-## Why the promotion package is not yet ready
+- [Scoped candidate receipt](../release/main-scoped-promotion-2026-12-06.json):
+  `d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320`.
+  Embedded app assets preserve the verified non-anatomy work. The only
+  composed API changes are the scoped workspace and public-publication
+  handlers. Unlisted anatomy assets, app operator account controls,
+  invitation/recovery policy, membership/billing handlers, and public
+  manifest/icons fall through to the incumbent's exact code and existing
+  bindings. This is not a generic source promotion or a shipping change
+  to account administration. Do not use `deploy-protected-preview.sh`,
+  alter the auth interlock, copy the disposable wrapper, or attach its
+  D1, credentials or partial asset folder.
+- [Pinned rollback floor](../release/main-typed-rollback-floor-2026-12-06.json):
+  `50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f`.
+  Keeps the archived sign-in and old assets, bringing only the current
+  workspace reader/protection below the existing gate. The unmodified
+  incumbent at `49165ebf` accepted a stale-format fictional save that
+  could remove typed teaching/revision links. The new floor rejected it
+  and left both accounts intact. The test did not inspect or write real
+  records. Do not use `49165ebf` alone as a typed-learning rollback.
+- Both packages share exact pinned incumbent authentication and were
+  exercised with fictional legacy sessions on the same D1 around the
+  cut and rollback. The actual owner account and bound main database
+  were not accessed. No migrations, asset replacement, live billing,
+  or pilot activation is part of either artifact.
 
-- The verified module is the protected application preview artifact:
-  `253778cfe7adca71b2e59ad8029c40bda24e4601ea47b37078282a68c6bf1723`.
-  The temporary Worker wrapper, fixture SQLite/D1, accounts, trial and
-  44-file test-only allowlist are not the package to promote. The main
-  preview must retain existing assets outside the verified non-anatomy
-  allowlist (including frozen anatomy), existing signed-in behaviour,
-  account records and all access controls.
-- The generic `deploy-protected-preview.sh` must not be used. Its
-  main-auth interlock disallows ordinary source promotion, including
-  rejected password changes; do not flip flags or remove the interlock to
-  get past it. Historical scoped research/launch-review releases are for
-  other bytes and not substitutes.
-- The known incumbent is `49165ebf-543b-4a10-be51-1a5bab44eb19`.
-  The isolated DOI-compatible rollback used the older
-  `bb06f494c52ab5e08174e1f3f94a1587610bacb1` source floor on disposable
-  D1. That does not prove the active main version is a suitable rollback
-  on today's real D1 or give permission to restore that database.
+## One controlled procedure, later in separate stages
 
-## Decision sequence
+1. **Read-only baseline.** Run
+   `node scripts/read-main-scoped-promotion-preflight.mjs` from the
+   pinned `sidekick/` checkout on the authorised Mac. It uses the
+   existing Wrangler session, locks the account and worker, and prints
+   only a summary. Expect the incumbent at 100%, compatibility date
+   `2026-11-30` without added flags, existing named D1 and assets, login
+   limiter and secrets, and closed billing/pilots. Any missing or
+   changed evidence stops the run. The script does not by itself verify
+   dashboard route settings or the full asset inventory.
+2. **Package offline, then delta QA.** From a verified, built Node
+   24.22.3 checkout, use
+   `node scripts/prepare-main-scoped-promotion.mjs NEW_PRIVATE_DIRECTORY`
+   and `node scripts/check-main-promotion-compatibility-local.mjs`.
+   A differing build hash is not a new pin. The earlier QA stands for
+   unchanged behaviour. The new Worker envelope still requires only
+   affected hosted checks on a separately authorised, gated disposable
+   fixture: exact bytes and Free runtime budget, signed-out denial,
+   direct Help/Terms/Cancellation, and same-D1 typed-save rollback. No
+   restored database or broad retesting. Leave all optional switches off.
+3. **Approve staging separately.** After the hosted delta and route
+   evidence, ask once before any main write. Use a **code-only inactive
+   Save**, like the existing verified main process. Stage the floor and
+   candidate, no public version URL; use no DB migration, binding
+   replacement, or asset-folder upload. Read back exact uploaded code
+   hashes, active incumbent 100%, account/D1/secret names, full asset
+   binding and protected route/security settings. Confirm both version
+   IDs before proceeding. If uploading a staged version cannot preserve
+   the existing ASSETS binding or both uploaded code hashes, stop.
+4. **Approve traffic promotion separately.** Present the exact floor
+   and candidate IDs and readback to the owner first. After approval,
+   move only this existing protected preview from the verified current
+   100% version to the pinned 100% candidate. Check logged-out denial,
+   signed-in home/assets and all three footer pages with an authorised
+   session, no real record edits. If access, code, assets, binding or
+   scope readback differs, stop and use only the pre-approved floor to
+   roll back code on the *same* D1. Do not revert to the archived
+   incumbent or restore D1. Record scope and exact result.
 
-1. Compare the reported incumbent with read-only version/settings
-   evidence. Enumerate current runtime, account mode, existing D1 and
-   rate-limit binding, secret **names only**, closed billing/pilot flags,
-   routes, version previews and the existing static file inventory.
-   Do not use the fixture's defaults as evidence or inspect user records.
-2. Prepare an assets-preserving scoped package. Pin every changed file
-   and preserve unchanged resources; prove that its auth and recovery
-   are the approved incumbent's behaviour. If code, password policy,
-   schema, optional feature flags, data shape or access routes differ,
-   stop for a specific review. Do not repeat already passed tests on
-   unchanged bytes.
-3. Prove an inactive compatible version with unchanged bindings and a
-   same-database rollback floor. If the floor is not independently
-   established, hold. No migrations, schema restore, public URLs, or
-   billing. An inactive upload also counts as a main write and requires
-   approval before proceeding.
-4. Return one decision to the owner with the exact intended versions,
-   evidence and rollback conditions. Only after separate approval and
-   a fresh read-back, promote the pinned version. Post-check anonymously
-   and signed in with an existing authorised account, read-only; check
-   the footer routes and verified assets, not real workspace content.
-   Roll back code/asset version only if the approved safety conditions
-   require it. Record the result.
+**Hold:** scoped package and typed rollback pass locally. Current host
+configuration readback, affected hosted smoke, and separate approval
+remain. No account changes, deployment or access expansion performed.
 
-No immediate owner action. The test copy is removed; revoke only the
-temporary acceptance token if it is still active. No main preview write
-was attempted or approved.
+## Device acceptance still not explicit
+
+Cross-device saving passed. No need to redo it. The owner did not
+explicitly confirm physical-device PDF and Word open/readback, each
+research → appraisal → CPD step, the revision and teaching workflows,
+or iPhone larger text, landscape, VoiceOver and sign-out. Nor was
+post-fix opening of the footer pages on a physical device reported.
+Keep those as targeted acceptance checks, not failures. The normal
+workspace sync pass does not approve optional preference syncing.

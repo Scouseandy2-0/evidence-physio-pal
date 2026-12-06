@@ -1,0 +1,158 @@
+{
+  "kind": "offline-main-scoped-non-anatomy-promotion",
+  "incumbent": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "rollbackSHA": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "workerSHA": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+  "bytes": 2657661,
+  "changedRoutes": [
+    "/api/workspace",
+    "/api/research",
+    "/api/paper",
+    "signed-in selected static assets"
+  ],
+  "files": {
+    "account.js": {
+      "sha256": "d889f471a44453b383cbc065cd74e4ed6b6734db7026a12c15ed10469390e45d",
+      "bytes": 1941
+    },
+    "app.js": {
+      "sha256": "1bb11e83fecda33faf65244b371e27db5c7b4fbe85862ed2332bf85014b229fd",
+      "bytes": 325881
+    },
+    "appraisal.js": {
+      "sha256": "5ea9ebd86281ff159df8dae7e59063712915434c8ec7fb55b5af7b635d6c2663",
+      "bytes": 4193
+    },
+    "backup.js": {
+      "sha256": "e5be836b4a1238183eb051da8c5db17557e10645125653831c6d3ad7bd2ecf36",
+      "bytes": 8380
+    },
+    "cancellation.html": {
+      "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244",
+      "bytes": 3512
+    },
+    "content.js": {
+      "sha256": "9a532e3877f39a6edf632e8f6440521ed0ad61b8a518420c077249f1ca2df57a",
+      "bytes": 4333
+    },
+    "edit-drafts.js": {
+      "sha256": "fb65ecc0c5ceab45ba74631273e08650541a0ab906a263dc57673be46412ff1b",
+      "bytes": 1976
+    },
+    "export-third-party.txt": {
+      "sha256": "49b83ca6e55c328d05827f291ab16027a5237fa432165ca2cd830fd37afee446",
+      "bytes": 103821
+    },
+    "help.js": {
+      "sha256": "b3ca2109e08cc58cc18dc61550453cd462d71804bf2b8b54772c993bb1b9e488",
+      "bytes": 6576
+    },
+    "index.html": {
+      "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c",
+      "bytes": 3880
+    },
+    "learning-library.js": {
+      "sha256": "072fabbaa94ea8c4e9cb358736d17001e989c304db0e5e21d311248c330c1587",
+      "bytes": 20650
+    },
+    "lifecycle-saves.js": {
+      "sha256": "c18c486848541cc8e979a6ed56ddb5b38a00943f3bd9a4899339f7ee0cebbad2",
+      "bytes": 1155
+    },
+    "navigation-diagnostics.js": {
+      "sha256": "d6aa6623bd4258f76fcb814e93ce821fbbf265093b7192167b4c75ae8b5b8687",
+      "bytes": 2067
+    },
+    "paper-details.js": {
+      "sha256": "2cbeb938fc999888445d082b98085527b74633b3fc490a1af797800ec3decd01",
+      "bytes": 4788
+    },
+    "plans.js": {
+      "sha256": "566b2e29cb392b3c44f8b66a978c5a88fa640f5ba733f3ca8989e3f91299733e",
+      "bytes": 1752
+    },
+    "portfolio-exports.js": {
+      "sha256": "6054b5544b6fbb1beb4a449f5e2e67e3f75d1776a80aed41f09a6878e1116967",
+      "bytes": 1974209
+    },
+    "portfolio.js": {
+      "sha256": "70cd06ec56ea18f0906698c3833b32b0cd2e32255db8832f44437e4063379478",
+      "bytes": 17798
+    },
+    "privacy.html": {
+      "sha256": "3c1274599d6ba96068132d7c1959c224e8560c5144a2da1767fbf15f028eaf88",
+      "bytes": 12411
+    },
+    "readiness.js": {
+      "sha256": "5f405e7598ef5ae1354441b698135c02647f5c7a6d6899c8d50af3d18724e159",
+      "bytes": 3677
+    },
+    "reading.js": {
+      "sha256": "0e8b748279a53386766671c474c3e56eeaa8ff29f379abbf854dc8b9082a6bc7",
+      "bytes": 3701
+    },
+    "research.js": {
+      "sha256": "738c30b474380d6c0acc5fdaa7ae901244eb107c4c1957a3a54771b5d8fc1366",
+      "bytes": 19750
+    },
+    "storage.html": {
+      "sha256": "c47d0ab31977aafad9690de167aecf26892a772416f5d57c57a81ef5463be8d7",
+      "bytes": 3830
+    },
+    "study.js": {
+      "sha256": "59714ace0cc71e64120b30f6f5d7d8647fb3bb55a3be5f71f7a39b601beb0777",
+      "bytes": 11934
+    },
+    "styles.css": {
+      "sha256": "4346e3c9026f94c5de1bce051b7feaf04fa261975749d7eae4d10fd5f0dad76b",
+      "bytes": 44988
+    },
+    "support.html": {
+      "sha256": "b1d7be1512af6d337e0d59f825615fe40643e34499af468346718ab1ea8d954c",
+      "bytes": 10317
+    },
+    "sync.js": {
+      "sha256": "747cecbf9b63bf7a1db477c059149ff3a598e7367c2f5afbe51fce0f8b7916b9",
+      "bytes": 19889
+    },
+    "tab-navigation.js": {
+      "sha256": "962176bce1c2a2f449210c129ed5be1a0708b5ed5842fa2d0e07b3d0db5e9045",
+      "bytes": 4638
+    },
+    "teaching.js": {
+      "sha256": "42ec4dd7c4d7ec89f9814fb2998c81ec5c0ac8d873fbd6a3f80a14d0c643ab9b",
+      "bytes": 6692
+    },
+    "terms.html": {
+      "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75",
+      "bytes": 5465
+    },
+    "trial.js": {
+      "sha256": "df712158cd387693692cb3f618270deb9b30a46d35190684c9db2d59bf501f28",
+      "bytes": 2307
+    },
+    "workspace-data.js": {
+      "sha256": "565c92e88dee14deec5ba79d5c1c62f66d471cfb63f4fdbed8632be721a4e25c",
+      "bytes": 17281
+    },
+    "workspace-search.js": {
+      "sha256": "93ed54a19b305b76e50b852124b42a17cead2d178e9f925612cc15d6e0f38d92",
+      "bytes": 6847
+    }
+  },
+  "inputModules": [
+    "<stdin>",
+    "web/research.js",
+    "worker/crossref.js",
+    "worker/openalex.js",
+    "worker/paper.js",
+    "worker/publication-access.js",
+    "worker/publication-budget.js",
+    "worker/research.js"
+  ],
+  "authAndAccountRoutesRetained": true,
+  "anatomyAndUnlistedAssetsFallThrough": true,
+  "noSchemaChanges": true,
+  "optionalFlagsOff": true,
+  "deploymentAllowed": false
+}

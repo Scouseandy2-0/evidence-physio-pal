@@ -2,7 +2,19 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: acceptance fixture removed; promotion held
+## Current checkpoint: scoped main promotion and typed rollback prepared offline
+
+The [controlled procedure](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md)
+pins an independent code-only candidate and rollback floor without
+replacing the incumbent sign-in, owner controls, database, or unlisted
+files. Local checks served the actual package's footer routes and
+proved the rollback floor with existing legacy sessions and fictional
+typed workspace records. The plain incumbent did not safely reject
+an older replacement of typed learning data. No hosted change is
+authorised; current route/binding readback and the new envelope's
+affected hosted checks remain. See [separate pilots and sandbox gates](SEPARATE-PILOT-RELEASE-GATES-2026-12-06.md).
+
+## Earlier checkpoint: acceptance fixture removed; promotion held
 
 The owner supplied the Mac Terminal result: `ACCEPTANCE FIXTURE CLOSED:
 cleanup verified; main preview unchanged.` This closes the separate
@@ -370,7 +382,7 @@ rollback version cannot read the active workspace schema, stop instead.
 ### Current consolidated owner action checklist
 
 1. **Cloudflare QA done.** Revoke the temporary token if it is still active. No repeat run or main preview change is needed. The Stripe sandbox lifecycle is separate and remains on hold pending its signed handler verification.
-2. **Before inviting the private cohort:** review operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Complete the separately scoped MacBook/iPhone acceptance walkthrough. No rollout or invitations yet.
+2. **Before inviting the private cohort:** review operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Preserve the completed MacBook/iPhone save result. Check only the outstanding physical-device items listed in the promotion procedure as appropriate. No rollout or invitations yet.
 3. **Before presenting the learning packs as reviewed or opening public/paid access:** obtain independent educational and security review within exact scope, approve retention/erasure and support operations, settle permissions for any suppliers used, resolve commercial/IP and insolvency clearance, and validate willingness to pay and repeat use. Live billing and public launch require explicit approval.
 
 The owner and testing notes below are historical receipts, not additional

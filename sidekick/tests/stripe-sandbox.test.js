@@ -499,3 +499,42 @@ test('signed renewal uses the verified new paid period; incomplete readback leav
  assert.equal((await deliver('evt_expired','invoice.payment_failed')).status,200);
  assert.equal((await paidUntil()).paid_until,0);
 });
+
+test('protected sandbox boundary and real signature verifier compose across renewal, replay and expiry',async t=>{
+ const {createStripeHostedFixture}=await import('../qa/stripe-hosted-entry.js');
+ const account='acct_1UgcxcJJqY1gvwew',run='c'.repeat(24), marker='a'.repeat(64), control='b'.repeat(64);
+ const host='https://physiosidekick-billing-qa-'+run.slice(0,12)+'.theconfidentphysio.workers.dev';
+ const mock=await startMockStripe({account});t.after(()=>mock.close());
+ const D=db(),id='billing-qa-'+run, now=Math.floor(Date.now()/1000);
+ await D.prepare('CREATE TABLE billing_qa_guard(run_id TEXT PRIMARY KEY, marker TEXT)').bind().run();
+ await D.prepare('INSERT INTO billing_qa_guard(run_id,marker) VALUES (?,?)').bind(run,marker).run();
+ const env={...ready(D),STRIPE_ACCOUNT_ID:account,QA_MODE:'stripe-hosted-fixture-v1',QA_ORIGIN:host,QA_RUN_ID:run,
+  QA_DEADLINE_MS:String(Date.now()+60000),QA_DB_MARKER:marker,QA_CONTROLLER_TOKEN:control,
+  ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'unused-fixture-admin'};
+ await setCustomer(env,id);
+ const edge=createStripeHostedFixture({billing:(request,env)=>billingAPI(request,env,()=>mock.stripe)});
+ const mark=()=>D.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind(id).first();
+ const body=(id,type,livemode=false)=>JSON.stringify({id,type,livemode,data:{object:{customer:'cus_mock'}}});
+ const signed=(payload,secret=webhookSecret)=>new Request(host+'/api/billing/webhook',{method:'POST',body:payload,
+  headers:{'stripe-signature':Stripe.webhooks.generateTestHeaderString({payload,secret})}});
+ mock.state.subscriptions=[subscription({periodEnd:now+1000})];
+ assert.equal((await edge.fetch(signed(body('evt_first','invoice.paid'),'whsec_incorrect'),env)).status,400);
+ assert.equal((await edge.fetch(signed(body('evt_live','invoice.paid',true)),env)).status,400);
+ assert.equal(mock.requests.length,0);
+ assert.equal((await edge.fetch(signed(body('evt_first','invoice.paid')),env)).status,200);
+ assert.equal((await mark()).paid_until,(now+1000)*1000);
+ mock.state.subscriptions=[subscription({periodEnd:now+2000})];
+ const renewal=body('evt_second','invoice.paid');
+ assert.equal((await edge.fetch(signed(renewal),env)).status,200);
+ assert.equal((await mark()).paid_until,(now+2000)*1000);
+ const afterRenewal=mock.requests.length;
+ assert.equal((await edge.fetch(signed(renewal),env)).status,200);
+ assert.ok(mock.requests.slice(afterRenewal).every(r=>r.method==="GET"&&r.path==="/v1/account"));
+ assert.equal((await mark()).paid_until,(now+2000)*1000);
+ mock.state.subscriptions=[subscription({status:'past_due',paid:false})];
+ assert.equal((await edge.fetch(signed(body('evt_fail','invoice.payment_failed')),env)).status,200);
+ assert.equal((await mark()).paid_until,0);
+ mock.state.subscriptions=[];
+ assert.equal((await edge.fetch(signed(body('evt_end','customer.subscription.deleted')),env)).status,200);
+ assert.equal((await mark()).paid_until,0);
+});
