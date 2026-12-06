@@ -1,6 +1,6 @@
 // Read-only Mac discovery: no network, provider login, archive extraction,
 // SQL, browser stores, token files, raw logs, or home paths in the output.
-import {opendir,lstat,open} from 'node:fs/promises';
+import {opendir,lstat,open,realpath} from 'node:fs/promises';
 import {constants} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {homedir,tmpdir} from 'node:os';
@@ -235,7 +235,7 @@ export async function discover(home,temp){
  out.scanLimitsReached=trunc;
  return out;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(await realpath(process.argv[1]).catch(()=>process.argv[1])).href){
  try{
   if(process.argv.length!==2)throw Error();
   console.log(JSON.stringify(await discover(homedir(),tmpdir())));

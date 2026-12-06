@@ -98,3 +98,50 @@ inventory. Do not reconstruct or replace suspended anatomy assets.
    after any later, separately authorised traffic change. Its exact
    candidate and floor IDs must be re-pinned and checked if new inactive
    versions replace the current pair. No automated DB rollback.
+
+
+## Mac evidence and exact offline fallback checkpoint
+
+The received paste starts partway through its JSON. Seven complete
+Wrangler entries report 62 files and the same 62 recognised paths.
+Their only difference from both 63-file reconstructions is
+`/anatomy-practice.js`; no full provider hash manifest is in those
+entries. The records for `1a87c61a` (source `781a33f`) and `10d2abec`
+(source `3f0d2d8`) are earlier versions: neither source tree contains
+that module. Git history first adds it in `8d675a2`, and the later
+`2d5a81a` app imports it directly. The later build's Wrangler config
+selects the whole `web/` directory with the Worker first and no tracked
+`web/.assetsignore`. Do not remove the module or infer its absence from
+the current protected preview. Unknown legacy paths and exact deployed
+bytes remain unproved; the seven logs do not establish the staged
+versions' multipart metadata or inheritance chain.
+
+Reproduce `2d5a81a01efa0e7a1866a9ea1a2af284a698456b` with Node
+24.22.3 on Linux, `npm ci` and `npm run build` in its `sidekick/`
+directory. From the release-tools checkout use:
+
+```
+node sidekick/scripts/check-historical-asset-provenance.mjs --plan-fallback-manifest /path/to/rebuilt/sidekick/web
+```
+
+This prints the exact planned Cloudflare upload-session manifest inside
+`requestBody`, after checking all 63 paths and byte fingerprints.
+An omitted, extra or modified path fails closed. The planned set
+includes the existing, unchanged anatomy bytes. It remains explicitly
+labelled an offline fallback, not a match to the live manifest. The
+existing Worker overlays stay separate; the fallback does not replace
+any embedded candidate or typed rollback code.
+
+Consolidated decision: if later provenance proves the incumbent set
+and the provider can prove which version supplies it, explicit
+retention remains available. Otherwise, an explicitly approved new
+baseline is more auditable than inheriting an unknown set. Before
+proposing any new baseline, identify the known legacy uncertainty and
+verify every path on an approved protected disposable Worker, with
+full anonymous denial for protected files, no public Version URLs,
+exact bindings/runtime, and candidate/typed rollback on the same
+fictional database. See the existing protected checker; the 32-file
+overlay check is complementary, not a replacement for the full
+inventory. No account write or activation is authorised here. Any new
+inactive pair needs separate approval, and traffic is a later explicit
+decision. No credentials or owner action requested now.

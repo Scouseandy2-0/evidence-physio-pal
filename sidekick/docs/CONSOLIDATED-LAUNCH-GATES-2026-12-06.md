@@ -33,8 +33,13 @@ incumbent alone at 100%; no credential or owner action requested here.
 The [original deployment provenance checkpoint](ORIGINAL-DEPLOYMENT-PROVENANCE-2026-12-06.md)
 adds two 63-file reconstructions and identifies the subsequent 2 December
 full-build lead. The later Linux build reproduced twice, with unchanged
-anatomy model bytes. Await only the sanitised Mac discovery report for
-the original manifest and lineage. Do not repeat hosted QA or deploy.
+anatomy model bytes. The Mac paste starts after the receipts section: seven complete historical
+entries list 62 paths; `/anatomy-practice.js` is the sole difference. Two
+identified entries predate the file's first source commit. The 62-path
+evidence cannot establish the later full upload or the assets retained by
+the staged pair. The 63-file fallback has an offline manifest plan, not an
+authoritative live manifest or permission to replace it. Keep all hosted
+versions and the full inventory gate unchanged. Do not repeat hosted QA.
 
 ### Remaining owner steps, in order
 
