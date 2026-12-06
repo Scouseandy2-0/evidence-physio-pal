@@ -22,3 +22,7 @@ MAIN PREVIEW UNCHANGED: 49165ebf at 100%.
 ```
 
 This is hosted package verification on a disposable Worker, not physical-device acceptance or authorisation to deploy on the existing preview. No live checkout, OpenAlex activation, real account changes, public app launch or additional spend. Treat QA results and cleanup confirmation as separate gates; only proceed to the owner acceptance plan after the verified hosted result.
+
+## Mac compression preflight correction
+
+The first Mac run stopped locally before provisioning: the exact Worker SHA-256 and length matched, but gzip measured 531,942 bytes on that Mac versus 531,069 in the pinned Linux receipt. Only this platform-dependent size estimate is excluded from exact identity comparison. The pinned manifest hash, uncompressed Worker hash and length, app asset hash and flags remain exact, and the locally compressed build must still be below 3 MiB. A local simulated 873-byte gzip variance passed with unchanged Worker hash; an over-limit measurement was rejected. This is a packaging fix, not a new candidate or hosted pass.

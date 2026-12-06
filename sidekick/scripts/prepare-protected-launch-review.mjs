@@ -85,7 +85,13 @@ try {
  if(mode){
   const sealed=await readFile(pinRoot+'manifest.json');
   assert.equal(sha256(sealed),reviewedManifestHash,'Pinned launch manifest did not match');
-  assert.deepEqual(manifest,JSON.parse(sealed));
+  // gzip output size depends on the platform's zlib. Keep the local size
+  // ceiling above and verify every other receipt field, including exact bytes.
+  const {compressedBytes: recordedCompression,...pinnedIdentity}=JSON.parse(sealed);
+  const {compressedBytes: measuredCompression,...actualIdentity}=manifest;
+  assert.ok(Number.isInteger(recordedCompression)&&recordedCompression>0&&recordedCompression<3*1024*1024);
+  assert.ok(Number.isInteger(measuredCompression)&&measuredCompression>0);
+  assert.deepEqual(actualIdentity,pinnedIdentity);
  }
  await mkdir(out,{mode:0o700});
  for(const [file,data] of [['non-anatomy-launch-review.mjs',bytes],['app-policy.json',JSON.stringify(policy)+'\n'],
