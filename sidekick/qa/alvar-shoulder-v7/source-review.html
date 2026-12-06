@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysioSidekick | Native cuff source review</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui;background:#101b2a;color:#e7eff9}
+body{max-width:1320px;margin:auto;padding:1rem}a{color:#a7d4ff}h1{margin-bottom:.2rem}
+fieldset{border:1px solid #5f7694;border-radius:.6rem;margin:.8rem 0;padding:.7rem}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:.8rem}
+section{background:#182b42;border-radius:.6rem;padding:.65rem;min-width:0}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#030a13;cursor:crosshair}
+output{font-variant-numeric:tabular-nums}input[type=range]{width:93%}button,select{font:inherit;padding:.32rem}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #83ceff;outline-offset:2px}
+.legend span{display:inline-block;border-left:1rem solid var(--chip);padding-left:.35rem;margin-right:.7rem}
+</style>
+<body>
+<p><a href="./">← 3D study and V6 comparisons</a></p>
+<h1>Trace gaps through the native voxels</h1>
+<p>Alvar v17.0.0, right shoulder. These are original discrete labels, not an MRI or a repaired segmentation. Crosshairs are linked. Arrows on a focused slider move one native slice. Click any image to move all three crosshairs.</p>
+<p id="status" role="status">Loading checked local source data…</p>
+<fieldset id="controls" disabled>
+ <legend>Source overlays and landmarks</legend>
+ <label>Selected cuff muscle <select id="muscle"><option value="107">Right subscapularis</option><option value="121">Right supraspinatus</option><option value="56">Right infraspinatus</option><option value="123">Right teres minor</option></select></label>
+ <label><input type="checkbox" id="neighbours" checked> Show other muscle labels</label>
+ <label><input type="checkbox" id="tissues" checked> Show tissue context</label>
+ <div><label>Documented source gap <select id="gap"><option value="">Choose a gap example</option></select></label></div>
+ <div><button type="button" id="primary">Go to main region</button> <button type="button" id="secondary">Go to second region</button> <button type="button" id="third">Go to third region</button></div>
+</fieldset>
+<div class="legend"><span style="--chip:#267cff">Main selected region</span><span style="--chip:#ffa344">Second selected region</span><span style="--chip:#eb78ff">Third selected region</span><span style="--chip:#55d7ca">Other selected fragments</span><span style="--chip:#936578">Other named muscle</span><span style="--chip:#bac2cf">Bone tissue</span></div>
+<p id="region"></p>
+<div id="views"></div>
+<p id="point" aria-live="polite"></p>
+<p>Fragment colours indicate six-neighbour connectivity, not whether a region is anatomical. Crosshairs report both source arrays. The lack of a muscle label is not proof that tissue is missing in the person represented. Do not use this prototype as a verified atlas.</p>
+<p>Source: <a href="https://zenodo.org/records/14901199" rel="noreferrer">Otto Kangasmaa, Alvar v17.0.0</a>, derived native review cut <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. See local asset notices and V7 report.</p>
+<script type="module" src="./source-review.js"></script>

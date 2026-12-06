@@ -1,0 +1,1189 @@
+{
+  "bounds": [
+    2410,
+    3030
+  ],
+  "planes": 620,
+  "transferred": 11272192,
+  "crop": [
+    [
+      2557,
+      46,
+      770
+    ],
+    [
+      2847,
+      267,
+      1044
+    ]
+  ],
+  "spacingMm": 0.5116279069767442,
+  "models": {
+    "121": {
+      "name": "Right supraspinatus",
+      "voxelCount": 364425,
+      "sourceOccupancyMm3": 48805.732828555985,
+      "low": [
+        2771,
+        88,
+        783
+      ],
+      "high": [
+        2841,
+        246,
+        1030
+      ],
+      "internalEmptyAxialPlanes": 0,
+      "replayPositionsExact": true,
+      "replayIndicesExact": true,
+      "connectedComponents": {
+        "6": {
+          "components": 70,
+          "largest": 364325,
+          "outsideLargest": 100,
+          "topSizes": [
+            364325,
+            20,
+            6,
+            4,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "18": {
+          "components": 7,
+          "largest": 364359,
+          "outsideLargest": 66,
+          "topSizes": [
+            364359,
+            57,
+            3,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "26": {
+          "components": 5,
+          "largest": 364360,
+          "outsideLargest": 65,
+          "topSizes": [
+            364360,
+            58,
+            3,
+            3,
+            1
+          ]
+        }
+      },
+      "largestRegions6": [
+        {
+          "voxels": 364325,
+          "lo": [
+            2771,
+            88,
+            783
+          ],
+          "hi": [
+            2841,
+            246,
+            1030
+          ],
+          "representative": [
+            2812,
+            153,
+            895
+          ]
+        },
+        {
+          "nearestMainCenterMm": 2.939078563345038,
+          "pair": [
+            [
+              2782,
+              126,
+              840
+            ],
+            [
+              2777,
+              128,
+              838
+            ]
+          ],
+          "shortLineMuscleIds": [
+            121,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            121
+          ],
+          "shortLineTissueIds": [
+            56,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            56
+          ],
+          "voxels": 20,
+          "lo": [
+            2777,
+            125,
+            832
+          ],
+          "hi": [
+            2779,
+            128,
+            838
+          ],
+          "representative": [
+            2778,
+            127,
+            834
+          ]
+        },
+        {
+          "nearestMainCenterMm": 2.5064546205223217,
+          "pair": [
+            [
+              2783,
+              130,
+              843
+            ],
+            [
+              2779,
+              132,
+              841
+            ]
+          ],
+          "shortLineMuscleIds": [
+            121,
+            0,
+            0,
+            0,
+            0,
+            0,
+            121
+          ],
+          "shortLineTissueIds": [
+            56,
+            17,
+            17,
+            17,
+            17,
+            17,
+            56
+          ],
+          "voxels": 6,
+          "lo": [
+            2778,
+            131,
+            840
+          ],
+          "hi": [
+            2779,
+            132,
+            842
+          ],
+          "representative": [
+            2778,
+            132,
+            841
+          ]
+        }
+      ],
+      "faceAdjacentMuscleLabels": [
+        {
+          "id": 0,
+          "name": "0 / no label in this array",
+          "voxels": 29869
+        },
+        {
+          "id": 59,
+          "name": "Acromial part of right deltoid",
+          "voxels": 3561
+        },
+        {
+          "id": 56,
+          "name": "Right infraspinatus",
+          "voxels": 1214
+        },
+        {
+          "id": 57,
+          "name": "Long head of right biceps brachii",
+          "voxels": 768
+        },
+        {
+          "id": 233,
+          "name": "Right omohyoid",
+          "voxels": 615
+        },
+        {
+          "id": 37,
+          "name": "Ascending part of right trapezius",
+          "voxels": 567
+        },
+        {
+          "id": 35,
+          "name": "Right serratus anterior",
+          "voxels": 181
+        },
+        {
+          "id": 107,
+          "name": "Right subscapularis",
+          "voxels": 110
+        },
+        {
+          "id": 174,
+          "name": "Right levator scapulae",
+          "voxels": 28
+        }
+      ],
+      "faceAdjacentTissueLabels": [
+        {
+          "id": 34,
+          "name": "fat",
+          "voxels": 16306
+        },
+        {
+          "id": 17,
+          "name": "cortical_bone",
+          "voxels": 13529
+        },
+        {
+          "id": 56,
+          "name": "muscle",
+          "voxels": 7047
+        },
+        {
+          "id": 5,
+          "name": "artery",
+          "voxels": 31
+        }
+      ],
+      "midpoint": {
+        "vertices": 65008,
+        "faces": 130336,
+        "edgeComponents": 7,
+        "openEdges": 0,
+        "nonManifoldEdges": 84,
+        "opposingWindingFailures": 0,
+        "euler": -76,
+        "surfaceMm2": 12356.832697444188,
+        "signedVolumeDiagnosticMm3": null
+      }
+    },
+    "56": {
+      "name": "Right infraspinatus",
+      "voxelCount": 942925,
+      "sourceOccupancyMm3": 126281.52741268066,
+      "low": [
+        2575,
+        51,
+        775
+      ],
+      "high": [
+        2821,
+        215,
+        1033
+      ],
+      "internalEmptyAxialPlanes": 0,
+      "replayPositionsExact": true,
+      "replayIndicesExact": true,
+      "connectedComponents": {
+        "6": {
+          "components": 133,
+          "largest": 900584,
+          "outsideLargest": 42341,
+          "topSizes": [
+            900584,
+            39687,
+            2252,
+            121,
+            43,
+            36,
+            17,
+            7
+          ]
+        },
+        "18": {
+          "components": 47,
+          "largest": 900585,
+          "outsideLargest": 42340,
+          "topSizes": [
+            900585,
+            39817,
+            2259,
+            121,
+            46,
+            41,
+            3,
+            3
+          ]
+        },
+        "26": {
+          "components": 40,
+          "largest": 900585,
+          "outsideLargest": 42340,
+          "topSizes": [
+            900585,
+            39827,
+            2259,
+            121,
+            49,
+            41,
+            3,
+            2
+          ]
+        }
+      },
+      "largestRegions6": [
+        {
+          "voxels": 900584,
+          "lo": [
+            2575,
+            51,
+            775
+          ],
+          "hi": [
+            2821,
+            215,
+            1033
+          ],
+          "representative": [
+            2720,
+            104,
+            887
+          ]
+        },
+        {
+          "nearestMainCenterMm": 1.8447006525629712,
+          "pair": [
+            [
+              2628,
+              82,
+              844
+            ],
+            [
+              2628,
+              85,
+              842
+            ]
+          ],
+          "shortLineMuscleIds": [
+            56,
+            0,
+            0,
+            0,
+            0,
+            56
+          ],
+          "shortLineTissueIds": [
+            56,
+            17,
+            17,
+            17,
+            17,
+            56
+          ],
+          "voxels": 39687,
+          "lo": [
+            2599,
+            76,
+            798
+          ],
+          "hi": [
+            2765,
+            147,
+            890
+          ],
+          "representative": [
+            2704,
+            114,
+            853
+          ]
+        },
+        {
+          "nearestMainCenterMm": 1.2532273102611609,
+          "pair": [
+            [
+              2779,
+              115,
+              867
+            ],
+            [
+              2781,
+              116,
+              866
+            ]
+          ],
+          "shortLineMuscleIds": [
+            56,
+            0,
+            0,
+            56
+          ],
+          "shortLineTissueIds": [
+            56,
+            17,
+            17,
+            56
+          ],
+          "voxels": 2252,
+          "lo": [
+            2777,
+            109,
+            847
+          ],
+          "hi": [
+            2794,
+            134,
+            890
+          ],
+          "representative": [
+            2784,
+            121,
+            871
+          ]
+        }
+      ],
+      "faceAdjacentMuscleLabels": [
+        {
+          "id": 0,
+          "name": "0 / no label in this array",
+          "voxels": 57241
+        },
+        {
+          "id": 31,
+          "name": "Spinal part of right deltoid",
+          "voxels": 10162
+        },
+        {
+          "id": 123,
+          "name": "Right teres minor",
+          "voxels": 6972
+        },
+        {
+          "id": 37,
+          "name": "Ascending part of right trapezius",
+          "voxels": 6459
+        },
+        {
+          "id": 35,
+          "name": "Right serratus anterior",
+          "voxels": 4491
+        },
+        {
+          "id": 107,
+          "name": "Right subscapularis",
+          "voxels": 3633
+        },
+        {
+          "id": 137,
+          "name": "Right iliocostalis thoracis",
+          "voxels": 1600
+        },
+        {
+          "id": 151,
+          "name": "Right serratus posterior superior",
+          "voxels": 1293
+        },
+        {
+          "id": 121,
+          "name": "Right supraspinatus",
+          "voxels": 1257
+        },
+        {
+          "id": 118,
+          "name": "Right teres major",
+          "voxels": 870
+        },
+        {
+          "id": 147,
+          "name": "Right rhomboid major",
+          "voxels": 227
+        },
+        {
+          "id": 205,
+          "name": "Right iliocostalis cervicis",
+          "voxels": 159
+        }
+      ],
+      "faceAdjacentTissueLabels": [
+        {
+          "id": 56,
+          "name": "muscle",
+          "voxels": 37465
+        },
+        {
+          "id": 17,
+          "name": "cortical_bone",
+          "voxels": 35768
+        },
+        {
+          "id": 34,
+          "name": "fat",
+          "voxels": 21430
+        }
+      ],
+      "midpoint": {
+        "vertices": 165809,
+        "faces": 332346,
+        "edgeComponents": 47,
+        "openEdges": 0,
+        "nonManifoldEdges": 6,
+        "opposingWindingFailures": 0,
+        "euler": -358,
+        "surfaceMm2": 31619.79017595396,
+        "signedVolumeDiagnosticMm3": null
+      }
+    },
+    "107": {
+      "name": "Right subscapularis",
+      "voxelCount": 317129,
+      "sourceOccupancyMm3": 42471.60114203781,
+      "low": [
+        2562,
+        69,
+        783
+      ],
+      "high": [
+        2807,
+        261,
+        984
+      ],
+      "internalEmptyAxialPlanes": 0,
+      "replayPositionsExact": true,
+      "replayIndicesExact": true,
+      "connectedComponents": {
+        "6": {
+          "components": 677,
+          "largest": 305116,
+          "outsideLargest": 12013,
+          "topSizes": [
+            305116,
+            5078,
+            1900,
+            1197,
+            1171,
+            942,
+            303,
+            146
+          ]
+        },
+        "18": {
+          "components": 80,
+          "largest": 305797,
+          "outsideLargest": 11332,
+          "topSizes": [
+            305797,
+            6501,
+            1937,
+            1245,
+            1019,
+            327,
+            98,
+            28
+          ]
+        },
+        "26": {
+          "components": 39,
+          "largest": 306201,
+          "outsideLargest": 10928,
+          "topSizes": [
+            306201,
+            6512,
+            1963,
+            1251,
+            1019,
+            98,
+            11,
+            11
+          ]
+        }
+      },
+      "largestRegions6": [
+        {
+          "voxels": 305116,
+          "lo": [
+            2614,
+            89,
+            784
+          ],
+          "hi": [
+            2807,
+            261,
+            984
+          ],
+          "representative": [
+            2753,
+            181,
+            889
+          ]
+        },
+        {
+          "nearestMainCenterMm": 2.894204499740288,
+          "pair": [
+            [
+              2640,
+              111,
+              858
+            ],
+            [
+              2640,
+              115,
+              854
+            ]
+          ],
+          "shortLineMuscleIds": [
+            107,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            107
+          ],
+          "shortLineTissueIds": [
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "voxels": 5078,
+          "lo": [
+            2627,
+            81,
+            794
+          ],
+          "hi": [
+            2683,
+            116,
+            855
+          ],
+          "representative": [
+            2659,
+            95,
+            817
+          ]
+        },
+        {
+          "nearestMainCenterMm": 13.003806074281599,
+          "pair": [
+            [
+              2621,
+              102,
+              857
+            ],
+            [
+              2600,
+              96,
+              844
+            ]
+          ],
+          "shortLineMuscleIds": [
+            107,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            107
+          ],
+          "shortLineTissueIds": [
+            56,
+            5,
+            5,
+            5,
+            5,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            17,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "voxels": 1900,
+          "lo": [
+            2577,
+            74,
+            809
+          ],
+          "hi": [
+            2612,
+            99,
+            848
+          ],
+          "representative": [
+            2594,
+            86,
+            830
+          ]
+        }
+      ],
+      "faceAdjacentMuscleLabels": [
+        {
+          "id": 35,
+          "name": "Right serratus anterior",
+          "voxels": 30713
+        },
+        {
+          "id": 0,
+          "name": "0 / no label in this array",
+          "voxels": 24764
+        },
+        {
+          "id": 56,
+          "name": "Right infraspinatus",
+          "voxels": 3650
+        },
+        {
+          "id": 61,
+          "name": "External intercostal muscle",
+          "voxels": 3262
+        },
+        {
+          "id": 151,
+          "name": "Right serratus posterior superior",
+          "voxels": 2799
+        },
+        {
+          "id": 137,
+          "name": "Right iliocostalis thoracis",
+          "voxels": 2480
+        },
+        {
+          "id": 77,
+          "name": "Internal intercostal muscle",
+          "voxels": 2329
+        },
+        {
+          "id": 88,
+          "name": "Clavicular part of right deltoid",
+          "voxels": 1019
+        },
+        {
+          "id": 79,
+          "name": "Innermost intercostal muscle",
+          "voxels": 814
+        },
+        {
+          "id": 69,
+          "name": "Short head of right biceps brachii",
+          "voxels": 579
+        },
+        {
+          "id": 205,
+          "name": "Right iliocostalis cervicis",
+          "voxels": 445
+        },
+        {
+          "id": 120,
+          "name": "Right pectoralis minor",
+          "voxels": 339
+        }
+      ],
+      "faceAdjacentTissueLabels": [
+        {
+          "id": 56,
+          "name": "muscle",
+          "voxels": 48694
+        },
+        {
+          "id": 34,
+          "name": "fat",
+          "voxels": 15977
+        },
+        {
+          "id": 17,
+          "name": "cortical_bone",
+          "voxels": 8369
+        },
+        {
+          "id": 5,
+          "name": "artery",
+          "voxels": 318
+        },
+        {
+          "id": 82,
+          "name": "vein",
+          "voxels": 98
+        }
+      ],
+      "midpoint": {
+        "vertices": 141364,
+        "faces": 288468,
+        "edgeComponents": 128,
+        "openEdges": 0,
+        "nonManifoldEdges": 345,
+        "opposingWindingFailures": 0,
+        "euler": -2525,
+        "surfaceMm2": 25847.370189005072,
+        "signedVolumeDiagnosticMm3": null
+      },
+      "experiments": {
+        "native-grid SDF": {
+          "vertices": 140287,
+          "faces": 282006,
+          "edgeComponents": 145,
+          "openEdges": 0,
+          "nonManifoldEdges": 345,
+          "opposingWindingFailures": 0,
+          "euler": -371,
+          "surfaceMm2": 25372.013648228934,
+          "signedVolumeDiagnosticMm3": null,
+          "surfaceDistanceMm": {
+            "rawToExperiment": {
+              "n": 2048,
+              "median": 1.4210854715202004e-14,
+              "p95": 9.099386826154683e-14,
+              "max": 0.2744289768427636
+            },
+            "experimentToRaw": {
+              "n": 2048,
+              "median": 1.4210854715202004e-14,
+              "p95": 8.038873388460929e-14,
+              "max": 0.11423974813990313
+            }
+          },
+          "nativeVoxelsReclassified": 0,
+          "topologyMayChange": true
+        },
+        "half-spacing linear SDF": {
+          "vertices": 279987,
+          "faces": 558382,
+          "edgeComponents": 677,
+          "openEdges": 0,
+          "nonManifoldEdges": 24,
+          "opposingWindingFailures": 0,
+          "euler": 820,
+          "surfaceMm2": 24550.397875634808,
+          "signedVolumeDiagnosticMm3": null,
+          "surfaceDistanceMm": {
+            "rawToExperiment": {
+              "n": 2048,
+              "median": 6.355287432313019e-14,
+              "p95": 0.08401872554950952,
+              "max": 0.2740007333505255
+            },
+            "experimentToRaw": {
+              "n": 2048,
+              "median": 2.842170943040401e-14,
+              "p95": 0.06200070941781851,
+              "max": 0.1778163128258767
+            }
+          },
+          "nativeVoxelsReclassified": 0,
+          "topologyMayChange": true
+        }
+      }
+    },
+    "123": {
+      "name": "Right teres minor",
+      "voxelCount": 317872,
+      "sourceOccupancyMm3": 42571.10765089867,
+      "low": [
+        2611,
+        85,
+        873
+      ],
+      "high": [
+        2788,
+        222,
+        1038
+      ],
+      "internalEmptyAxialPlanes": 0,
+      "replayPositionsExact": true,
+      "replayIndicesExact": true,
+      "connectedComponents": {
+        "6": {
+          "components": 9,
+          "largest": 317864,
+          "outsideLargest": 8,
+          "topSizes": [
+            317864,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "18": {
+          "components": 3,
+          "largest": 317870,
+          "outsideLargest": 2,
+          "topSizes": [
+            317870,
+            1,
+            1
+          ]
+        },
+        "26": {
+          "components": 3,
+          "largest": 317870,
+          "outsideLargest": 2,
+          "topSizes": [
+            317870,
+            1,
+            1
+          ]
+        }
+      },
+      "largestRegions6": [
+        {
+          "voxels": 317864,
+          "lo": [
+            2611,
+            85,
+            873
+          ],
+          "hi": [
+            2788,
+            222,
+            1038
+          ],
+          "representative": [
+            2721,
+            143,
+            959
+          ]
+        },
+        {
+          "nearestMainCenterMm": 0.723551124935072,
+          "pair": [
+            [
+              2638,
+              85,
+              890
+            ],
+            [
+              2637,
+              85,
+              889
+            ]
+          ],
+          "shortLineMuscleIds": [
+            123,
+            123
+          ],
+          "shortLineTissueIds": [
+            56,
+            56
+          ],
+          "voxels": 1,
+          "lo": [
+            2637,
+            85,
+            889
+          ],
+          "hi": [
+            2637,
+            85,
+            889
+          ],
+          "representative": [
+            2637,
+            85,
+            889
+          ]
+        },
+        {
+          "nearestMainCenterMm": 2.5064546205223217,
+          "pair": [
+            [
+              2652,
+              125,
+              902
+            ],
+            [
+              2648,
+              123,
+              900
+            ]
+          ],
+          "shortLineMuscleIds": [
+            123,
+            0,
+            0,
+            118,
+            123,
+            0,
+            118,
+            118,
+            123
+          ],
+          "shortLineTissueIds": [
+            56,
+            17,
+            34,
+            56,
+            56,
+            17,
+            56,
+            56,
+            56
+          ],
+          "voxels": 1,
+          "lo": [
+            2648,
+            123,
+            900
+          ],
+          "hi": [
+            2648,
+            123,
+            900
+          ],
+          "representative": [
+            2648,
+            123,
+            900
+          ]
+        }
+      ],
+      "faceAdjacentMuscleLabels": [
+        {
+          "id": 0,
+          "name": "0 / no label in this array",
+          "voxels": 16379
+        },
+        {
+          "id": 56,
+          "name": "Right infraspinatus",
+          "voxels": 6949
+        },
+        {
+          "id": 31,
+          "name": "Spinal part of right deltoid",
+          "voxels": 3444
+        },
+        {
+          "id": 39,
+          "name": "Long head of right triceps brachii",
+          "voxels": 1776
+        },
+        {
+          "id": 118,
+          "name": "Right teres major",
+          "voxels": 1659
+        },
+        {
+          "id": 59,
+          "name": "Acromial part of right deltoid",
+          "voxels": 169
+        },
+        {
+          "id": 107,
+          "name": "Right subscapularis",
+          "voxels": 2
+        }
+      ],
+      "faceAdjacentTissueLabels": [
+        {
+          "id": 56,
+          "name": "muscle",
+          "voxels": 14005
+        },
+        {
+          "id": 34,
+          "name": "fat",
+          "voxels": 11082
+        },
+        {
+          "id": 17,
+          "name": "cortical_bone",
+          "voxels": 5273
+        },
+        {
+          "id": 5,
+          "name": "artery",
+          "voxels": 18
+        }
+      ],
+      "midpoint": {
+        "vertices": 57036,
+        "faces": 114248,
+        "edgeComponents": 3,
+        "openEdges": 0,
+        "nonManifoldEdges": 0,
+        "opposingWindingFailures": 0,
+        "euler": -88,
+        "surfaceMm2": 10528.518810381265,
+        "signedVolumeDiagnosticMm3": 42548.02195060571
+      }
+    }
+  },
+  "clinicalApproval": false,
+  "mayDeploy": false,
+  "browserAssetSha256": "101d58a6ffec269bba616a7c07e55598fc3a53fbe6ec1c61aa4382e76d3e162e",
+  "browserAssetBytes": 1096692
+}

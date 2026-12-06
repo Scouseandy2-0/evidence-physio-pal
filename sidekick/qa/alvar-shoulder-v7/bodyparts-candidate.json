@@ -1,0 +1,233 @@
+{
+  "FJ1500_BP22313_FMA32547_Right infraspinatus.obj": {
+    "sha256": "7729979c6f7311cd1204aef8de5cf6909abd660aa9b1b18b8017b988bd3d2a60",
+    "raw": {
+      "vertices": 743,
+      "faces": 866,
+      "components": 58,
+      "largestVertices": 503,
+      "openEdges": 526,
+      "nonManifoldEdges": 0,
+      "euler": 47,
+      "windingFailures": 0,
+      "bounds": [
+        128.79160000000002,
+        80.75313,
+        124.44000000000005
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 435,
+      "faces": 866,
+      "components": 1,
+      "largestVertices": 435,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 2,
+      "windingFailures": 0,
+      "bounds": [
+        128.79160000000002,
+        80.75313,
+        124.44000000000005
+      ]
+    }
+  },
+  "FJ1504_BP20479_FMA13414_Right subscapularis.obj": {
+    "sha256": "efba92fb01a5177002da240974930972141678a7f77ece9d421fea04a73ca29c",
+    "raw": {
+      "vertices": 2775,
+      "faces": 2092,
+      "components": 495,
+      "largestVertices": 1040,
+      "openEdges": 2494,
+      "nonManifoldEdges": 0,
+      "euler": 482,
+      "windingFailures": 0,
+      "bounds": [
+        102.9348,
+        97.19687,
+        129.63999999999987
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 990,
+      "faces": 2092,
+      "components": 1,
+      "largestVertices": 990,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": -56,
+      "windingFailures": 0,
+      "bounds": [
+        102.9348,
+        97.19687,
+        129.63999999999987
+      ]
+    }
+  },
+  "FJ1506_BP20406_FMA32544_Right supraspinatus.obj": {
+    "sha256": "de9878da3fc40360dfd7e4e510939a77dff99c5290e9efa35c10b705a96192d3",
+    "raw": {
+      "vertices": 843,
+      "faces": 878,
+      "components": 94,
+      "largestVertices": 504,
+      "openEdges": 638,
+      "nonManifoldEdges": 0,
+      "euler": 85,
+      "windingFailures": 0,
+      "bounds": [
+        124.56700000000001,
+        78.94000000000001,
+        35.01999999999998
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 445,
+      "faces": 878,
+      "components": 3,
+      "largestVertices": 429,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 6,
+      "windingFailures": 0,
+      "bounds": [
+        124.56700000000001,
+        78.94000000000001,
+        35.01999999999998
+      ]
+    }
+  },
+  "FJ1508_BP20345_FMA32553_Right teres minor.obj": {
+    "sha256": "75fd77bb9ca7dbd6c9f2486590b60e32e2d708ce3e24448e18a089296aab0673",
+    "raw": {
+      "vertices": 392,
+      "faces": 506,
+      "components": 24,
+      "largestVertices": 289,
+      "openEdges": 248,
+      "nonManifoldEdges": 0,
+      "euler": 15,
+      "windingFailures": 0,
+      "bounds": [
+        85.145,
+        67.9044,
+        96.36000000000013
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 255,
+      "faces": 506,
+      "components": 1,
+      "largestVertices": 255,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 2,
+      "windingFailures": 0,
+      "bounds": [
+        85.145,
+        67.9044,
+        96.36000000000013
+      ]
+    }
+  },
+  "FJ3368_BP23164_FMA23130_Right humerus.obj": {
+    "sha256": "0ad8a599aa3189fe4085c3d2d9b51f38c4aa46dcc8491769b4d5a03fc5666e38",
+    "raw": {
+      "vertices": 2233,
+      "faces": 3784,
+      "components": 79,
+      "largestVertices": 1920,
+      "openEdges": 564,
+      "nonManifoldEdges": 0,
+      "euler": 59,
+      "windingFailures": 0,
+      "bounds": [
+        100.751,
+        49.179899999999996,
+        307.3399999999999
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 1894,
+      "faces": 3784,
+      "components": 1,
+      "largestVertices": 1894,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 2,
+      "windingFailures": 0,
+      "bounds": [
+        100.751,
+        49.179899999999996,
+        307.3399999999999
+      ]
+    }
+  },
+  "FJ3384_BP23090_FMA13395_Right scapula.obj": {
+    "sha256": "3873c4310d32f3269af812eac978aa32292359f5bd4af7f7e422b7f87b835a6f",
+    "raw": {
+      "vertices": 13118,
+      "faces": 26172,
+      "components": 2,
+      "largestVertices": 13115,
+      "openEdges": 80,
+      "nonManifoldEdges": 0,
+      "euler": -8,
+      "windingFailures": 0,
+      "bounds": [
+        109.4102,
+        107.93875,
+        165.89999999999986
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 13088,
+      "faces": 26172,
+      "components": 1,
+      "largestVertices": 13088,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 2,
+      "windingFailures": 0,
+      "bounds": [
+        109.4102,
+        107.93875,
+        165.89999999999986
+      ]
+    }
+  },
+  "FJ6462_BP23164_FMA23130_Right humerus.obj": {
+    "sha256": "fe018e21736f20efaf08a7329b250e43d6909d52c5ec3a3000fc14a1fea5f1a2",
+    "raw": {
+      "vertices": 2181,
+      "faces": 3710,
+      "components": 75,
+      "largestVertices": 1879,
+      "openEdges": 546,
+      "nonManifoldEdges": 0,
+      "euler": 53,
+      "windingFailures": 0,
+      "bounds": [
+        100.751,
+        49.3032,
+        307.23
+      ]
+    },
+    "coincidentVertexDiagnostic": {
+      "vertices": 1857,
+      "faces": 3710,
+      "components": 1,
+      "largestVertices": 1857,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "euler": 2,
+      "windingFailures": 0,
+      "bounds": [
+        100.751,
+        49.3032,
+        307.23
+      ]
+    }
+  }
+}

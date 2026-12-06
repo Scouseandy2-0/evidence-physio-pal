@@ -1,0 +1,127 @@
+[
+  {
+    "axis": 0,
+    "region": 2,
+    "eligibleLines": 123,
+    "endpoints": [
+      [
+        2681,
+        94,
+        802
+      ],
+      [
+        2706,
+        94,
+        802
+      ]
+    ],
+    "center": [
+      2693,
+      94,
+      802
+    ],
+    "voidRunVoxels": 24,
+    "voidRunMm": 12.279069767441861,
+    "interveningMuscleCounts": {
+      "0": 24
+    },
+    "interveningTissueCounts": {
+      "cortical_bone": 24
+    }
+  },
+  {
+    "axis": 0,
+    "region": 3,
+    "eligibleLines": 5,
+    "endpoints": [
+      [
+        2593,
+        96,
+        845
+      ],
+      [
+        2630,
+        96,
+        845
+      ]
+    ],
+    "center": [
+      2611,
+      96,
+      845
+    ],
+    "voidRunVoxels": 36,
+    "voidRunMm": 18.41860465116279,
+    "interveningMuscleCounts": {
+      "0": 21,
+      "35": 8,
+      "61": 7
+    },
+    "interveningTissueCounts": {
+      "artery": 2,
+      "cortical_bone": 19,
+      "muscle": 15
+    }
+  },
+  {
+    "axis": 1,
+    "region": 2,
+    "eligibleLines": 74,
+    "endpoints": [
+      [
+        2628,
+        99,
+        850
+      ],
+      [
+        2628,
+        111,
+        850
+      ]
+    ],
+    "center": [
+      2628,
+      105,
+      850
+    ],
+    "voidRunVoxels": 11,
+    "voidRunMm": 5.627906976744186,
+    "interveningMuscleCounts": {
+      "35": 11
+    },
+    "interveningTissueCounts": {
+      "muscle": 11
+    }
+  },
+  {
+    "axis": 2,
+    "region": 2,
+    "eligibleLines": 205,
+    "endpoints": [
+      [
+        2627,
+        112,
+        851
+      ],
+      [
+        2627,
+        112,
+        866
+      ]
+    ],
+    "center": [
+      2627,
+      112,
+      858
+    ],
+    "voidRunVoxels": 14,
+    "voidRunMm": 7.162790697674419,
+    "interveningMuscleCounts": {
+      "35": 13,
+      "61": 1
+    },
+    "interveningTissueCounts": {
+      "muscle": 14
+    }
+  }
+]
