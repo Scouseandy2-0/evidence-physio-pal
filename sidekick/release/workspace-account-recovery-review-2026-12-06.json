@@ -1,0 +1,42 @@
+{
+  "kind": "workspace-account-recovery-browser-asset-review",
+  "deploymentAllowed": false,
+  "baseSource": "835f75f500026687b9e81b2a654c19ebc36a4866",
+  "lastHostedCandidateWorkerSha256": "5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db",
+  "assets": {
+    "app.js": {
+      "sha256": "d5ed5c2642a2c0af79ae65620f70b2d57a92d32a7b3873d93bc396e913d9b402",
+      "bytes": 320913
+    },
+    "help.js": {
+      "sha256": "b3ca2109e08cc58cc18dc61550453cd462d71804bf2b8b54772c993bb1b9e488",
+      "bytes": 6576
+    },
+    "portfolio.js": {
+      "sha256": "70cd06ec56ea18f0906698c3833b32b0cd2e32255db8832f44437e4063379478",
+      "bytes": 17798
+    },
+    "study.js": {
+      "sha256": "1ff44de32097ff07967349517fa76fd3e1ca476e404a96eb7475bfb38dcddcf7",
+      "bytes": 11484
+    },
+    "styles.css": {
+      "sha256": "13f2102cb2f5fd8284645d44d5566b88b6ac1f78ba8cdc47cc7f721e8c9d26ae",
+      "bytes": 44146
+    },
+    "support.html": {
+      "sha256": "712a614bb07f7a5a88f1b359928672998fa84817ad21bcb12935744716f8f346",
+      "bytes": 9747
+    },
+    "sync.js": {
+      "sha256": "f1533d7277be76acd7a88e17f00152dd0bd39daf2109f12015e825d62713d521",
+      "bytes": 19223
+    }
+  },
+  "serverSources": {
+    "billing.js": {
+      "sha256": "35e78eb7f5a7cd4b76b4c717315de3b6c4d7571130e957e1d9815d51c3afe41d",
+      "bytes": 13567
+    }
+  }
+}

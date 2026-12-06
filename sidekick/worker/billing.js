@@ -111,9 +111,9 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
  // stop processing renewals, refunds and cancellation notifications.
  const available=url.pathname==='/api/billing/checkout'?billingReady(env):billingConfigured(env);
  if(!env.DB||!available)return memberJSON({error:'Paid subscriptions are not open yet. No payment has been taken.'},503);
- const stripe=clientFactory(env);
  if(url.pathname==='/api/billing/webhook'){
   try{
+   const stripe=clientFactory(env);
    const raw=await readBounded(request,1024*1024);
    const event=await stripe.webhooks.constructEventAsync(raw,request.headers.get('stripe-signature')||'',env.STRIPE_WEBHOOK_SECRET,300,Stripe.createSubtleCryptoProvider());
    if(event.livemode!==(env.STRIPE_MODE==='live'))return memberJSON({error:'Billing mode mismatch'},400);
@@ -125,11 +125,10 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
  if(!sameOrigin(request))return memberJSON({error:'Request origin does not match.'},403);
  let phase='membership_storage';
  try{
-  await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
   let row=await memberRow(env,owner);
   if(url.pathname==='/api/billing/portal'){
-   if(!row.stripe_customer_id)return memberJSON({error:'No billing account is linked to this account.'},409);
-   phase='account';await verifyStripeAccount(stripe,env);
+   if(!row?.stripe_customer_id)return memberJSON({error:'No billing account is linked to this account.'},409);
+   phase='account';const stripe=clientFactory(env);await verifyStripeAccount(stripe,env);
    phase='portal';const portal=await stripe.billingPortal.sessions.create({customer:row.stripe_customer_id,configuration:env.STRIPE_PORTAL_CONFIGURATION,return_url:`${url.origin}/#plans`});
    if(env.STRIPE_MODE==='test'&&/^[a-f0-9]{24}$/.test(qa.fixtureRun??'')&&owner==='billing-qa-'+qa.fixtureRun&&typeof qa.onPortalCreated==='function'){
     qa.onPortalCreated(portal,row.stripe_customer_id);
@@ -137,11 +136,18 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
    return memberJSON({url:portal.url});
   }
   if(url.pathname!=='/api/billing/checkout')return memberJSON({error:'Not found'},404);
-  const body=JSON.parse(await readBounded(request,1024));if(!['monthly','annual'].includes(body.interval))return memberJSON({error:'Choose monthly or annual billing.'},400);
-  if(row.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
-  phase='account';await verifyStripeAccount(stripe,env);
+  let body;try{body=JSON.parse(await readBounded(request,1024));}catch{return memberJSON({error:'Choose monthly or annual billing.'},400);}
+  if(!['monthly','annual'].includes(body?.interval))return memberJSON({error:'Choose monthly or annual billing.'},400);
+  if(row?.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
+  phase='account';const stripe=clientFactory(env);await verifyStripeAccount(stripe,env);
   phase='price';const priceId=checkoutPriceId(env,body.interval);
   await verifyCheckoutPrice(stripe,env,body.interval,priceId);
+  if(!row){
+   phase='membership_storage';
+   await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
+   row=await memberRow(env,owner);
+   if(!row||row.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
+  }
   if(!row.stripe_customer_id){
    phase='customer';
    const fixture=/^[a-f0-9]{24}$/.test(qa.fixtureRun??'')&&env.STRIPE_MODE==='test'&&owner==='billing-qa-'+qa.fixtureRun;

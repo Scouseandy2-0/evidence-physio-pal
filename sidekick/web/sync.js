@@ -60,6 +60,8 @@ export class WorkspaceSync {
       const data = await this.request();
       if (!data.account?.id || !Number.isSafeInteger(data.revision) || data.revision < 0) throw new Error('Unexpected account response.');
       const remote = validateWorkspace(data.workspace);
+      if(this.account?.id===data.account.id&&data.revision<this.revision)
+        throw new Error('The account returned an older version. Your device changes remain; try the connection again.');
       if(this.account&&this.account.id!==data.account.id)this.#detachAccount();
       this.membership = data.membership || {kind:'free'}; this.account = data.account; this.revision = data.revision; this.updatedAt = data.updatedAt;
       const parked=this.#parked.get(this.account.id);
@@ -120,6 +122,13 @@ export class WorkspaceSync {
           this.cache(); this.onData(remote);
           this.emit('error', 'A pending device copy failed validation. Your account records are shown unchanged. Export the device recovery copy from Backups & privacy before correcting and importing it, or review recovery options to use the account version.');
           return;
+        }
+        // A write can commit before the browser loses its acknowledgement.
+        // Only identical validated records on a newer account revision can
+        // confirm the device copy without writing or merging anything.
+        if(this.revision>this.pendingBaseRevision&&JSON.stringify(remote)===JSON.stringify(this.pending)){
+          this.pending=null;this.pendingBaseRevision=null;this.cache();
+          this.onData(remote);this.emit('saved');this.checkLegacy();return;
         }
         if(restoredFromTab)this.cache();
         this.onData(this.pending);

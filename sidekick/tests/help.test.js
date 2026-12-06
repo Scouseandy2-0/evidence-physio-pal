@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {guideProgress,guideHidden,setGuideHidden,buildProblemReport,appRelease} from '../web/help.js';
 test('guide progress reflects existing saved items and never treats notes as proof of reading',()=>{
  assert.equal(guideProgress({}).filter(s=>s.done).length,0);
- const progress=guideProgress({saved:[{}],appraisals:[],reflections:[{}]});assert.deepEqual(progress.map(s=>s.done),[true,false,true]);assert.equal(progress[1].route,'appraisal');
+ const progress=guideProgress({saved:[{}],appraisals:[],reflections:[{}]});assert.deepEqual(progress.map(s=>s.done),[true,false,true]);assert.equal(progress[1].route,'library');
 });
 test('guide dismissal is reversible and handles unavailable or corrupt storage',()=>{
  const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};

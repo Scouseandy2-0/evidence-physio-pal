@@ -9,7 +9,7 @@ test('guide routes an empty library to Research and describes optional standalon
  assert.match(empty[1].detail,/Open a paper and choose Appraise/);
  assert.match(empty[2].detail,/without a paper/);
  const saved=guideProgress({saved:[{id:'MED:1'}],appraisals:[],reflections:[{}]});
- assert.equal(saved[1].route,'appraisal');
+ assert.equal(saved[1].route,'library');
  assert.equal(saved[1].done,false);
  assert.match(saved[2].detail,/planned action/);
  const completed=guideProgress({appraisals:[{}]});

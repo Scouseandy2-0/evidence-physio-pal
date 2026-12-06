@@ -112,28 +112,48 @@ export function scheduledRevision(sets,now=new Date()) {
 }
 
 export function createLearningPreferenceClient(accountId,fetcher=fetch) {
- let snapshot=null, pending=null;
- const request=async (method,body)=>{
+ let snapshot=null, pending=null, knownRevision=-1, lastConfirmed=null;
+ const choices=['goalMinutes','unitBookmarks','packBookmarks'];
+ const sameChoices=(left,right)=>choices.every(key=>JSON.stringify(left[key])===JSON.stringify(right[key]));
+ const publicSnapshot=()=>structuredClone(snapshot);
+ const confirm=async (method,body)=>{
   const response=await fetcher('/api/learning-preferences',{
    method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(7000),
    ...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})
   });
-  if(!response.ok)throw Error(response.status===409?'Changed elsewhere. Reload account choices before editing.':'Account choices could not be checked. No retry was queued.');
+  if(!response.ok)throw Error(response.status===409?'Changed elsewhere. Reload account choices before editing.':
+   method==='PUT'?'Save not confirmed. Reload account choices to check what was saved. Nothing will retry automatically.':'Account choices could not be checked. No retry was queued.');
   const data=await response.json();
-  if(data.accountId!==accountId||!Number.isSafeInteger(data.revision)||data.revision<0||
+  if(data?.accountId!==accountId||!Number.isSafeInteger(data.revision)||data.revision<0||data.revision>=Number.MAX_SAFE_INTEGER||
     ![0,30,60,120,240,480].includes(data.goalMinutes)||!['unitBookmarks','packBookmarks'].every(key=>
-     Array.isArray(data[key])&&data[key].length<=16&&data[key].every(id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id))))throw Error('Invalid account response. Reload account choices.');
-  return snapshot=data;
+     Array.isArray(data[key])&&data[key].length<=16&&new Set(data[key]).size===data[key].length
+     &&data[key].every(id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id))))throw Error('Invalid account response. Reload account choices.');
+  if(method==='PUT'&&(data.revision!==body.revision+1||!sameChoices(data,body)))
+   throw Error('Save not confirmed. Reload account choices to check what was saved.');
+  if(data.revision<knownRevision||(data.revision===knownRevision&&lastConfirmed&&!sameChoices(data,lastConfirmed)))
+   throw Error('The account returned older or inconsistent choices. Reload before editing.');
+  snapshot={accountId,revision:data.revision,goalMinutes:data.goalMinutes,unitBookmarks:[...data.unitBookmarks],packBookmarks:[...data.packBookmarks]};
+  knownRevision=snapshot.revision;lastConfirmed=snapshot;
+  return publicSnapshot();
  };
  const perform=(method,body)=>{
-  pending=request(method,body).catch(error=>{snapshot=null;throw error;}).finally(()=>{pending=null;});
+  pending=confirm(method,body).catch(error=>{
+   snapshot=null;
+   if(error instanceof TypeError||error instanceof SyntaxError||['TimeoutError','AbortError'].includes(error?.name))
+    throw Error(method==='PUT'?'Save not confirmed. Reload account choices to check what was saved. Nothing will retry automatically.':'Could not load account choices. Try reloading.');
+   throw error;
+  }).finally(()=>{pending=null;});
   return pending;
  };
  return {
-  load:(refresh=false)=>pending||(snapshot&&!refresh?Promise.resolve(snapshot):perform('GET')),
+  load:(refresh=false)=>pending||(snapshot&&!refresh?Promise.resolve(publicSnapshot()):perform('GET')),
   save(fields){
    if(pending||!snapshot)return Promise.reject(Error('Wait for account choices or reload before saving.'));
-   return perform('PUT',{...snapshot,...fields,accountId,revision:snapshot.revision});
+   if(!fields||typeof fields!=='object'||Array.isArray(fields)||Object.keys(fields).some(key=>!choices.includes(key)))
+    return Promise.reject(Error('Choose valid learning preferences.'));
+   const next={...snapshot,...structuredClone(fields)};
+   if(sameChoices(next,snapshot))return Promise.resolve(publicSnapshot());
+   return perform('PUT',next);
   }
  };
 }

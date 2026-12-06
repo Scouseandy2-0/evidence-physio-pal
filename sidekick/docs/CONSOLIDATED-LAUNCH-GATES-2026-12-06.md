@@ -109,6 +109,69 @@ paper with linked CPD without using search, then return to the last teaching
 draft; measure if the new organisation saves time rather than counting
 filter usage. No recruitment or tracking was enabled.
 
+## Account recovery and first-use candidate (local; not promoted)
+
+Starts from `835f75f500026687b9e81b2a654c19ebc36a4866`, retaining the
+workspace polish. The [review manifest](../release/workspace-account-recovery-review-2026-12-06.json)
+pins seven browser files and the billing source by bytes and SHA-256.
+From this revision and `sidekick/`, run
+`node scripts/prepare-workspace-polish-review.mjs "$(mktemp -d)/review" --account-recovery`
+to package the scoped sources. It does not operate on Cloudflare or Stripe.
+Build the independent local preview normally with pinned dependencies; the
+review package is not a promotion artefact or a new hosted pass.
+
+- **Workspace recovery:** when a connection drops after saving, a later
+  reload confirms a newer account snapshot only if the entire validated
+  workspace is identical to the pending device copy. No second write or
+  merge in that case. Different records still need explicit recovery.
+  A same-account read cannot roll back a newer confirmed revision. The
+  retry button for unreadable device storage retries the read rather than
+  a save and never clears an unreadable copy.
+- **Learning choices:** the separate account preferences pilot requires a
+  matching one-revision acknowledgement. Stale, inconsistent or uncertain
+  results stop edits until an explicit reload; no automatic replay or
+  browser substitution. Identical changes skip the write. Existing
+  account isolation, opt-in flag, database and export contract are retained.
+- **First minutes and support:** Overview now links to the next useful
+  step; an unappraised saved paper sends the learner to Saved papers,
+  not an empty appraisal list. Student and FCP shortcuts avoid a forced
+  journey. Support clarifies Home Screen sign-in, the tab demo versus
+  an account trial, and that Free still reads/exports existing records.
+- **Billing/entitlement:** unauthenticated, wrong-origin, unlinked portal
+  and invalid checkout requests do not start the Stripe client or create
+  membership rows. Existing customers keep access to their linked portal
+  when new sales are closed. Local Stripe SDK fixtures passed valid
+  checkout, catalog guards, cancellation/revocation, failed-payment,
+  refund and event replay checks. No remote account, key, price, portal,
+  merchant/live flag or subscription was changed. Prior hosted sandbox
+  evidence is still for its earlier build; verify this delta in a
+  disposable sandbox before enabling paid service.
+- **Verification:** 54 focused checks passed across workspace recovery,
+  preference conflicts, account learning, support and mock billing.
+  Local Chromium followed first-run routes, study/revision and FCP
+  journeys, filtered export downloads, support FAQ and workspace
+  recovery using fictional records and temporary SQLite. The packaged
+  protected preview check verified signed-out denial, invite admission,
+  disabled billing, and fail-closed binding degradation. No physical
+  browser/install, hosted sync or public/private beta acceptance claimed.
+- **Education reviewer preparation:** developer-checked `find-filters`
+  against the [PubMed User Guide, Filters](https://pubmed.ncbi.nlm.nih.gov/help/#filters)
+  (index-dependent filters can omit records; an empty result is not a
+  proof of absence); checked `results-ci` and `results-importance` against
+  [Cochrane Handbook chapter 15, §15.3.1–15.3.3](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)
+  (distinguish interval/direction and effect size from p-value).
+  These checks do not certify content or amend the exact-draft inventory.
+
+**Consolidated owner handoff, deferred:** no action now. When available,
+batch one gated exact-candidate Mac/iPhone walkthrough and fixture
+teardown. Include save recovery, install/reopen/sign-out and export
+smokes; use fictional records only. Keep learning-preference pilot and
+billing flags off. Authorise any protected rollout separately after
+candidate-specific hosted evidence. Independent educational and security
+reviews, commercial/IP clearance and actual customer acceptance are
+separate gates; no outreach, public deployment, live billing, anatomy
+work or additional spend.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |

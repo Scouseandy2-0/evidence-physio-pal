@@ -5,10 +5,10 @@ export function guideProgress(workspace = {}) {
   const has = key => Array.isArray(workspace?.[key]) && workspace[key].length > 0;
   const saved=has('saved'), appraised=has('appraisals'), reflected=has('reflections');
   return [
-    {title:'Keep a real paper',route:'research',done:saved,detail:saved
-      ? 'You have a saved paper. In Research, follow another question or open the original of the paper you plan to use.'
+    {title:'Keep a real paper',route:saved?'library':'research',done:saved,detail:saved
+      ? 'Open your saved papers to return to a source you want to read.'
       : 'Search a topic or PMID, open the original source and save a paper you want to look at again.'},
-    {title:'Question what you read',route:saved||appraised?'appraisal':'research',done:appraised,detail:appraised
+    {title:'Question what you read',route:appraised?'appraisal':saved?'library':'research',done:appraised,detail:appraised
       ? 'Review a saved appraisal. Update the reading basis and notes if you have since read more of the paper.'
       : saved ? 'Open a saved paper and choose Appraise. Record whether you read the abstract or full text and add your own findings.'
       : 'Start in Research. Open a paper and choose Appraise to save it and write down what you read.'},

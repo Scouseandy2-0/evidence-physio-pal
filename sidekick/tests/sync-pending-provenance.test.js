@@ -128,3 +128,41 @@ test('recovering a corrected backup preserves valid pending work from before the
  const account=f.client();await account.sync.init();
  assert.deepEqual(account.records.reflections.map(r=>r.id),['prior-valid-pending','corrected-import']);
 });
+
+test('reload confirms an identical committed copy after the connection lost the acknowledgement',async t=>{
+ const f=fixture(t),storage=memory();
+ const phone=f.client(storage,async(path,options)=>{
+  const response=await f.fetcher(path,options);
+  if(options.method==='PUT'){assert.equal(response.status,200);throw Error('Connection dropped before response');}
+  return response;
+ });
+ await phone.sync.init();
+ phone.sync.queue(dataFor('committed-before-timeout'));
+ await phone.sync.flush();
+ assert.equal(phone.sync.status,'offline');
+ assert.equal(JSON.parse(storage.getItem(cacheKey)).revision,0);
+ const reopened=f.client(storage);
+ await reopened.sync.init();
+ assert.equal(reopened.sync.status,'saved');
+ assert.equal(reopened.sync.pending,null);
+ assert.equal(reopened.records.reflections[0].id,'committed-before-timeout');
+ assert.equal(JSON.parse(storage.getItem(cacheKey)).pending,null);
+ assert.equal(f.writes.length,1);
+});
+
+test('same-account connection check cannot replace a newer confirmed workspace with an older read',async t=>{
+ const f=fixture(t);
+ let stale;
+ const phone=f.client(memory(),async(path,options)=>{
+  if(stale&&options.method==='GET')return Response.json(stale);
+  return f.fetcher(path,options);
+ });
+ await phone.sync.init();
+ stale=await (await f.fetcher('/api/workspace',{method:'GET'})).json();
+ phone.sync.queue(dataFor('newer-confirmed'));
+ await phone.sync.flush();
+ await phone.sync.init();
+ assert.equal(phone.sync.status,'offline');
+ assert.equal(phone.sync.revision,1);
+ assert.equal(f.writes.length,1);
+});

@@ -449,3 +449,16 @@ test('closed sales return a no-payment message without contacting Stripe but kee
   assert.equal(webhook.status, 200);
   assert.equal((await membershipFor(request(), env)).kind, 'paid');
 });
+
+test('non-actionable checkout and portal requests do not initialise Stripe or create membership rows',async()=>{
+ const DB=db(),env=ready(DB);
+ let factories=0;
+ const client=()=>{factories++;throw new Error('No provider call expected');};
+ assert.equal((await billingAPI(request('/api/billing/portal',null,'POST'),env,client)).status,401);
+ assert.equal((await billingAPI(request('/api/billing/portal','a','POST',undefined,{origin:'https://other.example'}),env,client)).status,403);
+ assert.equal((await billingAPI(request('/api/billing/portal','a','POST'),env,client)).status,409);
+ assert.equal((await billingAPI(request('/api/billing/checkout','a','POST',{interval:'invalid'}),env,client)).status,400);
+ assert.equal((await billingAPI(request('/api/billing/checkout','a','POST'),env,client)).status,400);
+ assert.equal(await DB.prepare('SELECT owner_id FROM memberships WHERE owner_id = ?').bind('a').first(),null);
+ assert.equal(factories,0);
+});

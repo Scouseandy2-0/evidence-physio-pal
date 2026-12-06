@@ -58,3 +58,32 @@ test('revision suggestions use the saved last rating, skip new or reset cards an
  assert.deepEqual(scheduledRevision([set],new Date('2026-12-04T14:00:00Z'))[0].due,['a','c','b','e']);
  assert.deepEqual(set.cards.map(x=>x.id),['a','b','c','d','e']);
 });
+
+test('preference recovery requires matching acknowledgements and reloads without resending writes',async()=>{
+ let puts=0,gets=0,mode='normal';
+ let remote={accountId:'a',revision:2,goalMinutes:30,unitBookmarks:['finding-papers'],packBookmarks:[]};
+ const client=createLearningPreferenceClient('a',async(_,{method,body})=>{
+  if(method==='GET'){gets++;return Response.json(remote);}
+  puts++;
+  const next={...JSON.parse(body),revision:remote.revision+1};
+  if(mode==='mismatch')return Response.json({...next,goalMinutes:480});
+  remote=next;
+  if(mode==='lost')throw new TypeError('offline');
+  return Response.json(remote);
+ });
+ const initial=await client.load();
+ initial.unitBookmarks.push('bad-mutation');
+ assert.deepEqual((await client.load()).unitBookmarks,['finding-papers']);
+ await client.save({goalMinutes:30});
+ assert.equal(puts,0);assert.equal(gets,1);
+ mode='mismatch';await assert.rejects(client.save({goalMinutes:60}),/Save not confirmed/);
+ await assert.rejects(client.save({goalMinutes:60}),/reload/);
+ assert.equal((await client.load(true)).goalMinutes,30);
+ mode='lost';await assert.rejects(client.save({goalMinutes:60}),/Nothing will retry automatically/);
+ assert.equal((await client.load(true)).goalMinutes,60);
+ assert.equal(puts,2);
+ remote={...remote,revision:2};
+ await assert.rejects(client.load(true),/older or inconsistent/);
+ await assert.rejects(client.save({goalMinutes:120}),/reload/);
+ assert.equal(puts,2);
+});

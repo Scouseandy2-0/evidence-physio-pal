@@ -13,7 +13,7 @@ const draft=(input={},context={})=>buildProblemReport({category:'saving',descrip
 
 test('support jump links resolve once to focusable, clearly labelled headings',()=>{
  const links=[...support.querySelectorAll('nav[aria-label="Jump to a help topic"] a')];
- assert.equal(links.length,7);
+ assert.equal(links.length,8);
  assert.equal(new Set(links.map(link=>link.getAttribute('href'))).size,links.length);
  for(const link of links){
   const href=link.getAttribute('href'),target=support.getElementById(href.slice(1));
@@ -66,4 +66,14 @@ test('readiness wording separates demonstrated and local results from remaining 
  assert.match(byId.get('V1-D'),/wider retention\/device gates remain open/);
  assert.match(byId.get('V1-S'),/independent review pending/);
  assert.match(byId.get('V1-F'),/independent clinical review pending/);
+});
+
+test('support separates trial, downgrade, and sign-out from live billing',()=>{
+ const faq=support.getElementById('plans-faq').parentNode;
+ assert.equal(faq.querySelectorAll('details').length,4);
+ assert.match(faq.textContent,/does not convert to a paid subscription automatically/);
+ assert.match(faq.textContent,/read and export the work you already saved/);
+ assert.match(faq.textContent,/Creating more records above that limit is blocked/);
+ assert.match(faq.textContent,/separate from signing out/);
+ assert.equal(faq.querySelector('[href="/cancellation.html"]').textContent,'cancellation and refunds');
 });

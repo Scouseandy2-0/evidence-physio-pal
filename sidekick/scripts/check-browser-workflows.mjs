@@ -45,8 +45,23 @@ try{
   else{assert.equal(bytes.subarray(0,2).toString(),'PK');const zip=unzipSync(bytes);text=strFromU8(zip['word/document.xml']);assert.ok(zip['[Content_Types].xml']);}
   downloads.push({kind:portfolio?'portfolio':download.suggestedFilename().split('-')[1],format,bytes:bytes.length});if(!portfolio)await close();return text;
  }
+ await go('home');
+ const guide=page.getByRole('region',{name:'Your first useful steps'});
+ assert.equal(await guide.getByRole('link',{name:'Continue in Research'}).getAttribute('href'),'#research');
+ await guide.getByRole('button',{name:'Open getting-started guide'}).click();
+ assert.equal(await page.getByRole('link',{name:'Open student learning'}).getAttribute('href'),'#learn');
+ assert.equal(await page.getByRole('link',{name:'Open FCP teaching'}).getAttribute('href'),'#fcp');
+ await close();
+ const help=await context.newPage();
+ await help.goto(base+'/support.html#plans-faq');
+ await help.getByText('What happens to my saved work when I move to Free?',{exact:true}).click();
+ await help.getByText(/You can still read and export the work/).waitFor();
+ await help.close();
+ checks.push('new users can choose research, student learning or FCP; support explains downgrade without opening checkout');
  await go('research');await page.locator('#research-search input').fill('PMID 123');await page.locator('#research-search button[type=submit]').click();await page.locator('[data-save="MED:123"]').first().click();await saved();assert.equal((await workspace()).saved[0].pmid,'123');
  checks.push('research fixture → save through real Worker API');
+ await go('home');
+ assert.equal(await guide.getByRole('link',{name:'Continue in Saved papers'}).getAttribute('href'),'#library');
  await go('library');await page.locator('[data-appraise="MED:123"]').click();
  await page.locator('#appraisal-basis').selectOption('abstract');await page.locator('#appraisal-basis').dispatchEvent('input');
  await page.locator('#appraisal-design').fill('Fictional design recorded for software QA');
