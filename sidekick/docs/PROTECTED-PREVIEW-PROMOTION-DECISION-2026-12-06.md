@@ -107,10 +107,25 @@ signed-out denial, and asset bytes. No claim of a main hosted retest.
    roll back code on the *same* D1. Do not revert to the archived
    incumbent or restore D1. Record scope and exact result.
 
-**Hold:** the main preview readback and the affected hosted smoke passed.
-Neither package is staged on main; review route/asset retention in that
-specific inactive save and request separate approval. No account
-changes, deployment or access expansion performed.
+## Inactive staging receipt (6 December 2026)
+
+- Current serving version: `49165ebf-543b-4a10-be51-1a5bab44eb19`, at 100%.
+- Saved inactive rollback floor: `36b74f3d-52d6-443c-abde-1e42ede466ae`.
+- Saved inactive candidate: `a0667ea8-487c-496d-b92e-aab38e6e997f`.
+- Owner's Mac verification at helper commit
+  `5561088d7644837118b217a1016027ac25b64707` confirmed the reopened
+  candidate code hash, matching version settings and bindings, and both
+  extra Version URLs rejected at Cloudflare's edge. The reopened rollback
+  hash matched separately. The usual endpoint still requires sign-in.
+- The Cloudflare Domains dashboard showed the ordinary Worker URL enabled
+  and the Worker-wide Preview URLs switch off. No setting change was needed.
+- No deployment, migrations, live billing, pilot activation or real data write.
+
+**Hold before traffic:** inactive staging is complete. The full asset
+inventory/retention must still be confirmed independently; seeing the same
+`ASSETS` binding is not that confirmation. No traffic promotion is authorised.
+After that check, present the exact candidate and rollback IDs for separate
+owner approval.
 
 ## Device acceptance still not explicit
 
