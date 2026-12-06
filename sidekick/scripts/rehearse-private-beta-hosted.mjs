@@ -6,16 +6,18 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
+const acceptance=process.argv[2]==='--acceptance';
 const dir=await mkdtemp(join(tmpdir(),'sidekick-hosted-rehearsal-')), pkg=join(dir,'pkg');
 const db=new DatabaseSync(':memory:');
 const network=globalThis.fetch;
 globalThis.fetch=()=>{throw Error('No network in rehearsal');};
 try{
- execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,'physiosidekick-research-qa-00aabbccdd112233','11111111-1111-1111-8111-111111111111'],{stdio:'pipe'});
+ execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,'physiosidekick-research-qa-00aabbccdd112233','11111111-1111-1111-8111-111111111111',...(acceptance?['--acceptance']:[])],{stdio:'pipe'});
  db.exec(await readFile(join(pkg,'seed.sql'),'utf8'));
  const secrets=JSON.parse(await readFile(join(pkg,'secrets.json'),'utf8'));
- for(const variant of ['candidate','rollback']){
+ for(const variant of (acceptance?['candidate']:['candidate','rollback'])){
   const module=await import(pathToFileURL(join(pkg,variant,'worker.mjs')));
   const env={...secrets,PREVIEW_LOGIN_LIMITER:{limit:async()=>({success:true})},
    ASSETS:{fetch:async req=>{
@@ -29,7 +31,11 @@ try{
    };}};}}};
   assert.equal((await module.default.fetch(new Request('https://physiosidekick-preview.theconfidentphysio.workers.dev/app.js',
    {headers:{'x-sidekick-qa':secrets.QA_RUN_TOKEN}}),env,{})).status,404);
-  console.log(await verify(pkg,variant,req=>module.default.fetch(req,env,{})));
+  const send=req=>module.default.fetch(req,env,{});
+  if(acceptance){
+   await checkAcceptanceAccess(pkg,send);
+   console.log('LOCAL ACCEPTANCE ACCESS PASSED: protected shell, fictional trial and closed billing.');
+  }else console.log(await verify(pkg,variant,send));
  }
  console.log('LOCAL REHEARSAL ONLY: no Cloudflare or Stripe operation.');
 }finally{globalThis.fetch=network;db.close();await rm(dir,{recursive:true,force:true});}

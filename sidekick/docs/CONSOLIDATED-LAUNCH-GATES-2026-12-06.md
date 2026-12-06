@@ -2,7 +2,18 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: exact protected Cloudflare QA passed
+## Current checkpoint: private device acceptance prepared
+
+The [MacBook and iPhone checklist](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
+covers the same protected candidate bytes already verified in Cloudflare
+QA. The isolated browser session uses the app's password and account
+gates, a fresh fictional trial workspace and a hard expiry. Local
+browser-request rehearsal passed; actual owner acceptance and hosted
+fixture creation are still pending. No repeat of hosted rollback testing,
+anatomy assets, public registration, optional provider/sync activation,
+or Stripe access. Protected promotion remains a separate decision.
+
+## Earlier checkpoint: exact protected Cloudflare QA passed
 
 The owner ran the approved MacBook session from
 `87fc594800e361c9dc4a4a83aa5d78347ad3836c` on 6 December 2026.
@@ -334,7 +345,7 @@ rollback version cannot read the active workspace schema, stop instead.
 ### Current consolidated owner action checklist
 
 1. **Cloudflare QA done.** Revoke the temporary token if it is still active. No repeat run or main preview change is needed. The Stripe sandbox lifecycle is separate and remains on hold pending its signed handler verification.
-2. **Before inviting the private cohort:** review operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Physical Mac/iPhone walkthrough stays deferred until requested.
+2. **Before inviting the private cohort:** review operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Complete the separately scoped MacBook/iPhone acceptance walkthrough. No rollout or invitations yet.
 3. **Before presenting the learning packs as reviewed or opening public/paid access:** obtain independent educational and security review within exact scope, approve retention/erasure and support operations, settle permissions for any suppliers used, resolve commercial/IP and insolvency clearance, and validate willingness to pay and repeat use. Live billing and public launch require explicit approval.
 
 The owner and testing notes below are historical receipts, not additional

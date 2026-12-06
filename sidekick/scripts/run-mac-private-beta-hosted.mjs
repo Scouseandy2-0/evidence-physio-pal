@@ -4,6 +4,8 @@ import {execFileSync} from 'node:child_process';
 import {randomBytes,createHash} from 'node:crypto';
 import {readFile,mkdir,rm,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {createInterface} from 'node:readline/promises';
+import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
 
 const CF='671951196d158c64338d275cbf853653', main='physiosidekick-preview';
@@ -13,7 +15,10 @@ const WATCH=AbortSignal.timeout;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const token=process.env.CLOUDFLARE_API_TOKEN;
 assert.equal(process.argv.length,4);
-assert.equal(process.argv[2],'--approve-one-fresh-worker-and-d1');
+const acceptance=process.argv[2]==='--accept-one-private-worker-and-d1';
+assert.ok(acceptance||process.argv[2]==='--approve-one-fresh-worker-and-d1');
+if(acceptance)assert.equal(process.stdin.isTTY,true,'Protected acceptance needs a live operator Terminal.');
+const prepArgs=acceptance?['--acceptance']:[];
 assert.match(token??'',/^[A-Za-z0-9_-]{35,100}$/);
 const basedir=resolve(process.argv[3]);
 await mkdir(basedir,{mode:0o700});
@@ -25,10 +30,11 @@ const scripts='/workers/scripts/';
 const path=scripts+worker;
 const db='/d1/database';
 const sub=path+'/subdomain';
-const receipt={kind:'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
- candidate:null,rollback:null,temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
+const receipt={kind:acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
+ candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
 let dbId,attemptedCreate=false,attemptedUpload=false,workerProved=false,workerRemoved=false,stop=false,phase='read-only preflight';
-for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{stop=true;});
+const operatorStop=new AbortController();
+for(const signal of ['SIGHUP','SIGINT','SIGTERM'])process.once(signal,()=>{stop=true;operatorStop.abort();});
 const must=()=>assert.equal(stop,false,'Interrupted');
 const cliEnv={PATH:process.env.PATH,HOME:process.env.HOME,CLOUDFLARE_API_TOKEN:token,CLOUDFLARE_ACCOUNT_ID:CF,
  WRANGLER_SEND_METRICS:'false',WRANGLER_LOG_PATH:join(basedir,'private-wrangler.log'),CI:'true',NO_COLOR:'1'};
@@ -74,7 +80,8 @@ async function versionSettings(version,variant){
  const runtime=resources.script_runtime, b=resources.bindings;
  assert.equal(runtime?.compatibility_date?.slice(0,10),'2026-11-30');
  assert.deepEqual(runtime.compatibility_flags??[],[]);
- const names=['ASSETS','DB','PREVIEW_LOGIN_LIMITER','QA_RUN_TOKEN','PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET'];
+ const secretNames=acceptance?['PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET']:['QA_RUN_TOKEN','PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET'];
+ const names=['ASSETS','DB','PREVIEW_LOGIN_LIMITER',...secretNames];
  assert.deepEqual(b.map(x=>x.name).sort(),names.sort());
  const d=b.find(x=>x.name==='DB');
  assert.equal(d.type,'d1');assert.equal(d.id??d.database_id,dbId);
@@ -83,7 +90,7 @@ async function versionSettings(version,variant){
  assert.equal(limiter.type,'ratelimit');
  assert.equal(String(limiter.namespace_id),config.ratelimits[0].namespace_id);
  assert.equal(limiter.simple?.limit,5);assert.equal(limiter.simple?.period,60);
- for(const key of ['QA_RUN_TOKEN','PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET'])assert.equal(b.find(x=>x.name===key).type,'secret_text');
+ for(const key of secretNames)assert.equal(b.find(x=>x.name===key).type,'secret_text');
 }
 async function dry(variant,artifact,out){
  const cfg=join(artifact,variant+'.json');
@@ -120,12 +127,18 @@ async function deploy(variant,prior){
  let ready=false;
  for(let i=0;i<15;i++){
   must();
-  const r=await fetch(origin+'/app.js',{headers:{'x-sidekick-qa':c.token},redirect:'manual',signal:WATCH(6000)});
+  const r=await fetch(origin+'/app.js',{headers:acceptance?{}:{'x-sidekick-qa':c.token},redirect:'manual',signal:WATCH(6000)});
   if(r.status===401){ready=true;break;}
   assert.equal(r.status,404);await sleep(2000);
  }
  assert.ok(ready,'Route not ready inside safety window');
- console.log(await verify(pkg,variant));
+ if(acceptance){
+  const {host,gate,member}=await checkAcceptanceAccess(pkg);
+  receipt.accessVerified=true;
+  console.log('PRIVATE ACCEPTANCE READY. Do not share this local output.');
+  console.log('URL: '+host+'\nPreview password: '+gate+'\nFictional email: '+member.email+'\nFictional account password: '+member.password);
+  console.log('Open the same URL on MacBook and iPhone. Leave Terminal open. Return here and press Enter to close the test copy.');
+ }else console.log(await verify(pkg,variant));
  await routes(true);
  assert.equal(active(worker),version);
  return version;
@@ -142,8 +155,8 @@ try{
  // Verify complete local preparation with a sentinel ID before there are any remote writes.
  phase='local package validation';
  const local=join(basedir,'preflight');
- execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',local,worker,'11111111-1111-4111-8111-111111111111'],{stdio:'pipe'});
- for(const variant of ['candidate','rollback'])await dry(variant,local,join(local,'dry-'+variant));
+ execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',local,worker,'11111111-1111-4111-8111-111111111111',...prepArgs],{stdio:'pipe'});
+ for(const variant of (acceptance?['candidate']:['candidate','rollback']))await dry(variant,local,join(local,'dry-'+variant));
  await rm(local,{recursive:true});
  console.log('PREFLIGHT PASSED: account, incumbent, free-tier slot and local artifacts.');
  must();
@@ -152,15 +165,29 @@ try{
  const made=await api(db,'POST',{name});
  assert.equal(made.name,name);assert.match(made.uuid,uuid);dbId=made.uuid;
  await exactDatabase();
- execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,worker,dbId],{stdio:'pipe'});
+ execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,worker,dbId,...prepArgs],{stdio:'pipe'});
  must();
  wr('d1','execute','DB','--remote','--config',join(pkg,'candidate.json'),'--file',join(pkg,'seed.sql'),'--yes');
- phase='candidate QA';
+ phase=acceptance?'protected browser access check':'candidate QA';
  receipt.candidate=await deploy('candidate',null);
- phase='same-database rollback QA';
  await exactDatabase();
- receipt.rollback=await deploy('rollback',receipt.candidate);
- await exactDatabase();
+ if(acceptance){
+  phase='owner acceptance window';
+  const until=JSON.parse(await readFile(join(pkg,'client.json'),'utf8')).until;
+  const left=until-Date.now()-120000;
+  assert.ok(left>0,'Acceptance window already expired.');
+  const timeout=AbortSignal.timeout(left);
+  const prompt=createInterface({input:process.stdin,output:process.stdout,terminal:true});
+  prompt.on('SIGINT',()=>{stop=true;operatorStop.abort();});
+  try{await prompt.question('Press Enter when finished (or the fixture will close automatically): ',
+   {signal:AbortSignal.any([timeout,operatorStop.signal])});}
+  catch(err){if(!timeout.aborted&&!operatorStop.signal.aborted)throw err;}
+  finally{prompt.close();}
+ }else{
+  phase='same-database rollback QA';
+  receipt.rollback=await deploy('rollback',receipt.candidate);
+  await exactDatabase();
+ }
 }catch{
  rc=1;console.error('STOP at '+phase+'. Starting guarded cleanup.');
 }finally{
@@ -185,14 +212,14 @@ try{
  receipt.temporaryWorkerRemoved=workerRemoved;
  if(receipt.before)try{receipt.after=active(main);assert.equal(receipt.after,incumbent);}
  catch{rc=1;console.error('STOP: main preview readback did not match. Main was never a write target.');}
- if(stop)rc=1;
- receipt.hostedVerified=rc===0&&Boolean(receipt.candidate&&receipt.rollback&&workerRemoved&&receipt.temporaryDatabaseRemoved&&receipt.after);
+ if(stop&&!acceptance)rc=1;
+ receipt.hostedVerified=rc===0&&Boolean(receipt.candidate&&(acceptance?receipt.accessVerified:receipt.rollback)&&workerRemoved&&receipt.temporaryDatabaseRemoved&&receipt.after);
  if(attemptedUpload||attemptedCreate)Object.assign(receipt,{temporaryWorker:worker,temporaryDatabase:name,databaseId:dbId??null});
  await writeFile(join(basedir,'redacted-result.json'),JSON.stringify(receipt,null,2),{mode:0o600,flag:'wx'});
  // Remove only private files/subdirectories created under the new run directory.
  for(const p of ['pkg','preflight','dry-candidate','dry-rollback','private-wrangler.log'])
   await rm(join(basedir,p),{recursive:true,force:true});
- console.log(receipt.hostedVerified?'PROTECTED QA COMPLETE: rollback and cleanup verified; main preview unchanged.':
+ console.log(receipt.hostedVerified?(acceptance?'ACCEPTANCE FIXTURE CLOSED: cleanup verified; main preview unchanged. Report your device results separately.':'PROTECTED QA COMPLETE: rollback and cleanup verified; main preview unchanged.'):
   'NO PASS: see the local redacted result for actual observations.');
  process.exitCode=receipt.hostedVerified?0:1;
 }

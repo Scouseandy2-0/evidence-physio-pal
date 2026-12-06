@@ -19,10 +19,10 @@ case "${1:-}" in
     node scripts/check-built-preview.mjs
     printf '%s\n' 'LOCAL PREFLIGHT PASSED. Nothing hosted, deployed or billed.'
     ;;
-  --build-protected-qa|--verify-protected-qa)
+  --build-protected-qa|--verify-protected-qa|--build-acceptance|--verify-acceptance)
     [[ "$#" == 1 ]] || fail 'Expected one protected QA option.'
     [[ -z "$(git status --porcelain --untracked-files=normal)" ]] || fail 'Use a clean Git checkout.'
-    if [[ "$1" == --build-protected-qa ]]; then
+    if [[ "$1" == --build-protected-qa || "$1" == --build-acceptance ]]; then
       [[ ! -e node_modules && ! -L node_modules ]] || fail 'Use a new checkout without node_modules.'
       npm ci --no-audit --no-fund
       npm run check
@@ -33,8 +33,13 @@ case "${1:-}" in
       node scripts/build-preview.mjs --protected-qa
     fi
     node scripts/verify-private-beta-candidate.mjs --protected-hosted-qa
-    node scripts/rehearse-private-beta-hosted.mjs
-    printf '%s\n' 'LOCAL PROTECTED QA PREFLIGHT PASSED. Nothing hosted, deployed or billed.'
+    if [[ "$1" == *-acceptance ]]; then
+      node scripts/rehearse-private-beta-hosted.mjs --acceptance
+      printf '%s\n' 'LOCAL PROTECTED ACCEPTANCE PREFLIGHT PASSED. No resources created.'
+    else
+      node scripts/rehearse-private-beta-hosted.mjs
+      printf '%s\n' 'LOCAL PROTECTED QA PREFLIGHT PASSED. Nothing hosted, deployed or billed.'
+    fi
     ;;
   --qa-template|--stripe-template|--check-qa|--check-stripe)
     case "$1" in
@@ -44,5 +49,5 @@ case "${1:-}" in
       --check-stripe) [[ "$#" == 2 && -f "$2" ]] || fail 'Provide a redacted local receipt file.'; exec node scripts/check-stripe-lifecycle-qa-receipt.mjs "$2" ;;
     esac
     ;;
-  *) fail 'Use --build, --build-protected-qa, --verify-protected-qa, --qa-template, --stripe-template, --check-qa FILE or --check-stripe FILE.' ;;
+  *) fail 'Use --build, --build-protected-qa, --verify-protected-qa, --build-acceptance, --verify-acceptance, --qa-template, --stripe-template, --check-qa FILE or --check-stripe FILE.' ;;
 esac
