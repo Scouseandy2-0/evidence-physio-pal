@@ -94,11 +94,12 @@ export async function privacyAPI(request,env){
   // which an owner could close the request before the receipt's readback.
   // A duplicate confirms the existing ticket without changing its details.
   const row=await env.DB.prepare(`INSERT INTO privacy_requests (id,owner_id,contact_email,kind,status,received_at,updated_at,open_key)
-   VALUES (?,?,?,?,'received',?,?,?)
+   SELECT ?,?,?,?,'received',?,?,?
+   WHERE ${env.ACCOUNT_MODE==='multi'?'EXISTS (SELECT 1 FROM accounts WHERE id = ? AND disabled_at IS NULL)':'1'}
    ON CONFLICT(open_key) DO UPDATE SET open_key=privacy_requests.open_key
    WHERE privacy_requests.owner_id=excluded.owner_id AND privacy_requests.kind=excluded.kind
      AND privacy_requests.status IN ('received','reviewing') AND privacy_requests.closed_at IS NULL
-   RETURNING id,kind,status,received_at AS receivedAt`).bind(id,owner,email,body.kind,now,now,key).first();
+   RETURNING id,kind,status,received_at AS receivedAt`).bind(id,owner,email,body.kind,now,now,key,...(env.ACCOUNT_MODE==='multi'?[owner]:[])).first();
   if(!row)throw Error('Intake not confirmed.');
   const alreadyOpen=row.id!==id;
   return memberJSON({request:{...row,respondBy:privacyDueDate(row.receivedAt)},alreadyOpen},alreadyOpen?200:201);

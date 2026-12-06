@@ -76,8 +76,16 @@ export async function workspaceAPI(request, env) {
     const data = JSON.stringify(workspace), updatedAt = new Date().toISOString();
     if (new TextEncoder().encode(data).length > limit) return json({ error: 'Workspace exceeds the 2 MB prototype limit.' }, 413);
     const result = body.revision === 0
-      ? await env.DB.prepare('INSERT INTO workspaces (owner_id, data, revision, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(owner_id) DO NOTHING RETURNING revision').bind(owner, data, updatedAt).first()
-      : await env.DB.prepare('UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ? RETURNING revision').bind(data, updatedAt, owner, body.revision).first();
+      ? await (env.ACCOUNT_MODE==='multi'
+        ? env.DB.prepare(`INSERT INTO workspaces (owner_id, data, revision, updated_at)
+            SELECT id, ?, 1, ? FROM accounts WHERE id = ? AND disabled_at IS NULL
+            ON CONFLICT(owner_id) DO NOTHING RETURNING revision`).bind(data,updatedAt,owner)
+        : env.DB.prepare('INSERT INTO workspaces (owner_id, data, revision, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(owner_id) DO NOTHING RETURNING revision').bind(owner,data,updatedAt)).first()
+      : await (env.ACCOUNT_MODE==='multi'
+        ? env.DB.prepare(`UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ?
+            AND EXISTS (SELECT 1 FROM accounts WHERE id = workspaces.owner_id AND disabled_at IS NULL) RETURNING revision`)
+        : env.DB.prepare('UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ? RETURNING revision'))
+        .bind(data,updatedAt,owner,body.revision).first();
     if (!result) return json({ error: 'This workspace changed on another device. Your pending changes have been kept.' }, 409);
     return json({ revision: result.revision, updatedAt });
   } catch { return json({ error: 'Account storage could not complete this request. Your local changes have been kept.' }, 503); }

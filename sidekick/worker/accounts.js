@@ -8,7 +8,7 @@ import {exportLibraryPreference} from './library-preferences.js';
 // enabled. Account sessions are opaque random tokens; only their SHA-256 hashes
 // are stored. New/changed passwords use versioned scrypt; legacy PBKDF2 verifies
 // and upgrades only after a correct sign-in. All passwords keep a per-account salt.
-import { memberHeaders } from './membership.js';
+import { billingClosurePredicate, memberHeaders } from './membership.js';
 import { sameOrigin } from './request-origin.js';
 import { publicationSubject } from './publication-budget.js';
 import { hashScryptPassword, verifyScryptPassword, isScryptRecord, PasswordKdfUnavailable } from './password-kdf.js';
@@ -510,23 +510,36 @@ async function loginAccount(env, { email, password }, request, now) {
   return { account: publicAccount(row), session, token: session.token };
 }
 
-async function deleteAccountData(env, accountId, now) {
+const billingClosureResponse=()=>apiJSON({
+  error:'This account has a billing record that needs review before closure. Use Manage subscription if available, or contact support. No account data was removed.',
+  code:'ACCOUNT_BILLING_REVIEW_REQUIRED'
+},409);
+async function deleteAccountData(env, accountId, now, expectedPasswordHash = null) {
+  if (typeof env.DB.batch !== 'function') throw new Error('Transactional account storage unavailable');
   const tombstone = `deleted:${crypto.randomUUID()}`;
   const subject = await publicationSubject(accountId);
-  const statements = [
-    env.DB.prepare('DELETE FROM publication_budgets WHERE subject_hash = ?').bind(subject),
-    env.DB.prepare('DELETE FROM workspaces WHERE owner_id = ?').bind(accountId),
-    env.DB.prepare('DELETE FROM memberships WHERE owner_id = ?').bind(accountId),
-    env.DB.prepare('DELETE FROM account_sessions WHERE account_id = ?').bind(accountId),
-    env.DB.prepare('DELETE FROM account_invites WHERE created_by = ? AND used_at IS NULL').bind(accountId),
-    env.DB.prepare('UPDATE account_invites SET email = NULL, used_by = NULL WHERE used_by = ?').bind(accountId),
+  const closed='NOT EXISTS (SELECT 1 FROM accounts WHERE id = ?)';
+  // Check billing and the self-service credential guard in the same mutation
+  // as deletion. The last-owner trigger still applies. If the account is
+  // still present, every follow-up statement is a no-op.
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM accounts WHERE id = ?
+      AND (? IS NULL OR (password_hash = ? AND disabled_at IS NULL))
+      AND NOT EXISTS (SELECT 1 FROM memberships WHERE owner_id = accounts.id AND ${billingClosurePredicate})`)
+      .bind(accountId, expectedPasswordHash, expectedPasswordHash, now),
+    env.DB.prepare(`DELETE FROM publication_budgets WHERE subject_hash = ? AND ${closed}`).bind(subject, accountId),
+    env.DB.prepare(`DELETE FROM workspaces WHERE owner_id = ? AND ${closed}`).bind(accountId, accountId),
+    env.DB.prepare(`DELETE FROM memberships WHERE owner_id = ? AND ${closed}`).bind(accountId, accountId),
+    env.DB.prepare(`DELETE FROM account_sessions WHERE account_id = ? AND ${closed}`).bind(accountId, accountId),
+    env.DB.prepare(`DELETE FROM account_invites WHERE created_by = ? AND used_at IS NULL AND ${closed}`).bind(accountId, accountId),
+    env.DB.prepare(`UPDATE account_invites SET email = NULL, used_by = NULL WHERE used_by = ? AND ${closed}`).bind(accountId, accountId),
     // Keep used-invite audit rows but remove the deleted account's linkage.
-    env.DB.prepare('UPDATE account_invites SET created_by = ? WHERE created_by = ? AND used_at IS NOT NULL').bind(tombstone, accountId),
-    env.DB.prepare("UPDATE privacy_requests SET owner_id = ?, contact_email = '', status = 'closed', updated_at = ?, closed_at = COALESCE(closed_at, ?), open_key = NULL WHERE owner_id = ?").bind(tombstone, now, now, accountId),
-    env.DB.prepare('DELETE FROM accounts WHERE id = ?').bind(accountId)
-  ];
-  if (typeof env.DB.batch === 'function') await env.DB.batch(statements);
-  else for (const statement of statements) await statement.run();
+    env.DB.prepare(`UPDATE account_invites SET created_by = ? WHERE created_by = ? AND used_at IS NOT NULL AND ${closed}`).bind(tombstone, accountId, accountId),
+    env.DB.prepare(`UPDATE privacy_requests SET owner_id = ?, contact_email = '', status = 'closed', updated_at = ?, closed_at = COALESCE(closed_at, ?), open_key = NULL WHERE owner_id = ? AND ${closed}`).bind(tombstone, now, now, accountId, accountId)
+  ]);
+  if (!await accountById(env,accountId)) return null;
+  const billing=await env.DB.prepare(`SELECT 1 AS present FROM memberships WHERE owner_id = ? AND ${billingClosurePredicate}`).bind(accountId, now).first();
+  return billing ? billingClosureResponse() : apiJSON({error:'Account closure was not confirmed. Reopen Account settings before trying again.'},409);
 }
 
 async function lastActiveOwner(env, account) {
@@ -605,7 +618,7 @@ async function handleAccountsAPI(request, env) {
   if (request.method === 'GET' && path === '/api/account/export') {
     const workspace = await env.DB.prepare('SELECT data, revision, updated_at FROM workspaces WHERE owner_id = ?').bind(account.id).first();
     const membership = await env.DB.prepare('SELECT trial_started_at, trial_ends_at, paid_until, risk_hold, checked_at FROM memberships WHERE owner_id = ?').bind(account.id).first();
-    const requests = await env.DB.prepare('SELECT id, kind, status, received_at, updated_at, closed_at FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC LIMIT 100').bind(account.id).all();
+    const requests = await env.DB.prepare('SELECT id, kind, status, received_at, updated_at, closed_at FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC, id DESC LIMIT 101').bind(account.id).all();
     const preferences=await exportLibraryPreference(env.DB,account.id);
     const learningPreferences=await exportLearningPreferences(env.DB,account.id);
     return apiJSON({
@@ -615,7 +628,8 @@ async function handleAccountsAPI(request, env) {
       workspace: workspace ? JSON.parse(workspace.data) : null,
       revision: workspace?.revision || 0,
       updatedAt: workspace?.updated_at || null,
-      privacyRequests: requests?.results || [],
+      privacyRequests: (requests?.results || []).slice(0,100),
+      privacyRequestsTruncated: (requests?.results?.length || 0) > 100,
       ...(preferences||learningPreferences?{preferences:{...preferences,...(learningPreferences?{learning:learningPreferences}:{})}}:{})
     }, 200, { 'content-disposition': `attachment; filename="physiosidekick-account-${account.id}.json"` });
   }
@@ -650,7 +664,8 @@ async function handleAccountsAPI(request, env) {
     const row = await accountById(env, account.id);
     if (!row || !(await verifyPassword(body.password, row))) return apiJSON({ error: 'The password did not match. No account data was removed.' }, 403);
     if (await lastActiveOwner(env, account)) return apiJSON({ error: 'The last owner account cannot be deleted. Create or promote another owner first.' }, 409);
-    await deleteAccountData(env, account.id, now);
+    const refusal = await deleteAccountData(env, account.id, now, row.password_hash);
+    if (refusal) return refusal;
     return apiJSON({ deleted: true }, 200, { 'set-cookie': clearSessionCookie() });
   }
 
@@ -706,7 +721,8 @@ async function handleAccountsAPI(request, env) {
       return apiJSON({ updated: true, disabled: !!disabled });
     }
     if (body.confirm !== 'DELETE') return apiJSON({ error: 'Type DELETE to confirm account removal.' }, 400);
-    await deleteAccountData(env, target.id, now);
+    const refusal = await deleteAccountData(env, target.id, now);
+    if (refusal) return refusal;
     return apiJSON({ deleted: true });
   }
 

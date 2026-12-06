@@ -979,3 +979,58 @@ test('two legacy logins cannot overwrite a competing upgrade or issue a session 
  assert.deepEqual(results.map(x=>x.response.status).sort(),[200,409]);
  assert.equal((await e.DB.prepare('SELECT count(*) AS count FROM account_sessions WHERE account_id=?').bind('legacy-race').first()).count,1);
 });
+
+test('billing-linked closure is blocked atomically for owner and member, including a link arriving during closure',async()=>{
+ const e=env(),owner=await seedOwner(e.DB);
+ const ownerCookie=(await login(e,owner.email,owner.password)).cookie;
+ const member=await register(e,(await invite(e,ownerCookie)).code,'billing-closure@example.invalid');
+ const id=member.data.account.id;
+ const batch=e.DB.batch;
+ e.DB.batch=async statements=>{
+  e.DB.batch=batch;
+  await e.DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until) VALUES (?,?,?)').bind(id,'cus_fixture_link',0).run();
+  return batch(statements);
+ };
+ await e.DB.prepare('INSERT INTO workspaces(owner_id,data,revision,updated_at) VALUES (?,?,?,?)').bind(id,JSON.stringify(emptyWorkspace()),2,'fixture').run();
+ for(const req of [
+  request('/api/account/delete',{method:'POST',cookie:member.cookie,body:{password:reviewerPassword,confirm:'DELETE'}}),
+  request('/api/account/admin/delete',{method:'POST',cookie:ownerCookie,body:{accountId:id,confirm:'DELETE'}})
+ ]){
+  const response=await accountsAPI(req,e);
+  assert.equal(response.status,409);
+  assert.equal((await response.json()).code,'ACCOUNT_BILLING_REVIEW_REQUIRED');
+ }
+ assert.ok((await resolveAccount(request('/api/account',{cookie:member.cookie}),e)).account);
+ assert.equal((await e.DB.prepare('SELECT revision FROM workspaces WHERE owner_id=?').bind(id).first()).revision,2);
+ assert.equal((await e.DB.prepare('SELECT stripe_customer_id FROM memberships WHERE owner_id=?').bind(id).first()).stripe_customer_id,'cus_fixture_link');
+});
+
+test('successful account closure cannot be followed by an in-flight first workspace save',async()=>{
+ const e=env(),owner=await seedOwner(e.DB);
+ const ownerCookie=(await login(e,owner.email,owner.password)).cookie;
+ const member=await register(e,(await invite(e,ownerCookie)).code,'closing-save@example.invalid');
+ const id=member.data.account.id;
+ const req=withAccountHeaders(request('/api/workspace',{method:'PUT',body:{revision:0,accountId:id,workspace:emptyWorkspace()}}),
+   {id,email:'closing-save@example.invalid',name:'Fictional reviewer',role:'member'});
+ // Represent an identity already resolved at the request boundary, then let
+ // the ordinary authorized closure win before the statement reaches storage.
+ const removed=await accountsAPI(request('/api/account/delete',{method:'POST',cookie:member.cookie,body:{password:reviewerPassword,confirm:'DELETE'}}),e);
+ assert.equal(removed.status,200);
+ assert.equal((await workspaceAPI(req,e)).status,409);
+ assert.equal(await e.DB.prepare('SELECT owner_id FROM workspaces WHERE owner_id=?').bind(id).first(),null);
+});
+
+test('account export discloses its history limit and excludes contact addresses and other accounts from the history',async()=>{
+ const e=env(),owner=await seedOwner(e.DB),cookie=(await login(e,owner.email,owner.password)).cookie;
+ for(let i=1;i<=102;i++)await e.DB.prepare(`INSERT INTO privacy_requests (id,owner_id,contact_email,kind,status,received_at,updated_at)
+   VALUES (?,?,?,'access','closed',?,?)`).bind('fictional-'+i,owner.id,'private-history@example.invalid',i,i).run();
+ await e.DB.prepare("INSERT INTO privacy_requests (id,owner_id,contact_email,kind,status,received_at,updated_at) VALUES ('other-history','other','other@example.invalid','access','closed',999,999)").run();
+ const r=await accountsAPI(request('/api/account/export',{cookie}),e);
+ const result=await r.json();
+ assert.equal(result.privacyRequestsTruncated,true);
+ assert.equal(result.privacyRequests.length,100);
+ assert.equal(result.privacyRequests[0].id,'fictional-102');
+ assert.equal(result.privacyRequests.at(-1).id,'fictional-3');
+ assert.doesNotMatch(JSON.stringify(result.privacyRequests),/email|other-history|private-history/);
+ assert.match(r.headers.get('cache-control'),/no-store/);
+});

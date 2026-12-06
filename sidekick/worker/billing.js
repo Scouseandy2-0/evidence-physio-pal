@@ -144,7 +144,11 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
   await verifyCheckoutPrice(stripe,env,body.interval,priceId);
   if(!row){
    phase='membership_storage';
-   await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
+   // In an individual-account preview, an account may have closed while
+   // Stripe's read-only checks were in flight. Do not recreate its billing row.
+   if(env.ACCOUNT_MODE==='multi')await env.DB.prepare(`INSERT INTO memberships (owner_id)
+     SELECT id FROM accounts WHERE id = ? AND disabled_at IS NULL ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id`).bind(owner).first();
+   else await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
    row=await memberRow(env,owner);
    if(!row||row.risk_hold)return memberJSON({error:'Your billing account needs review before another subscription.'},409);
   }

@@ -103,3 +103,10 @@ test('large deep workspaces use portable compact JSON without shrinking records;
  assert.deepEqual(parseWorkspaceBackup(backup),workspace);
  assert(workspaceBackup(sample(),now).includes('\n  "version": '));
 });
+
+test('account preference and truncated-history metadata never enter restored records',()=>{
+ const raw={...exportedAccount(sample()),privacyRequestsTruncated:true,preferences:{learning:{goalMinutes:60,unitBookmarks:['finding-papers'],packBookmarks:[]},libraryRoute:'nhs'}};
+ assert.deepEqual(parseWorkspaceBackup(JSON.stringify(raw)),sample());
+ for(const patch of [{preferences:[]},{privacyRequestsTruncated:'true'}])
+  assert.throws(()=>parseWorkspaceBackup(JSON.stringify({...raw,...patch})),/not a recognised/);
+});

@@ -15,7 +15,12 @@ test('owner account dialog lists reviewers, disables them and removes an account
   let hash = '#home';
   let reviewerDisabled = false;
   let reviewerExists = true;
-  const calls = [];
+  const calls = [], downloads=[];
+  const createURL=URL.createObjectURL;
+  const revokeURL=URL.revokeObjectURL;
+  URL.createObjectURL=blob=>{downloads.push(blob);return 'blob:fictional-account-export';};
+  URL.revokeObjectURL=()=>{};
+  let exportMatches=true;
   const location = {
     get hash() { return hash; },
     set hash(value) { hash = value.startsWith('#') ? value : `#${value}`; queueMicrotask(() => window.dispatchEvent(new window.Event('hashchange'))); },
@@ -44,6 +49,7 @@ test('owner account dialog lists reviewers, disables them and removes an account
     calls.push({ url, method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : null });
     if (url === '/api/account') return Response.json({ mode: 'multi', preview: true, account: owner, session: { expiresAt: Date.now() + 604800000 } });
     if (url === '/api/workspace') return Response.json({ membership, account: { id: owner.id, name: owner.name }, workspace: emptyWorkspace(), revision: 0, updatedAt: null });
+    if (url === '/api/account/export') return Response.json({account:{id:exportMatches?owner.id:'different-fictional-account'},workspace:emptyWorkspace(),privacyRequestsTruncated:true});
     if (url === '/api/account/accounts') return Response.json({ accounts: reviewerExists ? [owner, reviewer()] : [owner] });
     if (url === '/api/account/invites') return Response.json({ invites: [] });
     if (url === '/api/account/admin/disable') {
@@ -84,6 +90,17 @@ test('owner account dialog lists reviewers, disables them and removes an account
     assert.match(text, /Reviewer accounts/);
     assert.match(text, /reviewer@example\.invalid/);
 
+    document.querySelector('#account-export').click();
+    await tick();await tick();
+    assert.equal(downloads.length,1);
+    assert.match(document.querySelector('#account-export-status').textContent,/latest 100 privacy requests/);
+    exportMatches=false;
+    document.querySelector('#account-export').click();
+    await tick();await tick();
+    assert.equal(downloads.length,1);
+    assert.match(document.querySelector('#account-export-status').textContent,/signed-in account changed/);
+    assert.equal(document.querySelector('#account-export').disabled,false);
+
     const disable = document.querySelector('[data-toggle-account]');
     assert.equal(disable.textContent, 'Disable reviewer');
     disable.click();
@@ -107,6 +124,7 @@ test('owner account dialog lists reviewers, disables them and removes an account
     assert.match(dialog.textContent, /No reviewer accounts yet/);
     document.querySelector('#data-button').click();assert.ok(document.querySelector('#privacy-account-settings'));assert.equal(document.querySelector('a[href^="/signout-with-chatgpt"]'),null);document.querySelector('#privacy-account-settings').click();await tick();await tick();assert.match(dialog.textContent,/Your account/);
   } finally {
+    URL.createObjectURL=createURL;URL.revokeObjectURL=revokeURL;
     for (const key of keys) {
       if (prior[key] === undefined) delete globalThis[key];
       else globalThis[key] = prior[key];

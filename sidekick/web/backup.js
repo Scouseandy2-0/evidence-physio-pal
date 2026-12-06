@@ -27,7 +27,11 @@ function accountExportWorkspace(input) {
   // Recognise that exact storage format, but restore learning records only.
   // None of the enclosing identity, membership, revision or privacy data is
   // used as authority, copied to the workspace or returned to the importer.
-  const valid=Object.keys(input).length===accountExportFields.length&&accountExportFields.every(key=>Object.hasOwn(input,key))&&
+  const optional=['preferences','privacyRequestsTruncated'];
+  const valid=Object.keys(input).every(key=>accountExportFields.includes(key)||optional.includes(key))&&
+    accountExportFields.every(key=>Object.hasOwn(input,key))&&
+    (!Object.hasOwn(input,'preferences')||isObject(input.preferences))&&
+    (!Object.hasOwn(input,'privacyRequestsTruncated')||typeof input.privacyRequestsTruncated==='boolean')&&
     typeof input.exportedAt==='string'&&Number.isFinite(Date.parse(input.exportedAt))&&isObject(input.account)&&
     typeof input.account.id==='string'&&input.account.id.length>0&&typeof input.account.email==='string'&&
     typeof input.account.name==='string'&&['owner','member'].includes(input.account.role)&&

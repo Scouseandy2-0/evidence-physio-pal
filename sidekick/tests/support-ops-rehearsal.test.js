@@ -37,7 +37,11 @@ test('data request: two unrelated workspaces, verified intake, scoped delivery a
  const {sql,env}=local(t);
  const snapshots=[['fixture-a',JSON.stringify({fictional:'alpha-only'}),1,'2026-12-04'],
   ['fixture-b',JSON.stringify({fictional:'beta-only'}),2,'2026-12-04']];
- for(const fields of snapshots)sql.prepare('INSERT INTO workspaces VALUES (?,?,?,?)').run(...fields);
+ for(const fields of snapshots){
+  sql.prepare("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES (?,?,?,'member','unusable-fixture','unused',0,1,1)")
+    .run(fields[0],fields[0]+'@example.invalid','Fictional participant');
+  sql.prepare('INSERT INTO workspaces VALUES (?,?,?,?)').run(...fields);
+ }
  assert.equal((await privacyAPI(request(basic,null,'POST',{kind:'access'}),env)).status,401);
  const intake=await privacyAPI(request(basic,'fixture-a','POST',{kind:'access'}),env);
  assert.equal(intake.status,201);

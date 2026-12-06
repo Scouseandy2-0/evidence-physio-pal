@@ -172,6 +172,36 @@ reviews, commercial/IP clearance and actual customer acceptance are
 separate gates; no outreach, public deployment, live billing, anatomy
 work or additional spend.
 
+## Account lifecycle and billing handoff (local; not promoted)
+
+Starts from `f7ee7eacf16eb781d7cec5c4cec019b47a4b3b7c`. The [review manifest](../release/account-lifecycle-review-2026-12-06.json)
+pins the accumulated browser sources, six server modules and one fixture
+runner. From this revision and `sidekick/`, reproduce the package with
+`node scripts/prepare-workspace-polish-review.mjs "$(mktemp -d)/review" --account-lifecycle`.
+This is source review, not an approved deployment bundle. The last hosted
+pass remains authoritative only for its original sealed package. The
+protected preview and billing flags were not touched.
+
+| Area | Completed locally | Still gated |
+| --- | --- | --- |
+| Account closure and auth | Self-service and owner removal cannot erase a billing-linked account; the billing check, last-owner protection and self-service password recheck occur at mutation time. Failures leave workspace, sessions and billing linkage intact. Disposable passkey closure uses the same billing rule, with its existing recent-verification checks. | Protected exact-candidate exercise with fictional accounts; separate independent security review. No passkey feature was activated. The older pinned owner-release verifier intentionally rejects the changed passkey-closure source, rather than treating it as previously approved. |
+| Stripe and entitlements | A late checkout or no-card trial cannot recreate a membership row after closure. The sandbox-only runner seeds a matching fictional account for the stronger server guard. Prior billing contract, cancellation, renewal, and Free downgrade behaviour remain unchanged. | Do not rerun the earlier hosted exercise for its own sake. When release testing resumes, verify the changed fixture path with assigned test-mode access only. Live billing and public checkout stay off. |
+| Privacy and workspace sync | A first write from a previously resolved account cannot recreate its workspace or privacy intake after closure. Existing workspace writes retain their revision check and now recheck active account status at the write. Export discloses the bounded history window, does not download after an account mismatch, and imports restore only learning records, not preference, billing or privacy metadata. | Wider privacy requests and supplier retention are still separate from a local account closure. The two preference pilots are not newly enabled. |
+| Account UI, support and accessibility | Account export has an announced status and a warning about server-confirmed versus pending text. Unsafe sign-out/closure prompts users to preserve drafts first. Help explains that closure does not cancel a subscription and billing records need review. | Physical Mac/iPhone acceptance remains deferred. |
+| Learning and content | Existing research, revision, FCP and CPD paths remain in the package. Regenerated the exact non-anatomy reviewer inventory: six FCP packs, four student units, digest `57b77fa437192bed2c81064e06c55ea21334384bf2e8731a9287d4b9ba6dd1aa`; content unchanged from earlier checked drafts. | Genuine independent review is still required; no approval inferred and no anatomy work. |
+
+**Verification and actions:** use disposable accounts, files and databases
+only. Locally check that a billing link arriving during closure preserves the
+account, a stale workspace action cannot re-create data, no Stripe write
+occurs after closure in preflight, and the server export remains round-trip
+compatible. Packaged sign-in/admission and fail-closed checks run locally,
+not on the main preview. No legal or independent review was performed.
+Pending owner actions are still consolidated above. Before inviting anyone
+with a real billing relationship, agree a support procedure to verify no
+renewal or unresolved transaction and handle record retention before any
+linked account is closed. No support action or billing release decision is
+needed from the owner now. Additional spend £0.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |

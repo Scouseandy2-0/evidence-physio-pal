@@ -70,3 +70,13 @@ test('closure endpoint cannot be enabled by ordinary main-preview configuration'
  assert.equal((await close({...env,PHYSIOSIDEKICK_QA_ONLY:undefined},user)).status,503);
  assert.equal((await close({...env,PASSKEY_INTEGRATION:undefined},user)).status,404);assert.deepEqual(snapshot(DB),before);
 });
+
+test('disposable passkey closure also keeps accounts with pending checkout or paid entitlement',async t=>{
+ const {DB,env}=setup(t),user=account(DB,'member');
+ for(const [checkout,paid] of [['cs_test_fictional',0],[null,Date.now()+60000]]){
+  DB.sql.prepare('UPDATE memberships SET checkout_session_id=?,paid_until=? WHERE owner_id=?').run(checkout,paid,user.id);
+  const before=snapshot(DB);
+  assert.equal((await close(env,user)).status,409);
+  assert.deepEqual(snapshot(DB),before);
+ }
+});

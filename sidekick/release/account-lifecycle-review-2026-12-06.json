@@ -1,0 +1,72 @@
+{
+  "kind": "account-lifecycle-source-review",
+  "deploymentAllowed": false,
+  "baseSource": "f7ee7eacf16eb781d7cec5c4cec019b47a4b3b7c",
+  "lastHostedCandidateWorkerSha256": "5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db",
+  "assets": {
+    "app.js": {
+      "sha256": "d2d232aedefa9fd1e299bafe02184a3a01e7bcd247374f562795cf4a0e65002c",
+      "bytes": 322347
+    },
+    "backup.js": {
+      "sha256": "e5be836b4a1238183eb051da8c5db17557e10645125653831c6d3ad7bd2ecf36",
+      "bytes": 8380
+    },
+    "help.js": {
+      "sha256": "b3ca2109e08cc58cc18dc61550453cd462d71804bf2b8b54772c993bb1b9e488",
+      "bytes": 6576
+    },
+    "portfolio.js": {
+      "sha256": "70cd06ec56ea18f0906698c3833b32b0cd2e32255db8832f44437e4063379478",
+      "bytes": 17798
+    },
+    "study.js": {
+      "sha256": "1ff44de32097ff07967349517fa76fd3e1ca476e404a96eb7475bfb38dcddcf7",
+      "bytes": 11484
+    },
+    "styles.css": {
+      "sha256": "13f2102cb2f5fd8284645d44d5566b88b6ac1f78ba8cdc47cc7f721e8c9d26ae",
+      "bytes": 44146
+    },
+    "support.html": {
+      "sha256": "e93fd313928393d4b08119d7a5e78111ba3419f7cccd9706547a0cec166ed24a",
+      "bytes": 9966
+    },
+    "sync.js": {
+      "sha256": "f1533d7277be76acd7a88e17f00152dd0bd39daf2109f12015e825d62713d521",
+      "bytes": 19223
+    }
+  },
+  "serverSources": {
+    "accounts.js": {
+      "sha256": "c3f684124b122ab46b132e24464e1f9a5b661037af4421ef378d397e0d319cae",
+      "bytes": 60005
+    },
+    "api.js": {
+      "sha256": "978f316532d5d9bffe4fd6df905513b3fafa22aab348a0fa00ee1c0a2111667e",
+      "bytes": 9256
+    },
+    "billing.js": {
+      "sha256": "fbe930f2c2870c60538c8569242a4d37af62a11903c2c1e79f7b20ce639c0410",
+      "bytes": 13957
+    },
+    "membership.js": {
+      "sha256": "fc0a68be88622b78a4321d48d0a6f4dd4adacb0b3656c34e77ab82b2c8d72260",
+      "bytes": 4956
+    },
+    "passkey-close.js": {
+      "sha256": "91a187f75850736bf7c73fd44e7dc6dc60c3e14da868c7bde5bddee2d4a314e3",
+      "bytes": 3123
+    },
+    "privacy.js": {
+      "sha256": "7cdc5759441ac8c5b776d131ddd0e19748ebacb31e0ac3c559916376e83d5283",
+      "bytes": 9538
+    }
+  },
+  "qaSources": {
+    "run-hosted-billing-sandbox.mjs": {
+      "sha256": "52c3364f5bdeb1da3405a452f5e876fa7ec0bb7c2e25dc5467d6160e9d8b55c2",
+      "bytes": 27825
+    }
+  }
+}

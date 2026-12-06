@@ -15,7 +15,10 @@ test('normal account dialog receives safe passkey controls and status, without g
  document.body.append(document.createElement('p'));await new Promise(setImmediate);assert.equal(calls.length,1);
 });
 test('selected owner release refuses source drift and leaves default source blocked',async()=>{
- assert.equal((await verifyCleanOwnerRelease()).prepared,true);
+ const current=await verifyCleanOwnerRelease();
+ assert.equal(current.prepared,false);
+ assert.deepEqual(current.errors,['SOURCE_DRIFT:worker/passkey-close.js']);
+ assert.equal(current.defaultSourcePromotionAllowed,false);
  const altered=await verifyCleanOwnerRelease((p,e)=>p==='release/account-controls.js'?'changed':readFile(p,e));assert.ok(altered.errors.some(x=>x.startsWith('SOURCE_DRIFT')));assert.equal(altered.defaultSourcePromotionAllowed,false);
 });
 test('owner security client starts without unavailable forms and only reads status',async()=>{

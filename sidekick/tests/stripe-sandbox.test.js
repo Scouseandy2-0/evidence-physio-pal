@@ -462,3 +462,21 @@ test('non-actionable checkout and portal requests do not initialise Stripe or cr
  assert.equal(await DB.prepare('SELECT owner_id FROM memberships WHERE owner_id = ?').bind('a').first(),null);
  assert.equal(factories,0);
 });
+
+test('multi-account checkout preflight cannot recreate a closed account billing row',async()=>{
+ const DB=db(),env={...ready(DB),ACCOUNT_MODE:'multi'};
+ await DB.prepare("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES ('a','a@example.invalid','Fictional','member','none','none',0,1,1)").bind().run();
+ let customerCreates=0;
+ const client={
+  accounts:{retrieve:async()=>({id:env.STRIPE_ACCOUNT_ID})},
+  prices:{retrieve:async()=>{
+   await DB.prepare("DELETE FROM accounts WHERE id='a'").bind().run();
+   return price('price_month',799,'month');
+  }},
+  customers:{create:async()=>{customerCreates++;throw Error('Unexpected Stripe write');}}
+ };
+ const r=await billingAPI(request('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>client);
+ assert.equal(r.status,409);
+ assert.equal(customerCreates,0);
+ assert.equal(await DB.prepare("SELECT owner_id FROM memberships WHERE owner_id='a'").bind().first(),null);
+});

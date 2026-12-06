@@ -258,8 +258,13 @@ async function main(){
   dbId=a[0].uuid;
   await localWrite(conf,JSON.stringify(createWorkerConfig(run,dbId,Date.now()+3*3600000,monthly,annual,portal.id,portalOnly)));
   let sql=(await readFile(resolve(ROOT,'drizzle/0001_clean_lilith.sql'),'utf8'))+
+    "\n"+(await readFile(resolve(ROOT,'drizzle/0003_accounts.sql'),'utf8'))+
     "\nCREATE TABLE billing_qa_guard (run_id TEXT PRIMARY KEY, marker TEXT NOT NULL);\n"+
-    "INSERT INTO billing_qa_guard VALUES ('"+run+"','"+marker+"');\n";
+    "INSERT INTO billing_qa_guard VALUES ('"+run+"','"+marker+"');\n"+
+    // This isolated controller never signs in. Supply a fixture-only row with
+    // unusable password fields for the real active-account write guard.
+    "INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) "+
+      "VALUES ('billing-qa-"+run+"','billing-fixture@example.invalid','Billing fixture','member','disabled-fixture-login','unused',0,1,1);\n";
   if(portalOnly){
     phase='create one fictional sandbox customer (no subscription)';
     const customer=await stripe.customers.create({metadata:{sidekick_qa_run:run}},

@@ -1,4 +1,6 @@
 import {plusAccess} from '../web/plans.js';
+// A billing reference may outlive paid access; do not treat zero entitlement as settled billing.
+export const billingClosurePredicate='(stripe_customer_id IS NOT NULL OR checkout_session_id IS NOT NULL OR COALESCE(paid_until,0)>? OR risk_hold<>0)';
 export const memberHeaders={'content-type':'application/json; charset=utf-8','cache-control':'no-store, private','vary':'Cookie','x-content-type-options':'nosniff'};
 export const memberJSON=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:memberHeaders});
 export const signedOwner=request=>request.headers.get('oai-authenticated-user-id')&&request.headers.get('oai-authenticated-user-email')?request.headers.get('oai-authenticated-user-id'):null;
@@ -34,7 +36,9 @@ export async function membershipAPI(request,env){
   const membership=await membershipFor(request,env);if(plusAccess(membership)||!membership.canStartTrial)return memberJSON({error:'This account has already used its trial or has a membership.'},409);
   const now=Date.now(),end=now+14*86400000;
   // Unique owner and conditional UPDATE prevent parallel/repeated trial starts.
-  await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
+  if(env.ACCOUNT_MODE==='multi')await env.DB.prepare(`INSERT INTO memberships (owner_id)
+    SELECT id FROM accounts WHERE id = ? AND disabled_at IS NULL ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id`).bind(owner).first();
+  else await env.DB.prepare('INSERT INTO memberships (owner_id) VALUES (?) ON CONFLICT(owner_id) DO NOTHING RETURNING owner_id').bind(owner).first();
   const row=await env.DB.prepare('UPDATE memberships SET trial_started_at = ?, trial_ends_at = ? WHERE owner_id = ? AND trial_started_at IS NULL AND stripe_customer_id IS NULL AND risk_hold = 0 RETURNING owner_id').bind(now,end,owner).first();
   if(!row)return memberJSON({error:'This account has already used its trial.'},409);
   return memberJSON(await membershipFor(request,env));

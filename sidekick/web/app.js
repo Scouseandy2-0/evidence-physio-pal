@@ -2124,6 +2124,8 @@ async function accountDialog() {
   }
   const account = info.account;
   openDialog(`<h2 id="dialog-title">Your account</h2><p><strong>${esc(account.name)}</strong><br>${esc(account.email)} · ${account.role === 'owner' ? 'Preview owner' : 'Reviewer'}</p><p class="subtle">Session expires ${esc(accountSessionExpiry(info))}. Sessions last up to seven days; signing out revokes this session.</p><div class="button-row"><button class="button secondary" id="account-export">Export account data</button><button class="button secondary" id="account-password">Change password</button><button class="button secondary" id="account-sync">Account saving status</button></div>
+<p class="subtle">Account export contains confirmed server records, not unsaved text or pending device changes. Use Your data &amp; privacy to keep a device copy.</p>
+<p id="account-export-status" role="status"></p>
 <h3>Security &amp; recovery</h3>
 <p>Keep your account password and recovery credentials secure.</p>
 ${info.preview && account.role === 'owner' && account.id === 'preview-owner' ? `
@@ -2134,14 +2136,21 @@ ${info.preview && account.role === 'owner' && account.id === 'preview-owner' ? `
 <p class="subtle">Generating a new emergency code replaces the previous one. Changing or resetting your password invalidates existing recovery codes. Store your emergency code securely.</p>
 <p class="subtle">Email recovery codes expire after 15 minutes.</p>
 ` : '<p class="subtle">If you cannot access your account, contact the preview owner.</p>'}
-<h3>Sign out</h3><p>Signing out revokes this browser session. The private preview gate stays signed in on this device.</p><button class="button secondary" id="account-signout">Sign out of this account</button><h3>Close your account</h3><p>Closing removes your workspace and account rows. Export first. This does not erase supplier backups or downloaded copies.</p><button class="danger-button" id="account-delete">Review closing my account</button>${account.role === 'owner' ? `<h3>Invite a reviewer</h3><p>Registration is invite-only. The code is shown once; share the link privately. Reviewer accounts cannot see your workspace or the owner inbox.</p><form id="invite-form"><div class="field"><label for="invite-email">Email (optional)</label><input id="invite-email" type="email" autocomplete="email" maxlength="254" placeholder="Restrict the invite to one email"></div><div class="field"><label for="invite-hours">Invite lifetime</label><select id="invite-hours"><option value="24">24 hours</option><option value="72" selected>3 days</option><option value="168">7 days</option></select></div><button class="button" type="submit">Create invite</button></form><p id="invite-status" role="status"></p><div id="invite-list"></div><div id="account-list"></div>` : ''}`);
+<h3>Sign out</h3><p>Signing out revokes this browser session. The private preview gate stays signed in on this device.</p><button class="button secondary" id="account-signout">Sign out of this account</button><h3>Close your account</h3><p>Closing removes your workspace and account rows. Export first. Billing records are reviewed separately; closing is not cancellation. This does not erase supplier backups or downloaded copies.</p><button class="danger-button" id="account-delete">Review closing my account</button>${account.role === 'owner' ? `<h3>Invite a reviewer</h3><p>Registration is invite-only. The code is shown once; share the link privately. Reviewer accounts cannot see your workspace or the owner inbox.</p><form id="invite-form"><div class="field"><label for="invite-email">Email (optional)</label><input id="invite-email" type="email" autocomplete="email" maxlength="254" placeholder="Restrict the invite to one email"></div><div class="field"><label for="invite-hours">Invite lifetime</label><select id="invite-hours"><option value="24">24 hours</option><option value="72" selected>3 days</option><option value="168">7 days</option></select></div><button class="button" type="submit">Create invite</button></form><p id="invite-status" role="status"></p><div id="invite-list"></div><div id="account-list"></div>` : ''}`);
   document.querySelector('#account-sync').onclick = syncDialog;
-  document.querySelector('#account-export').onclick = async () => {
+  document.querySelector('#account-export').onclick = async event => {
+    const button=event.currentTarget,status=document.querySelector('#account-export-status');
+    button.disabled=true;status.textContent='Preparing your account export…';
     try {
       const data = await accountRequest('/api/account/export');
+      if (!button.isConnected || !dialog.open) return;
+      if (data.account?.id !== account.id) throw new Error('The signed-in account changed. Reopen Account settings to export.');
       download(`physiosidekick-account-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(data, null, 2), 'application/json');
-      toast('Account export downloaded.');
-    } catch (error) { toast(error.message); }
+      status.textContent = data.privacyRequestsTruncated
+        ? 'Download requested. It includes the latest 100 privacy requests. Contact privacy support if you need earlier entries.'
+        : 'Download requested. Check your browser downloads.';
+    } catch (error) { if(status.isConnected)status.textContent=error.message; }
+    finally { if(button.isConnected)button.disabled=false; }
   };
   document.querySelector('#account-password').onclick = accountPasswordDialog;
   for (const id of ['account-recovery-setup', 'account-recovery-email']) {
@@ -2155,6 +2164,7 @@ ${info.preview && account.role === 'owner' && account.id === 'preview-owner' ? `
   }
 
   document.querySelector('#account-signout').onclick = async () => {
+    if(hasOpenDraft()||((sync?.pending||sync?.invalidPending)&&sync?.cacheFailed)){toast('Keep or discard your open drafts and export unsaved device changes before signing out.');return;}
     const button = document.querySelector('#account-signout');
     button.disabled = true;
     try { await accountLogout(); location.assign('/__preview/account/login'); }
@@ -2229,7 +2239,7 @@ async function accountUsers(currentId) {
   await load();
 }
 function accountRemoveDialog(accountId) {
-  openDialog(`<h2 id="dialog-title">Remove reviewer account?</h2><p>This permanently removes the reviewer's workspace, account, sessions and membership row. Ask them to export first. It cannot be undone.</p><div class="field"><label for="remove-confirm">Type DELETE to confirm</label><input id="remove-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="remove-account">Permanently remove account</button><p id="remove-status" role="status"></p>`);
+  openDialog(`<h2 id="dialog-title">Remove reviewer account?</h2><p>This permanently removes the reviewer's workspace, account, sessions and membership row. Ask them to export first. It cannot be undone. Accounts with linked billing need separate review before removal.</p><div class="field"><label for="remove-confirm">Type DELETE to confirm</label><input id="remove-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="remove-account">Permanently remove account</button><p id="remove-status" role="status"></p>`);
   document.querySelector('#remove-account').onclick = async () => {
     const status = document.querySelector('#remove-status');
     const confirm = document.querySelector('#remove-confirm').value;
@@ -2260,7 +2270,8 @@ function accountPasswordDialog() {
   };
 }
 function accountDeleteDialog() {
-  openDialog(`<h2 id="dialog-title">Close your account?</h2><p>This removes your workspace, account, sessions and membership row. It cannot be undone. Export your account data first. Supplier backups and downloaded copies are outside this action.</p><div class="field"><label for="delete-password">Password</label><input id="delete-password" type="password" autocomplete="current-password" required></div><div class="field"><label for="delete-confirm">Type DELETE to confirm</label><input id="delete-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="delete-account">Permanently close my account</button><p id="delete-status" role="status"></p>`);
+  if(hasOpenDraft()||sync?.pending||sync?.invalidPending){toast('Keep or discard your pending changes before closing the account.');return;}
+  openDialog(`<h2 id="dialog-title">Close your account?</h2><p>This removes your workspace, account, sessions and membership row. It cannot be undone. Export your account data first. Supplier backups and downloaded copies are outside this action. Accounts with linked billing need a separate review; this does not cancel a subscription.</p><div class="field"><label for="delete-password">Password</label><input id="delete-password" type="password" autocomplete="current-password" required></div><div class="field"><label for="delete-confirm">Type DELETE to confirm</label><input id="delete-confirm" type="text" autocomplete="off" required></div><button class="danger-button" id="delete-account">Permanently close my account</button><p id="delete-status" role="status"></p>`);
   document.querySelector('#delete-account').onclick = async () => {
     const status = document.querySelector('#delete-status');
     const password = document.querySelector('#delete-password').value;

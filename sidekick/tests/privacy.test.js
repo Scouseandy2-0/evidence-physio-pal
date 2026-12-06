@@ -58,3 +58,12 @@ test('Preview privacy access survives owner email change',async()=>{
  });
  assert.equal((await privacyAPI(other,env)).status,404);
 });
+
+test('a multi-account request cannot recreate linked privacy intake after account closure',async()=>{
+ const env={...setup(),ACCOUNT_MODE:'multi'};
+ env.DB.sqlite.prepare("INSERT INTO accounts (id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES ('a','a@example.invalid','Fictional','member','none','none',0,1,1)").run();
+ assert.equal((await privacyAPI(req(undefined,'a','POST',{kind:'access'}),env)).status,201);
+ env.DB.sqlite.prepare("DELETE FROM accounts WHERE id='a'").run();
+ assert.equal((await privacyAPI(req(undefined,'a','POST',{kind:'correction'}),env)).status,503);
+ assert.equal(env.DB.sqlite.prepare("SELECT count(*) AS n FROM privacy_requests WHERE owner_id='a'").get().n,1);
+});
