@@ -41,6 +41,12 @@ the staged pair. The 63-file fallback has an offline manifest plan, not an
 authoritative live manifest or permission to replace it. Keep all hosted
 versions and the full inventory gate unchanged. Do not repeat hosted QA.
 
+The [versioned full asset baseline and staged Mac procedure](FULL-ASSET-BASELINE-V1.md)
+now supersede further historical searching unless new evidence arrives.
+The 63 backing files and 32 effective overlays passed local checks;
+the preserved Worker-generated account script is verified separately.
+Neither protected hosted QA nor any main change has been authorised.
+
 ### Remaining owner steps, in order
 
 1. **MacBook and iPhone.** When ready, approve one protected, disposable

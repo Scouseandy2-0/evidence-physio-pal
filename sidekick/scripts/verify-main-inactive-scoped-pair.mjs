@@ -58,8 +58,8 @@ export function checkInactivePair({before,after,route,base,floor,candidate,floor
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  try{
-  const [floorId,candidateId]=process.argv.slice(2);
-  assert.equal(process.argv.length,4);assert.match(floorId,uuid);assert.match(candidateId,uuid);
+  const [floorId,candidateId,mode]=process.argv.slice(2);
+  assert.ok(process.argv.length===4||process.argv.length===5&&mode==='--full-baseline-v1');assert.match(floorId,uuid);assert.match(candidateId,uuid);
   const key=process.env.CLOUDFLARE_API_TOKEN;assert.match(key??'',/^[A-Za-z0-9_-]{35,100}$/);
   const prefix='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/';
   const main='scripts/'+worker;
@@ -76,7 +76,9 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   live(before);
   const [route,base,floor,candidate]=await Promise.all([get(main+'/subdomain'),meta(incumbent),meta(floorId),meta(candidateId)]);
   const after=await get(main+'/deployments');
-  console.log(JSON.stringify(checkInactivePair({before,after,route,base,floor,candidate,floorId,candidateId})));
+  const full=mode?JSON.parse(readFileSync(new URL('../release/full-asset-baseline-v1.json',import.meta.url),'utf8')):null;
+  const pins=full?{...pair,workerSHA:full.candidateSHA256,rollbackSHA:full.typedRollbackSHA256}:pair;
+  console.log(JSON.stringify(checkInactivePair({before,after,route,base,floor,candidate,floorId,candidateId},pins)));
  }catch{
   console.error('STOP: inactive code, traffic or preservation checks could not be confirmed. No changes were made.');
   process.exitCode=1;

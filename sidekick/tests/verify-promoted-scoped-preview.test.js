@@ -34,3 +34,19 @@ test('browser readback checks pinned bytes and nonblank footer, not HTTP 200 alo
   assert.equal(Object.keys(pins).length,32);
  }finally{delete globalThis.location;delete globalThis.DOMParser;}
 });
+test('home readback accounts for one exact legacy injection, not arbitrary markup',async t=>{
+ const origin='https://fictional.invalid', html='<body>Fictional workspace</body>';
+ const expected={path:'/',ownerShell:true,bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex')};
+ const tag='<script defer src="/owner-account.js"></script>';
+ let view=html.replace('</body>',tag+'</body>');
+ t.mock.method(globalThis,'fetch',async()=>new Response(view,{headers:{'content-type':'text/html'}}));
+ globalThis.location={origin,pathname:'/'};
+ try{
+  const q={origin,items:[expected],headings:{}};
+  assert.deepEqual(await sampleInSignedInTab(q),{checked:1,failures:[]});
+  view=html.replace('</body>',tag+tag+'</body>');
+  assert.deepEqual(await sampleInSignedInTab(q),{checked:0,failures:['/']});
+  view=html;
+  assert.deepEqual(await sampleInSignedInTab(q),{checked:0,failures:['/']});
+ }finally{delete globalThis.location;}
+});

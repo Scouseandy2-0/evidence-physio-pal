@@ -1,6 +1,7 @@
 // Operator smoke test only, never deploys or reads an account workspace body.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {homedir,tmpdir} from 'node:os';
@@ -15,11 +16,15 @@ export const pins=receipt.files;
 const aliases={ 'index.html':'/','support.html':'/support','terms.html':'/terms',
  'cancellation.html':'/cancellation','privacy.html':'/privacy','storage.html':'/storage' };
 const headings={'/support':'^Help\\s*&\\s*support$', '/terms':'^Terms of use$', '/cancellation':'Cancellation|Refund'};
-const testedBodies=Object.entries(pins).map(([name,artifact])=>({path:aliases[name]??'/'+name,...artifact}));
+const testedBodies=Object.entries(pins).map(([name,artifact])=>({
+ path:aliases[name]??'/'+name,...artifact,...(name==='index.html'?{ownerShell:true}:{})
+}));
+const ownerScript=readFileSync(new URL('../release/account-controls.js',import.meta.url));
+const ownerAsset={path:'/owner-account.js',bytes:ownerScript.length,sha256:createHash('sha256').update(ownerScript).digest('hex')};
 
-export function assertCandidateServing(deployment) {
+export function assertCandidateServing(deployment,approvedCandidate=candidate) {
  const v=(deployment.result??deployment).versions;
- assert.ok(Array.isArray(v)&&v.length===1&&v[0].version_id===candidate&&v[0].percentage===100);
+ assert.ok(Array.isArray(v)&&v.length===1&&v[0].version_id===approvedCandidate&&v[0].percentage===100);
 }
 const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'
  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v;
@@ -42,11 +47,16 @@ export async function sampleInSignedInTab({origin,items,headings}) {
  const results=[];
  async function run(){
   for(let idx=next++;idx<items.length;idx=next++){
-   const {path,sha256,bytes}=items[idx];
+   const {path,sha256,bytes,ownerShell}=items[idx];
    try{
     const r=await fetch(path,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
     if(!r.ok)throw Error();
-    const data=await r.arrayBuffer();
+    let data=await r.arrayBuffer();
+    if(ownerShell){
+     const html=new TextDecoder().decode(data), marker='<script defer src="/owner-account.js"></script></body>';
+     if(html.split(marker).length!==2)throw Error();
+     data=new TextEncoder().encode(html.replace(marker,'</body>'));
+    }
     if(data.byteLength!==bytes)throw Error();
     const got=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
     if(got!==sha256)throw Error();
@@ -64,8 +74,11 @@ export async function sampleInSignedInTab({origin,items,headings}) {
 }
 
 async function main() {
- const [toolDir]=process.argv.slice(2);
- assert.equal(process.argv.length,3);assert.ok(toolDir);
+ const [toolDir,approvedCandidate=candidate,approvedFloor=floor]=process.argv.slice(2);
+ assert.ok([3,5].includes(process.argv.length));assert.ok(toolDir);
+ const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+ for(const id of [approvedCandidate,approvedFloor])assert.match(id,uuid);
+ assert.equal(new Set([incumbent,approvedCandidate,approvedFloor]).size,3);
  assert.equal(receipt.incumbent,incumbent);assert.equal(receipt.deploymentAllowed,false);
  assert.equal(testedBodies.length,32);
  const temp=mkdtempSync(join(tmpdir(),'psk-post-promotion-'));
@@ -81,19 +94,19 @@ async function main() {
  const checkEdges=()=>{
   const curl=url=>execFileSync('/usr/bin/curl',['-q','-sS','--max-time','12','--max-filesize','65536','--write-out','\n%{http_code}',url],
    {cwd:homedir(),encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:15000,maxBuffer:131072});
-  for(const path of ['/app.js','/api/workspace','/support','/terms','/cancellation'])
+  for(const path of ['/app.js','/owner-account.js','/api/workspace','/support','/terms','/cancellation'])
    assert.match(curl(origin+path),/\n401$/);
-  for(const id of [candidate,floor])
+  for(const id of [approvedCandidate,approvedFloor])
    assert.match(curl('https://'+id.slice(0,8)+'-'+host+'/'),/^error code: 1042\s+404$/);
  };
  let browser,stage='exact candidate deployment, settings and signed-out access';
  try{
-  assertCandidateServing(status());
+  assertCandidateServing(status(),approvedCandidate);
   const reference=view(incumbent);
   // Validate the known archived configuration independently of post-release traffic.
   inspectMainReadback({versions:[{version_id:incumbent,percentage:100}]},reference);
-  compareVersionSettings(reference,view(candidate),candidate);
-  compareVersionSettings(reference,view(floor),floor);
+  compareVersionSettings(reference,view(approvedCandidate),approvedCandidate);
+  compareVersionSettings(reference,view(approvedFloor),approvedFloor);
   checkEdges();
   stage='protected signed-in assets and footer';
   const require=createRequire(join(resolve(toolDir),'package.json'));
@@ -106,15 +119,16 @@ async function main() {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(o=>location.origin===o&&location.pathname==='/'&&
    Boolean(document.querySelector('script[type="module"][src*="app.js"]')),origin,{timeout:300000});
-  const found=await page.evaluate(sampleInSignedInTab,{origin,items:testedBodies,headings});
-  if(found.checked!==testedBodies.length||found.failures.length){
-   const known=new Set(testedBodies.map(x=>x.path));
+  const items=[...testedBodies,ownerAsset];
+  const found=await page.evaluate(sampleInSignedInTab,{origin,items,headings});
+  if(found.checked!==items.length||found.failures.length){
+   const known=new Set(items.map(x=>x.path));
    console.error('STOP: signed-in mismatch for '+found.failures.filter(x=>known.has(x)).join(', '));
    process.exitCode=1;return;
   }
   stage='final deployment readback';
-  assertCandidateServing(status());
-  console.log('POST-DEPLOY SMOKE PASSED: candidate at 100%; protection, settings, 32 pinned assets and all three footer pages match. No records written.');
+  assertCandidateServing(status(),approvedCandidate);
+  console.log('POST-DEPLOY SMOKE PASSED: candidate at 100%; protection, settings, 32 pinned overlay assets, the embedded account script and all three footer pages match. No records written.');
   console.log('This does not enumerate Cloudflare fall-through assets. No rollback or deployment command was run.');
  }catch{
   console.error('STOP: '+stage+' could not be verified. No deployment or rollback was run.');

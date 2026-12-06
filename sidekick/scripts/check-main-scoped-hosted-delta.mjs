@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {mappedAssetPath} from './check-full-asset-baseline-hosted.mjs';
 import {createHash} from 'node:crypto';
 const digest=x=>createHash('sha256').update(x).digest('hex');
+const ownerTag='<script defer src="/owner-account.js"></script>';
+const ownerScript=await readFile(new URL('../release/account-controls.js',import.meta.url));
 const links=[['support','Help & support'],['terms','Terms of use'],['cancellation','Cancellation and refund policy']];
-export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{signal:AbortSignal.timeout(10000)})){
+export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{signal:AbortSignal.timeout(10000)}),{full=false}={}){
  assert.ok(['candidate','rollback'].includes(mode));
  const read=async name=>JSON.parse(await readFile(join(dir,name),'utf8'));
  const {host,token,gate,accounts}=await read('client.json'), {footer}=await read('expected.json');
@@ -50,13 +53,37 @@ export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{s
   }
   const app=await a('/app.js',200);
   assert.equal(digest(Buffer.from(await app.arrayBuffer())),footer['app.js'].sha256);
+  if(full){
+   await anonymous('/api/account/security-status',404);
+   await gated('/api/account/security-status',401);
+   const security=(await (await a('/api/account/security-status',200)).json());
+   assert.equal(security.passkeys,0);
+   assert.equal(security.passkeyOnly,false);
+   await anonymous('/owner-account.js',404);
+   await gated('/owner-account.js',401);
+   const ownerJS=await a('/owner-account.js',200);
+   assert.match(ownerJS.headers.get('content-type')??'',/javascript/);
+   assert.equal(digest(Buffer.from(await ownerJS.arrayBuffer())),digest(ownerScript),'owner account script');
+   assert.equal(Object.keys(footer).length,32);
+   for(const [name,{sha256,bytes}] of Object.entries(footer)){
+    const file=await a(mappedAssetPath('/'+name),200);
+    let body=Buffer.from(await file.arrayBuffer());
+    if(name==='index.html'){
+     const html=body.toString(), marker=ownerTag+'</body>';
+     assert.equal(html.split(marker).length,2,'owner script injection');
+     body=Buffer.from(html.replace(marker,'</body>'));
+    }
+    assert.equal(body.length,bytes,'effective length: '+name);
+    assert.equal(digest(body),sha256,'effective digest: '+name);
+   }
+  }
   const adjusted=structuredClone(owner.workspace);adjusted.reflections[0].outcome='Fictional scoped delta save';
   const saved=await a('/api/workspace',200,{method:'PUT',body:{
    workspace:adjusted,revision:owner.revision,doiWorkspaceVersion:1,learningSourceVersion:1}});
   assert.equal((await saved.json()).revision,owner.revision+1);
   const retained=await get(a);assert.deepEqual(retained.workspace,adjusted);
   await writeFile(join(dir,'scoped-proof.json'),JSON.stringify({owner:digest(JSON.stringify(retained)),member:digest(JSON.stringify(member))}),{flag:'wx',mode:0o600});
-  return 'SCOPED CANDIDATE PASSED: private footer routes, exact app asset and fictional save.';
+  return full?'FULL CANDIDATE PASSED: all 32 overlay hashes, private footer routes and fictional save.':'SCOPED CANDIDATE PASSED: private footer routes, exact app asset and fictional save.';
  }
  const baseline=await read('scoped-proof.json');
  assert.equal(digest(JSON.stringify(owner)),baseline.owner);

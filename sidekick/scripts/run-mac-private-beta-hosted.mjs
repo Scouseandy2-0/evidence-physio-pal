@@ -7,6 +7,7 @@ import {join,resolve} from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {checkMainScopedHostedDelta} from './check-main-scoped-hosted-delta.mjs';
+import {checkFullAssetBaseline} from './check-full-asset-baseline-hosted.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
 
 const CF='671951196d158c64338d275cbf853653', main='physiosidekick-preview';
@@ -15,13 +16,14 @@ const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const WATCH=AbortSignal.timeout;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const token=process.env.CLOUDFLARE_API_TOKEN;
-assert.equal(process.argv.length,4);
+const full=process.argv[2]==='--verify-one-full-asset-baseline';
+assert.equal(process.argv.length,full?5:4);
 const scopedAcceptance=process.argv[2]==='--accept-one-scoped-private-worker-and-d1';
 const acceptance=scopedAcceptance||process.argv[2]==='--accept-one-private-worker-and-d1';
-const delta=process.argv[2]==='--verify-one-scoped-release-delta';
+const delta=full||process.argv[2]==='--verify-one-scoped-release-delta';
 assert.ok(acceptance||delta||process.argv[2]==='--approve-one-fresh-worker-and-d1');
 if(acceptance)assert.equal(process.stdin.isTTY,true,'Protected acceptance needs a live operator Terminal.');
-const prepArgs=acceptance?['--acceptance']:[];
+const prepArgs=full?['--full-baseline',resolve(process.argv[4])]:acceptance?['--acceptance']:[];
 const preparation=delta||scopedAcceptance?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs';
 assert.match(token??'',/^[A-Za-z0-9_-]{35,100}$/);
 const basedir=resolve(process.argv[3]);
@@ -34,7 +36,7 @@ const scripts='/workers/scripts/';
 const path=scripts+worker;
 const db='/d1/database';
 const sub=path+'/subdomain';
-const receipt={kind:scopedAcceptance?'protected-scoped-browser-acceptance':delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
+const receipt={kind:full?'protected-full-asset-baseline':scopedAcceptance?'protected-scoped-browser-acceptance':delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
  candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
 let dbId,attemptedCreate=false,attemptedUpload=false,workerProved=false,workerRemoved=false,stop=false,phase='read-only preflight';
 const operatorStop=new AbortController();
@@ -147,7 +149,10 @@ async function deploy(variant,prior){
   console.log('PRIVATE ACCEPTANCE READY. Do not share this local output.');
   console.log('URL: '+host+'\nPreview password: '+gate+'\nFictional email: '+member.email+'\nFictional account password: '+member.password);
   console.log('Open the same URL on MacBook and iPhone. Leave Terminal open. Return here and press Enter to close the test copy.');
- }else if(delta)console.log(await checkMainScopedHostedDelta(pkg,variant));
+ }else if(delta){
+  if(full)console.log(await checkFullAssetBaseline(pkg));
+  console.log(await checkMainScopedHostedDelta(pkg,variant,undefined,{full}));
+ }
  else console.log(await verify(pkg,variant));
  await routes(true);
  assert.equal(active(worker),version);
@@ -231,6 +236,12 @@ try{
  catch{rc=1;console.error('STOP: main preview readback did not match. Main was never a write target.');}
  if(stop&&!acceptance)rc=1;
  receipt.hostedVerified=rc===0&&Boolean(receipt.candidate&&(acceptance?receipt.accessVerified:receipt.rollback)&&workerRemoved&&receipt.temporaryDatabaseRemoved&&receipt.after);
+ if(full&&receipt.hostedVerified){
+  const pins=JSON.parse(await readFile(new URL('../release/full-asset-baseline-v1.json',import.meta.url)));
+  Object.assign(receipt,{backingAssetsPerVersion:63,effectiveOverlayAssets:32,baselineManifestSHA256:pins.assetManifestSha256,
+   baselineCandidateSHA256:pins.candidateSHA256,typedRollbackSHA256:pins.typedRollbackSHA256,
+   legacyInventoryProved:false,mainWriteAllowed:false});
+ }
  if(attemptedUpload||attemptedCreate)Object.assign(receipt,{temporaryWorker:worker,temporaryDatabase:name,databaseId:dbId??null});
  await writeFile(join(basedir,'redacted-result.json'),JSON.stringify(receipt,null,2),{mode:0o600,flag:'wx'});
  // Remove only private files/subdirectories created under the new run directory.

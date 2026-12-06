@@ -1,0 +1,13 @@
+{
+  "schema": "physiosidekick-full-asset-baseline-v1",
+  "state": "local-only",
+  "source": "2d5a81a01efa0e7a1866a9ea1a2af284a698456b",
+  "assetCount": 63,
+  "overlays": 32,
+  "assetManifestSha256": "8f47e119cd0aec166f54caaee4a5c57a7dd9a38928e4c34b3b0c41f74b235094",
+  "candidateSHA256": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+  "typedRollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "historicalEquivalenceProved": false,
+  "hostedVerified": false,
+  "deploymentAllowed": false
+}

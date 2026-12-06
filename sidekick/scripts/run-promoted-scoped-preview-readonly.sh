@@ -15,4 +15,4 @@ if ! npm install --prefix "$work" --no-audit --no-fund --ignore-scripts playwrig
  echo 'STOP: Could not prepare the local Chrome check.'
  exit 1
 fi
-node scripts/verify-promoted-scoped-preview.mjs "$work"
+node scripts/verify-promoted-scoped-preview.mjs "$work" "$@"
