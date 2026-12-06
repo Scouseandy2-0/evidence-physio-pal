@@ -2,6 +2,55 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
+## Current local private-beta candidate and decision
+
+Baseline: `5530145843ec95b5473a0af722cf898e6cff4c2f`. The commit containing this receipt is the current development candidate. The [31-section audit](PROGRAMME-COMPLETION-MATRIX-2026-12-06.md) traces each original requirement to implementation/evidence and lists the independent work remaining. The first closed-loop private walkthrough is **not cleared for a new cohort** until the exact candidate passes disposable hosted checks and beta access, security/privacy scope and approvals are settled. The last reported main preview remains `49165ebf`; no Cloudflare action in this batch.
+
+- **Sync:** a reconnect on the same account used to prefer the disk cache even when the disk refused to write a newer edit. The app now retains the open-tab copy, submits it through the ordinary revision check if it is the only copy, and pauses with both copies exportable if the disk holds different edits or has malformed text. Retrying doesn't indefinitely nest the same recovery data. No storage schema, API, account/session or opt-in flag changed.
+- **Teaching → CPD:** a plan can now open an explicit reflection draft with the session title and teaching category, but no planned minutes, fictional case, or written learning are copied. No record is created until an actual reflection is saved. Existing caps and another in-progress draft are respected. Wording is consistent with [HCPC's accurate CPD record standard](https://www.hcpc-uk.org/standards/standards-of-continuing-professional-development/); no clinical learning material, approval or competency claim was changed.
+- **Verified locally:** 838 tests passed, including three reconnect cases. Two consecutive local builds matched the same content pins; packaged checks verified 33 served assets per Worker and stayed closed on anonymous admission and degraded dependencies. Chromium 149 ran signed-in fictional workspace flows through the actual local API, saved a 17-minute teaching reflection only after explicit submit, backed up and restored all three fictional reflections, validated eight PDF/Word downloads, and captured 57 screenshots. Narrow (390 px) teaching-to-CPD and 360 px large-text reflow passed; no physical device, hosted sandbox, supplier or independent review result is inferred.
+- **Stripe:** historical Checkout, signed webhook, portal/cancellation, renewal/refund and expiry sandbox evidence stands for its own run; current signed renewal/failure reconciliation tests use a mock provider. Current connector lists only live mode, so no transactions, subscriptions, test clock, provider webhook calls or writes were attempted. Do not claim new actual Stripe test-mode verification. Exact sandbox lifecycle delta remains open.
+- **Preservation:** no auth source, password KDF, billing code, tier/cap rule, data migration, deployed setting or anatomy asset changed. No real records accessed. £0 spend; no Work/Codex.
+
+### Reproduce, verify, and hold rollout
+
+In a clean checkout of the commit containing this receipt, from `sidekick/`
+using Node 24.22.3 and the locked npm dependencies:
+
+```sh
+npm ci --no-audit --no-fund
+npm run check
+node --test tests/*.test.js
+npm run build
+npm run build:preview
+node scripts/verify-private-beta-candidate.mjs
+node scripts/check-built-preview.mjs
+```
+
+The [manifest](../release/private-beta-candidate-2026-12-06.json) pins both
+local Worker outputs, the frontend, export bundle, lockfile and auth sources.
+The verifier only reads files. It is neither a deployer nor a claim of
+runtime/binding parity. Skipping npm's anatomy-fetch hook uses the tracked
+existing assets without fetching or importing replacements. The prior
+protected QA passes remain authoritative for their own distinct bytes.
+For any protected staging, use only an isolated fictional database and
+gate; record the incumbent version, exact candidate hashes, approved auth
+settings, and signed-out denial. Keep optional research/sync, enrolment
+and billing flags in their approved states. If evaluation fails, disable
+QA routes and use a compatible prior **code** version; never restore D1
+as part of rollback, bypass DOI protection or clear user data. If a
+rollback version cannot read the active workspace schema, stop instead.
+
+### Current consolidated owner action checklist
+
+1. **Now: none.** Local work and technical preparation do not need an owner login. Do not run deployment instructions or create credentials yet.
+2. **Hosted verification only, if Dot's authorised access remains unavailable:** one session for the exact protected fictional QA fixture and separately pinned Stripe sandbox; confirm target and mode, permit only test events, run remaining tests, remove temporary routes/fixtures, and leave the current preview intact. No live connection or secret pasted into chat. No exposure or promoted package implied.
+3. **Acceptance only, when requested:** one Mac/iPhone walkthrough: sign in, find and correctly open a source, save/appraise, teach and record real minutes in a fictional reflection, recover and reopen from a second session, export PDF/Word, check large text, VoiceOver and Home Screen sign-out. Separately authorise cohort admission if ready. No public beta.
+4. **Before relying on draft clinical material or accepting money:** independent educational and security review within exact scope, approve retention/erasure and support operations, settle supplier permissions where used, confirm commercial/IP and insolvency clearance, and validate repeat use and willingness to pay. No live billing or public launch without express approval.
+
+The owner and testing notes below are historical receipts, not additional
+current action lists.
+
 ## Latest verification: signed-in research to CPD
 
 Starting branch head: `08c601d0fc5dacadf84dfa4814e091581c5bda76`.

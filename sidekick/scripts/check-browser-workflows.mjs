@@ -13,8 +13,8 @@ import {learningPacks} from '../web/learning-packs.js';
 const runtime=createRequire(resolve(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'node_modules','package.json'));
 const qa=createRequire(resolve(process.env.PHYSIOSIDEKICK_QA_MODULES||'node_modules','package.json'));
 const {chromium}=runtime('playwright');
-let launch={headless:true};
-try{const mod=qa('@sparticuz/chromium'),provider=mod.default||mod;launch={...launch,executablePath:await provider.executablePath(),args:provider.args.filter(arg=>arg!=='--disable-web-security')};}catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;}
+let launch={headless:true,...(process.env.SIDEKICK_CHROMIUM?{executablePath:process.env.SIDEKICK_CHROMIUM,args:['--no-sandbox']}: {})};
+try{if(!process.env.SIDEKICK_CHROMIUM){const mod=qa('@sparticuz/chromium'),provider=mod.default||mod;launch={...launch,executablePath:await provider.executablePath(),args:provider.args.filter(arg=>arg!=='--disable-web-security')};}}catch(error){if(error.code!=='MODULE_NOT_FOUND')throw error;}
 // Browser fetches must enforce normal origin behaviour for the real API.
 assert.ok(!launch.args?.includes('--disable-web-security'));
 const dataDir=mkdtempSync(join(tmpdir(),'physiosidekick-workflows-'));
@@ -102,6 +102,32 @@ try{
  await page.locator('#session-paper').selectOption(record.id);await page.locator('#attach-session-paper').click();await saved();
  for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional QA reference/);assert.match(text,/Abstract only/);assert.match(text,/Draft teaching plan/);}}
  assert.equal((await workspace()).reflections.length,cpdBefore);checks.push('all six FCP copies persist; attached source/basis export; no CPD auto-recording');
+ await page.setViewportSize({width:390,height:844});
+ const planTitle=await page.locator('#session-title').inputValue();
+ await page.locator('#teaching-reflect').click();
+ await page.getByText('A planned session is not a completed activity.',{exact:false}).waitFor();
+ assert.equal(await page.locator('#reflection-title').inputValue(),planTitle);
+ assert.equal(await page.locator('#reflection-kind').inputValue(),'Teaching');
+ assert.equal(await page.locator('#reflection-minutes').inputValue(),'');
+ assert.equal(await page.locator('#reflection-learning').inputValue(),'');
+ assert.equal((await workspace()).reflections.length,cpdBefore);
+ if(process.env.SIDEKICK_VISUAL_REVIEW_DIR) {
+  const {mkdirSync}=await import('node:fs');
+  const directory=resolve(process.env.SIDEKICK_VISUAL_REVIEW_DIR);
+  mkdirSync(directory,{recursive:true});
+  await page.locator('#toast.toast-show').waitFor({state:'hidden'});
+  await page.locator('#reflection-form').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await page.screenshot({path:join(directory,'teaching-to-cpd-narrow.png')});
+ }
+ await page.locator('#reflection-minutes').fill('17');
+ await page.locator('#reflection-learning').fill('Fictional teaching reflection for software QA.');
+ await page.locator('#reflection-action').fill('Check one cited source.');
+ await page.locator('#reflection-form button[type=submit]').click();
+ const completed=(await workspace()).reflections.find(r=>r.title===planTitle);
+ assert.equal(completed.minutes,17);
+ assert.equal(completed.kind,'Teaching');
+ assert.equal(completed.source,planTitle);
+ checks.push('narrow teaching → explicit CPD draft → saved actual time with source title');
  await page.setViewportSize({width:320,height:800});
  await go('learn');
  await page.locator('#reading-button').click();
@@ -130,7 +156,7 @@ try{
  await page.locator('#practise-study').click();assert.equal(await page.locator('#rate-recalled').count(),0);await page.locator('#reveal-study-answer').click();await page.locator('#rate-recalled').click();await saved();await page.locator('#end-study-practice').click();
  assert.equal((await workspace()).studySets[0].cards[0].rating,'recalled');
  for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional user-written answer/);assert.match(text,/self-reported/);}}
- assert.equal((await workspace()).reflections.length,cpdBefore);checks.push('four non-anatomy units render; revision draft/reveal/rating/exports persist without CPD');
+ assert.equal((await workspace()).reflections.length,cpdBefore+1);checks.push('four non-anatomy units render; revision draft/reveal/rating/exports persist without CPD');
  await go('workspace-search');await page.locator('#workspace-query').fill('QA included');await page.locator('#workspace-search-form button[type=submit]').click();assert.match(await page.locator('#workspace-matches').innerText(),/QA included reflection/);
  await page.locator('#report-button').click();await page.locator('#problem-description').fill('Fictional QA support report; no patient information');await page.locator('#problem-form button[type=submit]').click();const report=await page.locator('#problem-text').inputValue();assert.match(report,/Fictional QA support/);assert.ok(!report.includes('Fictional QA findings'));await close();
  checks.push('workspace search and local support-report preview');
@@ -141,7 +167,7 @@ try{
  await go('library');let failNextWrite=true;await context.route('**/api/workspace',async route=>{if(route.request().method()==='PUT'&&failNextWrite){failNextWrite=false;await route.fulfill({status:503,json:{error:'Fictional temporary outage'}});}else await route.continue();});
  await page.locator('[data-collection]').fill('QA interrupted-save recovery');await page.locator('[data-save-notes]').click();await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent==='Save interrupted');await context.unroute('**/api/workspace');await page.reload();await saved();assert.equal((await workspace()).saved[0].collection,'QA interrupted-save recovery');checks.push('failed save remains pending and reload safely saves it after recovery');
  // A backup must survive a destructive exercise in this temporary DB only.
- await page.locator('#data-button').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();const backupFile=await backupEvent;const chunks=[];for await(const part of await backupFile.createReadStream())chunks.push(part);const backupBytes=Buffer.concat(chunks);const backup=JSON.parse(backupBytes.toString());assert.equal(backup.workspace.reflections.length,2);
+ await page.locator('#data-button').click();const backupEvent=page.waitForEvent('download');await page.locator('#export-workspace').click();const backupFile=await backupEvent;const chunks=[];for await(const part of await backupFile.createReadStream())chunks.push(part);const backupBytes=Buffer.concat(chunks);const backup=JSON.parse(backupBytes.toString());assert.equal(backup.workspace.reflections.length,cpdBefore+1);
  const beforeInvalid=JSON.stringify(await workspace());await page.locator('#import-workspace').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('not valid JSON'));assert.equal(JSON.stringify(await workspace()),beforeInvalid);
  await page.locator('#clear-records').click();await page.locator('#clear-confirmation').fill('CLEAR');await page.locator('#confirm-clear').click();await saved();assert.equal((await workspace()).saved.length,0);assert.equal((await workspace()).reflections.length,0);
  await page.locator('#data-button').click();await page.locator('#import-workspace').setInputFiles({name:'fictional-backup.json',mimeType:'application/json',buffer:backupBytes});await page.locator('#confirm-import').click();await saved();const restored=await workspace();for(const key of Object.keys(backup.workspace))assert.equal(restored[key].length,backup.workspace[key].length);assert.equal(restored.saved[0].collection,'QA interrupted-save recovery');checks.push('backup download → invalid file rejection → confirmed local clear → explicit restore preserves every record type');

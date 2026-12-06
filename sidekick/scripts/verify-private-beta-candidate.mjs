@@ -1,0 +1,22 @@
+// Verify existing local build output. This script has no deploy or data access.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const manifest=JSON.parse(readFileSync(new URL('release/private-beta-candidate-2026-12-06.json',root),'utf8'));
+assert.equal(manifest.deploymentAllowed,false);
+const paths=[
+ 'package-lock.json','preview/auth.js','worker/accounts.js','worker/password-kdf.js',
+ 'dist/server/index.js','dist-preview/server/index.js',
+ 'web/index.html','web/app.js','web/styles.css','web/sync.js','web/study.js',
+ 'web/research.js','web/plans.js','web/portfolio-exports.js','web/support.html',
+ 'web/privacy.html','web/storage.html'
+];
+assert.deepEqual(Object.keys(manifest.files),paths);
+for(const path of paths) {
+ const bytes=readFileSync(new URL(path,root));
+ assert.deepEqual({sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length},manifest.files[path],
+  path+' does not match the pinned local candidate. Do not deploy.');
+}
+console.log('Verified exact local candidate files. Deployment is not authorised.');

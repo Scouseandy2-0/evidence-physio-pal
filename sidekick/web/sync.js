@@ -65,6 +65,13 @@ export class WorkspaceSync {
       if(this.account&&this.account.id!==data.account.id)this.#detachAccount();
       this.membership = data.membership || {kind:'free'}; this.account = data.account; this.revision = data.revision; this.updatedAt = data.updatedAt;
       const parked=this.#parked.get(this.account.id);
+      // A reconnect can run on the same account after localStorage refused
+      // to save an edit. Disk is not authoritative over the open tab.
+      const inTab=(this.pending||this.invalidPending) ? this.cacheSnapshot() : null;
+      const held=inTab||parked;
+      // Multiple retries must not nest the same raw recovery copy indefinitely
+      // when browser storage remains full.
+      const alreadyHeld=raw=>!held?.pending&&held?.invalidPending?.rawDeviceCache===raw;
       let rawCache=null,cached=null,restoredFromTab=false;
       try { rawCache=this.storage.getItem(this.key); }
       catch {
@@ -81,26 +88,27 @@ export class WorkspaceSync {
         if (cached !== null && (typeof cached !== 'object' || Array.isArray(cached) || !Number.isSafeInteger(cached.revision) || cached.revision < 0)) throw new Error('Unexpected cache envelope');
         if (rawCache !== null && cached === null) throw new Error('Unexpected null cache');
       } catch {
-        this.invalidPending = { recoveryReason: 'The device cache could not be parsed. Keep this original text for recovery; this is not an import-ready workspace.', rawDeviceCache: rawCache,
-          ...(parked?{inTabDeviceCache:parked}:{}) };
+        this.invalidPending = alreadyHeld(rawCache) ? held.invalidPending : { recoveryReason: 'The device cache could not be parsed. Keep this original text for recovery; this is not an import-ready workspace.', rawDeviceCache: rawCache,
+          ...(held?{inTabDeviceCache:held}:{}) };
         if(parked)this.#parked.delete(this.account.id);
+        this.pending=null;this.pendingBaseRevision=null;clearTimeout(this.timer);
         this.recoveryRequired = true; this.cache(); this.onData(remote);
         this.emit('error', 'The device recovery cache could not be read. Account records are shown unchanged. Export the recovery copy and review recovery options before editing.'); return;
       }
-      if(parked){
+      if(held){
         this.#parked.delete(this.account.id);
         const persisted=cached&&(cached.pending!=null||cached.invalidPending!=null)
           ? {revision:cached.revision,pending:cached.pending??null,invalidPending:cached.invalidPending??null}:null;
-        if(persisted&&JSON.stringify(persisted)!==JSON.stringify(parked)){
-          this.pending=null;this.pendingBaseRevision=null;
+        if(persisted&&!alreadyHeld(rawCache)&&JSON.stringify(persisted)!==JSON.stringify(held)){
+          this.pending=null;this.pendingBaseRevision=null;clearTimeout(this.timer);
           this.invalidPending={recoveryReason:'Two device recovery copies were found. Keep both originals for review; this is not an import-ready workspace.',
-            rawDeviceCache:rawCache,inTabDeviceCache:parked};
+            rawDeviceCache:rawCache,inTabDeviceCache:held};
           this.recoveryRequired=true;this.cache();this.onData(remote);
           this.emit('error','Two different device recovery copies need review. Export both from Backups & privacy before continuing.');
           return;
         }
         restoredFromTab=!persisted;
-        cached=parked;
+        cached=held;
       }
       if (cached?.invalidPending != null) {
         this.invalidPending = recoverySnapshot(cached.invalidPending,rawCache); this.recoveryRequired = true;

@@ -125,3 +125,49 @@ test('transient cache-write warning clears after a successful cache write but do
  f.sync.queue(record('new-learning'));await f.sync.flush();
  assert.equal(f.sync.cacheFailed,true);
 });
+
+test('same-account reconnect preserves memory-only changes when browser storage is temporarily full',async t=>{
+ const f=fixture(t);
+ await f.sync.init();
+ f.state.failWrite=true;
+ f.sync.queue(record('memory-only-reconnect'));
+ assert.equal(f.sync.cacheFailed,true);
+ assert.equal(f.rows.has(key('owner-a')),false);
+ await f.sync.init();
+ assert.equal(f.sync.status,'saved');
+ assert.equal(f.data.reflections[0].id,'memory-only-reconnect');
+ assert.deepEqual(f.writes.map(x=>x.workspace.reflections[0].id),['memory-only-reconnect']);
+});
+
+test('same-account reconnect holds a different durable copy and open-tab copy without uploading either',async t=>{
+ const f=fixture(t);
+ await f.sync.init();
+ f.sync.queue(record('disk-copy'));
+ const durable=f.rows.get(key('owner-a'));
+ f.state.failWrite=true;
+ f.sync.queue(record('newer-memory-copy'));
+ await f.sync.init();
+ assert.equal(f.sync.status,'error');
+ assert.deepEqual(f.writes,[]);
+ assert.equal(f.sync.invalidPending.rawDeviceCache,durable);
+ assert.equal(f.sync.invalidPending.inTabDeviceCache.pending.reflections[0].id,'newer-memory-copy');
+ const held=structuredClone(f.sync.invalidPending);
+ await f.sync.init();
+ assert.deepEqual(f.sync.invalidPending,held);
+ assert.deepEqual(f.writes,[]);
+ assert.deepEqual(f.data,emptyWorkspace());
+});
+
+test('unparseable disk text and pending in-tab workspace both survive reconnect for recovery',async t=>{
+ const f=fixture(t);
+ await f.sync.init();
+ f.state.failWrite=true;
+ f.sync.queue(record('open-tab-copy'));
+ f.rows.set(key('owner-a'),'{damaged disk copy');
+ await f.sync.init();
+ assert.equal(f.sync.status,'error');
+ assert.equal(f.sync.invalidPending.rawDeviceCache,'{damaged disk copy');
+ assert.equal(f.sync.invalidPending.inTabDeviceCache.pending.reflections[0].id,'open-tab-copy');
+ assert.equal(f.sync.pending,null);
+ assert.deepEqual(f.writes,[]);
+});
