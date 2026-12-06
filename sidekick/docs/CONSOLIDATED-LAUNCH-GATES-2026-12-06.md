@@ -12,6 +12,17 @@ at 100%. Exact candidate `a0667ea8` and typed-compatible rollback
 `36b74f3d` are verified inactive, with both extra Version URLs rejected.
 No migration, traffic change, real data write or new expenditure.
 
+### Asset retention investigation
+
+The [asset retention decision and A/B probe](ASSET-RETENTION-PROOF-2026-12-06.md)
+record the two successful dashboard version-upload audit events. They
+did not record multipart metadata or asset identity. An offline
+explicit-retention request builder, full-tree comparator and separate
+fictional Cloudflare probe are prepared. Local tests passed; the real
+retention-source probe has not been run. No main upload or traffic
+change, and no known main asset source has been replaced. The full
+inventory prerequisite and the independently approved promotion remain.
+
 ### Remaining owner steps, in order
 
 1. **MacBook and iPhone.** When ready, approve one protected, disposable

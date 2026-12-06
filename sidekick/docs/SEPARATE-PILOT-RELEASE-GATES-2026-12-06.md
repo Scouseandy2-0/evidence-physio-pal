@@ -31,3 +31,23 @@ event. The real test-clock exercise remains separate, with the exact
 named sandbox, separately signed temporary handler, no charge or live
 mode, and the existing redacted evidence checker. No main billing
 routing or Stripe API call was made.
+
+## Independent preparation after the asset hold
+
+Checked [OpenAlex authentication](https://help.openalex.org/api/authentication/)
+and [Crossref REST access](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication).
+Use the existing single free OpenAlex key, keep the 40/day and 4/min
+application limits and do not add payment details, auto-top-up or key
+rotation to pool allowances. For Crossref, keep the app cap of 30/day
+with a 15-second gap, attributed exact DOI requests, and observed
+backoff for 429/outage. Do not interpret an unknown notice as no
+retraction. Neither service was called for this preparation.
+
+52 focused local checks passed across the signed Stripe sandbox
+handler, lifecycle receipt, DOI status, OpenAlex, publication budgets,
+and learning/library preference routes. The remaining real sandbox
+clock sequence is still separate: match its ready clock and invoice
+to the signed test-mode event and prove app entitlement after renewal,
+replay, failed payment and expiry; stop if any provider readback or
+cleanup cannot be proved. There was no live billing or provider call.
+Both research providers, DOI writes and preference pilots remain off.
