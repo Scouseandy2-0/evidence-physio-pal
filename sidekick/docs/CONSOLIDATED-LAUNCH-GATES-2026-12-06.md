@@ -2,7 +2,30 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: private Cloudflare session prepared
+## Current checkpoint: exact protected Cloudflare QA passed
+
+The owner ran the approved MacBook session from
+`87fc594800e361c9dc4a4a83aa5d78347ad3836c` on 6 December 2026.
+The supplied Terminal readback recorded:
+
+- Account, incumbent, free-tier slot and local artifacts passed preflight.
+- The protected candidate passed the private guard, ten asset pairs,
+  legacy login, account isolation, DOI guard, stale-save protection,
+  repeat import, and PDF and Word checks.
+- The rollback floor served the earlier assets and preserved the
+  identical fictional DOI workspaces on the same temporary D1.
+- Cleanup was verified and the main preview stayed unchanged:
+  `PROTECTED QA COMPLETE: rollback and cleanup verified; main preview unchanged`.
+
+This records the owner's observed hosted result for the exact isolated
+package. Runtime version IDs were not supplied in chat. The temporary
+Worker and D1 were removed by the session; no promotion, public access,
+Stripe changes, or additional expenditure. Owner can revoke the
+short-lived QA token. Do not rerun this verification for unchanged bytes.
+Browser-device acceptance and the separate Stripe sandbox lifecycle are
+not covered.
+
+## Earlier checkpoint: private Cloudflare session prepared
 
 The [single MacBook session](MAC-PROTECTED-QA-SESSION-2026-12-06.md)
 now includes an exact-candidate adapter, a separate expiring operator
@@ -310,8 +333,8 @@ rollback version cannot read the active workspace schema, stop instead.
 
 ### Current consolidated owner action checklist
 
-1. **Next: one controlled Mac hosting session, when ready.** Approve the exact temporary scope once, then use the [MacBook session](MAC-PROTECTED-QA-SESSION-2026-12-06.md) for isolated exact-candidate QA, compatible rollback and teardown. Stripe is excluded pending its separate handler approval. No credentials in chat, no promotion and no live billing.
-2. **Before inviting the private cohort:** review protected QA evidence and operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Physical Mac/iPhone walkthrough stays deferred until requested.
+1. **Cloudflare QA done.** Revoke the temporary token if it is still active. No repeat run or main preview change is needed. The Stripe sandbox lifecycle is separate and remains on hold pending its signed handler verification.
+2. **Before inviting the private cohort:** review operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Physical Mac/iPhone walkthrough stays deferred until requested.
 3. **Before presenting the learning packs as reviewed or opening public/paid access:** obtain independent educational and security review within exact scope, approve retention/erasure and support operations, settle permissions for any suppliers used, resolve commercial/IP and insolvency clearance, and validate willingness to pay and repeat use. Live billing and public launch require explicit approval.
 
 The owner and testing notes below are historical receipts, not additional
