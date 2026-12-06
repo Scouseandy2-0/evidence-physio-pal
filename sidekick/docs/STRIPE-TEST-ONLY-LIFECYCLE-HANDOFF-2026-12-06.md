@@ -8,6 +8,24 @@ with a new Stripe test-clock renewal and subsequent failure. The available
 connected account was previously confirmed as live-only. No Stripe account
 was used, contacted, configured or charged for this work.
 
+## Verified without credentials on 6 December
+
+Ran 36 local tests across the isolated handler, Stripe test runner,
+sandbox, receipt and private acceptance gates. The handler test uses
+the actual checkout/webhook guard, real Stripe SDK signature verification,
+synthetic D1 and a loopback Stripe provider double, not a live or
+sandbox account. Valid signed renewal/replay, payment failure and expiry
+passed. Invalid signatures, live events, wrong target and unsigned
+webhook requests were rejected. No endpoint or Stripe resources were created.
+
+The existing hosted Checkout runner does not implement this full
+test-clock lifecycle. The authorised provider execution remains separate:
+don't start it or request a key merely because the local test passed.
+Use the named sandbox only; wait for `test_helpers.test_clock.ready` or
+confirmed `ready` state after each advance, then correlate invoice,
+subscription and signed seam at the same simulated time. Stop if any
+expected provider observation is absent. [Stripe clock API guide](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage).
+
 ## Separately authorised sandbox run only
 
 1. Use only the existing named CLI profile **physiosidekick-qa** and the

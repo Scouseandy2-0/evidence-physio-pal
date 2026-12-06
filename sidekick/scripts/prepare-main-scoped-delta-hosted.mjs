@@ -7,10 +7,13 @@ import {randomBytes} from 'node:crypto';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {buildMainScopedPromotion} from './prepare-main-scoped-promotion.mjs';
+import {studentUnits,learningPacks} from '../web/learning-library.js';
+import {acceptanceGate} from './private-beta-acceptance-gate.mjs';
 import {buildMainTypedRollbackFloor} from './prepare-main-typed-rollback-floor.mjs';
 
-const [work,worker,dbId]=process.argv.slice(2);
-assert.equal(process.argv.length,5);
+const [work,worker,dbId,mode]=process.argv.slice(2);
+const browser=mode==='--acceptance';
+assert.ok(process.argv.length===5||process.argv.length===6&&browser);
 assert.match(worker,/^physiosidekick-research-qa-[a-f0-9]{16}$/);
 assert.match(dbId,/^[a-f0-9-]{36}$/);
 assert.notEqual(dbId,'c8e0f027-6af8-420a-891d-5a6bd80b1fbd');
@@ -37,9 +40,29 @@ try{
 owner.id='preview-owner';client.token=key;
 await put('seed.sql',statement);
 await put('client.json',client);
-await put('secrets.json',{...secret,QA_RUN_TOKEN:key});
+if(!browser)await put('secrets.json',{...secret,QA_RUN_TOKEN:key});
 await put('expected.json',{...expected,variantSHA:{candidate:receipt.workerSHA,rollback:f.floorSHA},
  footer:receipt.files});
+const browserWrapper=`import exact from './candidate.mjs';
+const qa=${JSON.stringify(origin)}, main=${JSON.stringify(canonical)};
+const core={async fetch(req,env,ctx){
+ const u=new URL(req.url),h=new Headers(req.headers);
+ if(h.get('origin')===qa)h.set('origin',main);
+ const assets={fetch(req){const a=new URL(req.url);return env.ASSETS.fetch(new Request(qa+a.pathname+a.search,req));}};
+ const r=await exact.fetch(new Request(main+u.pathname+u.search,{method:req.method,headers:h,body:req.body,duplex:'half',redirect:'manual'}),
+   {...env,ASSETS:assets,PREVIEW_OWNER_ID:'preview-owner'},ctx);
+ const location=r.headers.get('location');
+ if(location&&new URL(location,main).origin===main){
+  const target=new URL(location,main), response=new Response(r.body,r);
+  response.headers.set('location',qa+target.pathname+target.search+target.hash);
+  return response;
+ }
+ return r;
+}};
+export default (${acceptanceGate.toString()})(core,${JSON.stringify({origin,until:client.until,
+ paths:['/','/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',...Object.keys(expected.candidate).map(n=>'/'+n)],
+ learning:[...studentUnits.filter(x=>x.id!=='anatomy-evidence').map(x=>'/api/learning/unit/'+x.id),
+ ...learningPacks.map(x=>'/api/learning/pack/'+x.id)]})});`;
 const wrapper=`import exact from './candidate.mjs';
 const qa=${JSON.stringify(origin)}, main=${JSON.stringify(canonical)}, cutoff=${Date.now()+30*60_000};
 const files=new Set(['/app.js','/support.html','/support','/terms.html','/terms','/cancellation.html','/cancellation']);
@@ -60,11 +83,11 @@ export default {async fetch(req,env,ctx){
  return exact.fetch(req2,{PREVIEW_OWNER_ID:'preview-owner',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
   PREVIEW_PASSWORD:env.PREVIEW_PASSWORD,PREVIEW_SESSION_SECRET:env.PREVIEW_SESSION_SECRET,PREVIEW_LOGIN_LIMITER:env.PREVIEW_LOGIN_LIMITER,ASSETS:env.ASSETS,DB:env.DB},ctx);
 }};`;
-for(const [variant,bytes] of [['candidate',code],['rollback',floor]]){
+for(const [variant,bytes] of (browser?[['candidate',code]]:[['candidate',code],['rollback',floor]])){
  if(variant==='rollback')await mkdir(join(work,variant),{mode:0o700});
  const base=join(work,variant);
- await put(variant+'/worker.mjs',wrapper);
+ await put(variant+'/worker.mjs',browser?browserWrapper:wrapper);
  await put(variant+'/candidate.mjs',bytes);
  await put(variant+'.json',{...conf,main:join(base,'worker.mjs'),base_dir:base});
 }
-console.log('PREPARED: exact scoped candidate and rollback in a disposable, no-route fixture.');
+console.log(browser?'PREPARED: exact scoped candidate in a protected, disposable browser fixture.':'PREPARED: exact scoped candidate and rollback in a disposable, no-route fixture.');

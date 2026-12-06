@@ -2,17 +2,43 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: scoped hosted delta passed; main staging not authorised
+## Current checkpoint: inactive pair verified; targeted device acceptance next
 
-The owner's Mac readback for `c885262c` reports the scoped footer routes,
-exact signed-in app asset, fictional save and typed-data rollback passing
-on Cloudflare Free, using the same fictional D1. The Worker and D1 were
-removed and the main preview remained unchanged. No need to repeat the
-old release QA, scoped delta or device walkthrough. The exact separately
-pinned pair is available for inactive staging **only after separate
-approval**. Staging must retain the original asset set and bindings; a
-second approval is required before any traffic change. See the
-[controlled promotion plan](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md).
+The owner accepts the successful Cloudflare hosted QA, scoped delta,
+compatible rollback and fixture cleanup for the exact tested bytes and
+confirmed the temporary API token was revoked. Do not repeat those
+checks. Cloudflare's existing protected preview still serves `49165ebf`
+at 100%. Exact candidate `a0667ea8` and typed-compatible rollback
+`36b74f3d` are verified inactive, with both extra Version URLs rejected.
+No migration, traffic change, real data write or new expenditure.
+
+### Remaining owner steps, in order
+
+1. **MacBook and iPhone.** When ready, approve one protected, disposable
+   device-only fixture. The [walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
+   is now prepared around the exact staged Worker code, not the raw
+   full-source build. The local access rehearsal passed; no new fixture
+   has been created. Cross-device saves already passed. Check the repaired
+   footer links and only the remaining device flows not explicitly confirmed.
+2. **Stripe sandbox, separate session.** Local verification passed: the
+   guarded test handler and real SDK signature verifier accepted a simulated
+   signed renewal against a loopback provider, handled replay and the
+   failed-payment/expiry transitions, and rejected bad signatures and live
+   events. The [provider runbook](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md)
+   covers the missing real Stripe test-clock evidence. No key or Stripe
+   execution requested; do not reuse the live connector or recharge an
+   earlier fixture. Separately approve the named sandbox simulation only
+   when the signed, isolated operator session is ready.
+3. **Protected preview only.** After targeted device acceptance and
+   independent confirmation of the full existing static asset set,
+   approve the exact traffic move separately. Same database, auth and
+   settings; no D1 restore. Use only the separately staged typed floor to
+   roll back. See [promotion and rollback](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md).
+4. **Optional features.** Keep ordinary research and workspace saves
+   as verified. Keep OpenAlex, Crossref, DOI-only creation and both
+   optional preference-sync flags off. [One-switch activation gates](SEPARATE-PILOT-RELEASE-GATES-2026-12-06.md)
+   still apply. Public access, commercial activation, independent
+   security/clinical review and anatomy are outside this session.
 
 ## Earlier checkpoint: main metadata matches; scoped-delta fixture prepared
 

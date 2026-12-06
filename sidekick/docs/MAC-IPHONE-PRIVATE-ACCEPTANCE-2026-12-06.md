@@ -8,6 +8,23 @@ The fictional trial switches on extra learning space without Stripe.
 The fixture is private, expires in about an hour, and is not the main
 preview. Use ordinary public research keywords only.
 
+## Ready for a targeted follow-up, not a release QA rerun
+
+The prior physical cross-device save result stands. This session is for
+the repaired footer and the device flows not explicitly confirmed.
+Use a fresh, **full-history** checkout of the release checkpoint; the
+legacy Worker reconstruction needs historical files. After separate
+approval for one fresh temporary Worker and D1, run
+`bash scripts/start-mac-private-acceptance.sh --scoped` from `sidekick/`
+under Node 24.22.3. The runner validates the exact staged Worker code
+(SHA-256 `d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320`)
+before Cloudflare writes. The temporary binding and pin-reviewed
+fixture files replace the real D1 and assets. This does not measure
+the preserved, live fall-through asset inventory. No pilot is enabled.
+The local scoped rehearsal verified protected access, the fictional
+trial, signed-out denial, the footer and closed billing without Cloudflare
+or Stripe calls. A real device session has not been started.
+
 ## 10–15 minute walkthrough
 
 **MacBook**
@@ -23,16 +40,17 @@ preview. Use ordinary public research keywords only.
    PDF and Word. Open both and check the new reflection and source link.
    The standard public research indexes are in use; OpenAlex, DOI
    creation and the optional status checks are not part of this session.
-3. **Revision and teaching.** Open the seeded set, reveal a card's
+3. **Footer, revision and teaching.** Open Help & support, Terms of use and Cancellation & refunds and make sure each page has content. Open the seeded set, reveal a card's
    answer and record a rating. Open the seeded teaching plan, add an
    agenda item and check the time summary. Educational examples are
    draft material, not clinical sign-off.
 
 **iPhone**
 
-4. Sign into the same fictional account in Safari. Check the saved
-   paper, reflection and teaching edit appear. This is normal workspace
-   sync, **not** activation of either optional preference sync pilot.
+4. Sign into the same fictional account in Safari. Open Help, Terms and
+   Cancellation and open the PDF and Word exports. No need to repeat
+   cross-device saving unless a new problem warrants it. Ordinary workspace
+   sync is **not** either optional preference-sync pilot.
 5. Try the bottom navigation, one larger text setting, landscape and
    one short VoiceOver pass on the dashboard or CPD. Note hard-to-tap
    controls, text clipping or confusing focus. Sign out on the iPhone
@@ -54,8 +72,8 @@ must be fixed; confirm the approved protected release artifact and exact
 active incumbent; compare existing nonsecret bindings, routes, security
 settings and asset configuration; prepare a same-database compatible
 rollback and redacted post-promotion check. Any discrepancy, new byte
-change or incompatibility stops the proposal. Seek separate explicit
-approval before any main preview write. Not public or commercial approval.
+change or incompatibility stops the proposal. Candidate and rollback are already saved inactive. Seek separate explicit
+approval before changing main preview traffic. Not public or commercial approval.
 
 Stripe remains separate: the previously identified test-only sandbox and
 prepared signed-handler procedure do not establish actual failure and

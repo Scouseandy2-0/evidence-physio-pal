@@ -9,14 +9,15 @@ import {execFileSync} from 'node:child_process';
 import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {checkMainScopedHostedDelta} from './check-main-scoped-hosted-delta.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
-const acceptance=process.argv[2]==='--acceptance';
+const scopedAcceptance=process.argv[2]==='--scoped-acceptance';
+const acceptance=scopedAcceptance||process.argv[2]==='--acceptance';
 const delta=process.argv[2]==='--scoped-delta';
 const dir=await mkdtemp(join(tmpdir(),'sidekick-hosted-rehearsal-')), pkg=join(dir,'pkg');
 const db=new DatabaseSync(':memory:');
 const network=globalThis.fetch;
 globalThis.fetch=()=>{throw Error('No network in rehearsal');};
 try{
- execFileSync(process.execPath,[delta?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs',pkg,'physiosidekick-research-qa-00aabbccdd112233','11111111-1111-1111-8111-111111111111',...(acceptance?['--acceptance']:[])],{stdio:'pipe'});
+ execFileSync(process.execPath,[delta||scopedAcceptance?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs',pkg,'physiosidekick-research-qa-00aabbccdd112233','11111111-1111-1111-8111-111111111111',...(acceptance?['--acceptance']:[])],{stdio:'pipe'});
  db.exec(await readFile(join(pkg,'seed.sql'),'utf8'));
  const secrets=JSON.parse(await readFile(join(pkg,'secrets.json'),'utf8'));
  for(const variant of (acceptance?['candidate']:['candidate','rollback'])){

@@ -16,12 +16,13 @@ const WATCH=AbortSignal.timeout;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const token=process.env.CLOUDFLARE_API_TOKEN;
 assert.equal(process.argv.length,4);
-const acceptance=process.argv[2]==='--accept-one-private-worker-and-d1';
+const scopedAcceptance=process.argv[2]==='--accept-one-scoped-private-worker-and-d1';
+const acceptance=scopedAcceptance||process.argv[2]==='--accept-one-private-worker-and-d1';
 const delta=process.argv[2]==='--verify-one-scoped-release-delta';
 assert.ok(acceptance||delta||process.argv[2]==='--approve-one-fresh-worker-and-d1');
 if(acceptance)assert.equal(process.stdin.isTTY,true,'Protected acceptance needs a live operator Terminal.');
 const prepArgs=acceptance?['--acceptance']:[];
-const preparation=delta?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs';
+const preparation=delta||scopedAcceptance?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs';
 assert.match(token??'',/^[A-Za-z0-9_-]{35,100}$/);
 const basedir=resolve(process.argv[3]);
 await mkdir(basedir,{mode:0o700});
@@ -33,7 +34,7 @@ const scripts='/workers/scripts/';
 const path=scripts+worker;
 const db='/d1/database';
 const sub=path+'/subdomain';
-const receipt={kind:delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
+const receipt={kind:scopedAcceptance?'protected-scoped-browser-acceptance':delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
  candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
 let dbId,attemptedCreate=false,attemptedUpload=false,workerProved=false,workerRemoved=false,stop=false,phase='read-only preflight';
 const operatorStop=new AbortController();
@@ -99,10 +100,10 @@ async function dry(variant,artifact,out){
  const cfg=join(artifact,variant+'.json');
  const pinned=JSON.parse(await readFile(join(artifact,'expected.json'),'utf8'));
  wr('deploy','--dry-run','--config',cfg,'--outdir',out);
- for(const f of (delta?['candidate.mjs','worker.mjs']:['candidate.mjs','adapter.mjs','worker.mjs'])){
+ for(const f of (delta||scopedAcceptance?['candidate.mjs','worker.mjs']:['candidate.mjs','adapter.mjs','worker.mjs'])){
   const built=await readFile(join(out,f)),expected=await readFile(join(artifact,variant,f));
   assert.deepEqual(built,expected);
-  if(f==='candidate.mjs')assert.equal(createHash('sha256').update(built).digest('hex'),delta?pinned.variantSHA[variant]:pinned.sha);
+  if(f==='candidate.mjs')assert.equal(createHash('sha256').update(built).digest('hex'),delta||scopedAcceptance?pinned.variantSHA[variant]:pinned.sha);
  }
 }
 async function deploy(variant,prior){
@@ -137,6 +138,11 @@ async function deploy(variant,prior){
  assert.ok(ready,'Route not ready inside safety window');
  if(acceptance){
   const {host,gate,member}=await checkAcceptanceAccess(pkg);
+  if(scopedAcceptance){
+   const pinned=JSON.parse(await readFile(join(pkg,'expected.json'),'utf8'));
+   receipt.scopedCandidateSHA256=pinned.variantSHA.candidate;
+   receipt.liveAssetInventoryVerified=false;
+  }
   receipt.accessVerified=true;
   console.log('PRIVATE ACCEPTANCE READY. Do not share this local output.');
   console.log('URL: '+host+'\nPreview password: '+gate+'\nFictional email: '+member.email+'\nFictional account password: '+member.password);
@@ -152,7 +158,7 @@ try{
  const account=await api('');
  assert.equal(account.id,CF);assert.equal(account.name,'Project Sherlock');
  receipt.before=active(main);assert.equal(receipt.before,incumbent);
- if(delta){
+ if(delta||scopedAcceptance){
   const route=await api('/workers/scripts/'+main+'/subdomain'); // read-only for main
   assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);
   receipt.mainWorkersDevPreviewURLsOff=true; // workers.dev setting only, not zone routes
@@ -220,7 +226,7 @@ try{
  }
  receipt.temporaryWorkerRemoved=workerRemoved;
  if(receipt.before)try{receipt.after=active(main);assert.equal(receipt.after,incumbent);
-  if(delta){const route=await api('/workers/scripts/'+main+'/subdomain'); assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);}
+  if(delta||scopedAcceptance){const route=await api('/workers/scripts/'+main+'/subdomain'); assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);}
  }
  catch{rc=1;console.error('STOP: main preview readback did not match. Main was never a write target.');}
  if(stop&&!acceptance)rc=1;
