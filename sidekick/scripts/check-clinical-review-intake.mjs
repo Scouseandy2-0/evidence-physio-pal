@@ -2,8 +2,8 @@
 import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, openSync, readSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { learningPacks } from '../web/learning-packs.js';
-import { studentSources, studentUnits } from '../web/student-units.js';
+import { learningPacks, learningPackMarkdown } from '../web/learning-packs.js';
+import { studentSources, studentUnits, studentUnitMarkdown } from '../web/student-units.js';
 
 const schema = 'sidekick-clinical-review-intake/v1';
 const criteria = ['accuracy', 'sourceCurrency', 'safetyAndScope', 'localPathway', 'learnerClarity'];
@@ -47,6 +47,41 @@ export function reviewInventory({ packs = learningPacks, units = studentUnits, s
   }
   return { schema, scope: 'non-anatomy-supplied-learning', digest: hash(items),
     items, clinicalSignoff: 'manual-review-required' };
+}
+
+// A narrow packet for a real human reviewer. Contains only the selected
+// draft and source pointers. It never attaches account or patient records.
+export function singleReviewPacket(kind,id) {
+ const inventory=reviewInventory();
+ const item=inventory.items.find(row=>row.kind===kind&&row.id===id);
+ if(!item)throw Error('OUT_OF_SCOPE_REVIEW_TARGET');
+ const draft=kind==='fcp'?learningPackMarkdown(learningPacks.find(pack=>pack.id===id)):studentUnitMarkdown(id);
+ return [
+  '# Independent review packet — draft, not approved',
+  '',
+  'Use this packet to review one educational draft. Do not include patient details or account credentials. No app login is needed.',
+  '',
+  'Draft ID: '+item.id+' ('+item.kind+')',
+  'Version: '+item.version,
+  'Exact-draft SHA-256: '+item.draftHash,
+  'Inventory SHA-256: '+inventory.digest,
+  '',
+  'Check the original sources and their currency. Flag unsafe generalisations, uncertainty, missing context, and any wording that could be mistaken for an individual clinical decision. Identify the section or question and describe the correction. Do not replace a claim that cannot be supported with a guess.',
+  '',
+  draft,
+  '## Reviewer response (leave blank until reviewed)',
+  '',
+  '- Name, role and any conflict of interest:',
+  '- Date:',
+  '- Questions or sections actually reviewed:',
+  '- Source locations and versions checked:',
+  '- Accuracy, uncertainty, local pathway and clarity concerns:',
+  '- Recommended changes and exact locations:',
+  '- Overall decision for this draft only:',
+  '',
+  'Store any completed review privately. This packet and its fingerprints do not verify reviewer identity, independence or approval.',
+  ''
+ ].join('\n');
 }
 
 function validDate(value) {
@@ -146,11 +181,13 @@ function readPrivateInput(path) {
 
 function main(args) {
   if (!(args.length === 1 && args[0] === '--inventory') &&
-      !(args.length === 2 && args[0] === '--check')) {
-    console.error('Usage: check-clinical-review-intake.mjs --inventory | --check PRIVATE-JSON');
+      !(args.length === 2 && args[0] === '--check') &&
+      !(args.length === 3 && args[0] === '--packet')) {
+    console.error('Usage: check-clinical-review-intake.mjs --inventory | --check PRIVATE-JSON | --packet fcp|student DRAFT-ID');
     return 2;
   }
   try {
+    if(args[0]==='--packet'){process.stdout.write(singleReviewPacket(args[1],args[2]));return 0;}
     const inventory = reviewInventory();
     const result = args[0] === '--inventory' ? inventory : inspectIntake(readPrivateInput(args[1]), inventory);
     console.log(JSON.stringify(result, null, 2));

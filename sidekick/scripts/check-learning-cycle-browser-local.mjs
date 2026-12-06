@@ -23,9 +23,10 @@ const chrome=process.env.SIDEKICK_CHROMIUM;
 const root=await mkdtemp(join(tmpdir(),'psk-learning-browser-')), target=join(root,'candidate');
 const launch=process.argv[2]==='--launch-review';
 const repeatSafe=process.argv[2]==='--private-beta-repeat-safe-import';
-const reader=repeatSafe||process.argv[2]==='--private-beta-reader';
-assert(process.argv.length===((launch||reader)?3:2),'Only --launch-review, --private-beta-reader or --private-beta-repeat-safe-import is accepted.');
-const localPin=reader?JSON.parse(await readFile('release/private-beta-'+(repeatSafe?'repeat-safe-import':'learning-source-reader')+'-2026-12-06.json','utf8')):null;
+const hostedPreflight=process.argv[2]==='--private-beta-hosted-preflight';
+const reader=hostedPreflight||repeatSafe||process.argv[2]==='--private-beta-reader';
+assert(process.argv.length===((launch||reader)?3:2),'Only --launch-review, --private-beta-reader --private-beta-repeat-safe-import or --private-beta-hosted-preflight is accepted.');
+const localPin=reader?JSON.parse(await readFile('release/private-beta-'+(hostedPreflight?'hosted-preflight':repeatSafe?'repeat-safe-import':'learning-source-reader')+'-2026-12-06.json','utf8')):null;
 const spec=launch?{
   script:'prepare-protected-launch-review.mjs', file:'non-anatomy-launch-review.mjs',
   expected:JSON.parse(await readFile('release/non-anatomy-launch-review-2026-12-06/manifest.json','utf8')).worker.sha256
@@ -53,7 +54,7 @@ const readBrowser=async(page,path)=>page.evaluate(async url=>{
 },path);
 const pass=(test)=>{checks.push(test);console.log('PASS: '+test);};
 try{
- if(reader)execFileSync(process.execPath,['scripts/verify-private-beta-candidate.mjs',repeatSafe?'--repeat-safe-import':'--learning-source-reader'],{stdio:'pipe'});
+ if(reader)execFileSync(process.execPath,['scripts/verify-private-beta-candidate.mjs',hostedPreflight?'--hosted-preflight':repeatSafe?'--repeat-safe-import':'--learning-source-reader'],{stdio:'pipe'});
  const manifest=reader?{deploymentAllowed:false,asset:{after:localPin.files['web/app.js'].sha256}}:
   JSON.parse(execFileSync(process.execPath,['scripts/'+spec.script,target,'--pinned'],{encoding:'utf8'}));
  assert.equal(manifest.deploymentAllowed,false);

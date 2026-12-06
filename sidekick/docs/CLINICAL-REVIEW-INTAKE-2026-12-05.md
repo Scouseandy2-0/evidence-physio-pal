@@ -24,6 +24,25 @@ evidence. Do not blindly update old fingerprints to match. This does not
 read live citations, certify their currency, or confirm which bytes are
 served on a hosted preview.
 
+### Prepare one narrow reviewer packet
+
+No application account is needed to inspect a draft. Generate only the
+requested draft and its source map. Start with safety-netting/referral if
+a suitable reviewer is available. Save in a private folder and share only
+after approval:
+
+```sh
+node scripts/check-clinical-review-intake.mjs --packet fcp safety-netting-referral > safety-netting-review.md
+# A separate research-learning draft, if requested:
+node scripts/check-clinical-review-intake.mjs --packet student appraisal-uncertainty > appraisal-review.md
+```
+
+The packet has a version, exact-draft/inventory fingerprints and blank
+review fields. Keep a completed response private; don't commit names,
+dates, patient information or responses. Review still requires a real
+qualified reviewer and exact-scope approval; a generated packet is not
+an independent review.
+
 ## 2. Check coverage privately
 
 Keep real signed reviews, names, qualifications, dates and conflict

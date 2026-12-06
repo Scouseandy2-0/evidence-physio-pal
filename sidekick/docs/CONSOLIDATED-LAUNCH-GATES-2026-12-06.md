@@ -2,7 +2,38 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Latest local delta: repeat-safe backup conflict recovery
+## Current checkpoint: repeatable QA package and narrow review packets
+
+Starting source: `5a32f48caa3ec32e783f2c4cd39c06415bafbbc8`. A fresh
+install caught a pin mismatch from the preceding local linked-dependency
+build. Only the two Worker bundles differed; pinned source and frontend
+assets agreed. Two separate clean installs and builds then produced
+byte-identical Workers. Use the [clean-install pins](../release/private-beta-hosted-preflight-2026-12-06.json)
+and `node scripts/verify-private-beta-candidate.mjs --hosted-preflight`.
+The earlier manifest is kept as a historical receipt. No app or runtime
+source changed and no new deploy target was authorised.
+
+[Disposable hosted preflight](PRIVATE-BETA-HOSTED-PREFLIGHT-2026-12-06.md)
+describes the current candidate contract, which now checks distinct fixture
+identity, exact QA deployment, signed-out and signed-in asset evidence,
+fictional account/data scenarios and both teardown states independently
+of promotion. Unchanged incumbent, closed routes and removal of only the
+temporary database must all be proven separately. The offline validator
+rejects incomplete or inconsistent evidence and cannot approve rollout.
+Offline gate tests used synthetic input only; the full suite passed 855
+tests. Workerd confirmed the clean artifact
+and local authenticated/unauthenticated isolation with no external calls.
+A protected hosted adapter and genuine operator evidence remain gated;
+do not run the prior package's deployment script for this candidate.
+
+A clinician can now be given a **single exact draft**, starting with
+safety-netting/referral, including source pointers, exact version/hash and
+blank review fields, without an app login or any account records.
+[Packet instructions](CLINICAL-REVIEW-INTAKE-2026-12-05.md) describe the
+local command. No reviewer contacted, content changed or sign-off recorded.
+The consolidated owner actions below are unchanged. Additional spend £0.
+
+## Earlier local delta: repeat-safe backup conflict recovery
 
 Starting commit `bb06f494c52ab5e08174e1f3f94a1587610bacb1`. Re-importing
 an unchanged backup that previously conflicted no longer creates another
