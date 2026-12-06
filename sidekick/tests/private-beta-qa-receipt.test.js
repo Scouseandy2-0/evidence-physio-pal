@@ -20,6 +20,9 @@ function fixture(){
   settings:{compatibilityDate:'2026-11-30',compatibilityFlags:[],gate:'password-required',accountMode:'multi',flags:keys(flags,false)},
   assets:Object.fromEntries(requiredAssets.map(name=>[name,{signedOutHTTP:401,signedInHTTP:200,signedOutNoStore:true,signedInNoStore:true,signedInSHA:pin.files['web/'+name].sha256}])),
   checks:keys(scenarios,true),
+  rollback:{workerName,compatibilityVersion:'30000000-0000-4000-8000-000000000003',
+   activeVersion:version('30000000-0000-4000-8000-000000000003'),sameDatabaseId:databaseId,
+   typedDOIReadable:true,otherAccountIsolated:true,workspaceUnchanged:true,databaseRestored:false},
   teardown:{workerName,routeHTTP:404,workersDev:false,versionPreviewURLs:false,customRoutes:[],databaseName,databaseId,
    temporaryDatabaseAbsent:true,originalQADatabaseUnchanged:true}};
 }
@@ -67,4 +70,14 @@ test('the generated operator template contains no implied successful observation
  assert.equal(blank.incumbentAfter.id,null);
  assert.ok(Object.values(blank.checks).every(value=>value===null));
  assert.throws(()=>checkPrivateBetaReceipt(blank));
+});
+
+test('rejects missing, mis-targeted or destructive rollback evidence',()=>{
+ for(const edit of [f=>{delete f.rollback},f=>{f.rollback.workerName='physiosidekick-preview'},
+  f=>{f.rollback.sameDatabaseId=uploadedVersion},f=>{f.rollback.compatibilityVersion=uploadedVersion},
+  f=>{f.rollback.activeVersion.trafficPercent=99},f=>{f.rollback.typedDOIReadable=false},
+  f=>{f.rollback.workspaceUnchanged=false},f=>{f.rollback.databaseRestored=true}]){
+  const f=fixture();edit(f);assert.throws(()=>checkPrivateBetaReceipt(f));
+ }
+ assert.equal(blankPrivateBetaReceipt().rollback.sameDatabaseId,null);
 });

@@ -73,7 +73,10 @@ throwaway fixture and independent deployment readbacks:
    logout, approved login, retained typed DOI record edits, rejection of
    new typed DOI attachments and stale workspace saves, repeat backup
    and filtered PDF/Word. Typing a DOI does not grant access to a paper.
-3. **After:** confirm the QA route is offline over HTTP and in control
+3. **Disposable rollback:** verify the approved DOI-compatible version at
+   100% with the same fictional D1; confirm the saved DOI workspace and
+   account isolation are unchanged without any database restore.
+4. **After:** confirm the QA route is offline over HTTP and in control
    plane settings, temporary D1 absent, original QA D1 unchanged, and
    incumbent still serves 100%. Never delete a database on uncertain
    identity or while a QA route remains live. Report incomplete cleanup

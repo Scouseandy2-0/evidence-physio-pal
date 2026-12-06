@@ -2,7 +2,32 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: repeat imports retain newer retraction warnings
+## Current checkpoint: independent release preparation complete
+
+Starting source `5552615bd2e11dfd4a83d6ac178d1b4d2c16f8de`. The
+existing candidate's application bytes, auth, schema and billing flags
+are unchanged. See the [exact pin](../release/private-beta-hosted-preflight-2026-12-06.json).
+The preview Worker, protected assets and local fictional fixture were
+rebuilt and verified locally; all 862 regression tests passed. No
+provider account accessed or release promoted.
+
+- [Education source crosswalk](PRELIMINARY-EDUCATION-SOURCE-CROSSWALK-2026-12-06.md):
+  38 item-by-item comparisons including the remaining 32. Source evidence
+  and limits are recorded without changing approval status or wording.
+- [Mac release procedure](MAC-PRIVATE-BETA-EXECUTION-2026-12-06.md):
+  exact local rebuild, separate hosted gate, same-D1 rollback verification,
+  report and teardown. Offline receipt now requires explicit rollback
+  evidence. Hosted adapter/bindings and compatible rollback floor are
+  still required before hosted work; no reuse of the older runner.
+- [Stripe test-only handoff](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md):
+  the outstanding real renewal/failure lifecycle is specified and a local
+  receipt checker is prepared. Real evidence requires the approved
+  sandbox and separate signed test handler; no live Stripe activity.
+- [31-section programme matrix](PROGRAMME-COMPLETION-MATRIX-2026-12-06.md):
+  no further independent release blocker identified on this candidate.
+  Optional pilots, anatomy and lower-priority features remain held.
+
+## Earlier checkpoint: repeat imports retain newer retraction warnings
 
 Starting source `9f2b8bb1e9fafc113d04845224e990ca3dfb2ec5`. A fixture
 reproduced the corner case in the prior checkpoint: re-importing a backup
@@ -265,10 +290,9 @@ rollback version cannot read the active workspace schema, stop instead.
 
 ### Current consolidated owner action checklist
 
-1. **Now: none.** Local work and technical preparation do not need an owner login. Do not run deployment instructions or create credentials yet.
-2. **Hosted verification only, if Dot's authorised access remains unavailable:** one session for the exact protected fictional QA fixture and separately pinned Stripe sandbox; confirm target and mode, permit only test events, run remaining tests, remove temporary routes/fixtures, and leave the current preview intact. No live connection or secret pasted into chat. No exposure or promoted package implied.
-3. **Acceptance only, when requested:** one Mac/iPhone walkthrough: sign in, find and correctly open a source, save/appraise, teach and record real minutes in a fictional reflection, recover and reopen from a second session, export PDF/Word, check large text, VoiceOver and Home Screen sign-out. Separately authorise cohort admission if ready. No public beta.
-4. **Before relying on draft clinical material or accepting money:** independent educational and security review within exact scope, approve retention/erasure and support operations, settle supplier permissions where used, confirm commercial/IP and insolvency clearance, and validate repeat use and willingness to pay. No live billing or public launch without express approval.
+1. **Next: one controlled Mac hosting session, when ready.** Once the protected fixture configuration and compatible rollback version are approved, use the [Mac runbook](MAC-PRIVATE-BETA-EXECUTION-2026-12-06.md) for isolated exact-candidate QA and teardown. If the signed test-only Stripe handler and named sandbox are also ready, batch the separate renewal/failure checks in the same session. No credentials in chat, no promotion and no live billing.
+2. **Before inviting the private cohort:** review protected QA evidence and operating/access controls; explicitly approve cohort admission, then use narrowly scoped access and fictional records. Physical Mac/iPhone walkthrough stays deferred until requested.
+3. **Before presenting the learning packs as reviewed or opening public/paid access:** obtain independent educational and security review within exact scope, approve retention/erasure and support operations, settle permissions for any suppliers used, resolve commercial/IP and insolvency clearance, and validate willingness to pay and repeat use. Live billing and public launch require explicit approval.
 
 The owner and testing notes below are historical receipts, not additional
 current action lists.

@@ -29,7 +29,7 @@ function listMatch(value,keys,actual,label){
 }
 export function checkPrivateBetaReceipt(r){
  requireCheck(localPin.deploymentAllowed===false,'local candidate policy');
- exactKeys(r,['kind','scope','workerSHA','incumbentBefore','incumbentAfter','qa','settings','assets','checks','teardown'],'receipt fields');
+ exactKeys(r,['kind','scope','workerSHA','incumbentBefore','incumbentAfter','qa','settings','assets','checks','rollback','teardown'],'receipt fields');
  requireCheck(r.kind==='private-beta-hosted-preflight'&&r.scope==='protected-disposable-operator-receipt','receipt scope');
  requireCheck(r.workerSHA===localPin.files['dist-preview/server/index.js'].sha256,'candidate Worker bytes');
  version(r.incumbentBefore,incumbent,'incumbent before');
@@ -55,6 +55,14 @@ export function checkPrivateBetaReceipt(r){
  }
  listMatch(r.checks,scopeChecks,true,'fictional account scenarios');
  exactKeys(r.teardown,['workerName','routeHTTP','workersDev','versionPreviewURLs','customRoutes','databaseName','databaseId','temporaryDatabaseAbsent','originalQADatabaseUnchanged'],'teardown fields');
+ exactKeys(r.rollback,['workerName','compatibilityVersion','activeVersion','sameDatabaseId','typedDOIReadable',
+  'otherAccountIsolated','workspaceUnchanged','databaseRestored'],'rollback evidence');
+ const b=r.rollback;
+ requireCheck(b.workerName===r.qa.workerName&&typeof b.compatibilityVersion==='string'&&uuid.test(b.compatibilityVersion)&&
+  b.compatibilityVersion!==r.qa.uploadedVersion&&b.compatibilityVersion!==incumbent,'disposable rollback identity');
+ version(b.activeVersion,b.compatibilityVersion,'rollback traffic version');
+ requireCheck(b.sameDatabaseId===r.qa.databaseId&&b.typedDOIReadable===true&&b.otherAccountIsolated===true&&
+  b.workspaceUnchanged===true&&b.databaseRestored===false,'rollback preserves saved data');
  const t=r.teardown;
  requireCheck(t.workerName===r.qa.workerName&&t.routeHTTP===404&&
   t.workersDev===false&&t.versionPreviewURLs===false&&Array.isArray(t.customRoutes)&&t.customRoutes.length===0,'QA route teardown');
@@ -105,6 +113,8 @@ export function blankPrivateBetaReceipt(){
   settings:{...fields(['compatibilityDate','compatibilityFlags','gate','accountMode']),flags:fields(flagsOff)},
   assets:Object.fromEntries(requiredAssets.map(name=>[name,fields(['signedOutHTTP','signedInHTTP','signedOutNoStore','signedInNoStore','signedInSHA'])])),
   checks:fields(scopeChecks),
+  rollback:{...fields(['workerName','compatibilityVersion','sameDatabaseId','typedDOIReadable','otherAccountIsolated','workspaceUnchanged','databaseRestored']),
+   activeVersion:fields(['id','trafficPercent'])},
   teardown:fields(['workerName','routeHTTP','workersDev','versionPreviewURLs','customRoutes','databaseName','databaseId','temporaryDatabaseAbsent','originalQADatabaseUnchanged'])
  };
 }
