@@ -22,13 +22,16 @@ test('server learning admission distinguishes Free, active members and expiry us
  ]){
   update(paid,trial,hold);
   for(const [kind,items] of [['unit',studentUnits],['pack',learningPacks]]){
-   const sample=await check(kind,items[0]),restricted=await check(kind,items[1]);
+   const sample=await check(kind,items[0]);
    assert.equal(sample.status,200,label+' sample '+kind);
-   assert.equal(restricted.status,expected,label+' restricted '+kind);
-   assert.match(restricted.headers.get('cache-control'),/no-store, private/);
-   const response=await restricted.json();
-   if(expected===403)assert.deepEqual(Object.keys(response),['error']);
-   else assert.equal(response.item.id,items[1].id);
+   for(const item of items.slice(1)){
+    const restricted=await check(kind,item);
+    assert.equal(restricted.status,expected,label+' restricted '+item.id);
+    assert.match(restricted.headers.get('cache-control'),/no-store, private/);
+    const response=await restricted.json();
+    if(expected===403)assert.deepEqual(Object.keys(response),['error']);
+    else assert.equal(response.item.id,item.id);
+   }
   }
  }
 });

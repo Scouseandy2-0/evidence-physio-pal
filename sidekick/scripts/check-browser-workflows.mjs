@@ -160,6 +160,45 @@ try{
   assert.ok(measure.scroll<=measure.width+1,screen+' layout extends beyond the viewport: '+measure.scroll);
  }
  checks.push('12 non-anatomy workspaces reflow at 360px and largest text with visible titles');
+ if(process.env.SIDEKICK_VISUAL_REVIEW_DIR){
+  const directory=resolve(process.env.SIDEKICK_VISUAL_REVIEW_DIR);
+  const routes=['home','research','library','learn','practice','appraisal','fcp','study','teaching','cpd','plans','workspace-search','paper/123'];
+  const staticPages=['support','privacy','terms','cancellation','storage'];
+  for(const [mode,width,height] of [['desktop',1280,900],['narrow',390,844]]){
+   await page.setViewportSize({width,height});
+   for(const screen of routes){
+    await go(screen);
+    await page.screenshot({path:join(directory,mode+'-'+screen.replaceAll('/','-')+'.png'),animations:'disabled'});
+   }
+   // Editors are reached by opening a fictional saved record, not by a
+   // cold hash that intentionally falls back to its respective index.
+   for(const [screen,button,target] of [['appraisal','[data-open-appraisal]','#appraisal-basis'],
+    ['fcp','[data-open-teaching]','#session-title'],['study','[data-open-study]','#study-title']]){
+    await go(screen);
+    await page.locator(button).first().click();
+    await page.locator(target).waitFor();
+    await page.screenshot({path:join(directory,mode+'-editor-'+screen+'.png'),animations:'disabled'});
+   }
+   for(const modal of ['reading','account','privacy-requests','guide','report','data','readiness']){
+    await page.locator('#'+modal+'-button').click();
+    await page.locator('dialog[open]').waitFor();
+    const title=await page.locator('dialog[open] #dialog-title').evaluate(el=>{
+     const rect=el.getBoundingClientRect(),scroller=el.closest('#dialog-content'),area=scroller.getBoundingClientRect();
+     return scroller.scrollTop===0&&rect.top>=area.top-1&&rect.bottom<=area.bottom;
+    });
+    assert.ok(title,mode+' '+modal+' title starts outside the visible dialog area');
+    await page.screenshot({path:join(directory,mode+'-modal-'+modal+'.png'),animations:'disabled'});
+    await close();
+   }
+   for(const screen of staticPages){
+    await page.goto(base+'/'+screen+'.html');
+    await page.locator('main h1').waitFor();
+    await page.screenshot({path:join(directory,mode+'-page-'+screen+'.png'),animations:'disabled'});
+   }
+  }
+  await go('library');
+  checks.push('local screenshots saved for 13 workspaces, 3 editors, 7 dialogs and 5 information pages at two viewports');
+ }
  // All verification leaves only fictional records in a disposable local DB.
  assert.deepEqual(errors,[]);w=await workspace();
  const result={checkedAt:new Date().toISOString(),scope:'Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.',browser:browser.version(),checks,downloads,records:{papers:w.saved.length,appraisals:w.appraisals.length,reflections:w.reflections.length,teachingPlans:w.teachingPlans.length,studySets:w.studySets.length},errors};

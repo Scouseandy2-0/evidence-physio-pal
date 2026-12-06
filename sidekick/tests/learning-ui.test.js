@@ -60,7 +60,7 @@ test('learning screens expose real PDF/Word actions, card filters/practice work,
   document.querySelector('#practise-filtered').click();assert.match(document.querySelector('.recall-card').textContent,/Second question/);assert.match(document.querySelector('.recall-card').textContent,/CARD 1 OF 1/);document.querySelector('#end-study-practice').click();
   route('#appraisal');document.querySelector('[data-open-appraisal="a"]').click();window.dispatchEvent(new window.Event('hashchange'));assert.equal(document.querySelectorAll('.learning-exports [data-document-format]').length,2);
   document.querySelector('#appraisal-reflect').click();assert.match(document.querySelector('#appraisal-reflect-status').textContent,/Record what you read/);assert.equal(focusedId,'appraisal-basis');assert.equal(document.querySelector('#reflection-form'),null);
-  route('#fcp');assert.deepEqual([...document.querySelectorAll('main section h2')].map(h=>h.textContent).slice(1,3),['Your teaching sessions','FCP learning packs']);document.querySelector('[data-open-teaching="t"]').click();window.dispatchEvent(new window.Event('hashchange'));assert.equal(document.querySelectorAll('.learning-exports [data-document-format]').length,2);
+  route('#fcp');assert.deepEqual([...document.querySelectorAll('main section h2')].map(h=>h.textContent).slice(0,2),['Your teaching sessions','FCP learning packs']);document.querySelector('[data-open-teaching="t"]').click();window.dispatchEvent(new window.Event('hashchange'));assert.equal(document.querySelectorAll('.learning-exports [data-document-format]').length,2);
  }finally{for(const k of keys){if(prior[k]===undefined)delete globalThis[k];else globalThis[k]=prior[k];}}
 });
 

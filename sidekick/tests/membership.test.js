@@ -63,7 +63,7 @@ test('Checkout locks GBP prices and customer ownership, reuses open checkout and
 });
 test('signed webhooks reconcile current paid state, cancellation/failure, duplicates and risk holds',async()=>{
  const env=ready(db());await setCustomer(env);const stripe=fakeStripe();let status='active',paid=true;
- stripe.subscriptions.list=async()=>({data:[{status,latest_invoice:{status:paid?'paid':'open'},items:{data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]}}]});
+ stripe.subscriptions.list=async()=>({has_more:false,data:[{status,latest_invoice:{status:paid?'paid':'open'},items:{data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]}}]});
  const event=(id,type,object={customer:'cus_a'})=>({id,type,data:{object}});
  await processBillingEvent(event('evt_1','invoice.paid'),stripe,env);assert.equal((await membershipFor(req(),env)).kind,'paid');
  status='canceled';await processBillingEvent(event('evt_2','customer.subscription.deleted'),stripe,env);assert.equal((await membershipFor(req(),env)).kind,'free');
@@ -97,7 +97,7 @@ test('a Stripe key for a different account cannot create a customer or billing s
 });
 test('existing subscription states cannot start a second subscription after Checkout caching expires',async()=>{
  for(const status of ['trialing','active','incomplete','past_due','unpaid','paused']){
-  const env=ready(db());await setCustomer(env);const stripe=fakeStripe();stripe.subscriptions.list=async()=>({data:[{status,latest_invoice:{status:'open'},items:{data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]}}]});
+  const env=ready(db());await setCustomer(env);const stripe=fakeStripe();stripe.subscriptions.list=async()=>({has_more:false,data:[{status,latest_invoice:{status:'open'},items:{data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]}}]});
   const response=await billingAPI(req('/api/billing/checkout','a','POST',{interval:'monthly'}),env,()=>stripe);assert.equal(response.status,409,status);assert.equal(stripe.calls.filter(x=>x[0]==='checkout').length,0,status);
  }
 });

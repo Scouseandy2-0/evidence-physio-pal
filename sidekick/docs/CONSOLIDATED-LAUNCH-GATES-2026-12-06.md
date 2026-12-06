@@ -232,6 +232,42 @@ genuine independent reviews and commercial/IP gates. No production or
 protected preview promotion, public deployment, anatomy work, or extra spend
 in this batch.
 
+## Rendered audit and billing lifecycle candidate (local; not promoted)
+
+Starts from `1f22d1cfe4bd4b48f0f08c82f906f4ff34dc4d46`. The
+[scope and outstanding audit](RENDERED-VISUAL-AND-OUTSTANDING-AUDIT-2026-12-06.md)
+records the screenshots and findings. Ready for local review: dashboard
+search surfaces sooner, dialog heading/close controls stay visible,
+teaching starts nearer the first screen, paper search reflows more clearly
+and the plan comparison states the difference without offering checkout.
+No new teaching content or anatomy assets.
+
+The [billing-linked closure support procedure](BILLING-LINKED-CLOSURE-SUPPORT-2026-12-06.md)
+separates stopping renewal from account closure and erasure. It defines
+when to hold, what can proceed, and what must be recorded or restricted.
+It is a prepared procedure, not a claim that the live retention workflow
+or a customer's case is completed. Keep the previously verified test-only
+settlement safeguards. Signed local Stripe renewal now requires complete
+provider readback and a valid paid-through period; the update cannot revive
+a risk hold or affect a changed customer link. Incomplete readback leaves
+the earlier confirmed term unchanged. Local fixture coverage includes
+renewal, cancellation, expiry, failed payment and signature verification.
+Server entitlement tests cover every supplied gated unit/pack, plus storage
+expansions and the existing downgrade/edit/export contract.
+
+Rebuild the [source review package](../release/visual-lifecycle-review-2026-12-06.json)
+from `sidekick/` using
+`node scripts/prepare-workspace-polish-review.mjs "$(mktemp -d)/review" --visual-lifecycle`.
+This is not a promotion artifact. Existing hosted evidence remains tied to
+the old sealed package.
+
+**Consolidated owner actions:** none now. Later combine the physical
+Mac/iPhone checks with exact-candidate disposable sign-in and billing QA,
+confirm provider flags and remove the fixture. Independent clinical and
+security review, commercial/IP decisions, and authorised retention and
+support sign-off remain distinct prerequisites. No live billing, protected
+or public deployment, contact, anatomy work, or additional expenditure.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |

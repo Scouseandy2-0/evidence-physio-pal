@@ -11,9 +11,13 @@ async function readBounded(request,limit){const reader=request.body?.getReader()
 export async function reconcileCustomer(stripe,env,customer,event){
  const checked=Date.now(),row=await env.DB.prepare('SELECT * FROM memberships WHERE stripe_customer_id = ?').bind(customer).first();if(!row)return {hasSubscription:false};
  const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100,expand:['data.latest_invoice']});
- if(subscriptions.has_more)throw Error('Unexpected subscription volume');
+ if(subscriptions.has_more!==false||!Array.isArray(subscriptions.data)||subscriptions.data.length>100)throw Error('Unexpected subscription volume');
  let until=0,hasSubscription=false;
  for(const sub of subscriptions.data){
+  if(!sub||!Array.isArray(sub.items?.data)||sub.items.has_more===true||
+     (sub.customer!=null&&idOf(sub.customer)!==customer)||
+     (typeof sub.livemode==='boolean'&&sub.livemode!==(env.STRIPE_MODE==='live')))
+   throw Error('Subscription readback was incomplete or did not match.');
   const relevant=(sub.items?.data||[]).some(item=>[env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)));
   if(relevant&&!['canceled','incomplete_expired'].includes(sub.status))hasSubscription=true;
   if(sub.status!=='active'||sub.pause_collection)continue;
@@ -23,10 +27,13 @@ export async function reconcileCustomer(stripe,env,customer,event){
   if(!invoice||typeof invoice==='string'||invoice.status!=='paid')continue;
   for(const item of sub.items?.data||[]){
    if(![env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)))continue;
-   until=Math.max(until,Number(item.current_period_end||sub.current_period_end||0)*1000);
+   const periodEnd=item.current_period_end??sub.current_period_end;
+   if(!Number.isSafeInteger(periodEnd)||periodEnd<=0||!Number.isSafeInteger(periodEnd*1000))
+    throw Error('Stripe did not confirm a valid paid period.');
+   until=Math.max(until,periodEnd*1000);
   }
  }
- await env.DB.prepare('UPDATE memberships SET paid_until = ?, checked_at = ? WHERE owner_id = ? AND checked_at <= ? RETURNING owner_id').bind(until,checked,row.owner_id,checked).first();
+ await env.DB.prepare('UPDATE memberships SET paid_until = ?, checked_at = ? WHERE owner_id = ? AND stripe_customer_id = ? AND risk_hold = 0 AND checked_at <= ? RETURNING owner_id').bind(until,checked,row.owner_id,customer,checked).first();
  if(event)await captureCancellationNotice(env,event,row,customer,subscriptions.data,checked);
  return {hasSubscription};
 }

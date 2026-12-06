@@ -480,3 +480,22 @@ test('multi-account checkout preflight cannot recreate a closed account billing 
  assert.equal(customerCreates,0);
  assert.equal(await DB.prepare("SELECT owner_id FROM memberships WHERE owner_id='a'").bind().first(),null);
 });
+
+test('signed renewal uses the verified new paid period; incomplete readback leaves the earlier term unchanged',async t=>{
+ const mock=await startMockStripe();t.after(()=>mock.close());
+ const env=ready(db());await setCustomer(env);
+ const now=Math.floor(Date.now()/1000),paidUntil=()=>env.DB.prepare("SELECT paid_until FROM memberships WHERE owner_id='a'").bind().first();
+ const deliver=(id,type)=>billingAPI(signedWebhook({id,type,data:{object:{customer:'cus_mock'}}}),env,()=>mock.stripe);
+ mock.state.subscriptions=[subscription({periodEnd:now+3600})];
+ assert.equal((await deliver('evt_first','invoice.paid')).status,200);
+ assert.equal((await paidUntil()).paid_until,(now+3600)*1000);
+ mock.state.subscriptions=[subscription({periodEnd:now+7200})];
+ assert.equal((await deliver('evt_renew','invoice.paid')).status,200);
+ assert.equal((await paidUntil()).paid_until,(now+7200)*1000);
+ mock.state.subscriptions=[subscription({periodEnd:'unknown'})];
+ assert.equal((await deliver('evt_readback','invoice.paid')).status,400);
+ assert.equal((await paidUntil()).paid_until,(now+7200)*1000);
+ mock.state.subscriptions=[subscription({status:'past_due',paid:false})];
+ assert.equal((await deliver('evt_expired','invoice.payment_failed')).status,200);
+ assert.equal((await paidUntil()).paid_until,0);
+});

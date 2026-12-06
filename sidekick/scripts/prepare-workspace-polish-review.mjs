@@ -14,11 +14,14 @@ const profiles={
    qaSources:['run-hosted-billing-sandbox.mjs']},
  'billing-closure':{assets:['app.js','backup.js','help.js','plans.js','portfolio.js','study.js','styles.css','support.html','sync.js'],
    serverSources:['accounts.js','api.js','billing-closure.js','billing.js','membership.js','passkey-close.js','privacy.js'],
+   qaSources:['run-hosted-billing-sandbox.mjs']},
+ 'visual-lifecycle':{assets:['app.js','backup.js','help.js','plans.js','portfolio.js','study.js','styles.css','support.html','sync.js'],
+   serverSources:['accounts.js','api.js','billing-closure.js','billing.js','membership.js','passkey-close.js','privacy.js'],
    qaSources:['run-hosted-billing-sandbox.mjs']}
 };
-const profileName=mode==='--billing-closure'?'billing-closure':mode==='--account-recovery'?'workspace-account-recovery':mode==='--account-lifecycle'?'account-lifecycle':'workspace-polish';
-assert.ok(destination&&[undefined,'--account-recovery','--account-lifecycle','--billing-closure'].includes(mode)&&process.argv.length===(mode?4:3),
- 'Supply a fresh output directory and optional --account-recovery, --account-lifecycle or --billing-closure.');
+const profileName=mode==='--visual-lifecycle'?'visual-lifecycle':mode==='--billing-closure'?'billing-closure':mode==='--account-recovery'?'workspace-account-recovery':mode==='--account-lifecycle'?'account-lifecycle':'workspace-polish';
+assert.ok(destination&&[undefined,'--account-recovery','--account-lifecycle','--billing-closure','--visual-lifecycle'].includes(mode)&&process.argv.length===(mode?4:3),
+ 'Supply a fresh output directory and optional --account-recovery, --account-lifecycle, --billing-closure or --visual-lifecycle.');
 const profile=profiles[profileName],manifestName=profileName+'-review-2026-12-06.json';
 const manifestBytes=await readFile(new URL('../release/'+manifestName,import.meta.url));
 const manifest=JSON.parse(manifestBytes),verified=[];
