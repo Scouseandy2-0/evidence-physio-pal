@@ -11,7 +11,10 @@ import {buildMainTypedRollbackFloor} from './prepare-main-typed-rollback-floor.m
 import {inspectMainReadback,incumbent} from './read-main-scoped-promotion-preflight.mjs';
 
 const [op,suppliedPath]=process.argv.slice(2);
-const scope=['--copy-rollback','--verify-rollback-then-copy-candidate','--verify-candidate'];
+const scope=['--copy-rollback','--verify-rollback-then-copy-candidate','--copy-candidate-after-confirmed-rollback','--verify-candidate'];
+// Recorded from the reopened Cloudflare editor clipboard (full SHA-256)
+// and the signed-in Deployments and Domains pages, 2026-12-06.
+const confirmedFloor={id:'36b74f3d-52d6-443c-abde-1e42ede466ae',sha:'50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f'};
 let stage='local argument and package checks';
 let logDir,readStep;
 const sha=s=>createHash('sha256').update(s).digest('hex');
@@ -24,13 +27,29 @@ function canon(value){
 function compareMeta(base,staged){
  const shape=v=>{
   assert.ok(v.resources?.script_runtime&&Array.isArray(v.resources?.bindings));
-  assert.ok(v.metadata?.hasPreview!==true&&v.metadata?.has_preview!==true);
   const rows=v.resources.bindings.map(b=>b.type==='secret_text'||b.type==='secret_key'?{name:b.name,type:b.type}:canon(b));
   assert.equal(new Set(rows.map(b=>b.name)).size,rows.length);
   return canon({runtime:v.resources.script_runtime,bindings:rows.sort((x,y)=>x.name.localeCompare(y.name))});
  };
  assert.notEqual(base.id,staged.id);
  assert.deepEqual(shape(base),shape(staged));
+}
+async function confirmInactiveRouteOff(id){
+ assert.match(id,uuid);
+ const root='physiosidekick-preview.theconfidentphysio.workers.dev';
+ const read=host=>fetch('https://'+host+'/',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000)});
+ // The metadata flag can coexist with the Worker-wide switch off. Require
+ // the observed edge rejection, not an app 404, and the normal sign-in gate.
+ const [normal,version]=await Promise.all([read(root),read(id.slice(0,8)+'-'+root)]);
+ try {
+  assert.equal(normal.status,401);
+  assert.deepEqual(await normal.json(),{error:'Preview sign-in required.'});
+  assert.equal(version.status,404);
+  assert.equal((await version.text()).trim(),'error code: 1042');
+ } finally {
+  if(!normal.bodyUsed)await normal.body?.cancel();
+  if(!version.bodyUsed)await version.body?.cancel();
+ }
 }
 try{
  assert.equal(process.platform,'darwin');
@@ -83,11 +102,18 @@ try{
   assert.ok(Array.isArray(plan.knownBefore)&&plan.knownBefore.includes(incumbent));
   assert.ok(!plan.knownBefore.includes(latest)&&latest!==incumbent);
   stage='verifying reopened Cloudflare clipboard and saved bindings';
-  if(op==='--verify-rollback-then-copy-candidate'){
-   assert.equal(sha(clipIn()),input.rollbackSHA,'Clipboard does not contain exact saved rollback content');
+  if(op==='--verify-rollback-then-copy-candidate'||op==='--copy-candidate-after-confirmed-rollback'){
+   stage='checking saved rollback code';
+   if(op==='--verify-rollback-then-copy-candidate')assert.equal(sha(clipIn()),input.rollbackSHA,'Clipboard does not contain exact saved rollback content');
+   else {assert.equal(latest,confirmedFloor.id);assert.equal(input.rollbackSHA,confirmedFloor.sha);}
+   stage='checking saved rollback settings';
    assert.equal(ids.at(-2),incumbent);
    compareMeta(base,view(latest));
+   stage='checking that only the regular preview responds';
+   await confirmInactiveRouteOff(latest);
    inspectMainReadback(current(),base);
+   assert.equal(list().at(-1),latest);
+   stage='copying the pinned candidate';
    const c=await readFile(join(dir,'candidate.mjs'));assert.equal(sha(c),input.workerSHA);
    await writeFile(join(dir,'verified-rollback.json'),JSON.stringify({id:latest,sha:input.rollbackSHA}),{flag:'wx',mode:0o600});
    clipOut(c);
@@ -97,9 +123,13 @@ try{
    assert.match(floor.id,uuid);assert.equal(floor.sha,input.rollbackSHA);assert.equal(ids.at(-2),floor.id);
    assert.equal(sha(clipIn()),input.workerSHA,'Clipboard does not contain exact saved candidate content');
    compareMeta(base,view(floor.id));compareMeta(base,view(latest));
+   stage='checking that only the regular preview responds';
+   await confirmInactiveRouteOff(floor.id);
+   await confirmInactiveRouteOff(latest);
    inspectMainReadback(current(),base);
+   assert.equal(list().at(-1),latest);
    const summary={mainIncumbent:incumbent,traffic:100,rollback:floor.id,candidate:latest,
-    codeHashClipboardMatched:true,versionBindingsMatched:true,assetSetRetainedByOperatorProcedure:'requires-dashboard-confirmation',deploymentAllowed:false};
+    candidateCodeHashClipboardMatched:true,versionBindingsMatched:true,versionUrlsRejectedAtEdge:true,assetSetRetainedByOperatorProcedure:'requires-dashboard-confirmation',deploymentAllowed:false};
    await writeFile(join(dir,'inactive-receipt.json'),JSON.stringify(summary,null,2),{flag:'wx',mode:0o600});
    console.log(JSON.stringify(summary));
   }
