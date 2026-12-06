@@ -8,7 +8,8 @@ import {exportLibraryPreference} from './library-preferences.js';
 // enabled. Account sessions are opaque random tokens; only their SHA-256 hashes
 // are stored. New/changed passwords use versioned scrypt; legacy PBKDF2 verifies
 // and upgrades only after a correct sign-in. All passwords keep a per-account salt.
-import { billingClosurePredicate, memberHeaders } from './membership.js';
+import {billingClosureSandboxEnabled,verifySettledSandboxBilling} from './billing-closure.js';
+import { billingClosurePredicate, memberHeaders, memberRow } from './membership.js';
 import { sameOrigin } from './request-origin.js';
 import { publicationSubject } from './publication-budget.js';
 import { hashScryptPassword, verifyScryptPassword, isScryptRecord, PasswordKdfUnavailable } from './password-kdf.js';
@@ -514,7 +515,7 @@ const billingClosureResponse=()=>apiJSON({
   error:'This account has a billing record that needs review before closure. Use Manage subscription if available, or contact support. No account data was removed.',
   code:'ACCOUNT_BILLING_REVIEW_REQUIRED'
 },409);
-async function deleteAccountData(env, accountId, now, expectedPasswordHash = null) {
+async function deleteAccountData(env, accountId, now, expectedPasswordHash = null, settled = null) {
   if (typeof env.DB.batch !== 'function') throw new Error('Transactional account storage unavailable');
   const tombstone = `deleted:${crypto.randomUUID()}`;
   const subject = await publicationSubject(accountId);
@@ -525,8 +526,12 @@ async function deleteAccountData(env, accountId, now, expectedPasswordHash = nul
   await env.DB.batch([
     env.DB.prepare(`DELETE FROM accounts WHERE id = ?
       AND (? IS NULL OR (password_hash = ? AND disabled_at IS NULL))
-      AND NOT EXISTS (SELECT 1 FROM memberships WHERE owner_id = accounts.id AND ${billingClosurePredicate})`)
-      .bind(accountId, expectedPasswordHash, expectedPasswordHash, now),
+      AND NOT EXISTS (SELECT 1 FROM memberships WHERE owner_id = accounts.id AND ${billingClosurePredicate}
+        AND NOT (? IS NOT NULL AND stripe_customer_id IS ? AND paid_until IS ? AND risk_hold IS ?
+          AND checkout_session_id IS ? AND checkout_until IS ? AND checked_at IS ?))`)
+      .bind(accountId, expectedPasswordHash, expectedPasswordHash, now,
+        settled?.stripe_customer_id??null, settled?.stripe_customer_id??null, settled?.paid_until??null, settled?.risk_hold??null,
+        settled?.checkout_session_id??null, settled?.checkout_until??null, settled?.checked_at??null),
     env.DB.prepare(`DELETE FROM publication_budgets WHERE subject_hash = ? AND ${closed}`).bind(subject, accountId),
     env.DB.prepare(`DELETE FROM workspaces WHERE owner_id = ? AND ${closed}`).bind(accountId, accountId),
     env.DB.prepare(`DELETE FROM memberships WHERE owner_id = ? AND ${closed}`).bind(accountId, accountId),
@@ -555,8 +560,8 @@ async function inviteList(env, now) {
   return (rows?.results || []).map(row => ({ id: row.id, email: row.email, role: row.role, createdAt: row.created_at, expiresAt: row.expires_at }));
 }
 
-export async function accountsAPI(request, env) {
-  try { return await handleAccountsAPI(request, env); }
+export async function accountsAPI(request, env, billingClientFactory) {
+  try { return await handleAccountsAPI(request, env, billingClientFactory); }
   catch (error) {
     if (error instanceof PasswordKdfUnavailable) return apiJSON({error:'Sign-in is temporarily busy or unavailable. Retry shortly.'},503,{'retry-after':'5'});
     // D1 may wrap SQLite trigger errors in a cause. Never expose SQL/details.
@@ -567,7 +572,7 @@ export async function accountsAPI(request, env) {
   }
 }
 
-async function handleAccountsAPI(request, env) {
+async function handleAccountsAPI(request, env, billingClientFactory) {
   const url = new URL(request.url);
   const path = url.pathname;
   const now = Date.now();
@@ -664,7 +669,12 @@ async function handleAccountsAPI(request, env) {
     const row = await accountById(env, account.id);
     if (!row || !(await verifyPassword(body.password, row))) return apiJSON({ error: 'The password did not match. No account data was removed.' }, 403);
     if (await lastActiveOwner(env, account)) return apiJSON({ error: 'The last owner account cannot be deleted. Create or promote another owner first.' }, 409);
-    const refusal = await deleteAccountData(env, account.id, now, row.password_hash);
+    let settled=null;
+    if(billingClosureSandboxEnabled(env,url.origin)){
+      const membership=await memberRow(env,account.id);
+      if(await verifySettledSandboxBilling(env,url.origin,membership,now,billingClientFactory))settled=membership;
+    }
+    const refusal = await deleteAccountData(env, account.id, Date.now(), row.password_hash, settled);
     if (refusal) return refusal;
     return apiJSON({ deleted: true }, 200, { 'set-cookie': clearSessionCookie() });
   }

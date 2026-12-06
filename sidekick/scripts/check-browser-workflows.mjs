@@ -147,6 +147,19 @@ try{
  await page.locator('#data-button').click();await page.locator('#import-workspace').setInputFiles({name:'fictional-backup.json',mimeType:'application/json',buffer:backupBytes});await page.locator('#confirm-import').click();await saved();const restored=await workspace();for(const key of Object.keys(backup.workspace))assert.equal(restored[key].length,backup.workspace[key].length);assert.equal(restored.saved[0].collection,'QA interrupted-save recovery');checks.push('backup download → invalid file rejection → confirmed local clear → explicit restore preserves every record type');
  const other=await context.newPage();await other.goto(`${base}/#cpd`);await other.waitForFunction(()=>document.querySelector('#sync-status')?.textContent==='Account saved');assert.match(await other.locator('#main').innerText(),/QA included reflection/);await other.close();
  await go('library');assert.equal(await page.locator('[data-appraise="MED:123"]').count(),1);checks.push('reload and second browser page read the same saved workspace');
+ // Check viewport reflow separately from real-device/assistive-tech acceptance.
+ await page.setViewportSize({width:360,height:800});
+ await page.locator('#reading-button').click();
+ await page.locator('#reading-size').selectOption('largest');
+ await close();
+ for(const screen of ['home','research','library','learn','practice','appraisal','fcp','study','teaching','cpd','plans','workspace-search']){
+  await go(screen);
+  const measure=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+   title:document.querySelector('main h1')?.textContent.trim()}));
+  assert.ok(measure.title,screen+' has no page title');
+  assert.ok(measure.scroll<=measure.width+1,screen+' layout extends beyond the viewport: '+measure.scroll);
+ }
+ checks.push('12 non-anatomy workspaces reflow at 360px and largest text with visible titles');
  // All verification leaves only fictional records in a disposable local DB.
  assert.deepEqual(errors,[]);w=await workspace();
  const result={checkedAt:new Date().toISOString(),scope:'Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.',browser:browser.version(),checks,downloads,records:{papers:w.saved.length,appraisals:w.appraisals.length,reflections:w.reflections.length,teachingPlans:w.teachingPlans.length,studySets:w.studySets.length},errors};

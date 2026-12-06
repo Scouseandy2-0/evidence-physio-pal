@@ -10,11 +10,15 @@ export function plusAccess(membership,now=Date.now()){
 export function freeWorkspaceViolation(next,prior={}){
  for(const key of ['saved','appraisals','reflections','teachingPlans','studySets']){
   const before=prior[key]||[],after=next[key]||[];
-  if(after.length>freeLimits[key] && after.some(x=>!before.some(y=>y.id===x.id)))return `Free includes ${freeLimits[key]} ${planLabels[key]}. Keep your existing records or choose PhysioSidekick+ to add more.`;
+  if(after.length<=freeLimits[key])continue;
+  const existing=new Set(before.map(row=>row.id));
+  if(after.some(x=>!existing.has(x.id)))return `Free includes ${freeLimits[key]} ${planLabels[key]}. Keep your existing records or choose PhysioSidekick+ to add more.`;
  }
+ const priorSets=new Map((prior.studySets||[]).map(set=>[set.id,set.cards]));
  for(const set of next.studySets||[]){
-  const before=(prior.studySets||[]).find(s=>s.id===set.id)?.cards||[];
-  if(set.cards.length>freeLimits.cards&&set.cards.some(c=>!before.some(old=>old.id===c.id)))return 'Free includes 10 cards per revision set. Save your existing work or choose PhysioSidekick+ to add more.';
+  if(set.cards.length<=freeLimits.cards)continue;
+  const existing=new Set((priorSets.get(set.id)||[]).map(card=>card.id));
+  if(set.cards.some(c=>!existing.has(c.id)))return 'Free includes 10 cards per revision set. Save your existing work or choose PhysioSidekick+ to add more.';
  }
  return '';
 }

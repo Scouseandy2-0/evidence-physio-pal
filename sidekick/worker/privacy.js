@@ -1,6 +1,6 @@
 import {signedOwner,sameOrigin,memberJSON} from './membership.js';
 const supportEmail='support@physiosidekick.com';
-export const privacyKinds={access:'Access my personal data',correction:'Correct my personal data',erasure:'Request erasure / close my app workspace',restriction:'Restrict use of my personal data',objection:'Object to use of my personal data',portability:'Request a portable copy'};
+export const privacyKinds={access:'Access my personal data',correction:'Correct my personal data',erasure:'Request erasure of personal data',account_closure:'Request help closing my account',restriction:'Restrict use of my personal data',objection:'Object to use of my personal data',portability:'Request a portable copy'};
 export function privacyDueDate(timestamp){const date=new Date(timestamp),day=date.getUTCDate();date.setUTCDate(1);date.setUTCMonth(date.getUTCMonth()+1);const last=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();date.setUTCDate(Math.min(day,last));return date.toISOString().slice(0,10);}
 // Do not roll the retention cutoff into March when the earlier year lacks 29 February.
 export function privacyRetentionCutoff(timestamp){
@@ -53,7 +53,7 @@ export async function privacyAPI(request,env){
  try{
   if(request.method==='GET'){
    if(admin)return await adminPage(env);
-   const row=await env.DB.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'status',status,'receivedAt',received_at,'updatedAt',updated_at)) AS items FROM (SELECT * FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC LIMIT 20)").bind(owner).first();
+   const row=await env.DB.prepare("SELECT json_group_array(json_object('id',id,'kind',kind,'status',status,'receivedAt',received_at,'updatedAt',updated_at)) AS items FROM (SELECT * FROM privacy_requests WHERE owner_id = ? ORDER BY CASE WHEN status = 'closed' THEN 1 ELSE 0 END, received_at DESC, id DESC LIMIT 20)").bind(owner).first();
    return memberJSON({requests:requestList(row)});
   }
   let body;try{body=await readBody(request);}catch{return memberJSON({error:'Use a valid JSON request no larger than 2 KB.'},400);}

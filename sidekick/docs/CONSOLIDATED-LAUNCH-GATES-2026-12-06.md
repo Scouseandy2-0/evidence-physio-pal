@@ -202,6 +202,36 @@ renewal or unresolved transaction and handle record retention before any
 linked account is closed. No support action or billing release decision is
 needed from the owner now. Additional spend £0.
 
+## Settled billing closure and entitlement candidate (local; not promoted)
+
+Starts from `c3ee31dfb249983e6113fb9b6b19562f9c1596c3` and preserves its
+transactional safeguards. The [source manifest](../release/billing-closure-review-2026-12-06.json)
+pins the accumulated browser, server and runner sources. From this revision
+and `sidekick/`, reproduce it with
+`node scripts/prepare-workspace-polish-review.mjs "$(mktemp -d)/review" --billing-closure`.
+The package is for review, not a deployment. The previous hosted pass applies
+only to its sealed package.
+
+| Area | Completed locally | Remaining |
+| --- | --- | --- |
+| Account closure | A reauthenticated owner of a **fictional member account** can close a linked test-mode account when settlement is verified. The normal route still refuses linked deletion on uncertainty. Release guards require the separate disposable QA origin, pinned test account and closed sales; main and live cannot use this path. It checks only the linked customer. It rejects ongoing subscriptions, open Checkout, unresolved invoices/payments/refunds, disputed charge, risk hold, partial lists and provider uncertainty. The account transaction rechecks the credential and the verified membership state; stale evidence cannot delete records. Only local account data is closed, never Stripe transaction history. | Match the fixture to the actual test account and verify response shapes in disposable QA before this is accepted for any rollout. An explicitly approved production support disposition and retention workflow is still required. |
+| Privacy/support | **Request help closing my account** preselects a tracked request after or before a blocked closure; it does not submit automatically. No billing state can block this intake. Unresolved requests stay visible ahead of old completed entries. FAQ distinguishes requesting closure, erasure and cancellation, with an email fallback if locked out. | Support staff verify requester and billing outcome in their authorized tools, respond to the request through an approved channel and keep it open until they record the action or specific reason it cannot be completed. Do not close a request merely because the subscription is pending. |
+| Stripe/entitlements and capacity | Local Stripe SDK fixtures cover signed webhooks, expiry, cancellation, failed payment, refund and duplicates. A separate server check proves Free, expired or held accounts cannot receive premium teaching/revision content; paid/trial accounts still can. Existing over-limit records remain editable and exportable. Membership comparisons now index identifiers once per collection or revision set instead of repeatedly scanning stored records. No measured hosted resource claim. | Protected test-provider confirmation only for changes that require it. No new paid provider traffic or limits. |
+| Design, sync and education | Local Chromium checked 12 non-anatomy workspaces at 360 CSS px and 125% text, plus keyboard, save recovery, library, revision, FCP, CPD and export paths. Existing cross-account protections and opt-in preference gates were not changed. Cross-checked the draft **appraisal-checklist** explanation against [CASP’s study-type checklists](https://casp-uk.net/casp-tools-checklists/): different designs have distinct tools, not an automatic evidence grade. | Broad reflow is not a full design, assistive-tech or real-device sign-off. Independent educational/security review and hosted acceptance remain separate. |
+
+Read-only sandbox checks use Stripe’s documented [subscription list](https://docs.stripe.com/api/subscriptions/list),
+[Checkout session list](https://docs.stripe.com/api/checkout/sessions/list),
+and linked customer invoices, payments and charge history. These were mocked
+locally; no provider call, cancellation, refund, credential change or live
+billing was performed.
+
+**Owner checklist:** none now. When available, batch candidate-specific
+protected Mac and iPhone acceptance with fixture cleanup. Before considering
+commercial rollout, separately accept the real support/retention disposition,
+genuine independent reviews and commercial/IP gates. No production or
+protected preview promotion, public deployment, anatomy work, or extra spend
+in this batch.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |

@@ -67,3 +67,21 @@ test('a multi-account request cannot recreate linked privacy intake after accoun
  assert.equal((await privacyAPI(req(undefined,'a','POST',{kind:'correction'}),env)).status,503);
  assert.equal(env.DB.sqlite.prepare("SELECT count(*) AS n FROM privacy_requests WHERE owner_id='a'").get().n,1);
 });
+
+test('support closure is a deduplicated privacy request independent of subscription status',async()=>{
+ const env=setup();
+ env.DB.sqlite.prepare("INSERT INTO memberships(owner_id,stripe_customer_id,paid_until) VALUES ('a','cus_Fixture',?)").run(Date.now()+86400000);
+ const payload={kind:'account_closure'};
+ const response=await privacyAPI(req(undefined,'a','POST',payload),env);
+ assert.equal(response.status,201);
+ const first=await response.json();
+ const next=await privacyAPI(req(undefined,'a','POST',payload),env);
+ assert.equal(next.status,200);
+ assert.equal((await next.json()).request.id,first.request.id);
+ assert.equal(env.DB.sqlite.prepare("SELECT stripe_customer_id FROM memberships WHERE owner_id='a'").get().stripe_customer_id,'cus_Fixture');
+ for(let i=0;i<23;i++)env.DB.sqlite.prepare(`INSERT INTO privacy_requests
+  (id,owner_id,contact_email,kind,status,received_at,updated_at,closed_at) VALUES (?, 'a','a@example.invalid','access','closed',?,?,?)`)
+  .run('later-'+i,Date.now()+i,Date.now()+i,Date.now()+i);
+ const result=await (await privacyAPI(req(),env)).json();
+ assert.equal(result.requests[0].id,first.request.id);
+});

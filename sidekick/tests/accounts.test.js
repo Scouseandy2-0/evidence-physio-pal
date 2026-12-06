@@ -1034,3 +1034,34 @@ test('account export discloses its history limit and excludes contact addresses 
  assert.doesNotMatch(JSON.stringify(result.privacyRequests),/email|other-history|private-history/);
  assert.match(r.headers.get('cache-control'),/no-store/);
 });
+
+test('disposable test settlement closes a linked account only with unchanged local billing state',async()=>{
+ const {qaBilling,qaOrigin,row,fakeSettledStripe}=await import('./helpers/billing-closure-fixture.js');
+ const e=env(qaBilling),owner=await seedOwner(e.DB);
+ const ownerCookie=(await login(e,owner.email,owner.password)).cookie;
+ const member=await register(e,(await invite(e,ownerCookie)).code,'settled-closure@example.invalid');
+ const id=member.data.account.id;
+ await e.DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,checkout_session_id,checkout_until,paid_until,risk_hold,checked_at) VALUES (?,?,?,?,?,?,?)')
+  .bind(id,row.stripe_customer_id,row.checkout_session_id,row.checkout_until,row.paid_until,row.risk_hold,row.checked_at).run();
+ const close=(origin=qaOrigin)=>new Request(origin+'/api/account/delete',{method:'POST',
+  headers:{origin,cookie:member.cookie,'content-type':'application/json'},body:JSON.stringify({password:reviewerPassword,confirm:'DELETE'})});
+ let reads=0;
+ const client=()=>{reads++;return fakeSettledStripe();};
+ assert.equal((await accountsAPI(close('https://app.example'),e,client)).status,409);
+ assert.equal(reads,0);
+ const batch=e.DB.batch;
+ e.DB.batch=async statements=>{
+  e.DB.batch=batch;
+  await e.DB.prepare('UPDATE memberships SET checked_at=checked_at+1 WHERE owner_id=?').bind(id).run();
+  return batch(statements);
+ };
+ const changed=await accountsAPI(close(),e,client);
+ assert.equal(changed.status,409);
+ assert.ok(await e.DB.prepare('SELECT id FROM accounts WHERE id=?').bind(id).first());
+ const closed=await accountsAPI(close(),e,client);
+ assert.equal(closed.status,200);
+ assert.equal((await closed.json()).deleted,true);
+ assert.equal(await e.DB.prepare('SELECT owner_id FROM memberships WHERE owner_id=?').bind(id).first(),null);
+ assert.equal((await resolveAccount(request('/api/account',{cookie:member.cookie}),e)).account,null);
+ assert.equal(reads,2);
+});
