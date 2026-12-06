@@ -137,9 +137,9 @@ test('revision Markdown and deletion cannot silently omit or erase a dirty card 
  });
 });
 
-test('Free anatomy and premium learning are gated, while plans preserve accessibility and existing-work exports',async()=>{
+test('Private anatomy is not sold, while paid learning keeps accessibility and existing-work exports',async()=>{
  await app('#learn',async()=>{throw Error('No publication request expected');},async ctx=>{
-  const {document}=ctx;document.querySelector('[data-learn-tab="anatomy"]').click();assert.equal(document.querySelector('#load-anatomy'),null);assert.match(document.querySelector('#learning-content').textContent,/Unlock with PhysioSidekick/);
+  const {document}=ctx;document.querySelector('[data-learn-tab="anatomy"]').click();assert.equal(document.querySelector('#load-anatomy'),null);assert.match(document.querySelector('#learning-content').textContent,/Anatomy is not part of the planned paid launch/);assert.doesNotMatch(document.querySelector('#learning-content').textContent,/Unlock with PhysioSidekick/);
   document.querySelector('[data-learn-tab="units"]').click();document.querySelectorAll('[data-open-unit]')[1].click();assert.match(document.querySelector('#dialog-title').textContent,/Make room/);assert.equal(ctx.calls.length,0);document.querySelector('.dialog-close').click();
   ctx.location.hash='#plans';await tick();assert.match(document.querySelector('main').textContent,/£7.99/);assert.match(document.querySelector('main').textContent,/£79/);assert.match(document.querySelector('main').textContent,/No card needed/);assert.match(document.querySelector('main').textContent,/Paid subscriptions are not open yet/);assert.equal(document.querySelector('[data-checkout]'),null);assert.match(document.querySelector('.plan-table').textContent,/Always accessible/);assert.match(document.querySelector('.plan-table').textContent,/All included/);
  });

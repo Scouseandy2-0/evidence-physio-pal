@@ -24,6 +24,8 @@ test('workspace and saved-paper workflow improvements preserve scope and accessi
  const years=['2021','2025',''];
  const collections=['Without a collection','   ','Knee'];
  workspace.saved=workspace.saved.map((p,i)=>({...p,year:years[i],collection:collections[i],notes:'Fictional note '+i}));
+ workspace.appraisals=workspace.appraisals.slice(0,2);
+ workspace.reflections=workspace.reflections.filter((r,i)=>i===0||!r.appraisalId);
  Object.assign(globalThis,{window,document,location:{get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:'#'+value;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}},
   localStorage:{getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},
   requestAnimationFrame:fn=>setTimeout(fn,0),
@@ -63,6 +65,23 @@ test('workspace and saved-paper workflow improvements preserve scope and accessi
    assert.equal($('#rename-library-collection').hidden,false);
    $('#clear-library-filters').click();
    assert.equal(ids().length,3);
+   assert.equal(writes.length,0);
+  });
+  await t.test('learning progress filters combine with collections and control exports without writes',async()=>{
+   const select=$('#library-progress');
+   const filter=value=>{select.value=value;select.dispatchEvent(new window.Event('change'));};
+   filter('cpd');assert.deepEqual(ids(),['MED:199999991']);
+   assert.match($('#library-results .paper-learning-status').textContent,/Appraisal saved · Linked CPD reflection/);
+   $('#export-citations').click();
+   const result=await downloads.pop().text();
+   assert.match(result,/Fictional knee reference/);
+   assert.doesNotMatch(result,/Fictional shoulder reference|EXCLUDED/);
+   $('#library-without-collection').click();
+   assert.deepEqual(ids(),[]);assert.equal($('#export-ris').disabled,true);
+   $('#clear-library-filters').click();assert.equal(select.value,'');
+   filter('appraisal');assert.deepEqual(ids(),['MED:199999991','MED:199999992']);
+   filter('not-started');assert.deepEqual(ids(),['MED:199999993']);
+   $('#clear-library-filters').click();assert.equal(ids().length,3);
    assert.equal(writes.length,0);
   });
   await t.test('sort is independent of current filters, and citations follow the displayed order',async()=>{

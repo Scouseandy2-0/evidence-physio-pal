@@ -1,0 +1,20 @@
+{
+  "kind": "workspace-polish-browser-asset-review",
+  "deploymentAllowed": false,
+  "baseSource": "578cca4fb9e8428a7e4f47f386badace5c31db51",
+  "lastHostedCandidateWorkerSha256": "5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db",
+  "assets": {
+    "app.js": {
+      "sha256": "c78e43b05708b5e3354b61ec5c4f0e50beb5f299e0daf45b0f1eaf1327092482",
+      "bytes": 320257
+    },
+    "portfolio.js": {
+      "sha256": "70cd06ec56ea18f0906698c3833b32b0cd2e32255db8832f44437e4063379478",
+      "bytes": 17798
+    },
+    "styles.css": {
+      "sha256": "13f2102cb2f5fd8284645d44d5566b88b6ac1f78ba8cdc47cc7f721e8c9d26ae",
+      "bytes": 44146
+    }
+  }
+}

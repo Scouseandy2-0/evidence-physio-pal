@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
 import {openAlexDOIPaper,toRIS,paperReference} from '../web/research.js';
 import {appraisalMarkdown,newAppraisal,reflectionFromAppraisal} from '../web/appraisal.js';
-import {portfolioMarkdown,portfolioEvidence} from '../web/portfolio.js';
+import {portfolioMarkdown,portfolioEvidence,portfolioHTML} from '../web/portfolio.js';
 import {learningSections} from '../web/learning-documents.js';
 import {searchWorkspace} from '../web/workspace-search.js';
 const source={id:'https://openalex.org/W123',title:'Fictional DOI paper',doi:'10.1234/Case',retracted:true};
@@ -24,6 +24,9 @@ test('DOI-only records round-trip, link appraisal and CPD, and export with hones
  assert.equal(evidence.papers[0].url,'https://doi.org/10.1234/case');
  assert.equal(evidence.appraisals.length,1);
  assert.match(portfolioMarkdown(workspace),/10\.1234\/case/);
+ const html=portfolioHTML(workspace);
+ assert.match(html,/<a href="https:\/\/doi\.org\/10\.1234\/case">Open publisher via DOI<\/a>/);
+ assert.doesNotMatch(html,/pubmed\.ncbi/);
  assert.equal(learningSections('appraisal',workspace.appraisals[0]).find(x=>x.kind==='link').url,'https://doi.org/10.1234/case');
  assert.equal(searchWorkspace(workspace,'DOI:10.1234/CASE').total,3);
 });

@@ -25,7 +25,8 @@ const fixture={id:'123',source:'MED',title:'Fictional QA reference — software 
 const record=(await import('../web/research.js')).normalizePaper(fixture);
 try{
  await new Promise((resolveReady,reject)=>{server.stdout.on('data',s=>{if(s.toString().includes('Local app preview'))resolveReady();});server.once('exit',code=>reject(Error(`Local server exited ${code}`)));});
- browser=await chromium.launch(launch);const context=await browser.newContext({acceptDownloads:true});
+ browser=await chromium.launch(launch);const context=await browser.newContext({acceptDownloads:true,serviceWorkers:'block'});
+ await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
  await context.route('**/api/research',route=>route.fulfill({json:{hitCount:1,resultList:{result:[fixture]},provider:'Fictional UI fixture',executedQuery:'Fictional QA query',nextCursorMark:null}}));
  await context.route('**/api/paper?*',route=>route.fulfill({json:{pmid:'123',title:fixture.title,abstractURL:'https://pubmed.ncbi.nlm.nih.gov/123/',abstractStatus:'available',abstract:fixture.abstractText,abstractSource:'PubMed (NCBI)',abstractRetrievedAt:new Date().toISOString(),abstractCopyright:'Fictional QA fixture'}}));
  page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -68,13 +69,47 @@ try{
  await page.locator('#portfolio-from').fill('2026-01-01');await page.locator('#portfolio-filters button[type=submit]').click();
  for(const format of ['pdf','docx']){const text=await file(format,true);if(text){assert.match(text,/QA included reflection/);assert.doesNotMatch(text,/QA EXCLUDED/);assert.match(text,/12 recorded minutes/);assert.match(text,/Abstract only/);}}
  checks.push('filtered CPD PDF/Word exclude other records and retain linked evidence');
+ await go('library');
+ const progress=page.locator('#library-progress');
+ await progress.selectOption('cpd');
+ assert.equal(await page.locator('#library-results [data-paper]').count(),1);
+ assert.match(await page.locator('.paper-learning-status').innerText(),/Appraisal saved · Linked CPD reflection/);
+ await progress.selectOption('not-started');
+ await page.getByRole('heading',{name:'No matching saved papers'}).waitFor();
+ assert.ok(await page.locator('#export-ris').isDisabled());
+ await page.locator('#clear-library-filters').click();
+ assert.equal(await progress.inputValue(),'');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'library-search');
+ checks.push('library stage filter respects linked CPD and resets without editing saved records');
  // Each supplied FCP pack must produce a usable saved copy without adding CPD.
  const cpdBefore=(await workspace()).reflections.length;
  for(const pack of learningPacks){await go('fcp');await page.locator(`[data-open-pack="${pack.id}"]`).click();await page.locator('#use-learning-pack').click();await page.locator('#session-title').waitFor();assert.equal(await page.locator('#session-title').inputValue(),pack.title);await saved();assert.ok((await workspace()).teachingPlans.some(p=>p.title===pack.title));}
  await page.locator('#session-paper').selectOption(record.id);await page.locator('#attach-session-paper').click();await saved();
  for(const format of ['pdf','docx']){const text=await file(format);if(text){assert.match(text,/Fictional QA reference/);assert.match(text,/Abstract only/);assert.match(text,/Draft teaching plan/);}}
  assert.equal((await workspace()).reflections.length,cpdBefore);checks.push('all six FCP copies persist; attached source/basis export; no CPD auto-recording');
- await go('learn');const nonAnatomyUnits=studentUnits.filter(u=>u.id!=='anatomy-evidence');
+ await page.setViewportSize({width:320,height:800});
+ await go('learn');
+ await page.locator('#reading-button').click();
+ await page.locator('#reading-size').selectOption('largest');
+ await close();
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).fontSize),'20px');
+ const tabs=page.getByRole('tablist',{name:'Learning areas'});
+ assert.ok(await tabs.evaluate(el=>{
+  const row=el.getBoundingClientRect(),children=[...el.querySelectorAll('[role=tab]')];
+  return children.length===5&&children.every(tab=>{const box=tab.getBoundingClientRect();return box.left>=row.left-1&&box.right<=row.right+1&&box.height>=44;});
+ }));
+ assert.ok(await page.locator('#learn-tab-controls').isHidden());
+ await page.getByRole('tab',{name:'Starter units'}).focus();
+ await page.keyboard.press('ArrowRight');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'tab-revision');
+ await page.keyboard.press('ArrowLeft');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'tab-units');
+ await page.locator('#reading-button').click();
+ await page.locator('#reading-size').selectOption('standard');
+ await close();
+ await page.setViewportSize({width:1280,height:900});
+ checks.push('320px at largest reading size keeps Learn choices visible, with 44px targets and arrow-key focus');
+ const nonAnatomyUnits=studentUnits.filter(u=>u.id!=='anatomy-evidence');
  for(const unit of nonAnatomyUnits){await page.locator(`[data-open-unit="${unit.id}"]`).click();assert.equal(await page.locator('.student-questions>li').count(),unit.questions.length);assert.match(await page.locator('#detail-dialog').innerText(),/review pending/);await close();}
  await page.locator(`[data-open-unit="${studentUnits[0].id}"]`).click();await page.locator('#unit-revision').click();await page.locator('#revision-source').selectOption(record.id);assert.equal(await page.locator('#revision-answer').inputValue(),'');await page.locator('#revision-answer').fill('Fictional user-written answer checked for software QA only');await page.locator('#revision-card-form button[type=submit]').click();await saved();
  await page.locator('#practise-study').click();assert.equal(await page.locator('#rate-recalled').count(),0);await page.locator('#reveal-study-answer').click();await page.locator('#rate-recalled').click();await saved();await page.locator('#end-study-practice').click();

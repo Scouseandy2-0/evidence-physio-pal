@@ -52,6 +52,63 @@ continues. No outreach sent.
    privacy/support and commercial policies, IP/insolvency clarification,
    demand validation and explicit release approval. Live Stripe stays off.
 
+## Workspace polish candidate (local; not promoted)
+
+Starting source: `578cca4fb9e8428a7e4f47f386badace5c31db51`.
+This coherent review batch changes three browser assets only. The
+[asset manifest](../release/workspace-polish-review-2026-12-06.json) pins
+their SHA-256 and byte lengths. Recreate the review package from `sidekick/`
+with `node scripts/prepare-workspace-polish-review.mjs "$(mktemp -d)/review"`.
+The script checks every file before creating the output directory and
+refuses to overwrite an existing package. This is a source review
+package, not a Cloudflare deployer or an overlay approved for the incumbent.
+
+- **Learning and mobile:** narrow Learn tabs wrap rather than require
+  a sideways gesture. All five were visible at 320 CSS pixels and 125%
+  text size in Chromium with 44-pixel targets. Arrow-key focus still
+  moved to the active tab. Introductory appraisal checks stop at a clear
+  completion screen, with explicit retry and no CPD credit.
+- **FCP and saved research:** saved teaching sessions now sit above
+  supplied draft packs, preserving their review labels. Existing library
+  search and collections combine with the new appraisal/linked-CPD filter.
+  Exports still include only displayed references. Filtering reads the
+  existing workspace only; it adds neither storage nor network requests.
+- **CPD:** printable evidence appendices no longer create empty PubMed
+  links for DOI-only appraisals. They use the same validated source link
+  as the appraisal view. This does not enable new DOI-only writes.
+- **Verification:** syntax, app and independent preview builds, packaged
+  asset graph, signed-out access, fictional preview admission and
+  dependency degradation passed locally. Real Chromium with an isolated
+  fictional SQLite workspace exercised the filters, FCP copies, revision,
+  PDF/Word downloads, privacy-request handling, interrupted-save recovery
+  and backup round-trip. No hosted access, real-device or live-provider
+  evidence was generated in this batch. No auth, billing, sync protocol,
+  database, anatomy or cap changes. £0 additional spend.
+- **Release:** keep the prior sealed hosted pass as evidence for its own
+  bytes. This local batch must not inherit that pass. The exact signed-in
+  Mac/iPhone walkthrough is deferred at the owner's request. No owner
+  actions now. Later, batch protected test setup, the short device checklist
+  and cleanup in one session; clear any rollout separately. Keep the sync
+  pilot, live billing and public signup off. Independent reviews and
+  commercial clearance remain separate.
+
+### Source checks for reviewers
+
+These are developer checks of specific source-to-claim matches, not
+clinical sign-off or a change to the exact-draft review inventory:
+
+| Draft prompt | Authoritative support checked | Scope to retain |
+| --- | --- | --- |
+| `find-ranking`, `find-fulltext` | [NLM PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/), Sorting your results and Finding the full text article | Best Match is relevance, not a quality grade; a citation/abstract is not the full article. |
+| `design-pico` | [Cochrane Handbook chapter 3](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03), §3.1–3.2 | The framework structures an intervention question; it is not a mandatory template for every type of study. |
+| `appraisal-certainty` | [Cochrane Handbook chapter 14](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14), §14.2 | The five domains apply to certainty of a body of evidence for an outcome, not a score for one paper. |
+
+The existing [private beta moderator kit](PRIVATE-BETA-AND-UK-VALIDATION-2026-12-05.md)
+remains draft-only. A useful follow-up task is to find a previously read
+paper with linked CPD without using search, then return to the last teaching
+draft; measure if the new organisation saves time rather than counting
+filter usage. No recruitment or tracking was enabled.
+
 ## Evidence by scope
 
 | Item | Status | Evidence and next action |
