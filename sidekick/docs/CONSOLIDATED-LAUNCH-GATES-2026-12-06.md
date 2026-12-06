@@ -2,7 +2,18 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: cross-device saves accepted; footer issue fixed in fixture
+## Current checkpoint: acceptance fixture removed; promotion held
+
+The owner supplied the Mac Terminal result: `ACCEPTANCE FIXTURE CLOSED:
+cleanup verified; main preview unchanged.` This closes the separate
+browser fixture; no redo of acceptance or Cloudflare QA is required
+merely for teardown. See the [protected preview promotion decision](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md).
+The exact app acceptance evidence remains separate from a package
+approved to preserve the incumbent's live bindings and full assets.
+The main-auth release interlock stays intact; no main change or
+commercial activation is authorised.
+
+## Earlier checkpoint: cross-device saves accepted; footer issue fixed in fixture
 
 The owner reported that saves appeared on iPhone after using the private
 acceptance copy. Help & support and Terms & cancellation opened blank.
