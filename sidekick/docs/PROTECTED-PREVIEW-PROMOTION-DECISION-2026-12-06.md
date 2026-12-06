@@ -1,5 +1,24 @@
 # Protected preview promotion · prepared locally, not authorised
 
+## Current read-only result and final disposable check
+
+The owner ran readback from `f4470149`. The expected `49165ebf`
+was at 100%; protected bindings and runtime matched; billing and
+pilot flags were off. The command did not verify other routes, asset
+inventory or a rollback version installed on main.
+
+A dedicated scoped-delta runner is ready, after separate approval for
+one short-lived private Worker and one fictional D1. It repeats no
+browser acceptance or prior QA suite: it confirms the new wrapper's
+signed-out denial and protected footer hashes, one fictional save,
+and typed-data protection after switching to the scoped floor using
+the same fictional D1. Exact module bytes are checked before upload.
+It reads the main workers.dev and version-preview settings without
+writing to main, and removes its own fixture. The earlier QA secrets
+were revoked; any fresh token for this run stays local to Terminal.
+Report only `SCOPED DELTA COMPLETE` or the stop phase. A pass is not a
+main stage or traffic authorisation.
+
 ## Decision and exact scope
 
 Accept the owner-reported MacBook/iPhone save and cross-device readback,

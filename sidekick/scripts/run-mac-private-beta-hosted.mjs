@@ -6,6 +6,7 @@ import {readFile,mkdir,rm,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
+import {checkMainScopedHostedDelta} from './check-main-scoped-hosted-delta.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
 
 const CF='671951196d158c64338d275cbf853653', main='physiosidekick-preview';
@@ -16,9 +17,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const token=process.env.CLOUDFLARE_API_TOKEN;
 assert.equal(process.argv.length,4);
 const acceptance=process.argv[2]==='--accept-one-private-worker-and-d1';
-assert.ok(acceptance||process.argv[2]==='--approve-one-fresh-worker-and-d1');
+const delta=process.argv[2]==='--verify-one-scoped-release-delta';
+assert.ok(acceptance||delta||process.argv[2]==='--approve-one-fresh-worker-and-d1');
 if(acceptance)assert.equal(process.stdin.isTTY,true,'Protected acceptance needs a live operator Terminal.');
 const prepArgs=acceptance?['--acceptance']:[];
+const preparation=delta?'scripts/prepare-main-scoped-delta-hosted.mjs':'scripts/prepare-private-beta-hosted.mjs';
 assert.match(token??'',/^[A-Za-z0-9_-]{35,100}$/);
 const basedir=resolve(process.argv[3]);
 await mkdir(basedir,{mode:0o700});
@@ -30,7 +33,7 @@ const scripts='/workers/scripts/';
 const path=scripts+worker;
 const db='/d1/database';
 const sub=path+'/subdomain';
-const receipt={kind:acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
+const receipt={kind:delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
  candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
 let dbId,attemptedCreate=false,attemptedUpload=false,workerProved=false,workerRemoved=false,stop=false,phase='read-only preflight';
 const operatorStop=new AbortController();
@@ -96,10 +99,10 @@ async function dry(variant,artifact,out){
  const cfg=join(artifact,variant+'.json');
  const pinned=JSON.parse(await readFile(join(artifact,'expected.json'),'utf8'));
  wr('deploy','--dry-run','--config',cfg,'--outdir',out);
- for(const f of ['candidate.mjs','adapter.mjs','worker.mjs']){
+ for(const f of (delta?['candidate.mjs','worker.mjs']:['candidate.mjs','adapter.mjs','worker.mjs'])){
   const built=await readFile(join(out,f)),expected=await readFile(join(artifact,variant,f));
   assert.deepEqual(built,expected);
-  if(f==='candidate.mjs')assert.equal(createHash('sha256').update(built).digest('hex'),pinned.sha);
+  if(f==='candidate.mjs')assert.equal(createHash('sha256').update(built).digest('hex'),delta?pinned.variantSHA[variant]:pinned.sha);
  }
 }
 async function deploy(variant,prior){
@@ -138,7 +141,8 @@ async function deploy(variant,prior){
   console.log('PRIVATE ACCEPTANCE READY. Do not share this local output.');
   console.log('URL: '+host+'\nPreview password: '+gate+'\nFictional email: '+member.email+'\nFictional account password: '+member.password);
   console.log('Open the same URL on MacBook and iPhone. Leave Terminal open. Return here and press Enter to close the test copy.');
- }else console.log(await verify(pkg,variant));
+ }else if(delta)console.log(await checkMainScopedHostedDelta(pkg,variant));
+ else console.log(await verify(pkg,variant));
  await routes(true);
  assert.equal(active(worker),version);
  return version;
@@ -148,6 +152,11 @@ try{
  const account=await api('');
  assert.equal(account.id,CF);assert.equal(account.name,'Project Sherlock');
  receipt.before=active(main);assert.equal(receipt.before,incumbent);
+ if(delta){
+  const route=await api('/workers/scripts/'+main+'/subdomain'); // read-only for main
+  assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);
+  receipt.mainWorkersDevPreviewURLsOff=true; // workers.dev setting only, not zone routes
+ }
  const workers=await api('/workers/scripts');assert.ok(Array.isArray(workers));
  assert.ok(!workers.some(x=>x.id===worker));
  assert.equal((await fetch(origin+'/app.js',{redirect:'manual',signal:WATCH(6000)})).status,404);
@@ -155,7 +164,7 @@ try{
  // Verify complete local preparation with a sentinel ID before there are any remote writes.
  phase='local package validation';
  const local=join(basedir,'preflight');
- execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',local,worker,'11111111-1111-4111-8111-111111111111',...prepArgs],{stdio:'pipe'});
+ execFileSync(process.execPath,[preparation,local,worker,'11111111-1111-4111-8111-111111111111',...prepArgs],{stdio:'pipe'});
  for(const variant of (acceptance?['candidate']:['candidate','rollback']))await dry(variant,local,join(local,'dry-'+variant));
  await rm(local,{recursive:true});
  console.log('PREFLIGHT PASSED: account, incumbent, free-tier slot and local artifacts.');
@@ -165,7 +174,7 @@ try{
  const made=await api(db,'POST',{name});
  assert.equal(made.name,name);assert.match(made.uuid,uuid);dbId=made.uuid;
  await exactDatabase();
- execFileSync(process.execPath,['scripts/prepare-private-beta-hosted.mjs',pkg,worker,dbId,...prepArgs],{stdio:'pipe'});
+ execFileSync(process.execPath,[preparation,pkg,worker,dbId,...prepArgs],{stdio:'pipe'});
  must();
  wr('d1','execute','DB','--remote','--config',join(pkg,'candidate.json'),'--file',join(pkg,'seed.sql'),'--yes');
  phase=acceptance?'protected browser access check':'candidate QA';
@@ -210,7 +219,9 @@ try{
   }catch{rc=1;console.error('STOP: temporary D1 removal not verified. Do not rerun until reconciled.');}
  }
  receipt.temporaryWorkerRemoved=workerRemoved;
- if(receipt.before)try{receipt.after=active(main);assert.equal(receipt.after,incumbent);}
+ if(receipt.before)try{receipt.after=active(main);assert.equal(receipt.after,incumbent);
+  if(delta){const route=await api('/workers/scripts/'+main+'/subdomain'); assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);}
+ }
  catch{rc=1;console.error('STOP: main preview readback did not match. Main was never a write target.');}
  if(stop&&!acceptance)rc=1;
  receipt.hostedVerified=rc===0&&Boolean(receipt.candidate&&(acceptance?receipt.accessVerified:receipt.rollback)&&workerRemoved&&receipt.temporaryDatabaseRemoved&&receipt.after);
@@ -219,7 +230,7 @@ try{
  // Remove only private files/subdirectories created under the new run directory.
  for(const p of ['pkg','preflight','dry-candidate','dry-rollback','private-wrangler.log'])
   await rm(join(basedir,p),{recursive:true,force:true});
- console.log(receipt.hostedVerified?(acceptance?'ACCEPTANCE FIXTURE CLOSED: cleanup verified; main preview unchanged. Report your device results separately.':'PROTECTED QA COMPLETE: rollback and cleanup verified; main preview unchanged.'):
+ console.log(receipt.hostedVerified?(acceptance?'ACCEPTANCE FIXTURE CLOSED: cleanup verified; main preview unchanged. Report your device results separately.':delta?'SCOPED DELTA COMPLETE: footer, typed rollback and cleanup verified; main preview unchanged.':'PROTECTED QA COMPLETE: rollback and cleanup verified; main preview unchanged.'):
   'NO PASS: see the local redacted result for actual observations.');
  process.exitCode=receipt.hostedVerified?0:1;
 }

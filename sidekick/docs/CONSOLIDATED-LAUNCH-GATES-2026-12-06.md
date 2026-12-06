@@ -2,7 +2,17 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: scoped main promotion and typed rollback prepared offline
+## Current checkpoint: main metadata matches; scoped-delta fixture prepared
+
+The owner's read-only Mac output confirmed `49165ebf` at 100%,
+runtime `2026-11-30`, matching protected bindings and billing/pilots
+off. This did not verify other routes, the full asset set or a rollback
+version installed on main. The local scoped-delta rehearsal passed only
+the changed code package's footer/save and typed rollback checks.
+The [one disposable QA session](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md#current-read-only-result-and-final-disposable-check)
+requires its own approval. Main stays unchanged.
+
+## Earlier checkpoint: scoped main promotion and typed rollback prepared offline
 
 The [controlled procedure](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md)
 pins an independent code-only candidate and rollback floor without
