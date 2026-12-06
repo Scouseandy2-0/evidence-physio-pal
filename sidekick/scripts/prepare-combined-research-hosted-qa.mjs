@@ -1,6 +1,7 @@
 // Builds a no-route fixture plus a protected workers.dev fixture for the exact
 // flags-off package. No network, credentials from the main app, or mutations.
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {randomBytes,pbkdf2Sync} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -10,8 +11,8 @@ import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
 import {openAlexDOIPaper} from '../web/research.js';
 import {newAppraisal,reflectionFromAppraisal} from '../web/appraisal.js';
 
-const [fixtureArg,workArg]=process.argv.slice(2);
-assert.ok(fixtureArg&&workArg&&process.argv.length===4);
+const [fixtureArg,workArg,mode]=process.argv.slice(2);
+assert.ok(fixtureArg&&workArg&&(mode===undefined||mode==='--launch-review')&&process.argv.length<6);
 const fixture=resolve(fixtureArg),work=resolve(workArg);
 const read=async(dir,file)=>JSON.parse(await readFile(join(dir,file),'utf8'));
 const f=await read(fixture,'fixture.json'), dark=await read(fixture,'dark.json');
@@ -34,14 +35,32 @@ const secrets=await read(fixture,'secrets.json');
 assert.deepEqual(Object.keys(secrets).sort(),['PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET']);
 for(const value of Object.values(secrets))assert.match(value,/^[A-Za-z0-9_-]{43}$/);
 await mkdir(work,{mode:0o700});
-const {receipt:release,code,assets:incumbentAssets}=await loadPinnedProtectedResearch();
+const {receipt:release,code:research,assets:incumbentAssets}=await loadPinnedProtectedResearch();
+let code=research;
+assert.equal(sha256(research),'e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42');
+if(mode){
+ const stage=join(work,'launch-stage');
+ execFileSync(process.execPath,['scripts/prepare-protected-launch-review.mjs',stage,'--pinned'],{stdio:'pipe'});
+ code=await readFile(join(stage,'non-anatomy-launch-review.mjs'));
+ assert.equal(sha256(code),'5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db');
+ const next=await read(stage,'manifest.json');
+ const dashboard=await read('release/dashboard-review-2026-12-05','manifest.json');
+ const appPolicy=await read(stage,'app-policy.json');
+ assert.equal(appPolicy.after,next.asset.after);
+ release.assets['app.js']={...release.assets['app.js'],after:appPolicy.after,afterBytes:appPolicy.afterBytes};
+ for(const name of ['portfolio.js','paper-details.js']){
+  assert.equal(dashboard.assets[name].before,release.assets[name].after);
+  release.assets[name]={...release.assets[name],after:dashboard.assets[name].after,afterBytes:dashboard.assets[name].afterBytes};
+ }
+ release.bundles['research-flags-off.mjs']={bytes:code.length,sha256:sha256(code)};
+ release.reviewScope='non-anatomy-launch-review';
+}
 const releaseFolder=join(work,'release');
 await mkdir(releaseFolder,{mode:0o700});
 await writeFile(join(releaseFolder,'receipt.json'),JSON.stringify(release),{mode:0o600,flag:'wx'});
 const moduleDir=join(work,'modules');
 await mkdir(moduleDir,{mode:0o700});
 assert.equal(sha256(code),release.bundles['research-flags-off.mjs'].sha256);
-assert.equal(sha256(code),'e3a56aad4af6d90934ae96fee8ce05d248eca072c6a9a4d7dea105b96fdaaf42');
 await writeFile(join(moduleDir,'candidate.mjs'),code,{mode:0o600,flag:'wx'});
 const files=Object.keys(release.assets).map(name=>'/'+name);
 // This wrapper never fetches the existing preview. It calls the exact

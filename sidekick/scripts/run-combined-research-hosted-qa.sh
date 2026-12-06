@@ -3,6 +3,10 @@
 set +x
 set -euo pipefail
 umask 077
+mode="${1:-}"
+if [ "$#" -gt 1 ] || { [ -n "$mode" ] && [ "$mode" != '--launch-review' ]; }; then
+  echo 'STOP: Use only the optional --launch-review switch.'; exit 1
+fi
 cd "$(dirname "$0")/.."
 if command -v brew >/dev/null 2>&1; then
   node24="$(brew --prefix node@24 2>/dev/null || true)"
@@ -27,6 +31,16 @@ lock="$state/.combined-qa.lock"
 if ! mkdir "$lock"; then echo 'STOP: A combined QA run is already locked.'; exit 1; fi
 export WRANGLER_LOG_PATH="$temp/wrangler.log"
 wr() { npx --yes wrangler@4.169.1 "$@"; }
+check_incumbent() {
+  [ "$mode" != '--launch-review' ] && return 0
+  CLOUDFLARE_ACCOUNT_ID=671951196d158c64338d275cbf853653 wr deployments status --name physiosidekick-preview --json 2>/dev/null |
+    node --input-type=module -e '
+      import {readFileSync} from "node:fs";
+      try {
+        const v=JSON.parse(readFileSync(0,"utf8")).versions;
+        if(!Array.isArray(v)||v.length!==1||v[0].version_id!=="49165ebf-543b-4a10-be51-1a5bab44eb19"||v[0].percentage!==100)throw Error();
+      } catch { process.exitCode=1; }'
+}
 route_status() { curl -s --max-time 8 -o /dev/null -w '%{http_code}' "$origin/api/workspace"; }
 cleanup(){
   rc=$?
@@ -68,6 +82,14 @@ cleanup(){
     echo "STOP: Review whether this temporary QA database exists: $database_name"
   fi
   rm -f "$work/credentials.json" "$work/seed.sql" "$work/secrets.json" "$work/fixture-receipt.json" "$work/schema-and-seed.sql" "$temp/wrangler.log"
+  if [ "$mode" = '--launch-review' ]; then
+    if check_incumbent; then
+      echo 'MAIN PREVIEW UNCHANGED: 49165ebf at 100%.'
+    else
+      echo 'STOP: Could not confirm incumbent unchanged from this Mac.'
+      rc=1
+    fi
+  fi
   rmdir "$lock" || rc=1
   exit "$rc"
 }
@@ -76,7 +98,12 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 npm ci --no-audit --no-fund
-node scripts/prepare-combined-research-hosted-qa.mjs "$fixture" "$work"
+if ! check_incumbent; then echo 'STOP: Protected incumbent did not match. Nothing deployed.';exit 1;fi
+if [ "$mode" = '--launch-review' ]; then
+  node scripts/prepare-combined-research-hosted-qa.mjs "$fixture" "$work" "$mode"
+else
+  node scripts/prepare-combined-research-hosted-qa.mjs "$fixture" "$work"
+fi
 origin="$(cat "$fixture/verified-origin")"
 if [ "$(route_status)" != 404 ]; then echo 'STOP: Existing QA route is not confirmed offline.';exit 1;fi
 
@@ -102,8 +129,8 @@ if(!Array.isArray(d)||d.filter(x=>x.name===f.database&&x.uuid===f.databaseId).le
 }' "$work/fixture-receipt.json"
 wr secret list --format json --config "$work/off.json" | node -e '
 const rows=JSON.parse(require("node:fs").readFileSync(0,"utf8"));
-if(!Array.isArray(rows)||rows.some(x=>x.name==="OPENALEX_API_KEY")){
- console.error("STOP: Could not confirm there is no OpenAlex credential on QA."); process.exit(1);
+if(!Array.isArray(rows)||rows.some(x=>/OPENALEX|STRIPE|RESEND/.test(x.name))){
+ console.error("STOP: Could not confirm there are no research, billing or email provider credentials on QA."); process.exit(1);
 }'
 # The previous hosted run used the hard-pinned fictional owner ID. Use fresh D1
 # rather than replace that record or touch the earlier QA database.

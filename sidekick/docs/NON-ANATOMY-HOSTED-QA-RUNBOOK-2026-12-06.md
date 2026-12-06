@@ -1,0 +1,24 @@
+# Exact non-anatomy candidate: protected disposable QA
+
+## Current observed state
+
+Andrew supplied the authenticated Mac Wrangler readback on 6 December 2026: the existing `physiosidekick-preview` is serving **`49165ebf-543b-4a10-be51-1a5bab44eb19` at 100%**. The traffic record is unchanged from the previous rollout. This is confirmation of the incumbent only.
+
+The separate learning/no-atlas candidate is `5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db`. Its QA adapter passed local Workerd: ten protected asset hashes, anonymous denials, legacy login, DOI record preservation and real PDF/Word output. A local Wrangler 4.169.1 unbundled dry run reproduced the exact candidate bytes. No Cloudflare writes by Dot.
+
+## Next operator step
+
+Use the copy-paste command in the conversation, with a **full-history** checkout of the pinned runner revision and Node 24. Only run on the already authorised Mac. It runs `bash scripts/run-combined-research-hosted-qa.sh --launch-review` from `sidekick/`.
+
+The runner refuses to proceed on incumbent mismatch, unsafe or missing disposable identity, an exposed QA route, an unrecognised QA provider secret, no available D1 slot, wrong module bytes or runtime mismatch. It uses only the previously approved QA Worker and a new temporary fictional D1, no live account data or API keys. It restores the no-route QA configuration, confirms the QA route returns HTTP 404, removes only the temporary database it identified and confirms the normal protected preview is still at 100% on `49165ebf`. If cleanup stops or fails, report the status and do not start a second run. Do not copy any credentials, logs containing secrets or temporary fixture files into chat.
+
+Expected completion lines (apart from ordinary package-install/runtime output):
+
+```text
+LAUNCH REVIEW HOSTED QA PASSED: 10 signed-in asset hashes, 10 denied anonymously, legacy login, DOI protection, PDF and Word.
+COMBINED QA ROUTE OFFLINE (HTTP 404).
+TEMPORARY QA DATABASE REMOVED. Original QA database unchanged.
+MAIN PREVIEW UNCHANGED: 49165ebf at 100%.
+```
+
+This is hosted package verification on a disposable Worker, not physical-device acceptance or authorisation to deploy on the existing preview. No live checkout, OpenAlex activation, real account changes, public app launch or additional spend. Treat QA results and cleanup confirmation as separate gates; only proceed to the owner acceptance plan after the verified hosted result.

@@ -83,6 +83,10 @@ try{
   assert.equal(bytes.length,spec.afterBytes);
   assert.equal(sha256(bytes),spec.after);
   counters.positiveAssets++;
+  if(name==='app.js'&&receipt.reviewScope==='non-anatomy-launch-review'){
+   assert.match(bytes.toString(),/Interactive anatomy is not part of the planned paid launch/);
+   assert.doesNotMatch(bytes.toString(),/with interactive anatomy and the current learning library/);
+  }
   if(name==='portfolio-exports.js')deliveredExport=bytes;
  }
  step='actual PDF and Word from hosted-delivered bundle';
@@ -98,7 +102,7 @@ try{
  const body=strFromU8(doc['word/document.xml']);
  assert.match(body,/Fictional hosted follow-up/);assert.doesNotMatch(body,/EXCLUDED-FICTIONAL-RECORD/);
  assert.ok(strFromU8(doc['word/_rels/document.xml.rels']).includes('https://doi.org/10.1234/qa-only'));
- console.log((mode?'COMBINED LOCAL REHEARSAL PASSED: ':'COMBINED HOSTED QA PASSED: ')+'10 signed-in asset hashes, 10 denied anonymously, legacy login, DOI protection, PDF and Word.');
+ console.log((mode?'COMBINED LOCAL REHEARSAL PASSED: ':receipt.reviewScope==='non-anatomy-launch-review'?'LAUNCH REVIEW HOSTED QA PASSED: ':'COMBINED HOSTED QA PASSED: ')+'10 signed-in asset hashes, 10 denied anonymously, legacy login, DOI protection, PDF and Word.');
 }catch(error){
  fail(error?.qaCode??'verified assertion failed');
 }
