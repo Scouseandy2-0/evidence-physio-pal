@@ -1,0 +1,183 @@
+{
+  "label": 107,
+  "spatialBounds": [
+    [
+      2562,
+      69,
+      783
+    ],
+    [
+      2807,
+      261,
+      984
+    ]
+  ],
+  "slabHalfOpen": [
+    2460,
+    2980
+  ],
+  "emptyMarginVoxels": [
+    102,
+    172
+  ],
+  "gridSpacingMm": [
+    0.5116279069767442,
+    0.5116279069767442,
+    0.5116279069767442
+  ],
+  "sourceReadBytes": 6553600,
+  "components6": 677,
+  "largestComponentVoxels": 305116,
+  "singletonVoxels": 417,
+  "nonMainSizeLargest": [
+    5078,
+    1900,
+    1197,
+    1171,
+    942,
+    303,
+    146,
+    90
+  ],
+  "sourceMaskVolumeMm3": 42471.60114203781,
+  "tests": [
+    {
+      "name": "source-mask / exact midpoint",
+      "level": 0.5,
+      "voxelStep": 1,
+      "maskVoxels": 317129,
+      "surfaceAreaMm2": 25847.37109375,
+      "boundsMm": [
+        [
+          0.25581395626068115,
+          0.25581395626068115,
+          0.25581395626068115
+        ],
+        [
+          126.11627960205078,
+          99.0,
+          103.60465240478516
+        ]
+      ],
+      "vertices": 141364,
+      "triangles": 288468,
+      "openEdges": 0,
+      "nonManifoldEdges": 345
+    },
+    {
+      "name": "lower isovalue",
+      "level": 0.42,
+      "voxelStep": 1,
+      "maskVoxels": 317129,
+      "surfaceAreaMm2": 25501.13671875,
+      "boundsMm": [
+        [
+          0.2148837149143219,
+          0.2148837149143219,
+          0.2148837149143219
+        ],
+        [
+          126.15721130371094,
+          99.04093170166016,
+          103.64558410644531
+        ]
+      ],
+      "vertices": 140208,
+      "triangles": 280232,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "upper isovalue",
+      "level": 0.58,
+      "voxelStep": 1,
+      "maskVoxels": 317129,
+      "surfaceAreaMm2": 24916.37109375,
+      "boundsMm": [
+        [
+          0.296744167804718,
+          0.296744167804718,
+          0.296744167804718
+        ],
+        [
+          126.07534790039062,
+          98.95906829833984,
+          103.563720703125
+        ]
+      ],
+      "vertices": 140208,
+      "triangles": 280548,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "coarse-grid remesh",
+      "level": 0.5,
+      "voxelStep": 2,
+      "maskVoxels": 317129,
+      "surfaceAreaMm2": 24137.39453125,
+      "boundsMm": [
+        [
+          1.534883737564087,
+          0.5116279125213623,
+          0.5116279125213623
+        ],
+        [
+          125.86046600341797,
+          98.74418640136719,
+          103.34883880615234
+        ]
+      ],
+      "vertices": 32967,
+      "triangles": 68190,
+      "openEdges": 22,
+      "nonManifoldEdges": 114
+    },
+    {
+      "name": "delete single-voxel components (review only)",
+      "level": 0.5,
+      "voxelStep": 1,
+      "maskVoxels": 316712,
+      "surfaceAreaMm2": 25440.595703125,
+      "boundsMm": [
+        [
+          0.7674418687820435,
+          0.25581395626068115,
+          0.7674418687820435
+        ],
+        [
+          126.11627960205078,
+          99.0,
+          103.60465240478516
+        ]
+      ],
+      "vertices": 138862,
+      "triangles": 282788,
+      "openEdges": 0,
+      "nonManifoldEdges": 141
+    },
+    {
+      "name": "largest component only (rejected)",
+      "level": 0.5,
+      "voxelStep": 1,
+      "maskVoxels": 305116,
+      "surfaceAreaMm2": 21484.75390625,
+      "boundsMm": [
+        [
+          26.86046600341797,
+          10.488371849060059,
+          0.7674418687820435
+        ],
+        [
+          126.11627960205078,
+          99.0,
+          103.60465240478516
+        ]
+      ],
+      "vertices": 117928,
+      "triangles": 239488,
+      "openEdges": 0,
+      "nonManifoldEdges": 21
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+PHYSIOSIDEKICK — SHOULDER WORKSTATION V6 (PRIVATE REVIEW ONLY)
+
+Unzip the whole folder. On a Mac, open Launch-Shoulder-V6.command.
+If Finder blocks opening a downloaded .command, open Terminal, type
+"bash " (with the space), drag Launch-Shoulder-V6.command into
+Terminal and press Return. From the default Downloads location:
+
+bash "$HOME/Downloads/PhysioSidekick-Shoulder-Study-v6/Launch-Shoulder-V6.command"
+
+The launcher uses its own extracted folder, chooses a free loopback
+port, and opens the address in your default browser. No credentials.
+Keep its Terminal window open while viewing; Control+C stops it.
+The launcher needs Python 3, like the previous shoulder kits.
+Do not expose the server or host this folder publicly.
+
+Try: Load lighter bone trial → Posterior or the orientation cube →
+select a muscle → double-click or double-tap to focus. Use Hide panels
+for more viewing space. Reset All clears selection and resets view,
+opacity, visibility, palette, and smoothing. It does not re-download
+the selected bone detail mode or exit fullscreen.
+
+To compare original and smoothed surfaces, choose Original detail,
+set camera and palette, then use Display and geometry → trial B.
+The four displayed muscles and unnamed bone crop are review material,
+not a clinical, insertion or named-bone reference. No extra anatomy,
+public deployment or customer-account connection. See the licence
+notice and per-field independent review checklist in the folder.
+
+V6 EDGE REVIEW
+1. Choose Load original detail, then Inspect subscapularis.
+2. Choose Compare geometry + shading. A is the unchanged raw surface. B is
+   a conservative trial for label 107 only. Pan, zoom and rotate both together.
+3. Compare shading only keeps the original positions and changes only normals.
+   Compare geometry keeps the original normal algorithm to isolate position changes.
+4. Click either pane or the structure list to select. Reset All returns to the
+   ordinary viewer. None of the trials replaces the default geometry.
+5. Source-labelled fragments were not deleted or filled. Read EDGE-REVIEW.md
+   and the two JSON receipts for measurements and limitations.
