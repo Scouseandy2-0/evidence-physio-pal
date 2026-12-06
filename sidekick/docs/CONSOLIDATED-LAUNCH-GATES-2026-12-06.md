@@ -23,6 +23,13 @@ retention-source probe has not been run. No main upload or traffic
 change, and no known main asset source has been replaced. The full
 inventory prerequisite and the independently approved promotion remain.
 
+The [100/0 override procedure](ZERO-PERCENT-ASSET-VERIFICATION-2026-12-06.md)
+prepared the smallest supported observation of the **existing** staged
+pair, with exact per-request Cloudflare version evidence and no new
+Version URLs. It needs separate approval before any membership change.
+It does not prove unknown or shadowed assets are retained. Keep the
+incumbent alone at 100%; no credential or owner action requested here.
+
 ### Remaining owner steps, in order
 
 1. **MacBook and iPhone.** When ready, approve one protected, disposable

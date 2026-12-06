@@ -51,3 +51,11 @@ to the signed test-mode event and prove app entitlement after renewal,
 replay, failed payment and expiry; stop if any provider readback or
 cleanup cannot be proved. There was no live billing or provider call.
 Both research providers, DOI writes and preference pilots remain off.
+
+The 100/0 asset investigation is not a provider or data-writing test.
+Separately, 15 additional local checks passed of DOI-only/teaching
+save guards and test-mode-only Stripe preflight/launch-contract
+boundaries. The verified test-mode guard is reused for the future real
+Stripe clock run. Existing DOI data can still read/export with new
+creation off; a successful targeted version read cannot approve new DOI
+saves, Crossref, OpenAlex or either preference pilot.

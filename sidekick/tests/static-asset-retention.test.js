@@ -60,4 +60,9 @@ test('offline fixture distinguishes active A, latest B, and no/partial/mixed ret
  const {QA_GATE}=JSON.parse(await readFile(join(dir,'secrets.json'),'utf8'));
  const response=await fixture.fetch(read('Bearer '+QA_GATE),{QA_GATE});
  assert.equal(response.status,200);assert.equal(await response.text(),'C');
+ const id='11111111-2222-4333-8444-555555555555', version=new Request('https://fixture.invalid/version',{
+  headers:{authorization:'Bearer '+QA_GATE,'Cloudflare-Workers-Version-Overrides':'fixture="'+id+'"'}});
+ assert.deepEqual(await (await fixture.fetch(version,{QA_GATE,QA_VERSION:{id}})).json(),{id,label:'C'});
+ const anonymous=new Request(version.url,{headers:{'Cloudflare-Workers-Version-Overrides':'fixture="'+id+'"'}});
+ assert.equal((await fixture.fetch(anonymous,{QA_GATE,QA_VERSION:{id}})).status,404);
 });

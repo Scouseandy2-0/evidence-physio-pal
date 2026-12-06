@@ -11,7 +11,8 @@ import {createRetainedVersionForm,disposablePrefix,incumbent,inferRetainedSet} f
 const account='671951196d158c64338d275cbf853653', main='physiosidekick-preview';
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const sha=b=>createHash('sha256').update(b).digest('hex');
-assert.deepEqual(process.argv.slice(2),['--approve-one-fictional-worker-only']);
+const includeOverride=process.argv[3]==='--include-zero-percent-probe';
+assert.deepEqual(process.argv.slice(2),['--approve-one-fictional-worker-only',...(includeOverride?['--include-zero-percent-probe']:[])]);
 assert.match(process.env.CLOUDFLARE_API_TOKEN??'',/^[A-Za-z0-9_-]{35,100}$/);
 const token=process.env.CLOUDFLARE_API_TOKEN,temp=await mkdtemp(join(tmpdir(),'psk-retain-')),dir=join(temp,'probe');
 let stage='building fictional fixture',created=false,ownsWorker=false,success=false,cleanup=true,baseline,worker;
@@ -47,8 +48,9 @@ try{
   assert.equal(route.enabled,true);assert.equal(route.previews_enabled,false);
   return active.id;
  };
+ const deployment=()=>JSON.parse(wr('deployments','status','--name',worker,'--json'));
  const active=()=>{
-  const x=JSON.parse(wr('deployments','status','--name',worker,'--json'));
+  const x=deployment();
   assert.equal(x.versions?.length,1); assert.equal(x.versions[0].percentage,100);assert.match(x.versions[0].version_id,uuid);
   return x.versions[0].version_id;
  };
@@ -63,7 +65,8 @@ try{
   const r=await api(target+'/subdomain');assert.equal(r.enabled,expected);assert.equal(r.previews_enabled,false);
  };
  const toggle=async enabled=>{await api(target+'/subdomain',{method:'POST',data:{enabled,previews_enabled:false}});await routes(enabled);};
- const request=(p,authorized=false)=>fetch(origin+p,{headers:authorized?{authorization:'Bearer '+gate}:{},
+ const request=(p,authorized=false,override)=>fetch(origin+p,{headers:{...(authorized?{authorization:'Bearer '+gate}:{}),
+  ...(override?{'Cloudflare-Workers-Version-Overrides':worker+'="'+override+'"'}:{})},
   redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
  const offline=async()=>{
   for(let i=0;i<8;i++){
@@ -79,7 +82,7 @@ try{
   assert.equal(v.id,id);
   assert.equal(v.resources?.script_runtime?.compatibility_date?.slice(0,10),'2026-11-30');
   assert.deepEqual(v.resources.script_runtime.compatibility_flags??[],[]);
-  assert.deepEqual(v.resources.bindings.map(x=>[x.name,x.type]).sort(),[['ASSETS','assets'],['QA_GATE','secret_text']]);
+  assert.deepEqual(v.resources.bindings.map(x=>[x.name,x.type]).sort(),[['ASSETS','assets'],['QA_GATE','secret_text'],['QA_VERSION','version_metadata']]);
   const config=await api('/workers/workers/'+worker+'/versions/'+id);
   assert.equal(config.id,id);
   const rule=config.assets?.config?.run_worker_first;
@@ -125,6 +128,35 @@ try{
   wr('versions','upload','--config','B.json','--secrets-file','secrets.json');
   const list=ids(),newB=list.filter(id=>!before.includes(id));
   assert.equal(newB.length,1);const [B]=newB;assert.equal(active(),A);await routes(false);await readBindings(B);
+
+  if(includeOverride){
+   stage='fictional 100/0 routing and authentication';
+   wr('versions','deploy',A+'@100%',B+'@0%','--config','A.json','--yes');await routes(false);
+   assert.deepEqual(new Map(deployment().versions.map(x=>[x.version_id,x.percentage])),new Map([[A,100],[B,0]]));
+   await toggle(true);
+   async function match(override,id,label){
+    for(let i=0;i<8;i++){
+     const r=await request('/version',true,override);
+     if(r.ok){const v=await r.json();if(v.id===id&&v.label===label)return;}
+     else if(!r.bodyUsed)await r.body?.cancel();
+     await new Promise(done=>setTimeout(done,1400));
+    }
+    throw Error('The expected serving version did not respond.');
+   }
+   await match(undefined,A,'A');await match(B,B,'B');
+   for(const path of ['/version','/shared.txt','/b-only.txt']){
+    const r=await request(path,false,B);assert.equal(r.status,404);await r.body?.cancel();
+   }
+   const shared=await request('/shared.txt',true,B);
+   const replacement=await request('/b-only.txt',true,B);
+   const gone=await request('/a-only.txt',true,B);
+   assert.equal(shared.status,200);assert.equal(sha(Buffer.from(await shared.arrayBuffer())),plan.B['/shared.txt'].sha256);
+   assert.equal(replacement.status,200);assert.equal(sha(Buffer.from(await replacement.arrayBuffer())),plan.B['/b-only.txt'].sha256);
+   assert.equal(gone.status,404);await gone.body?.cancel();
+   await toggle(false);await offline();
+   wr('versions','deploy',A+'@100%','--config','A.json','--yes');assert.equal(active(),A);await routes(false);
+   console.log('FICTIONAL OVERRIDE PASSED: A served normal requests, B served targeted authenticated requests only, A restored.');
+  }
 
   stage='uploading inactive C through the documented retention API';
   const metadata=await read('C-metadata.json'),code=await readFile(join(dir,'C.mjs'));

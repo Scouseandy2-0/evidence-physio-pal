@@ -25,7 +25,7 @@ export function staticRetentionMetadata({mainModule='index.js',configuration,bin
  assert.equal(new Set(bindings.map(b=>b.name)).size,bindings.length);
  const pinned=bindings.map(({name,type})=>{
   assert.match(name,/^[A-Z_][A-Z0-9_]{0,80}$/);
-  assert.ok(['assets','plain_text','json','d1','ratelimit','secret_text','secret_key'].includes(type));
+  assert.ok(['assets','plain_text','json','d1','ratelimit','secret_text','secret_key','version_metadata'].includes(type));
   assert.ok(type!=='assets'||name==='ASSETS');
   return type==='assets'?{name,type}:{name,type:'inherit'};
  });
@@ -108,9 +108,10 @@ async function prepareFixture(dir){
  const source=label=>`export default {async fetch(req,env){
   const u=new URL(req.url);
   if(req.method!=='GET'||!/^[-_A-Za-z0-9]{43}$/.test(env.QA_GATE??'')||req.headers.get('authorization')!=='Bearer '+env.QA_GATE||
-     !['/shared.txt','/a-only.txt','/b-only.txt','/marker'].includes(u.pathname))
+     !['/shared.txt','/a-only.txt','/b-only.txt','/marker','/version'].includes(u.pathname))
    return new Response(null,{status:404,headers:{'cache-control':'no-store'}});
-  const r=u.pathname==='/marker'?new Response('${label}'):await env.ASSETS.fetch(req);
+  const r=u.pathname==='/version'?Response.json({id:env.QA_VERSION?.id??null,label:'${label}'}):
+   u.pathname==='/marker'?new Response('${label}'):await env.ASSETS.fetch(req);
   const h=new Headers(r.headers);h.set('cache-control','private, no-store');h.set('x-robots-tag','noindex');
   return new Response(r.body,{status:r.status,headers:h});
  }};\n`;
@@ -121,12 +122,12 @@ async function prepareFixture(dir){
   await put(label+'/shared.txt','retention-shared-'+label+'\n');
   await put(label+'/'+label.toLowerCase()+'-only.txt','retention-only-'+label+'\n');
   await put(label+'.json',JSON.stringify({name:worker,main:'./'+label+'.mjs',workers_dev:false,preview_urls:false,
-   compatibility_date:'2026-11-30',compatibility_flags:[],observability:{enabled:false},
+   compatibility_date:'2026-11-30',compatibility_flags:[],observability:{enabled:false},version_metadata:{binding:'QA_VERSION'},
    assets:{directory:'./'+label,binding:'ASSETS',run_worker_first:true}},null,2));
  }
  const configuration={compatibility_date:'2026-11-30',compatibility_flags:[],assets:{run_worker_first:true}};
  const metadata=staticRetentionMetadata({mainModule:'C.mjs',configuration,
-  bindings:[{name:'ASSETS',type:'assets'},{name:'QA_GATE',type:'secret_text'}],annotation:'Disposable explicit asset-retention probe'});
+  bindings:[{name:'ASSETS',type:'assets'},{name:'QA_GATE',type:'secret_text'},{name:'QA_VERSION',type:'version_metadata'}],annotation:'Disposable explicit asset-retention probe'});
  createRetainedVersionForm(metadata,Buffer.from(source('C')));
  await put('C-metadata.json',JSON.stringify(metadata,null,2));
  await put('secrets.json',JSON.stringify({QA_GATE:gate}));
