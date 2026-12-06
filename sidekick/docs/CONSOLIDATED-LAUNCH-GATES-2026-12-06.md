@@ -34,7 +34,9 @@ No migration, traffic change, real data write or new expenditure.
    when the signed, isolated operator session is ready.
 3. **Protected preview only.** After targeted device acceptance and
    independent confirmation of the full existing static asset set,
-   approve the exact traffic move separately. Same database, auth and
+   approve the exact traffic move separately. The read-only dashboard and
+   published Version API did not expose the underlying inventory. The
+   post-deploy smoke is prepared, not run. Same database, auth and
    settings; no D1 restore. Use only the separately staged typed floor to
    roll back. See [promotion and rollback](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md).
 4. **Optional features.** Keep ordinary research and workspace saves

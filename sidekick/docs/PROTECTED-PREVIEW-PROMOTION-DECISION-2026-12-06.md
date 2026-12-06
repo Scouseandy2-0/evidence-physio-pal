@@ -127,6 +127,47 @@ inventory/retention must still be confirmed independently; seeing the same
 After that check, present the exact candidate and rollback IDs for separate
 owner approval.
 
+## Asset-retention decision and post-promotion smoke
+
+Read-only dashboard review confirms candidate `a0667ea8` and floor
+`36b74f3d` are saved and the incumbent remains the serving version.
+The dashboard version menu has no asset inventory or download option.
+[Cloudflare's version read API](https://developers.cloudflare.com/api/typescript/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/get/)
+documents asset configuration and uploaded code modules, not a
+complete deployed asset path-and-hash manifest. [Each version has its
+own selected manifest](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/).
+Matching `ASSETS` bindings, code-only saves and the device fixture do
+not independently prove the three versions share the same inherited
+asset set. The staged versions are not in the current deployment:
+[request version overrides cannot select them](https://developers.cloudflare.com/workers/versions-and-deployments/version-overrides/).
+Do not enable extra version URLs, add a 0% deployment, upload guessed
+assets, or ask for 100% traffic while this gate is open.
+
+Evidence to clear it: a provider-authenticated inventory with matching
+path/content fingerprints, or an immutable provider asset-set
+identifier matching the verified incumbent, candidate and floor.
+If that cannot be obtained for this existing pair, a different staging
+procedure must be separately scoped and approved. Cloudflare documents
+[explicit asset retention on direct upload](https://developers.cloudflare.com/workers/static-assets/direct-upload/);
+do not assume that proves the previous dashboard saves or use an
+unverified write endpoint or field. No new token, supplier contact,
+fixture or write was attempted in this check.
+
+After the asset gate and separate traffic approval only, run
+`bash scripts/run-promoted-scoped-preview-readonly.sh` with Node 24,
+Chrome and the existing Wrangler sign-in. It checks the exact
+candidate at 100% before and after; matches the existing runtime,
+secrets by name, ASSETS and D1 bindings for both saved versions;
+checks signed-out workspace and footer protection and that both extra
+Version URLs stay unavailable; then verifies all 32 pinned overlay
+files plus the actual Help & Support, Terms and Cancellation headings
+in a temporary ordinarily signed-in Chrome window. Its stdout contains
+no records, cookies or keys. It never deploys or rolls back and is not
+a substitute for the full inherited assets gate. Any failure stops
+the check and is reported for the separately authorised typed-floor
+rollback on the same database. No migration, account or database
+restoration and no other feature switches.
+
 ## Device acceptance still not explicit
 
 Cross-device saving passed. No need to redo it. The owner did not
