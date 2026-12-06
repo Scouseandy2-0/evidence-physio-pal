@@ -1,0 +1,153 @@
+// Real Chromium against the pinned Worker in local Workerd, never a deployment.
+// All database rows and credentials are generated fixtures; outbound requests blocked.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {randomBytes,randomUUID,pbkdf2Sync} from 'node:crypto';
+import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,basename} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {DatabaseSync} from 'node:sqlite';
+import {loadPinnedProtectedResearch} from './load-pinned-protected-research.mjs';
+import {sha256} from './protected-preview-release.mjs';
+import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
+
+const require=createRequire(import.meta.url);
+for(const key of ['SIDEKICK_MINIFLARE','SIDEKICK_PLAYWRIGHT','SIDEKICK_CHROMIUM']){
+ assert.ok(process.env[key], 'Set '+key+' to the locally installed dependency path.');
+}
+const {Miniflare,convertV4MiniflareOptions}=require(process.env.SIDEKICK_MINIFLARE);
+const {chromium}=require(process.env.SIDEKICK_PLAYWRIGHT);
+const chrome=process.env.SIDEKICK_CHROMIUM;
+const root=await mkdtemp(join(tmpdir(),'psk-learning-browser-')), target=join(root,'candidate');
+const expected='9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7';
+const email='learning-browser-fixture@example.invalid';
+const gate='fictional-gate-'+randomBytes(12).toString('hex'),password='fictional-owner-'+randomBytes(10).toString('hex');
+const live=[], errors=[];
+let mf,browser,bridge;
+const checks=[];
+const pass=(test)=>{checks.push(test);console.log('PASS: '+test);};
+try{
+ const manifest=JSON.parse(execFileSync(process.execPath,['scripts/prepare-protected-learning-cycle.mjs',target,'--pinned'],{encoding:'utf8'}));
+ assert.equal(manifest.deploymentAllowed,false);
+ const code=await readFile(join(target,'learning-cycle-review.mjs'),'utf8');
+ assert.equal(sha256(code),expected);
+ const {assets}=await loadPinnedProtectedResearch();
+ const fixtureShellHash=sha256(await readFile('web/index.html'));
+ const types={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',webmanifest:'application/manifest+json'};
+ const options={host:'127.0.0.1',port:0,modules:true,script:code,compatibilityDate:'2026-11-30',
+   d1Databases:{DB:randomUUID()},d1Persist:join(root,'db'),
+   ratelimits:{PREVIEW_LOGIN_LIMITER:{namespace_id:'123456',simple:{limit:20,period:60}}},
+   serviceBindings:{ASSETS:async req=>{
+     const path=new URL(req.url).pathname, name=path==='/'?'index.html':basename(path);
+     if(!/^[a-zA-Z0-9.-]+$/.test(name)||!types[name.split('.').at(-1)])return new Response('',{status:404});
+     try{return new Response(assets[name]??await readFile('web/'+name),{headers:{'content-type':types[name.split('.').at(-1)],'cache-control':'no-store'}});}
+     catch{return new Response('',{status:404});}
+   }},
+   outboundService:req=>{live.push(new URL(req.url).origin);return new Response('',{status:503});},
+   bindings:{ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'preview-owner',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
+     PREVIEW_SESSION_SECRET:randomBytes(32).toString('hex'),PREVIEW_PASSWORD:gate}};
+ mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
+ await mf.ready;
+ // The pinned artifact intentionally rejects other Host origins. Bridge only
+ // loopback traffic directly into local Workerd; this never fetches that host.
+ const expectedOrigin='https://physiosidekick-preview.theconfidentphysio.workers.dev';
+ bridge=createServer(async(req,res)=>{
+   try{
+     if(!/^\/(?!\/)/.test(req.url)||req.headers.host!=='127.0.0.1:'+bridge.address().port)return res.writeHead(400).end();
+     const h=new Headers(req.headers);h.delete('host');h.delete('connection');
+     const loopback='http://'+req.headers.host;
+     if(h.get('origin')===loopback)h.set('origin',expectedOrigin);
+     if(h.get('referer')?.startsWith(loopback+'/'))h.set('referer',expectedOrigin+h.get('referer').slice(loopback.length));
+     const chunks=[];let size=0;
+     for await(const c of req){size+=c.length;if(size>1024*1024)return res.writeHead(413).end();chunks.push(c);}
+     const targetURL=new URL(req.url,expectedOrigin);
+     if(targetURL.origin!==expectedOrigin)return res.writeHead(400).end();
+     const r=await mf.dispatchFetch(targetURL.href,{method:req.method,headers:h,
+       redirect:'manual',...(chunks.length?{body:Buffer.concat(chunks)}:{})});
+     const headers=Object.fromEntries(r.headers), cookies=r.headers.getSetCookie();
+     if(headers.location?.startsWith(expectedOrigin+'/'))headers.location=loopback+headers.location.slice(expectedOrigin.length);
+     if(cookies.length)headers['set-cookie']=cookies;
+     const bytes=Buffer.from(await r.arrayBuffer());
+     delete headers['content-encoding'];delete headers['transfer-encoding'];headers['content-length']=bytes.length;
+     res.writeHead(r.status,headers).end(bytes);
+   }catch{res.writeHead(500).end('Local fixture bridge error.');}
+ });
+ await new Promise(resolve=>bridge.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+bridge.address().port;
+ const db=await mf.getD1Database('DB'), schema=new DatabaseSync(':memory:');
+ try{
+  for(const file of (await readdir('drizzle')).filter(x=>x.endsWith('.sql')&&!/^0009|^0012/.test(x)).sort())schema.exec(await readFile('drizzle/'+file,'utf8'));
+  for(const {sql} of schema.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END").all())await db.prepare(sql).run();
+ }finally{schema.close();}
+ const salt=randomBytes(16),now=Date.now(),stamp=new Date(now).toISOString();
+ const date=new Date(now).toISOString().slice(0,10);
+ const source={pmid:'999999991',title:'Fictional citation',citation:'Learning QA only',readingBasis:'abstract',attachedAt:stamp};
+ const recall=(id,question,rating,hours)=>({id,question,rating,answer:'One fictional answer.',updatedAt:stamp,
+   reviewedAt:new Date(now-hours*3600000).toISOString(),reviews:1,source});
+ const fixture=validateWorkspace({...emptyWorkspace(),studySets:[{id:'local-revision-set',title:'Fictional test set',
+   updatedAt:stamp,cards:[recall('due-fixture','Fictional due prompt','again',26),recall('recent-fixture','Fictional recent prompt','recalled',2)]}],
+   reflections:[{id:'fixture-cpd',date,minutes:17,title:'Fictional baseline learning',kind:'Reading',learning:'Fictional note only',action:'A fictional follow-up'}]});
+ await db.prepare("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,recovery_code_hash,created_at,updated_at) VALUES('preview-owner',?,'Fictional', 'owner',?,?,100000,'unused-fictional-hash',?,?)")
+   .bind(email,pbkdf2Sync(password,salt,100000,32,'sha256').toString('base64url'),salt.toString('base64url'),now,now).run();
+ await db.prepare("INSERT INTO workspaces(owner_id,data,revision,updated_at) VALUES('preview-owner',?,1,?)").bind(JSON.stringify(fixture),stamp).run();
+ browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--disable-gpu']});
+ const context=await browser.newContext({viewport:{width:1280,height:950},serviceWorkers:'block'});
+ await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+ const page=await context.newPage();page.setDefaultTimeout(12000);
+ page.on('pageerror',error=>errors.push(error.message));
+ const denied=await context.request.get(origin+'/api/workspace');assert.equal(denied.status(),401, (await denied.text()).slice(0,300));
+ await page.goto(origin+'/__preview/login');
+ await page.locator('input[name=password]').fill(gate);
+ await page.locator('button[type=submit],input[type=submit]').first().click();
+ await page.waitForURL('**/__preview/account/login**');
+ await page.locator('input[name=email]').fill(email);
+ await page.locator('input[name=password]').fill(password);
+ await page.locator('button[type=submit],input[type=submit]').first().click();
+ await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+ const served=await context.request.get(origin+'/app.js');
+ assert.equal(served.status(),200);assert.equal(sha256(await served.body()),manifest.asset.after);
+ pass('Both private sign-ins accepted; signed-out workspace denied; learning script matches exact pin.');
+ await page.goto(origin+'/#learn');
+ await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+ const bookmark=page.locator('#learning-content [data-bookmark]').first();
+ await bookmark.waitFor();
+ const bookmarkId=await bookmark.getAttribute('data-bookmark');
+ assert.ok(bookmarkId);
+ await bookmark.click();
+ assert.equal(await bookmark.getAttribute('aria-pressed'),'true');
+ await page.getByRole('tab',{name:'My revision'}).click();
+ const due=page.locator('[data-scheduled-study="local-revision-set"]');
+ await due.waitFor();
+ assert.match(await due.textContent(),/Review 1 due/);
+ await due.click();
+ assert.equal(await page.locator('#recall-question').textContent(),'Fictional due prompt');
+ await page.locator('#reveal-study-answer').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'recall-answer');
+ await page.locator('#rate-recalled').click();
+ assert.match(await page.locator('#recall-question').textContent(),/complete/i);
+ await page.waitForFunction(async()=>{
+   const res=await fetch('/api/workspace',{cache:'no-store'}), body=await res.json();
+   return body.workspace?.studySets?.[0]?.cards?.[0]?.rating==='recalled';
+ });
+ await page.goto(origin+'/#learn');
+ await page.reload();
+ await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+ await page.getByRole('tab',{name:'Starter units'}).click();
+ assert.equal(await page.locator('[data-bookmark]').first().getAttribute('aria-pressed'),'true');
+ await page.getByRole('tab',{name:'My revision'}).click();
+ await page.getByText('Nothing due now.',{exact:false}).waitFor();
+ assert.equal(await due.count(),0);
+ const persisted=(await (await context.request.get(origin+'/api/workspace')).json()).workspace;
+ assert.equal(persisted.studySets[0].cards[1].reviews,1);
+ assert.deepEqual(persisted.reflections,fixture.reflections);
+ assert.equal((await context.request.get(origin+'/api/learning-preferences')).status(),404);
+ pass('Browser bookmark survives reload; due round shows only the eligible card, reveal moves focus, rating syncs, CPD untouched.');
+ assert.deepEqual(errors,[]);
+ assert.deepEqual(live,[]);
+ await context.close();
+ console.log(JSON.stringify({localOnly:true,deploymentAllowed:false,worker:expected,appJS:manifest.asset.after,
+   staticShell:'repository checkout fixture (not new hosted HTML readback)',fixtureShellHash,checks,externalCalls:live.length,
+   hosted:false,physicalDevice:false,additionalSpend:0}));
+}finally{await browser?.close();if(bridge){bridge.closeAllConnections();await new Promise(resolve=>bridge.close(resolve));}await mf?.dispose();await rm(root,{recursive:true,force:true});}
