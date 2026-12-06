@@ -1,0 +1,38 @@
+:root{font:100%/1.5 ui-sans-serif,system-ui,sans-serif;color:#172f49;background:#eef4fa;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0}.wrap{max-width:86rem;margin:auto;padding:clamp(.75rem,3vw,2.5rem)}header{max-width:54rem}
+.brand{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-weight:760}.brand span{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#17395e;color:white;font-size:.82rem}.brand small{margin-left:.4rem;color:#496683}
+.eyebrow{font-size:.72rem;letter-spacing:.10em;font-weight:750;color:#3d6687}h1,h2{line-height:1.13;margin:.3em 0}.intro{color:#37536c;max-width:60ch}
+.notice{padding:.65rem .85rem;border-left:.25rem solid #a56415;background:#fff4de;color:#614119}.loading{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.loading p{margin:0}
+.card{border:1px solid #c9daea;background:#fbfdff;box-shadow:0 .7rem 1.9rem #15345512;border-radius:.9rem;padding:clamp(.75rem,2vw,1.25rem);min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(16rem,1fr);gap:1rem;align-items:start}.context{margin-top:1rem}.pane-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem}
+.tag{display:inline-block;color:#284b66;background:#dfeefa;padding:.25rem .55rem;border-radius:.6rem;font-size:.83rem}
+.scene{height:clamp(19rem,52vh,38rem);width:100%;position:relative;overflow:hidden;border-radius:.6rem;background:radial-gradient(ellipse at 49% 39%,#f5f9ff 3%,#c8dce9 80%);box-shadow:inset 0 0 0 1px #9db4c9}.scene canvas{display:block;width:100%;height:100%;touch-action:none}
+.scale{position:absolute;bottom:.75rem;right:.75rem;color:#102d49;border-bottom:.18rem solid currentColor;text-align:center;font-size:.75rem;white-space:nowrap;padding-bottom:.12rem;pointer-events:none}
+#scene-note{display:block;margin:1rem}.scene:has(canvas) #scene-note:empty{display:none}
+.help{font-size:.9rem;color:#3e5974;max-width:65ch}
+.tools,.range{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.35rem 0}.check{display:block;margin:.25rem 0}
+button,select{font:inherit;color:#183653;background:#fff;border:1px solid #8da8bf;border-radius:.4rem;min-height:2.75rem;padding:.32rem .6rem;max-width:100%;cursor:pointer}
+button.primary{background:#154974;color:white;border-color:#154974}button[aria-pressed="true"]{background:#d2e7fa;border-color:#176091;font-weight:700}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:.18rem solid #075c9c;outline-offset:.15rem}
+fieldset{border:1px solid #bdcfde;border-radius:.5rem;min-width:0;margin:.6rem 0;padding:.55rem .65rem}legend,summary{font-weight:700;cursor:pointer}
+#layers{padding:0;margin:.4rem 0;list-style:none;display:grid;gap:.35rem}.layer{border-bottom:1px solid #d8e4ef;padding:.45rem 0}.layer>div{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--swatch);margin-right:.3em;border:1px solid #64404b}
+output{font-variant-numeric:tabular-nums}.range input{max-width:100%;width:9rem}.layer small{color:#496683}
+figure{margin:.7rem 0}#slice{display:block;width:min(100%,33rem);height:auto}footer{color:#405d76;font-size:.9rem;margin-block:1rem}
+a{color:#0b527d;overflow-wrap:anywhere}@media(max-width:52rem){.workspace{grid-template-columns:minmax(0,1fr)}}
+
+/* V3: use more viewport while keeping controls and review text legible. */
+.workspace{grid-template-columns:minmax(0,2.15fr) minmax(16rem,1fr)}
+.scene{height:clamp(23rem,65vh,46rem);background:radial-gradient(ellipse at 46% 34%,#f4f9ff 0%,#c4d9e8 78%)}
+.scene-ident{position:absolute;top:.65rem;left:.65rem;max-width:calc(100% - 1.3rem);background:#f3f9ffeb;color:#153657;padding:.38rem .7rem;box-shadow:0 3px 1rem #15365722;border-radius:.4rem;pointer-events:none;font-weight:700;overflow-wrap:anywhere}
+.teaching{grid-column:1 / -1}.teaching dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}.teaching dl>div{background:#edf5fd;border:1px solid #d6e5f3;border-radius:.4rem;padding:.55rem .7rem}.teaching dt{font-weight:740}.teaching dd{margin:.2rem 0}.teaching sup{margin-left:.2em}.bench{margin:.8rem 0}
+@media(max-width:52rem){.workspace{grid-template-columns:minmax(0,1fr)}.scene{height:clamp(19rem,52vh,31rem)}.teaching dl{grid-template-columns:minmax(0,1fr)}}
+/* V4: lab viewing remains keyboard-operable in native and in-page expansion. */
+.scene{background:radial-gradient(ellipse at 45% 33%,#edf3f8 0%,#b7cadb 82%)}
+.viewer:fullscreen,.viewer.is-expanded{width:100%;height:100%;max-width:none;overflow:auto;padding:clamp(.7rem,2vw,1.3rem)}
+.viewer.is-expanded{z-index:1000;position:fixed;inset:0;border-radius:0}
+.viewer:fullscreen .scene,.viewer.is-expanded .scene{height:clamp(20rem,69dvh,58rem)}
+.layer-scope{margin-top:1rem}.layer-scope summary{min-height:2.75rem}
+#palette{max-width:100%;margin:.25rem .2rem}
+@media(max-width:52rem){.scene{height:clamp(18rem,51dvh,30rem)}.viewer:fullscreen .scene,.viewer.is-expanded .scene{height:57dvh}.tools button{flex:1 1 auto}}

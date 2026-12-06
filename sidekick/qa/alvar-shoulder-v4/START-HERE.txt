@@ -1,0 +1,22 @@
+PHYSIOSIDEKICK — V4 SHOULDER REVIEW, LOCAL ONLY
+
+The zip already contains the original and experimental data. It does
+not install or change PhysioSidekick. Nothing is anatomically signed off.
+
+1. Unzip this folder. Stop any earlier shoulder viewer with Control+C
+   in its Terminal. In a new Terminal, type "cd " (with one space), drag
+   the new unzipped folder onto Terminal, then press Return.
+2. Paste:
+   python3 -m http.server 8765 --bind 127.0.0.1
+3. Open http://127.0.0.1:8765/ in Chrome or Safari. Use Original detail
+   for the fixed-camera surface comparison; Lighter bone is the V3
+   tessellation experiment and does not run the V4 shape trial.
+4. Choose Posterior, try Natural-style tissue colours and Solid bone,
+   then toggle B in the comparison panel. Uncheck it to restore A.
+   Camera, lighting, colour choice and scale stay fixed. Use the
+   Full screen button or its in-page fallback when offered.
+
+When finished, stop the server with Control+C. Do not change the bind
+address or host this kit publicly. Refer to the independent review
+checklist and the engineering receipts in this folder. Bone remains
+unnamed, and cuff reference notes are proof-reading drafts only.
