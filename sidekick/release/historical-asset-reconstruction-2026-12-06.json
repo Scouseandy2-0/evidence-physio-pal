@@ -1,0 +1,653 @@
+{
+  "kind": "local-reconstruction-not-a-deployed-inventory",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "wranglerHashAlgorithm": "4.169.1: BLAKE3(base64(file)+extension), truncated to 32 hex",
+  "original": {
+    "source": "8d675a2b6777f9ce1acbaaa289510a175bf4b841",
+    "lockfileSHA256": "ff7ed46940e86949c747aad50ac0abe68856dd46a7d3cf30ed18415352070c60",
+    "assets": {
+      "/account.js": {
+        "bytes": 1941,
+        "sha256": "d889f471a44453b383cbc065cd74e4ed6b6734db7026a12c15ed10469390e45d",
+        "wranglerAssetHash": "90452ac80659d0487dd5176f9e4b83ee"
+      },
+      "/anatomy-catalog.js": {
+        "bytes": 53345,
+        "sha256": "8c046a92f8775044f427bc5789a4244edbacbb9600c3e99aadcdceae1b07b881",
+        "wranglerAssetHash": "4432ae7f48f3e355cad3ad8e8290895a"
+      },
+      "/anatomy-catalog.json": {
+        "bytes": 53314,
+        "sha256": "74ef38126d45f02ff8e45fa58b8092c1b0bfe1bd15ea738e38f22b3ea0e16aaa",
+        "wranglerAssetHash": "a98184f61d13ee1df2f85ce53d08457b"
+      },
+      "/anatomy-coverage.md": {
+        "bytes": 3881,
+        "sha256": "c313176171521e79f021bcbb8ff0ddb71f285a9456e8ed6827005c8369089850",
+        "wranglerAssetHash": "f0afed8d72078bb1090da87d14d2b573"
+      },
+      "/anatomy-details.js": {
+        "bytes": 16167,
+        "sha256": "c80e31aa128ed120c42d697dfb8a86261f485dd6cc7ae5580145b440fe6b605f",
+        "wranglerAssetHash": "a47ea0a37260f17a2c3bf216f8ab0327"
+      },
+      "/anatomy-inventory.js": {
+        "bytes": 2190,
+        "sha256": "13422c2625eb1eef95310e98e375abe77ae2f05991c66f07807193361a6bd014",
+        "wranglerAssetHash": "5bd3b221be1f23421f07bdf51222e519"
+      },
+      "/anatomy-parts.tsv": {
+        "bytes": 24055,
+        "sha256": "51212046cbc48f71ffd830e4bdfac7e7526185cd0793179a2432981e8a9c3f25",
+        "wranglerAssetHash": "8a83f9a7f6e17af508e874af83526ab9"
+      },
+      "/anatomy-practice.js": {
+        "bytes": 2846,
+        "sha256": "e371500cd4bf6bfd7d69e6abd4d157ba7f469b59fbcbf5fb8f82456afc4cfa49",
+        "wranglerAssetHash": "518f1cdd062d5acd59cfcdfb030ca5de"
+      },
+      "/anatomy-source-license.txt": {
+        "bytes": 716,
+        "sha256": "e91c74d48d15098f63e8852d7ef93c72125df3091fb10ffc05ecc51af07afc5d",
+        "wranglerAssetHash": "ee2f0298d49bff51f7b2adabbaa77946"
+      },
+      "/anatomy-third-party.txt": {
+        "bytes": 1120,
+        "sha256": "fcd37751fed1f699c0ed8516d28c838a1192ac142056bcfb10c106964306eab9",
+        "wranglerAssetHash": "af4f2d3590b24c0d89eb442d28300072"
+      },
+      "/anatomy-upstream-attribution.md": {
+        "bytes": 1746,
+        "sha256": "1b843ea4042a49e53cb578c95ba597a179619c0962b6836762e4af6c03e9fc56",
+        "wranglerAssetHash": "f81ac9670768fbd42ebb6a79b1b94436"
+      },
+      "/anatomy-upstream-manifest.json": {
+        "bytes": 170856,
+        "sha256": "547d86802821cbf9cd2655408c03ee96ec3aea4ec5e04f5009a3a180ef010e12",
+        "wranglerAssetHash": "180a55214a9555b19532b43916edab20"
+      },
+      "/anatomy-upstream-provenance.md": {
+        "bytes": 7724,
+        "sha256": "b873454f0a1a226c19c5c8124467d6bb226ded2a670ad3a90e9f794d8fdbc044",
+        "wranglerAssetHash": "e6db6939ee08a51ffb8a247ac54c66b5"
+      },
+      "/anatomy-viewer.js": {
+        "bytes": 745088,
+        "sha256": "67e7dc5dc594f18f5676c89a3aa603c4d2872f0e32a73a452120ada53123a55d",
+        "wranglerAssetHash": "93680ccc73741d483fd056d623ea8df4"
+      },
+      "/anatomy.js": {
+        "bytes": 2330,
+        "sha256": "c8315a490cc7fe67a1b209d4262c2752dc34f7a0bd507948e2b820b538d63a5c",
+        "wranglerAssetHash": "edefce92038d9edc8c25405618a8cfa8"
+      },
+      "/app.js": {
+        "bytes": 245918,
+        "sha256": "e854c66f2cb459ca90dd2722eb3e285b0af827f8c6ee3725ebe40345b980d8f0",
+        "wranglerAssetHash": "5a02c2fc72e08f92c387f3d382663940"
+      },
+      "/appraisal.js": {
+        "bytes": 3405,
+        "sha256": "5aff49c2cd17379464c0b723c6df2e5cff45a0b5d366e5fe08c90c3005c2fb2d",
+        "wranglerAssetHash": "720e10d3e19703d1ab1d9310e3dddc06"
+      },
+      "/backup.js": {
+        "bytes": 1801,
+        "sha256": "ff33f949436f15b6ba73a4ac9183124c15a4472b33afce9390395c4c116d66d7",
+        "wranglerAssetHash": "3279cac431fbef5dc23b5f673f32edc3"
+      },
+      "/cancellation.html": {
+        "bytes": 3512,
+        "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244",
+        "wranglerAssetHash": "651beae1d222214eaee3c2f3887a192b"
+      },
+      "/content.js": {
+        "bytes": 4333,
+        "sha256": "9a532e3877f39a6edf632e8f6440521ed0ad61b8a518420c077249f1ca2df57a",
+        "wranglerAssetHash": "a4df97aa0137dbdb2e5f67ea4f5c29e4"
+      },
+      "/edit-drafts.js": {
+        "bytes": 1732,
+        "sha256": "edcf98fd46aeb14e570a29321abead460602d5e18433544453e0b56b6c7cfa1c",
+        "wranglerAssetHash": "14a0053f2b6de750e92901154ac82ea7"
+      },
+      "/export-third-party.txt": {
+        "bytes": 66905,
+        "sha256": "77ee0e973b4c7939670d8c98f88d24f29950df0b509effa6b467c9ff7f78b9d7",
+        "wranglerAssetHash": "5f583cbe0744e5df63b579f89145cd93"
+      },
+      "/help.js": {
+        "bytes": 5377,
+        "sha256": "8ca0226c6bf36655a3fbd90bcaabf88f52855a0491dbb7881d097861d425f161",
+        "wranglerAssetHash": "2344ce0d0c2052b638842a8e7a2ded95"
+      },
+      "/icon-180.png": {
+        "bytes": 5280,
+        "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7",
+        "wranglerAssetHash": "993d58b591a609ecb8c492211cfd195b"
+      },
+      "/icon-192.png": {
+        "bytes": 5752,
+        "sha256": "06f54f926138fd40454ce6b27a28995c461c82b6b38e3c546493bc0d94ff2351",
+        "wranglerAssetHash": "037acee90bfc8416a6b998e26a7ed4a5"
+      },
+      "/icon-512.png": {
+        "bytes": 15650,
+        "sha256": "51e8550f2d65005c962df524aa76c466ad9d297280fc397d87b7e31ef2513ba6",
+        "wranglerAssetHash": "f4af7c06bb28d064ac58385438d6c492"
+      },
+      "/icon.svg": {
+        "bytes": 342,
+        "sha256": "5addb6cc540e69c564444ccace0e2a37ce8fe5f728ca5869ed9396efd371fc97",
+        "wranglerAssetHash": "d58c9112ee6d87fbd7efe12085afef3f"
+      },
+      "/index.html": {
+        "bytes": 3768,
+        "sha256": "b9242bb0eeb37c5c7a39f5afc1d544094d022130ec88f42110b21feb9af3c6bc",
+        "wranglerAssetHash": "b10c8b84f8d923c254ca7b5f531f6da6"
+      },
+      "/learning-documents.js": {
+        "bytes": 3577,
+        "sha256": "75ebd1d69505c6e609928e11a7cd34211f54f789338f7535aa395200377366a6",
+        "wranglerAssetHash": "316e3c723064e24271feb58fd6597388"
+      },
+      "/learning-library.js": {
+        "bytes": 20368,
+        "sha256": "4d805b80abfe5a5743f310388981c5f9b7f07ea5608a077e6c72cbaa1c457b22",
+        "wranglerAssetHash": "b69bc084889531fd15d61e00ff224bcf"
+      },
+      "/learning-packs.js": {
+        "bytes": 34191,
+        "sha256": "916fc2eafb9f772a57f5267cfb9b9e5d5f950fe2b8c33e0f549165256a7ed0cf",
+        "wranglerAssetHash": "759a24b6a5aee545efd90e7f1160aecd"
+      },
+      "/lifecycle-saves.js": {
+        "bytes": 686,
+        "sha256": "31c817459b5990559caee487e1207ed63b8ed9332456854deee4ffb70318677b",
+        "wranglerAssetHash": "5060b14b6f2bc3793281dbcd5ff63eef"
+      },
+      "/manifest.webmanifest": {
+        "bytes": 505,
+        "sha256": "533a84bef9374b18fc40f25201175e9015008ad215b27e4300b7134b116e70ab",
+        "wranglerAssetHash": "ab5acd663ed678213289cbefaeabec2f"
+      },
+      "/muscles-catalog.js": {
+        "bytes": 54725,
+        "sha256": "5e0dbf878e541e63708ce817751000369d2116d01a3779381e86fa8df2d4e80d",
+        "wranglerAssetHash": "888d545383730ed8cb06f5144082a8ef"
+      },
+      "/muscles-manifest.json": {
+        "bytes": 151075,
+        "sha256": "212305711cf3ff62c73a9eb9a67b98465a3dd68c81871340ede0034f488b022d",
+        "wranglerAssetHash": "b6b59d055ff0de7ed6217130ea17ed00"
+      },
+      "/muscles-source-license.txt": {
+        "bytes": 715,
+        "sha256": "0e26340c8fadac4a0478d23dd12f4cb20b4043c436d0ab95eacb062391a7ec84",
+        "wranglerAssetHash": "d85a1355ed6c92168dc16336fe063d99"
+      },
+      "/muscles-upstream-attribution.md": {
+        "bytes": 2082,
+        "sha256": "9eb8b7ceacc63bc934892ff87f23ae87ccfb01c333f3306524f6b178696a1e32",
+        "wranglerAssetHash": "4e78650b9bc59470781bda4503fe835f"
+      },
+      "/muscles-upstream-code-license.txt": {
+        "bytes": 1077,
+        "sha256": "46e98dd0037b8e707769c95187747742f66f191a21010759c74e9a1d8218b46a",
+        "wranglerAssetHash": "932dbfc018bffed305261f377a9fa657"
+      },
+      "/muscles-upstream-provenance.md": {
+        "bytes": 8361,
+        "sha256": "84b8ae79ec82a6aec59f4e3551cf03831cad3f9d696796d52539b16a26b7b26b",
+        "wranglerAssetHash": "0d6f08a63d716bc13b0c1d308e377d97"
+      },
+      "/muscles.glb": {
+        "bytes": 5624592,
+        "sha256": "615ed2cf0d5ca9aa63f30bb806a65c740ed2ab057463a19505e19eff2bf207ce",
+        "wranglerAssetHash": "a4298f6a57376187f6d07826979e57d6"
+      },
+      "/navigation-diagnostics.js": {
+        "bytes": 2040,
+        "sha256": "5adc36baa1f3ca46651392b64c1ff68be68c4cdaef352daf7fdc88842e29f832",
+        "wranglerAssetHash": "c07782f6226c79f75fb234360262b6cd"
+      },
+      "/paper-details.js": {
+        "bytes": 2694,
+        "sha256": "1715e5e90fcfa2e92c2703d5cebdb1f869e3cb15f829eabe4661deb23d9584b6",
+        "wranglerAssetHash": "e94e4574e27476c17a6f4ba98409101b"
+      },
+      "/plans.js": {
+        "bytes": 1615,
+        "sha256": "bb9072a2c3ca4b72baf2b8bc25e4ce9e0b77fc046396153b145734b37e7e5133",
+        "wranglerAssetHash": "2d41bda485a17bbbf900a033eecba8e2"
+      },
+      "/portfolio-exports.js": {
+        "bytes": 1968191,
+        "sha256": "d032f0d8c2fdd13a73020985f91aaa2a43ab7caebb749853a93c0dd6a7d18aee",
+        "wranglerAssetHash": "c6f5ee7a6838f00f7c9d69e827d6e03c"
+      },
+      "/portfolio.js": {
+        "bytes": 10770,
+        "sha256": "118524cf1935156419519ad3df35a1c8d79a0149d3cd807db742ef74232f0a10",
+        "wranglerAssetHash": "6137e4781cd6e0d27091491b01a4093f"
+      },
+      "/privacy.html": {
+        "bytes": 11588,
+        "sha256": "3db84804f605d278e3400eb9e3a8a876f88f966b8df8fd2833e0075eeedc5ca4",
+        "wranglerAssetHash": "70c78806587d1ce953efb50136df3fa2"
+      },
+      "/readiness.js": {
+        "bytes": 3433,
+        "sha256": "d02b86cf072185c931500bec564c3650fd57fdfecae37fda7bcb68b457995185",
+        "wranglerAssetHash": "5875e212a4fed3a9a51f10c3f89e64b9"
+      },
+      "/reading.js": {
+        "bytes": 1145,
+        "sha256": "f3b7574ed6bfcc3d0b8241094286e7530f08262e5c56a93a78e6145f2d2c5f40",
+        "wranglerAssetHash": "5226effad6c00dd03742b8ccabf79b35"
+      },
+      "/regional-anatomy.js": {
+        "bytes": 12147,
+        "sha256": "cd2b30bcf91c8593cdd200ed5b14923676a335b4166803965a669a44934d1578",
+        "wranglerAssetHash": "fbf0637d7b7780ea9705ab7bbb10582a"
+      },
+      "/research.js": {
+        "bytes": 11313,
+        "sha256": "04c2bba3ef6140a4a83e3ad352f62291cc81e866a16b34e3ecd60461425dc86d",
+        "wranglerAssetHash": "eafd58b5944171cb312137f15b3f833f"
+      },
+      "/skeleton.glb": {
+        "bytes": 5221116,
+        "sha256": "c68b05d97d70c4d33363bf71d9885c191eb25f61a82dbba935a726ddd8e60ac8",
+        "wranglerAssetHash": "78466c2d460177b50f0e3d54e4221a30"
+      },
+      "/storage.html": {
+        "bytes": 3782,
+        "sha256": "144fd686fc956cd0e2fff1235e7bb685df3bda54c2d058afdbeae3fb69aa63d9",
+        "wranglerAssetHash": "0b51484fe4fee18434e95fc30c1614d6"
+      },
+      "/student-units.js": {
+        "bytes": 14049,
+        "sha256": "2b71e24d8586afe623dea56197f862ed787182f30c7d7fdc65279d8f1fb38730",
+        "wranglerAssetHash": "50f554bfc221612a133fe0b2e3c97712"
+      },
+      "/study.js": {
+        "bytes": 3375,
+        "sha256": "dca7f8ec3d2cd10a135bb066fbe0dd36845d06f92b3f215e4389769ff5c55748",
+        "wranglerAssetHash": "a5c3fe88c4a579642903dad19d2c594b"
+      },
+      "/styles.css": {
+        "bytes": 40820,
+        "sha256": "bdcb7bba203fd9fb4b3eda1be8063dbfade09505b254893a75b19d9bd0295a2c",
+        "wranglerAssetHash": "ec0b9e09f64742e2473e26b51828aca3"
+      },
+      "/support.html": {
+        "bytes": 4940,
+        "sha256": "17700aa4529b187f10287ce76125c5ea3d13231a8a2d0047cd382080b911914f",
+        "wranglerAssetHash": "69307b39dd90e1dd00f4cc5296a7c1f7"
+      },
+      "/sync.js": {
+        "bytes": 13354,
+        "sha256": "7cbc93b32b53aeb1d1c04b5662e1d0e57e4bcbee7e93ab405aa1f98c319f2f4d",
+        "wranglerAssetHash": "bb967f8197233021ce5ae82e65d75ac6"
+      },
+      "/tab-navigation.js": {
+        "bytes": 1602,
+        "sha256": "c245337a1b0fd21d25de5d9756ee58456a95ba2e8c692c1604ecb0534085e8ac",
+        "wranglerAssetHash": "39e6cc944dcb778c06d867824c96f5ab"
+      },
+      "/teaching.js": {
+        "bytes": 3038,
+        "sha256": "981a1d8063d2cf27d7de6344bd5c994bfe4944ad096c795b9d4872fb8d3996ff",
+        "wranglerAssetHash": "e83061285d2c91111642cb7a3d9a8bc8"
+      },
+      "/terms.html": {
+        "bytes": 5465,
+        "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75",
+        "wranglerAssetHash": "2d8ccab0dbc0d046cad83e70b36ee06b"
+      },
+      "/trial.js": {
+        "bytes": 2307,
+        "sha256": "df712158cd387693692cb3f618270deb9b30a46d35190684c9db2d59bf501f28",
+        "wranglerAssetHash": "0b6bc9ddc7d508e2a6ec81e0ab79a4bc"
+      },
+      "/workspace-data.js": {
+        "bytes": 13091,
+        "sha256": "5b66e1dce20460b439515cfcd464acddd098aa95307f1f16f5fdaa1a0767596a",
+        "wranglerAssetHash": "52de72436ac0cc7d8110a70cf2b56d1c"
+      },
+      "/workspace-search.js": {
+        "bytes": 3276,
+        "sha256": "fd7de7eeffcedaeb47cbb0b5389aadba0392e76d0bdb69f43bb46e6eefb205cc",
+        "wranglerAssetHash": "0079f2c14e4985c0b8397e182f51de4f"
+      }
+    }
+  },
+  "fallback": {
+    "source": "2d5a81a01efa0e7a1866a9ea1a2af284a698456b",
+    "lockfileSHA256": "ff7ed46940e86949c747aad50ac0abe68856dd46a7d3cf30ed18415352070c60",
+    "assets": {
+      "/account.js": {
+        "bytes": 1941,
+        "sha256": "d889f471a44453b383cbc065cd74e4ed6b6734db7026a12c15ed10469390e45d",
+        "wranglerAssetHash": "90452ac80659d0487dd5176f9e4b83ee"
+      },
+      "/anatomy-catalog.js": {
+        "bytes": 53345,
+        "sha256": "8c046a92f8775044f427bc5789a4244edbacbb9600c3e99aadcdceae1b07b881",
+        "wranglerAssetHash": "4432ae7f48f3e355cad3ad8e8290895a"
+      },
+      "/anatomy-catalog.json": {
+        "bytes": 53314,
+        "sha256": "74ef38126d45f02ff8e45fa58b8092c1b0bfe1bd15ea738e38f22b3ea0e16aaa",
+        "wranglerAssetHash": "a98184f61d13ee1df2f85ce53d08457b"
+      },
+      "/anatomy-coverage.md": {
+        "bytes": 3881,
+        "sha256": "c313176171521e79f021bcbb8ff0ddb71f285a9456e8ed6827005c8369089850",
+        "wranglerAssetHash": "f0afed8d72078bb1090da87d14d2b573"
+      },
+      "/anatomy-details.js": {
+        "bytes": 16167,
+        "sha256": "c80e31aa128ed120c42d697dfb8a86261f485dd6cc7ae5580145b440fe6b605f",
+        "wranglerAssetHash": "a47ea0a37260f17a2c3bf216f8ab0327"
+      },
+      "/anatomy-inventory.js": {
+        "bytes": 2190,
+        "sha256": "13422c2625eb1eef95310e98e375abe77ae2f05991c66f07807193361a6bd014",
+        "wranglerAssetHash": "5bd3b221be1f23421f07bdf51222e519"
+      },
+      "/anatomy-parts.tsv": {
+        "bytes": 24055,
+        "sha256": "51212046cbc48f71ffd830e4bdfac7e7526185cd0793179a2432981e8a9c3f25",
+        "wranglerAssetHash": "8a83f9a7f6e17af508e874af83526ab9"
+      },
+      "/anatomy-practice.js": {
+        "bytes": 2846,
+        "sha256": "e371500cd4bf6bfd7d69e6abd4d157ba7f469b59fbcbf5fb8f82456afc4cfa49",
+        "wranglerAssetHash": "518f1cdd062d5acd59cfcdfb030ca5de"
+      },
+      "/anatomy-source-license.txt": {
+        "bytes": 716,
+        "sha256": "e91c74d48d15098f63e8852d7ef93c72125df3091fb10ffc05ecc51af07afc5d",
+        "wranglerAssetHash": "ee2f0298d49bff51f7b2adabbaa77946"
+      },
+      "/anatomy-third-party.txt": {
+        "bytes": 1120,
+        "sha256": "fcd37751fed1f699c0ed8516d28c838a1192ac142056bcfb10c106964306eab9",
+        "wranglerAssetHash": "af4f2d3590b24c0d89eb442d28300072"
+      },
+      "/anatomy-upstream-attribution.md": {
+        "bytes": 1746,
+        "sha256": "1b843ea4042a49e53cb578c95ba597a179619c0962b6836762e4af6c03e9fc56",
+        "wranglerAssetHash": "f81ac9670768fbd42ebb6a79b1b94436"
+      },
+      "/anatomy-upstream-manifest.json": {
+        "bytes": 170856,
+        "sha256": "547d86802821cbf9cd2655408c03ee96ec3aea4ec5e04f5009a3a180ef010e12",
+        "wranglerAssetHash": "180a55214a9555b19532b43916edab20"
+      },
+      "/anatomy-upstream-provenance.md": {
+        "bytes": 7724,
+        "sha256": "b873454f0a1a226c19c5c8124467d6bb226ded2a670ad3a90e9f794d8fdbc044",
+        "wranglerAssetHash": "e6db6939ee08a51ffb8a247ac54c66b5"
+      },
+      "/anatomy-viewer.js": {
+        "bytes": 745088,
+        "sha256": "67e7dc5dc594f18f5676c89a3aa603c4d2872f0e32a73a452120ada53123a55d",
+        "wranglerAssetHash": "93680ccc73741d483fd056d623ea8df4"
+      },
+      "/anatomy.js": {
+        "bytes": 2330,
+        "sha256": "c8315a490cc7fe67a1b209d4262c2752dc34f7a0bd507948e2b820b538d63a5c",
+        "wranglerAssetHash": "edefce92038d9edc8c25405618a8cfa8"
+      },
+      "/app.js": {
+        "bytes": 247077,
+        "sha256": "abf19e257a8caff24fb337523998c685662d44d2e1f2158764871e6345118e41",
+        "wranglerAssetHash": "05d7b5475c66f39760afac71ccf5fb92"
+      },
+      "/appraisal.js": {
+        "bytes": 3405,
+        "sha256": "5aff49c2cd17379464c0b723c6df2e5cff45a0b5d366e5fe08c90c3005c2fb2d",
+        "wranglerAssetHash": "720e10d3e19703d1ab1d9310e3dddc06"
+      },
+      "/backup.js": {
+        "bytes": 1801,
+        "sha256": "ff33f949436f15b6ba73a4ac9183124c15a4472b33afce9390395c4c116d66d7",
+        "wranglerAssetHash": "3279cac431fbef5dc23b5f673f32edc3"
+      },
+      "/cancellation.html": {
+        "bytes": 3512,
+        "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244",
+        "wranglerAssetHash": "651beae1d222214eaee3c2f3887a192b"
+      },
+      "/content.js": {
+        "bytes": 4333,
+        "sha256": "9a532e3877f39a6edf632e8f6440521ed0ad61b8a518420c077249f1ca2df57a",
+        "wranglerAssetHash": "a4df97aa0137dbdb2e5f67ea4f5c29e4"
+      },
+      "/edit-drafts.js": {
+        "bytes": 1732,
+        "sha256": "edcf98fd46aeb14e570a29321abead460602d5e18433544453e0b56b6c7cfa1c",
+        "wranglerAssetHash": "14a0053f2b6de750e92901154ac82ea7"
+      },
+      "/export-third-party.txt": {
+        "bytes": 66905,
+        "sha256": "77ee0e973b4c7939670d8c98f88d24f29950df0b509effa6b467c9ff7f78b9d7",
+        "wranglerAssetHash": "5f583cbe0744e5df63b579f89145cd93"
+      },
+      "/help.js": {
+        "bytes": 5372,
+        "sha256": "dc6f46bc7c8fe73beeb5d954faf98f85d8398bf352ef1ceae5cb38338cf63beb",
+        "wranglerAssetHash": "91ad4a002b946d0b4e1b03ac155665fb"
+      },
+      "/icon-180.png": {
+        "bytes": 5280,
+        "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7",
+        "wranglerAssetHash": "993d58b591a609ecb8c492211cfd195b"
+      },
+      "/icon-192.png": {
+        "bytes": 5752,
+        "sha256": "06f54f926138fd40454ce6b27a28995c461c82b6b38e3c546493bc0d94ff2351",
+        "wranglerAssetHash": "037acee90bfc8416a6b998e26a7ed4a5"
+      },
+      "/icon-512.png": {
+        "bytes": 15650,
+        "sha256": "51e8550f2d65005c962df524aa76c466ad9d297280fc397d87b7e31ef2513ba6",
+        "wranglerAssetHash": "f4af7c06bb28d064ac58385438d6c492"
+      },
+      "/icon.svg": {
+        "bytes": 342,
+        "sha256": "5addb6cc540e69c564444ccace0e2a37ce8fe5f728ca5869ed9396efd371fc97",
+        "wranglerAssetHash": "d58c9112ee6d87fbd7efe12085afef3f"
+      },
+      "/index.html": {
+        "bytes": 3880,
+        "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c",
+        "wranglerAssetHash": "f6caf4afeb2984010d79f2162b110d23"
+      },
+      "/learning-documents.js": {
+        "bytes": 3577,
+        "sha256": "75ebd1d69505c6e609928e11a7cd34211f54f789338f7535aa395200377366a6",
+        "wranglerAssetHash": "316e3c723064e24271feb58fd6597388"
+      },
+      "/learning-library.js": {
+        "bytes": 20468,
+        "sha256": "1f46285ba81558c8e59d1a97b8c2cce3d7447e20115c1ef24633854bed9c2972",
+        "wranglerAssetHash": "1b6ef84e89b0dae173ec904644aec7f3"
+      },
+      "/learning-packs.js": {
+        "bytes": 34268,
+        "sha256": "13e4cf88daa60d733d20065ad7b05aa1f734396eab86c5b34bfb78debd00be23",
+        "wranglerAssetHash": "075564f66670a72aebd154f84770038a"
+      },
+      "/lifecycle-saves.js": {
+        "bytes": 686,
+        "sha256": "31c817459b5990559caee487e1207ed63b8ed9332456854deee4ffb70318677b",
+        "wranglerAssetHash": "5060b14b6f2bc3793281dbcd5ff63eef"
+      },
+      "/manifest.webmanifest": {
+        "bytes": 505,
+        "sha256": "533a84bef9374b18fc40f25201175e9015008ad215b27e4300b7134b116e70ab",
+        "wranglerAssetHash": "ab5acd663ed678213289cbefaeabec2f"
+      },
+      "/muscles-catalog.js": {
+        "bytes": 54725,
+        "sha256": "5e0dbf878e541e63708ce817751000369d2116d01a3779381e86fa8df2d4e80d",
+        "wranglerAssetHash": "888d545383730ed8cb06f5144082a8ef"
+      },
+      "/muscles-manifest.json": {
+        "bytes": 151075,
+        "sha256": "212305711cf3ff62c73a9eb9a67b98465a3dd68c81871340ede0034f488b022d",
+        "wranglerAssetHash": "b6b59d055ff0de7ed6217130ea17ed00"
+      },
+      "/muscles-source-license.txt": {
+        "bytes": 715,
+        "sha256": "0e26340c8fadac4a0478d23dd12f4cb20b4043c436d0ab95eacb062391a7ec84",
+        "wranglerAssetHash": "d85a1355ed6c92168dc16336fe063d99"
+      },
+      "/muscles-upstream-attribution.md": {
+        "bytes": 2082,
+        "sha256": "9eb8b7ceacc63bc934892ff87f23ae87ccfb01c333f3306524f6b178696a1e32",
+        "wranglerAssetHash": "4e78650b9bc59470781bda4503fe835f"
+      },
+      "/muscles-upstream-code-license.txt": {
+        "bytes": 1077,
+        "sha256": "46e98dd0037b8e707769c95187747742f66f191a21010759c74e9a1d8218b46a",
+        "wranglerAssetHash": "932dbfc018bffed305261f377a9fa657"
+      },
+      "/muscles-upstream-provenance.md": {
+        "bytes": 8361,
+        "sha256": "84b8ae79ec82a6aec59f4e3551cf03831cad3f9d696796d52539b16a26b7b26b",
+        "wranglerAssetHash": "0d6f08a63d716bc13b0c1d308e377d97"
+      },
+      "/muscles.glb": {
+        "bytes": 5624592,
+        "sha256": "615ed2cf0d5ca9aa63f30bb806a65c740ed2ab057463a19505e19eff2bf207ce",
+        "wranglerAssetHash": "a4298f6a57376187f6d07826979e57d6"
+      },
+      "/navigation-diagnostics.js": {
+        "bytes": 2040,
+        "sha256": "5adc36baa1f3ca46651392b64c1ff68be68c4cdaef352daf7fdc88842e29f832",
+        "wranglerAssetHash": "c07782f6226c79f75fb234360262b6cd"
+      },
+      "/paper-details.js": {
+        "bytes": 2694,
+        "sha256": "1715e5e90fcfa2e92c2703d5cebdb1f869e3cb15f829eabe4661deb23d9584b6",
+        "wranglerAssetHash": "e94e4574e27476c17a6f4ba98409101b"
+      },
+      "/plans.js": {
+        "bytes": 1615,
+        "sha256": "bb9072a2c3ca4b72baf2b8bc25e4ce9e0b77fc046396153b145734b37e7e5133",
+        "wranglerAssetHash": "2d41bda485a17bbbf900a033eecba8e2"
+      },
+      "/portfolio-exports.js": {
+        "bytes": 1968191,
+        "sha256": "d032f0d8c2fdd13a73020985f91aaa2a43ab7caebb749853a93c0dd6a7d18aee",
+        "wranglerAssetHash": "c6f5ee7a6838f00f7c9d69e827d6e03c"
+      },
+      "/portfolio.js": {
+        "bytes": 10770,
+        "sha256": "118524cf1935156419519ad3df35a1c8d79a0149d3cd807db742ef74232f0a10",
+        "wranglerAssetHash": "6137e4781cd6e0d27091491b01a4093f"
+      },
+      "/privacy.html": {
+        "bytes": 11588,
+        "sha256": "3db84804f605d278e3400eb9e3a8a876f88f966b8df8fd2833e0075eeedc5ca4",
+        "wranglerAssetHash": "70c78806587d1ce953efb50136df3fa2"
+      },
+      "/readiness.js": {
+        "bytes": 3433,
+        "sha256": "d02b86cf072185c931500bec564c3650fd57fdfecae37fda7bcb68b457995185",
+        "wranglerAssetHash": "5875e212a4fed3a9a51f10c3f89e64b9"
+      },
+      "/reading.js": {
+        "bytes": 1145,
+        "sha256": "f3b7574ed6bfcc3d0b8241094286e7530f08262e5c56a93a78e6145f2d2c5f40",
+        "wranglerAssetHash": "5226effad6c00dd03742b8ccabf79b35"
+      },
+      "/regional-anatomy.js": {
+        "bytes": 12147,
+        "sha256": "cd2b30bcf91c8593cdd200ed5b14923676a335b4166803965a669a44934d1578",
+        "wranglerAssetHash": "fbf0637d7b7780ea9705ab7bbb10582a"
+      },
+      "/research.js": {
+        "bytes": 11313,
+        "sha256": "04c2bba3ef6140a4a83e3ad352f62291cc81e866a16b34e3ecd60461425dc86d",
+        "wranglerAssetHash": "eafd58b5944171cb312137f15b3f833f"
+      },
+      "/skeleton.glb": {
+        "bytes": 5221116,
+        "sha256": "c68b05d97d70c4d33363bf71d9885c191eb25f61a82dbba935a726ddd8e60ac8",
+        "wranglerAssetHash": "78466c2d460177b50f0e3d54e4221a30"
+      },
+      "/storage.html": {
+        "bytes": 3782,
+        "sha256": "144fd686fc956cd0e2fff1235e7bb685df3bda54c2d058afdbeae3fb69aa63d9",
+        "wranglerAssetHash": "0b51484fe4fee18434e95fc30c1614d6"
+      },
+      "/student-units.js": {
+        "bytes": 14049,
+        "sha256": "2b71e24d8586afe623dea56197f862ed787182f30c7d7fdc65279d8f1fb38730",
+        "wranglerAssetHash": "50f554bfc221612a133fe0b2e3c97712"
+      },
+      "/study.js": {
+        "bytes": 3375,
+        "sha256": "dca7f8ec3d2cd10a135bb066fbe0dd36845d06f92b3f215e4389769ff5c55748",
+        "wranglerAssetHash": "a5c3fe88c4a579642903dad19d2c594b"
+      },
+      "/styles.css": {
+        "bytes": 42469,
+        "sha256": "329c04621c20dc9fa0738369d09853baf21e0ba9f459275a32274f847fd9f9ee",
+        "wranglerAssetHash": "7d98abd2c32f6096e8e0f464dd4a2d46"
+      },
+      "/support.html": {
+        "bytes": 4940,
+        "sha256": "17700aa4529b187f10287ce76125c5ea3d13231a8a2d0047cd382080b911914f",
+        "wranglerAssetHash": "69307b39dd90e1dd00f4cc5296a7c1f7"
+      },
+      "/sync.js": {
+        "bytes": 13354,
+        "sha256": "7cbc93b32b53aeb1d1c04b5662e1d0e57e4bcbee7e93ab405aa1f98c319f2f4d",
+        "wranglerAssetHash": "bb967f8197233021ce5ae82e65d75ac6"
+      },
+      "/tab-navigation.js": {
+        "bytes": 1602,
+        "sha256": "c245337a1b0fd21d25de5d9756ee58456a95ba2e8c692c1604ecb0534085e8ac",
+        "wranglerAssetHash": "39e6cc944dcb778c06d867824c96f5ab"
+      },
+      "/teaching.js": {
+        "bytes": 3038,
+        "sha256": "981a1d8063d2cf27d7de6344bd5c994bfe4944ad096c795b9d4872fb8d3996ff",
+        "wranglerAssetHash": "e83061285d2c91111642cb7a3d9a8bc8"
+      },
+      "/terms.html": {
+        "bytes": 5465,
+        "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75",
+        "wranglerAssetHash": "2d8ccab0dbc0d046cad83e70b36ee06b"
+      },
+      "/trial.js": {
+        "bytes": 2307,
+        "sha256": "df712158cd387693692cb3f618270deb9b30a46d35190684c9db2d59bf501f28",
+        "wranglerAssetHash": "0b6bc9ddc7d508e2a6ec81e0ab79a4bc"
+      },
+      "/workspace-data.js": {
+        "bytes": 13091,
+        "sha256": "5b66e1dce20460b439515cfcd464acddd098aa95307f1f16f5fdaa1a0767596a",
+        "wranglerAssetHash": "52de72436ac0cc7d8110a70cf2b56d1c"
+      },
+      "/workspace-search.js": {
+        "bytes": 3276,
+        "sha256": "fd7de7eeffcedaeb47cbb0b5389aadba0392e76d0bdb69f43bb46e6eefb205cc",
+        "wranglerAssetHash": "0079f2c14e4985c0b8397e182f51de4f"
+      }
+    }
+  },
+  "repeatedBuildMatched": true,
+  "unknownHostedPathsPossible": true,
+  "providerInventoryVerified": false,
+  "deploymentAllowed": false
+}

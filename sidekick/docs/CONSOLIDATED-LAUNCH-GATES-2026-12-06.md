@@ -30,6 +30,12 @@ Version URLs. It needs separate approval before any membership change.
 It does not prove unknown or shadowed assets are retained. Keep the
 incumbent alone at 100%; no credential or owner action requested here.
 
+The [original deployment provenance checkpoint](ORIGINAL-DEPLOYMENT-PROVENANCE-2026-12-06.md)
+adds two 63-file reconstructions and identifies the subsequent 2 December
+full-build lead. The later Linux build reproduced twice, with unchanged
+anatomy model bytes. Await only the sanitised Mac discovery report for
+the original manifest and lineage. Do not repeat hosted QA or deploy.
+
 ### Remaining owner steps, in order
 
 1. **MacBook and iPhone.** When ready, approve one protected, disposable
