@@ -1,6 +1,7 @@
 # Protected preview static asset baseline v1
 
-**State: prepared locally only. No hosted pass, inactive upload or traffic approval.**
+**Paused by Andrew. The disposable candidate passed all 63 backing files and 32 overrides. Same-D1 hosted rollback is unverified. No replacement main upload or traffic approval.**
+See the [current pause checkpoint and Work handover](PAUSED-WORK-HANDOVER-2026-12-06.md).
 The incumbent `49165ebf` stays at 100%; keep staged `a0667ea8` and typed
 rollback `36b74f3d`. No migrations, account/record changes, provider
 activation, public routes, paid usage or anatomy work.

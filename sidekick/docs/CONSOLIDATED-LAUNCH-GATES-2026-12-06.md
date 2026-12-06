@@ -1,5 +1,8 @@
 # PhysioSidekick · consolidated launch gate and release receipt
 
+**Paused on Andrew’s instruction.** Use the [authoritative pause checkpoint and GPT-6.1 High Work handover](PAUSED-WORK-HANDOVER-2026-12-06.md) as the entry point. No development, hosted verification, staging or promotion until instructed; only the existing GetFTR reply watch continues. Historical entries below are evidence, not pending instructions to execute.
+
+
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
 ## Current checkpoint: inactive pair verified; targeted device acceptance next
