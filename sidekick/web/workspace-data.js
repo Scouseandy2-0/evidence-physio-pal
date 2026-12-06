@@ -1,4 +1,4 @@
-import { safeURL, defaultFilters, paperReference, doiPaperID } from './research.js';
+import { safeURL, defaultFilters, paperReference, doiPaperID, learningSourceID } from './research.js';
 export const emptyWorkspace = () => ({ saved: [], reflections: [], searches: [], appraisals: [], teachingPlans: [], studySets: [] });
 const fail = message => { throw new Error(message); };
 const str = (v, max, label, required = false) => {
@@ -10,6 +10,17 @@ const list = (v, max, label) => { if (!Array.isArray(v) || v.length > max) fail(
 function unique(items, key, label) {
   if (new Set(items.map(key)).size !== items.length) fail(`Duplicate ${label}.`);
   return items;
+}
+function learningSnapshot(source,label,retractedPapers) {
+  const id=learningSourceID(source);
+  if(!id||!['notRead','notRecorded','abstract','fullText'].includes(source.readingBasis)||!Number.isFinite(Date.parse(source.attachedAt)))
+    fail('Invalid '+label+'.');
+  const doi=id.startsWith('DOI:');
+  return { ...(doi?{paperId:id}:{pmid:source.pmid}),
+    title:str(source.title,4000,label+' title',true),citation:str(source.citation,20000,label+' citation',true),
+    readingBasis:source.readingBasis,retracted:source.retracted===true||
+      (doi&&retractedPapers.has(id)),
+    attachedAt:str(source.attachedAt,100,label+' attachment time') };
 }
 export function validateWorkspace(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) fail('Invalid workspace.');
@@ -59,15 +70,15 @@ export function validateWorkspace(input) {
     for (const key of ['question', 'findings', 'strengths', 'limitations', 'applicability', 'uncertainties', 'nextStep']) result[key] = str(a[key], 5000, 'appraisal notes');
     return result;
   });
+  const retractedPapers=new Set([...saved.filter(p=>p.retracted).map(p=>p.id),
+    ...appraisals.filter(a=>a.sourceRetracted).map(a=>a.paperId)]);
   const teachingPlans = list(input.teachingPlans || [], 200, 'teaching plans').map(t => {
     if (!t || !/^[a-zA-Z0-9_-]{1,100}$/.test(t.id) || !Number.isFinite(Date.parse(t.updatedAt))) fail('Invalid teaching plan identifier or time.');
     if (!Number.isInteger(t.minutes) || t.minutes < 5 || t.minutes > 480) fail('Invalid session length; use 5 to 480 minutes.');
     const plan = { id: t.id, title: str(t.title, 180, 'session title'), audience: str(t.audience, 120, 'session audience'), minutes: t.minutes, updatedAt: str(t.updatedAt, 100, 'session time') };
     for (const key of ['objectives', 'discussion', 'agenda', 'preparation', 'takeaways', 'guidance']) plan[key] = str(t[key], 6000, 'teaching plan notes');
-    plan.sources = unique(list(t.sources || [], 20, 'session sources').map(source => {
-      if (!source || !/^[1-9]\d{0,8}$/.test(source.pmid) || !['notRead', 'notRecorded', 'abstract', 'fullText'].includes(source.readingBasis) || !Number.isFinite(Date.parse(source.attachedAt))) fail('Invalid teaching source.');
-      return { pmid: source.pmid, title: str(source.title, 4000, 'source title', true), citation: str(source.citation, 20000, 'source citation', true), readingBasis: source.readingBasis, retracted: source.retracted === true, attachedAt: str(source.attachedAt, 100, 'source attachment time') };
-    }), source => source.pmid, 'session sources');
+    plan.sources=unique(list(t.sources||[],20,'session sources')
+      .map(source=>learningSnapshot(source,'teaching source',retractedPapers)),learningSourceID,'session sources');
     return plan;
   });
   const studySets = list(input.studySets || [], 100, 'study sets').map(set => {
@@ -75,9 +86,8 @@ export function validateWorkspace(input) {
     const cards = unique(list(set.cards || [], 100, 'revision cards').map(card => {
       if (!card || !/^[a-zA-Z0-9_-]{1,100}$/.test(card.id) || !Number.isFinite(Date.parse(card.updatedAt)) || !['unrated', 'again', 'recalled'].includes(card.rating) || !Number.isInteger(card.reviews) || card.reviews < 0 || card.reviews > 1000000) fail('Invalid revision card.');
       if (card.rating !== 'unrated' && !Number.isFinite(Date.parse(card.reviewedAt))) fail('Invalid card review time.');
-      const source = card.source;
-      if (!source || !/^[1-9]\d{0,8}$/.test(source.pmid) || !['notRead', 'notRecorded', 'abstract', 'fullText'].includes(source.readingBasis) || !Number.isFinite(Date.parse(source.attachedAt))) fail('Invalid revision source.');
-      return { id: card.id, question: str(card.question, 1000, 'revision question', true), answer: str(card.answer, 6000, 'revision answer', true), updatedAt: str(card.updatedAt, 100, 'card edit time'), rating: card.rating, reviewedAt: str(card.reviewedAt, 100, 'review time'), reviews: card.reviews, source: { pmid: source.pmid, title: str(source.title, 4000, 'card source title', true), citation: str(source.citation, 20000, 'card citation', true), readingBasis: source.readingBasis, retracted: source.retracted === true, attachedAt: str(source.attachedAt, 100, 'card source time') } };
+      const source=learningSnapshot(card.source,'revision source',retractedPapers);
+      return { id: card.id, question: str(card.question, 1000, 'revision question', true), answer: str(card.answer, 6000, 'revision answer', true), updatedAt: str(card.updatedAt, 100, 'card edit time'), rating: card.rating, reviewedAt: str(card.reviewedAt, 100, 'review time'), reviews: card.reviews, source };
     }), card => card.id, 'revision cards');
     return { id: set.id, title: str(set.title, 180, 'study set title'), updatedAt: str(set.updatedAt, 100, 'study edit time'), cards };
   });

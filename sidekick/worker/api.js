@@ -34,7 +34,9 @@ export async function workspaceAPI(request, env) {
     if (body.accountId !== undefined && body.accountId !== owner) return json({ error: 'The signed-in account changed. Reload before saving. Your pending changes remain on the original device.' }, 409);
     if (!Number.isSafeInteger(body.revision) || body.revision < 0) return json({ error: 'Invalid workspace revision.' }, 400);
     // Older tabs must not silently remove newer appraisal or abstract provenance.
-    const current = await env.DB.prepare('SELECT data FROM workspaces WHERE owner_id = ?').bind(owner).first();
+    const current = await env.DB.prepare('SELECT data, revision FROM workspaces WHERE owner_id = ?').bind(owner).first();
+    if((current?.revision??0)!==body.revision)
+      return json({error:'This workspace changed on another device. Your pending changes have been kept.'},409);
     const prior = current ? JSON.parse(current.data) : null;
     // An older editor must not replace a mixed workspace with its PMID-only view.
     // This is a compatibility guard, not authentication; identity/revision still apply.
@@ -49,6 +51,27 @@ export async function workspaceAPI(request, env) {
         r[key]?.startsWith('DOI:')&&!prior?.[collection]?.some(old=>old[identity]===r[identity]&&old[key]===r[key]));
       if(hasNewDOI('saved','id','id')||hasNewDOI('appraisals','paperId','id')||hasNewDOI('reflections','paperId','id'))
         return json({error:'Adding DOI-only records is paused on this copy. Existing data remains available.',code:'DOI_WORKSPACE_PAUSED'},409);
+    }
+    // Reader-first rollout: preserve existing typed learning snapshots but
+    // introduce none until every permitted rollback target understands them.
+    const learningDOIs=records=>{
+      const pairs=new Map();
+      for(const plan of records?.teachingPlans||[]){
+        for(const source of plan.sources||[])if(source.paperId?.startsWith('DOI:'))
+          pairs.set(JSON.stringify(['teaching',plan.id,source.paperId]),source);
+      }
+      for(const set of records?.studySets||[]){
+        for(const card of set.cards||[])if(card.source?.paperId?.startsWith('DOI:'))
+          pairs.set(JSON.stringify(['revision',set.id,card.id,card.source.paperId]),card.source);
+      }
+      return pairs;
+    };
+    const existingLearning=learningDOIs(prior), nextLearning=learningDOIs(workspace);
+    if((existingLearning.size||nextLearning.size)&&body.learningSourceVersion!==1)
+      return json({error:'This tab cannot safely save DOI teaching or revision sources. Reload before saving; your account copy has not changed.',code:'LEARNING_SOURCE_CLIENT_RELOAD'},409);
+    for(const [key,source] of nextLearning){
+      if(!existingLearning.has(key))return json({error:'Adding DOI teaching and revision sources is paused. Existing records remain available.',code:'LEARNING_SOURCE_CREATION_PAUSED'},409);
+      if(existingLearning.get(key).retracted===true)source.retracted=true;
     }
     const membership=await membershipFor(request,env);
     const violation=plusAccess(membership)?'':freeWorkspaceViolation(workspace,prior||{});

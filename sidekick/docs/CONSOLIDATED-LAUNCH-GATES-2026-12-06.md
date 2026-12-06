@@ -2,7 +2,54 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Latest delta: carry a DOI-only paper into a teaching draft
+## Current local candidate: DOI teaching and revision rollback reader
+
+Starting commit: `d6de02882ec8c0260b4beb8ccf939a7f63fa921c`. This
+candidate can read, edit and export existing typed DOI learning snapshots
+without inventing a PMID or depending on a saved library copy. Ordinary
+PMID snapshots keep their previous shape. Teaching source controls use
+exact identity rather than an empty PMID; study search, reading, editing,
+ratings and links recognise the same DOI identity. Known retraction
+warnings survive writes. Canonical backups retain typed records and
+exports use the actual original DOI.
+
+**Reader-first only.** New typed references are blocked server-side even
+when base DOI saving is enabled. An older browser cannot save an
+incompatible snapshot over a workspace that contains these records.
+No schema migration, main deployment, KDF/authentication code change,
+new provider calls, billing activity or paid service. After a protected QA
+run, a compatible read/write-off version must become the minimum allowed
+rollback target before introducing any new typed attachments. Rolling
+back protected source must never mean restoring D1. Previously sealed
+hosted results belong to their exact package, not this source branch.
+
+**Local evidence:** 844 regression tests passed; packaged gate/asset checks
+passed; Chromium opened, edited and exported typed snapshots with creation
+off. Workerd checked exact Worker and signed-in asset pins, both private
+sign-ins, separate fictional owner/member isolation, member-only logout
+and zero provider calls. No hosted or physical-device claim.
+
+Build as below, then verify
+`node scripts/verify-private-beta-candidate.mjs --learning-source-reader`
+([pins](../release/private-beta-learning-source-reader-2026-12-06.json)).
+The packaged candidate's local Workerd reproduction uses
+`node scripts/check-learning-cycle-browser-local.mjs --private-beta-reader`
+with the pinned Miniflare version and Playwright/Chromium paths described
+in [the local runbook](NON-ANATOMY-LAUNCH-RESUME-2026-12-06.md). Do not
+reuse production passwords or settings. Test bindings are explicit:
+legacy fixture sign-in, no node compatibility, and password upgrade off
+to avoid a native KDF attempt. Default password-upgrade behavior was not
+tested successfully in that runtime profile; no weakening or change to
+hosted authentication is authorised or inferred. Verify approved hosted
+settings and runtime together before promotion.
+
+The [31-section completion audit](PROGRAMME-COMPLETION-MATRIX-2026-12-06.md)
+and the single owner checklist below still apply. Autonomous work continues
+without discretionary waits, duplicate tasks or allowance purchases; no
+physical device testing or anatomy work now. Regenerate the exact local
+pins only on verified candidate changes. No expense or deployment.
+
+## Earlier delta: carry a DOI-only paper into a teaching draft
 
 Baseline: `8949dcc7fed015bda6593e089d13090f3eaa7f3e`. When the library
 already contains a DOI-only paper, a teaching plan can add its title and

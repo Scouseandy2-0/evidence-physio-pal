@@ -10,7 +10,6 @@ import {tmpdir} from 'node:os';
 import {join,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
-import {loadPinnedProtectedResearch} from './load-pinned-protected-research.mjs';
 import {sha256} from './protected-preview-release.mjs';
 import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
 
@@ -23,7 +22,9 @@ const {chromium}=require(process.env.SIDEKICK_PLAYWRIGHT);
 const chrome=process.env.SIDEKICK_CHROMIUM;
 const root=await mkdtemp(join(tmpdir(),'psk-learning-browser-')), target=join(root,'candidate');
 const launch=process.argv[2]==='--launch-review';
-assert(process.argv.length===(launch?3:2),'Only optional --launch-review is accepted.');
+const reader=process.argv[2]==='--private-beta-reader';
+assert(process.argv.length===((launch||reader)?3:2),'Only optional --launch-review or --private-beta-reader is accepted.');
+const localPin=reader?JSON.parse(await readFile('release/private-beta-learning-source-reader-2026-12-06.json','utf8')):null;
 const spec=launch?{
   script:'prepare-protected-launch-review.mjs', file:'non-anatomy-launch-review.mjs',
   expected:JSON.parse(await readFile('release/non-anatomy-launch-review-2026-12-06/manifest.json','utf8')).worker.sha256
@@ -31,7 +32,7 @@ const spec=launch?{
   script:'prepare-protected-learning-cycle.mjs',file:'learning-cycle-review.mjs',
   expected:'9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7'
 };
-const {expected}=spec;
+const expected=reader?localPin.files['dist-preview/server/index.js'].sha256:spec.expected;
 const verifyJourney=launch && process.env.SIDEKICK_RESEARCH_JOURNEY==='1';
 const paper={id:'999999987',source:'MED',title:'Fictional research journey fixture',pubYear:'2026',
  isOpenAccess:'Y',inPMC:'Y',pmcid:'PMC9999999',
@@ -51,11 +52,13 @@ const readBrowser=async(page,path)=>page.evaluate(async url=>{
 },path);
 const pass=(test)=>{checks.push(test);console.log('PASS: '+test);};
 try{
- const manifest=JSON.parse(execFileSync(process.execPath,['scripts/'+spec.script,target,'--pinned'],{encoding:'utf8'}));
+ if(reader)execFileSync(process.execPath,['scripts/verify-private-beta-candidate.mjs','--learning-source-reader'],{stdio:'pipe'});
+ const manifest=reader?{deploymentAllowed:false,asset:{after:localPin.files['web/app.js'].sha256}}:
+  JSON.parse(execFileSync(process.execPath,['scripts/'+spec.script,target,'--pinned'],{encoding:'utf8'}));
  assert.equal(manifest.deploymentAllowed,false);
- const code=await readFile(join(target,spec.file),'utf8');
+ const code=await readFile(reader?'dist-preview/server/index.js':join(target,spec.file),'utf8');
  assert.equal(sha256(code),expected);
- const {assets}=await loadPinnedProtectedResearch();
+ const assets=reader?{}:(await (await import('./load-pinned-protected-research.mjs')).loadPinnedProtectedResearch()).assets;
  const fixtureShellHash=sha256(await readFile('web/index.html'));
  const types={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',webmanifest:'application/manifest+json'};
  const options={host:'127.0.0.1',port:0,modules:true,script:code,compatibilityDate:'2026-11-30',
@@ -81,6 +84,9 @@ try{
      return new Response('',{status:503});
    },
    bindings:{ACCOUNT_MODE:'multi',PREVIEW_OWNER_ID:'preview-owner',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
+     // A no-node-compat fixture must not attempt a native scrypt upgrade.
+     // This is explicit local test configuration, not a hosted setting claim.
+     ...(reader?{ACCOUNT_PASSWORD_UPGRADE:'false'}:{}),
      PREVIEW_SESSION_SECRET:randomBytes(32).toString('hex'),PREVIEW_PASSWORD:gate}};
  mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
  await mf.ready;
@@ -117,7 +123,8 @@ try{
  }finally{schema.close();}
  const salt=randomBytes(16),now=Date.now(),stamp=new Date(now).toISOString();
  const date=new Date(now).toISOString().slice(0,10);
- const source={pmid:'999999991',title:'Fictional citation',citation:'Learning QA only',readingBasis:'abstract',attachedAt:stamp};
+ const source={...(reader?{paperId:'DOI:10.1234/fictional-reader-test'}:{pmid:'999999991'}),
+  title:'Fictional citation',citation:'Learning QA only',readingBasis:'abstract',attachedAt:stamp};
  const recall=(id,question,rating,hours)=>({id,question,rating,answer:'One fictional answer.',updatedAt:stamp,
    reviewedAt:new Date(now-hours*3600000).toISOString(),reviews:1,source});
  const fixture=validateWorkspace({...emptyWorkspace(),studySets:[{id:'local-revision-set',title:'Fictional test set',
@@ -132,6 +139,10 @@ try{
  const page=await context.newPage();page.setDefaultTimeout(12000);
  page.on('pageerror',error=>errors.push(error.message));
  const denied=await context.request.get(origin+'/api/workspace');assert.equal(denied.status(),401, (await denied.text()).slice(0,300));
+ if(reader){
+  for(const name of ['app.js','study.js','research.js','workspace-data.js'])
+   assert.equal((await context.request.get(origin+'/'+name)).status(),401);
+ }
  await page.goto(origin+'/__preview/login');
  await page.locator('input[name=password]').fill(gate);
  await page.locator('button[type=submit],input[type=submit]').first().click();
@@ -191,7 +202,19 @@ try{
  const persisted=JSON.parse((await readBrowser(page,'/api/workspace')).body).workspace;
  assert.equal(persisted.studySets[0].cards[1].reviews,1);
  assert.deepEqual(persisted.reflections,fixture.reflections);
- assert.equal((await readBrowser(page,'/api/learning-preferences')).status,404);
+ if(reader){
+  assert.equal(persisted.studySets[0].cards[0].source.paperId,source.paperId);
+  assert.equal((await readBrowser(page,'/api/billing/checkout')).status,503);
+  for(const asset of ['study.js','research.js','workspace-data.js','workspace-search.js','teaching.js']){
+   const served=await readBrowser(page,'/'+asset);
+   assert.equal(served.status,200);assert.equal(sha256(served.body),localPin.files['web/'+asset].sha256);
+  }
+  pass('Exact protected Worker reads and saves existing DOI revision snapshots; signed-in assets match local pins.');
+ }
+
+ const preferences=await readBrowser(page,'/api/learning-preferences');
+ assert.equal(preferences.status,reader?503:404);
+ if(reader)assert.equal(JSON.parse(preferences.body).code,'LEARNING_SYNC_DISABLED');
  pass('Browser bookmark survives reload; due round shows only the eligible card, reveal moves focus, rating syncs, CPD untouched.');
  if(verifyJourney){
   const workspace=async()=>{
@@ -287,6 +310,36 @@ try{
   pass('Second mobile-sized browser session sees saved recall but not browser-only bookmarks; logout revokes that session only.');
   if(verifyJourney)pass('A separate mobile-sized sign-in sees the saved paper and linked CPD reflection.');
   await second.close();
+ }
+ if(reader){
+  const memberEmail='separate-learner@example.invalid', memberPassword='fictional-member-'+randomBytes(12).toString('hex');
+  const memberSalt=randomBytes(16);
+  await db.prepare("INSERT INTO accounts(id,email,display_name,role,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES('fictional-member',?,'Separate fiction','member',?,?,100000,?,?)")
+   .bind(memberEmail,pbkdf2Sync(memberPassword,memberSalt,100000,32,'sha256').toString('base64url'),memberSalt.toString('base64url'),now,now).run();
+  const second=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  await second.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  const mobile=await second.newPage();mobile.setDefaultTimeout(12000);
+  mobile.on('pageerror',error=>errors.push(error.message));
+  await mobile.goto(origin+'/__preview/login');
+  await mobile.locator('input[name=password]').fill(gate);
+  await mobile.locator('button[type=submit],input[type=submit]').first().click();
+  await mobile.waitForURL('**/__preview/account/login**');
+  await mobile.locator('input[name=email]').fill(memberEmail);
+  await mobile.locator('input[name=password]').fill(memberPassword);
+  await mobile.locator('button[type=submit],input[type=submit]').first().click();
+  await mobile.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+  const separate=await readBrowser(mobile,'/api/workspace');
+  assert.equal(separate.status,200);
+  const body=JSON.parse(separate.body);
+  assert.equal(body.account.id,'fictional-member');
+  assert.deepEqual(body.workspace,emptyWorkspace());
+  await mobile.locator('#account-button').click();
+  await mobile.locator('#account-signout').click();
+  await mobile.waitForURL('**/__preview/account/login**');
+  assert.equal((await readBrowser(mobile,'/api/workspace')).status,401);
+  assert.deepEqual(JSON.parse((await readBrowser(page,'/api/workspace')).body).workspace,persisted);
+  await second.close();
+  pass('Separate fictional member sees no owner records; member sign-out leaves the owner session and records intact.');
  }
  assert.deepEqual(errors,[]);
  assert.deepEqual(live,[]);

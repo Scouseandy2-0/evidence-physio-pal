@@ -258,6 +258,41 @@ try{
  await page.locator('#add-session-doi-note').click();
  assert.equal((await workspace()).teachingPlans.find(p=>p.id===planId).guidance,afterNote.guidance);
  checks.push('existing DOI-only paper becomes a nonduplicated guidance note at 390px, without a fake PMID or new DOI records');
+ // Model rollback readback: local data already contains typed references;
+ // the preview API itself must still refuse introducing any new ones.
+ const typedDB=new DatabaseSync(join(dataDir,'preview.sqlite'));
+ try {
+  const owner='local-preview-user';
+  const row=typedDB.prepare('SELECT data FROM workspaces WHERE owner_id=?').get(owner);
+  const data=JSON.parse(row.data), target=data.teachingPlans.find(p=>p.id===planId);
+  const typed={paperId:doiPaper.id,title:doiPaper.title,
+   citation:'Fictional fixture, no DOI text in citation.',readingBasis:'notRecorded',retracted:true,attachedAt:new Date().toISOString()};
+  target.sources.push(typed);
+  const study=data.studySets[0],card=study.cards[0];
+  study.cards=[{...card,source:typed}];
+  typedDB.prepare('UPDATE workspaces SET data=?,revision=revision+1 WHERE owner_id=?').run(JSON.stringify(data),owner);
+ } finally {typedDB.close();}
+ await page.reload();await saved();await go('fcp');
+ await page.locator(`[data-open-teaching="${planId}"]`).click();
+ const teachingLink=page.locator('#session-sources a[href="https://doi.org/10.1234/doi-only-fixture"]');
+ await teachingLink.waitFor();
+ const typedBasis=page.locator('#session-sources select').last();
+ await typedBasis.selectOption('abstract');await saved();
+ assert.equal((await workspace()).teachingPlans.find(p=>p.id===planId).sources.at(-1).readingBasis,'abstract');
+ assert.match(await file('docx'),/https:\/\/doi.org\/10.1234\/doi-only-fixture/);
+ await go('learn');await page.getByRole('tab',{name:'My revision'}).click();await page.locator('[data-open-study]').first().click();
+ await page.locator('#study-filter-term').fill('DOI:10.1234/doi-only-fixture');
+ await page.locator('#study-filters button[type=submit]').click();
+ assert.equal(await page.locator('[data-study-card]').count(),1);
+ await page.locator('[data-edit-card]').click();
+ assert.equal(await page.locator('#revision-source').inputValue(),doiPaper.id);
+ await page.locator('#revision-answer').fill('Fictional edit after rollback.');
+ await page.locator('#revision-card-form button[type=submit]').click();await saved();
+ const typedCard=(await workspace()).studySets[0].cards[0];
+ assert.equal(typedCard.source.paperId,doiPaper.id);
+ assert.equal(typedCard.source.retracted,true);
+ assert.equal(typedCard.rating,'unrated');
+ checks.push('flags-off typed teaching and revision snapshots can be opened, edited and exported without dropping their DOI');
  // All verification leaves only fictional records in a disposable local DB.
  assert.deepEqual(errors,[]);w=await workspace();
  const result={checkedAt:new Date().toISOString(),scope:'Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.',browser:browser.version(),checks,downloads,records:{papers:w.saved.length,appraisals:w.appraisals.length,reflections:w.reflections.length,teachingPlans:w.teachingPlans.length,studySets:w.studySets.length},errors};

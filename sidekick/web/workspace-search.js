@@ -55,7 +55,7 @@ export function searchWorkspace(workspace, term, { type='all', limit=60 } = {}) 
   const appraisalsById=identifier?.type==='doi'?new Map(workspace.appraisals.map(a=>[a.id,a])):null;
   const matchesIdentifier=record=>identifier.type==='pmid'
     ?record.references.some(ref=>ref.pmid===identifier.value)
-    :record.references.some(ref=>ref.enteredDOI===identifier.value||(
+    :record.references.some(ref=>ref.enteredDOI===identifier.value||paperReference(ref.paperId)?.doi===identifier.value||(
       /^[1-9]\d{0,8}$/.test(ref.pmid)&&(savedByPMID.get(ref.pmid)??citationSnapshotDOI(ref.citation))===identifier.value));
   const records=[];
   for(const p of workspace.saved) records.push({type:'paper',id:p.id,references:[{pmid:p.pmid,...(paperReference(p.id)?.doi?{enteredDOI:paperReference(p.id).doi}:{})}],title:p.title,text:[p.authors,...(p.authorList||[]),p.journal,p.year,p.date,...(p.types||[]),p.pmid,p.doi,p.collection,p.notes,p.abstract].join(' '),meta:p.collection || p.journal || (p.pmid?`PMID ${p.pmid}`:`DOI ${p.doi}`)});

@@ -275,6 +275,16 @@ export function paperReference(id) {
   const doi=id.startsWith('DOI:')?id.slice(4):'';
   return doi && doiPaperID(doi)===id ? {pmid:'',doi,url:doiURL(doi)} : null;
 }
+// Legacy learning snapshots retain their PMID-only storage shape.
+export function learningSourceID(source) {
+  if(!source||typeof source!=='object')return null;
+  if(Object.hasOwn(source,'paperId')){
+    const ref=paperReference(source.paperId);
+    return ref?.doi && (source.pmid==null||source.pmid==='') ? source.paperId : null;
+  }
+  return typeof source.pmid==='string'&&/^[1-9]\d{0,8}$/.test(source.pmid) ? 'MED:'+source.pmid : null;
+}
+export const learningSourceURL=source=>paperReference(learningSourceID(source))?.url||null;
 export function openAlexDOIPaper(p, now = new Date()) {
   const id=doiPaperID(p?.doi);
   if(!id||p.pmid||typeof p.title!=='string'||!p.title.trim()||typeof p.id!=='string'||!/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(p.id))return null;

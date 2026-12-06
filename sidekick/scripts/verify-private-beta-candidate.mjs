@@ -5,8 +5,9 @@ import {readFileSync} from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const [mode,...extra]=process.argv.slice(2);
-assert.ok((!mode||mode==='--doi-guidance')&&!extra.length,'Unknown local candidate.');
-const manifestName=mode?'private-beta-doi-guidance-2026-12-06.json':'private-beta-candidate-2026-12-06.json';
+assert.ok((!mode||['--doi-guidance','--learning-source-reader'].includes(mode))&&!extra.length,'Unknown local candidate.');
+const manifestName=mode==='--learning-source-reader'?'private-beta-learning-source-reader-2026-12-06.json':
+ mode?'private-beta-doi-guidance-2026-12-06.json':'private-beta-candidate-2026-12-06.json';
 const manifest=JSON.parse(readFileSync(new URL('release/'+manifestName,root),'utf8'));
 assert.equal(manifest.deploymentAllowed,false);
 const paths=[
@@ -17,6 +18,7 @@ const paths=[
  'web/privacy.html','web/storage.html'
 ];
 if(mode)paths.push('web/teaching.js');
+if(mode==='--learning-source-reader')paths.push('web/workspace-data.js','web/workspace-search.js','worker/api.js');
 assert.deepEqual(Object.keys(manifest.files),paths);
 for(const path of paths) {
  const bytes=readFileSync(new URL(path,root));
