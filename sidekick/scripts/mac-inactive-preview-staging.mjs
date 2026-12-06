@@ -37,18 +37,27 @@ function compareMeta(base,staged){
 async function confirmInactiveRouteOff(id){
  assert.match(id,uuid);
  const root='physiosidekick-preview.theconfidentphysio.workers.dev';
- const read=host=>fetch('https://'+host+'/',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000)});
- // The metadata flag can coexist with the Worker-wide switch off. Require
- // the observed edge rejection, not an app 404, and the normal sign-in gate.
- const [normal,version]=await Promise.all([read(root),read(id.slice(0,8)+'-'+root)]);
- try {
-  assert.equal(normal.status,401);
-  assert.deepEqual(await normal.json(),{error:'Preview sign-in required.'});
-  assert.equal(version.status,404);
-  assert.equal((await version.text()).trim(),'error code: 1042');
- } finally {
-  if(!normal.bodyUsed)await normal.body?.cancel();
-  if(!version.bodyUsed)await version.body?.cancel();
+ const read=host=>{
+  // Use the Mac's working HTTPS client. No .curlrc, redirects, credentials
+  // or cookies; require the status appended by curl and a bounded body.
+  const result=execFileSync('/usr/bin/curl',['-q','-sS','--max-time','15','--max-filesize','65536',
+   '--write-out','\n%{http_code}','https://'+host+'/'],
+   {cwd:homedir(),encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:18000,maxBuffer:131072});
+  const match=/\n(\d{3})$/.exec(result);
+  assert.ok(match);
+  return {status:Number(match[1]),body:result.slice(0,match.index)};
+ };
+ let stage='regular preview read';
+ try{
+  const normal=read(root);
+  stage='regular preview authentication';
+  assert.equal(normal.status,401);assert.deepEqual(JSON.parse(normal.body),{error:'Preview sign-in required.'});
+  stage='version URL read';
+  const version=read(id.slice(0,8)+'-'+root);
+  stage='version URL edge rejection';
+  assert.equal(version.status,404);assert.equal(version.body.trim(),'error code: 1042');
+ }catch{
+  throw Object.assign(new Error('Preview route unverified'),{routeCheck:stage});
  }
 }
 try{
@@ -134,7 +143,8 @@ try{
    console.log(JSON.stringify(summary));
   }
  }
-}catch{
+}catch(e){
+ if(e?.routeCheck)stage+=' ('+e.routeCheck+')';
  console.error('STOP: '+stage+' could not be verified'+(readStep?' (Wrangler '+readStep+')':'')+'. Do not click Deploy or change settings.');
  process.exitCode=1;
 }finally{
