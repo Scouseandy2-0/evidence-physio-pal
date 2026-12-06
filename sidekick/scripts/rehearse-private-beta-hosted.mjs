@@ -42,7 +42,11 @@ try{
    };}};}}};
   assert.equal((await module.default.fetch(new Request('https://physiosidekick-preview.theconfidentphysio.workers.dev/app.js',
    {headers:{'x-sidekick-qa':secrets.QA_RUN_TOKEN}}),env,{})).status,404);
-  const send=req=>module.default.fetch(req,env,{});
+  const send=async req=>{
+   const r=await module.default.fetch(req,env,{});
+   if(full&&r.status!==404&&req.headers.has('x-sidekick-qa'))assert.equal(r.headers.get('x-sidekick-qa-phase'),variant);
+   return r;
+  };
   if(acceptance){
    await checkAcceptanceAccess(pkg,send);
    console.log('LOCAL ACCEPTANCE ACCESS PASSED: protected shell, fictional trial and closed billing.');

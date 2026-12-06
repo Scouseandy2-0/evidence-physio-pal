@@ -7,6 +7,7 @@ import {join,resolve} from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {checkMainScopedHostedDelta} from './check-main-scoped-hosted-delta.mjs';
+import {checkPriorFullBaselineRun,fixtureReadiness,safeFailedStep} from './full-baseline-rollback-guard.mjs';
 import {checkFullAssetBaseline} from './check-full-asset-baseline-hosted.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
 
@@ -16,8 +17,10 @@ const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const WATCH=AbortSignal.timeout;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const token=process.env.CLOUDFLARE_API_TOKEN;
-const full=process.argv[2]==='--verify-one-full-asset-baseline';
-assert.equal(process.argv.length,full?5:4);
+const rollbackRetry=process.argv[2]==='--verify-one-full-asset-rollback';
+const full=rollbackRetry||process.argv[2]==='--verify-one-full-asset-baseline';
+assert.equal(process.argv.length,rollbackRetry?6:full?5:4);
+const earlier=rollbackRetry?checkPriorFullBaselineRun(JSON.parse(await readFile(process.argv[5],'utf8'))):null;
 const scopedAcceptance=process.argv[2]==='--accept-one-scoped-private-worker-and-d1';
 const acceptance=scopedAcceptance||process.argv[2]==='--accept-one-private-worker-and-d1';
 const delta=full||process.argv[2]==='--verify-one-scoped-release-delta';
@@ -37,7 +40,7 @@ const path=scripts+worker;
 const db='/d1/database';
 const sub=path+'/subdomain';
 const receipt={kind:full?'protected-full-asset-baseline':scopedAcceptance?'protected-scoped-browser-acceptance':delta?'protected-main-scoped-delta':acceptance?'protected-private-beta-acceptance-session':'protected-private-beta-qa',hostedVerified:false,scope:'fictional disposable resources only',before:null,
- candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null};
+ candidate:null,rollback:null,...(acceptance?{accessVerified:false,personalAcceptance:'not-assessed-by-script'}:{}),temporaryWorkerRemoved:false,temporaryDatabaseRemoved:false,after:null,...(earlier?{priorCandidateEvidence:earlier}:{})};
 let dbId,attemptedCreate=false,attemptedUpload=false,workerProved=false,workerRemoved=false,stop=false,phase='read-only preflight';
 const operatorStop=new AbortController();
 for(const signal of ['SIGHUP','SIGINT','SIGTERM'])process.once(signal,()=>{stop=true;operatorStop.abort();});
@@ -110,32 +113,47 @@ async function dry(variant,artifact,out){
 }
 async function deploy(variant,prior){
  must();
+ const step=detail=>{if(full)phase=variant+': '+detail;};
+ step('packaging dry run');
  const cfg=join(pkg,variant+'.json');
  await dry(variant,pkg,join(basedir,'dry-'+variant));
  if(variant==='rollback'){
+  step('prior deployment readback');
   assert.equal(active(worker),prior);
+  step('disable disposable route');
   await api(sub,'POST',{enabled:false,previews_enabled:false});
   await routes(false);
  }
  must();
  attemptedUpload=true;
+ step('deploy disposable version');
  wr('deploy','--config',cfg,'--secrets-file',join(pkg,'secrets.json'));
+ step('active version readback');
  const version=active(worker);
  assert.notEqual(version,incumbent);assert.notEqual(version,prior);
+ step('confirm no route during settings verification');
  await routes(false);
+ step('version settings and fictional D1 binding');
  await versionSettings(version,variant);
  workerProved=true;
  must();
+ step('enable protected disposable route');
  await api(sub,'POST',{enabled:true,previews_enabled:false});
  await routes(true);
  assert.equal(active(worker),version);
  const c=JSON.parse(await readFile(join(pkg,'client.json'),'utf8'));
+ step('wait for exact fixture phase at edge');
  let ready=false;
- for(let i=0;i<15;i++){
+ for(let i=0;i<(full?30:15);i++){
   must();
   const r=await fetch(origin+'/app.js',{headers:acceptance?{}:{'x-sidekick-qa':c.token},redirect:'manual',signal:WATCH(6000)});
-  if(r.status===401){ready=true;break;}
-  assert.equal(r.status,404);await sleep(2000);
+  if(full){
+   if(fixtureReadiness(r.status,r.headers.get('x-sidekick-qa-phase'),variant)==='ready'){ready=true;break;}
+  }else{
+   if(r.status===401){ready=true;break;}
+   assert.equal(r.status,404);
+  }
+  await sleep(2000);
  }
  assert.ok(ready,'Route not ready inside safety window');
  if(acceptance){
@@ -150,10 +168,18 @@ async function deploy(variant,prior){
   console.log('URL: '+host+'\nPreview password: '+gate+'\nFictional email: '+member.email+'\nFictional account password: '+member.password);
   console.log('Open the same URL on MacBook and iPhone. Leave Terminal open. Return here and press Enter to close the test copy.');
  }else if(delta){
-  if(full)console.log(await checkFullAssetBaseline(pkg));
-  console.log(await checkMainScopedHostedDelta(pkg,variant,undefined,{full}));
+  const exhaustive=full&&(!rollbackRetry||variant==='rollback');
+  const send=full?async req=>{
+   const r=await fetch(req,{signal:WATCH(15000)});
+   if(r.status!==404&&req.headers.has('x-sidekick-qa'))assert.equal(r.headers.get('x-sidekick-qa-phase'),variant);
+   return r;
+  }:undefined;
+  if(exhaustive){step('63 asset hashes and protection');console.log(await checkFullAssetBaseline(pkg,send));}
+  step('fictional sign-in and workspace transition');
+  console.log(await checkMainScopedHostedDelta(pkg,variant,send,{full:exhaustive}));
  }
  else console.log(await verify(pkg,variant));
+ step('post-check active version and route');
  await routes(true);
  assert.equal(active(worker),version);
  return version;
@@ -208,7 +234,8 @@ try{
   receipt.rollback=await deploy('rollback',receipt.candidate);
   await exactDatabase();
  }
-}catch{
+}catch(error){
+ if(full)receipt.failure={phase,...safeFailedStep(error)};
  rc=1;console.error('STOP at '+phase+'. Starting guarded cleanup.');
 }finally{
  if(attemptedUpload){
@@ -238,7 +265,7 @@ try{
  receipt.hostedVerified=rc===0&&Boolean(receipt.candidate&&(acceptance?receipt.accessVerified:receipt.rollback)&&workerRemoved&&receipt.temporaryDatabaseRemoved&&receipt.after);
  if(full&&receipt.hostedVerified){
   const pins=JSON.parse(await readFile(new URL('../release/full-asset-baseline-v1.json',import.meta.url)));
-  Object.assign(receipt,{backingAssetsPerVersion:63,effectiveOverlayAssets:32,baselineManifestSHA256:pins.assetManifestSha256,
+  Object.assign(receipt,{backingAssetsPerVersion:63,effectiveOverlayAssets:32,candidateAssetsVerifiedIn:earlier?'prior pinned disposable run':'this disposable run',baselineManifestSHA256:pins.assetManifestSha256,
    baselineCandidateSHA256:pins.candidateSHA256,typedRollbackSHA256:pins.typedRollbackSHA256,
    legacyInventoryProved:false,mainWriteAllowed:false});
  }

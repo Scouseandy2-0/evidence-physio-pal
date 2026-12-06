@@ -83,6 +83,7 @@ export default (${acceptanceGate.toString()})(core,${JSON.stringify({origin,unti
 const wrapper=`import exact from './candidate.mjs';
 const qa=${JSON.stringify(origin)}, main=${JSON.stringify(canonical)}, cutoff=${Date.now()+30*60_000};
 const files=new Set(['/app.js',...${JSON.stringify(baseline?['/owner-account.js','/api/account/security-status','/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png']:[])},'/support.html','/support','/terms.html','/terms','/cancellation.html','/cancellation',...${JSON.stringify(Object.keys(full).map(mappedAssetPath))}]);
+const phase='__PSK_FIXTURE_PHASE__';
 const raw=new Map(${JSON.stringify(Object.keys(full).map(path=>[rawPrefix+path,mappedAssetPath(path)]))});
 const no=()=>new Response(null,{status:404,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow'}});
 function match(a,b){
@@ -96,6 +97,7 @@ export default {async fetch(req,env,ctx){
   const response=await env.ASSETS.fetch(new Request(qa+raw.get(which)));
   const headers=new Headers(response.headers);
   headers.set('cache-control','private, no-store');headers.set('x-robots-tag','noindex, nofollow');
+  headers.set('x-sidekick-qa-phase',phase);
   return new Response(response.body,{status:response.status,headers});
  }
  if(!(files.has(which)&&['GET','HEAD'].includes(method)||which==='/api/workspace'&&['GET','PUT'].includes(method)||
@@ -104,13 +106,16 @@ export default {async fetch(req,env,ctx){
  for(const k of [...h.keys()])if(k.startsWith('oai-authenticated-')||k==='authorization')h.delete(k);
  if(h.get('origin')===qa)h.set('origin',main);
  const req2=new Request(main+which,{method,headers:h,body:req.body,duplex:'half',redirect:'manual'});
- return exact.fetch(req2,{PREVIEW_OWNER_ID:'preview-owner',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
+ const result=await exact.fetch(req2,{PREVIEW_OWNER_ID:'preview-owner',ACCOUNT_MODE:'multi',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false',
   PREVIEW_PASSWORD:env.PREVIEW_PASSWORD,PREVIEW_SESSION_SECRET:env.PREVIEW_SESSION_SECRET,PREVIEW_LOGIN_LIMITER:env.PREVIEW_LOGIN_LIMITER,ASSETS:${baseline?"{fetch(req){const a=new URL(req.url);return env.ASSETS.fetch(new Request(qa+a.pathname+a.search,req));}}":"env.ASSETS"},DB:env.DB},ctx);
+ const headers=new Headers(result.headers);
+ if(raw.size)headers.set('x-sidekick-qa-phase',phase);
+ return new Response(result.body,{status:result.status,statusText:result.statusText,headers});
 }};`;
 for(const [variant,bytes] of (browser?[['candidate',code]]:[['candidate',code],['rollback',floor]])){
  if(variant==='rollback')await mkdir(join(work,variant),{mode:0o700});
  const base=join(work,variant);
- await put(variant+'/worker.mjs',browser?browserWrapper:wrapper);
+ await put(variant+'/worker.mjs',browser?browserWrapper:wrapper.replace('__PSK_FIXTURE_PHASE__',variant));
  await put(variant+'/candidate.mjs',bytes);
  await put(variant+'.json',{...conf,main:join(base,'worker.mjs'),base_dir:base,...(all?{assets:{...conf.assets,directory:join(work,'full-assets')}}:{})});
 }

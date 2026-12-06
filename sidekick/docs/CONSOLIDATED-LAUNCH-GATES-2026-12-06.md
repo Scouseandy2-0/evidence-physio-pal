@@ -45,7 +45,12 @@ The [versioned full asset baseline and staged Mac procedure](FULL-ASSET-BASELINE
 now supersede further historical searching unless new evidence arrives.
 The 63 backing files and 32 effective overlays passed local checks;
 the preserved Worker-generated account script is verified separately.
-Neither protected hosted QA nor any main change has been authorised.
+The owner approved the disposable hosted test only. Its candidate inventory,
+32 overlays and fictional save passed; the rollback stopped before its
+asset pass. Both disposable resources were removed and main was unchanged.
+The [targeted rollback follow-up](FULL-ASSET-BASELINE-V1.md#6-december-hosted-candidate-result-and-narrow-rollback-follow-up)
+retains the earlier candidate proof and requires fresh disposable approval,
+not main staging or promotion.
 
 ### Remaining owner steps, in order
 

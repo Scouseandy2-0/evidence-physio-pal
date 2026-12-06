@@ -141,3 +141,28 @@ session; use the existing signed-handler/renewal/failure/expiry handoff.
 Research activation retains the existing caps, read-only fallback,
 and separate typed-D1 rollback prerequisite. Neither track is part of
 the baseline manifest or the main approval.
+
+### 6 December hosted candidate result and narrow rollback follow-up
+
+The owner-run `701aedd` session passed the hosted 63 backing files,
+32 effective overlays, anonymous/protected access checks, legacy aliases,
+the owner account script and fictional candidate save. The candidate was
+`514db973-a28c-4d36-9510-cc274fdb6743` on a now-removed disposable Worker.
+The runner stopped during the rollback phase before printing its asset
+pass. The old receipt has no smaller failure step, so no cause is
+asserted. It verifies both temporary removals and confirms the main
+incumbent stayed at 100%; it is not a full release receipt.
+
+Only the remaining transition is eligible for the targeted follow-up.
+`scripts/start-mac-full-baseline-rollback.sh` finds the exact earlier
+receipt and reuses the candidate asset evidence from that transcript,
+with the original module bytes and full manifest independently rechecked.
+A fresh fictional D1 is necessary because cleanup deleted the first one.
+Recreate only a candidate sign-in and fictional save to feed the rollback,
+then verify the same D1, 63 fallback hashes, typed data and stale-client
+protection; remove both disposable resources. It does not repeat the
+candidate's full hosted inventory or overlay scan. The QA-only wrapper
+marks authenticated test responses by phase so a stale edge response can
+never certify rollback, and prints only the failed step/category and a
+safe pathname or HTTP status when applicable. No main module or active
+deployment changes, and no raw Wrangler or credential data in the receipt.
