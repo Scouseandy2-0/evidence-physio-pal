@@ -20,9 +20,9 @@ No migration, traffic change, real data write or new expenditure.
    full-source build. On 6 December the owner reported the scoped fixture
    opened and later returned `ACCEPTANCE FIXTURE CLOSED: cleanup verified;
    main preview unchanged.` Closure does not confirm human acceptance.
-   Cross-device saves already passed. Await the owner's repaired footer and
-   remaining device observations, and call the latest token revoked only
-   after confirmation.
+   Cross-device saves already passed. The owner then confirmed Help & Support,
+   Terms and Cancellation worked on both devices. Do not infer separate
+   physical export or accessibility checks, or latest token revocation.
 2. **Stripe sandbox, separate session.** Local verification passed: the
    guarded test handler and real SDK signature verifier accepted a simulated
    signed renewal against a loopback provider, handled replay and the
