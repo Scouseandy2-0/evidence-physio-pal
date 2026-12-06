@@ -15,6 +15,13 @@ authorised session before it proceeds. The approved main preview is
 never a write target. Stripe is excluded pending verification of the
 dedicated sandbox signed test handler. £0 extra spend.
 
+Mac dry run stopped locally at the separate Sites module hash check,
+before credentials or Cloudflare. The protected QA path now reads only
+its exact Worker, source, lockfile and asset pins; the full Sites pin
+remains unchanged and mandatory for Sites release checks. No pin or
+deployable app file was changed. The cause of the Mac Sites hash
+difference was not determined.
+
 ## Earlier checkpoint: independent release preparation complete
 
 Starting source `5552615bd2e11dfd4a83d6ac178d1b4d2c16f8de`. The

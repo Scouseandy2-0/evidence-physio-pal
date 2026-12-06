@@ -100,12 +100,12 @@ export default {async fetch(request,env,ctx){
 }};\n`;
 }
 
-export async function prepareLocalFixture(destination){
+export async function prepareLocalFixture(destination,{protectedHostedQA=false}={}){
  assert.equal(pinned.deploymentAllowed,false);
  assert.ok(typeof destination==='string'&&destination.length>0);
  const dir=resolve(destination);
  // Verify before creating the output directory. Never replace an existing bundle.
- execFileSync(process.execPath,[fileURLToPath(new URL('./verify-private-beta-candidate.mjs',import.meta.url)),'--hosted-preflight'],{stdio:'pipe'});
+ execFileSync(process.execPath,[fileURLToPath(new URL('./verify-private-beta-candidate.mjs',import.meta.url)),protectedHostedQA?'--protected-hosted-qa':'--hosted-preflight'],{stdio:'pipe'});
  const candidate=await readFile(new URL('dist-preview/server/index.js',root));
  const assets=await assetSet();
  const adapter=adapterSource([...assets.keys()].sort());

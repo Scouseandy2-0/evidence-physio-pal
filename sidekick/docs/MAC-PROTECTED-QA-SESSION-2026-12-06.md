@@ -49,15 +49,16 @@ git clone --quiet --single-branch --branch "$branch" \
 [[ "$(git -C "$work/repo" rev-parse HEAD)" == "$expected" ]] ||
   { echo 'STOP: branch moved. Do not substitute another pin.'; exit 1; }
 cd "$work/repo/sidekick"
-bash scripts/prepare-mac-private-beta.sh --build
-node scripts/rehearse-private-beta-hosted.mjs
+bash scripts/prepare-mac-private-beta.sh --build-protected-qa
 printf 'Local stage ready. Keep this private path: %s\n' "$work"
 BASH
 ```
 
-Expect **LOCAL PREFLIGHT PASSED**, then **CANDIDATE PASSED**,
-**ROLLBACK PASSED**, and **LOCAL REHEARSAL ONLY**. These are not hosted
-results. The app bytes are unchanged from `e989df2520c993fc498a8794a646c5bdd7cb4197`.
+Expect **CANDIDATE PASSED**, **ROLLBACK PASSED**, and
+**LOCAL PROTECTED QA PREFLIGHT PASSED**. These are not hosted
+results. This phase validates the independent protected Worker and assets.
+The separate Sites bundle is not built, read or uploaded by this path;
+its full release pin remains enforced by the separate full validator. The app bytes are unchanged from `e989df2520c993fc498a8794a646c5bdd7cb4197`.
 The compatible source floor is `bb06f494c52ab5e08174e1f3f94a1587610bacb1`:
 its pinned Worker is byte-identical, but the older frontend assets
 differ and are independently verified. The export script and notices are

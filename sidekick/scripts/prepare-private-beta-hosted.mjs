@@ -30,7 +30,7 @@ const database='physiosidekick-runtime-qa-'+worker.slice(-16);
 const put=(path,v)=>writeFile(join(folder,path),Buffer.isBuffer(v)||typeof v==='string'?v:JSON.stringify(v,null,2),{flag:'wx',mode:0o600});
 const gitFile=path=>execFileSync('git',['show',ROLLBACK+':sidekick/'+path],{maxBuffer:4*1024*1024});
 await mkdir(folder,{mode:0o700});
-const current=await prepareLocalFixture(join(folder,'candidate'));
+const current=await prepareLocalFixture(join(folder,'candidate'),{protectedHostedQA:true});
 const old=JSON.parse(gitFile('release/private-beta-learning-source-reader-2026-12-06.json'));
 assert.equal(old.deploymentAllowed,false);
 assert.equal(old.files['dist-preview/server/index.js'].sha256,current.candidateSHA,'rollback Worker bytes are not equivalent');

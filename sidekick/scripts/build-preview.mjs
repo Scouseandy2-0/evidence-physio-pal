@@ -1,7 +1,8 @@
 import { build } from 'esbuild';
 import { existsSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
 
-for (const file of ['web/anatomy-viewer.js', 'web/portfolio-exports.js']) {
+const protectedQA = process.argv[2] === '--protected-qa' && process.argv.length === 3;
+for (const file of protectedQA ? ['web/portfolio-exports.js'] : ['web/anatomy-viewer.js', 'web/portfolio-exports.js']) {
   if (!existsSync(file)) throw new Error(`${file} is missing. Run npm run build before npm run build:preview.`);
 }
 
