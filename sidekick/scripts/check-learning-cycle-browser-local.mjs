@@ -21,7 +21,16 @@ const {Miniflare,convertV4MiniflareOptions}=require(process.env.SIDEKICK_MINIFLA
 const {chromium}=require(process.env.SIDEKICK_PLAYWRIGHT);
 const chrome=process.env.SIDEKICK_CHROMIUM;
 const root=await mkdtemp(join(tmpdir(),'psk-learning-browser-')), target=join(root,'candidate');
-const expected='9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7';
+const launch=process.argv[2]==='--launch-review';
+assert(process.argv.length===(launch?3:2),'Only optional --launch-review is accepted.');
+const spec=launch?{
+  script:'prepare-protected-launch-review.mjs', file:'non-anatomy-launch-review.mjs',
+  expected:JSON.parse(await readFile('release/non-anatomy-launch-review-2026-12-06/manifest.json','utf8')).worker.sha256
+}:{
+  script:'prepare-protected-learning-cycle.mjs',file:'learning-cycle-review.mjs',
+  expected:'9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7'
+};
+const {expected}=spec;
 const email='learning-browser-fixture@example.invalid';
 const gate='fictional-gate-'+randomBytes(12).toString('hex'),password='fictional-owner-'+randomBytes(10).toString('hex');
 const live=[], errors=[];
@@ -29,9 +38,9 @@ let mf,browser,bridge;
 const checks=[];
 const pass=(test)=>{checks.push(test);console.log('PASS: '+test);};
 try{
- const manifest=JSON.parse(execFileSync(process.execPath,['scripts/prepare-protected-learning-cycle.mjs',target,'--pinned'],{encoding:'utf8'}));
+ const manifest=JSON.parse(execFileSync(process.execPath,['scripts/'+spec.script,target,'--pinned'],{encoding:'utf8'}));
  assert.equal(manifest.deploymentAllowed,false);
- const code=await readFile(join(target,'learning-cycle-review.mjs'),'utf8');
+ const code=await readFile(join(target,spec.file),'utf8');
  assert.equal(sha256(code),expected);
  const {assets}=await loadPinnedProtectedResearch();
  const fixtureShellHash=sha256(await readFile('web/index.html'));
@@ -108,7 +117,22 @@ try{
  await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
  const served=await context.request.get(origin+'/app.js');
  assert.equal(served.status(),200);assert.equal(sha256(await served.body()),manifest.asset.after);
- pass('Both private sign-ins accepted; signed-out workspace denied; learning script matches exact pin.');
+ pass('Both private sign-ins accepted; signed-out workspace denied; browser script matches exact pin.');
+ if(launch){
+  await page.goto(origin+'/#plans');
+  await page.getByText('Interactive anatomy is not part of the planned paid launch.',{exact:false}).waitFor();
+  assert.doesNotMatch(await page.locator('.plan-table').textContent(),/anatomy/i);
+  assert.match(await page.locator('.plan-table').textContent(),/Your saved records & exports/);
+  assert.equal(await page.locator('[data-checkout]').count(),0);
+  const dashboard=JSON.parse(await readFile('release/dashboard-review-2026-12-05/manifest.json','utf8'));
+  const research=JSON.parse(await readFile('release/research-combined-2026-12-05/manifest.json','utf8'));
+  for(const [file,digest] of [['portfolio.js',dashboard.assets['portfolio.js'].after],
+     ['portfolio-exports.js',research.assets['portfolio-exports.js'].after]]){
+   const r=await context.request.get(origin+'/'+file);
+   assert.equal(r.status(),200);assert.equal(sha256(await r.body()),digest);
+  }
+  pass('Plans exclude the atlas, billing stays off, saved-record copy stays intact and both CPD assets match the scoped release lineage.');
+ }
  await page.goto(origin+'/#learn');
  await page.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
  const bookmark=page.locator('#learning-content [data-bookmark]').first();
@@ -144,6 +168,32 @@ try{
  assert.deepEqual(persisted.reflections,fixture.reflections);
  assert.equal((await context.request.get(origin+'/api/learning-preferences')).status(),404);
  pass('Browser bookmark survives reload; due round shows only the eligible card, reveal moves focus, rating syncs, CPD untouched.');
+ if(launch){
+  const second=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  await second.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  const mobile=await second.newPage();mobile.setDefaultTimeout(12000);
+  mobile.on('pageerror',error=>errors.push(error.message));
+  await mobile.goto(origin+'/__preview/login');
+  await mobile.locator('input[name=password]').fill(gate);
+  await mobile.locator('button[type=submit],input[type=submit]').first().click();
+  await mobile.waitForURL('**/__preview/account/login**');
+  await mobile.locator('input[name=email]').fill(email);
+  await mobile.locator('input[name=password]').fill(password);
+  await mobile.locator('button[type=submit],input[type=submit]').first().click();
+  await mobile.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+  await mobile.goto(origin+'/#learn');
+  await mobile.waitForFunction(()=>document.querySelector('#sync-status')?.textContent.includes('Account saved'));
+  assert.equal(await mobile.locator('[data-bookmark]').first().getAttribute('aria-pressed'),'false');
+  await mobile.getByRole('tab',{name:'My revision'}).click();
+  await mobile.getByText('Nothing due now.',{exact:false}).waitFor();
+  await mobile.locator('#account-button').click();
+  await mobile.locator('#account-signout').click();
+  await mobile.waitForURL('**/__preview/account/login**');
+  assert.equal((await second.request.get(origin+'/api/workspace')).status(),401);
+  assert.equal((await context.request.get(origin+'/api/workspace')).status(),200);
+  pass('Second mobile-sized browser session sees saved recall but not browser-only bookmarks; logout revokes that session only.');
+  await second.close();
+ }
  assert.deepEqual(errors,[]);
  assert.deepEqual(live,[]);
  await context.close();

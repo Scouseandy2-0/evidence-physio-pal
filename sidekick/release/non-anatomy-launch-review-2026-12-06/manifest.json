@@ -1,0 +1,21 @@
+{
+  "kind": "offline-protected-non-anatomy-launch-review",
+  "deploymentAllowed": false,
+  "priorLearningSha256": "9f9364ff6e4b1e55e6d225bc0ab4a51eaf7c53b72c6e580700da3c0c12840ad7",
+  "lastRecordedHostedVersion": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "asset": {
+    "path": "/app.js",
+    "before": "27464235260b88090d9c781a7fa2be4b701236e3f6da9f4072bc2991d8d54546",
+    "after": "ea6ccd636a88fcfec36c558da194df70ed171f2f0893391cbd262065143a74f0"
+  },
+  "worker": {
+    "sha256": "5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db",
+    "bytes": 1138927
+  },
+  "compressedBytes": 531069,
+  "unchanged": [
+    "authentication, backend, flags and bindings",
+    "all other browser asset policies",
+    "no migrations or actual rollout"
+  ]
+}

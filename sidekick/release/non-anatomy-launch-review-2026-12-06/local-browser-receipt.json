@@ -1,0 +1,18 @@
+{
+  "localOnly": true,
+  "deploymentAllowed": false,
+  "worker": "5bfd5668ad6871337e853b6a7c263565d5fa97d96a7eceb5c97854c4286302db",
+  "appJS": "ea6ccd636a88fcfec36c558da194df70ed171f2f0893391cbd262065143a74f0",
+  "staticShell": "repository checkout fixture (not new hosted HTML readback)",
+  "fixtureShellHash": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c",
+  "checks": [
+    "Both private sign-ins accepted; signed-out workspace denied; browser script matches exact pin.",
+    "Plans exclude the atlas, billing stays off, saved-record copy stays intact and both CPD assets match the scoped release lineage.",
+    "Browser bookmark survives reload; due round shows only the eligible card, reveal moves focus, rating syncs, CPD untouched.",
+    "Second mobile-sized browser session sees saved recall but not browser-only bookmarks; logout revokes that session only."
+  ],
+  "externalCalls": 0,
+  "hosted": false,
+  "physicalDevice": false,
+  "additionalSpend": 0
+}
