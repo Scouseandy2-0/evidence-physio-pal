@@ -9,7 +9,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 [[ -z "$(git status --porcelain)" ]] || { echo 'STOP: Use the clean pinned checkout.'; exit 1; }
 unset CLOUDFLARE_API_TOKEN
 node scripts/verify-private-beta-candidate.mjs --protected-hosted-qa
-node scripts/rehearse-private-beta-hosted.mjs --scoped-delta
+if ! node scripts/rehearse-private-beta-hosted.mjs --scoped-delta; then
+  echo 'STOP: Local scoped rehearsal failed before credentials or Cloudflare changes.'
+  exit 1
+fi
 run="${PWD%/sidekick}/../scoped-delta-session"
 [[ ! -e "$run" ]] || { echo 'STOP: An earlier delta attempt must be reconciled before rerunning.'; exit 1; }
 read -r -s -p 'Temporary Project Sherlock Cloudflare token (hidden), then Enter: ' CLOUDFLARE_API_TOKEN </dev/tty

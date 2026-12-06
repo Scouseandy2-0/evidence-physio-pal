@@ -7,7 +7,10 @@
 The owner's read-only Mac output confirmed `49165ebf` at 100%,
 runtime `2026-11-30`, matching protected bindings and billing/pilots
 off. This did not verify other routes, the full asset set or a rollback
-version installed on main. The local scoped-delta rehearsal passed only
+version installed on main. The first Mac scoped rehearsal stopped before credentials: locally
+generated export licence notices vary with installed platform dependencies.
+The exact reviewed notice is now sealed with its original hash; the package
+and rollback hashes are unchanged. The local scoped-delta rehearsal passed only
 the changed code package's footer/save and typed rollback checks.
 The [one disposable QA session](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md#current-read-only-result-and-final-disposable-check)
 requires its own approval. Main stays unchanged.

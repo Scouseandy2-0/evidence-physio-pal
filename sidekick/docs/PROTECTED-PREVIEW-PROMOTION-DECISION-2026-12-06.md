@@ -14,8 +14,9 @@ signed-out denial and protected footer hashes, one fictional save,
 and typed-data protection after switching to the scoped floor using
 the same fictional D1. Exact module bytes are checked before upload.
 It reads the main workers.dev and version-preview settings without
-writing to main, and removes its own fixture. The earlier QA secrets
-were revoked; any fresh token for this run stays local to Terminal.
+writing to main, and removes its own fixture. The archived export notice is used byte-for-byte rather than
+regenerated from Mac-specific optional packages. The candidate and
+rollback hashes are unchanged. The earlier QA secrets were revoked; any fresh token for this run stays local to Terminal.
 Report only `SCOPED DELTA COMPLETE` or the stop phase. A pass is not a
 main stage or traffic authorisation.
 

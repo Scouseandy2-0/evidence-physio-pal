@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {gzipSync as stableGzip} from 'fflate';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
@@ -21,6 +21,17 @@ const heldAssets=/^(?:anatomy(?:[-.]|$)|muscles(?:[-.]|$)|skeleton\b|regional-an
 const publicBranding=/^(?:icon[-.]|manifest\.)/;
 const footer=['support','privacy','storage','terms','cancellation'];
 const type={js:'text/javascript',html:'text/html',css:'text/css',txt:'text/plain'};
+// The normal notice generator scans all installed packages, including OS-specific
+// optional/dev packages. The released export JS and lockfile have exact pins;
+// serve the reviewed notice bytes paired with that release, not host-local text.
+async function readScopedAsset(name){
+ if(name!=='export-third-party.txt')return readFile('web/'+name);
+ const archive=await readFile(new URL('../release/main-scoped-export-notices-2026-12-06.gz.b64',import.meta.url),'ascii');
+ const raw=gunzipSync(Buffer.from(archive,'base64'),{maxOutputLength:128*1024});
+ assert.equal(raw.length,103821,'Sealed export notice length changed');
+ assert.equal(sha256(raw),'49b83ca6e55c328d05827f291ab16027a5237fa432165ca2cd830fd37afee446','Sealed export notice hash changed');
+ return raw;
+}
 
 export async function buildMainScopedPromotion({verifyPin=true}={}){
  execFileSync(process.execPath,['scripts/verify-private-beta-candidate.mjs','--protected-hosted-qa'],{stdio:'pipe'});
@@ -44,7 +55,7 @@ export async function buildMainScopedPromotion({verifyPin=true}={}){
   'Scoped publication handler acquired a dependency outside the approved paths: '+inputModules.join(','));
  assert.doesNotMatch(shared.text,/scrypt-v1\$|password_iterations|PREVIEW_SESSION_SECRET|__Host-psk_|STRIPE_WEBHOOK_SECRET/);
  const files={},packed={};
- for(const [name,content] of [...await assetSet()].sort(([a],[b])=>a.localeCompare(b))){
+ for(const [name,content] of [...await assetSet(readScopedAsset)].sort(([a],[b])=>a.localeCompare(b))){
   if(heldAssets.test(name)||publicBranding.test(name))continue;
   const mime=type[name.split('.').at(-1)];assert.ok(mime&&content.length<=3*1024*1024);
   files[name]={sha256:sha256(content),bytes:content.length};
