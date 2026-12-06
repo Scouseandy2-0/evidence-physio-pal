@@ -87,7 +87,9 @@ This optional control-plane experiment has not been run remotely.
 Local tests exercise wrong weight, a third deployment member, ignored
 override returning plausible bytes, missing/incorrect trace, anonymous
 access failure, altered footer/asset hash, absent rollback file, and paths
-outside the static test scope. The legacy Wrangler source was checked for
+outside the static test scope. Both fictional packages also passed Wrangler 4.169.1 dry runs
+with their ASSETS and Version Metadata bindings, without credentials.
+The legacy Wrangler source was checked for
 the documented exact-header filter. No hosted override, provider logs or
 manifests, authentication change, token request, volume test or supplier
 contact was made. All independent work stayed off main.
