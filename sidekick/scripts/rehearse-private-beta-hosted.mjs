@@ -44,7 +44,7 @@ try{
    {headers:{'x-sidekick-qa':secrets.QA_RUN_TOKEN}}),env,{})).status,404);
   const send=async req=>{
    const r=await module.default.fetch(req,env,{});
-   if(full&&r.status!==404&&req.headers.has('x-sidekick-qa'))assert.equal(r.headers.get('x-sidekick-qa-phase'),variant);
+   if(full)assert.equal(r.headers.get('x-sidekick-qa-phase'),variant);
    return r;
   };
   if(acceptance){

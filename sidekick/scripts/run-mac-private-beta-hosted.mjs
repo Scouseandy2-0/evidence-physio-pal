@@ -7,7 +7,7 @@ import {join,resolve} from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {checkAcceptanceAccess} from './check-private-beta-acceptance-access.mjs';
 import {checkMainScopedHostedDelta} from './check-main-scoped-hosted-delta.mjs';
-import {checkPriorFullBaselineRun,fixtureReadiness,safeFailedStep} from './full-baseline-rollback-guard.mjs';
+import {checkPriorFullBaselineRun,fixtureReadiness,safeFailedStep,checkedFixtureRequest} from './full-baseline-rollback-guard.mjs';
 import {checkFullAssetBaseline} from './check-full-asset-baseline-hosted.mjs';
 import {verify} from './check-private-beta-hosted.mjs';
 
@@ -169,11 +169,9 @@ async function deploy(variant,prior){
   console.log('Open the same URL on MacBook and iPhone. Leave Terminal open. Return here and press Enter to close the test copy.');
  }else if(delta){
   const exhaustive=full&&(!rollbackRetry||variant==='rollback');
-  const send=full?async req=>{
-   const r=await fetch(req,{signal:WATCH(15000)});
-   if(r.status!==404&&req.headers.has('x-sidekick-qa'))assert.equal(r.headers.get('x-sidekick-qa-phase'),variant);
-   return r;
-  }:undefined;
+  const send=full?req=>checkedFixtureRequest(req,variant,{
+   send:r=>fetch(r,{signal:WATCH(15000)}),wait:sleep
+  }):undefined;
   if(exhaustive){step('63 asset hashes and protection');console.log(await checkFullAssetBaseline(pkg,send));}
   step('fictional sign-in and workspace transition');
   console.log(await checkMainScopedHostedDelta(pkg,variant,send,{full:exhaustive}));

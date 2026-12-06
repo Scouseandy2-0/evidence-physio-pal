@@ -85,7 +85,7 @@ const qa=${JSON.stringify(origin)}, main=${JSON.stringify(canonical)}, cutoff=${
 const files=new Set(['/app.js',...${JSON.stringify(baseline?['/owner-account.js','/api/account/security-status','/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png']:[])},'/support.html','/support','/terms.html','/terms','/cancellation.html','/cancellation',...${JSON.stringify(Object.keys(full).map(mappedAssetPath))}]);
 const phase='__PSK_FIXTURE_PHASE__';
 const raw=new Map(${JSON.stringify(Object.keys(full).map(path=>[rawPrefix+path,mappedAssetPath(path)]))});
-const no=()=>new Response(null,{status:404,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow'}});
+const no=()=>new Response(null,{status:404,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow',...(raw.size?{'x-sidekick-qa-phase':phase}:{})}});
 function match(a,b){
  if(!/^[A-Za-z0-9_-]{43}$/.test(a)||!/^[A-Za-z0-9_-]{43}$/.test(b))return false;
  let diff=0;for(let i=0;i<43;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0;

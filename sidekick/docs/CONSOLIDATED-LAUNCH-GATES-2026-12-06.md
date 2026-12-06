@@ -50,7 +50,11 @@ The owner approved the disposable hosted test only. Its candidate inventory,
 asset pass. Both disposable resources were removed and main was unchanged.
 The [targeted rollback follow-up](FULL-ASSET-BASELINE-V1.md#6-december-hosted-candidate-result-and-narrow-rollback-follow-up)
 retains the earlier candidate proof and requires fresh disposable approval,
-not main staging or promotion.
+not main staging or promotion. The 76f8bbb targeted attempt stopped
+before rollback on a candidate gate HTTP 404 (expected 401). Cleanup
+and unchanged main were verified; no cause can be inferred from that
+receipt. QA now distinguishes denials from routing failures and logs
+the failing safe route. No additional hosted attempt has been run.
 
 ### Remaining owner steps, in order
 

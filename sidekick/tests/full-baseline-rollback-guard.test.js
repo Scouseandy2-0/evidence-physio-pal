@@ -23,3 +23,27 @@ test('stop diagnostics never echo provider payload, paths or credentials',()=>{
  assert.deepEqual(safeFailedStep({status:1,stderr:Buffer.from('private text'),message:'command with private details'}),{reason:'child-exit',exit:1});
  assert.deepEqual(safeFailedStep({message:'private text'}),{reason:'operation-failed'});
 });
+
+test('confirmed edge 1042 on a read is retried, but a protected 404 is never recast as a pass',async()=>{
+ const {checkedFixtureRequest}=await import('../scripts/full-baseline-rollback-guard.mjs');
+ let calls=0;
+ const req=new Request('https://fictional.invalid/terms.html');
+ const cf=()=>new Response('error code: 1042',{status:404,headers:{server:'cloudflare'}});
+ const protected404=()=>new Response(null,{status:404,headers:{'x-sidekick-qa-phase':'candidate'}});
+ const r=await checkedFixtureRequest(req,'candidate',{send:async()=>++calls===1?cf():protected404(),wait:async()=>{}});
+ assert.equal(calls,2);
+ assert.equal(r.status,404);
+ calls=0;
+ await assert.rejects(checkedFixtureRequest(req,'candidate',{send:async()=>{
+  calls++;return new Response('other 404',{status:404,headers:{server:'cloudflare'}});
+ },wait:async()=>{}}),e=>e.qaFailure.reason==='unattributed-fixture-response'&&e.qaFailure.route==='/terms.html');
+ assert.equal(calls,1);
+ calls=0;
+ await assert.rejects(checkedFixtureRequest(new Request('https://fictional.invalid/api/workspace',{method:'PUT',body:'{}'}),'candidate',
+  {send:async()=>{calls++;return cf();},wait:async()=>{}}),e=>e.qaFailure.reason==='cloudflare-1042');
+ assert.equal(calls,1);
+});
+test('legacy fixture assertions include the exact route in a redacted receipt',()=>{
+ assert.deepEqual(safeFailedStep({code:'ERR_ASSERTION',message:'/support.html status\nprivate text',actual:404,expected:401}),
+  {reason:'verification-mismatch',route:'/support.html',observedStatus:404,expectedStatus:401});
+});

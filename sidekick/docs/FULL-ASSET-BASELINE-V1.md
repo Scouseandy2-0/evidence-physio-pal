@@ -166,3 +166,22 @@ marks authenticated test responses by phase so a stale edge response can
 never certify rollback, and prints only the failed step/category and a
 safe pathname or HTTP status when applicable. No main module or active
 deployment changes, and no raw Wrangler or credential data in the receipt.
+
+The targeted `76f8bbb` run did not reach rollback. The new candidate
+fixture passed its first phase-marked readiness probe, then returned a
+404 where one of the anonymous application gate reads required 401.
+The receipt did not record which route or whether the 404 came from
+Cloudflare, the QA wrapper or the application, so it does not establish
+a cause. Candidate and rollback receipts are null for that attempt.
+Both temporary resources were removed; the incumbent and disabled
+Version URLs were confirmed unchanged. Keep the original candidate pass.
+
+The follow-up fixture now proves provenance even for anonymous denials
+with a QA-only phase marker; the 404 never counts as a successful 401.
+It records the failing safe route and status in the redacted receipt.
+Only reads may be retried, and only on an exact Cloudflare 1042 routing
+signature or a known stale candidate phase during rollback. A marked
+application 404 or other unattributed response stops immediately. No
+sign-in POST or workspace PUT is replayed. The exact application Worker,
+static manifest, prior evidence and required approval scope do not
+change. No fresh fixture has been started after this receipt.
