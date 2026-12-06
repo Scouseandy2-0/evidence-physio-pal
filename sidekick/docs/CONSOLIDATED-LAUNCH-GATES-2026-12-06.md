@@ -2,7 +2,38 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: repeatable QA package and narrow review packets
+## Latest checkpoint: opt-in preferences lifecycle (local only)
+
+Starting source `55a5aac7e36f6deb6be3e4cf1dc71d48e976858a`. The exact
+clean-build preview Worker (`253778cf…`) passed a Workerd rehearsal with
+two fictional accounts and two separate sessions for one of them. No
+production application or migration source changed.
+
+- Both settings off: normal workspace and account export work without
+  either optional table. A prematurely enabled flag does not stop
+  workspace access when its table is missing.
+- Each pilot works independently. With both on, stale saves for a learning
+  goal/bookmarks or institutional shortcut do not overwrite newer choices.
+  Separate accounts see and change only their own preferences.
+- Rolling flags off pauses the endpoints, but stored preferences remain
+  in the private account export and reappear when restored. No
+  workspace revision or learning record changes during the exercise.
+- Removing the institutional shortcut is reflected in the account export.
+  Account logout affects one session only; deleting the fictional member
+  removes both of their settings while the other account is unchanged.
+
+Reproduce from `sidekick/` after the latest
+[clean-build verification](PRIVATE-BETA-HOSTED-PREFLIGHT-2026-12-06.md):
+set `SIDEKICK_MINIFLARE` to the local install path for pinned
+`miniflare@5.20261127.1-beta`, then
+`node scripts/check-preference-lifecycle-local.mjs`. The script changes
+bindings in a **single disposable local Workerd and D1**; no proof of
+durability across hosted rollout or process replacement is inferred.
+Only fictional test authentication, no external calls, secrets from the
+owner, or deployed changes. Hosted opt-in acceptance remains open and
+the pilots stay off. No new owner request, admission or spend.
+
+## Earlier checkpoint: repeatable QA package and narrow review packets
 
 Starting source: `5a32f48caa3ec32e783f2c4cd39c06415bafbbc8`. A fresh
 install caught a pin mismatch from the preceding local linked-dependency
