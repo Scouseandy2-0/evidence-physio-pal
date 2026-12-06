@@ -17,9 +17,12 @@ No migration, traffic change, real data write or new expenditure.
 1. **MacBook and iPhone.** When ready, approve one protected, disposable
    device-only fixture. The [walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
    is now prepared around the exact staged Worker code, not the raw
-   full-source build. The local access rehearsal passed; no new fixture
-   has been created. Cross-device saves already passed. Check the repaired
-   footer links and only the remaining device flows not explicitly confirmed.
+   full-source build. On 6 December the owner reported the scoped fixture
+   opened and later returned `ACCEPTANCE FIXTURE CLOSED: cleanup verified;
+   main preview unchanged.` Closure does not confirm human acceptance.
+   Cross-device saves already passed. Await the owner's repaired footer and
+   remaining device observations, and call the latest token revoked only
+   after confirmation.
 2. **Stripe sandbox, separate session.** Local verification passed: the
    guarded test handler and real SDK signature verifier accepted a simulated
    signed renewal against a loopback provider, handled replay and the
