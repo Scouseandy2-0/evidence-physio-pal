@@ -1,6 +1,16 @@
 # Protected preview promotion · prepared locally, not authorised
 
-## Current read-only result and final disposable check
+## Current result: hosted delta passed, no main write
+
+The owner supplied the following Mac output for source `c885262c`:
+`SCOPED DELTA COMPLETE: footer, typed rollback and cleanup verified;
+main preview unchanged.` The scoped candidate’s protected footer,
+app asset and fictional save, and the floor’s typed-data preservation
+and stale-save denial, were all observed on Cloudflare Free. The runner
+removed its temporary Worker and D1. This is the scoped hosted pass,
+not evidence that either version is saved on the main Worker.
+
+## Earlier read-only result and disposable procedure
 
 The owner ran readback from `f4470149`. The expected `49165ebf`
 was at 100%; protected bindings and runtime matched; billing and
@@ -77,8 +87,9 @@ signed-out denial, and asset bytes. No claim of a main hosted retest.
    fixture: exact bytes and Free runtime budget, signed-out denial,
    direct Help/Terms/Cancellation, and same-D1 typed-save rollback. No
    restored database or broad retesting. Leave all optional switches off.
-3. **Approve staging separately.** After the hosted delta and route
-   evidence, ask once before any main write. Use a **code-only inactive
+3. **Approve staging separately.** The hosted delta is done. Confirm
+   the current route settings and branch pins, then ask once before
+   any main write. Use a **code-only inactive
    Save**, like the existing verified main process. Stage the floor and
    candidate, no public version URL; use no DB migration, binding
    replacement, or asset-folder upload. Read back exact uploaded code
@@ -96,9 +107,10 @@ signed-out denial, and asset bytes. No claim of a main hosted retest.
    roll back code on the *same* D1. Do not revert to the archived
    incumbent or restore D1. Record scope and exact result.
 
-**Hold:** scoped package and typed rollback pass locally. Current host
-configuration readback, affected hosted smoke, and separate approval
-remain. No account changes, deployment or access expansion performed.
+**Hold:** the main preview readback and the affected hosted smoke passed.
+Neither package is staged on main; review route/asset retention in that
+specific inactive save and request separate approval. No account
+changes, deployment or access expansion performed.
 
 ## Device acceptance still not explicit
 

@@ -2,7 +2,19 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current checkpoint: main metadata matches; scoped-delta fixture prepared
+## Current checkpoint: scoped hosted delta passed; main staging not authorised
+
+The owner's Mac readback for `c885262c` reports the scoped footer routes,
+exact signed-in app asset, fictional save and typed-data rollback passing
+on Cloudflare Free, using the same fictional D1. The Worker and D1 were
+removed and the main preview remained unchanged. No need to repeat the
+old release QA, scoped delta or device walkthrough. The exact separately
+pinned pair is available for inactive staging **only after separate
+approval**. Staging must retain the original asset set and bindings; a
+second approval is required before any traffic change. See the
+[controlled promotion plan](PROTECTED-PREVIEW-PROMOTION-DECISION-2026-12-06.md).
+
+## Earlier checkpoint: main metadata matches; scoped-delta fixture prepared
 
 The owner's read-only Mac output confirmed `49165ebf` at 100%,
 runtime `2026-11-30`, matching protected bindings and billing/pilots
