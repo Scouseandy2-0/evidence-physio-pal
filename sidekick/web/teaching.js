@@ -1,4 +1,4 @@
-import { citation } from './research.js';
+import { citation, paperReference, doiPaperID } from './research.js';
 export const readingLabels = { notRead: 'Not yet read', notRecorded: 'Reading basis not recorded', abstract: 'Abstract only', fullText: 'Full text' };
 export function suggestedAgenda(minutes) {
   if (!Number.isInteger(minutes) || minutes < 5 || minutes > 480) throw new Error('Use a session length from 5 to 480 minutes.');
@@ -19,6 +19,20 @@ export function teachingSource(paper, appraisal) {
     && (appraisal.paperId == null || appraisal.paperId === 'MED:' + paper.pmid) ? appraisal : null;
   const readingBasis = ['notRead', 'abstract', 'fullText'].includes(matching?.basis) ? matching.basis : 'notRecorded';
   return { pmid: paper.pmid, title: paper.title, citation: citation(paper).slice(0,20000), readingBasis, retracted: paper.retracted === true || matching?.sourceRetracted === true, attachedAt: new Date().toISOString() };
+}
+// Store this as ordinary guidance text, not as a structured PMID source.
+export function teachingDOINote(guidance,paper,{retracted=false}={}) {
+  const ref=paperReference(paper?.id);
+  if(!ref?.doi||paper.pmid||doiPaperID(paper.doi)!==paper.id)throw Error('Choose a saved DOI-only paper.');
+  const line='Original DOI: '+ref.url;
+  if(guidance.split(/\r?\n/).some(value=>value.trim()===line))return guidance;
+  const safeTitle=String(paper.title||'').replace(/[\p{Cc}\p{Cf}\s]+/gu,' ').trim();
+  if(!safeTitle)throw Error('This paper has no usable title.');
+  const note=['Paper to check: '+safeTitle,line,'Reading basis not recorded. Check current publication status before use.',
+    ...(paper.retracted===true||retracted?['WARNING: Source marked as retracted. Check the original notice before use.']:[])].join('\n');
+  const next=guidance?guidance+'\n\n'+note:note;
+  if(next.length>6000)throw Error('This citation will not fit. Shorten the existing guidance before adding it.');
+  return next;
 }
 // Count only clearly timed items. Untimed items remain visible and should
 // not be treated as having zero time or as evidence of delivered teaching.

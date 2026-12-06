@@ -17,7 +17,7 @@ import { searchWorkspace, workspaceTypes } from './workspace-search.js';
 import { readingDefaults, loadReading, saveReading, applyReading, watchReadingStorage } from './reading.js';
 import { filterReflections, portfolioSummary, portfolioHTML, portfolioMarkdown, followUpSummary, assignReviewDate, clearReviewDate, localDay, dashboardLearningMonth, dashboardLibrary, monthlyGoalOptions, readMonthlyGoal, saveMonthlyGoal } from './portfolio.js';
 import { newStudySet, cardFromNotes, saveStudyCard, rateStudyCard, studyMarkdown, filterStudyCards, revisionReturn, learningBookmarks, toggleLearningBookmark, scheduledRevision, createLearningPreferenceClient } from './study.js';
-import { newTeachingPlan, teachingSource, teachingMarkdown, suggestedAgenda, readingLabels } from './teaching.js';
+import { newTeachingPlan, teachingSource, teachingMarkdown, teachingDOINote, suggestedAgenda, readingLabels } from './teaching.js';
 import { loadOriginalAbstract, applyOriginalAbstract, retainSourceWarning, libraryRouteURL, readLibraryChoice, saveLibraryChoice, doajLookupURL } from './paper-details.js';
 import { newAppraisal, appraisalFields, basisLabels, reflectionFromAppraisal, appraisalMarkdown, appraisalReadingLinks } from './appraisal.js';
 import { WorkspaceSync } from './sync.js';
@@ -1776,6 +1776,27 @@ function teachingEditor() {
   const draft=editDrafts.view(editKey('teachingPlans',t),t);
   const fields = [['objectives','Learning objectives','What should learners be able to explain, question or do after the session?'],['agenda','Agenda','Check that the timings in your edited agenda fit the planned session length.'],['discussion','Fictional case or discussion question','Use a fictional scenario or general question. Do not enter identifiable patient information.'],['preparation','Facilitator preparation','What do you need to read, check or prepare before teaching?'],['takeaways','Takeaways and next action','What should the group take away, and what uncertainty or follow-up remains?'],['guidance','Guidance or other references to check','Record guideline titles, versions, URLs and any local pathway you need to verify.']];
   main.innerHTML = `${intro('FROM EVIDENCE TO TEACHING', 'Build a useful session.', 'Your plan saves as you type. Check the save status above for confirmation.')}<div class="button-row" style="margin-bottom:20px"><a class="text-button" href="#fcp">All teaching sessions</a><button class="button secondary" id="export-teaching">Markdown (.md)</button><button class="button secondary" type="button" id="teaching-reflect">Start CPD reflection</button></div><div class="notice">Draft planning workspace. Source attachment does not verify clinical content or establish study quality. Review the original papers and complete the plan before delivery.</div><form id="saved-teaching-form" class="card form-card"><div class="field"><label for="session-title">Session title</label><input id="session-title" data-session-field="title" maxlength="180" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="session-audience">Audience</label><input id="session-audience" data-session-field="audience" maxlength="120" value="${esc(draft.audience)}" placeholder="e.g. FCP team or student journal club"></div><div class="field"><label for="session-minutes">Planned duration in minutes</label><input id="session-minutes" data-session-field="minutes" type="number" min="5" max="480" value="${draft.minutes}" aria-describedby="session-time-hint"><p class="subtle" id="session-time-hint">5–480 minutes. Learning time is not automatically added to CPD.</p></div></div>${fields.map(([key,label,hint]) => `<div class="field"><label for="session-${key}">${label}</label><p class="subtle" id="session-hint-${key}">${hint}</p><textarea id="session-${key}" data-session-field="${key}" maxlength="6000" aria-describedby="session-hint-${key}">${esc(draft[key])}</textarea></div>`).join('')}</form><section class="card" style="margin-top:20px"><h2>Attach real paper references</h2><p>Choose a paper saved in your library. Citations and original links are retained with this plan, even if you later remove the paper from your library.</p><div class="field"><label for="session-paper">Saved PubMed paper</label><select id="session-paper"><option value="">Choose a saved paper</option>${workspace.saved.filter(p=>p.pmid).map(p => `<option value="${esc(p.id)}">${esc(p.title)} · PMID ${esc(p.pmid)}</option>`).join('')}</select></div><div class="button-row"><button class="button secondary" id="attach-session-paper" ${workspace.saved.some(p=>p.pmid) ? '' : 'disabled'}>Attach selected paper</button><a class="text-button" href="#research">Find more papers</a></div><div id="session-sources"></div></section><div class="button-row" style="margin-top:20px"><button class="danger-button" id="remove-teaching">Remove this session</button></div>`;
+  const doiPapers=workspace.saved.filter(p=>!p.pmid&&paperReference(p.id)?.doi);
+  if(doiPapers.length){
+    const alternatives=document.createElement('section');
+    alternatives.className='card';
+    alternatives.innerHTML=`<h2>DOI-only papers</h2><p>Add a paper to the guidance notes. This keeps the DOI for checking later; it does not record that the paper was read, or attach it as a PubMed reference.</p><div class="field"><label for="session-doi-paper">Saved DOI-only paper</label><select id="session-doi-paper"><option value="">Choose a paper</option>${doiPapers.map(p=>`<option value="${esc(p.id)}">${esc(p.title)} · ${esc(p.doi)}</option>`).join('')}</select></div><button class="button secondary" type="button" id="add-session-doi-note">Add to guidance notes</button>`;
+    main.querySelector('#session-sources').closest('section').after(alternatives);
+    alternatives.querySelector('#add-session-doi-note').onclick=()=>{
+      const selected=alternatives.querySelector('#session-doi-paper').value;
+      const p=workspace.saved.find(p=>p.id===selected);
+      const notes=main.querySelector('#session-guidance');
+      if(workspace.teachingPlans.find(plan=>plan.id===t.id)!==t){toast('The session changed. Reopen it before adding a reference.');return;}
+      try{
+        const next=teachingDOINote(notes.value,p,{retracted:workspace.appraisals.some(a=>a.paperId===selected&&a.sourceRetracted===true)});
+        if(next===notes.value){toast('That DOI is already in the guidance notes.');return;}
+        notes.value=next;
+        const queued=saveEditorFields('teachingPlans',t,{guidance:next});
+        notes.focus();notes.setSelectionRange(next.length,next.length);
+        toast(queued?'DOI note queued for saving.':'DOI note kept in this tab. Check the save status.');
+      }catch(error){toast(error.message);}
+    };
+  }
   document.querySelector('#saved-teaching-form').onsubmit = e => e.preventDefault();
   const durationInput=document.querySelector('#session-minutes');
   const durationStatus=document.createElement('p');durationStatus.id='session-duration-status';durationStatus.setAttribute('role','status');durationInput.after(durationStatus);

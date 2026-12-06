@@ -225,6 +225,39 @@ try{
   await go('library');
   checks.push('local screenshots saved for 13 workspaces, 3 editors, 7 dialogs and 5 information pages at two viewports');
  }
+ // Seed an existing DOI-only record in the disposable fixture only.
+ // The actual workspace route remains flags-off during the subsequent save.
+ const doiPaper=(await import('../web/research.js')).openAlexDOIPaper({
+  id:'https://openalex.org/W42',doi:'10.1234/DOI-only-fixture',title:'Fictional DOI-only QA paper',retracted:true
+ });
+ const {DatabaseSync}=await import('node:sqlite');
+ const fixtureDB=new DatabaseSync(join(dataDir,'preview.sqlite'));
+ try{
+  const owner='local-preview-user', row=fixtureDB.prepare('SELECT data FROM workspaces WHERE owner_id=?').get(owner);
+  const existing=JSON.parse(row.data);
+  const updated={...existing,saved:[...existing.saved,doiPaper]};
+  fixtureDB.prepare('UPDATE workspaces SET data=?, revision=revision+1 WHERE owner_id=?').run(JSON.stringify(updated),owner);
+ }finally{fixtureDB.close();}
+ await page.setViewportSize({width:390,height:844});
+ await page.reload(); await saved();
+ assert.ok((await workspace()).saved.some(p=>p.id===doiPaper.id));
+ await go('fcp');
+ const planButton=page.locator('[data-open-teaching]').first();
+ const planId=await planButton.getAttribute('data-open-teaching');
+ await planButton.click();
+ await page.locator('#session-doi-paper').selectOption(doiPaper.id);
+ const beforeNote=(await workspace()).teachingPlans.find(p=>p.id===planId);
+ await page.locator('#add-session-doi-note').click();
+ await page.waitForFunction(()=>document.querySelector('#session-guidance')?.value.includes('https://doi.org/10.1234/doi-only-fixture'));
+ await saved();
+ const afterNote=(await workspace()).teachingPlans.find(p=>p.id===planId);
+ assert.ok(afterNote.guidance.startsWith(beforeNote.guidance));
+ assert.match(afterNote.guidance,/Source marked as retracted/);
+ assert.deepEqual(afterNote.sources,beforeNote.sources);
+ assert.match(await file('docx'),/https:\/\/doi.org\/10.1234\/doi-only-fixture/);
+ await page.locator('#add-session-doi-note').click();
+ assert.equal((await workspace()).teachingPlans.find(p=>p.id===planId).guidance,afterNote.guidance);
+ checks.push('existing DOI-only paper becomes a nonduplicated guidance note at 390px, without a fake PMID or new DOI records');
  // All verification leaves only fictional records in a disposable local DB.
  assert.deepEqual(errors,[]);w=await workspace();
  const result={checkedAt:new Date().toISOString(),scope:'Local Chromium + real local Worker workspace API/temporary SQLite; fictional publication fixtures. No hosted authentication, actual Safari/iPhone, reference-manager import, live-provider, independent content or clinical approval.',browser:browser.version(),checks,downloads,records:{papers:w.saved.length,appraisals:w.appraisals.length,reflections:w.reflections.length,teachingPlans:w.teachingPlans.length,studySets:w.studySets.length},errors};

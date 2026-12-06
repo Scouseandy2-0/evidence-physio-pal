@@ -2,9 +2,48 @@
 
 **Current decision: no public or paid launch.** Anatomy is frozen and not a paid entitlement. This checkpoint supersedes earlier status wording, not the original evidence. No deployment, no Work/Codex delegation, £0 additional expenditure.
 
-## Current local private-beta candidate and decision
+## Latest delta: carry a DOI-only paper into a teaching draft
 
-Baseline: `5530145843ec95b5473a0af722cf898e6cff4c2f`. The commit containing this receipt is the current development candidate. The [31-section audit](PROGRAMME-COMPLETION-MATRIX-2026-12-06.md) traces each original requirement to implementation/evidence and lists the independent work remaining. The first closed-loop private walkthrough is **not cleared for a new cohort** until the exact candidate passes disposable hosted checks and beta access, security/privacy scope and approvals are settled. The last reported main preview remains `49165ebf`; no Cloudflare action in this batch.
+Baseline: `8949dcc7fed015bda6593e089d13090f3eaa7f3e`. When the library
+already contains a DOI-only paper, a teaching plan can add its title and
+canonical DOI to **Guidance or other references to check**. It keeps
+existing text, prevents duplicate additions, honours the length limit
+without truncating, and carries a known retraction warning. The note says
+reading basis has not been recorded. It is a plain-text snapshot, not an
+indexed attachment, labelled full-text access or a clinical claim.
+
+Existing workspace, backup, Markdown and Word/PDF document shapes are
+unchanged. No new reviewer assertion, source lookup, catalogue write,
+provider request, DOI flag, SQL or auth change. The feature does not add
+DOI-only revision card attachments or create more DOI-only library records.
+The existing DOI flags can stay off throughout verification and rollback.
+
+**Verified locally:** 66 focused tests passed. Chromium at 390px saved a
+fictional existing DOI-only source into teaching guidance through the real
+local workspace API with DOI writes off, rejected duplicate insertion,
+and confirmed the canonical DOI in the generated Word file. The packaged
+preview admission and fail-closed checks passed; no hosted result is claimed.
+
+Build instructions below still apply. Use
+`node scripts/verify-private-beta-candidate.mjs --doi-guidance` with
+[the delta's exact local pins](../release/private-beta-doi-guidance-2026-12-06.json).
+The previous pins remain evidence for their earlier bytes. Discard
+neither evidence nor the existing hosted gate, device deferral or owner
+action checklist. No deployment or new expenditure.
+
+For genuine typed attachments, first stage a compatible reader,
+serializer and backup/export path on the permitted rollback floor. Then
+add a versioned write contract that accepts edits and preserves existing
+records with creation paused, rejects older writers for mixed workspaces,
+and proves those cases at the real workspace API. Until every allowed
+rollback target meets that contract, prefer the current text-only note and
+do not enable typed DOI attachment writes. Revision card retraction
+state, recall identity and exact identifier search require their own
+fixture coverage before that feature is approved.
+
+## Earlier local private-beta candidate and standing decision
+
+Baseline: `5530145843ec95b5473a0af722cf898e6cff4c2f`. This section records the earlier local development candidate. The [31-section audit](PROGRAMME-COMPLETION-MATRIX-2026-12-06.md) traces each original requirement to implementation/evidence and lists the independent work remaining. The first closed-loop private walkthrough is **not cleared for a new cohort** until the exact candidate passes disposable hosted checks and beta access, security/privacy scope and approvals are settled. The last reported main preview remains `49165ebf`; no Cloudflare action in this batch.
 
 - **Sync:** a reconnect on the same account used to prefer the disk cache even when the disk refused to write a newer edit. The app now retains the open-tab copy, submits it through the ordinary revision check if it is the only copy, and pauses with both copies exportable if the disk holds different edits or has malformed text. Retrying doesn't indefinitely nest the same recovery data. No storage schema, API, account/session or opt-in flag changed.
 - **Teaching → CPD:** a plan can now open an explicit reflection draft with the session title and teaching category, but no planned minutes, fictional case, or written learning are copied. No record is created until an actual reflection is saved. Existing caps and another in-progress draft are respected. Wording is consistent with [HCPC's accurate CPD record standard](https://www.hcpc-uk.org/standards/standards-of-continuing-professional-development/); no clinical learning material, approval or competency claim was changed.

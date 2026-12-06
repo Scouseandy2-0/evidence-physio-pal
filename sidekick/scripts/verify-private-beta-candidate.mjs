@@ -4,7 +4,10 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const manifest=JSON.parse(readFileSync(new URL('release/private-beta-candidate-2026-12-06.json',root),'utf8'));
+const [mode,...extra]=process.argv.slice(2);
+assert.ok((!mode||mode==='--doi-guidance')&&!extra.length,'Unknown local candidate.');
+const manifestName=mode?'private-beta-doi-guidance-2026-12-06.json':'private-beta-candidate-2026-12-06.json';
+const manifest=JSON.parse(readFileSync(new URL('release/'+manifestName,root),'utf8'));
 assert.equal(manifest.deploymentAllowed,false);
 const paths=[
  'package-lock.json','preview/auth.js','worker/accounts.js','worker/password-kdf.js',
@@ -13,6 +16,7 @@ const paths=[
  'web/research.js','web/plans.js','web/portfolio-exports.js','web/support.html',
  'web/privacy.html','web/storage.html'
 ];
+if(mode)paths.push('web/teaching.js');
 assert.deepEqual(Object.keys(manifest.files),paths);
 for(const path of paths) {
  const bytes=readFileSync(new URL(path,root));

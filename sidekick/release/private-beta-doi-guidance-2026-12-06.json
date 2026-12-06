@@ -1,0 +1,80 @@
+{
+  "kind": "private-beta-local-build-with-doi-guidance",
+  "deploymentAllowed": false,
+  "parent": "8949dcc7fed015bda6593e089d13090f3eaa7f3e",
+  "node": "24.22.3",
+  "files": {
+    "package-lock.json": {
+      "sha256": "995782f2182f85d7d6bb95c5d718a5cb4400b47f0f3fa3d5983c6f6d41a1dfb4",
+      "bytes": 86088
+    },
+    "preview/auth.js": {
+      "sha256": "6d419148ac7142723859e27d1f547e6b9c1ce2f4bd9314599bf5e6019626032d",
+      "bytes": 14860
+    },
+    "worker/accounts.js": {
+      "sha256": "23f17464c3fc7bb6c5e988dda311984a0660f1f3ce993c64f5195aaf91b3d33c",
+      "bytes": 60877
+    },
+    "worker/password-kdf.js": {
+      "sha256": "dccfe0fcf3aac6b30b2d0fe705136504d16c18473ecdf01ccbacc2e9bed73732",
+      "bytes": 2281
+    },
+    "dist/server/index.js": {
+      "sha256": "0ffbec6551ac2e409988f8aaac93a164b12a19f56eab485f7459b9cbbb8c75db",
+      "bytes": 19207858
+    },
+    "dist-preview/server/index.js": {
+      "sha256": "bb75c225d16e67f8eec6c8563bcda31fc2ce8f1748e8d9e8a239d8f95eba261c",
+      "bytes": 1782754
+    },
+    "web/index.html": {
+      "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c",
+      "bytes": 3880
+    },
+    "web/app.js": {
+      "sha256": "8fd6b36ebbf39447b5dd9fde29f9af445c17e6abb2bfe79d4a5b81c530be901c",
+      "bytes": 325791
+    },
+    "web/styles.css": {
+      "sha256": "4346e3c9026f94c5de1bce051b7feaf04fa261975749d7eae4d10fd5f0dad76b",
+      "bytes": 44988
+    },
+    "web/sync.js": {
+      "sha256": "63dd1f022aaea69405b604dc0f56cdb151b5b5afd38553622ddab0a220d89c2c",
+      "bytes": 19865
+    },
+    "web/study.js": {
+      "sha256": "1ff44de32097ff07967349517fa76fd3e1ca476e404a96eb7475bfb38dcddcf7",
+      "bytes": 11484
+    },
+    "web/research.js": {
+      "sha256": "66fe350279265a7d8aec80eecab2dbb996562ed026fa12463b685dcbecc3b8aa",
+      "bytes": 19215
+    },
+    "web/plans.js": {
+      "sha256": "566b2e29cb392b3c44f8b66a978c5a88fa640f5ba733f3ca8989e3f91299733e",
+      "bytes": 1752
+    },
+    "web/portfolio-exports.js": {
+      "sha256": "ac51d7b3fc28ff82e69449f07ccd4b91f93c7cc8fe6d8ba5a6354a6d47b2ff29",
+      "bytes": 1974209
+    },
+    "web/support.html": {
+      "sha256": "b1d7be1512af6d337e0d59f825615fe40643e34499af468346718ab1ea8d954c",
+      "bytes": 10317
+    },
+    "web/privacy.html": {
+      "sha256": "3c1274599d6ba96068132d7c1959c224e8560c5144a2da1767fbf15f028eaf88",
+      "bytes": 12411
+    },
+    "web/storage.html": {
+      "sha256": "c47d0ab31977aafad9690de167aecf26892a772416f5d57c57a81ef5463be8d7",
+      "bytes": 3830
+    },
+    "web/teaching.js": {
+      "sha256": "08eae262d285c6eef9ea00952b90913ed3d7e0ba5c919caa2a59d3f279f612ca",
+      "bytes": 6663
+    }
+  }
+}
