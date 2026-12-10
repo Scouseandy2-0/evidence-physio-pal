@@ -1,0 +1,177 @@
+{
+  "kind": "integrated-protected-promotion",
+  "recordedAt": "2026-12-10T20:52:47.963806+00:00",
+  "candidate": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "compatibleRollback": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+  "percentage": 100,
+  "trafficTransitionVerified": true,
+  "promotionMethod": "Cloudflare dashboard: exact existing candidate row, Promote version, reviewed 100% dialog, one final submission; successful notification and fresh completed Active deployment readback",
+  "promotionSubmissions": 1,
+  "versionUploads": 0,
+  "preflight": {
+    "kind": "exact-integrated-protected-promotion",
+    "startedAt": "2026-12-10T20:44:18.122Z",
+    "candidate": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+    "floor": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+    "uploads": 0,
+    "databaseWrites": 0,
+    "trafficWrites": [],
+    "checks": [
+      {
+        "kind": "traffic",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "versions": [
+          {
+            "version_id": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+            "percentage": 100
+          }
+        ],
+        "at": "2026-12-10T20:44:34.366Z"
+      }
+    ],
+    "postPromotionAccepted": false,
+    "preflightVerified": true,
+    "exactSourceSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+    "bindingsPreserved": 15,
+    "oauth": {
+      "logoutCompleted": true,
+      "localCredentialsAbsent": true,
+      "serverRevocationVerified": true,
+      "serverStatus": 403,
+      "providerErrorCodes": [
+        9109
+      ]
+    }
+  },
+  "preflightControllerLimit": "The temporary stdin controller reached EOF after preflight, performed zero mutations and revoked OAuth. No POST was retried. Existing authenticated dashboard performed the one approved traffic switch. Temporary controller was not adopted as release tooling.",
+  "freshPostPromotion": {
+    "authenticatedWorkspace": true,
+    "pathways": [
+      "Student",
+      "Professional",
+      "Advanced"
+    ],
+    "originalGeneralOverviewRestored": true,
+    "researchControlsLoaded": true,
+    "cpdPortfolioLoaded": true,
+    "protectedPageHeadings": {
+      "/support": "Help & support",
+      "/terms": "Terms of use",
+      "/cancellation": "Cancellation and refund policy"
+    },
+    "fictionalReflection": {
+      "created": 1,
+      "savedToAccount": true,
+      "presentAfterReload": true,
+      "removed": 1,
+      "accountUnchanged": true,
+      "allOriginalWorkspaceDataIdenticalAfterCleanup": true,
+      "workspaceSHA256": "afd404872df83d57f97d97d8742b5eb7ab19fb1a1b8c67aaf5ff98f5d0a5ccc9",
+      "revisionAdvance": 2,
+      "remainingFictionalRecords": 0
+    },
+    "anonymousSecurity": {
+      "checks": [
+        {
+          "path": "/app.js",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/career-pathways.js",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/paper-details.js",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/styles.css",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/owner-account.js",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/api/workspace",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/support",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/terms",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        },
+        {
+          "path": "/cancellation",
+          "status": 401,
+          "cacheControl": "no-store, private",
+          "nosniff": "nosniff"
+        }
+      ],
+      "rejected": 0,
+      "allProtected": true,
+      "untrustedIdentityHeadersDenied": true,
+      "spoofStatus": 401
+    },
+    "finalDashboardReadback": {
+      "activeVersionPrefix": "1a4cee63",
+      "allocatedPercentage": 100,
+      "reportedErrorRatePercentage": 0
+    }
+  },
+  "integrityEvidence": {
+    "exactCandidateCodeReadbackSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+    "immutableCandidateAndFloorEtagsMatched": true,
+    "all15BindingsAndRuntimeCompared": true,
+    "globalSettingsAndWorkerFirstRoutingChecked": true,
+    "versionURLsDisabledInPreflight": true,
+    "all64ExistingVersionsPresentInPreflight": true,
+    "accepted64File33OverrideManifestAndHashesRetained": true,
+    "fullInventoryRehashedAfterPromotion": false,
+    "directAssetViewerLimit": "Normal direct app.js document navigation returned net::ERR_BLOCKED_BY_CLIENT in the browser. No bypass or alternate raw asset transport was attempted. Authenticated application modules rendered normally; integrity rests on the exact immutable Worker readback and accepted staged asset completion receipts, not fresh per-asset signed-in hashes."
+  },
+  "evidenceLimits": {
+    "newTwoAccountJourney": false,
+    "accountIsolation": "Fresh anonymous denial and untrusted fictional identity-header rejection; accepted hosted two-account/isolation/stale-write evidence retained for byte-preserved authentication/API code.",
+    "researchToCPDFullJourneyRepeated": false,
+    "researchToCPD": "Accepted integrated hosted journey retained; fresh main smoke covers research controls and fictional CPD persistence/cleanup.",
+    "nativeDeviceAcceptance": "outstanding",
+    "historicalEquivalenceClaimed": false,
+    "postPromotionApiTrafficReadback": false,
+    "postPromotionTrafficReadback": "Fresh completed Cloudflare dashboard Active deployment; no new API readback claimed."
+  },
+  "oauth": {
+    "logoutCompleted": true,
+    "localCredentialsAbsent": true,
+    "serverRevocationVerified": true,
+    "serverStatus": 403,
+    "providerErrorCodes": [
+      9109
+    ]
+  },
+  "rollbackNeeded": false,
+  "optionalFeaturesEnabled": false,
+  "secretsOrBindingsChanged": false,
+  "schemaChanges": false,
+  "liveBilling": false,
+  "additionalSpendGBP": 0
+}

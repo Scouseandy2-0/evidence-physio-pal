@@ -1,4 +1,38 @@
-# Current continuation · 10 December 2026 · promotion approved, access blocked
+# Current continuation · 10 December 2026 · protected integrated release promoted
+
+## Protected integrated candidate promoted · 10 December 2026
+
+Candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` now serves **100%** of the existing
+protected preview. [Scoped promotion evidence](../qa/evidence/integrated-protected-promotion-2026-12-10.json).
+Fresh API preflight verified exact candidate source SHA `f24b970c…`, both immutable
+version ETags, all 15 bindings, runtime/global settings, Worker-first protection,
+closed Version URLs and retained versions. One dashboard promotion was submitted;
+fresh completed Active deployment readback confirms candidate at 100%. No upload.
+
+Normal signed-in workspace, all three pathways, research controls, CPD and protected
+Help/Terms/Cancellation passed. One fictional reflection saved, survived reload and
+was removed; the entire original workspace hash is identical after cleanup, with
+revision advanced twice. General Overview restored. Nine anonymous routes deny 401
+with private/no-store and nosniff; fictional untrusted identity headers also deny.
+Prior full asset/hosted workflow/isolation evidence is retained, not repeated.
+Direct raw JS viewing is blocked by the browser client; no fresh per-asset signed-in
+hash claim is made. Exact immutable code and accepted manifest/completion receipts
+supply integrity provenance. New two-account/full research journeys were not rerun.
+
+Temporary OAuth logout, local credential absence and server rejection (403/9109)
+passed. The stdin preflight controller exited without mutations and revoked OAuth;
+the already authenticated dashboard then performed the single traffic change.
+No rollback was needed; only `5ed77f21-5639-4b18-9c8a-969ab7f72e28` remains the
+approved failure rollback. Never restore D1. No billing, optional activation,
+credential/configuration change, public launch, anatomy work or expenditure.
+
+[Consolidated native-device walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
+remains outstanding. Browser-hosted evidence is not physical-device acceptance.
+Earlier access-blocker entries below are superseded history; do not repeat sign-in,
+staging, full suites or promotion. Do not interpret the legacy footer release label
+as a code hash or a new password/passkey activation.
+
+## Earlier access-blocker checkpoint (superseded)
 
 **Resumed read-only traffic check:** the freshly loaded Cloudflare dashboard still shows `49165ebf` at **100%**, with `1a4cee63` and `5ed77f21` Ready and inactive. Promotion did not occur during the allowance interruption. Remote branch remains `ca7f0c4`. The application access blocker remains unresolved; no cloud mutations or new OAuth grant. The cached Wrangler entry point was absent after workspace restart, so a fresh OAuth status check could not run; prior server-revocation evidence is preserved without a new claim.
 

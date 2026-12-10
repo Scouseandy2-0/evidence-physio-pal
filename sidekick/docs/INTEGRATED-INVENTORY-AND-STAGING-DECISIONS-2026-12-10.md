@@ -1,5 +1,12 @@
 # Integrated inventory accepted · inactive staging complete
 
+**Subsequent execution:** the exact candidate below was promoted once to 100% of
+the protected preview. [Promotion and scoped post-check evidence](../qa/evidence/integrated-protected-promotion-2026-12-10.json)
+supersedes the earlier access hold. No re-upload, settings/secret change or rollback.
+Fictional-record cleanup preserved every original workspace record; OAuth was
+revoked and the prior token rejected. Native acceptance remains separate. The
+older pending-decision/access wording below is historical evidence only.
+
 **Subsequent promotion decision:** Andrew accepted staging commit `ca7f0c4` and
 approved the exact candidate below at 100%, separately authorising the exact floor
 if mandatory post-promotion checks fail. Approval remains valid, but execution has

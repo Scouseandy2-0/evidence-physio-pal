@@ -4,6 +4,40 @@
 
 ## Current engineering checkpoint · 10 December 2026
 
+## Protected integrated candidate promoted · 10 December 2026
+
+Candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` now serves **100%** of the existing
+protected preview. [Scoped promotion evidence](../qa/evidence/integrated-protected-promotion-2026-12-10.json).
+Fresh API preflight verified exact candidate source SHA `f24b970c…`, both immutable
+version ETags, all 15 bindings, runtime/global settings, Worker-first protection,
+closed Version URLs and retained versions. One dashboard promotion was submitted;
+fresh completed Active deployment readback confirms candidate at 100%. No upload.
+
+Normal signed-in workspace, all three pathways, research controls, CPD and protected
+Help/Terms/Cancellation passed. One fictional reflection saved, survived reload and
+was removed; the entire original workspace hash is identical after cleanup, with
+revision advanced twice. General Overview restored. Nine anonymous routes deny 401
+with private/no-store and nosniff; fictional untrusted identity headers also deny.
+Prior full asset/hosted workflow/isolation evidence is retained, not repeated.
+Direct raw JS viewing is blocked by the browser client; no fresh per-asset signed-in
+hash claim is made. Exact immutable code and accepted manifest/completion receipts
+supply integrity provenance. New two-account/full research journeys were not rerun.
+
+Temporary OAuth logout, local credential absence and server rejection (403/9109)
+passed. The stdin preflight controller exited without mutations and revoked OAuth;
+the already authenticated dashboard then performed the single traffic change.
+No rollback was needed; only `5ed77f21-5639-4b18-9c8a-969ab7f72e28` remains the
+approved failure rollback. Never restore D1. No billing, optional activation,
+credential/configuration change, public launch, anatomy work or expenditure.
+
+[Consolidated native-device walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md)
+remains outstanding. Browser-hosted evidence is not physical-device acceptance.
+Earlier access-blocker entries below are superseded history; do not repeat sign-in,
+staging, full suites or promotion. Do not interpret the legacy footer release label
+as a code hash or a new password/passkey activation.
+
+### Historical pre-promotion access checkpoint
+
 ### Promotion approved · execution blocked before traffic change
 
 Andrew accepted `ca7f0c4` and authorised candidate
@@ -145,8 +179,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
 | 8 Release engineering | Integrated package reproducible and hosted-verified; bounded version-only writer staged exact floor then candidate with strict inheritance, code/asset receipts and unchanged traffic. |
-| 9 Promotion | Exact candidate 1a4cee63 at 100% and conditional rollback to floor 5ed77f21 approved. Not executed: normal authenticated application verification access blocked; dashboard still shows incumbent at 100%. |
-| 10 Career pathways | Student/Professional/Advanced dashboards passed hosted and are now staged inactive. Main traffic promotion and native acceptance pending. |
+| 9 Promotion | Exact integrated candidate 1a4cee63 promoted once to 100%. Fresh dashboard readback and targeted signed-in/anonymous smoke passed; exact floor 5ed77f21 remains failure-only rollback. |
+| 10 Career pathways | Student/Professional/Advanced dashboards verified on promoted protected preview; original browser preference restored. Native acceptance remains separate. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
 | 12 Unified workflow | Hosted real fictional save/appraisal/linked-CPD progress and duplicate-safe resume passed, with synthetic research interception. Earlier actual filtered PDF/Word evidence retained; no real entitlement claim. |
 | 13 Providers/DOI | Existing tests/caps retained; provider and typed-write pilots remain off and separately gated. |
@@ -167,8 +201,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
 | 30 Evidence | Immutable local/hosted evidence retained; main staging and read-only reconciliation saved, including original 100146 stop and exact code/config closure. No new physical-device claim. |
-| 31 Order/gates | Inventory accepted, staging complete, exact-ID promotion/conditional rollback approved. Execution awaits supported application sign-in; native/independent/provider gates remain distinct. |
-| 32 Standing scope | Exact protected promotion and failure-only rollback approved; no execution yet. Existing evidence preserved. No new fixture, live billing, anatomy, optional activation, outreach, spend or delegation authorised. |
+| 31 Order/gates | Inventory, staging and protected promotion executed under separate approvals. Native/independent/provider gates remain distinct. |
+| 32 Standing scope | Protected candidate promoted, one fictional-record save/cleanup verified, OAuth revoked. No public launch, new fixture, live billing, anatomy, optional activation, outreach, spend or delegation authorised. |
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
@@ -176,10 +210,9 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
    acknowledgement recorded. No repeated owner action is needed.
 2. **Inactive staging complete:** exact candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`
    and floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28`, verified and inactive.
-3. **Promotion approved, access blocked:** candidate at 100% and exact compatible
-   rollback on mandatory failure are authorised. Restore supported normal preview
-   sign-in; the secure request was interrupted and recovery hit browser policy.
-   No new promotion decision is needed. No traffic change has occurred.
+3. **Protected promotion complete:** exact candidate at 100%; scoped post-promotion
+   checks, fictional-record cleanup and OAuth revocation recorded. No repeated
+   login, upload, traffic decision or promotion is needed.
 4. After approved delivery, complete only outstanding native-device acceptance:
    filtered documents, keyboard/VoiceOver, installation, sessions/sign-out and
    new pathway visuals. Keep prior accepted checks; no public launch implied.
@@ -192,14 +225,10 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 ### Continuation
 
-Do not repeat completed local/hosted verification or upload either main version
-again. Both inactive versions already have exact readback and preserved settings.
-Do not replay writes because of delayed version visibility. Exact-ID promotion and
-conditional rollback approval now exist. First restore supported authenticated
-application verification access; do not bypass the browser denial or reset secrets.
-Then re-read traffic/latest/provenance/configuration before any action and stop on
-drift. No optional flag, authentication, D1 schema or billing change.
-Preserve existing versions, accepted historical uncertainty and all evidence.
+Protected promotion is complete. Preserve its exact version, compatible floor,
+64/33 manifest and all evidence. Do not upload, promote or run full QA again.
+Complete only outstanding native acceptance and separately authorised remaining
+programme work. No optional feature, authentication, D1 schema or billing change.
 
 ---
 
