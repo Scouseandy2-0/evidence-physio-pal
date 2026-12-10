@@ -7,7 +7,7 @@ import {join} from 'node:path';
 export const branding=new Set(['/manifest.webmanifest','/icon.svg','/icon-180.png','/icon-192.png','/icon-512.png']);
 export const rawPrefix='/__qa/baseline';
 export const mappedAssetPath=path=>path==='/index.html'?'/':path.endsWith('.html')?path.slice(0,-5):path;
-export async function checkFullAssetBaseline(dir,send=req=>fetch(req,{signal:AbortSignal.timeout(15000)})){
+export async function checkFullAssetBaseline(dir,send=req=>fetch(req,{signal:AbortSignal.timeout(15000)}),{expectedFiles=63}={}){
  const {host,token}=JSON.parse(await readFile(join(dir,'client.json'),'utf8'));
  const {files}=JSON.parse(await readFile(join(dir,'full-baseline.json'),'utf8'));
  assert.match(host,/^https:\/\/physiosidekick-research-qa-[a-f0-9]{16}\.theconfidentphysio\.workers\.dev$/);
@@ -15,7 +15,8 @@ export async function checkFullAssetBaseline(dir,send=req=>fetch(req,{signal:Abo
  const get=(path,bearer,method='GET')=>send(new Request(host+path,{method,redirect:'manual',
   headers:bearer?{'x-sidekick-qa':token,accept:'application/json'}:{accept:'application/json'}}));
  const rows=Object.entries(files);
- assert.equal(rows.length,63);
+ assert.ok([63,64].includes(expectedFiles));
+ assert.equal(rows.length,expectedFiles);
  for(const [path,{sha256,bytes}] of rows){
   const asset=mappedAssetPath(path);
   assert.equal((await get(asset,false)).status,404,'outer gate: '+path);
@@ -36,5 +37,5 @@ export async function checkFullAssetBaseline(dir,send=req=>fetch(req,{signal:Abo
   assert.equal(createHash('sha256').update(Buffer.from(await icon.arrayBuffer())).digest('hex'),files[asset].sha256);
  }
  assert.equal((await get(rawPrefix+'/not-in-the-release.js',true)).status,404);
- return 'BASELINE PASSED: 63 backing asset hashes, outer gate and app gate.';
+ return 'BASELINE PASSED: '+expectedFiles+' backing asset hashes, outer gate and app gate.';
 }

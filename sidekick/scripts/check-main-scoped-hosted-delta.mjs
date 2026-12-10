@@ -7,7 +7,7 @@ const digest=x=>createHash('sha256').update(x).digest('hex');
 const ownerTag='<script defer src="/owner-account.js"></script>';
 const ownerScript=await readFile(new URL('../release/account-controls.js',import.meta.url));
 const links=[['support','Help & support'],['terms','Terms of use'],['cancellation','Cancellation and refund policy']];
-export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{signal:AbortSignal.timeout(10000)}),{full=false}={}){
+export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{signal:AbortSignal.timeout(10000)}),{full=false,expectedOverlays=32}={}){
  assert.ok(['candidate','rollback'].includes(mode));
  const read=async name=>JSON.parse(await readFile(join(dir,name),'utf8'));
  const {host,token,gate,accounts}=await read('client.json'), {footer}=await read('expected.json');
@@ -64,7 +64,7 @@ export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{s
    const ownerJS=await a('/owner-account.js',200);
    assert.match(ownerJS.headers.get('content-type')??'',/javascript/);
    assert.equal(digest(Buffer.from(await ownerJS.arrayBuffer())),digest(ownerScript),'owner account script');
-   assert.equal(Object.keys(footer).length,32);
+   assert.ok([32,33].includes(expectedOverlays));assert.equal(Object.keys(footer).length,expectedOverlays);
    for(const [name,{sha256,bytes}] of Object.entries(footer)){
     const file=await a(mappedAssetPath('/'+name),200);
     let body=Buffer.from(await file.arrayBuffer());
@@ -83,7 +83,7 @@ export async function checkMainScopedHostedDelta(dir,mode,send=req=>fetch(req,{s
   assert.equal((await saved.json()).revision,owner.revision+1);
   const retained=await get(a);assert.deepEqual(retained.workspace,adjusted);
   await writeFile(join(dir,'scoped-proof.json'),JSON.stringify({owner:digest(JSON.stringify(retained)),member:digest(JSON.stringify(member))}),{flag:'wx',mode:0o600});
-  return full?'FULL CANDIDATE PASSED: all 32 overlay hashes, private footer routes and fictional save.':'SCOPED CANDIDATE PASSED: private footer routes, exact app asset and fictional save.';
+  return full?'FULL CANDIDATE PASSED: all '+expectedOverlays+' overlay hashes, private footer routes and fictional save.':'SCOPED CANDIDATE PASSED: private footer routes, exact app asset and fictional save.';
  }
  const baseline=await read('scoped-proof.json');
  assert.equal(digest(JSON.stringify(owner)),baseline.owner);
