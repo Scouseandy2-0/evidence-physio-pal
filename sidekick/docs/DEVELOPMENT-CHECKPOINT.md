@@ -11,6 +11,14 @@ independently gated endpoint, revisioned clear, explicit browser import, account
 export/closure and stale/lost-write recovery. The local Chromium fixture was
 removed. Native and separately approved hosted-pilot gates remain open.
 
+Stripe lifecycle automation is prepared separately from the app: exact named
+sandbox/price gates, ready-clock/invoice readback, signed loopback reconciliation,
+paid-term expiry, decline, terminal cancellation and private cleanup journal.
+[Handover and scope](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md),
+[28-check local evidence](../qa/evidence/local-stripe-clock-2026-12-10.json).
+No genuine Stripe run or provider claim; execution approval and sandbox access
+remain blockers. Default command is inert; no key is requested in chat.
+
 ## Protected integrated candidate promoted · 10 December 2026
 
 Candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` now serves **100%** of the existing

@@ -11,6 +11,14 @@ independently gated endpoint, revisioned clear, explicit browser import, account
 export/closure and stale/lost-write recovery. The local Chromium fixture was
 removed. Native and separately approved hosted-pilot gates remain open.
 
+The [Stripe lifecycle command/handler](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md)
+is now prepared with 28 passing affected local checks, including actual signature
+verification and billing entitlement code on loopback. Genuine provider execution
+remains unapproved/unverified; named sandbox CLI access and a restricted key are
+unavailable. No Stripe/Cloudflare API call, public handler, billing activation or
+new expenditure occurred. Existing independent clinical packets still match all
+ten non-anatomy drafts; their digest is unchanged and no reviewer was contacted.
+
 ## Current engineering checkpoint · 10 December 2026
 
 ## Protected integrated candidate promoted · 10 December 2026
@@ -200,12 +208,12 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Local signed/mocked coverage retained; genuine named sandbox clock lifecycle still requires separate approval. Live connector unused. |
+| 19 Stripe | Executable named-sandbox clock runner and actual-billing-code loopback collector prepared; 28 affected local checks passed using doubles/synthetic signed snapshots. Genuine monthly/annual clock execution requires separate approval and sandbox access; live connector unused. |
 | 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Stable release stays browser-only. Gated career sync now implemented and locally verified through real SQLite/Chromium, including clear/conflict/readback/export/closure. Hosted pilot and activation remain unapproved. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
-| 24 Governance | Existing review packs retained; owner/automated checks do not replace independent clinical/educational/anatomical review. |
+| 24 Governance | Independent reviewer target updated to accepted stable release and separate development deltas. All ten non-anatomy draft hashes remain unchanged. Qualified clinical/educational/security/accessibility decisions still open; no outreach/access granted. |
 | 25 Security | Integrated package auth/APIs byte-preserved. Passkey KDF/continuity/durable D1 transport/CPU/main-RP requirements reviewed and held; exact activation-boundary tests pass. |
 | 26 Finance | £0 incremental spend. Commits skip Actions; tests run locally. No suppliers, upgrades, live billing or agents. |
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
@@ -228,8 +236,15 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
    filtered documents, keyboard/VoiceOver, installation, sessions/sign-out and
    new pathway visuals. Keep prior accepted checks; no public launch implied.
 
-5. Separately approve genuine **Stripe sandbox clock** execution when desired;
-   never use live billing or treat mocks as provider proof.
+5. **Consolidated execution approvals still required:**
+   - One isolated career-sync hosted pilot with the additive schema, compatible
+     flags-off read/export/deletion floor, fictional accounts and verified cleanup.
+     This does not approve main schema application, new preview uploads or activation.
+   - Genuine named Stripe sandbox monthly/annual lifecycle scenarios, one marked
+     clock/customer per approved interval, signed loopback handler and scoped
+     cleanup/key revocation. Named profile/test credential access must first be
+     established securely. No public endpoint or preview billing activation.
+   These are concrete prepared implementation gates, not completed provider proof.
 6. Written institution/OpenAthens commercial permissions, independent reviews,
    anatomy development and private beta/commercial access each retain their
    own gate. These are not bundled into any release approval.

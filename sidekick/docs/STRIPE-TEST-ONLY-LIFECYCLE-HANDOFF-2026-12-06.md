@@ -1,5 +1,75 @@
 # Stripe renewal and failure: test-only handoff
 
+## 10 December implementation · provider execution still held
+
+The executable [clock command](../scripts/run-stripe-clock-sandbox.mjs),
+[bounded lifecycle core](../scripts/stripe-clock-lifecycle.mjs) and
+[loopback signed handler](../qa/stripe-clock-handler-local.mjs) now implement this
+handover. [Exact local evidence and hashes](../qa/evidence/local-stripe-clock-2026-12-10.json).
+The protected application and billing flags remain unchanged.
+
+**28/28 affected local checks passed.** Monthly and annual orchestration used
+provider doubles. The loopback tests used the actual Stripe SDK signature verifier
+and application billing/membership code, with synthetic signed events and local
+SQLite. A synthetic collector cannot satisfy the genuine-provider gate. No Stripe
+API was called, no real sandbox fixture was created, and no provider lifecycle
+acceptance is claimed. The named CLI/session and restricted test credential are
+not available here; the Stripe CLI executable is absent. No key is requested now.
+
+The runner validates the named sandbox and exact GBP prices before creating a
+single marked clock/customer/subscription. It awaits ready clock readback, scopes
+invoice reads to the customer/subscription, allows the draft finalization interval,
+checks paid amounts and terms, and verifies the subscription-level failure method.
+It proves persisted Paid immediately before expiry and Free at expiry **before**
+processing failure. It replays the original signed snapshot within its signature
+window, without forging a fresh signature or calling that provider redelivery.
+Failure and terminal cancellation require corresponding signed events/readback.
+A late paid-event replay cannot re-grant access after failure in the real handler.
+
+The collector binds only to `127.0.0.1`, exposes only the signed webhook route,
+and filters the one fictional fixture. It creates no cloud resources/public URL,
+uses no account workspace, sends no email, and never enables preview Checkout.
+Synthetic and Stripe-CLI-forwarded origins remain distinct. Raw event/signature
+snapshots stay in memory until stop. Mutation retries are disabled. Interruptions
+stop further writes; cleanup removes only the exact marked clock and verifies
+clock/customer removal and payment-method detachment. Unknown creation responses
+remain incomplete, never retried or guessed away.
+
+For a separately approved run only, using an available authorised execution host:
+
+```sh
+node scripts/run-stripe-clock-sandbox.mjs --plan
+# After separate approval, verified named profile and secure restricted-key input:
+node scripts/run-stripe-clock-sandbox.mjs --run-approved-sandbox PRICE_MONTH PRICE_YEAR monthly /private/path/run-evidence.json
+```
+
+Replace both price placeholders with the independently verified existing test
+price IDs. Choose `annual` only for a separately approved annual clock scenario.
+The run flag does not grant approval. The command takes a restricted test key
+through a hidden local prompt or a task-scoped secure environment value; never
+chat, arguments, source or child-process logs. It strips credential environment
+values from CLI children, checks profile account/test balance, and privately
+captures the CLI signing secret. TLS verification stays enabled. Do not enable
+`--live`, skip verification, change accounts, prices, portal, tax or retry settings.
+
+Keep evidence outside the checkout. Files are created exclusively with mode 0600;
+existing evidence is not overwritten. The paired `.cleanup-private.ndjson` file
+holds the exact new fixture IDs and marked creation attempt for incident recovery,
+never keys, raw events or signatures. Keep it private, never GitHub/chat. Only the
+redacted evidence-contract result is suitable for the engineering receipt. Stop
+on any incomplete cleanup. Explicitly revoke a temporary restricted key after
+provider execution; the tool does not claim server revocation on the operator's
+behalf. No existing Stripe CLI session is silently removed.
+
+Verified primary references: [clock readiness, draft timing and cleanup](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage),
+[attached-card decline fixture](https://docs.stripe.com/testing), and
+[CLI local snapshot forwarding](https://docs.stripe.com/cli/listen). These document
+API behaviour, not permission to execute this sandbox or grant commercial access.
+
+---
+
+## Preserved earlier handover and receipts
+
 Existing sandbox receipts establish earlier checkout, portal, signed
 webhook delivery, cancellation/refund, expiry and automatic cancellation
 email on other fixtures. The [sandbox reconciliation code](../worker/billing.js)

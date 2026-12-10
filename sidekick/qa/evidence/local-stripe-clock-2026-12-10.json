@@ -1,0 +1,45 @@
+{
+  "kind": "local-stripe-clock-implementation",
+  "date": "2026-12-10",
+  "stableDeployedCheckpoint": "e02b637d7d066291743067637cab0bd85967cadd",
+  "developmentCheckpointBeforeThisDelta": "89b9ddbc999f7e5eafddc9ca52d67961cca72b5c",
+  "verification": {
+    "passed": 28,
+    "failed": 0,
+    "scope": "new clock core/command/loopback handler plus affected receipt, cancellation, refund and downgrade checks",
+    "providerResponses": "injected doubles",
+    "eventSignatures": "real Stripe SDK verifier, synthetic locally signed snapshots",
+    "membershipImplementation": "actual worker/billing.js and worker/membership.js with disposable loopback SQLite",
+    "expiryChecks": "persisted paid term tested at paidThrough-1 and paidThrough before failure can clear paid_until",
+    "inertCommand": "--plan returned providerRequests=0, including when CLI is absent and a live-shaped environment value is supplied",
+    "cleanup": "local listener process, loopback server and SQLite closed in tests"
+  },
+  "genuineProviderExecuted": false,
+  "providerApiCalls": 0,
+  "liveConnectorUsed": false,
+  "executionBlockedBy": [
+    "separate sandbox lifecycle execution approval not granted",
+    "named physiosidekick-qa CLI/session and restricted sandbox credential unavailable in this execution environment; Stripe CLI executable not installed"
+  ],
+  "futureRunScope": {
+    "account": "acct_1UgcxcJJqY1gvwew",
+    "monthlyGBP": 7.99,
+    "annualGBP": 79,
+    "resourcesPerRun": "one marked fictional clock/customer/subscription; one interval per invocation",
+    "publicWebhook": false,
+    "cloudflareResources": 0,
+    "previewBillingActivation": false,
+    "privateCleanupLedger": true,
+    "automaticMutationRetries": false
+  },
+  "sourceSHA256": {
+    "scripts/stripe-clock-lifecycle.mjs": "f6f2a35e7a46ccc4d1a0f56ae45307320081ad74d5ce0b7ee82666a3a612b13e",
+    "scripts/run-stripe-clock-sandbox.mjs": "c65a69398b29d5e30d8bd1072b68991ae31ccb59661e6cc3b64046db2acedabb",
+    "qa/stripe-clock-handler-local.mjs": "8c49ff5d8dfdb008cd90537ad49230edaf0c1f6eabc29ac664677a9ac1257798",
+    "tests/stripe-clock-lifecycle.test.js": "ac25e4ac0e108c8cee9e4387a12bebe7959c211428f20153d8c4ad3a44422840",
+    "tests/stripe-clock-command.test.js": "e351ce43a8b63f9dfbe6d3ee3d6ad486679de30c607f5afc69a5bfc867496ce4",
+    "tests/stripe-clock-handler-local.test.js": "c01763ab1cad0bd65f94f3cb6e920c44cd9229db83c95106ecfa79992ba87653"
+  },
+  "additionalSpendGBP": 0,
+  "mainWorkerOrDatabaseChanged": false
+}

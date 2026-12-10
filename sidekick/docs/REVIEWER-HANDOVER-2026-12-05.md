@@ -21,6 +21,14 @@ CAS/clear tombstones, lost acknowledgement/restart handling, late account replie
 export while disabled and account-closure cascade. Local fictional tests are not
 independent security review or permission to activate the pilot.
 
+The separately prepared [Stripe clock implementation](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md)
+also needs operator/security review before genuine execution. Its local evidence
+pins the source and distinguishes mocked provider objects from real SDK signature
+verification. Review named-account/test-key/default-off guards, snapshot filtering,
+expiry before failure, replay, interruption and exact-resource cleanup/private
+references. No public handler, real records, institutional access or new reviewer
+permission is implied.
+
 Scope: non-anatomy protected educational preview; no actual patient data,
 public access, sales, external contact or provision of credentials. The
 clinical/source and security gates need their own evidence and decisions.
