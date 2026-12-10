@@ -1,5 +1,15 @@
 # Integrated inventory accepted · inactive staging complete
 
+**Subsequent promotion decision:** Andrew accepted staging commit `ca7f0c4` and
+approved the exact candidate below at 100%, separately authorising the exact floor
+if mandatory post-promotion checks fail. Approval remains valid, but execution has
+not started: normal authenticated application checks are blocked by a rejected
+preview password followed by interrupted secure sign-in and browser-policy denial.
+[Current blocker and unchanged traffic](../qa/evidence/integrated-promotion-access-blocker-2026-12-10.json).
+Cloudflare administration remains signed in; no upload, traffic or record write
+occurred. The proposal wording below records the earlier staging checkpoint and
+does not require Andrew to approve the same exact-ID action again.
+
 **Current outcome:** both owner decisions below were explicitly approved and
 executed within scope. [Final staging evidence](../qa/evidence/integrated-inactive-staging-2026-12-10.json)
 confirms exact inactive floor/candidate, all previous versions retained, settings

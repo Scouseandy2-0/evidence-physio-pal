@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "ca7f0c4fe6f4111a07892dc154745f0848d62b87",
+  "status": "authorised-promotion-not-started-authentication-verification-blocked",
+  "approvedCandidate": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "approvedConditionalRollback": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+  "approval": {
+    "candidateTrafficPercentage": 100,
+    "rollbackCondition": "mandatory post-promotion checks fail",
+    "requiresRenewedPromotionApproval": false,
+    "preserveExistingRecordsBindingsSecretsSecurity": true
+  },
+  "observations": [
+    "Normal application preview password submission through secure browserAuth returned: That password did not match. Try again.",
+    "One secure current-password request was interrupted by Transport closed; no second password submission or result was observed.",
+    "After recovery the original tab ID was stale. The same browser listed a replacement application login tab.",
+    "Acquiring the replacement application tab was refused by the browser URL/security policy. Its error explicitly forbade alternate surfaces, raw CDP and indirect workarounds; no workaround was attempted.",
+    "The separate Cloudflare administration session remained authenticated. Read-only dashboard observation showed incumbent 49165ebf at 100%, candidate 1a4cee63 Ready and floor 5ed77f21 Ready without traffic percentages."
+  ],
+  "mutations": {
+    "versionUploads": 0,
+    "trafficChanges": 0,
+    "databaseWrites": 0,
+    "testRecordsCreated": 0,
+    "credentialOrConfigurationChanges": 0,
+    "newOAuthGrants": 0
+  },
+  "evidenceLimits": {
+    "currentTrafficEvidence": "Cloudflare dashboard UI only; prior exact deployment/configuration/source receipts remain preserved, not repeated or presented as fresh API readback.",
+    "promotion": "not executed",
+    "rollback": "not needed or executed",
+    "signedInApplicationChecks": "not completed",
+    "oauth": "No OAuth session initiated in this attempt. Prior verified server-side revocation evidence remains in integrated-inactive-staging-2026-12-10.json; no fresh revocation claimed.",
+    "physicalDeviceAcceptance": "outstanding; no new native-device evidence"
+  },
+  "continuation": "Restore normal supported access to the application sign-in, resume interrupted secure credentials if supported before requesting them again, and establish an isolated fictional-record smoke/cleanup path before promotion. Do not reset secrets, bypass authentication, re-upload either version or repeat accepted suites. Existing exact-ID promotion and conditional rollback approval remains valid; re-read current traffic/provenance/configuration before acting and stop on drift.",
+  "resumedReadOnlyCheck": {
+    "atUtc": "2026-12-10T20:23:35.263915+00:00",
+    "source": "Fresh loaded Cloudflare dashboard Overview/Deployment activity",
+    "incumbentPrefix": "49165ebf",
+    "percentage": 100,
+    "candidatePrefix": "1a4cee63",
+    "candidateState": "Ready, no traffic allocation shown",
+    "rollbackPrefix": "5ed77f21",
+    "rollbackState": "Ready, no traffic allocation shown",
+    "promotionOccurred": false,
+    "administrationSessionAuthenticated": true,
+    "remoteBranchHead": "ca7f0c4fe6f4111a07892dc154745f0848d62b87",
+    "applicationAccess": "Previous browser security-policy denial remains unresolved; no alternate-surface workaround attempted.",
+    "oauth": "No new OAuth grant. Prior cached Wrangler entry point absent after workspace restart; attempted credential-status command exited before auth status could be established. No fresh local absence or server revocation claim."
+  }
+}

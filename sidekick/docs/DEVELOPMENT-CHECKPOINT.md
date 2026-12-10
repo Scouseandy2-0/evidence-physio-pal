@@ -1,4 +1,22 @@
-# Current continuation · 10 December 2026 · inactive main staging complete
+# Current continuation · 10 December 2026 · promotion approved, access blocked
+
+**Resumed read-only traffic check:** the freshly loaded Cloudflare dashboard still shows `49165ebf` at **100%**, with `1a4cee63` and `5ed77f21` Ready and inactive. Promotion did not occur during the allowance interruption. Remote branch remains `ca7f0c4`. The application access blocker remains unresolved; no cloud mutations or new OAuth grant. The cached Wrangler entry point was absent after workspace restart, so a fresh OAuth status check could not run; prior server-revocation evidence is preserved without a new claim.
+
+Andrew accepted `ca7f0c4` and explicitly approved candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` at 100%, with controlled rollback only to
+`5ed77f21-5639-4b18-9c8a-969ab7f72e28` if mandatory post-promotion checks fail.
+**Promotion has not started.** [Access-blocker receipt](../qa/evidence/integrated-promotion-access-blocker-2026-12-10.json).
+The normal preview gate rejected one secure password submission. A secure retry
+request was interrupted before a result; recovery then hit an explicit browser
+security-policy refusal to acquire the application tab. No workaround, password
+reset, cloud write or new OAuth grant was attempted. The separate signed-in
+Cloudflare dashboard still showed `49165ebf` at 100% and the approved pair Ready.
+Mandatory authenticated smoke/fictional-record cleanup access must be available
+before changing traffic. Existing approval persists; no repeated approval is due.
+Do not repeat accepted tests or staging. Prior OAuth revocation proof is retained;
+this attempt opened no OAuth session and claims no fresh revocation readback.
+
+## Preserved inactive staging checkpoint
 
 Use the [single 32-section checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
 Accepted local/hosted work through fddf8ad is complete and must not be repeated.
@@ -21,10 +39,10 @@ tokens were rejected server-side. Three new staging guards and one new bounded
 GET-propagation test passed; no application/full/hosted suite rerun.
 
 [Exact-ID promotion decision](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md#promotion-decision-now-ready)
-is ready. **Traffic is not authorised.** Do not re-upload the staged pair, run raw
+was subsequently approved for the exact IDs above. Do not re-upload the staged pair, run raw
 branch dist-preview or activate optional pilots/passkeys/billing. Promotion and
-controlled rollback need separate explicit authority; native acceptance and other
-programme gates remain distinct. No main action is pending except that decision.
+controlled rollback now have explicit authority; native acceptance and other
+programme gates remain distinct. Execution is blocked on normal application access.
 
 ---
 
