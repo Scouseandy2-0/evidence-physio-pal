@@ -6,9 +6,13 @@ and [latest workflow/evidence checkpoint](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md)
 before acting. The full [master/research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md)
 is preserved. Earlier pause/31-section entries below are historical.
 
-One old exact sealed-pair disposable rollback diagnostic is approved but blocked
-by Cloudflare authentication; no attempt or resources created. Do not re-ask for
-that scope approval. The separately pinned [integrated feature release](INTEGRATED-RELEASE-2026-12-10.md)
+One old exact sealed-pair disposable rollback diagnostic is approved. Shared
+Cloudflare dashboard login now works: 49165ebf still serves 100%, staged pair
+inactive. The sealed workspace runner is prepared (three transport/evidence
+guard tests passed); supported device OAuth grant still pending. No hosted
+attempt or resources created. Request only account read / Workers scripts write /
+D1 write plus Wrangler's refresh access; revoke after the session. Do not re-ask
+for diagnostic scope approval. The separately pinned [integrated feature release](INTEGRATED-RELEASE-2026-12-10.md)
 passed local runtime/reproducibility checks. New-feature hosted testing and main
 staging/traffic remain separately gated. No public access, live billing, institution
 credentials, supplier outreach, spend, delegation or anatomy development. Preserve

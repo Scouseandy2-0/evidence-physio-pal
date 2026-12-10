@@ -56,3 +56,38 @@ and data checks, then verify removal. Preserve the prior candidate inventory
 pass. Separately resolve residual historical inventory uncertainty before main
 staging, then approve an exact inactive pair and finally traffic. See the single
 [current checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
+
+
+## Workspace execution of the approved old-pair diagnostic
+
+`workspace-hosted-rollback.mjs --prepare /absolute/sealed/package /new/private/output`
+prepares a detached **fcdb65b** source, installs locked dependencies in place and
+builds it. No cloud operation. The adapter verifies the original reviewed runner
+SHA `0e587dd0c66096a98bc5e744cd2e442d89625e1efeec0f94ebcf8ae3dc9d5c83`.
+Its only runner substitutions admit bounded RFC 6750 OAuth bearer syntax and
+turn off Wrangler disk logs. Exact application modules, fixture, preflight,
+phase/provenance, hashes, data checks and guarded cleanup are unchanged.
+Three focused adapter tests passed; preparation retained original candidate
+`d4fc4303…`, floor `50253435…` and manifest `8f47e119…`.
+
+The prior-eligibility reference is transparently attributed to the pinned
+handover (SHA `2533cf89c792229987b0042cdfbeed2e7c29f0c4716cb11d6dfa358e1e41a6f8`),
+original `701aedd` run and Andrew's explicit acceptance. The raw Mac receipt is
+not available here. This preserves the accepted 63-file candidate inventory;
+it does not invent a recovered provider receipt or expand legacy provenance.
+
+After owner approval of the actual Cloudflare device OAuth screen, `--run
+/absolute/prepared/output` retrieves the maintained CLI's OAuth token privately
+in memory, runs the unchanged targeted test once, and logs out/revokes refresh
+access afterwards. Request only `account:read workers_scripts:write d1:write`;
+Wrangler also requests `offline_access`. These permissions are account-wide,
+not limited by Cloudflare to the disposable names; the pinned runner enforces
+the task boundary. No billing, DNS, routes or default umbrella scope is requested.
+Provider JSON/tokens must never enter tool output, Git, chat or logs. All
+provider CLI commands set `WRANGLER_WRITE_LOGS=false` and telemetry off.
+
+Preparation is complete locally. Shared Chrome dashboard sign-in/readback passed,
+but the runner grant and hosted execution are not complete. The new integrated
+feature pair is excluded. Its hosted QA, main staging and traffic remain separate
+approval gates. If access or preflight fails, preserve the redacted result and
+do not launch another disposable fixture speculatively.

@@ -2,17 +2,29 @@
 
 ## Current engineering checkpoint · 10 December 2026
 
-### Continuation: integrated release prepared; hosted diagnostic approved but access blocked
+### Continuation: integrated release prepared; shared dashboard authenticated
 
 Andrew accepted the 900-test/source/export checkpoint and explicitly authorised
 one targeted **old exact sealed-pair** protected disposable rollback diagnostic.
-This approval is retained and unconsumed. The cloud dashboard redirects to
-sign-in; no Cloudflare connector, API credential or Wrangler session is available.
-Andrew reported signing into Safari, but only the separate Chrome session is
-controllable here and it still requires a password.
-No new hosted fixture was started and no hosted state was independently read back.
-No Mac/Terminal or credential prompt was requested. Resume after authorised
-Cloudflare access exists; do not ask for this diagnostic approval again.
+This approval is retained and unconsumed. The shared Chrome dashboard is now
+signed in: incumbent `49165ebf` is still at 100%; `a0667ea8` and `36b74f3d`
+remain inactive. No cloud resource was created, uploaded or changed.
+
+The workspace adapter is locally prepared from sealed `fcdb65b`, with the same
+candidate/floor/manifest pins. Three focused tests passed. It alters only the
+provider bearer transport validation for supported OAuth and disables provider
+disk logging; application and diagnostic logic remain unchanged. Prior candidate
+eligibility is explicitly derived from the immutable handover and Andrew's
+acceptance, **not represented as a newly recovered raw provider receipt**.
+See [the release procedure](LOCAL-RELEASE-2026-12-10.md).
+
+Command-line access still needs Cloudflare's supported device OAuth grant.
+Request only account read, Workers scripts write and D1 write; Wrangler adds
+refresh access. These provider permissions are account-wide, while execution is
+restricted to this single fresh disposable fixture. Inspect and obtain the
+owner's grant approval at that screen; revoke this session after the test.
+No Mac/Terminal or API-key request is needed. Do not ask for diagnostic approval
+again. No new hosted test or rollback success is claimed yet.
 
 The [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is separately pinned:
 64 backing paths, 33 effective overrides, candidate `f24b970c…`, existing typed
@@ -51,7 +63,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
 | 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. No intermediate main promotion needed; hosted cause unproved. |
 | 5 Asset baseline | Old 63/32 evidence retained. New 64/33 complete manifest and both dependency graphs pinned; all original backing bytes retained. Unknown legacy inventory still unresolved. |
-| 6 Hosted failure | One exact diagnostic approved; not started because authenticated Cloudflare access is unavailable. Original 63-file candidate pass retained. No fix/cause claimed. |
+| 6 Hosted failure | One exact diagnostic approved; dashboard authenticated, workspace device OAuth grant pending; no fixture started. Original 63-file candidate pass retained. No fix/cause claimed. |
 | 7 Reproduction | Node 24.22.3 clean sealed worktree, candidate/floor/auth/assets/save/rollback rehearsal passed. Hosted environment still gated. |
 | 8 Release engineering | Integrated one-command preparation/runtime proof, reproducible pins, manifest and offline version-only form ready. Tamper/binding/dependency checks pass; hosted/staging/traffic gates remain. |
 | 9 Promotion | Prepared procedure retained; no uploads or traffic moves. Exact new pair cannot be approved before hosted rollback and inventory disposition. |
@@ -77,14 +89,15 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
 | 30 Evidence | Exact local receipt and reproducible browser checks saved in GitHub; no hosted/device success inferred. |
 | 31 Order/gates | Release local preparation complete; hosted blocker explicit. Independent local feature work continues without cloud changes. |
-| 32 Standing scope | Local implementation only. No main upload/traffic, hosted experiment, live billing, anatomy development, outreach, spend or delegation. |
+| 32 Standing scope | Local implementation plus one explicitly approved old sealed-pair disposable diagnostic only. No main upload/traffic, hosted experiment, live billing, anatomy development, outreach, spend or delegation. |
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
-1. **Already approved: one old sealed-pair hosted rollback diagnostic.** Access
-   is blocked at Cloudflare sign-in. An authorised authenticated cloud session
-   is needed; no Mac/Terminal action is requested and no duplicate approval is
-   needed. The separate updated-feature hosted QA has not been authorised.
+1. **Already approved: one old sealed-pair hosted rollback diagnostic.** Shared
+   dashboard sign-in works. Approve only the reviewed limited device OAuth
+   grant on its actual Cloudflare permission screen so the workspace runner can
+   execute; it will log out afterwards. No Mac/Terminal/API-key action or duplicate
+   diagnostic approval is needed. Separate updated-feature hosted QA is not authorised.
 
 2. Separately accept or resolve the disclosed **unknown historical asset inventory**
    before any replacement baseline is adopted.
