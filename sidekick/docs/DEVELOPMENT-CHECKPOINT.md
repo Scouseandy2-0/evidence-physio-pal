@@ -6,17 +6,23 @@ and [latest workflow/evidence checkpoint](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md)
 before acting. The full [master/research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md)
 is preserved. Earlier pause/31-section entries below are historical.
 
-One old exact sealed-pair disposable rollback diagnostic is approved. Shared
-Cloudflare dashboard login now works: 49165ebf still serves 100%, staged pair
-inactive. The sealed workspace runner is prepared (three transport/evidence
-guard tests passed); supported device OAuth grant still pending. No hosted
-attempt or resources created. Request only account read / Workers scripts write /
-D1 write plus Wrangler's refresh access; revoke after the session. Do not re-ask
-for diagnostic scope approval. The separately pinned [integrated feature release](INTEGRATED-RELEASE-2026-12-10.md)
-passed local runtime/reproducibility checks. New-feature hosted testing and main
-staging/traffic remain separately gated. No public access, live billing, institution
-credentials, supplier outreach, spend, delegation or anatomy development. Preserve
-old QA and do not deploy raw source or combine a passkey transition.
+The one approved old sealed-pair hosted rollback diagnostic is complete:
+[receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json). Candidate
+`1c081142` -> rollback `54d6bd03`, exact provenance, required 63 floor hashes,
+same-D1 typed records/isolation/stale-write checks and both resource removals
+passed. Main `49165ebf` remained at 100%, extra Version URLs off. CLI logout and
+local credential absence checked; no independent server revocation claim.
+Historical 404 did not reproduce; no historical root cause asserted.
+
+Workspace CLI preflight connectivity was reproduced and corrected by preserving
+host proxy settings; no application or diagnostic logic change. Four affected
+adapter checks pass. Existing 900 tests and integrated release evidence retained.
+The separately pinned [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is
+already prepared and reproducible locally. Its hosted QA, inventory disposition,
+main staging/traffic, physical and independent acceptance remain separate gates.
+All current authorised actionable work is complete or blocked at those gates;
+no public access, live billing, existing D1 writes, institutional credentials,
+supplier outreach, anatomy, extra spend or delegation.
 
 ---
 

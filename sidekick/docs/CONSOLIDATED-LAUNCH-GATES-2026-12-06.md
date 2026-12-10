@@ -2,29 +2,30 @@
 
 ## Current engineering checkpoint · 10 December 2026
 
-### Continuation: integrated release prepared; shared dashboard authenticated
+### Continuation: approved sealed hosted rollback passed; cleanup verified
 
-Andrew accepted the 900-test/source/export checkpoint and explicitly authorised
-one targeted **old exact sealed-pair** protected disposable rollback diagnostic.
-This approval is retained and unconsumed. The shared Chrome dashboard is now
-signed in: incumbent `49165ebf` is still at 100%; `a0667ea8` and `36b74f3d`
-remain inactive. No cloud resource was created, uploaded or changed.
+The one approved old sealed-pair diagnostic is **complete**. [Hosted receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json):
+candidate `1c081142-47cf-4b9f-ade7-fce904609d21` transitioned to rollback
+`54d6bd03-3b17-4e9b-bd8c-e7a56862e424` on the same disposable D1.
+Authentication, exact phase/serving-version provenance, required 63 rollback
+backing hashes, typed record retention, account isolation and stale-write refusal
+passed. Earlier 63-file/32-overlay candidate inventory remains credited to its
+accepted original run; it was not repeated. Exact sealed candidate/floor/manifest
+pins are unchanged. The historical application 404 did not recur; its earlier
+root cause is not established by this pass.
 
-The workspace adapter is locally prepared from sealed `fcdb65b`, with the same
-candidate/floor/manifest pins. Three focused tests passed. It alters only the
-provider bearer transport validation for supported OAuth and disables provider
-disk logging; application and diagnostic logic remain unchanged. Prior candidate
-eligibility is explicitly derived from the immutable handover and Andrew's
-acceptance, **not represented as a newly recovered raw provider receipt**.
-See [the release procedure](LOCAL-RELEASE-2026-12-10.md).
+Both temporary Worker and D1 were verified removed. Main remained
+`49165ebf-543b-4a10-be51-1a5bab44eb19` at 100% before/after; extra Version URLs
+remain off. No main upload, traffic move or existing D1 write. Wrangler logout
+completed; the supported CLI then reported not logged in. No independent server
+revocation readback is claimed. The temporary sealed worktree was removed.
 
-Command-line access still needs Cloudflare's supported device OAuth grant.
-Request only account read, Workers scripts write and D1 write; Wrangler adds
-refresh access. These provider permissions are account-wide, while execution is
-restricted to this single fresh disposable fixture. Inspect and obtain the
-owner's grant approval at that screen; revoke this session after the test.
-No Mac/Terminal or API-key request is needed. Do not ask for diagnostic approval
-again. No new hosted test or rollback success is claimed yet.
+The first workspace invocation stopped before writes because its CLI children
+omitted host proxy settings. Same credential/command failed with the old child
+environment and succeeded when transport was preserved. [Verified correction](../qa/evidence/workspace-cli-transport-2026-12-10.json)
+changes only child network transport. Four focused adapter checks passed; the
+accepted 900 application tests and integrated release evidence remain intact.
+No full rebuild or feature test repeat in this continuation.
 
 The [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is separately pinned:
 64 backing paths, 33 effective overrides, candidate `f24b970c…`, existing typed
@@ -61,10 +62,10 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
 | 2 Starting point | Latest branch inspected: fcdb65b; full 8 December attachment and linked 6 December technical handovers read. |
 | 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
-| 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. No intermediate main promotion needed; hosted cause unproved. |
+| 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. Old sealed rollback now hosted-verified; no intermediate main promotion needed. Historical 404 cause remains unattributed. |
 | 5 Asset baseline | Old 63/32 evidence retained. New 64/33 complete manifest and both dependency graphs pinned; all original backing bytes retained. Unknown legacy inventory still unresolved. |
-| 6 Hosted failure | One exact diagnostic approved; dashboard authenticated, workspace device OAuth grant pending; no fixture started. Original 63-file candidate pass retained. No fix/cause claimed. |
-| 7 Reproduction | Node 24.22.3 clean sealed worktree, candidate/floor/auth/assets/save/rollback rehearsal passed. Hosted environment still gated. |
+| 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
+| 7 Reproduction | Existing local exact-pair rehearsal retained. Old sealed hosted rollback now passed; new integrated candidate needs its own hosted approval/evidence. |
 | 8 Release engineering | Integrated one-command preparation/runtime proof, reproducible pins, manifest and offline version-only form ready. Tamper/binding/dependency checks pass; hosted/staging/traffic gates remain. |
 | 9 Promotion | Prepared procedure retained; no uploads or traffic moves. Exact new pair cannot be approved before hosted rollback and inventory disposition. |
 | 10 Career pathways | Browser-only Student/Professional/Advanced implementation and local Chromium verification; deployment and physical acceptance pending. No API/schema/quota changes. |
@@ -87,17 +88,15 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
-| 30 Evidence | Exact local receipt and reproducible browser checks saved in GitHub; no hosted/device success inferred. |
-| 31 Order/gates | Release local preparation complete; hosted blocker explicit. Independent local feature work continues without cloud changes. |
+| 30 Evidence | Old sealed hosted rollback receipt saved separately from local integrated/browser evidence. No new physical-device claim. |
+| 31 Order/gates | Old diagnostic complete; integrated local preparation complete. New-candidate hosted QA, inventory disposition, staging/traffic and physical/independent acceptance remain distinct gates. |
 | 32 Standing scope | Local implementation plus one explicitly approved old sealed-pair disposable diagnostic only. No main upload/traffic, hosted experiment, live billing, anatomy development, outreach, spend or delegation. |
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
-1. **Already approved: one old sealed-pair hosted rollback diagnostic.** Shared
-   dashboard sign-in works. Approve only the reviewed limited device OAuth
-   grant on its actual Cloudflare permission screen so the workspace runner can
-   execute; it will log out afterwards. No Mac/Terminal/API-key action or duplicate
-   diagnostic approval is needed. Separate updated-feature hosted QA is not authorised.
+1. **Old sealed hosted rollback is complete; no owner action for that test.**
+   The separately pinned integrated candidate is ready locally. Its own protected
+   disposable hosted QA needs separate approval and passing evidence; old QA does not attest to the changed browser bytes.
 
 2. Separately accept or resolve the disclosed **unknown historical asset inventory**
    before any replacement baseline is adopted.

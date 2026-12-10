@@ -71,17 +71,20 @@ path mapper. These local harness corrections do not explain the hosted 404.
 
 ## Hosted blocker and approval boundaries
 
-Andrew authorised **one targeted old sealed-pair disposable rollback diagnostic**.
-Approval has not been consumed: zero resources created. Discovery found no
-Cloudflare connector, API credential or Wrangler OAuth session. The available
-cloud Chrome dashboard redirects to sign-in and requires a password. Andrew
-subsequently reported signing in through Safari; that separate Safari session
-is not connected to the available controlled browser. Rechecking confirmed
-this session remains signed out. No Mac/Terminal request, credential prompt,
-hosted diagnostic request, main upload, traffic move or real database write occurred.
-The original hosted 63-file candidate pass remains credited; no hosted cause or
-repair is asserted. Resume the already-approved diagnostic after authenticated
-access is available; do not ask for the same scope approval again.
+The separately authorised **old sealed-pair** hosted diagnostic has now passed.
+The [hosted receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json) records
+exact candidate/floor serving provenance, required 63 rollback hashes, same-D1
+typed preservation, isolation, stale-write rejection and verified removal of
+both disposable resources. Main remained `49165ebf` at 100%; no main or existing
+D1 writes. Prior candidate inventory evidence is preserved without repeating it.
+The historical 404 did not reproduce; its root cause remains unattributed.
+
+The workspace's first CLI attempt stopped read-only because required proxy
+settings were omitted from its child environment. The same-command comparison
+verified the transport correction; application/auth/test logic was preserved.
+OAuth was restored using the existing approved permissions; logout completed
+and the CLI then reported not logged in. This does not prove the **new** integrated
+candidate hosted: current approval has been fulfilled by the old-pair diagnostic.
 
 One coherent updated protected release is technically prepared. It can replace
 a needless intermediate release of the old UI **only after** the appropriate

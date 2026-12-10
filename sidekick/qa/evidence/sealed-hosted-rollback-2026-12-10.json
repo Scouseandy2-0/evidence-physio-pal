@@ -1,0 +1,56 @@
+{
+  "kind": "approved-sealed-hosted-rollback-verification",
+  "date": "2026-12-10",
+  "sealedSource": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+  "result": {
+    "kind": "protected-full-asset-baseline",
+    "hostedVerified": true,
+    "scope": "fictional disposable resources only",
+    "before": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+    "candidate": "1c081142-47cf-4b9f-ade7-fce904609d21",
+    "rollback": "54d6bd03-3b17-4e9b-bd8c-e7a56862e424",
+    "temporaryWorkerRemoved": true,
+    "temporaryDatabaseRemoved": true,
+    "after": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+    "priorCandidateEvidence": "514db973-a28c-4d36-9510-cc274fdb6743",
+    "mainWorkersDevPreviewURLsOff": true,
+    "backingAssetsPerVersion": 63,
+    "effectiveOverlayAssets": 32,
+    "candidateAssetsVerifiedIn": "prior pinned disposable run",
+    "baselineManifestSHA256": "8f47e119cd0aec166f54caaee4a5c57a7dd9a38928e4c34b3b0c41f74b235094",
+    "baselineCandidateSHA256": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+    "typedRollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+    "legacyInventoryProved": false,
+    "mainWriteAllowed": false,
+    "temporaryWorker": "physiosidekick-research-qa-8512ec5c8bb016ed",
+    "temporaryDatabase": "physiosidekick-runtime-qa-8512ec5c8bb016ed",
+    "databaseId": "0c7f5d57-44c1-407a-91fe-1fdfe396f5b7"
+  },
+  "priorCandidateEvidenceProvenance": {
+    "kind": "repository-recorded-owner-accepted-evidence",
+    "notRawProviderReceipt": true,
+    "sourceCommit": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+    "path": "sidekick/docs/PAUSED-WORK-HANDOVER-2026-12-06.md",
+    "sha256": "2533cf89c792229987b0042cdfbeed2e7c29f0c4716cb11d6dfa358e1e41a6f8",
+    "originalRunReference": "701aedd",
+    "ownerAcceptance": "Explicit 10 December continuation instruction"
+  },
+  "transportAdapter": {
+    "source": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+    "originalAdapterSHA256": "f00dc930e1508654760d15a1fc370824edb6b2dda657838511dea6841fc06c10",
+    "transportAdapterSHA256": "a0fb022af001ff5f7ca10571ec8ece15935adea71a10365244ff2da97e57e4d9",
+    "readOnlyContinuation": true
+  },
+  "authenticationCleanup": {
+    "wranglerLogoutCommandCompleted": true,
+    "standardCliReportsNotLoggedIn": true,
+    "independentServerRevocationReadback": false
+  },
+  "temporarySealedWorktreeRemoved": true,
+  "applicationCodeChanged": false,
+  "historical404Reproduced": false,
+  "historical404RootCauseEstablished": false,
+  "newIntegratedCandidateHostedVerified": false,
+  "physicalDeviceEvidenceAdded": false,
+  "additionalSpendGBP": 0
+}

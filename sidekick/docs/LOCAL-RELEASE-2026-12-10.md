@@ -86,8 +86,8 @@ the task boundary. No billing, DNS, routes or default umbrella scope is requeste
 Provider JSON/tokens must never enter tool output, Git, chat or logs. All
 provider CLI commands set `WRANGLER_WRITE_LOGS=false` and telemetry off.
 
-Preparation is complete locally. Shared Chrome dashboard sign-in/readback passed,
-but the runner grant and hosted execution are not complete. The new integrated
+Preparation and the approved old-pair hosted execution are complete. Shared
+Chrome sign-in and command-line OAuth worked; see the hosted close-out below. The new integrated
 feature pair is excluded. Its hosted QA, main staging and traffic remain separate
 approval gates. If access or preflight fails, preserve the redacted result and
 do not launch another disposable fixture speculatively.
@@ -112,3 +112,17 @@ all diagnostic bytes outside that environment insertion are unchanged. It does
 not change app authentication, Worker modules, test/cleanup logic or release pins.
 Original three adapter checks still pass; the 900 application checks are retained.
 No completed feature test or full release preparation was repeated.
+
+
+### Hosted close-out
+
+The [10 December receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json)
+records candidate `1c081142` and same-D1 rollback `54d6bd03`, authentication and
+phase/serving-version attribution, all required 63 rollback hashes, typed records,
+isolation and stale-write rejection. Both temporary resources were removed and
+verified absent; main `49165ebf` remained at 100%, extra Version URLs off. CLI logout
+completed and supported token retrieval subsequently reported not logged in.
+The sealed worktree was removed. Earlier candidate 63/32 inventory stays credited
+to the original accepted run. No claim of historical 404 diagnosis, unknown legacy
+inventory acceptance, integrated candidate hosted proof or physical-device acceptance.
+The single approved old-pair diagnostic is fulfilled; do not repeat it.
