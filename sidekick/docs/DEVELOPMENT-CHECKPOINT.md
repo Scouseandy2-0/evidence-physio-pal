@@ -19,6 +19,25 @@ paid-term expiry, decline, terminal cancellation and private cleanup journal.
 No genuine Stripe run or provider claim; execution approval and sandbox access
 remain blockers. Default command is inert; no key is requested in chat.
 
+Latest saved development checkpoints: career sync `89b9ddbc999f7e5eafddc9ca52d67961cca72b5c`;
+Stripe clock/loopback implementation `27967b1e7613e7095ab2e2c538f12a9deda15261`.
+Both are local engineering work on the agreed development branch, not new
+promotion artifacts. The development worktree is separate from the stable source.
+
+Read-only capability discovery confirmed that the PhysioSidekick Stripe connector
+currently offers only live mode, not the approved sandbox. No mode was switched
+and no billing objects were read/written. Together with the absent named CLI/test
+credential, this is the exact real-provider access blocker. Do not try the live
+connector or another project as a workaround. Genuine execution requires its
+separate scope approval and secure access to the named sandbox; no Mac/Terminal
+request is being made now.
+
+Remaining external gates are consolidated in the authoritative checklist: native
+Mac/iPhone acceptance; exact-draft qualified reviews; independent pre-established
+recovery channels/per-account continuity and main-RP CPU/device evidence before
+passkeys; institution/provider permissions and separately reviewed optional pilots.
+Do not substitute local simulations or another code change for those facts.
+
 ## Protected integrated candidate promoted · 10 December 2026
 
 Candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` now serves **100%** of the existing

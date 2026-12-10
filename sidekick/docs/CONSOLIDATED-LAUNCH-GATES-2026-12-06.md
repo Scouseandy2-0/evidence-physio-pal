@@ -15,7 +15,9 @@ The [Stripe lifecycle command/handler](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-1
 is now prepared with 28 passing affected local checks, including actual signature
 verification and billing entitlement code on loopback. Genuine provider execution
 remains unapproved/unverified; named sandbox CLI access and a restricted key are
-unavailable. No Stripe/Cloudflare API call, public handler, billing activation or
+unavailable. A subsequent read-only PhysioSidekick connector inventory confirmed
+only live-mode access; no switch or billing-object request was made. No Stripe
+lifecycle/Cloudflare API call, public handler, billing activation or
 new expenditure occurred. Existing independent clinical packets still match all
 ten non-anatomy drafts; their digest is unchanged and no reviewer was contacted.
 
@@ -243,11 +245,16 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
    - Genuine named Stripe sandbox monthly/annual lifecycle scenarios, one marked
      clock/customer per approved interval, signed loopback handler and scoped
      cleanup/key revocation. Named profile/test credential access must first be
-     established securely. No public endpoint or preview billing activation.
+     established securely; the available PhysioSidekick connector is live-only. No public endpoint or preview billing activation.
    These are concrete prepared implementation gates, not completed provider proof.
 6. Written institution/OpenAthens commercial permissions, independent reviews,
    anatomy development and private beta/commercial access each retain their
    own gate. These are not bundled into any release approval.
+7. Before any main passkey change, establish independently verified pre-existing
+   recovery channels, exact operator delivery authority and a continuity path for
+   every existing account. Main-RP device/CPU/compatible rollback acceptance stays
+   separate. Local issuer/journal proofs do not establish delivery or continuity.
+   Existing owner recovery and the stable authentication controls remain intact.
 
 ### Continuation
 

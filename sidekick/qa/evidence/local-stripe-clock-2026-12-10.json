@@ -41,5 +41,14 @@
     "tests/stripe-clock-handler-local.test.js": "c01763ab1cad0bd65f94f3cb6e920c44cd9229db83c95106ecfa79992ba87653"
   },
   "additionalSpendGBP": 0,
-  "mainWorkerOrDatabaseChanged": false
+  "mainWorkerOrDatabaseChanged": false,
+  "subsequentReadOnlyCapabilityCheck": {
+    "scope": "PhysioSidekick Stripe connector account inventory only",
+    "approvedSandboxAvailable": false,
+    "availableMode": "live only",
+    "modeSwitched": false,
+    "billingObjectsReadOrWritten": false,
+    "noProjectSherlockAccountAccessed": true
+  },
+  "providerApiCallsScope": "local verification run; excludes subsequent read-only connector capability inventory"
 }
