@@ -1,3 +1,83 @@
+# PhysioSidekick · authoritative 32-section completion checklist
+
+## Current engineering checkpoint · 10 December 2026
+
+Local engineering resumed under Andrew's explicit instruction and the full
+8 December master programme. This is the **single current completion checklist**.
+The older 31-section matrix and entries below are historical evidence, not a
+second active checklist. No hosted changes, paid services or delegation.
+
+Release verification is isolated from features. GitHub release-tooling commit
+`15a72437833e5a78d1fb639c8c6f5b389e00c3df` preserves the exact sealed
+`fcdb65b` application. [One-command local preparation](LOCAL-RELEASE-2026-12-10.md)
+passed, including candidate and same-D1 typed rollback; hosted cause remains
+unknown. No change to the incumbent, inactive pair, manifests or approval flags.
+
+| Programme section | Current evidence and remaining gate |
+| --- | --- |
+| 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
+| 2 Starting point | Latest branch inspected: fcdb65b; full 8 December attachment and linked 6 December technical handovers read. |
+| 3 Preserve work | Existing work retained; 899 automated checks pass on the pathway feature tree. Historical hosted/device evidence retains its exact scope. |
+| 4 Architecture | Locally reviewed. One Worker/D1 retained; no new platform. Hosted rollback cause unproved. |
+| 5 Asset baseline | Exact 63-file backing manifest/32 overlays reproduced. Unknown legacy inventory still requires explicit disposition. |
+| 6 Hosted failure | Injected application 404 stops; stale-phase reads retry narrowly, writes never replay. This does not identify the old hosted 404. |
+| 7 Reproduction | Node 24.22.3 clean sealed worktree, candidate/floor/auth/assets/save/rollback rehearsal passed. Hosted environment still gated. |
+| 8 Release engineering | One automatic local entry point plus machine-readable fail-closed receipt implemented. Hosted verification, staging and promotion remain separate gates. |
+| 9 Promotion | Prepared procedure retained; no uploads or traffic moves. Exact new pair cannot be approved before hosted rollback and inventory disposition. |
+| 10 Career pathways | Browser-only Student/Professional/Advanced implementation and local Chromium verification; deployment and physical acceptance pending. No API/schema/quota changes. |
+| 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
+| 12 Unified workflow | Existing source/appraisal/CPD/export preserved. Targeted local research journey is the next implementation/verification task. |
+| 13 Providers/DOI | Existing tests/caps retained; provider and typed-write pilots remain off and separately gated. |
+| 14 OpenAthens | Existing fixed NHS/MyAthens links retained. No credential/session handling or institution-specific Redirector enabled; written commercial/library permission missing. |
+| 15 GetFTR | Dot's existing enquiry watch unchanged; no duplicate monitoring or contact. |
+| 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
+| 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
+| 18 Portfolio | Existing selective PDF/Word and portability retained; no accreditation claim. Targeted current journey/export evidence pending. |
+| 19 Stripe | Local signed/mocked coverage retained; genuine named sandbox clock lifecycle still requires separate approval. Live connector unused. |
+| 20 Sync/privacy | Existing isolation/conflict/recovery tests pass. Pathway choice is browser-only, with storage-denial fallback and account-switch isolation. Optional sync remains off. |
+| 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
+| 22 Devices | Prior scoped saves/footer acceptance retained. New pathway physical Mac/iPhone/VoiceOver acceptance outstanding. |
+| 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
+| 24 Governance | Existing review packs retained; owner/automated checks do not replace independent clinical/educational/anatomical review. |
+| 25 Security | Authentication unchanged; regression coverage passes. Independent security review and gated passkey/operational acceptance remain open. |
+| 26 Finance | £0 incremental spend. Commits skip Actions; tests run locally. No suppliers, upgrades, live billing or agents. |
+| 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
+| 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
+| 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
+| 30 Evidence | Exact local receipt and reproducible browser checks saved in GitHub; no hosted/device success inferred. |
+| 31 Order/gates | Release local preparation complete; hosted blocker explicit. Independent local feature work continues without cloud changes. |
+| 32 Standing scope | Local implementation only. No main upload/traffic, hosted experiment, live billing, anatomy development, outreach, spend or delegation. |
+
+### Consolidated owner-only actions — separate decisions, none executed
+
+1. Approve the existing **one disposable hosted rollback diagnostic** only:
+   exact sealed candidate/floor, fresh fictional D1, phase-attributed gate reads,
+   same-D1 typed preservation and verified removal. [Reviewed scope](LOCAL-RELEASE-2026-12-10.md).
+2. Separately accept or resolve the disclosed **unknown historical asset inventory**
+   before any replacement baseline is adopted.
+3. Complete only outstanding physical acceptance on an explicitly approved
+   protected fixture: filtered documents, keyboard/VoiceOver, installation,
+   session/sign-out and later pathway visuals. Prior accepted checks stand.
+4. Separately approve **inactive main staging**, floor first, after preceding
+   gates; then separately approve **traffic** for the exact verified pair and
+   authorised compatible rollback. No optional feature activation.
+5. Separately approve genuine **Stripe sandbox clock** execution when desired;
+   never use live billing or treat mocks as provider proof.
+6. Written institution/OpenAthens commercial permissions, independent reviews,
+   anatomy development and private beta/commercial access each retain their
+   own gate. These are not bundled into any release approval.
+
+### Continuation
+
+Next local task: unified paper/access/appraisal/CPD journey and filtered actual
+PDF/Word verification. Keep provider/typed-write/sync flags off. Preserve sealed
+release evidence and commit feature work separately. No owner action is needed
+for this local continuation.
+
+---
+
+# Historical 6 December checklist and receipts (retained unchanged)
+
 # PhysioSidekick · consolidated launch gate and release receipt
 
 **Paused on Andrew’s instruction.** Use the [authoritative pause checkpoint and GPT-6.1 High Work handover](PAUSED-WORK-HANDOVER-2026-12-06.md) as the entry point. No development, hosted verification, staging or promotion until instructed; only the existing GetFTR reply watch continues. Historical entries below are evidence, not pending instructions to execute.

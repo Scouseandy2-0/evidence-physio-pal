@@ -235,3 +235,13 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 }
 .hero + .workspace-quick-actions{margin-top:1rem}
 .report-details summary{cursor:pointer;min-height:44px;padding-block:.55rem;font-weight:700;color:var(--teal)}
+
+/* Career priorities reuse the shared workspace; no navigation is hidden. */
+.career-choice { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:20px; }
+.career-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-bottom:24px; }
+.career-cards .career-lead { grid-column:1/-1; border-top:4px solid var(--blue, #1769aa); }
+.career-cards h2 { overflow-wrap:anywhere; }
+.career-cards .button { white-space:normal; }
+@media (max-width:640px) { .career-cards { grid-template-columns:minmax(0,1fr); gap:12px; } }
+
+.career-more > summary { padding:16px 0; color:var(--blue, #1769aa); font-weight:700; cursor:pointer; }

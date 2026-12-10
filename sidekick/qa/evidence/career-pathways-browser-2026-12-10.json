@@ -1,0 +1,23 @@
+{
+  "files": {
+    "web/app.js": "e9f03a05a52338db4ff28e749293f5e231011a483362063033346f6357ae91b8",
+    "web/career-pathways.js": "12c24d5237ca1fbf0f37ee607925f47bda27c85b3a008ed141334a21735cc556",
+    "web/styles.css": "0401ee881069a22a9722cfc01492efbaf7f0fb87b08c030c9eb6ded1c8831468",
+    "scripts/build.mjs": "db15aaec1c7fe45d412ed8382083a030ce5f71d5f2f2a0110a25bf236103669e",
+    "scripts/check-career-pathways-browser.mjs": "637d3ca221bd32e2948d0d0c10343569447f280a4d44af11e8f7fb8ee8ccf47f"
+  },
+  "kind": "local-chromium-career-pathways",
+  "checks": [
+    "three empty pathways, unchanged records/quotas, starter units, navigation and mobile reflow",
+    "teaching action creates through shared workflow; reflection opens without creating a record",
+    "populated paths resume real revision/teaching and preserve original search filters",
+    "same-tab account switch, per-account persistence, clear and unknown values",
+    "storage-denied fallback, keyboard modal/return focus, 200% text, desktop and signed-out neutral Overview"
+  ],
+  "browser": "143.0.7499.0",
+  "api": "synthetic",
+  "externalRequests": 0,
+  "errors": [],
+  "hostedVerified": false,
+  "physicalAcceptance": false
+}

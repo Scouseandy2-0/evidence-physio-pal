@@ -1,3 +1,4 @@
+import {careerPathways,validCareerPathway,createCareerPreferences,careerDashboard} from './career-pathways.js';
 import { anatomyPracticeModes, anatomyPracticeCards, createAnatomyPractice } from './anatomy-practice.js';
 import {freeLimits,planLabels,freeWorkspaceViolation,plusAccess} from './plans.js';
 import {EditDrafts} from './edit-drafts.js';
@@ -500,13 +501,58 @@ function wireHomePersonalLearning(accountId) {
     libraryFilter='';libraryUnfiled=false;libraryProgress='';libraryCollection=button.dataset.homeCollection;navigate('library');
   };
 }
+const careerPreferences=createCareerPreferences();
+const pathwayAccount=()=>sync?.mode==='trial'?null:sync?.account?.id||null;
+function chooseCareerPathway(){
+  const accountId=pathwayAccount();if(!accountId)return;
+  const current=careerPreferences.read(accountId);
+  openDialog(`<h2 id="dialog-title">Choose your priorities</h2><p>One workspace throughout your career. A pathway puts useful actions first on Overview. All your tools and records stay available.</p><form id="career-pathway-form"><div class="field"><label for="career-pathway">Your pathway (optional)</label><select id="career-pathway"><option value="">General Overview · no pathway</option>${Object.entries(careerPathways).map(([value,p])=>`<option value="${value}" ${value===current?'selected':''}>${p.label}</option>`).join('')}</select></div><p id="career-pathway-preview" role="status" aria-atomic="true"></p><p class="subtle">Saved in this browser for this account. This choice does not change your plan, access, qualifications or records. You can change or clear it at any time.</p><div class="button-row"><button class="button" type="submit">Save priorities</button><button class="text-button" type="button" id="career-pathway-cancel">Keep current priorities</button></div></form>`);
+  const form=dialog.querySelector('#career-pathway-form'),select=form.querySelector('select');
+  const preview=()=>{form.querySelector('#career-pathway-preview').textContent=careerPathways[select.value]?.summary||'Keep the general Overview.';};
+  preview();select.onchange=preview;
+  form.querySelector('#career-pathway-cancel').onclick=()=>dialog.close();
+  form.onsubmit=e=>{
+    e.preventDefault();if(pathwayAccount()!==accountId){dialog.close();return;}
+    const choice=select.value;if(choice!==''&&!validCareerPathway(choice))return;
+    const saved=careerPreferences.save(accountId,choice);
+    dialog.close();home();main.querySelector('#change-career-pathway')?.focus({preventScroll:true});
+    toast((choice?careerPathways[choice].label+' priorities selected.':'General Overview restored.')+(saved?'':' This browser could not save the choice; it applies for this visit.'));
+  };
+}
+function homeCareerCards(choice,followUps){
+  const cards=careerDashboard(choice,workspace,followUps);
+  if(!cards.length)return '';
+  return `<section class="career-cards" aria-label="Your pathway priorities">${cards.map((c,i)=>`<article class="card ${i===0?'career-lead':''}"><h2>${esc(c.title)}</h2><p>${esc(c.detail)}</p><button type="button" class="button secondary" data-career-action="${c.action}" data-career-record="${esc(c.record)}" ${{study:`data-open-study="${esc(c.record)}"`,teaching:`data-open-teaching="${esc(c.record)}"`,appraisal:`data-open-appraisal="${esc(c.record)}"`,'new-teaching':'data-new-teaching','saved-search':'data-run-search="0"'}[c.action]||''}>${esc(c.label)}</button></article>`).join('')}</section>`;
+}
+function wireCareerDashboard(accountId){
+  main.querySelector('#change-career-pathway')?.addEventListener('click',chooseCareerPathway);
+  for(const button of main.querySelectorAll('[data-career-action]'))button.onclick=e=>{
+    if(!accountId||pathwayAccount()!==accountId){e.stopImmediatePropagation();return;}
+    const action=button.dataset.careerAction;
+    // Existing delegated handlers retain draft protection, quotas and source filters.
+    if(['study','teaching','appraisal','new-teaching','saved-search'].includes(action))return;
+    if(action==='units'){learnTab='units';navigate('learn');}
+    else if(action==='revision'){learnTab='revision';navigate('learn');}
+    else if(action==='reflection'){
+      if(cpdFormOpen){navigate('cpd');toast('Continue your open reflection.');return;}
+      if(!canCreate('reflections'))return;
+      reflectionEditing=null;reflectionDraft=null;cpdFormOpen=true;navigate('cpd');
+    }
+    else if(action==='due'){portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review:'due'};navigate('cpd');}
+    else if(['research','library','cpd','fcp'].includes(action))navigate(action);
+  };
+}
 function home() {
+  const accountId=pathwayAccount(),pathway=careerPreferences.read(accountId);
   const followUps=followUpSummary(workspace.reflections);
   const minutes = workspace.reflections.reduce((sum, r) => sum + Number(r.minutes || 0), 0);
   const researchShortcuts=sync?.account?workspace.searches.slice(0,3):[];
   const recentAppraisal=sync?.account?workspace.appraisals.reduce((latest,entry)=>!latest||entry.updatedAt>latest.updatedAt?entry:latest,null):null;
   const linkedCPD=recentAppraisal&&workspace.reflections.some(r=>r.appraisalId===recentAppraisal.id);
-  main.innerHTML = `${intro('YOUR KNOWLEDGE, CONNECTED', 'A little curiosity. A lot of possibility.', 'Your space to learn, explore the evidence and grow as a physio.', `<span class="date-pill">${icon('calendar')}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' }).format(new Date())}</span>`)}
+  main.innerHTML = `${intro('PHYSIOSIDEKICK', 'Your lifelong physiotherapy companion.', 'From your first lecture to your final day in practice.', `<span class="date-pill">${icon('calendar')}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' }).format(new Date())}</span>`)}
+${accountId?`<div class="career-choice"><span class="badge">${esc(careerPathways[pathway]?.label||'General Overview')}</span><button class="text-button" type="button" id="change-career-pathway">${pathway?'Change pathway':'Choose a pathway'}</button></div>`:''}
+${homeCareerCards(pathway,followUps)}
+${pathway?'<details class="career-more"><summary>More from your shared workspace</summary>':''}
 <section class="hero" aria-labelledby="hero-title"><div><span class="eyebrow">START WITH A QUESTION</span><h2 id="hero-title">Good practice starts<br>with better questions.</h2><p>Find real research. Follow the original paper. Build your own understanding.</p>${searchForm('home-search', '', true)}<div class="suggestions"><span>Explore a topic</span>${['Rotator cuff exercise', 'Knee osteoarthritis', 'Low back pain'].map(t => `<button data-search="${t}">${t}</button>`).join('')}</div></div><div class="hero-icon">${icon('book')}</div></section>
 <div class="workspace-quick-actions"><button class="button secondary" id="home-review-version">Review this version</button><button class="button secondary" data-workspace-search>Search my saved workspace</button><button class="text-button" data-reading-setup>Reading & app installation</button></div>
   ${guideCard()}<section class="card learning-followups"><h2>Your learning follow-ups</h2><p>${followUps.due} review dates due today or earlier · ${followUps.upcoming} future dates</p><button class="button secondary" id="home-due-followups">View due review dates</button><p class="subtle">Dates you entered for reviewing your learning. No notification is scheduled and a due date does not establish whether an action is complete.</p></section>
@@ -519,11 +565,12 @@ function home() {
   ${(researchShortcuts.length||recentAppraisal)?`<section class="card" aria-labelledby="home-research-shortcuts"><h2 id="home-research-shortcuts">Pick up your research</h2>${recentAppraisal?`<p><strong>Last appraisal:</strong> ${esc(recentAppraisal.title)}<br><span class="subtle">${esc(basisLabels[recentAppraisal.basis])} · ${linkedCPD?'CPD reflection linked':'No CPD reflection linked'}</span></p><button class="button secondary" type="button" data-open-appraisal="${esc(recentAppraisal.id)}">Open last appraisal</button>`:''}${researchShortcuts.length?'<p>Run a recent saved search again with its original filters.</p>':''}<div class="button-row">${researchShortcuts.map((entry,i)=>`<button class="button secondary" type="button" data-run-search="${i}">${esc(entry.term||(entry.filters.author?'Author: '+entry.filters.author:'Saved search'))}</button>`).join('')}<a class="text-button" href="#research">All saved searches</a></div></section>`:''}
   <div class="two-col"><section><div class="section-heading"><h2>Follow your curiosity</h2><a href="#research" class="text-button">Explore research</a></div><div class="card topic-list">${[['Shoulder & upper limb', 'Rotator cuff rehabilitation', 'Rotator cuff exercise'], ['Knee & lower limb', 'Exercise and osteoarthritis', 'Knee osteoarthritis exercise'], ['Spine & pain', 'Understanding low back pain', 'Low back pain physiotherapy']].map(([title, sub, query]) => `<div class="topic-item"><span class="topic-symbol">${icon('research')}</span><div><strong>${title}</strong><small>${sub}</small></div><button class="text-button" data-search="${query}">Find papers</button></div>`).join('')}</div></section>
   <section class="card fcp-card" style="margin-top:30px"><span class="eyebrow">FOR FIRST CONTACT PHYSIOS</span><h3>A space for your<br>next teaching session.</h3><p>Turn a learning question into a structured team discussion.</p><a href="#fcp" class="button secondary">Explore the FCP workspace</a></section></div>
-  ${storageFailed ? '<div class="notice error">Browser storage could not be read. Use “Your data & privacy” to export changes before closing this page.</div>' : ''}`;
+  ${storageFailed ? '<div class="notice error">Browser storage could not be read. Use “Your data & privacy” to export changes before closing this page.</div>' : ''}${pathway?'</details>':''}`;
   document.querySelector('#hide-guide')?.addEventListener('click',()=>{guideHiddenForVisit=true;let ok=false;try{ok=setGuideHidden(localStorage,true);}catch{}document.querySelector('.start-guide')?.remove();if(!ok)toast('Guide hidden for this visit.');});
   document.querySelector('#home-review-version').onclick=betaReadiness;
   document.querySelector('#home-due-followups').onclick=()=>{portfolioFilters={from:'',to:'',kind:'',term:'',followUp:'',review:'due'};navigate('cpd');};
   wireHomePersonalLearning(sync?.account?.id);
+  wireCareerDashboard(accountId);
   document.querySelector('#home-search').addEventListener('submit', e => { e.preventDefault(); startSearch(new FormData(e.currentTarget).get('topic')); });
 }
 function research() {
@@ -2504,6 +2551,8 @@ let researchOwner;
 function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
  const incoming=sync?.account?.id||null;
  if(researchOwner!==undefined&&researchOwner!==incoming){
+  if(!incoming)careerPreferences.forgetVisit();
+  if(dialog.querySelector('#career-pathway-form'))dialog.close();
   clearOpenAlexState();controller?.abort();requestNumber++;
   searchState={term:'',papers:[],total:0,nextCursor:'*',error:'',searched:false,loading:false};
   researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
