@@ -1,0 +1,45 @@
+{
+  "kind": "integrated-release-verification",
+  "featureSource": "060a7887a4a004d83c8f103c74056441be662433",
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "dependencyModules": {
+    "candidate": 33,
+    "rollback": 32
+  },
+  "identicalIndependentPackages": true,
+  "releaseToolTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "activationGateTests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "priorApplicationTestsRetained": 900,
+  "newHostedDiagnostic": {
+    "approved": true,
+    "attempted": false,
+    "blocker": "Available controlled browser is separate Chrome, still at Cloudflare sign-in and requires a password. User reports Safari signed in; no connected Safari surface. No API credential or Wrangler session.",
+    "temporaryResourcesCreated": 0,
+    "userReportedSafariLogin": true
+  },
+  "code": {
+    "authAndAPIsBytePreserved": true,
+    "onlyStaticMapReplaced": true,
+    "applicationLockUnchanged": true,
+    "anatomyBytesUnchanged": true
+  },
+  "scripts": {
+    "scripts/prepare-integrated-feature-release.mjs": "2f9e4e75c81b6495828a5227b2685550581bb36535e6b1ab77663b54af32ee8f",
+    "scripts/rehearse-integrated-feature-release.mjs": "cd918fef4240d75a43061fdf06dcf0e033dcbe0d0376e9629e0fc590fd3744c8",
+    "scripts/prepare-integrated-release.mjs": "d0ed3c12405c01d3c0b2906451ef3df98a5f1bc691ebd5927126b69122822a74",
+    "scripts/integrated-feature-version-metadata.mjs": "024e8ee1b5ad8897da03a1b725dfd8611071e057909a817b48ad6f6ad55c6318",
+    "qa/release-tools/package-lock.json": "a64deddd5e7f55af88619bdb4a05722f1ddd9c2efd73b9081605f563c5c504c8"
+  },
+  "hostedVerified": false,
+  "physicalAcceptance": false,
+  "deploymentAllowed": false,
+  "additionalSpendGBP": 0
+}

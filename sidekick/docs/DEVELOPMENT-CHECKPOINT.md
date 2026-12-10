@@ -1,4 +1,4 @@
-# Current continuation · 10 December 2026
+# Current continuation · 10 December 2026 · integrated release
 
 Local Work resumed under Andrew's explicit 32-section programme. Read the
 [single current completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md)
@@ -6,10 +6,13 @@ and [latest workflow/evidence checkpoint](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md)
 before acting. The full [master/research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md)
 is preserved. Earlier pause/31-section entries below are historical.
 
-No cloud writes, hosted experiment, public access, live billing, institution
-credentials, supplier outreach, spend, delegation or anatomy development.
-Sealed release and feature work remain separate. Next discriminating release
-step requires separate disposable rollback approval; do not replay old QA.
+One old exact sealed-pair disposable rollback diagnostic is approved but blocked
+by Cloudflare authentication; no attempt or resources created. Do not re-ask for
+that scope approval. The separately pinned [integrated feature release](INTEGRATED-RELEASE-2026-12-10.md)
+passed local runtime/reproducibility checks. New-feature hosted testing and main
+staging/traffic remain separately gated. No public access, live billing, institution
+credentials, supplier outreach, spend, delegation or anatomy development. Preserve
+old QA and do not deploy raw source or combine a passkey transition.
 
 ---
 

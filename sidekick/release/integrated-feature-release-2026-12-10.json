@@ -1,0 +1,594 @@
+{
+  "kind": "integrated-protected-feature-release",
+  "featureSource": "060a7887a4a004d83c8f103c74056441be662433",
+  "sealedSource": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+  "sealedCandidateSHA256": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "lockfileSHA256": "995782f2182f85d7d6bb95c5d718a5cb4400b47f0f3fa3d5983c6f6d41a1dfb4",
+  "node": "v24.22.3",
+  "toolingLockSHA256": "a64deddd5e7f55af88619bdb4a05722f1ddd9c2efd73b9081605f563c5c504c8",
+  "changedAssets": [
+    "app.js",
+    "career-pathways.js",
+    "paper-details.js",
+    "styles.css"
+  ],
+  "backing": {
+    "/account.js": {
+      "bytes": 1941,
+      "sha256": "d889f471a44453b383cbc065cd74e4ed6b6734db7026a12c15ed10469390e45d",
+      "providerHash": "90452ac80659d0487dd5176f9e4b83ee"
+    },
+    "/anatomy-catalog.js": {
+      "bytes": 53345,
+      "sha256": "8c046a92f8775044f427bc5789a4244edbacbb9600c3e99aadcdceae1b07b881",
+      "providerHash": "4432ae7f48f3e355cad3ad8e8290895a"
+    },
+    "/anatomy-catalog.json": {
+      "bytes": 53314,
+      "sha256": "74ef38126d45f02ff8e45fa58b8092c1b0bfe1bd15ea738e38f22b3ea0e16aaa",
+      "providerHash": "a98184f61d13ee1df2f85ce53d08457b"
+    },
+    "/anatomy-coverage.md": {
+      "bytes": 3881,
+      "sha256": "c313176171521e79f021bcbb8ff0ddb71f285a9456e8ed6827005c8369089850",
+      "providerHash": "f0afed8d72078bb1090da87d14d2b573"
+    },
+    "/anatomy-details.js": {
+      "bytes": 16167,
+      "sha256": "c80e31aa128ed120c42d697dfb8a86261f485dd6cc7ae5580145b440fe6b605f",
+      "providerHash": "a47ea0a37260f17a2c3bf216f8ab0327"
+    },
+    "/anatomy-inventory.js": {
+      "bytes": 2190,
+      "sha256": "13422c2625eb1eef95310e98e375abe77ae2f05991c66f07807193361a6bd014",
+      "providerHash": "5bd3b221be1f23421f07bdf51222e519"
+    },
+    "/anatomy-parts.tsv": {
+      "bytes": 24055,
+      "sha256": "51212046cbc48f71ffd830e4bdfac7e7526185cd0793179a2432981e8a9c3f25",
+      "providerHash": "8a83f9a7f6e17af508e874af83526ab9"
+    },
+    "/anatomy-practice.js": {
+      "bytes": 2846,
+      "sha256": "e371500cd4bf6bfd7d69e6abd4d157ba7f469b59fbcbf5fb8f82456afc4cfa49",
+      "providerHash": "518f1cdd062d5acd59cfcdfb030ca5de"
+    },
+    "/anatomy-source-license.txt": {
+      "bytes": 716,
+      "sha256": "e91c74d48d15098f63e8852d7ef93c72125df3091fb10ffc05ecc51af07afc5d",
+      "providerHash": "ee2f0298d49bff51f7b2adabbaa77946"
+    },
+    "/anatomy-third-party.txt": {
+      "bytes": 1120,
+      "sha256": "fcd37751fed1f699c0ed8516d28c838a1192ac142056bcfb10c106964306eab9",
+      "providerHash": "af4f2d3590b24c0d89eb442d28300072"
+    },
+    "/anatomy-upstream-attribution.md": {
+      "bytes": 1746,
+      "sha256": "1b843ea4042a49e53cb578c95ba597a179619c0962b6836762e4af6c03e9fc56",
+      "providerHash": "f81ac9670768fbd42ebb6a79b1b94436"
+    },
+    "/anatomy-upstream-manifest.json": {
+      "bytes": 170856,
+      "sha256": "547d86802821cbf9cd2655408c03ee96ec3aea4ec5e04f5009a3a180ef010e12",
+      "providerHash": "180a55214a9555b19532b43916edab20"
+    },
+    "/anatomy-upstream-provenance.md": {
+      "bytes": 7724,
+      "sha256": "b873454f0a1a226c19c5c8124467d6bb226ded2a670ad3a90e9f794d8fdbc044",
+      "providerHash": "e6db6939ee08a51ffb8a247ac54c66b5"
+    },
+    "/anatomy-viewer.js": {
+      "bytes": 745088,
+      "sha256": "67e7dc5dc594f18f5676c89a3aa603c4d2872f0e32a73a452120ada53123a55d",
+      "providerHash": "93680ccc73741d483fd056d623ea8df4"
+    },
+    "/anatomy.js": {
+      "bytes": 2330,
+      "sha256": "c8315a490cc7fe67a1b209d4262c2752dc34f7a0bd507948e2b820b538d63a5c",
+      "providerHash": "edefce92038d9edc8c25405618a8cfa8"
+    },
+    "/app.js": {
+      "bytes": 247077,
+      "sha256": "abf19e257a8caff24fb337523998c685662d44d2e1f2158764871e6345118e41",
+      "providerHash": "05d7b5475c66f39760afac71ccf5fb92"
+    },
+    "/appraisal.js": {
+      "bytes": 3405,
+      "sha256": "5aff49c2cd17379464c0b723c6df2e5cff45a0b5d366e5fe08c90c3005c2fb2d",
+      "providerHash": "720e10d3e19703d1ab1d9310e3dddc06"
+    },
+    "/backup.js": {
+      "bytes": 1801,
+      "sha256": "ff33f949436f15b6ba73a4ac9183124c15a4472b33afce9390395c4c116d66d7",
+      "providerHash": "3279cac431fbef5dc23b5f673f32edc3"
+    },
+    "/cancellation.html": {
+      "bytes": 3512,
+      "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244",
+      "providerHash": "651beae1d222214eaee3c2f3887a192b"
+    },
+    "/career-pathways.js": {
+      "bytes": 3907,
+      "sha256": "12c24d5237ca1fbf0f37ee607925f47bda27c85b3a008ed141334a21735cc556",
+      "providerHash": "3a85ae33b12ea5c405325ce9784f24b8"
+    },
+    "/content.js": {
+      "bytes": 4333,
+      "sha256": "9a532e3877f39a6edf632e8f6440521ed0ad61b8a518420c077249f1ca2df57a",
+      "providerHash": "a4df97aa0137dbdb2e5f67ea4f5c29e4"
+    },
+    "/edit-drafts.js": {
+      "bytes": 1732,
+      "sha256": "edcf98fd46aeb14e570a29321abead460602d5e18433544453e0b56b6c7cfa1c",
+      "providerHash": "14a0053f2b6de750e92901154ac82ea7"
+    },
+    "/export-third-party.txt": {
+      "bytes": 66905,
+      "sha256": "77ee0e973b4c7939670d8c98f88d24f29950df0b509effa6b467c9ff7f78b9d7",
+      "providerHash": "5f583cbe0744e5df63b579f89145cd93"
+    },
+    "/help.js": {
+      "bytes": 5372,
+      "sha256": "dc6f46bc7c8fe73beeb5d954faf98f85d8398bf352ef1ceae5cb38338cf63beb",
+      "providerHash": "91ad4a002b946d0b4e1b03ac155665fb"
+    },
+    "/icon-180.png": {
+      "bytes": 5280,
+      "sha256": "fd1430c3ac687b8bbd161d97532523515b06998c9373a39840622a584a75f6a7",
+      "providerHash": "993d58b591a609ecb8c492211cfd195b"
+    },
+    "/icon-192.png": {
+      "bytes": 5752,
+      "sha256": "06f54f926138fd40454ce6b27a28995c461c82b6b38e3c546493bc0d94ff2351",
+      "providerHash": "037acee90bfc8416a6b998e26a7ed4a5"
+    },
+    "/icon-512.png": {
+      "bytes": 15650,
+      "sha256": "51e8550f2d65005c962df524aa76c466ad9d297280fc397d87b7e31ef2513ba6",
+      "providerHash": "f4af7c06bb28d064ac58385438d6c492"
+    },
+    "/icon.svg": {
+      "bytes": 342,
+      "sha256": "5addb6cc540e69c564444ccace0e2a37ce8fe5f728ca5869ed9396efd371fc97",
+      "providerHash": "d58c9112ee6d87fbd7efe12085afef3f"
+    },
+    "/index.html": {
+      "bytes": 3880,
+      "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c",
+      "providerHash": "f6caf4afeb2984010d79f2162b110d23"
+    },
+    "/learning-documents.js": {
+      "bytes": 3577,
+      "sha256": "75ebd1d69505c6e609928e11a7cd34211f54f789338f7535aa395200377366a6",
+      "providerHash": "316e3c723064e24271feb58fd6597388"
+    },
+    "/learning-library.js": {
+      "bytes": 20468,
+      "sha256": "1f46285ba81558c8e59d1a97b8c2cce3d7447e20115c1ef24633854bed9c2972",
+      "providerHash": "1b6ef84e89b0dae173ec904644aec7f3"
+    },
+    "/learning-packs.js": {
+      "bytes": 34268,
+      "sha256": "13e4cf88daa60d733d20065ad7b05aa1f734396eab86c5b34bfb78debd00be23",
+      "providerHash": "075564f66670a72aebd154f84770038a"
+    },
+    "/lifecycle-saves.js": {
+      "bytes": 686,
+      "sha256": "31c817459b5990559caee487e1207ed63b8ed9332456854deee4ffb70318677b",
+      "providerHash": "5060b14b6f2bc3793281dbcd5ff63eef"
+    },
+    "/manifest.webmanifest": {
+      "bytes": 505,
+      "sha256": "533a84bef9374b18fc40f25201175e9015008ad215b27e4300b7134b116e70ab",
+      "providerHash": "ab5acd663ed678213289cbefaeabec2f"
+    },
+    "/muscles-catalog.js": {
+      "bytes": 54725,
+      "sha256": "5e0dbf878e541e63708ce817751000369d2116d01a3779381e86fa8df2d4e80d",
+      "providerHash": "888d545383730ed8cb06f5144082a8ef"
+    },
+    "/muscles-manifest.json": {
+      "bytes": 151075,
+      "sha256": "212305711cf3ff62c73a9eb9a67b98465a3dd68c81871340ede0034f488b022d",
+      "providerHash": "b6b59d055ff0de7ed6217130ea17ed00"
+    },
+    "/muscles-source-license.txt": {
+      "bytes": 715,
+      "sha256": "0e26340c8fadac4a0478d23dd12f4cb20b4043c436d0ab95eacb062391a7ec84",
+      "providerHash": "d85a1355ed6c92168dc16336fe063d99"
+    },
+    "/muscles-upstream-attribution.md": {
+      "bytes": 2082,
+      "sha256": "9eb8b7ceacc63bc934892ff87f23ae87ccfb01c333f3306524f6b178696a1e32",
+      "providerHash": "4e78650b9bc59470781bda4503fe835f"
+    },
+    "/muscles-upstream-code-license.txt": {
+      "bytes": 1077,
+      "sha256": "46e98dd0037b8e707769c95187747742f66f191a21010759c74e9a1d8218b46a",
+      "providerHash": "932dbfc018bffed305261f377a9fa657"
+    },
+    "/muscles-upstream-provenance.md": {
+      "bytes": 8361,
+      "sha256": "84b8ae79ec82a6aec59f4e3551cf03831cad3f9d696796d52539b16a26b7b26b",
+      "providerHash": "0d6f08a63d716bc13b0c1d308e377d97"
+    },
+    "/muscles.glb": {
+      "bytes": 5624592,
+      "sha256": "615ed2cf0d5ca9aa63f30bb806a65c740ed2ab057463a19505e19eff2bf207ce",
+      "providerHash": "a4298f6a57376187f6d07826979e57d6"
+    },
+    "/navigation-diagnostics.js": {
+      "bytes": 2040,
+      "sha256": "5adc36baa1f3ca46651392b64c1ff68be68c4cdaef352daf7fdc88842e29f832",
+      "providerHash": "c07782f6226c79f75fb234360262b6cd"
+    },
+    "/paper-details.js": {
+      "bytes": 2694,
+      "sha256": "1715e5e90fcfa2e92c2703d5cebdb1f869e3cb15f829eabe4661deb23d9584b6",
+      "providerHash": "e94e4574e27476c17a6f4ba98409101b"
+    },
+    "/plans.js": {
+      "bytes": 1615,
+      "sha256": "bb9072a2c3ca4b72baf2b8bc25e4ce9e0b77fc046396153b145734b37e7e5133",
+      "providerHash": "2d41bda485a17bbbf900a033eecba8e2"
+    },
+    "/portfolio-exports.js": {
+      "bytes": 1968191,
+      "sha256": "d032f0d8c2fdd13a73020985f91aaa2a43ab7caebb749853a93c0dd6a7d18aee",
+      "providerHash": "c6f5ee7a6838f00f7c9d69e827d6e03c"
+    },
+    "/portfolio.js": {
+      "bytes": 10770,
+      "sha256": "118524cf1935156419519ad3df35a1c8d79a0149d3cd807db742ef74232f0a10",
+      "providerHash": "6137e4781cd6e0d27091491b01a4093f"
+    },
+    "/privacy.html": {
+      "bytes": 11588,
+      "sha256": "3db84804f605d278e3400eb9e3a8a876f88f966b8df8fd2833e0075eeedc5ca4",
+      "providerHash": "70c78806587d1ce953efb50136df3fa2"
+    },
+    "/readiness.js": {
+      "bytes": 3433,
+      "sha256": "d02b86cf072185c931500bec564c3650fd57fdfecae37fda7bcb68b457995185",
+      "providerHash": "5875e212a4fed3a9a51f10c3f89e64b9"
+    },
+    "/reading.js": {
+      "bytes": 1145,
+      "sha256": "f3b7574ed6bfcc3d0b8241094286e7530f08262e5c56a93a78e6145f2d2c5f40",
+      "providerHash": "5226effad6c00dd03742b8ccabf79b35"
+    },
+    "/regional-anatomy.js": {
+      "bytes": 12147,
+      "sha256": "cd2b30bcf91c8593cdd200ed5b14923676a335b4166803965a669a44934d1578",
+      "providerHash": "fbf0637d7b7780ea9705ab7bbb10582a"
+    },
+    "/research.js": {
+      "bytes": 11313,
+      "sha256": "04c2bba3ef6140a4a83e3ad352f62291cc81e866a16b34e3ecd60461425dc86d",
+      "providerHash": "eafd58b5944171cb312137f15b3f833f"
+    },
+    "/skeleton.glb": {
+      "bytes": 5221116,
+      "sha256": "c68b05d97d70c4d33363bf71d9885c191eb25f61a82dbba935a726ddd8e60ac8",
+      "providerHash": "78466c2d460177b50f0e3d54e4221a30"
+    },
+    "/storage.html": {
+      "bytes": 3782,
+      "sha256": "144fd686fc956cd0e2fff1235e7bb685df3bda54c2d058afdbeae3fb69aa63d9",
+      "providerHash": "0b51484fe4fee18434e95fc30c1614d6"
+    },
+    "/student-units.js": {
+      "bytes": 14049,
+      "sha256": "2b71e24d8586afe623dea56197f862ed787182f30c7d7fdc65279d8f1fb38730",
+      "providerHash": "50f554bfc221612a133fe0b2e3c97712"
+    },
+    "/study.js": {
+      "bytes": 3375,
+      "sha256": "dca7f8ec3d2cd10a135bb066fbe0dd36845d06f92b3f215e4389769ff5c55748",
+      "providerHash": "a5c3fe88c4a579642903dad19d2c594b"
+    },
+    "/styles.css": {
+      "bytes": 42469,
+      "sha256": "329c04621c20dc9fa0738369d09853baf21e0ba9f459275a32274f847fd9f9ee",
+      "providerHash": "7d98abd2c32f6096e8e0f464dd4a2d46"
+    },
+    "/support.html": {
+      "bytes": 4940,
+      "sha256": "17700aa4529b187f10287ce76125c5ea3d13231a8a2d0047cd382080b911914f",
+      "providerHash": "69307b39dd90e1dd00f4cc5296a7c1f7"
+    },
+    "/sync.js": {
+      "bytes": 13354,
+      "sha256": "7cbc93b32b53aeb1d1c04b5662e1d0e57e4bcbee7e93ab405aa1f98c319f2f4d",
+      "providerHash": "bb967f8197233021ce5ae82e65d75ac6"
+    },
+    "/tab-navigation.js": {
+      "bytes": 1602,
+      "sha256": "c245337a1b0fd21d25de5d9756ee58456a95ba2e8c692c1604ecb0534085e8ac",
+      "providerHash": "39e6cc944dcb778c06d867824c96f5ab"
+    },
+    "/teaching.js": {
+      "bytes": 3038,
+      "sha256": "981a1d8063d2cf27d7de6344bd5c994bfe4944ad096c795b9d4872fb8d3996ff",
+      "providerHash": "e83061285d2c91111642cb7a3d9a8bc8"
+    },
+    "/terms.html": {
+      "bytes": 5465,
+      "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75",
+      "providerHash": "2d8ccab0dbc0d046cad83e70b36ee06b"
+    },
+    "/trial.js": {
+      "bytes": 2307,
+      "sha256": "df712158cd387693692cb3f618270deb9b30a46d35190684c9db2d59bf501f28",
+      "providerHash": "0b6bc9ddc7d508e2a6ec81e0ab79a4bc"
+    },
+    "/workspace-data.js": {
+      "bytes": 13091,
+      "sha256": "5b66e1dce20460b439515cfcd464acddd098aa95307f1f16f5fdaa1a0767596a",
+      "providerHash": "52de72436ac0cc7d8110a70cf2b56d1c"
+    },
+    "/workspace-search.js": {
+      "bytes": 3276,
+      "sha256": "fd7de7eeffcedaeb47cbb0b5389aadba0392e76d0bdb69f43bb46e6eefb205cc",
+      "providerHash": "0079f2c14e4985c0b8397e182f51de4f"
+    }
+  },
+  "overlays": {
+    "/account.js": {
+      "type": "text/javascript",
+      "bytes": 1941,
+      "sha256": "d889f471a44453b383cbc065cd74e4ed6b6734db7026a12c15ed10469390e45d"
+    },
+    "/app.js": {
+      "type": "text/javascript",
+      "bytes": 332115,
+      "sha256": "640cb3cf6d49e8574e6e373e5023f36eb0de15ae4dd626e38aa4f57f08c282e2"
+    },
+    "/appraisal.js": {
+      "type": "text/javascript",
+      "bytes": 4193,
+      "sha256": "5ea9ebd86281ff159df8dae7e59063712915434c8ec7fb55b5af7b635d6c2663"
+    },
+    "/backup.js": {
+      "type": "text/javascript",
+      "bytes": 8380,
+      "sha256": "e5be836b4a1238183eb051da8c5db17557e10645125653831c6d3ad7bd2ecf36"
+    },
+    "/cancellation.html": {
+      "type": "text/html",
+      "bytes": 3512,
+      "sha256": "ab58a7831c2007badfecc9c89276cb7885ab908b345d7ef5440ce324efc05244"
+    },
+    "/career-pathways.js": {
+      "type": "text/javascript",
+      "bytes": 3907,
+      "sha256": "12c24d5237ca1fbf0f37ee607925f47bda27c85b3a008ed141334a21735cc556"
+    },
+    "/content.js": {
+      "type": "text/javascript",
+      "bytes": 4333,
+      "sha256": "9a532e3877f39a6edf632e8f6440521ed0ad61b8a518420c077249f1ca2df57a"
+    },
+    "/edit-drafts.js": {
+      "type": "text/javascript",
+      "bytes": 1976,
+      "sha256": "fb65ecc0c5ceab45ba74631273e08650541a0ab906a263dc57673be46412ff1b"
+    },
+    "/export-third-party.txt": {
+      "type": "text/plain",
+      "bytes": 103821,
+      "sha256": "49b83ca6e55c328d05827f291ab16027a5237fa432165ca2cd830fd37afee446"
+    },
+    "/help.js": {
+      "type": "text/javascript",
+      "bytes": 6576,
+      "sha256": "b3ca2109e08cc58cc18dc61550453cd462d71804bf2b8b54772c993bb1b9e488"
+    },
+    "/index.html": {
+      "type": "text/html",
+      "bytes": 3880,
+      "sha256": "5bd76596bca745f42dcf7e79a71cb043a9b91ff5f605c745fefdc4ed6424492c"
+    },
+    "/learning-library.js": {
+      "type": "text/javascript",
+      "bytes": 20650,
+      "sha256": "072fabbaa94ea8c4e9cb358736d17001e989c304db0e5e21d311248c330c1587"
+    },
+    "/lifecycle-saves.js": {
+      "type": "text/javascript",
+      "bytes": 1155,
+      "sha256": "c18c486848541cc8e979a6ed56ddb5b38a00943f3bd9a4899339f7ee0cebbad2"
+    },
+    "/navigation-diagnostics.js": {
+      "type": "text/javascript",
+      "bytes": 2067,
+      "sha256": "d6aa6623bd4258f76fcb814e93ce821fbbf265093b7192167b4c75ae8b5b8687"
+    },
+    "/paper-details.js": {
+      "type": "text/javascript",
+      "bytes": 5296,
+      "sha256": "2cbb4413457365848e93725f2c60bc2817ac395d997e2fa732c5891ce82a189a"
+    },
+    "/plans.js": {
+      "type": "text/javascript",
+      "bytes": 1752,
+      "sha256": "566b2e29cb392b3c44f8b66a978c5a88fa640f5ba733f3ca8989e3f91299733e"
+    },
+    "/portfolio-exports.js": {
+      "type": "text/javascript",
+      "bytes": 1974209,
+      "sha256": "6054b5544b6fbb1beb4a449f5e2e67e3f75d1776a80aed41f09a6878e1116967"
+    },
+    "/portfolio.js": {
+      "type": "text/javascript",
+      "bytes": 17798,
+      "sha256": "70cd06ec56ea18f0906698c3833b32b0cd2e32255db8832f44437e4063379478"
+    },
+    "/privacy.html": {
+      "type": "text/html",
+      "bytes": 12411,
+      "sha256": "3c1274599d6ba96068132d7c1959c224e8560c5144a2da1767fbf15f028eaf88"
+    },
+    "/readiness.js": {
+      "type": "text/javascript",
+      "bytes": 3677,
+      "sha256": "5f405e7598ef5ae1354441b698135c02647f5c7a6d6899c8d50af3d18724e159"
+    },
+    "/reading.js": {
+      "type": "text/javascript",
+      "bytes": 3701,
+      "sha256": "0e8b748279a53386766671c474c3e56eeaa8ff29f379abbf854dc8b9082a6bc7"
+    },
+    "/research.js": {
+      "type": "text/javascript",
+      "bytes": 19750,
+      "sha256": "738c30b474380d6c0acc5fdaa7ae901244eb107c4c1957a3a54771b5d8fc1366"
+    },
+    "/storage.html": {
+      "type": "text/html",
+      "bytes": 3830,
+      "sha256": "c47d0ab31977aafad9690de167aecf26892a772416f5d57c57a81ef5463be8d7"
+    },
+    "/study.js": {
+      "type": "text/javascript",
+      "bytes": 11934,
+      "sha256": "59714ace0cc71e64120b30f6f5d7d8647fb3bb55a3be5f71f7a39b601beb0777"
+    },
+    "/styles.css": {
+      "type": "text/css",
+      "bytes": 45796,
+      "sha256": "61c22d9277511c7675ea0c31e29793cc9d37f46262e13780f53d7cfb8963f68c"
+    },
+    "/support.html": {
+      "type": "text/html",
+      "bytes": 10317,
+      "sha256": "b1d7be1512af6d337e0d59f825615fe40643e34499af468346718ab1ea8d954c"
+    },
+    "/sync.js": {
+      "type": "text/javascript",
+      "bytes": 19889,
+      "sha256": "747cecbf9b63bf7a1db477c059149ff3a598e7367c2f5afbe51fce0f8b7916b9"
+    },
+    "/tab-navigation.js": {
+      "type": "text/javascript",
+      "bytes": 4638,
+      "sha256": "962176bce1c2a2f449210c129ed5be1a0708b5ed5842fa2d0e07b3d0db5e9045"
+    },
+    "/teaching.js": {
+      "type": "text/javascript",
+      "bytes": 6692,
+      "sha256": "42ec4dd7c4d7ec89f9814fb2998c81ec5c0ac8d873fbd6a3f80a14d0c643ab9b"
+    },
+    "/terms.html": {
+      "type": "text/html",
+      "bytes": 5465,
+      "sha256": "635f4503770df8cfb97024f9bd1a2eebc8506f8d64cd094fed59d188e2babc75"
+    },
+    "/trial.js": {
+      "type": "text/javascript",
+      "bytes": 2307,
+      "sha256": "df712158cd387693692cb3f618270deb9b30a46d35190684c9db2d59bf501f28"
+    },
+    "/workspace-data.js": {
+      "type": "text/javascript",
+      "bytes": 17281,
+      "sha256": "565c92e88dee14deec5ba79d5c1c62f66d471cfb63f4fdbed8632be721a4e25c"
+    },
+    "/workspace-search.js": {
+      "type": "text/javascript",
+      "bytes": 6847,
+      "sha256": "93ed54a19b305b76e50b852124b42a17cead2d178e9f925612cc15d6e0f38d92"
+    }
+  },
+  "dependencies": {
+    "candidate": [
+      "account.js",
+      "anatomy-catalog.js",
+      "anatomy-details.js",
+      "anatomy-inventory.js",
+      "anatomy-practice.js",
+      "anatomy-viewer.js",
+      "anatomy.js",
+      "app.js",
+      "appraisal.js",
+      "backup.js",
+      "career-pathways.js",
+      "content.js",
+      "edit-drafts.js",
+      "help.js",
+      "learning-library.js",
+      "lifecycle-saves.js",
+      "muscles-catalog.js",
+      "navigation-diagnostics.js",
+      "paper-details.js",
+      "plans.js",
+      "portfolio-exports.js",
+      "portfolio.js",
+      "readiness.js",
+      "reading.js",
+      "regional-anatomy.js",
+      "research.js",
+      "study.js",
+      "sync.js",
+      "tab-navigation.js",
+      "teaching.js",
+      "trial.js",
+      "workspace-data.js",
+      "workspace-search.js"
+    ],
+    "rollback": [
+      "account.js",
+      "anatomy-catalog.js",
+      "anatomy-details.js",
+      "anatomy-inventory.js",
+      "anatomy-practice.js",
+      "anatomy-viewer.js",
+      "anatomy.js",
+      "app.js",
+      "appraisal.js",
+      "backup.js",
+      "content.js",
+      "edit-drafts.js",
+      "help.js",
+      "learning-library.js",
+      "lifecycle-saves.js",
+      "muscles-catalog.js",
+      "navigation-diagnostics.js",
+      "paper-details.js",
+      "plans.js",
+      "portfolio-exports.js",
+      "portfolio.js",
+      "readiness.js",
+      "reading.js",
+      "regional-anatomy.js",
+      "research.js",
+      "study.js",
+      "sync.js",
+      "tab-navigation.js",
+      "teaching.js",
+      "trial.js",
+      "workspace-data.js",
+      "workspace-search.js"
+    ]
+  },
+  "existing63BackingFilesUnchanged": true,
+  "onlyEmbeddedStaticMapChanged": true,
+  "authAndAPIsUnchanged": true,
+  "schemaChanges": false,
+  "optionalFlagsOff": true,
+  "compatibilityDate": "2026-11-30",
+  "workerFirstAssets": true,
+  "ownerScript": {
+    "sha256": "02200716f0b750b9d4a4ad7a641839dbc51c7d3fcfd5f45301caaede3c1d4461",
+    "embedded": true
+  },
+  "priorCandidateInventoryEvidenceRetained": true,
+  "providerInventoryVerified": false,
+  "runtimeVerified": false,
+  "hostedVerified": false,
+  "deploymentAllowed": false
+}

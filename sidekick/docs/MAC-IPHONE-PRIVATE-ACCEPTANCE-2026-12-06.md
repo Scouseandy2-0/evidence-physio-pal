@@ -1,3 +1,44 @@
+# Current consolidated physical acceptance · integrated 10 December release
+
+**Prepared, not run or authorised to create a new device fixture.** Andrew is at
+work; no MacBook or Terminal action is requested. When a separately approved,
+protected fictional fixture is available, Work should prepare it through available
+cloud access and supply its verified private URL. Credentials stay in the secure
+fixture handoff, never GitHub or chat. Do not use the main database or real records.
+
+Target candidate SHA-256:
+`f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d`.
+Compatible floor:
+`50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f`.
+Use the [integrated package/manifest](INTEGRATED-RELEASE-2026-12-10.md), not raw
+branch output or a passkey pilot. Fixtures are not promotion inputs.
+
+Prior accepted cross-device saves and Help/Terms/Cancellation stand for their
+recorded scope; don't repeat them merely for reassurance. Browser automation,
+PDF parsing and a synthetic UI API do not count as native acceptance.
+
+| Remaining case | Device/action | Record only this result |
+| --- | --- | --- |
+| New priorities | Mac: skip/select/change/clear Student, Professional, Advanced; use each lead action and return via global navigation. | Obvious first action, correct existing record, no lost work or changed access. |
+| Research to CPD | Mac: one fictional paper with explicit reading basis; resume its linked appraisal/reflection, set a review date. | Correct source/basis, no duplicate reflection, return/focus intact. |
+| Actual documents | Mac and iPhone: open the fixture's filtered PDF and Word in native viewers. | Selected entry/date/source/review date present; excluded entry absent; legible and usable links. Do not redo software-only export checks. |
+| Keyboard/accessibility | Mac: Tab/Shift-Tab through chooser; Escape returns focus; 200% text. iPhone: one VoiceOver pass through priorities, paper actions and a form. | Labels, focus order/return, no clipping or unreachable controls. |
+| Phone layout | iPhone Safari: priorities at normal/largest reading text and landscape; touch navigation. | Legible, no horizontal page overflow, no hidden first action. |
+| Installation/session | iPhone: add approved fixture to Home Screen if appropriate for its lifetime, reopen, then sign out and use Back/reopen. Android only if an available tester/device is later authorised. | No private workspace after sign-out; distinguish site shortcut from native app. No unavailable-device pass. |
+
+Finish with: **Mac cases passed/issues; iPhone cases passed/issues; native PDF/Word
+passed/issues; cleanup result**. Record exact fixture/hash, device/browser/version,
+case and observation privately. Work verifies fixture removal and retains only a
+sanitised receipt. Don't ask Andrew to operate Cloudflare, create tokens, run
+Terminal commands or repeat old sign-offs unless a concrete new blocker makes it
+unavoidable. Tester access, device fixture creation and traffic remain separate
+permissions. No passkey enrollment, billing, optional provider/sync activation,
+institutional credentials or anatomy acceptance in this walkthrough.
+
+---
+
+# Historical 6 December device procedure (retained for evidence)
+
 # PhysioSidekick · private MacBook and iPhone acceptance
 
 Use the URL and three fictional sign-in fields shown **only in your Mac

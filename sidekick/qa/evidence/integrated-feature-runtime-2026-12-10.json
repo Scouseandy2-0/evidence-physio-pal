@@ -1,0 +1,23 @@
+{
+  "kind": "integrated-protected-feature-local-runtime",
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "backingChecks": 128,
+  "overlayChecks": 33,
+  "ownerScript": true,
+  "downgradeReadEditRetained": true,
+  "overLimitNewWritesRejected": true,
+  "downgradePreservedOnFloor": true,
+  "newAssetAnonymousDenied": true,
+  "fictionalAuth": true,
+  "sameD1TypedRollback": true,
+  "accountIsolation": true,
+  "staleWriteProtection": true,
+  "networkRequests": 0,
+  "localOnly": true,
+  "hostedVerified": false,
+  "physicalAcceptance": false,
+  "deploymentAllowed": false,
+  "temporaryLocalResourcesRemoved": true
+}

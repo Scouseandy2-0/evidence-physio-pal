@@ -2,6 +2,32 @@
 
 ## Current engineering checkpoint · 10 December 2026
 
+### Continuation: integrated release prepared; hosted diagnostic approved but access blocked
+
+Andrew accepted the 900-test/source/export checkpoint and explicitly authorised
+one targeted **old exact sealed-pair** protected disposable rollback diagnostic.
+This approval is retained and unconsumed. The cloud dashboard redirects to
+sign-in; no Cloudflare connector, API credential or Wrangler session is available.
+Andrew reported signing into Safari, but only the separate Chrome session is
+controllable here and it still requires a password.
+No new hosted fixture was started and no hosted state was independently read back.
+No Mac/Terminal or credential prompt was requested. Resume after authorised
+Cloudflare access exists; do not ask for this diagnostic approval again.
+
+The [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is separately pinned:
+64 backing paths, 33 effective overrides, candidate `f24b970c…`, existing typed
+floor `50253435…`. Two independent packages/manifests matched. Local exact-module
+checks cover both inventories, protected owner script/auth, same-D1 typed data,
+isolation, stale writes and simulated paid-to-Free downgrade. Five new release-tool
+checks and 18 affected activation-gate checks passed. Existing 900 app checks,
+career UI and export evidence are retained for unchanged application bytes.
+
+No main upload, traffic, schema, authentication, optional flag, live Stripe,
+OpenAthens, anatomy, supplier, monitoring or spend change. One integrated main
+promotion can avoid an unnecessary older-UI promotion, but the new candidate's
+hosted proof and distinct staging/traffic gates cannot be inherited from old QA.
+
+
 Local engineering resumed under Andrew's explicit instruction and the full
 8 December master programme. This is the **single current completion checklist**.
 The [full master and research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md) are preserved verbatim.
@@ -23,11 +49,11 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
 | 2 Starting point | Latest branch inspected: fcdb65b; full 8 December attachment and linked 6 December technical handovers read. |
 | 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
-| 4 Architecture | Locally reviewed. One Worker/D1 retained; no new platform. Hosted rollback cause unproved. |
-| 5 Asset baseline | Exact 63-file backing manifest/32 overlays reproduced. Unknown legacy inventory still requires explicit disposition. |
-| 6 Hosted failure | Injected application 404 stops; stale-phase reads retry narrowly, writes never replay. This does not identify the old hosted 404. |
+| 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. No intermediate main promotion needed; hosted cause unproved. |
+| 5 Asset baseline | Old 63/32 evidence retained. New 64/33 complete manifest and both dependency graphs pinned; all original backing bytes retained. Unknown legacy inventory still unresolved. |
+| 6 Hosted failure | One exact diagnostic approved; not started because authenticated Cloudflare access is unavailable. Original 63-file candidate pass retained. No fix/cause claimed. |
 | 7 Reproduction | Node 24.22.3 clean sealed worktree, candidate/floor/auth/assets/save/rollback rehearsal passed. Hosted environment still gated. |
-| 8 Release engineering | One automatic local entry point plus machine-readable fail-closed receipt implemented. Hosted verification, staging and promotion remain separate gates. |
+| 8 Release engineering | Integrated one-command preparation/runtime proof, reproducible pins, manifest and offline version-only form ready. Tamper/binding/dependency checks pass; hosted/staging/traffic gates remain. |
 | 9 Promotion | Prepared procedure retained; no uploads or traffic moves. Exact new pair cannot be approved before hosted rollback and inventory disposition. |
 | 10 Career pathways | Browser-only Student/Professional/Advanced implementation and local Chromium verification; deployment and physical acceptance pending. No API/schema/quota changes. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
@@ -39,12 +65,12 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
 | 19 Stripe | Local signed/mocked coverage retained; genuine named sandbox clock lifecycle still requires separate approval. Live connector unused. |
-| 20 Sync/privacy | Existing isolation/conflict/recovery tests pass. Pathway choice is browser-only, with storage-denial fallback and account-switch isolation. Optional sync remains off. |
+| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Career choice stays browser-only; future sync identity/revision/clear/export contract recorded. No pilot activation. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
-| 22 Devices | Prior scoped saves/footer acceptance retained. New pathway physical Mac/iPhone/VoiceOver acceptance outstanding. |
+| 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
 | 24 Governance | Existing review packs retained; owner/automated checks do not replace independent clinical/educational/anatomical review. |
-| 25 Security | Authentication unchanged; regression coverage passes. Independent security review and gated passkey/operational acceptance remain open. |
+| 25 Security | Integrated package auth/APIs byte-preserved. Passkey KDF/continuity/durable D1 transport/CPU/main-RP requirements reviewed and held; exact activation-boundary tests pass. |
 | 26 Finance | £0 incremental spend. Commits skip Actions; tests run locally. No suppliers, upgrades, live billing or agents. |
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
@@ -55,9 +81,11 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
-1. Approve the existing **one disposable hosted rollback diagnostic** only:
-   exact sealed candidate/floor, fresh fictional D1, phase-attributed gate reads,
-   same-D1 typed preservation and verified removal. [Reviewed scope](LOCAL-RELEASE-2026-12-10.md).
+1. **Already approved: one old sealed-pair hosted rollback diagnostic.** Access
+   is blocked at Cloudflare sign-in. An authorised authenticated cloud session
+   is needed; no Mac/Terminal action is requested and no duplicate approval is
+   needed. The separate updated-feature hosted QA has not been authorised.
+
 2. Separately accept or resolve the disclosed **unknown historical asset inventory**
    before any replacement baseline is adopted.
 3. Complete only outstanding physical acceptance on an explicitly approved
@@ -74,14 +102,14 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 ### Continuation
 
-Local pathway and unified research-to-CPD batches are implemented and verified;
-see their file-hashed receipts. The next release action is the **separately approved**
-minimal hosted rollback diagnostic above, not another local speculative fix.
-Do not repeat full candidate inventory QA without changed bytes/new evidence.
-If resuming local engineering meanwhile, investigate only a reproducible new
-issue or prepare a separately pinned feature release; never change sealed pins
-or activate provider/typed-write/sync flags. Use the current branch head,
-retain these results, and keep physical/provider/independent-review gates open.
+Resume from the newest GitHub head and exact integrated pins. First use available
+Cloudflare authentication to execute only the already-approved old sealed-pair
+diagnostic; preserve prior candidate inventory proof and enforce cleanup. If still
+blocked, don't retry or weaken gates. The integrated release and remaining core
+reviews/preparations in the linked report are complete within current local scope.
+New feature hosted verification, physical fixture/acceptance, independent reviews,
+main staging/traffic and genuine Stripe/provider/sync activation need their own
+gates. No default raw-source deployment or unreviewed passkey/schema changes.
 
 ---
 
