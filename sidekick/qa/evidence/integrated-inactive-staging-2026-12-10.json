@@ -1,0 +1,403 @@
+{
+  "kind": "verified-integrated-inactive-main-staging",
+  "date": "2026-12-10",
+  "stagingVerified": true,
+  "executedWriterCheckpoint": "a26ebc1fdfaa0f01e90800b5e2d5288cf16f924a",
+  "acceptedHostedCheckpoint": "fddf8ad2b2737bbc0c9b83dd91957ecbf4a019ab",
+  "inventoryAcceptance": "sidekick/qa/evidence/inventory-acceptance-2026-12-10.json",
+  "uploadedVersionCount": 2,
+  "uploadOrder": [
+    "rollback",
+    "candidate"
+  ],
+  "uploadAttemptReceipt": {
+    "kind": "integrated-inactive-main-staging",
+    "inventoryAcceptedByOwner": true,
+    "historicalEquivalenceProved": false,
+    "stagingAuthorised": true,
+    "trafficAuthorised": false,
+    "stagingVerified": false,
+    "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+    "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+    "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+    "manifestFiles": 64,
+    "overrides": 33,
+    "versions": [
+      {
+        "role": "rollback",
+        "id": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+        "uploaded": true,
+        "verified": true,
+        "inheritanceSource": "a0667ea8-487c-496d-b92e-aab38e6e997f",
+        "code": {
+          "sha256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+          "bytes": 1163093
+        },
+        "providerEtag": "bf441b40c0e4a820b34a3df56e0433af725ff9db830b89f8f1b3ac92522c6515",
+        "bindingsInherited": 15,
+        "settingsPreserved": true,
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "manifestAttachmentVerifiedByAuthenticatedCompletion": true,
+        "inactive": true
+      },
+      {
+        "role": "candidate",
+        "id": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "uploaded": true,
+        "verified": false,
+        "inheritanceSource": "5ed77f21-5639-4b18-9c8a-969ab7f72e28"
+      }
+    ],
+    "trafficChecks": [
+      {
+        "label": "initial",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before asset session",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before asset bucket",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before asset bucket",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before version upload",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback after exact readback",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "candidate before asset session",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "candidate before version upload",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "closing read-only confirmation",
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      }
+    ],
+    "assetReceipts": [
+      {
+        "role": "rollback",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 2,
+        "uploads": [
+          {
+            "status": 202,
+            "hashes": [
+              "3a85ae33b12ea5c405325ce9784f24b8"
+            ]
+          },
+          {
+            "status": 201,
+            "hashes": [
+              "5f583cbe0744e5df63b579f89145cd93"
+            ]
+          }
+        ],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "47918084a29f67026c4628f0e92d125d327f9d2732c78451cfc09f5907d4414e",
+        "providerFullManifestReadbackAvailable": false
+      },
+      {
+        "role": "candidate",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 0,
+        "uploads": [],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "14c65c08193733127087a1fdcd7cc659590e87b1cc9d0f5fba4ce5fd71365684",
+        "providerFullManifestReadbackAvailable": false
+      }
+    ],
+    "allExistingVersionsPreserved": true,
+    "mainDatabaseWrites": false,
+    "secretValuesWritten": false,
+    "additionalSpendGBP": 0,
+    "preservedExistingVersionIDs": [
+      "a0667ea8-487c-496d-b92e-aab38e6e997f",
+      "36b74f3d-52d6-443c-abde-1e42ede466ae",
+      "49165ebf-543b-4a10-be51-1a5bab44eb19",
+      "c70efc94-c6bf-4872-9843-9a5601f7c5a9",
+      "e7de026e-6289-4548-be10-e4a53573e534",
+      "4abd765a-6ad9-4e49-aedd-3fca7448cfa1",
+      "154e8f2f-e0ce-4042-98ee-561c228038e0",
+      "e8645bc5-3781-4b15-a6da-d28951dcba21",
+      "8ea98d07-8c3f-41b2-af12-78caff090807",
+      "d8865c6d-1aa4-4a5f-82ba-5b41492ff1fb",
+      "2d89e1de-5f38-45d6-a7d5-6378dff67e64",
+      "2f20c82e-d8cb-45db-8df2-d4b963520e66",
+      "c4ab943b-4cd2-40b6-9d22-028c5ae1195f",
+      "1f228fd3-ad93-4c26-a189-b078c9eb9eb7",
+      "99f0528e-e42e-438b-a95b-1f1cd66ef7fb",
+      "43285992-69ee-46a0-bd81-55098507f9dd",
+      "fd9c97d7-c533-4b34-bed8-f38bb797fdfd",
+      "99fc31b1-db29-4755-a575-495c74aaf98c",
+      "a86bcbf2-529e-4ad3-9b35-8e5a11229014",
+      "6e1d762d-d3ac-4ceb-a6e6-54332da6f587",
+      "1b286d85-5ef1-44cd-9cbd-b5423c89d5c2",
+      "86e60247-0934-468c-a20c-3d64d4d30c1d",
+      "7b370646-4a95-4650-bccd-bc1fe21a69d1",
+      "3803ec84-d43b-4ef5-b39a-b6643a1dafb0",
+      "b46d80e8-b263-4f8e-8e36-31ce31f6f824",
+      "60765941-fc2f-47da-89a7-91d995267296",
+      "d1f78da0-de4e-4dec-85da-8512748b4c0f",
+      "069d81f1-2191-4f54-819e-d6ba6f40b2b0",
+      "4ff818e7-3e32-4692-8c88-f2f8fd94d405",
+      "eda990d1-359b-4eec-8fd1-dc149bd1e52a",
+      "8fb0f9f0-0020-4986-9f4e-90e016bcac1d",
+      "4df232b4-3778-4f8b-b0b5-457f64f70247",
+      "39930900-98cb-4bf3-8a61-402ef478c851",
+      "ace90d4e-9096-464c-a85c-b8987e79c184",
+      "e4c4afc8-b4b3-45d3-a410-c60c31c459f1",
+      "61b91dfc-05bd-40f7-a07f-a28009bf3d87",
+      "10d2abec-8057-4335-9bf7-5a2ef5c017bc",
+      "1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2",
+      "633f47f3-0cd2-40a6-8273-a9bdf9d7ef08",
+      "0eb9863f-412d-4b6b-b8fa-a51f645dca69",
+      "57f335e9-04a1-4337-b10d-75bd0112ff9a",
+      "ec420d46-a6fc-418b-b7ad-83d4be169005",
+      "3ca6df48-4c16-43bb-addd-6742e5f57832",
+      "4b6da584-98d0-4eef-9204-2f6f1ddaa585",
+      "de2976a2-edd6-47b4-8854-042d24f1378c",
+      "8cec6cb3-9dbe-440f-b750-587dbebde792",
+      "05252aba-d931-485c-9a25-0cfb3efee80d",
+      "6b96dfb2-4ef6-40eb-a339-ccb31e557859",
+      "d7706140-06d7-4d75-9454-5055d081a000",
+      "9f81a31c-a3e7-4107-87b7-a3d307d5527e",
+      "34cb4ebe-8cd6-404a-8954-951d7077066a",
+      "84e4d45c-6cea-4641-9a24-6caf8ef0943e",
+      "a5ef9bfa-fd3c-4e97-99c7-38faf783eb46",
+      "472f4319-3778-47cf-b11b-20b6eb7b35ce",
+      "3c2734b8-70ee-4ae9-aac5-218b710d2335",
+      "e50d677c-0ff2-42b8-a540-eab4dcaac214",
+      "c9e337fb-ad77-4c37-bc44-cd2685df4d5c",
+      "315f0ac3-0549-4c7e-9ef7-aeb88ab673a7",
+      "b26bc39b-2d38-4e57-b85b-29ab9cdb9583",
+      "05f1c17a-d412-412e-9928-65fb7bf5b4b2",
+      "1444b0cf-6b00-4896-8e17-0874e6a9906e",
+      "74d2a1a8-a821-49ab-b9f0-3676b1bf09d8"
+    ],
+    "inheritanceSource": {
+      "version": "a0667ea8-487c-496d-b92e-aab38e6e997f",
+      "code": {
+        "sha256": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+        "bytes": 2657661
+      },
+      "bindings": 15,
+      "fullNonSecretBindingValuesCompared": true,
+      "secretValuesRead": false,
+      "strictProviderInheritanceRequired": true,
+      "secretValueEqualityInferredFromNames": false
+    },
+    "failure": {
+      "phase": "candidate: exact inactive readback",
+      "reason": "provider-rejected",
+      "status": 404,
+      "codes": [
+        100146
+      ]
+    },
+    "oauth": {
+      "logoutCompleted": true,
+      "localCredentialsAbsent": true,
+      "serverRevocationVerified": true,
+      "serverStatus": 403,
+      "providerErrorCodes": [
+        9109
+      ]
+    }
+  },
+  "readOnlyReconciliation": {
+    "kind": "inactive-staging-read-only-reconciliation",
+    "stagingVerified": true,
+    "readOnly": true,
+    "additionalUploads": 0,
+    "trafficWrites": 0,
+    "versions": [
+      {
+        "role": "rollback",
+        "id": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+        "uploaded": true,
+        "verified": true,
+        "inheritanceSource": "a0667ea8-487c-496d-b92e-aab38e6e997f",
+        "code": {
+          "sha256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+          "bytes": 1163093
+        },
+        "providerEtag": "bf441b40c0e4a820b34a3df56e0433af725ff9db830b89f8f1b3ac92522c6515",
+        "bindingsInherited": 15,
+        "settingsPreserved": true,
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "manifestAttachmentVerifiedByAuthenticatedCompletion": true,
+        "inactive": true,
+        "immutableVersionReconfirmed": true
+      },
+      {
+        "role": "candidate",
+        "id": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "uploaded": true,
+        "verified": true,
+        "inheritanceSource": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+        "code": {
+          "sha256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+          "bytes": 2662710
+        },
+        "providerEtag": "c52991cd71af2054cb683deb1e786ee2619fc686323ea3d2d39cbbc883aacdc5",
+        "bindingsInherited": 15,
+        "settingsPreserved": true,
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "manifestAttachmentVerifiedByAuthenticatedCompletion": true,
+        "inactive": true
+      }
+    ],
+    "trafficChecks": [
+      {
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "versions": [
+          {
+            "version_id": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+            "percentage": 100
+          }
+        ],
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "deploymentId": "59383d8d-0386-498f-ba4b-5b011512f0f9",
+        "versions": [
+          {
+            "version_id": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+            "percentage": 100
+          }
+        ],
+        "extraVersionURLsEnabled": false
+      }
+    ],
+    "allExistingVersionsPreserved": true,
+    "settingsPreserved": true,
+    "fullNonSecretBindingsCompared": true,
+    "assetReceipts": [
+      {
+        "role": "rollback",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 2,
+        "uploads": [
+          {
+            "status": 202,
+            "hashes": [
+              "3a85ae33b12ea5c405325ce9784f24b8"
+            ]
+          },
+          {
+            "status": 201,
+            "hashes": [
+              "5f583cbe0744e5df63b579f89145cd93"
+            ]
+          }
+        ],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "47918084a29f67026c4628f0e92d125d327f9d2732c78451cfc09f5907d4414e",
+        "providerFullManifestReadbackAvailable": false
+      },
+      {
+        "role": "candidate",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 0,
+        "uploads": [],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "14c65c08193733127087a1fdcd7cc659590e87b1cc9d0f5fba4ce5fd71365684",
+        "providerFullManifestReadbackAvailable": false
+      }
+    ],
+    "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+    "oauth": {
+      "logoutCompleted": true,
+      "localCredentialsAbsent": true,
+      "serverRevocationVerified": true,
+      "serverStatus": 403,
+      "providerErrorCodes": [
+        9109
+      ]
+    }
+  },
+  "candidateVersion": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "rollbackVersion": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+  "activeVersion": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "activePercentage": 100,
+  "existingVersionCountPreserved": 62,
+  "additionalVersionUploadsAfterReadbackStop": 0,
+  "providerReadPropagation": {
+    "observedStatus": 404,
+    "code": 100146,
+    "documentedBy": "Wrangler 4.169.1 retryWhileVersionNotReadable",
+    "resolution": "read-only GET verification; no re-upload"
+  },
+  "oauthScopes": [
+    "account:read",
+    "workers_scripts:write",
+    "offline_access"
+  ],
+  "d1WritePermissionRequested": false,
+  "mainDatabaseWrites": false,
+  "trafficChanges": false,
+  "trafficApprovalGranted": false,
+  "allPreviousEvidencePreserved": true,
+  "historicalEquivalenceClaimed": false,
+  "providerFullManifestReadbackClaimed": false,
+  "manifestVerifiedBy": "exact 64-file manifest, authenticated completed upload receipts attached to both versions",
+  "extraVersionURLsEnabled": false,
+  "additionalSpendGBP": 0
+}

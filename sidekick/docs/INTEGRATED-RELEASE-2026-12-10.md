@@ -1,4 +1,4 @@
-# Integrated protected release · hosted verified, held for owner decisions
+# Integrated protected release · staged inactive, promotion held
 
 Feature source **060a7887a4a004d83c8f103c74056441be662433** incorporates the
 accepted pathways, dashboards, source/appraisal/CPD workflow and filtered exports.
@@ -93,20 +93,27 @@ server-side old-token rejection (403/code 9109) passed; temporary browser trust
 entry removal verified. Disposable versions `b75b7923` and `353bf605` were removed
 and are not main staging/promotion IDs. No speculative retries or extra fixture.
 
-[Inventory acceptance and separate inactive staging](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
-are ready for Andrew's decisions. A coherent updated release avoids an unnecessary
-intermediate old-UI promotion. Historical inventory equivalence remains unproved;
-only an explicit forward-baseline acceptance can dispose of that risk. Main
-staging is floor first and requires fresh source/settings, strict binding
-inheritance, complete-manifest upload receipt and exact inactive readback.
-Traffic/compatible rollback and native-device acceptance remain later gates.
-No main upload, traffic, actual billing, schema/pilot or anatomy change is approved.
+Andrew explicitly accepted the forward baseline with disclosed historical
+uncertainty and separately authorised inactive staging. [Verified main receipt](../qa/evidence/integrated-inactive-staging-2026-12-10.json):
+floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28`, then candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`, exact stored code hashes, complete manifest
+and authenticated asset attachments, strict inheritance of all 15 references,
+matched settings and 62 previous versions retained. Main `49165ebf` remained at
+100%, Version URLs off. No historical equivalence or full manifest API readback
+is invented. No D1/secret/config/route/traffic changes or extra spend.
+
+One immediate candidate GET returned documented code 100146; uploads stopped.
+GET-only reconciliation verified the already uploaded version, with no re-upload.
+OAuth logout and server-side revocation passed. The [promotion decision](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md#promotion-decision-now-ready)
+now needs separate exact-ID authority; native-device and other programme gates
+remain. Do not repeat testing or stage another pair for unchanged bytes.
 
 `integrated-feature-version-metadata.mjs` prepares only a version-upload form:
 exact code, complete manifest, Worker-first routing, closed billing/pilots and
-protected binding checks. No network writer exists. A future operator must still
-verify current/latest binding inheritance, authenticated manifest upload receipt,
-extra Version URLs disabled and exact inactive readback. Cloudflare's official
+protected binding checks. The bounded staging writer completed authenticated manifest upload,
+strict inheritance, disabled extra Version URLs and exact inactive readback.
+No deployment/traffic writer was used. A future promotion operator must recheck
+current traffic/latest/source before the separately authorised action. Cloudflare's official
 [direct-upload guidance](https://developers.cloudflare.com/workers/static-assets/direct-upload/)
 requires a complete manifest; version creation and traffic remain distinct.
 

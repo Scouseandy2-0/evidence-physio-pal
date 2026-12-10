@@ -24,6 +24,16 @@ export function assertRuntime(runtime,expected){
  assert.equal(runtime.assets.serve_directly,false);assert.equal(runtime.assets.raw_run_worker_first,true);
  assert.equal(runtime.usage_model,'standard');
 }
+// Supported provider read propagation (Wrangler 4.169.1 uses code 100146).
+// Retry only this GET result; never replay an upload or deployment mutation.
+export async function readWhenVersionVisible(read,{wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){
+ for(let attempt=0;attempt<6;attempt++){
+  try{return await read();}catch(e){
+   if(e.providerStatus!==404||!e.providerCodes?.includes(100146)||attempt===5)throw e;
+   await wait(Math.min(500*2**attempt,4000));
+  }
+ }
+}
 export function checkedBuckets(buckets,manifest){
  assert.ok(Array.isArray(buckets));const allowed=new Set(Object.values(manifest).map(x=>x.hash));
  const seen=new Set();
@@ -133,7 +143,7 @@ export async function stageIntegrated(pkgArg,outArg){
    const item={role,id,uploaded:true,verified:false,inheritanceSource:expectedLatest};receipt.versions.push(item);save();
    assert.equal(created.result.exports_reconciliation?.warnings?.length??0,0,'Unexpected provider export warnings.');
    phase=role+': exact inactive readback';
-   const v=await get(path+'/versions/'+id);assert.equal(v.id,id);assertRuntime(v.resources.script_runtime,referenceRuntime);
+   const v=await readWhenVersionVisible(()=>get(path+'/versions/'+id));assert.equal(v.id,id);assertRuntime(v.resources.script_runtime,referenceRuntime);
    assert.deepEqual(bindings(v.resources.bindings),referenceBindings);assert.deepEqual(v.resources.script.handlers,['fetch']);
    const code=await exactLatestContent(id,role==='candidate'?record.candidateSHA256:record.rollbackSHA256);
    await unchangedSettings();await traffic(role+' after exact readback');await retained();

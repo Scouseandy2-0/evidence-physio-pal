@@ -1,4 +1,65 @@
-# Integrated inventory and protected staging · ready for separate approval
+# Integrated inventory accepted · inactive staging complete
+
+**Current outcome:** both owner decisions below were explicitly approved and
+executed within scope. [Final staging evidence](../qa/evidence/integrated-inactive-staging-2026-12-10.json)
+confirms exact inactive floor/candidate, all previous versions retained, settings
+and 15 binding references preserved, unchanged 100% incumbent and OAuth revocation.
+There was no promotion. The earlier proposal below remains historical evidence.
+
+## Promotion decision now ready
+
+| Role | Main version ID | SHA-256 |
+| --- | --- | --- |
+| Integrated candidate | `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` | `f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d` |
+| Compatible floor | `5ed77f21-5639-4b18-9c8a-969ab7f72e28` | `50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f` |
+
+Both are verified and inactive. The active protected preview remains
+`49165ebf-543b-4a10-be51-1a5bab44eb19` at 100%, deployment
+`59383d8d-0386-498f-ba4b-5b011512f0f9`. Normal private-gated route remains on;
+extra Version URLs remain off. The exact manifest is unchanged at
+`735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1` (64 paths).
+Both asset-completion attachments were accepted. Full raw manifest readback is
+not exposed in version metadata; verification uses the exact submitted manifest,
+provider-requested hashes and authenticated completion receipts, not a fabricated
+provider inventory listing.
+
+**Proposed separate traffic authority:** move only this candidate to 100% on the
+existing protected preview, preserving all settings/bindings and closed pilots/
+billing. Re-read current deployment/latest/version pins before acting and stop on
+drift. Verify resulting traffic plus protected anonymous denial, authenticated
+asset/footer/workspace behaviour with fictional records. If those checks fail,
+return only to the exact compatible floor above under an explicitly approved
+rollback response. Never restore D1 or change authentication to make checks pass.
+The existing prepared post-promotion checker may be adapted to these exact IDs;
+it must not run the entire completed test suite again.
+
+This proposal is **not promotion approval**. No public launch, real-record test,
+live billing, schema/pilot/passkey/anatomy activation or new spend is included.
+The new protected UI can subsequently receive the consolidated native-device
+acceptance; hosted Chromium does not replace Safari/VoiceOver/physical testing.
+
+### Staging close-out detail
+
+Two main version uploads occurred, floor first, without a deployment call.
+Stored `index.js` was downloaded and hashed while each was latest; immutable
+floor ID/ETag were reconfirmed after candidate staging. All 15 inherited binding
+names/types and non-secret values matched the incumbent; strict inheritance
+preserved secrets by provider reference without reading or rewriting values.
+Runtime/global settings, existing D1, rate limiter, recovery/Resend, owner and
+closed billing flags matched. All 62 previous versions remained present.
+
+Immediate candidate detail GET returned 404/code 100146. Wrangler 4.169.1 itself
+documents bounded GET retry for just-uploaded version visibility. Writes stopped;
+read-only reconciliation later verified the exact candidate, without another
+upload or weakening a guard. The original stop and final closure are both saved.
+Future handling is bounded to that GET code; mutations are never replayed.
+Both temporary OAuth sessions logged out, local credentials were absent and
+former tokens returned 403/code 9109. Staging requested no D1-write scope.
+
+---
+
+## Earlier decision proposal and authority record
+
 
 **Owner decisions accepted 10 December:** Andrew explicitly adopted the pinned
 64-file/33-override forward baseline, acknowledging unidentified historical asset

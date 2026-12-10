@@ -51,9 +51,37 @@ entry removal was verified. No application bytes or existing records changed.
 No speculative retry or further fixture was launched; £0 additional spend.
 
 [Inventory and inactive-staging decisions](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
-are now ready for **separate owner approval**, with exact pins and read-only
-active/latest binding context. Historical equivalence remains unproved and has
-not been accepted. No main upload or traffic move is authorised.
+were subsequently approved explicitly; see the main staging close-out below.
+Historical equivalence remains unproved. Traffic remains unapproved.
+
+### Inventory accepted and inactive main pair staged · traffic unchanged
+
+Andrew explicitly accepted the exact 64-file/33-override forward baseline and
+separately authorised inactive staging. Historical equivalence is not claimed.
+[Verified main staging receipt](../qa/evidence/integrated-inactive-staging-2026-12-10.json):
+compatible floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28` first, then candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`. Exact code SHA-256 readbacks match the
+accepted 50253435/f24b970c pins. Complete 64-path manifest SHA `735a595c…` and
+both authenticated asset-completion attachments are recorded. The provider
+version reader does not expose a full manifest; no such readback is invented.
+
+All 15 binding references were inherited strictly, including existing D1,
+owner/auth/secrets and email recovery. Non-secret binding values, runtime and
+worker settings matched. Extra Version URLs remain off. All 62 existing versions
+were verified retained. Incumbent `49165ebf` remained at 100% at every recorded
+checkpoint, with the same deployment ID. No traffic/D1/secret/route writes.
+
+Immediate candidate detail GET returned provider 100146, documented by Wrangler
+as brief post-upload visibility delay. Writes stopped; **read-only reconciliation**
+verified both exact versions without another upload. Original stopped receipt is
+preserved. A new bounded reader handles only that known GET condition in future;
+it never replays mutations. OAuth logout and server rejection (403/9109) verified
+for both sessions. No completed tests were repeated; three new staging-guard
+checks and one new read-propagation check passed. £0 incremental expenditure.
+
+[Promotion decision](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md#promotion-decision-now-ready)
+is now ready for separate approval. Both new main versions are inactive; no
+promotion, billing or public access is authorised.
 
 The [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is separately pinned:
 64 backing paths, 33 effective overrides, candidate `f24b970c…`, existing typed
@@ -88,15 +116,15 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | Programme section | Current evidence and remaining gate |
 | --- | --- |
 | 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
-| 2 Starting point | Accepted 10 December checkpoints retained through 93eb467; the prepared targeted remainder sources matched saved pins. Full 8 December programme and 6 December handovers preserved. |
+| 2 Starting point | Accepted fddf8ad hosted completion preserved; explicit inventory/staging decisions recorded and main pair staged with exact source/config readback. |
 | 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
 | 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. Old sealed rollback now hosted-verified; no intermediate main promotion needed. Historical 404 cause remains unattributed. |
-| 5 Asset baseline | Old evidence retained; candidate 64 backing/33 overrides passed hosted and all 64 rollback backing hashes passed in targeted remainder. Legacy uncertainty awaits explicit inventory disposition. |
+| 5 Asset baseline | Owner accepted exact 64-file/33-override forward baseline with explicit historical uncertainty. Complete manifest/completion attachment receipts verified for both main versions; no historical equivalence claim. |
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
-| 8 Release engineering | Integrated reproducible pins/manifest/offline version form ready, candidate audit retained, targeted hosted remainder complete with cleanup/revocation. Inventory/staging/traffic approval gates remain. |
-| 9 Promotion | Exact integrated pair and explicit manifest ready for inventory acceptance then separate inactive staging. No main upload or traffic change. Fresh source/settings checks required at action time. |
-| 10 Career pathways | Student/Professional/Advanced personalised dashboards and shared navigation passed hosted Chromium with real fictional accounts. Main promotion and native-device acceptance pending; no API/schema/quota changes. |
+| 8 Release engineering | Integrated package reproducible and hosted-verified; bounded version-only writer staged exact floor then candidate with strict inheritance, code/asset receipts and unchanged traffic. |
+| 9 Promotion | Main inactive candidate 1a4cee63 and floor 5ed77f21 verified. Promotion to protected preview awaits separate exact-ID approval and controlled rollback response. |
+| 10 Career pathways | Student/Professional/Advanced dashboards passed hosted and are now staged inactive. Main traffic promotion and native acceptance pending. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
 | 12 Unified workflow | Hosted real fictional save/appraisal/linked-CPD progress and duplicate-safe resume passed, with synthetic research interception. Earlier actual filtered PDF/Word evidence retained; no real entitlement claim. |
 | 13 Providers/DOI | Existing tests/caps retained; provider and typed-write pilots remain off and separately gated. |
@@ -116,26 +144,22 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
-| 30 Evidence | Sealed receipt, accepted partial integrated audit and successful targeted completion remain separate in GitHub. No new physical-device evidence inferred. |
-| 31 Order/gates | All approved hosted work complete. Ready for explicit inventory disposition and separate inactive staging, followed later by exact traffic approval. Other physical/independent/provider gates remain. |
-| 32 Standing scope | Approved sealed and integrated fixtures complete and removed. No further fixture, main upload/traffic, live billing, anatomy development, outreach, spend or delegation authorised. |
+| 30 Evidence | Immutable local/hosted evidence retained; main staging and read-only reconciliation saved, including original 100146 stop and exact code/config closure. No new physical-device claim. |
+| 31 Order/gates | Inventory accepted and inactive staging complete. Exact-ID promotion/rollback decision next; native/independent/provider gates remain distinct. |
+| 32 Standing scope | Approved tests and inactive staging complete; all existing versions/evidence preserved. No traffic promotion, new fixture, live billing, anatomy, outreach, spend or delegation authorised. |
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
-1. **Inventory acceptance:** adopt the exact 64-file/33-override forward baseline,
-   acknowledging unknown historical paths/bytes are not guaranteed equivalent;
-   or retain the hold pending an authoritative original manifest/archive. This
-   is a disposition decision, not proof of historical completeness.
-2. **Separately approve inactive main staging**, conditional on inventory
-   acceptance: exact floor first, then candidate, complete manifest/asset receipt,
-   verified strict binding inheritance and unchanged 100% incumbent traffic.
-   No traffic promotion, migrations, secret reset or optional flag changes.
-3. Complete only outstanding native-device acceptance after an approved delivery:
+1. **Inventory accepted:** exact forward baseline and historical-uncertainty
+   acknowledgement recorded. No repeated owner action is needed.
+2. **Inactive staging complete:** exact candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`
+   and floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28`, verified and inactive.
+3. **Separate promotion decision:** authorise candidate at 100% of the existing
+   protected preview, with a specifically approved response returning to this
+   exact compatible floor if post-promotion verification fails. Not executed.
+4. After approved delivery, complete only outstanding native-device acceptance:
    filtered documents, keyboard/VoiceOver, installation, sessions/sign-out and
-   integrated pathway visuals. Prior accepted checks stand.
-4. **Later approve traffic separately** for the new exact main version IDs and
-   compatible rollback response, only after inactive readback. Disposable IDs
-   cannot be used as main promotion IDs.
+   new pathway visuals. Keep prior accepted checks; no public launch implied.
 
 5. Separately approve genuine **Stripe sandbox clock** execution when desired;
    never use live billing or treat mocks as provider proof.
@@ -145,14 +169,12 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 ### Continuation
 
-Do not repeat the completed sealed diagnostic, integrated candidate inventory,
-900-test suite or targeted remainder for unchanged bytes. All approved hosted
-checks are complete with resource removal and server-side OAuth revocation.
-Resume from the newest GitHub checkpoint only after the owner's inventory
-choice and separate inactive staging approval; re-read source/settings at action
-time and fail closed on drift. Traffic is another later explicit decision.
-Native-device/independent review and Stripe/provider/sync/anatomy gates remain.
-No default raw-source deployment or unreviewed passkey/schema changes.
+Do not repeat completed local/hosted verification or upload either main version
+again. Both inactive versions already have exact readback and preserved settings.
+Do not replay writes because of delayed version visibility. Await explicit
+promotion/rollback approval for the exact IDs, then re-read traffic/latest/source
+before any action. No optional flag, authentication, D1 schema or billing change.
+Preserve existing versions, accepted historical uncertainty and all evidence.
 
 ---
 

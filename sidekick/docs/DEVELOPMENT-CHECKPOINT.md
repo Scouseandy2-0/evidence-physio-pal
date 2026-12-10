@@ -1,30 +1,30 @@
-# Current continuation · 10 December 2026 · integrated hosted complete
+# Current continuation · 10 December 2026 · inactive main staging complete
 
-Use the [single authoritative 32-section checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
-Preserve accepted sealed rollback `188abf9`, partial integrated audit `93eb467`,
-all 900 app tests and original sealed/integrated artifacts. Do not repeat them.
+Use the [single 32-section checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
+Accepted local/hosted work through fddf8ad is complete and must not be repeated.
+Andrew explicitly accepted the 64-file/33-override forward baseline, acknowledging
+unknown historical assets without claiming historical equivalence, and separately
+authorised inactive staging. [Scope](../qa/evidence/inventory-acceptance-2026-12-10.json).
 
-The separately authorised targeted remainder **passed** using the prepared
-93eb467 sources. [Final evidence](../qa/evidence/integrated-hosted-completion-2026-12-10.json):
-candidate `b75b7923` -> compatible floor `353bf605` on one fictional D1, hosted
-career pathways, real account saves/appraisal/linked CPD, duplicate-safe resume,
-isolation, all 64 floor hashes/protection, typed/new-workflow retention and stale
-write rejection. Earlier candidate 64/33 inventory was retained, not rerun.
-Chromium TLS stayed enabled; research interception remained synthetic and no
-publisher/institutional entitlement was tested. Native-device acceptance is open.
+[Verified staging/read-only reconciliation](../qa/evidence/integrated-inactive-staging-2026-12-10.json):
+floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28` first, then candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`. Their exact stored code hashes, complete
+manifest/completion attachments, 15 strict inherited references and all
+non-secret binding values/runtime/settings match. All 62 old versions remain.
+Incumbent `49165ebf` stayed at 100% with the same deployment ID; Version URLs off.
+No D1 write, migration, secret reset, route change, traffic, billing or spend.
 
-Worker/D1 removal, unchanged main `49165ebf` at 100%, disabled extra Version URLs,
-logout/local absence, **server-side revocation** (403/code 9109) and temporary
-browser trust removal verified. No application source change, real record write,
-main upload/traffic, additional spend, billing, supplier or anatomy work.
+Immediate candidate GET returned 100146 (documented Wrangler visibility delay).
+Uploads stopped; later GET-only reconciliation completed verification. No second
+upload or speculative mutation. Both OAuth sessions logged out and their old
+tokens were rejected server-side. Three new staging guards and one new bounded
+GET-propagation test passed; no application/full/hosted suite rerun.
 
-[Inventory and inactive-staging decisions](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
-are ready for separate approval. Unknown historical inventory is not accepted by
-these test passes. If explicitly accepted, stage only exact floor then candidate
-with the complete manifest and verified inheritance, leaving traffic unchanged.
-Do not execute before approval. Temporary serving IDs were deleted; new main
-IDs must be obtained/read back during approved staging. Traffic remains a later
-explicit gate. Other programme holds remain intact. No new fixture is needed.
+[Exact-ID promotion decision](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md#promotion-decision-now-ready)
+is ready. **Traffic is not authorised.** Do not re-upload the staged pair, run raw
+branch dist-preview or activate optional pilots/passkeys/billing. Promotion and
+controlled rollback need separate explicit authority; native acceptance and other
+programme gates remain distinct. No main action is pending except that decision.
 
 ---
 
