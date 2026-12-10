@@ -29,6 +29,14 @@ export function adaptRunner(bytes){
   .replace(logging,"WRANGLER_WRITE_LOGS:'false',WRANGLER_SEND_METRICS:'false',WRANGLER_LOG_PATH:");
 }
 
+export function adaptWorkspaceTransport(bytes){
+ const original=bytes.toString('utf8'), marker='const cliEnv={PATH:';
+ assert.equal(original.split(marker).length,2);
+ // Preserve only the host's required network transport; no other credentials.
+ const keys=['HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY','http_proxy','https_proxy','all_proxy','no_proxy','NODE_USE_ENV_PROXY','NODE_EXTRA_CA_CERTS','SSL_CERT_FILE','SSL_CERT_DIR'];
+ return original.replace(marker,`const cliEnv={...Object.fromEntries(${JSON.stringify(keys)}.filter(k=>process.env[k]!==undefined).map(k=>[k,process.env[k]])),PATH:`);
+}
+
 export function acceptedPriorReference(bytes){
  assert.equal(sha(bytes),handoverSHA,'Pinned prior evidence changed.');
  assert.ok(bytes.toString('utf8').includes('Candidate `514db973-a28c-4d36-9510-cc274fdb6743` passed all 63 backing assets'));
@@ -84,7 +92,7 @@ export function prepare(pkg,output){
  }finally{closeSync(log);}
 }
 
-export function runPrepared(output){
+export function runPrepared(output,{resumeReadOnly=false}={}){
  assert.equal(process.version,'v24.22.3');assert.ok(isAbsolute(output));
  const root=resolve(output),receipt=json(join(root,'prepared.json')),
   app=join(root,'source/sidekick'),env=cleanEnv();
@@ -95,6 +103,20 @@ export function runPrepared(output){
  assert.deepEqual(json(join(root,'prior-evidence-reference.json')),
   acceptedPriorReference(read(join(app,'docs/PAUSED-WORK-HANDOVER-2026-12-06.md'))));
  checkPackage(receipt.package,json(join(app,'release/full-asset-baseline-v1.json')));
+ const sessionRoot=resumeReadOnly?join(root,'read-only-continuation'):root;
+ if(resumeReadOnly){
+  const prior=json(join(root,'hosted/redacted-result.json'));
+  assert.equal(prior.hostedVerified,false);assert.equal(prior.before,null);
+  assert.equal(prior.failure?.phase,'read-only preflight');
+  for(const key of ['candidate','rollback','after'])assert.equal(prior[key],null);
+  for(const key of ['temporaryWorker','temporaryDatabase','databaseId'])assert.equal(prior[key],undefined);
+  mkdirSync(sessionRoot,{mode:0o700});
+ }
+ const transport=adaptWorkspaceTransport(read(join(app,'scripts/run-workspace-private-hosted.mjs')));
+ const runner='scripts/run-workspace-transport-hosted.mjs';
+ writeFileSync(join(app,runner),transport,{flag:'wx',mode:0o600});
+ writeFileSync(join(sessionRoot,'transport-adapter.json'),JSON.stringify({source,originalAdapterSHA256:receipt.runnerAdapterSHA256,
+  transportAdapterSHA256:sha(transport),readOnlyContinuation:resumeReadOnly}),{flag:'wx',mode:0o600});
  const wr=(...args)=>execFileSync('npx',['--yes','wrangler@4.169.1',...args],
   {cwd:app,env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:120000,maxBuffer:2*1024*1024});
  let loggedIn=false,log;
@@ -105,20 +127,20 @@ export function runPrepared(output){
   assert.equal(auth.type,'oauth');
   assert.ok(typeof auth.token==='string'&&auth.token.length>=32&&auth.token.length<=8192&&/^[A-Za-z0-9._~+/-]+=*$/.test(auth.token));
   loggedIn=true;
-  writeFileSync(join(root,'ATTEMPTED.json'),JSON.stringify({source,startedAt:new Date().toISOString()}),{flag:'wx',mode:0o600});
-  log=openSync(join(root,'private-hosted.log'),'wx',0o600);
+  writeFileSync(join(sessionRoot,'ATTEMPTED.json'),JSON.stringify({source,startedAt:new Date().toISOString()}),{flag:'wx',mode:0o600});
+  log=openSync(join(sessionRoot,'private-hosted.log'),'wx',0o600);
   try{
-   execFileSync(process.execPath,['scripts/run-workspace-private-hosted.mjs','--verify-one-full-asset-rollback',
-    join(root,'hosted'),join(receipt.package,'full-assets'),join(root,'prior-evidence-reference.json')],
+   execFileSync(process.execPath,[runner,'--verify-one-full-asset-rollback',
+    join(sessionRoot,'hosted'),join(receipt.package,'full-assets'),join(root,'prior-evidence-reference.json')],
     {cwd:app,env:{...env,CLOUDFLARE_API_TOKEN:auth.token},stdio:['ignore',log,log]});
   }catch{ /* Original guarded runner records a redacted result and performs cleanup. */ }
-  const result=json(join(root,'hosted/redacted-result.json'));
+  const result=json(join(sessionRoot,'hosted/redacted-result.json'));
   return {result,priorEvidence:receipt.priorEvidence};
  }finally{
   if(log!==undefined)closeSync(log);
   let revoked=false;
   if(loggedIn)try{wr('logout');revoked=true;}catch{}
-  writeFileSync(join(root,'oauth-cleanup.json'),JSON.stringify({logoutRevocationCompleted:revoked}),{flag:'wx',mode:0o600});
+  writeFileSync(join(sessionRoot,'oauth-cleanup.json'),JSON.stringify({logoutRevocationCompleted:revoked}),{flag:'wx',mode:0o600});
   if(loggedIn)try{execFileSync('git',['worktree','remove','--force',join(root,'source')],{cwd:repo(),env,stdio:'ignore'});}catch{}
  }
 }
@@ -126,9 +148,9 @@ export function runPrepared(output){
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const [mode,...args]=process.argv.slice(2);
-  assert.ok(mode==='--prepare'&&args.length===2||mode==='--run'&&args.length===1);
-  const result=mode==='--prepare'?prepare(...args):runPrepared(...args);
+  assert.ok(mode==='--prepare'&&args.length===2||['--run','--resume-read-only'].includes(mode)&&args.length===1);
+  const result=mode==='--prepare'?prepare(...args):runPrepared(args[0],{resumeReadOnly:mode==='--resume-read-only'});
   console.log(JSON.stringify(result,null,2));
-  if(mode==='--run'&&!result.result.hostedVerified)process.exitCode=1;
+  if(mode!=='--prepare'&&!result.result.hostedVerified)process.exitCode=1;
  }catch{console.error('STOP: workspace rollback adapter did not complete. Inspect its private local evidence; no passing result is implied.');process.exitCode=1;}
 }

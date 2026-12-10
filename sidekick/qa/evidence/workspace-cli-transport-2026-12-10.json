@@ -1,0 +1,45 @@
+{
+  "kind": "workspace-cli-transport-verification",
+  "date": "2026-12-10",
+  "originalReadOnlyAttempt": {
+    "kind": "protected-full-asset-baseline",
+    "hostedVerified": false,
+    "scope": "fictional disposable resources only",
+    "before": null,
+    "candidate": null,
+    "rollback": null,
+    "temporaryWorkerRemoved": false,
+    "temporaryDatabaseRemoved": false,
+    "after": null,
+    "priorCandidateEvidence": "514db973-a28c-4d36-9510-cc274fdb6743",
+    "failure": {
+      "phase": "read-only preflight",
+      "reason": "child-exit",
+      "exit": 1
+    }
+  },
+  "comparison": {
+    "sameCommand": "wrangler 4.169.1 deployments status --name physiosidekick-preview --json",
+    "sameOAuthCredential": true,
+    "originalMinimalChildEnvironment": {
+      "exit": 1,
+      "error": "fetch failed"
+    },
+    "preservedHostTransport": {
+      "exit": 0,
+      "version": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+      "percentage": 100
+    }
+  },
+  "applicationCodeChanged": false,
+  "historicalHosted404CauseEstablished": false,
+  "newTransportRegressionChecksPassed": 1,
+  "priorAppChecksRetained": 900,
+  "previousHostedResourcesCreated": false,
+  "continuationAdapter": {
+    "source": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+    "originalAdapterSHA256": "f00dc930e1508654760d15a1fc370824edb6b2dda657838511dea6841fc06c10",
+    "transportAdapterSHA256": "a0fb022af001ff5f7ca10571ec8ece15935adea71a10365244ff2da97e57e4d9",
+    "readOnlyContinuation": true
+  }
+}

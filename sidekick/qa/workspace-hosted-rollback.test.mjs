@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adaptRunner,acceptedPriorReference} from '../scripts/workspace-hosted-rollback.mjs';
+import {adaptRunner,adaptWorkspaceTransport,acceptedPriorReference} from '../scripts/workspace-hosted-rollback.mjs';
 import {checkPriorFullBaselineRun} from '../scripts/full-baseline-rollback-guard.mjs';
 
 const original=readFileSync(new URL('../scripts/run-mac-private-beta-hosted.mjs',import.meta.url));
@@ -20,4 +20,13 @@ test('historical eligibility remains explicitly attributed, never a new raw prov
  assert.equal(reference.provenance.notRawProviderReceipt,true);
  assert.equal(reference.hostedVerified,false);
  assert.throws(()=>acceptedPriorReference(Buffer.from('Candidate passed')));
+});
+
+test('workspace transport amendment preserves diagnostic bytes outside the child network environment',()=>{
+ const base=adaptRunner(original),updated=adaptWorkspaceTransport(base);
+ const insertion=updated.slice(updated.indexOf('const cliEnv={')+'const cliEnv={'.length,updated.indexOf('PATH:process.env.PATH'));
+ assert.equal(updated.replace(insertion,''),base);
+ assert.ok(insertion.includes('HTTPS_PROXY'));assert.ok(insertion.includes('NODE_USE_ENV_PROXY'));
+ assert.ok(!insertion.includes('TOKEN'));assert.ok(!insertion.includes('COOKIE'));
+ assert.throws(()=>adaptWorkspaceTransport('unreviewed runner'));
 });

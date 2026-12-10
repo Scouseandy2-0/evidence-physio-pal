@@ -91,3 +91,24 @@ but the runner grant and hosted execution are not complete. The new integrated
 feature pair is excluded. Its hosted QA, main staging and traffic remain separate
 approval gates. If access or preflight fails, preserve the redacted result and
 do not launch another disposable fixture speculatively.
+
+
+### Workspace transport correction (verified 10 December)
+
+The first approved workspace invocation stopped in **read-only preflight** at
+the CLI status command, before any remote create/upload. The runner's deliberately
+minimal child environment had removed the host's required proxy transport.
+With the same credential and command, the original minimal environment returned
+`fetch failed`; preserving the host transport returned the expected full incumbent
+at 100%. [Sanitised comparison](../qa/evidence/workspace-cli-transport-2026-12-10.json).
+This establishes the workspace CLI failure, not the older application HTTP 404.
+
+`--resume-read-only /absolute/prepared/output` accepts only the preserved failed
+receipt with null before/candidate/rollback and no created-resource identifiers.
+It reuses the already prepared source/package, preserves the failed receipt and
+writes a new exclusive continuation directory. A further bounded adapter passes
+only host proxy/CA settings into CLI children. The one new regression check proves
+all diagnostic bytes outside that environment insertion are unchanged. It does
+not change app authentication, Worker modules, test/cleanup logic or release pins.
+Original three adapter checks still pass; the 900 application checks are retained.
+No completed feature test or full release preparation was repeated.
