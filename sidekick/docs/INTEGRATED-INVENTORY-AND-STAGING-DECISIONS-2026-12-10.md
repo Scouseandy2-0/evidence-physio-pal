@@ -1,5 +1,21 @@
 # Integrated inventory and protected staging · ready for separate approval
 
+**Owner decisions accepted 10 December:** Andrew explicitly adopted the pinned
+64-file/33-override forward baseline, acknowledging unidentified historical asset
+uncertainty without claiming complete equivalence. He separately authorised only
+inactive staging, exact floor first then candidate, preserving all versions,
+bindings, secrets, controls and disabled features. Traffic is not authorised.
+[Recorded scope](../qa/evidence/inventory-acceptance-2026-12-10.json).
+The original decision proposal below remains evidence; this paragraph supersedes
+its pending-approval wording. Staging result/readback will be recorded separately.
+
+The bounded staging entry point permits only asset-session registration, requested
+asset-file uploads and strict version-only creation. Three new staging-guard tests
+passed for forbidden write endpoints, runtime drift and unapproved asset buckets.
+No existing local/hosted application verification was repeated. Fresh read-only
+source/config checks precede each upload; 62 existing main versions were listed.
+
+
 No inventory, main staging or traffic decision below has been approved or
 executed. Sealed rollback `188abf9` and partial integrated audit `93eb467` remain
 accepted. The additionally authorised [targeted remainder passed](../qa/evidence/integrated-hosted-completion-2026-12-10.json):

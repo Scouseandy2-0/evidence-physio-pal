@@ -1,0 +1,22 @@
+{
+  "kind": "owner-inventory-acceptance-and-inactive-staging-authorisation",
+  "date": "2026-12-10",
+  "acceptedHostedCheckpoint": "fddf8ad2b2737bbc0c9b83dd91957ecbf4a019ab",
+  "inventoryAccepted": true,
+  "forwardBaselineFiles": 64,
+  "candidateOverrides": 33,
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "unknownHistoricalAssetRiskAcknowledged": true,
+  "historicalEquivalenceClaimed": false,
+  "preserveExistingVersionsAndEvidence": true,
+  "inactiveStagingSeparatelyAuthorised": true,
+  "order": [
+    "rollback",
+    "candidate"
+  ],
+  "trafficAuthorised": false,
+  "mustStopOnDrift": true,
+  "additionalSpendAllowedGBP": 0
+}
