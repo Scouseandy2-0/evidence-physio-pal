@@ -16,6 +16,19 @@ const origin = 'https://app.example';
 const ownerPassword = 'owner-password-123';
 const reviewerPassword = 'reviewer-password-123';
 
+test('stored career preference exports while the pilot is off and actual account closure cascades it',async()=>{
+ const e=env(),owner=await seedOwner(e.DB),ownerCookie=(await login(e,owner.email,owner.password)).cookie;
+ const member=await register(e,(await invite(e,ownerCookie)).code,'career-fixture@example.invalid');
+ await e.DB.prepare(readFileSync('db/career-preferences-pilot.sql','utf8')).run();
+ await e.DB.prepare('INSERT INTO account_career_preferences(account_id,choice,revision) VALUES(?,?,1)').bind(member.data.account.id,'student').run();
+ const response=await accountsAPI(request('/api/account/export',{cookie:member.cookie}),e);
+ assert.equal(response.status,200);assert.deepEqual((await response.json()).preferences,{careerPathway:'student'});
+ const result=await accountsAPI(request('/api/account/delete',{method:'POST',cookie:member.cookie,body:{password:reviewerPassword,confirm:'DELETE'}}),e);
+ assert.equal(result.status,200);
+ assert.equal((await e.DB.prepare('SELECT count(*) AS n FROM account_career_preferences').first()).n,0);
+ assert.ok(await e.DB.prepare('SELECT id FROM accounts WHERE id=?').bind(owner.id).first());
+});
+
 function database() {
   const sqlite = new DatabaseSync(':memory:');
   for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sqlite.exec(readFileSync(`drizzle/${file}`, 'utf8'));

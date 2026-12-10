@@ -1,5 +1,26 @@
 # PhysioSidekick: first-use pilot and reviewer briefs
 
+## Current review targets · 10 December
+
+The accepted deployed foundation is engineering checkpoint `e02b637`, candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`, exact Worker SHA
+`f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d`.
+Use [deployment evidence](../qa/evidence/integrated-protected-promotion-2026-12-10.json)
+for its exact scope; older release/version rows below are historical evidence.
+No new reviewer has been contacted, invited or granted access.
+
+The ten non-anatomy clinical drafts (six FCP packs, four student units) have the
+same inventory digest as the accepted foundation:
+`57b77fa437192bed2c81064e06c55ea21334384bf2e8731a9287d4b9ba6dd1aa`.
+Existing narrow review packets remain usable; no content sign-off is inferred.
+
+Review [career-sync development](CAREER-SYNC-LOCAL-2026-12-10.md) separately from
+the deployed application. Its source hashes and local evidence identify the new
+API/client/schema. Focus on default-off and account boundaries, explicit import,
+CAS/clear tombstones, lost acknowledgement/restart handling, late account replies,
+export while disabled and account-closure cascade. Local fictional tests are not
+independent security review or permission to activate the pilot.
+
 Scope: non-anatomy protected educational preview; no actual patient data,
 public access, sales, external contact or provision of credentials. The
 clinical/source and security gates need their own evidence and decisions.

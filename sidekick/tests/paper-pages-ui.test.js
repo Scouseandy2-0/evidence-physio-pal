@@ -10,19 +10,54 @@ import {newTeachingPlan} from '../web/teaching.js';
 const tick=()=>new Promise(r=>setImmediate(r));
 const payload=ids=>({hitCount:ids.length,resultList:{result:ids.map(id=>({source:'MED',id,title:`Fictional paper ${id}`,authorString:'QA Author'}))}});
 let serial=0;
+test('optional career account pilot loads without uploading browser choices and explicitly saves and clears',async()=>{
+ let remote={accountId:'qa',choice:'professional',revision:2},puts=0;
+ const stored=new Map([['physiosidekick-career-pathway:account:v1:qa','advanced']]);
+ const storage={getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)};
+ await app('#home',async(url,opts)=>{
+  assert.equal(url,'/api/career-preference');
+  if(opts.method==='PUT'){puts++;const body=JSON.parse(opts.body);assert.equal(body.revision,remote.revision);remote={...body,revision:body.revision+1};}
+  return Response.json(remote);
+ },async({document,window,workspaceWrites})=>{
+  await tick();await tick();
+  assert.match(document.querySelector('.career-lead').textContent,/Your CPD/);assert.equal(puts,0);
+  document.querySelector('#change-career-pathway').click();
+  document.querySelector('#use-browser-career').click();assert.equal(puts,0);
+  assert.equal(document.querySelector('#career-pathway').value,'advanced');
+  const submit=()=>document.querySelector('#career-pathway-form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
+  submit();await tick();await tick();assert.equal(remote.choice,'advanced');assert.equal(puts,1);
+  document.querySelector('#change-career-pathway').click();document.querySelector('#career-pathway').value='';submit();await tick();await tick();
+  assert.equal(remote.choice,'');assert.equal(remote.revision,4);assert.equal(document.querySelector('.career-cards'),null);
+  assert.equal(stored.get('physiosidekick-career-pathway:account:v1:qa'),'advanced');assert.equal(workspaceWrites,0);
+ },{account:{id:'qa',careerPreferences:true},storage});
+});
+test('a mismatched career save acknowledgement leaves editing blocked until explicit reload',async()=>{
+ let puts=0;
+ await app('#home',async(_,{method})=>{
+  if(method==='PUT'){puts++;return Response.json({accountId:'other',choice:'student',revision:2});}
+  return Response.json({accountId:'qa',choice:'professional',revision:1});
+ },async({document,window})=>{
+  await tick();document.querySelector('#change-career-pathway').click();document.querySelector('#career-pathway').value='student';
+  document.querySelector('#career-pathway-form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  assert.match(document.querySelector('#career-account-status').textContent,/did not match/);assert.equal(puts,1);
+  assert.equal(document.querySelector('#career-pathway').disabled,true);assert.equal(document.querySelector('#reload-career-pathway').disabled,false);
+  document.querySelector('#reload-career-pathway').click();await tick();await tick();
+  assert.equal(document.querySelector('#career-pathway').value,'professional');assert.equal(puts,1);
+ },{account:{id:'qa',careerPreferences:true}});
+});
 function refuseQueue(action){const original=WorkspaceSync.prototype.queue;try{WorkspaceSync.prototype.queue=()=>false;action();}finally{WorkspaceSync.prototype.queue=original;}}
 async function app(hash,publicationFetch,run,options={}){
  const {window,document}=parseHTML(readFileSync('web/index.html','utf8'));
  const keys=['window','document','location','localStorage','fetch','FormData','requestAnimationFrame'],old=Object.fromEntries(keys.map(k=>[k,globalThis[k]]));
  let currentHash=hash,focus=null,scrolled=null,accountWorkspace=structuredClone(options.workspace||emptyWorkspace()),revision=0,workspaceWrites=0,waitForRead=null;const calls=[];
  const location={get hash(){return currentHash;},set hash(value){const next=value.startsWith('#')?value:'#'+value;if(next===currentHash)return;currentHash=next;queueMicrotask(()=>window.dispatchEvent(new window.Event('hashchange')));}};
- Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
+ Object.assign(globalThis,{window,document,location,FormData:class{constructor(form){this.form=form;}get(name){return this.form.querySelector(`[name="${name}"]`)?.value;}*[Symbol.iterator](){for(const el of this.form.querySelectorAll("[name]"))yield[el.name,el.value];}},localStorage:options.storage||{getItem(){return null},setItem(){},removeItem(){}},requestAnimationFrame:fn=>setTimeout(fn,0)});
  window.scrollY=420;window.scrollTo=(x,y)=>{scrolled=y;};window.matchMedia=()=>({matches:false});window.HTMLElement.prototype.focus=function(){focus=this;};Object.defineProperty(document,'activeElement',{get(){return focus;}});
  window.HTMLInputElement.prototype.setCustomValidity=function(message){this.validationMessage=message;};window.HTMLInputElement.prototype.reportValidity=function(){return !this.validationMessage;};
  const selected=new WeakMap();Object.defineProperty(window.HTMLSelectElement.prototype,'value',{get(){return selected.get(this)??this.querySelector('option[selected]')?.getAttribute('value')??this.querySelector('option')?.getAttribute('value')??'';},set(v){selected.set(this,String(v));}});
  const dialog=document.querySelector('dialog');dialog.open=false;dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;};
- const fixtureMembership=options.membership;
- globalThis.fetch=async(url,options={})=>{if(url==='/api/account')return Response.json({mode:'single'});if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}if(waitForRead)await waitForRead;return Response.json({membership:fixtureMembership||{kind:'free',canStartTrial:true,billingEnabled:false},account:{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
+ const fixtureMembership=options.membership,fixtureAccount=options.account;
+ globalThis.fetch=async(url,options={})=>{if(url==='/api/account')return Response.json({mode:'single'});if(url==='/api/workspace'){if(options.method==='PUT'){workspaceWrites++;const body=JSON.parse(options.body);accountWorkspace=body.workspace;revision=body.revision+1;return Response.json({revision,updatedAt:new Date().toISOString()});}if(waitForRead)await waitForRead;return Response.json({membership:fixtureMembership||{kind:'free',canStartTrial:true,billingEnabled:false},account:fixtureAccount||{id:'qa'},revision,workspace:accountWorkspace});}calls.push({url,options});return publicationFetch(url,options);};
  const follow=async link=>{link.click();location.hash=link.getAttribute('href');await tick();await new Promise(r=>setTimeout(r,5));};
  try{await import(`../web/app.js?paper-pages-${serial++}`);await tick();await tick();await run({window,document,location,calls,follow,get focus(){return focus;},get scrolled(){return scrolled;},get workspaceWrites(){return workspaceWrites;},get stored(){return accountWorkspace;},holdFixtureRead(){let release;waitForRead=new Promise(r=>{release=r;});return (next)=>{accountWorkspace=next;revision++;waitForRead=null;release();};}});}
  finally{for(const key of keys){if(old[key]===undefined)delete globalThis[key];else globalThis[key]=old[key];}}

@@ -1,3 +1,4 @@
+import {exportCareerPreference} from './career-preferences.js';
 import {exportLearningPreferences} from './learning-preferences.js';
 import {exportLibraryPreference} from './library-preferences.js';
 // Invite-only individual accounts for the independent preview.
@@ -624,6 +625,7 @@ async function handleAccountsAPI(request, env, billingClientFactory) {
     const workspace = await env.DB.prepare('SELECT data, revision, updated_at FROM workspaces WHERE owner_id = ?').bind(account.id).first();
     const membership = await env.DB.prepare('SELECT trial_started_at, trial_ends_at, paid_until, risk_hold, checked_at FROM memberships WHERE owner_id = ?').bind(account.id).first();
     const requests = await env.DB.prepare('SELECT id, kind, status, received_at, updated_at, closed_at FROM privacy_requests WHERE owner_id = ? ORDER BY received_at DESC, id DESC LIMIT 101').bind(account.id).all();
+    const careerPreferences=await exportCareerPreference(env.DB,account.id);
     const preferences=await exportLibraryPreference(env.DB,account.id);
     const learningPreferences=await exportLearningPreferences(env.DB,account.id);
     return apiJSON({
@@ -635,7 +637,7 @@ async function handleAccountsAPI(request, env, billingClientFactory) {
       updatedAt: workspace?.updated_at || null,
       privacyRequests: (requests?.results || []).slice(0,100),
       privacyRequestsTruncated: (requests?.results?.length || 0) > 100,
-      ...(preferences||learningPreferences?{preferences:{...preferences,...(learningPreferences?{learning:learningPreferences}:{})}}:{})
+      ...(preferences||learningPreferences||careerPreferences?{preferences:{...preferences,...careerPreferences,...(learningPreferences?{learning:learningPreferences}:{})}}:{})
     }, 200, { 'content-disposition': `attachment; filename="physiosidekick-account-${account.id}.json"` });
   }
 

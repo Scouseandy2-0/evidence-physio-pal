@@ -1,5 +1,16 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Independent local continuation · accepted stable foundation
+
+Andrew accepted `e02b637` and resumed outstanding non-anatomy development. The
+protected candidate/floor above are the stable foundation; no deployment check,
+new upload, cloud write, feature activation or full suite has been repeated.
+[Career-sync local implementation](CAREER-SYNC-LOCAL-2026-12-10.md) and its
+[exact evidence](../qa/evidence/local-career-sync-2026-12-10.json) cover the new
+independently gated endpoint, revisioned clear, explicit browser import, account
+export/closure and stale/lost-write recovery. The local Chromium fixture was
+removed. Native and separately approved hosted-pilot gates remain open.
+
 ## Protected integrated candidate promoted · 10 December 2026
 
 Candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` now serves **100%** of the existing
@@ -33,8 +44,6 @@ staging, full suites or promotion. Do not interpret the legacy footer release la
 as a code hash or a new password/passkey activation.
 
 ## Earlier access-blocker checkpoint (superseded)
-
-**Resumed read-only traffic check:** the freshly loaded Cloudflare dashboard still shows `49165ebf` at **100%**, with `1a4cee63` and `5ed77f21` Ready and inactive. Promotion did not occur during the allowance interruption. Remote branch remains `ca7f0c4`. The application access blocker remains unresolved; no cloud mutations or new OAuth grant. The cached Wrangler entry point was absent after workspace restart, so a fresh OAuth status check could not run; prior server-revocation evidence is preserved without a new claim.
 
 Andrew accepted `ca7f0c4` and explicitly approved candidate
 `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` at 100%, with controlled rollback only to

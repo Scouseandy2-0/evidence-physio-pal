@@ -1,4 +1,4 @@
-import {careerPathways,validCareerPathway,createCareerPreferences,careerDashboard} from './career-pathways.js';
+import {careerPathways,validCareerPathway,createCareerPreferences,createCareerPreferenceClient,careerDashboard} from './career-pathways.js';
 import { anatomyPracticeModes, anatomyPracticeCards, createAnatomyPractice } from './anatomy-practice.js';
 import {freeLimits,planLabels,freeWorkspaceViolation,plusAccess} from './plans.js';
 import {EditDrafts} from './edit-drafts.js';
@@ -503,28 +503,62 @@ function wireHomePersonalLearning(accountId) {
 }
 const careerPreferences=createCareerPreferences();
 const pathwayAccount=()=>sync?.mode==='trial'?null:sync?.account?.id||null;
-function chooseCareerPathway(){
-  const accountId=pathwayAccount();if(!accountId)return;
-  const current=careerPreferences.read(accountId);
-  openDialog(`<h2 id="dialog-title">Choose your priorities</h2><p>One workspace throughout your career. A pathway puts useful actions first on Overview. All your tools and records stay available.</p><form id="career-pathway-form"><div class="field"><label for="career-pathway">Your pathway (optional)</label><select id="career-pathway"><option value="">General Overview · no pathway</option>${Object.entries(careerPathways).map(([value,p])=>`<option value="${value}" ${value===current?'selected':''}>${p.label}</option>`).join('')}</select></div><p id="career-pathway-preview" role="status" aria-atomic="true"></p><p class="subtle">Saved in this browser for this account. This choice does not change your plan, access, qualifications or records. You can change or clear it at any time.</p><div class="button-row"><button class="button" type="submit">Save priorities</button><button class="text-button" type="button" id="career-pathway-cancel">Keep current priorities</button></div></form>`);
-  const form=dialog.querySelector('#career-pathway-form'),select=form.querySelector('select');
-  const preview=()=>{form.querySelector('#career-pathway-preview').textContent=careerPathways[select.value]?.summary||'Keep the general Overview.';};
-  preview();select.onchange=preview;
-  form.querySelector('#career-pathway-cancel').onclick=()=>dialog.close();
-  form.onsubmit=e=>{
-    e.preventDefault();if(pathwayAccount()!==accountId){dialog.close();return;}
-    const choice=select.value;if(choice!==''&&!validCareerPathway(choice))return;
-    const saved=careerPreferences.save(accountId,choice);
-    dialog.close();home();main.querySelector('#change-career-pathway')?.focus({preventScroll:true});
-    toast((choice?careerPathways[choice].label+' priorities selected.':'General Overview restored.')+(saved?'':' This browser could not save the choice; it applies for this visit.'));
-  };
+let careerPreferenceOwner,careerPreferenceClient,careerPreferenceError='';
+function currentCareerPreferenceClient(){
+ const account=sync?.account;
+ if(!account?.careerPreferences||sync.mode==='trial')return null;
+ if(careerPreferenceOwner!==account){
+  careerPreferenceClient?.dispose();careerPreferenceOwner=account;
+  careerPreferenceClient=createCareerPreferenceClient(account.id);careerPreferenceError='';
+ }
+ return careerPreferenceClient;
 }
+function activeCareerChoice(accountId){
+ const client=currentCareerPreferenceClient();
+ return client?client.peek()?.choice||'':careerPreferences.read(accountId);
+}
+async function loadCareerPathway(refresh=false){
+ const client=currentCareerPreferenceClient();if(!client)return;
+ try{await client.load(refresh);if(client!==currentCareerPreferenceClient())return;careerPreferenceError='';}
+ catch(error){if(client!==currentCareerPreferenceClient())return;careerPreferenceError=error.message;}
+ if(route==='home')home();
+ if(dialog.open&&dialog.querySelector('#career-pathway-form select:disabled'))chooseCareerPathway();
+}
+function chooseCareerPathway(){
+ const accountId=pathwayAccount();if(!accountId)return;
+ const client=currentCareerPreferenceClient(),current=activeCareerChoice(accountId),known=!client||!!client.peek();
+ openDialog(`<h2 id="dialog-title">Choose your priorities</h2><p>One workspace throughout your career. A pathway puts useful actions first on Overview. All your tools and records stay available.</p><form id="career-pathway-form"><div class="field"><label for="career-pathway">Your pathway (optional)</label><select id="career-pathway" ${known?'':'disabled'}><option value="">General Overview · no pathway</option>${Object.entries(careerPathways).map(([value,p])=>`<option value="${value}" ${value===current?'selected':''}>${p.label}</option>`).join('')}</select></div><p id="career-pathway-preview" role="status" aria-atomic="true"></p><p class="subtle">${client?'Saved to your account in this optional pilot. Browser choices stay separate and are never uploaded automatically.':'Saved in this browser for this account.'} This choice does not change your plan, access, qualifications or records. You can change or clear it at any time.</p>${client?`<p id="career-account-status" role="status">${esc(careerPreferenceError||(!known?'Checking account pathway…':''))}</p><button class="text-button" type="button" id="reload-career-pathway">Reload account pathway</button>${known&&careerPreferences.read(accountId)?'<button class="text-button" type="button" id="use-browser-career">Use this browser’s pathway</button>':''}`:''}<div class="button-row"><button class="button" type="submit" ${known?'':'disabled'}>Save priorities</button><button class="text-button" type="button" id="career-pathway-cancel">Keep current priorities</button></div></form>`);
+ const form=dialog.querySelector('#career-pathway-form'),select=form.querySelector('select');
+ const preview=()=>{form.querySelector('#career-pathway-preview').textContent=careerPathways[select.value]?.summary||'Keep the general Overview.';};
+ preview();select.onchange=preview;
+ form.querySelector('#career-pathway-cancel').onclick=()=>dialog.close();
+ const reload=form.querySelector('#reload-career-pathway');
+ if(reload)reload.onclick=async()=>{reload.disabled=true;await loadCareerPathway(true);if(pathwayAccount()===accountId&&dialog.open&&form.isConnected)chooseCareerPathway();};
+ const useBrowser=form.querySelector('#use-browser-career');
+ if(useBrowser)useBrowser.onclick=()=>{select.value=careerPreferences.read(accountId);preview();form.querySelector('#career-account-status').textContent='Browser choice selected. Save priorities to copy it to your account.';};
+ form.onsubmit=async e=>{
+  e.preventDefault();if(pathwayAccount()!==accountId||client!==currentCareerPreferenceClient()){dialog.close();return;}
+  const choice=select.value;if(choice!==''&&!validCareerPathway(choice))return;
+  let saved=true;
+  if(client){
+   select.disabled=true;form.querySelector('[type="submit"]').disabled=true;if(reload)reload.disabled=true;
+   try{await client.save(choice);careerPreferenceError='';}
+   catch(error){if(pathwayAccount()===accountId&&client===currentCareerPreferenceClient()&&form.isConnected){careerPreferenceError=error.message;form.querySelector('#career-account-status').textContent=error.message;if(reload)reload.disabled=false;}return;}
+   if(pathwayAccount()!==accountId||client!==currentCareerPreferenceClient()||!form.isConnected)return;
+  }else saved=careerPreferences.save(accountId,choice);
+  dialog.close();home();main.querySelector('#change-career-pathway')?.focus({preventScroll:true});
+  toast((choice?careerPathways[choice].label+' priorities selected.':'General Overview restored.')+(saved?'':' This browser could not save the choice; it applies for this visit.'));
+ };
+}
+
 function homeCareerCards(choice,followUps){
   const cards=careerDashboard(choice,workspace,followUps);
   if(!cards.length)return '';
   return `<section class="career-cards" aria-label="Your pathway priorities">${cards.map((c,i)=>`<article class="card ${i===0?'career-lead':''}"><h2>${esc(c.title)}</h2><p>${esc(c.detail)}</p><button type="button" class="button secondary" data-career-action="${c.action}" data-career-record="${esc(c.record)}" ${{study:`data-open-study="${esc(c.record)}"`,teaching:`data-open-teaching="${esc(c.record)}"`,appraisal:`data-open-appraisal="${esc(c.record)}"`,'new-teaching':'data-new-teaching','saved-search':'data-run-search="0"'}[c.action]||''}>${esc(c.label)}</button></article>`).join('')}</section>`;
 }
 function wireCareerDashboard(accountId){
+  const client=currentCareerPreferenceClient();
+  if(client&&!client.peek()&&!careerPreferenceError)void loadCareerPathway();
   main.querySelector('#change-career-pathway')?.addEventListener('click',chooseCareerPathway);
   for(const button of main.querySelectorAll('[data-career-action]'))button.onclick=e=>{
     if(!accountId||pathwayAccount()!==accountId){e.stopImmediatePropagation();return;}
@@ -543,7 +577,7 @@ function wireCareerDashboard(accountId){
   };
 }
 function home() {
-  const accountId=pathwayAccount(),pathway=careerPreferences.read(accountId);
+  const accountId=pathwayAccount(),pathway=activeCareerChoice(accountId);
   const followUps=followUpSummary(workspace.reflections);
   const minutes = workspace.reflections.reduce((sum, r) => sum + Number(r.minutes || 0), 0);
   const researchShortcuts=sync?.account?workspace.searches.slice(0,3):[];
@@ -2560,6 +2594,7 @@ function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
   researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
   abstractErrors.clear();paperReturn={route:'research',id:'',scrollY:0};
  }
+ if(careerPreferenceOwner!==sync?.account){careerPreferenceClient?.dispose();careerPreferenceOwner=null;careerPreferenceClient=null;careerPreferenceError='';}
  if(learningPreferenceOwner!==sync?.account){learningPreferenceOwner=null;learningPreferenceClient=null;}
  researchOwner=incoming; if (sync && !sync.account) { resetOpenRecords(); dialog.close(); } workspace = data; paperMap = new Map([...searchState.papers, ...workspace.saved].map(p => [p.id,p])); if(openAlexState?.owner===incoming&&openAlexState.papers)indexOpenAlexCards(openAlexState);render(); }
 sync = new WorkspaceSync({

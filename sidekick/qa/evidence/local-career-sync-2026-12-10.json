@@ -1,0 +1,77 @@
+{
+  "kind": "local-career-sync-continuation",
+  "date": "2026-12-10",
+  "acceptedStableCheckpoint": "e02b637d7d066291743067637cab0bd85967cadd",
+  "stableCandidate": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "compatibleFloor": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+  "baselineCareerEndpointStatus": 404,
+  "localDefaultOffStatus": 503,
+  "flag": "CAREER_PREFERENCE_SYNC",
+  "pilotSchemaAppliedOnlyToLocalDisposableSQLite": true,
+  "tests": {
+    "careerClientSqlAndAffectedAccountLearningLibraryTests": {
+      "passed": 60,
+      "failed": 0
+    },
+    "appDom": {
+      "passed": 50,
+      "failed": 0
+    },
+    "realAccountExportAndClosureNewCase": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "browser": {
+    "kind": "local-career-sync-chromium-sqlite",
+    "checks": [
+      "real SQLite two-client conflict, clear tombstone, stale resurrection refusal and account isolation",
+      "lost committed acknowledgement reconciles by GET without replay; keyboard return and mobile 200% text"
+    ],
+    "browser": "143.0.7499.0",
+    "externalRequests": 0,
+    "workspaceWrites": 0,
+    "preferencePUTAttempts": 5,
+    "authentication": "fictional loopback fixture",
+    "hosted": false,
+    "physicalDevice": false,
+    "activationAllowed": false,
+    "errors": [],
+    "cleanup": {
+      "browserClosed": true,
+      "loopbackServerClosed": true,
+      "sqliteClosed": true
+    }
+  },
+  "build": {
+    "command": "npm run build:core-preview",
+    "passed": true,
+    "baselineCleanWorktreeFailure": "build-preview --protected-qa required missing generated portfolio-exports.js and suggested the anatomy-inclusive full build",
+    "anatomyProcessing": false,
+    "deploymentArtifactApproved": false
+  },
+  "priorFailures": {
+    "appDomFixture": "A fixture parameter shadowed the account capability. Fixed fixture; all 50 final app DOM tests passed.",
+    "browserCleanup": "First browser run passed UI assertions but per-context closure terminated the single-process Chromium provider before final teardown. Changed to close the owning browser once; subsequent run verified browser/server/SQLite cleanup."
+  },
+  "sourceSHA256": {
+    "web/career-pathways.js": "ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef",
+    "web/app.js": "ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6",
+    "worker/career-preferences.js": "8a10c8d4654b31a640f5b9ce9583406182ad62e7df807dfd9fe43bcc96510049",
+    "worker/api.js": "e823b681b819cc98aa8b31cda77c26409a06d52eee58be13106f791e731d6971",
+    "worker/accounts.js": "928270e66e4388dc66ee4585bd13a59b9f200fef637b0d0519614ef0b923bfcc",
+    "db/career-preferences-pilot.sql": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+    "scripts/build-core-preview.mjs": "4a9b1fd1881df950ec335b922da057b26c4bdaa1d143ec2e16b6e49c2f567a56",
+    "scripts/check-career-sync-browser.mjs": "3d20d2c787f8512166d5be1ce42b517c1a865166dff63b1006f8f0b20f0a9d23",
+    "tests/career-preference-sync.test.js": "a760cb1183e7e56be8fe1ac36112ffb09305d22986fbcc4b3ce3ea7152e63473",
+    "tests/paper-pages-ui.test.js": "7be900efb9b0aea878540f067a0097f3ebc58502d94f3928b18102d6ff1a05ae",
+    "tests/accounts.test.js": "f28798b5bcdfacbdde9c4950ecb93b17ba189f09f945cdada4650ac3a8ee2ff7"
+  },
+  "hostedExecution": false,
+  "activationApproved": false,
+  "cloudWrites": 0,
+  "additionalSpendGBP": 0,
+  "accepted900TestsAndSealedArtifactsPreserved": true,
+  "fullSuiteRepeated": false,
+  "nativeDeviceAcceptance": false
+}

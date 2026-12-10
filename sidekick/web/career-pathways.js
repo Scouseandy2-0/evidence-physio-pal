@@ -5,6 +5,46 @@ export const careerPathways=Object.freeze({
  advanced:{label:'Advanced',summary:'Evidence, teaching plans, saved searches and follow-ups.'}
 });
 export const validCareerPathway=value=>typeof value==='string'&&Object.hasOwn(careerPathways,value);
+// Separate optional pilot. Loading never uploads a browser choice; clearing
+// writes a revisioned empty choice so a stale device cannot resurrect it.
+export function createCareerPreferenceClient(accountId,fetcher=globalThis.fetch){
+ if(!careerPathwayKey(accountId))throw Error('Invalid account.');
+ let value=null,pending=null,last=null,closed=false;
+ const valid=x=>x&&Object.keys(x).length===3&&x.accountId===accountId&&
+  Number.isSafeInteger(x.revision)&&x.revision>=0&&x.revision<Number.MAX_SAFE_INTEGER&&
+  (x.choice===''||validCareerPathway(x.choice));
+ const copy=()=>value?{...value}:null;
+ const perform=(method,body)=>{
+  pending=(async()=>{
+   try{
+    const response=await fetcher('/api/career-preference',{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(7000),
+     ...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})});
+    if(closed)throw Error('Account visit ended.');
+    if(!response.ok)throw Error(response.status===409?'Changed elsewhere. Reload account pathway before saving.':'Account pathway could not be confirmed. Reload to check; nothing retries automatically.');
+    const data=await response.json();
+    if(closed)throw Error('Account visit ended.');
+    if(!valid(data)||method==='PUT'&&(data.revision!==body.revision+1||data.choice!==body.choice)||
+     last&&(data.revision<last.revision||data.revision===last.revision&&data.choice!==last.choice))
+     throw Error('Account pathway response did not match. Reload before saving.');
+    value={...data};last={...data};return copy();
+   }catch(error){value=null;throw Error(closed?'Account visit ended.':
+    error instanceof TypeError||error instanceof SyntaxError||['AbortError','TimeoutError'].includes(error?.name)
+     ?'Account pathway could not be confirmed. Reload to check; nothing retries automatically.':error.message);}
+   finally{pending=null;}
+  })();return pending;
+ };
+ return {
+  peek:copy,
+  load(refresh=false){if(closed)return Promise.reject(Error('Account visit ended.'));return pending||(value&&!refresh?Promise.resolve(copy()):perform('GET'));},
+  save(choice){
+   if(closed||pending||!value)return Promise.reject(Error('Wait or reload account pathway before saving.'));
+   if(choice!==''&&!validCareerPathway(choice))return Promise.reject(Error('Choose a valid pathway.'));
+   if(value.choice===choice)return Promise.resolve(copy());
+   return perform('PUT',{accountId,choice,revision:value.revision});
+  },
+  dispose(){closed=true;value=null;last=null;}
+ };
+}
 export function careerPathwayKey(accountId){
  return typeof accountId==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(accountId)
   ? 'physiosidekick-career-pathway:account:v1:'+accountId : null;

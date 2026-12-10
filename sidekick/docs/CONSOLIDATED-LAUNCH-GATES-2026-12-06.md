@@ -1,6 +1,15 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
-**Resumed read-only traffic check:** the freshly loaded Cloudflare dashboard still shows `49165ebf` at **100%**, with `1a4cee63` and `5ed77f21` Ready and inactive. Promotion did not occur during the allowance interruption. Remote branch remains `ca7f0c4`. The application access blocker remains unresolved; no cloud mutations or new OAuth grant. The cached Wrangler entry point was absent after workspace restart, so a fresh OAuth status check could not run; prior server-revocation evidence is preserved without a new claim.
+## Independent local continuation · accepted stable foundation
+
+Andrew accepted `e02b637` and resumed outstanding non-anatomy development. The
+protected candidate/floor above are the stable foundation; no deployment check,
+new upload, cloud write, feature activation or full suite has been repeated.
+[Career-sync local implementation](CAREER-SYNC-LOCAL-2026-12-10.md) and its
+[exact evidence](../qa/evidence/local-career-sync-2026-12-10.json) cover the new
+independently gated endpoint, revisioned clear, explicit browser import, account
+export/closure and stale/lost-write recovery. The local Chromium fixture was
+removed. Native and separately approved hosted-pilot gates remain open.
 
 ## Current engineering checkpoint · 10 December 2026
 
@@ -37,6 +46,8 @@ staging, full suites or promotion. Do not interpret the legacy footer release la
 as a code hash or a new password/passkey activation.
 
 ### Historical pre-promotion access checkpoint
+
+**Resumed read-only traffic check:** the freshly loaded Cloudflare dashboard still shows `49165ebf` at **100%**, with `1a4cee63` and `5ed77f21` Ready and inactive. Promotion did not occur during the allowance interruption. Remote branch remains `ca7f0c4`. The application access blocker remains unresolved; no cloud mutations or new OAuth grant. The cached Wrangler entry point was absent after workspace restart, so a fresh OAuth status check could not run; prior server-revocation evidence is preserved without a new claim.
 
 ### Promotion approved · execution blocked before traffic change
 
@@ -190,7 +201,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
 | 19 Stripe | Local signed/mocked coverage retained; genuine named sandbox clock lifecycle still requires separate approval. Live connector unused. |
-| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Career choice stays browser-only; future sync identity/revision/clear/export contract recorded. No pilot activation. |
+| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Stable release stays browser-only. Gated career sync now implemented and locally verified through real SQLite/Chromium, including clear/conflict/readback/export/closure. Hosted pilot and activation remain unapproved. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
@@ -204,12 +215,12 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 31 Order/gates | Inventory, staging and protected promotion executed under separate approvals. Native/independent/provider gates remain distinct. |
 | 32 Standing scope | Protected candidate promoted, one fictional-record save/cleanup verified, OAuth revoked. No public launch, new fixture, live billing, anatomy, optional activation, outreach, spend or delegation authorised. |
 
-### Consolidated owner-only actions — separate decisions, none executed
+### Consolidated remaining approvals and physical acceptance
 
 1. **Inventory accepted:** exact forward baseline and historical-uncertainty
    acknowledgement recorded. No repeated owner action is needed.
 2. **Inactive staging complete:** exact candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf`
-   and floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28`, verified and inactive.
+   and floor `5ed77f21-5639-4b18-9c8a-969ab7f72e28`, verified. Candidate now promoted; floor retained.
 3. **Protected promotion complete:** exact candidate at 100%; scoped post-promotion
    checks, fictional-record cleanup and OAuth revocation recorded. No repeated
    login, upload, traffic decision or promotion is needed.
@@ -227,8 +238,9 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 Protected promotion is complete. Preserve its exact version, compatible floor,
 64/33 manifest and all evidence. Do not upload, promote or run full QA again.
-Complete only outstanding native acceptance and separately authorised remaining
-programme work. No optional feature, authentication, D1 schema or billing change.
+Continue outstanding local non-anatomy programme work in the separate development
+worktree. Career sync remains gated; native, real provider and independent review
+requirements are not cleared by local checks. No optional feature, authentication, D1 schema or billing change.
 
 ---
 
