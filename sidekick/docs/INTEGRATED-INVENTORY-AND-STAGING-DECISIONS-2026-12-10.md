@@ -1,13 +1,17 @@
-# Integrated inventory and protected staging · decisions prepared, held
+# Integrated inventory and protected staging · ready for separate approval
 
-No decision below has been approved or executed. The sealed hosted rollback at
-`188abf9` remains accepted and complete. The new integrated hosted attempt passed
-its 64 backing hashes, 33 overrides, authentication and fictional save, then
-stopped before the browser journey and rollback. Both resources were removed;
-OAuth logout and server-side token rejection passed. Its [partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json)
-is not a complete release pass. Complete the targeted remainder before asking
-for main staging. The [single checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md)
-remains authoritative.
+No inventory, main staging or traffic decision below has been approved or
+executed. Sealed rollback `188abf9` and partial integrated audit `93eb467` remain
+accepted. The additionally authorised [targeted remainder passed](../qa/evidence/integrated-hosted-completion-2026-12-10.json):
+hosted career/research/CPD/isolation, all 64 floor hashes, exact same-D1 typed/new
+record preservation and stale writes. Candidate 64/33 evidence was retained.
+Both resources were removed; main remained `49165ebf` at 100%, extra Version URLs
+off. Logout and server-side token rejection passed. TLS validation stayed enabled;
+no actual publisher/institution access was tested and no native acceptance inferred.
+The [single checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
+
+The following **two separate owner decisions** are now ready. This document
+is a reviewable proposal, not execution authority. £0 additional spend.
 
 ## Exact proposed release
 
@@ -33,7 +37,7 @@ chain. Unknown old paths or different historical bytes remain possible.
 Existing published Version API investigation did not expose that underlying
 inventory; another identical lookup would add no evidence.
 
-After the remaining hosted proof passes, the concrete choices are:
+With hosted proof complete, the concrete choices are:
 
 - **Adopt the explicit forward baseline:** authorise those exact 64 files and
   33 overrides as the protected release's complete set, acknowledging that
@@ -44,8 +48,8 @@ After the remaining hosted proof passes, the concrete choices are:
   authoritative original upload archive/manifest before replacing its asset set.
   Do not repeat broad filesystem/provider searches without a new source.
 
-Recommendation is conditional forward-baseline adoption after the remaining
-proof, if Andrew accepts the disclosed unknown-path risk. If exact preservation
+Recommendation is forward-baseline adoption if Andrew accepts the disclosed
+unknown-path risk. If exact preservation
 of every unknown legacy path is required, keep the hold. No such acceptance is
 inferred from hosted testing, the local 900-test pass or this document.
 

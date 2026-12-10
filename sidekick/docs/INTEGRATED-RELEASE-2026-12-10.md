@@ -1,4 +1,4 @@
-# Integrated protected release · prepared locally, held for hosted verification
+# Integrated protected release · hosted verified, held for owner decisions
 
 Feature source **060a7887a4a004d83c8f103c74056441be662433** incorporates the
 accepted pathways, dashboards, source/appraisal/CPD workflow and filtered exports.
@@ -69,40 +69,38 @@ reproduced it; no pin was weakened. An initial overlay check used `.html` rather
 than the fixture's canonical privacy route; it now uses the existing reviewed
 path mapper. These local harness corrections do not explain the hosted 404.
 
-## Hosted blocker and approval boundaries
+## Hosted completion and remaining approval boundaries
 
-The separately authorised **old sealed-pair** hosted diagnostic has now passed.
-The [hosted receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json) records
-exact candidate/floor serving provenance, required 63 rollback hashes, same-D1
-typed preservation, isolation, stale-write rejection and verified removal of
-both disposable resources. Main remained `49165ebf` at 100%; no main or existing
-D1 writes. Prior candidate inventory evidence is preserved without repeating it.
-The historical 404 did not reproduce; its root cause remains unattributed.
+The accepted old sealed rollback at `188abf9` remains complete and was not
+repeated. The first integrated fixture passed all 64 candidate backing hashes,
+33 overrides, authentication and save before a browser transport failure.
+That [accepted partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json)
+is retained unchanged. After separately authorised targeted continuation, the
+[completion receipt](../qa/evidence/integrated-hosted-completion-2026-12-10.json)
+now proves the integrated hosted application and compatible same-D1 floor.
 
-The workspace's first CLI attempt stopped read-only because required proxy
-settings were omitted from its child environment. The same-command comparison
-verified the transport correction; application/auth/test logic was preserved.
-OAuth was restored using the existing approved permissions; logout completed
-and the CLI then reported not logged in. This does not prove the **new** integrated
-candidate hosted: current approval has been fulfilled by the old-pair diagnostic.
+Hosted Chromium with TLS validation enabled verified Student/Professional/
+Advanced dashboards, shared navigation, actual fictional account saves,
+appraisal/linked CPD, returned progress, record reuse and account isolation.
+Research results were synthetic interceptions; no live provider/entitlement claim.
+All 64 rollback assets and protection, exact typed/new-workflow record retention
+and stale-write rejection passed. The completed candidate inventory and full
+900-test suite were not rerun. No application bytes changed.
 
-A subsequent **new integrated** hosted attempt passed its 64 candidate backing
-hashes, 33 overrides, authentication and fictional save, then stopped at browser
-network transport before integrated rollback. [Partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json).
-Both resources removed; logout and server-side token rejection verified. The
-browser proxy/CA correction was verified with actual Chromium and API anonymous
-reads, validation enabled and temporary trust removed. No new fixture followed.
-[Targeted remainder](INTEGRATED-HOSTED-2026-12-10.md) is prepared for approval;
-full integrated hosted acceptance remains open. [Inventory/staging decision brief](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
-is conditional on its success. No main upload or traffic action is authorised.
+Both temporary resources were verified removed, main `49165ebf` stayed at 100%
+and extra Version URLs stayed off. OAuth logout, local credential absence and
+server-side old-token rejection (403/code 9109) passed; temporary browser trust
+entry removal verified. Disposable versions `b75b7923` and `353bf605` were removed
+and are not main staging/promotion IDs. No speculative retries or extra fixture.
 
-One coherent updated protected release is technically prepared. It can replace
-a needless intermediate release of the old UI **only after** the appropriate
-new-candidate hosted checks are separately authorised and pass. The old approval was fulfilled and the later integrated fixture was consumed;
-a fresh targeted remainder now needs approval.
-Retain distinct inventory-uncertainty acceptance, inactive staging (floor first),
-exact traffic/compatible rollback and physical acceptance decisions. Never assume
-the 64-file proposed baseline attests to unknown historical assets.
+[Inventory acceptance and separate inactive staging](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
+are ready for Andrew's decisions. A coherent updated release avoids an unnecessary
+intermediate old-UI promotion. Historical inventory equivalence remains unproved;
+only an explicit forward-baseline acceptance can dispose of that risk. Main
+staging is floor first and requires fresh source/settings, strict binding
+inheritance, complete-manifest upload receipt and exact inactive readback.
+Traffic/compatible rollback and native-device acceptance remain later gates.
+No main upload, traffic, actual billing, schema/pilot or anatomy change is approved.
 
 `integrated-feature-version-metadata.mjs` prepares only a version-upload form:
 exact code, complete manifest, Worker-first routing, closed billing/pilots and

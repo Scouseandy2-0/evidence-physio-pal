@@ -1,39 +1,30 @@
-# Current continuation · 10 December 2026 · integrated release
+# Current continuation · 10 December 2026 · integrated hosted complete
 
-Local Work resumed under Andrew's explicit 32-section programme. Read the
-[single current completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md)
-and [latest workflow/evidence checkpoint](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md)
-before acting. The full [master/research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md)
-is preserved. Earlier pause/31-section entries below are historical.
+Use the [single authoritative 32-section checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
+Preserve accepted sealed rollback `188abf9`, partial integrated audit `93eb467`,
+all 900 app tests and original sealed/integrated artifacts. Do not repeat them.
 
-The one approved old sealed-pair hosted rollback diagnostic is complete:
-[receipt](../qa/evidence/sealed-hosted-rollback-2026-12-10.json). Candidate
-`1c081142` -> rollback `54d6bd03`, exact provenance, required 63 floor hashes,
-same-D1 typed records/isolation/stale-write checks and both resource removals
-passed. Main `49165ebf` remained at 100%, extra Version URLs off. CLI logout and
-local credential absence checked; no independent server revocation claim.
-Historical 404 did not reproduce; no historical root cause asserted.
+The separately authorised targeted remainder **passed** using the prepared
+93eb467 sources. [Final evidence](../qa/evidence/integrated-hosted-completion-2026-12-10.json):
+candidate `b75b7923` -> compatible floor `353bf605` on one fictional D1, hosted
+career pathways, real account saves/appraisal/linked CPD, duplicate-safe resume,
+isolation, all 64 floor hashes/protection, typed/new-workflow retention and stale
+write rejection. Earlier candidate 64/33 inventory was retained, not rerun.
+Chromium TLS stayed enabled; research interception remained synthetic and no
+publisher/institutional entitlement was tested. Native-device acceptance is open.
 
-Workspace CLI preflight connectivity was reproduced and corrected by preserving
-host proxy settings; no application or diagnostic logic change. Four affected
-adapter checks pass. Existing 900 tests and integrated release evidence retained.
-The separately pinned [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is
-already prepared and reproducible locally. Its full hosted acceptance, inventory disposition, main staging/traffic, physical
-and independent acceptance remain separate gates.
-All current authorised actionable work is complete or blocked at those gates;
-no public access, live billing, existing D1 writes, institutional credentials,
-supplier outreach, anatomy, extra spend or delegation.
+Worker/D1 removal, unchanged main `49165ebf` at 100%, disabled extra Version URLs,
+logout/local absence, **server-side revocation** (403/code 9109) and temporary
+browser trust removal verified. No application source change, real record write,
+main upload/traffic, additional spend, billing, supplier or anatomy work.
 
-New integrated hosted approval was executed after the sealed pass. Its candidate
-64-file/33-override inventory, auth and fictional save passed; browser workflow
-stopped on a harness transport failure before rollback. Both resources removed,
-main unchanged, logout and server token rejection verified. [Exact partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json).
-The proxy/CA alignment fix was verified through anonymous API and actual Chromium
-reads of the removed fixture with TLS validation on; temporary CA removed.
-[Targeted remainder plan](../release/integrated-hosted-remainder-plan-2026-12-10.json)
-is prepared but not executed. Do not repeat the sealed diagnostic or full new
-candidate inventory. A fresh remainder fixture needs further approval. Inventory/
-staging decisions are conditional, with main staging and traffic still prohibited.
+[Inventory and inactive-staging decisions](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
+are ready for separate approval. Unknown historical inventory is not accepted by
+these test passes. If explicitly accepted, stage only exact floor then candidate
+with the complete manifest and verified inheritance, leaving traffic unchanged.
+Do not execute before approval. Temporary serving IDs were deleted; new main
+IDs must be obtained/read back during approved staging. Traffic remains a later
+explicit gate. Other programme holds remain intact. No new fixture is needed.
 
 ---
 

@@ -1,5 +1,15 @@
 # Integrated disposable verification · 10 December 2026
 
+**Current status: complete.** Andrew accepted the partial result at `93eb467`
+and explicitly authorised one additional targeted fixture. The [completion receipt](../qa/evidence/integrated-hosted-completion-2026-12-10.json)
+records the successful hosted career/research/CPD/isolation journey, all 64 floor
+assets, exact same-D1 typed/new-workflow preservation and stale-write rejection.
+Candidate 64/33 inventory was retained without repetition. Resources removed,
+main unchanged, TLS enabled, temporary trust removed, logout/local absence and
+server-side revocation verified. No further fixture is needed or authorised.
+The sections below preserve the preparation/first-attempt history.
+
+
 Andrew explicitly authorised one protected disposable hosted verification after
 accepting sealed rollback commit `188abf922ea4af8c3883529da1cf3627c9beb301`.
 Do not rerun that completed old-pair diagnostic. This new run uses candidate
@@ -83,8 +93,23 @@ writes on the same fresh disposable D1. Serving IDs and safe failure stages are
 now persisted before cleanup. Resource removal, unchanged main, logout and
 server revocation are still required.
 
-The approved fixture has been consumed and removed. **No second hosted fixture
-has been launched.** Additional targeted-remainder approval is needed; do not
+At the first-attempt checkpoint, the approved fixture had been removed and no
+second fixture had been launched. Targeted-remainder approval was then needed; do not
 rerun the completed sealed diagnostic or the full candidate inventory. The
 remaining inventory/staging decision brief is conditional on that success, not
 permission to upload main or promote traffic. £0 additional expenditure.
+
+
+## Final targeted close-out
+
+The additional approval was executed with the exact saved targeted runner plan.
+Temporary candidate `b75b7923-47c2-4825-8163-eed5e7da11cc` transitioned to floor
+`353bf605-8263-4126-9b62-df869fa1d057` on the same fictional D1. Hosted browser
+journey and account isolation, all 64 floor hashes/protection, typed/new-workflow
+retention and stale replacement rejection passed. Both Worker and D1 were verified
+removed. Main stayed `49165ebf` at 100%, extra Version URLs off. Supported logout
+completed, local credentials were absent and the prior access token was rejected
+server-side with HTTP 403/code 9109. Chromium's temporary platform trust entry
+was removed and independently checked absent. No app bytes, main settings,
+existing D1, optional flags or billing changed. Do not rerun either hosted
+verification or the full regression suite for these unchanged pins.
