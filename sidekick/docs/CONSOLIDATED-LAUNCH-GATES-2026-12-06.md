@@ -4,6 +4,7 @@
 
 Local engineering resumed under Andrew's explicit instruction and the full
 8 December master programme. This is the **single current completion checklist**.
+The [full master and research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md) are preserved verbatim.
 The older 31-section matrix and entries below are historical evidence, not a
 second active checklist. No hosted changes, paid services or delegation.
 
@@ -12,12 +13,16 @@ Release verification is isolated from features. GitHub release-tooling commit
 `fcdb65b` application. [One-command local preparation](LOCAL-RELEASE-2026-12-10.md)
 passed, including candidate and same-D1 typed rollback; hosted cause remains
 unknown. No change to the incumbent, inactive pair, manifests or approval flags.
+Pathway implementation is saved separately at `a97467172d4d9f8d6898b93d962203da5c998f9a`.
+The subsequent [research-to-CPD evidence](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md) records
+**900/900 final automated checks**, both builds and the complete
+real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 | Programme section | Current evidence and remaining gate |
 | --- | --- |
 | 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
 | 2 Starting point | Latest branch inspected: fcdb65b; full 8 December attachment and linked 6 December technical handovers read. |
-| 3 Preserve work | Existing work retained; 899 automated checks pass on the pathway feature tree. Historical hosted/device evidence retains its exact scope. |
+| 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
 | 4 Architecture | Locally reviewed. One Worker/D1 retained; no new platform. Hosted rollback cause unproved. |
 | 5 Asset baseline | Exact 63-file backing manifest/32 overlays reproduced. Unknown legacy inventory still requires explicit disposition. |
 | 6 Hosted failure | Injected application 404 stops; stale-phase reads retry narrowly, writes never replay. This does not identify the old hosted 404. |
@@ -26,13 +31,13 @@ unknown. No change to the incumbent, inactive pair, manifests or approval flags.
 | 9 Promotion | Prepared procedure retained; no uploads or traffic moves. Exact new pair cannot be approved before hosted rollback and inventory disposition. |
 | 10 Career pathways | Browser-only Student/Professional/Advanced implementation and local Chromium verification; deployment and physical acceptance pending. No API/schema/quota changes. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
-| 12 Unified workflow | Existing source/appraisal/CPD/export preserved. Targeted local research journey is the next implementation/verification task. |
+| 12 Unified workflow | Implemented explicit access/save/appraisal/linked-CPD progress. Local Chromium query-to-export journey passed with synthetic source 200/403/404; no real entitlement or hosted claim. |
 | 13 Providers/DOI | Existing tests/caps retained; provider and typed-write pilots remain off and separately gated. |
 | 14 OpenAthens | Existing fixed NHS/MyAthens links retained. No credential/session handling or institution-specific Redirector enabled; written commercial/library permission missing. |
 | 15 GetFTR | Dot's existing enquiry watch unchanged; no duplicate monitoring or contact. |
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
-| 18 Portfolio | Existing selective PDF/Word and portability retained; no accreditation claim. Targeted current journey/export evidence pending. |
+| 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
 | 19 Stripe | Local signed/mocked coverage retained; genuine named sandbox clock lifecycle still requires separate approval. Live connector unused. |
 | 20 Sync/privacy | Existing isolation/conflict/recovery tests pass. Pathway choice is browser-only, with storage-denial fallback and account-switch isolation. Optional sync remains off. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
@@ -69,10 +74,14 @@ unknown. No change to the incumbent, inactive pair, manifests or approval flags.
 
 ### Continuation
 
-Next local task: unified paper/access/appraisal/CPD journey and filtered actual
-PDF/Word verification. Keep provider/typed-write/sync flags off. Preserve sealed
-release evidence and commit feature work separately. No owner action is needed
-for this local continuation.
+Local pathway and unified research-to-CPD batches are implemented and verified;
+see their file-hashed receipts. The next release action is the **separately approved**
+minimal hosted rollback diagnostic above, not another local speculative fix.
+Do not repeat full candidate inventory QA without changed bytes/new evidence.
+If resuming local engineering meanwhile, investigate only a reproducible new
+issue or prepare a separately pinned feature release; never change sealed pins
+or activate provider/typed-write/sync flags. Use the current branch head,
+retain these results, and keep physical/provider/independent-review gates open.
 
 ---
 

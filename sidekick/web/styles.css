@@ -245,3 +245,6 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 @media (max-width:640px) { .career-cards { grid-template-columns:minmax(0,1fr); gap:12px; } }
 
 .career-more > summary { padding:16px 0; color:var(--blue, #1769aa); font-weight:700; cursor:pointer; }
+
+.learning-journey { border-left:3px solid var(--blue, #1769aa); padding:4px 16px; margin:24px 0; }
+.learning-journey li { margin:10px 0; }

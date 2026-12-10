@@ -1,3 +1,18 @@
+# Current continuation · 10 December 2026
+
+Local Work resumed under Andrew's explicit 32-section programme. Read the
+[single current completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md)
+and [latest workflow/evidence checkpoint](LOCAL-RESEARCH-WORKFLOW-2026-12-10.md)
+before acting. The full [master/research appendix](MASTER-WORK-PROGRAMME-2026-12-08.md)
+is preserved. Earlier pause/31-section entries below are historical.
+
+No cloud writes, hosted experiment, public access, live billing, institution
+credentials, supplier outreach, spend, delegation or anatomy development.
+Sealed release and feature work remain separate. Next discriminating release
+step requires separate disposable rollback approval; do not replay old QA.
+
+---
+
 > **Protected traffic readback and next disposable QA:** Owner’s Mac Wrangler readback verified `49165ebf-543b-4a10-be51-1a5bab44eb19` at 100%. [Exact non-anatomy QA procedure](NON-ANATOMY-HOSTED-QA-RUNBOOK-2026-12-06.md) reuses the guarded disposable fixture, reads main preview before and after, and preserves sealed candidate bytes. Local Workerd adapter check and Wrangler 4.169.1 dry-run passed; candidate not hosted yet. Nothing deployed or spent.
 
 > **Consolidated launch brief, 6 December:** [Current launch gates, verified local release and exact Mac readback](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md). New no-atlas offer copy is sealed with the protected learning UI, only three scoped app.js regions, with real Chromium/Workerd sign-in, revision, device-local bookmarks and separate-session logout verified locally. Existing CPD byte lineage preserved. Hosted signed-out gate/manifest confirmed; version remains the prior authenticated receipt only until fresh Mac status. No live change or spend.

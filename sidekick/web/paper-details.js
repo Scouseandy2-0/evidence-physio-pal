@@ -73,3 +73,12 @@ export function doajLookupURL(value) {
   url.search=new URLSearchParams({url_ver:'Z39.88-2004','rft.genre':'article','rft.doi':ref.value}).toString();
   return url.href;
 }
+
+// Progress describes saved work, never access entitlement, reading or competence.
+export function paperLearningState(workspace,paperId){
+ const saved=workspace.saved.some(p=>p.id===paperId);
+ const appraisal=workspace.appraisals.filter(a=>a.paperId===paperId)
+  .reduce((latest,a)=>!latest||(Date.parse(a.updatedAt)||0)>(Date.parse(latest.updatedAt)||0)?a:latest,null);
+ const reflections=appraisal?workspace.reflections.filter(r=>r.appraisalId===appraisal.id):[];
+ return {saved,appraisal,reflections};
+}

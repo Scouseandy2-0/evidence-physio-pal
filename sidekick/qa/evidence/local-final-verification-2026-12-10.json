@@ -1,0 +1,33 @@
+{
+  "kind": "local-final-verification",
+  "date": "2026-12-10",
+  "node": "v24.22.3",
+  "fullSuite": {
+    "command": "node --test tests/*.test.js",
+    "passed": 900,
+    "failed": 0,
+    "durationMs": 35494.513837
+  },
+  "focusedPriorBatch": {
+    "passed": 62,
+    "failed": 0
+  },
+  "appBuild": true,
+  "previewBuild": true,
+  "syntaxChecks": true,
+  "browserReceipt": "research-cpd-browser-2026-12-10.json",
+  "files": {
+    "web/app.js": "640cb3cf6d49e8574e6e373e5023f36eb0de15ae4dd626e38aa4f57f08c282e2",
+    "web/career-pathways.js": "12c24d5237ca1fbf0f37ee607925f47bda27c85b3a008ed141334a21735cc556",
+    "web/paper-details.js": "2cbb4413457365848e93725f2c60bc2817ac395d997e2fa732c5891ce82a189a",
+    "web/styles.css": "61c22d9277511c7675ea0c31e29793cc9d37f46262e13780f53d7cfb8963f68c",
+    "scripts/build.mjs": "db15aaec1c7fe45d412ed8382083a030ce5f71d5f2f2a0110a25bf236103669e",
+    "scripts/check-career-pathways-browser.mjs": "829a86060cb44f0d0ee5441be86d84353acbd4712cdaf052babaf4f3d261da53",
+    "tests/paper-learning-progress.test.js": "b5f0afb9873a268255f929f8634b0824cce80fffd2c05417c89b6e6f0069dd1f"
+  },
+  "sealedRelease": "sealed-local-release-2026-12-10.json",
+  "hostedVerified": false,
+  "physicalAcceptance": false,
+  "deploymentAllowed": false,
+  "additionalSpendGBP": 0
+}
