@@ -27,6 +27,29 @@ changes only child network transport. Four focused adapter checks passed; the
 accepted 900 application tests and integrated release evidence remain intact.
 No full rebuild or feature test repeat in this continuation.
 
+### New integrated hosted attempt · partial pass, cleanup complete
+
+Andrew separately authorised the exact 64-file/33-override integrated fixture.
+[Partial hosted evidence](../qa/evidence/integrated-hosted-partial-2026-12-10.json):
+64 candidate backing hashes, all 33 overrides, authentication, footer routes and
+fictional save passed. Browser workflow stopped on workspace transport before
+integrated rollback. No full integrated pass is claimed. Both resources were
+verified removed; main remained `49165ebf` at 100%, extra Version URLs off.
+Logout/local absence and **server-side revocation** (403/code 9109) passed.
+
+The harness's direct browser transport reproduced EAI_AGAIN; the host proxy
+returned expected 404. Its existing platform CA was temporarily trusted in test
+Chromium, then removed; actual Chromium/API network checks passed with TLS
+validation enabled. No application changes. [Targeted remainder](INTEGRATED-HOSTED-2026-12-10.md)
+is prepared offline and skips the completed candidate inventory. A second fresh
+fixture has not been launched and needs approval. Old sealed success, all 900
+application tests and original release artifacts remain intact.
+
+[Inventory and inactive-staging decisions](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
+are prepared **conditionally**, with a fresh read-only active/latest binding
+context and explicit legacy uncertainty. No historical uncertainty was accepted;
+no main uploads or traffic moves occurred.
+
 The [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is separately pinned:
 64 backing paths, 33 effective overrides, candidate `f24b970c…`, existing typed
 floor `50253435…`. Two independent packages/manifests matched. Local exact-module
@@ -63,7 +86,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 2 Starting point | Latest branch inspected: fcdb65b; full 8 December attachment and linked 6 December technical handovers read. |
 | 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
 | 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. Old sealed rollback now hosted-verified; no intermediate main promotion needed. Historical 404 cause remains unattributed. |
-| 5 Asset baseline | Old 63/32 evidence retained. New 64/33 complete manifest and both dependency graphs pinned; all original backing bytes retained. Unknown legacy inventory still unresolved. |
+| 5 Asset baseline | Old 63/32 retained; new candidate 64 backing/33 overrides passed hosted. All original backing bytes retained; legacy inventory uncertainty remains for explicit disposition. |
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair rehearsal retained. Old sealed hosted rollback now passed; new integrated candidate needs its own hosted approval/evidence. |
 | 8 Release engineering | Integrated one-command preparation/runtime proof, reproducible pins, manifest and offline version-only form ready. Tamper/binding/dependency checks pass; hosted/staging/traffic gates remain. |
@@ -89,14 +112,16 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
 | 30 Evidence | Old sealed hosted rollback receipt saved separately from local integrated/browser evidence. No new physical-device claim. |
-| 31 Order/gates | Old diagnostic complete; integrated local preparation complete. New-candidate hosted QA, inventory disposition, staging/traffic and physical/independent acceptance remain distinct gates. |
-| 32 Standing scope | Local implementation plus one explicitly approved old sealed-pair disposable diagnostic only. No main upload/traffic, hosted experiment, live billing, anatomy development, outreach, spend or delegation. |
+| 31 Order/gates | Old diagnostic complete; new integrated attempt partial and cleaned. Corrected targeted workflow/rollback remainder needs approval. Inventory/staging decisions are conditional; traffic and physical/independent acceptance stay separate. |
+| 32 Standing scope | Approved old diagnostic complete and integrated fixture consumed/cleaned. No second fixture, main upload/traffic, live billing, anatomy development, outreach, spend or delegation. |
 
 ### Consolidated owner-only actions — separate decisions, none executed
 
-1. **Old sealed hosted rollback is complete; no owner action for that test.**
-   The separately pinned integrated candidate is ready locally. Its own protected
-   disposable hosted QA needs separate approval and passing evidence; old QA does not attest to the changed browser bytes.
+1. **Approve only the integrated targeted remainder if desired.** Same pinned
+   64-file/33-override candidate and floor; retain the completed candidate audit,
+   verify corrected hosted career/research/CPD/isolation workflow, all 64 rollback
+   assets, same-D1 preservation/stale writes, removal and OAuth revocation.
+   The first integrated fixture was removed; no second one is authorised yet.
 
 2. Separately accept or resolve the disclosed **unknown historical asset inventory**
    before any replacement baseline is adopted.

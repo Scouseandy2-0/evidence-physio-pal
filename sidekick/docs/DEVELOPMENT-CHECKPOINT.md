@@ -18,11 +18,22 @@ Workspace CLI preflight connectivity was reproduced and corrected by preserving
 host proxy settings; no application or diagnostic logic change. Four affected
 adapter checks pass. Existing 900 tests and integrated release evidence retained.
 The separately pinned [integrated release](INTEGRATED-RELEASE-2026-12-10.md) is
-already prepared and reproducible locally. Its hosted QA, inventory disposition,
-main staging/traffic, physical and independent acceptance remain separate gates.
+already prepared and reproducible locally. Its full hosted acceptance, inventory disposition, main staging/traffic, physical
+and independent acceptance remain separate gates.
 All current authorised actionable work is complete or blocked at those gates;
 no public access, live billing, existing D1 writes, institutional credentials,
 supplier outreach, anatomy, extra spend or delegation.
+
+New integrated hosted approval was executed after the sealed pass. Its candidate
+64-file/33-override inventory, auth and fictional save passed; browser workflow
+stopped on a harness transport failure before rollback. Both resources removed,
+main unchanged, logout and server token rejection verified. [Exact partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json).
+The proxy/CA alignment fix was verified through anonymous API and actual Chromium
+reads of the removed fixture with TLS validation on; temporary CA removed.
+[Targeted remainder plan](../release/integrated-hosted-remainder-plan-2026-12-10.json)
+is prepared but not executed. Do not repeat the sealed diagnostic or full new
+candidate inventory. A fresh remainder fixture needs further approval. Inventory/
+staging decisions are conditional, with main staging and traffic still prohibited.
 
 ---
 

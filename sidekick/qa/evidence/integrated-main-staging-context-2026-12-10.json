@@ -1,0 +1,180 @@
+{
+  "kind": "read-only-main-staging-context",
+  "date": "2026-12-10",
+  "mainWritesPerformed": false,
+  "activeVersion": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+  "latestVersion": "a0667ea8-487c-496d-b92e-aab38e6e997f",
+  "versions": [
+    {
+      "id": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+      "runtime": {
+        "assets": {
+          "serve_directly": false,
+          "raw_run_worker_first": true,
+          "base_path": "/"
+        },
+        "compatibility_date": "2026-11-30",
+        "usage_model": "standard"
+      },
+      "bindings": [
+        {
+          "name": "ACCOUNT_MODE",
+          "type": "plain_text",
+          "text": "multi"
+        },
+        {
+          "name": "ASSETS",
+          "type": "assets"
+        },
+        {
+          "name": "DB",
+          "type": "d1",
+          "id": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd"
+        },
+        {
+          "name": "EMAIL_RECOVERY_ENABLED",
+          "type": "secret_text"
+        },
+        {
+          "name": "EMAIL_RECOVERY_FROM",
+          "type": "secret_text"
+        },
+        {
+          "name": "PLUS_BILLING_ENABLED",
+          "type": "plain_text",
+          "text": "false"
+        },
+        {
+          "name": "PLUS_MERCHANT_READY",
+          "type": "plain_text",
+          "text": "false"
+        },
+        {
+          "name": "PLUS_OWNER_EMAILS",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_LOGIN_LIMITER",
+          "type": "ratelimit",
+          "namespace_id": "76030191",
+          "simple": {
+            "limit": 5,
+            "period": 60
+          }
+        },
+        {
+          "name": "PREVIEW_OWNER_EMAIL",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_OWNER_ID",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_OWNER_NAME",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_PASSWORD",
+          "type": "secret_text"
+        },
+        {
+          "name": "PREVIEW_SESSION_SECRET",
+          "type": "secret_text"
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "type": "secret_text"
+        }
+      ]
+    },
+    {
+      "id": "a0667ea8-487c-496d-b92e-aab38e6e997f",
+      "runtime": {
+        "assets": {
+          "serve_directly": false,
+          "raw_run_worker_first": true,
+          "base_path": "/"
+        },
+        "compatibility_date": "2026-11-30",
+        "usage_model": "standard"
+      },
+      "bindings": [
+        {
+          "name": "ACCOUNT_MODE",
+          "type": "plain_text",
+          "text": "multi"
+        },
+        {
+          "name": "ASSETS",
+          "type": "assets"
+        },
+        {
+          "name": "DB",
+          "type": "d1",
+          "id": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd"
+        },
+        {
+          "name": "EMAIL_RECOVERY_ENABLED",
+          "type": "secret_text"
+        },
+        {
+          "name": "EMAIL_RECOVERY_FROM",
+          "type": "secret_text"
+        },
+        {
+          "name": "PLUS_BILLING_ENABLED",
+          "type": "plain_text",
+          "text": "false"
+        },
+        {
+          "name": "PLUS_MERCHANT_READY",
+          "type": "plain_text",
+          "text": "false"
+        },
+        {
+          "name": "PLUS_OWNER_EMAILS",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_LOGIN_LIMITER",
+          "type": "ratelimit",
+          "namespace_id": "76030191",
+          "simple": {
+            "limit": 5,
+            "period": 60
+          }
+        },
+        {
+          "name": "PREVIEW_OWNER_EMAIL",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_OWNER_ID",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_OWNER_NAME",
+          "type": "plain_text"
+        },
+        {
+          "name": "PREVIEW_PASSWORD",
+          "type": "secret_text"
+        },
+        {
+          "name": "PREVIEW_SESSION_SECRET",
+          "type": "secret_text"
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "type": "secret_text"
+        }
+      ]
+    }
+  ],
+  "normalWorkersDevEnabled": true,
+  "extraVersionURLsEnabled": false,
+  "redactedBindingDescriptorsEqual": true,
+  "secretValuesRead": false,
+  "secretValueIdentityProved": false
+}

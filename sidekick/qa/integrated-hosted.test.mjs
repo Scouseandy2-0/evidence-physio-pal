@@ -31,3 +31,10 @@ test('64-file verifier audits every backing byte and rejects a damaged response'
   await assert.rejects(checkFullAssetBaseline(root,send)); // default old 63 gate cannot silently accept 64
  }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('browser transport honours the host proxy without exposing credentials in its server URL',async()=>{
+ const {workspaceBrowserProxy}=await import('../scripts/check-integrated-hosted-journey.mjs');
+ assert.deepEqual(workspaceBrowserProxy({HTTPS_PROXY:'http://qa-user:qa-pass@proxy.example.invalid:8080'}),{server:'http://proxy.example.invalid:8080',username:'qa-user',password:'qa-pass'});
+ assert.equal(workspaceBrowserProxy({}),undefined);
+ assert.throws(()=>workspaceBrowserProxy({HTTPS_PROXY:'file:///tmp/invalid'}));
+});

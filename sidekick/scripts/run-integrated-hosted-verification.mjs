@@ -7,10 +7,19 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {adaptRunner,adaptWorkspaceTransport} from './workspace-hosted-rollback.mjs';
 import {verifyIntegratedPackage} from './prepare-integrated-hosted-fixture.mjs';
-const [pkgArg,outArg]=process.argv.slice(2);assert.equal(process.argv.length,4);
+const [pkgArg,outArg,mode]=process.argv.slice(2);assert.ok(process.argv.length===4||process.argv.length===5&&mode==='--targeted-remainder');
+const targeted=mode==='--targeted-remainder';
 assert.equal(process.version,'v24.22.3');
 const pkg=resolve(pkgArg),root=resolve(outArg),app=fileURLToPath(new URL('../',import.meta.url));
 const record=await verifyIntegratedPackage(pkg);
+const prior=targeted?JSON.parse(readFileSync(new URL('../qa/evidence/integrated-hosted-partial-2026-12-10.json',import.meta.url))):null;
+if(prior){
+ assert.equal(prior.kind,'integrated-hosted-partial-verification');
+ for(const key of ['candidateSHA256','rollbackSHA256','manifestSHA256'])assert.equal(prior[key],record[key]);
+ for(const key of ['candidate64BackingChecksPassed','candidate33OverridesPassed','candidateAuthenticationAndSavePassed'])assert.equal(prior[key],true);
+ assert.equal(prior.result.temporaryWorkerRemoved,true);assert.equal(prior.result.temporaryDatabaseRemoved,true);
+ assert.equal(prior.result.before,'49165ebf-543b-4a10-be51-1a5bab44eb19');assert.equal(prior.result.after,prior.result.before);
+}
 mkdirSync(root,{mode:0o700});
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let runner=adaptWorkspaceTransport(adaptRunner(readFileSync(join(app,'scripts/run-mac-private-beta-hosted.mjs'))));
@@ -19,11 +28,17 @@ replace("const preparation=delta||scopedAcceptance?'scripts/prepare-main-scoped-
  "const preparation='scripts/prepare-integrated-hosted-fixture.mjs';");
 replace('await checkFullAssetBaseline(pkg,send)','await checkFullAssetBaseline(pkg,send,{expectedFiles:64})');
 replace('await checkMainScopedHostedDelta(pkg,variant,send,{full:exhaustive})','await checkMainScopedHostedDelta(pkg,variant,send,{full:exhaustive,expectedOverlays:33})');
+if(targeted){
+ replace("const exhaustive=full&&(!rollbackRetry||variant==='rollback');","const exhaustive=full&&variant==='rollback';");
+ replace("candidateAssetsVerifiedIn:earlier?'prior pinned disposable run':'this disposable run'","candidateAssetsVerifiedIn:'retained integrated partial verification, 10 December'");
+}
+replace('workerProved=true;',"workerProved=true;receipt[variant+'ServingVersion']=version;");
 // Integrate new hosted UI proof before the candidate-to-floor transition. Its
 // actual D1 readback becomes the exact rollback preservation baseline.
 replace(" step('post-check active version and route');",` if(variant==='candidate'){
   phase='candidate: integrated hosted UI workflow';
-  console.log(await verifyIntegratedJourney(pkg));
+  try{console.log(await verifyIntegratedJourney(pkg));}
+  catch(e){try{await writeFile(join(basedir,'feature-failure.json'),await readFile(join(pkg,'feature-failure.json')),{flag:'wx',mode:0o600});}catch{}throw e;}
   receipt.featureJourneyVerified=true;
   await writeFile(join(basedir,'feature-journey.json'),await readFile(join(pkg,'feature-journey.json')),{flag:'wx',mode:0o600});
  }
@@ -38,9 +53,11 @@ const filename=join(root,'guarded-integrated-runner.mjs');
 writeFileSync(filename,runner,{flag:'wx',mode:0o600});
 writeFileSync(join(root,'runner-plan.json'),JSON.stringify({kind:'integrated-disposable-hosted-plan',candidateSHA256:record.candidateSHA256,
  rollbackSHA256:record.rollbackSHA256,manifestSHA256:record.manifestSHA256,backingFiles:64,overrides:33,
+ targetedRemainder:targeted,...(prior?{priorIntegratedEvidenceSHA256:sha(readFileSync(new URL('../qa/evidence/integrated-hosted-partial-2026-12-10.json',import.meta.url)))}:{}),
  runnerSHA256:sha(runner),originalRunnerSHA256:sha(readFileSync(join(app,'scripts/run-mac-private-beta-hosted.mjs'))),
  fixtureBuilderSHA256:sha(readFileSync(join(app,'scripts/prepare-integrated-hosted-fixture.mjs'))),
- journeySHA256:sha(readFileSync(join(app,'scripts/check-integrated-hosted-journey.mjs'))),mainWritesAllowed:false},null,2),{flag:'wx',mode:0o600});
+ journeySHA256:sha(readFileSync(join(app,'scripts/check-integrated-hosted-journey.mjs'))),
+ browserTrustHelperSHA256:sha(readFileSync(join(app,'scripts/workspace-browser-trust.mjs'))),mainWritesAllowed:false},null,2),{flag:'wx',mode:0o600});
 if(process.env.INTEGRATED_HOSTED_PREPARE_ONLY==='true'){console.log('Exact integrated hosted runner prepared offline. No cloud operation.');process.exit(0);}
 const env={...Object.fromEntries(Object.entries(process.env).filter(([k])=>!/(TOKEN|SECRET|PASSWORD|COOKIE|CREDENTIAL|API_KEY)/i.test(k))),
  WRANGLER_WRITE_LOGS:'false',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',INTEGRATED_RELEASE_PACKAGE:pkg};

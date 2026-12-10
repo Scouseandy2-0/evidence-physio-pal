@@ -4,16 +4,24 @@ import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {prepareWorkspaceBrowserTrust} from './workspace-browser-trust.mjs';
 const require=createRequire(import.meta.url),sha=x=>createHash('sha256').update(x).digest('hex');
+export function workspaceBrowserProxy(env=process.env){
+ const source=env.HTTPS_PROXY??env.https_proxy??env.HTTP_PROXY??env.http_proxy;
+ if(!source)return undefined;
+ const url=new URL(source);assert.ok(['http:','https:'].includes(url.protocol));
+ return {server:url.protocol+'//'+url.host,...(url.username?{username:decodeURIComponent(url.username),password:decodeURIComponent(url.password)}:{})};
+}
 export async function verifyIntegratedJourney(dir,{localFixture=false}={}){
  const client=JSON.parse(await readFile(join(dir,'client.json')));
  if(localFixture)assert.match(client.host,/^https:\/\/127\.0\.0\.1:\d+$/);
  const {chromium}=require(process.env.SIDEKICK_PLAYWRIGHT);
  const provider=process.env.SIDEKICK_CHROMIUM_PROVIDER?require(process.env.SIDEKICK_CHROMIUM_PROVIDER):null;
+ const releaseTrust=localFixture?()=>{}:prepareWorkspaceBrowserTrust();
  const browser=await chromium.launch({executablePath:provider?await provider.executablePath():process.env.SIDEKICK_CHROMIUM||'/usr/bin/chromium',
-  args:provider?provider.args.filter(a=>a!=='--disable-web-security'):['--no-sandbox']});
- const context=await browser.newContext({viewport:{width:390,height:844},...(localFixture?{ignoreHTTPSErrors:true}:{}),extraHTTPHeaders:{'x-sidekick-qa':client.token}});
- const phases=[],errors=[],external=[],checks=[];
+  args:provider?provider.args.filter(a=>a!=='--disable-web-security'&&!a.startsWith('--ignore-certificate-errors')):['--no-sandbox']}).catch(e=>{releaseTrust();throw e;});
+ const context=await browser.newContext({viewport:{width:390,height:844},...(localFixture?{ignoreHTTPSErrors:true}:workspaceBrowserProxy()?{proxy:workspaceBrowserProxy()}:{}),extraHTTPHeaders:{'x-sidekick-qa':client.token}}).catch(async e=>{try{await browser.close();}finally{releaseTrust();}throw e;});
+ const phases=[],errors=[],external=[],checks=[];let stage='browser setup';
  const paper={id:'98765123',source:'MED',title:'Fictional integrated hosted workflow paper',authorString:'Fictional QA Author',pubYear:'2026',abstractText:'Fictional abstract, software testing only.',isOpenAccess:'Y',inPMC:'Y',pmcid:'PMC9999999',doi:'10.1234/fictional-integrated'};
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
@@ -25,6 +33,7 @@ export async function verifyIntegratedJourney(dir,{localFixture=false}={}){
  });
  const login=async account=>{
   for(const [path,form] of [['/__preview/login',{password:client.gate,next:'/'}],['/__preview/account/login',{email:account.email,password:account.password,next:'/'}]]){
+   stage=path==='/__preview/login'?'preview gate login':'fictional account login';
    const r=await context.request.post(client.host+path,{form,maxRedirects:0,headers:{origin:client.host,'sec-fetch-site':'same-origin'}});assert.equal(r.status(),303);
    assert.equal(r.headers()['x-sidekick-qa-phase'],'candidate');
   }
@@ -42,8 +51,8 @@ export async function verifyIntegratedJourney(dir,{localFixture=false}={}){
   const page=await context.newPage();page.setDefaultTimeout(15000);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(new URL(r.url()).origin===client.host&&new URL(r.url()).pathname!=='/api/research')phases.push(r.headers()['x-sidekick-qa-phase']);});
-  await page.goto(client.host+'/#home');await page.locator('#change-career-pathway').waitFor();
-  for(const [choice,title]of [['student','Keep learning'],['professional','Your CPD'],['advanced','Evidence to teaching']]){
+  stage='hosted application render';await page.goto(client.host+'/#home');await page.locator('#change-career-pathway').waitFor();
+  stage='career pathways';for(const [choice,title]of [['student','Keep learning'],['professional','Your CPD'],['advanced','Evidence to teaching']]){
    await page.locator('#change-career-pathway').click();await page.locator('#career-pathway').selectOption(choice);
    await page.locator('#career-pathway-form button[type=submit]').click();
    assert.equal(await page.locator('.career-lead h2').textContent(),title);
@@ -53,7 +62,7 @@ export async function verifyIntegratedJourney(dir,{localFixture=false}={}){
   await page.reload();await page.locator('.career-lead').waitFor();
   assert.equal(await page.locator('.career-lead h2').textContent(),'Evidence to teaching');
   checks.push('three personalised hosted dashboards, shared navigation, browser preference retained and no record mutation');
-  await page.setViewportSize({width:1440,height:1000});
+  stage='research to CPD';await page.setViewportSize({width:1440,height:1000});
   await page.locator('#desktop-nav a[href="#research"]').click();
   await page.locator('#research-search input').fill('fictional hosted research question');
   await page.locator('#research-search button[type=submit]').click();
@@ -97,5 +106,9 @@ export async function verifyIntegratedJourney(dir,{localFixture=false}={}){
    publisherAccessTested:false,externalRequests:0,errors:[],servingPhase:'candidate',browser:browser.version(),physicalDeviceEvidence:false};
   await writeFile(join(dir,'feature-journey.json'),JSON.stringify(result,null,2),{flag:'wx',mode:0o600});
   return (localFixture?'LOCAL HARNESS':'INTEGRATED HOSTED JOURNEY')+' PASSED: three pathways, auth/save/appraisal/CPD, record reuse and account isolation.';
- }finally{await context.close();await browser.close();}
+ }catch(e){
+  const code=e.message?.match(/(?:getaddrinfo |net::)([A-Z_]+)/)?.[1];
+  await writeFile(join(dir,'feature-failure.json'),JSON.stringify({stage,reason:code?'browser-network':e.name==='AssertionError'?'verification-mismatch':'browser-operation-failed',...(code?{networkCode:code}:{}),...(Number.isInteger(e.actual)&&e.actual>=100&&e.actual<=599?{observedStatus:e.actual,expectedStatus:e.expected}:{}),noPrivateHeadersOrBodiesRecorded:true}),{flag:'wx',mode:0o600});
+  throw e;
+ }finally{try{await context.close();}finally{try{await browser.close();}finally{releaseTrust();}}}
 }

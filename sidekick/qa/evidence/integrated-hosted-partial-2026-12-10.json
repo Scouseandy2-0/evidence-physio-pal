@@ -1,0 +1,71 @@
+{
+  "kind": "integrated-hosted-partial-verification",
+  "date": "2026-12-10",
+  "preparationCommit": "d8753231916c85089138ea824cb6eebf9270f44f",
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "candidate64BackingChecksPassed": true,
+  "candidate33OverridesPassed": true,
+  "candidateAuthenticationAndSavePassed": true,
+  "positiveCheckMessages": [
+    "BASELINE PASSED: 64 backing asset hashes, outer gate and app gate.",
+    "FULL CANDIDATE PASSED: all 33 overlay hashes, private footer routes and fictional save."
+  ],
+  "result": {
+    "kind": "integrated-protected-hosted-verification",
+    "hostedVerified": false,
+    "scope": "fictional disposable resources only",
+    "before": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+    "candidate": null,
+    "rollback": null,
+    "temporaryWorkerRemoved": true,
+    "temporaryDatabaseRemoved": true,
+    "after": "49165ebf-543b-4a10-be51-1a5bab44eb19",
+    "mainWorkersDevPreviewURLsOff": true,
+    "failure": {
+      "phase": "candidate: integrated hosted UI workflow",
+      "reason": "operation-failed"
+    },
+    "temporaryWorker": "physiosidekick-research-qa-69e9254f3e2fce77",
+    "temporaryDatabase": "physiosidekick-runtime-qa-69e9254f3e2fce77",
+    "databaseId": "67ce2c7f-f77f-4fe1-bde9-6a1d6ece0473"
+  },
+  "oauth": {
+    "logoutCommandCompleted": true,
+    "localCredentialsAbsent": true,
+    "serverRevocationVerified": true,
+    "serverReadStatus": 403,
+    "providerErrorCodes": [
+      9109
+    ],
+    "serverStillAcceptsPriorToken": false
+  },
+  "runnerPlan": {
+    "kind": "integrated-disposable-hosted-plan",
+    "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+    "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+    "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+    "backingFiles": 64,
+    "overrides": 33,
+    "runnerSHA256": "53d3e9e0e9fd869470e9f7ada65838a413e6ae8cb18f6eed0ab28b55b69b85c1",
+    "originalRunnerSHA256": "0e587dd0c66096a98bc5e744cd2e442d89625e1efeec0f94ebcf8ae3dc9d5c83",
+    "fixtureBuilderSHA256": "57acbce8adaad96f7cda6d85b3ec34c3b5d4488a780d3e56128f2903dbc04f01",
+    "journeySHA256": "7dac2f4a8cae5830e89a776e28c8486dffa6d215366ba9a28032a97a17ba0c6b",
+    "mainWritesAllowed": false
+  },
+  "servingVersionUUIDRecorded": false,
+  "integratedWorkflowHostedVerified": false,
+  "integratedRollbackHostedVerified": false,
+  "browserProbe": {
+    "original": {
+      "error": "getaddrinfo EAI_AGAIN",
+      "target": "removed disposable fixture, anonymous GET /app.js"
+    },
+    "sameRequestWithHostProxy": {
+      "status": 404
+    },
+    "requestsUsedNoApplicationCredentials": true
+  },
+  "additionalSpendGBP": 0
+}

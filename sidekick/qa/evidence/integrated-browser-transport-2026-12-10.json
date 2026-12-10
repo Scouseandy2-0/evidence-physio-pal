@@ -1,0 +1,12 @@
+{
+  "kind": "integrated-browser-transport-correction",
+  "originalFailure": "getaddrinfo EAI_AGAIN without host proxy",
+  "sameAnonymousRequestViaHostProxy": 404,
+  "correctedHarnessApiContextStatus": 404,
+  "correctedHarnessChromiumStatus": 404,
+  "target": "previously removed disposable fixture",
+  "newHostedResourcesCreated": false,
+  "applicationCredentialsUsed": false,
+  "tlsValidationEnabled": true,
+  "applicationCodeChanged": false
+}

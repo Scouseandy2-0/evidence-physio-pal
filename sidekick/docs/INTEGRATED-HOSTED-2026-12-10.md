@@ -45,6 +45,46 @@ revocation proof; otherwise record the limitation. Official logout reference:
 https://developers.cloudflare.com/workers/wrangler/commands/general/#logout
 No token, cookie, private log or fictional password may enter Git or chat.
 
-Status: prepared offline; hosted execution pending. Main staging, traffic,
+Initial status was prepared offline; see the actual attempt below. Main staging, traffic,
 historical inventory disposition and physical-device acceptance remain separate
 owner decisions. £0 additional expenditure; no public access or live billing.
+
+## Actual hosted attempt and narrow continuation
+
+The [preserved partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json)
+records all 64 candidate backing hashes, all 33 overrides, private footer routes,
+authentication and fictional save passing. The browser journey stopped at its
+first network use. No integrated rollback started. The serving version had been
+read back internally, but its UUID was not persisted before interruption; no
+UUID is invented or a completed candidate/floor pass inferred.
+
+Both temporary Worker and D1 were verified removed; main stayed `49165ebf` at
+100%, extra Version URLs off. Supported logout completed, local credentials were
+absent and the former access token was rejected server-side with HTTP 403/code
+9109. This provides the requested revocation evidence for this session.
+
+A paired anonymous probe of the removed fixture reproduced `EAI_AGAIN` without
+a proxy, versus expected 404 through the host proxy. Chromium additionally needed
+its certificate store aligned with the platform's already trusted CA. The
+[corrected harness network check](../qa/evidence/integrated-browser-transport-2026-12-10.json)
+then returned 404 from both API request and actual Chromium with certificate
+validation enabled. The temporary CA entry was removed and absence verified.
+No browser warning was bypassed, no hosted TLS exception enabled and no app byte
+changed. Future test Chromium imports only the same anchor already trusted by
+Node, removes only its own entry afterwards and keeps existing trust untouched.
+
+The [targeted remainder plan](../release/integrated-hosted-remainder-plan-2026-12-10.json)
+is prepared offline. It requires the exact same candidate/floor/manifest and
+checks the earlier positive evidence and verified cleanup before reuse. It skips
+repeating the completed candidate 64/33 audit, recreates only fictional sign-in/
+save, runs the corrected hosted pathway/research/CPD/isolation journey, then
+checks **all 64 floor assets**, exact typed/new-workflow preservation and stale
+writes on the same fresh disposable D1. Serving IDs and safe failure stages are
+now persisted before cleanup. Resource removal, unchanged main, logout and
+server revocation are still required.
+
+The approved fixture has been consumed and removed. **No second hosted fixture
+has been launched.** Additional targeted-remainder approval is needed; do not
+rerun the completed sealed diagnostic or the full candidate inventory. The
+remaining inventory/staging decision brief is conditional on that success, not
+permission to upload main or promote traffic. £0 additional expenditure.

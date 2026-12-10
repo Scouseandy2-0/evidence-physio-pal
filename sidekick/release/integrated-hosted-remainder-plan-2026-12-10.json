@@ -1,0 +1,16 @@
+{
+  "kind": "integrated-disposable-hosted-plan",
+  "candidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+  "backingFiles": 64,
+  "overrides": 33,
+  "targetedRemainder": true,
+  "priorIntegratedEvidenceSHA256": "c34ca962b2570e1f4d55dd15af8066dd9e1129423dc52884dd199781ec214741",
+  "runnerSHA256": "80ac2fbecde19a4f1a67f286bdb67b42bda676f5e069122139b0ad8492c2e0bd",
+  "originalRunnerSHA256": "0e587dd0c66096a98bc5e744cd2e442d89625e1efeec0f94ebcf8ae3dc9d5c83",
+  "fixtureBuilderSHA256": "57acbce8adaad96f7cda6d85b3ec34c3b5d4488a780d3e56128f2903dbc04f01",
+  "journeySHA256": "5ae3e4f31789b7df764c5c584fa21750e8ba9078bf77a93d8b4f2465d4f7e5f6",
+  "browserTrustHelperSHA256": "a9319bb4f031e1c27e3216db7f1c20bba7409e1da72fb95edd26e814f489b29f",
+  "mainWritesAllowed": false
+}

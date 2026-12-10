@@ -86,10 +86,20 @@ OAuth was restored using the existing approved permissions; logout completed
 and the CLI then reported not logged in. This does not prove the **new** integrated
 candidate hosted: current approval has been fulfilled by the old-pair diagnostic.
 
+A subsequent **new integrated** hosted attempt passed its 64 candidate backing
+hashes, 33 overrides, authentication and fictional save, then stopped at browser
+network transport before integrated rollback. [Partial receipt](../qa/evidence/integrated-hosted-partial-2026-12-10.json).
+Both resources removed; logout and server-side token rejection verified. The
+browser proxy/CA correction was verified with actual Chromium and API anonymous
+reads, validation enabled and temporary trust removed. No new fixture followed.
+[Targeted remainder](INTEGRATED-HOSTED-2026-12-10.md) is prepared for approval;
+full integrated hosted acceptance remains open. [Inventory/staging decision brief](INTEGRATED-INVENTORY-AND-STAGING-DECISIONS-2026-12-10.md)
+is conditional on its success. No main upload or traffic action is authorised.
+
 One coherent updated protected release is technically prepared. It can replace
 a needless intermediate release of the old UI **only after** the appropriate
-new-candidate hosted checks are separately authorised and pass. Current approval
-covers the old exact sealed pair, not hosted experiments with this new candidate.
+new-candidate hosted checks are separately authorised and pass. The old approval was fulfilled and the later integrated fixture was consumed;
+a fresh targeted remainder now needs approval.
 Retain distinct inventory-uncertainty acceptance, inactive staging (floor first),
 exact traffic/compatible rollback and physical acceptance decisions. Never assume
 the 64-file proposed baseline attests to unknown historical assets.
