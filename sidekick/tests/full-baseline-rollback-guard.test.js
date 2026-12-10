@@ -47,3 +47,35 @@ test('legacy fixture assertions include the exact route in a redacted receipt',(
  assert.deepEqual(safeFailedStep({code:'ERR_ASSERTION',message:'/support.html status\nprivate text',actual:404,expected:401}),
   {reason:'verification-mismatch',route:'/support.html',observedStatus:404,expectedStatus:401});
 });
+
+test('a marked application 404 fails the original expected-401 gate without retries',async()=>{
+ const {checkedFixtureRequest}=await import('../scripts/full-baseline-rollback-guard.mjs');
+ let calls=0,waits=0;
+ const r=await checkedFixtureRequest(new Request('https://fictional.invalid/api/workspace'),'candidate',{
+  send:async()=>{calls++;return new Response(null,{status:404,headers:{'x-sidekick-qa-phase':'candidate'}});},
+  wait:async()=>{waits++;}
+ });
+ assert.throws(()=>assert.equal(r.status,401,'/api/workspace status'),e=>{
+  assert.deepEqual(safeFailedStep(e),{reason:'verification-mismatch',route:'/api/workspace',observedStatus:404,expectedStatus:401});
+  return true;
+ });
+ assert.equal(calls,1);assert.equal(waits,0);
+});
+test('rollback reads wait for the actual floor, while sign-in and save are never replayed',async()=>{
+ const {checkedFixtureRequest}=await import('../scripts/full-baseline-rollback-guard.mjs');
+ const phase=p=>new Response(null,{status:401,headers:{'x-sidekick-qa-phase':p}});
+ for(const method of ['GET','HEAD']){
+  let calls=0;
+  const r=await checkedFixtureRequest(new Request('https://fictional.invalid/api/workspace',{method}),'rollback',{
+   send:async()=>phase(++calls===1?'candidate':'rollback'),wait:async()=>{}
+  });
+  assert.equal(calls,2);assert.equal(r.headers.get('x-sidekick-qa-phase'),'rollback');
+ }
+ for(const [method,path] of [['POST','/__preview/login'],['PUT','/api/workspace']]){
+  let calls=0;
+  await assert.rejects(checkedFixtureRequest(new Request('https://fictional.invalid'+path,{method,body:'fictional'}),'rollback',{
+   send:async()=>{calls++;return phase('candidate');},wait:async()=>{throw Error('must not wait');}
+  }),e=>e.qaFailure.reason==='stale-candidate-phase');
+  assert.equal(calls,1);
+ }
+});

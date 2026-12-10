@@ -1,0 +1,20 @@
+{
+  "kind": "sealed-local-release",
+  "source": "fcdb65b4c564193fb0fb05979e3da003bc0cca38",
+  "node": "v24.22.3",
+  "lockfileSHA256": "995782f2182f85d7d6bb95c5d718a5cb4400b47f0f3fa3d5983c6f6d41a1dfb4",
+  "candidateSHA256": "d4fc43034086d781e0b00130543f2cafd466fc3798a27aa50d907410bcdc5320",
+  "rollbackSHA256": "50253435b339328f3a66aa0943900d365a31a17c381c4678724e41a0f378ce2f",
+  "manifestSHA256": "8f47e119cd0aec166f54caaee4a5c57a7dd9a38928e4c34b3b0c41f74b235094",
+  "backingFiles": 63,
+  "locallyVerified": true,
+  "hostedVerified": false,
+  "deploymentAllowed": false,
+  "remaining": [
+    "hosted-same-D1-rollback",
+    "legacy-inventory-acceptance",
+    "physical-acceptance",
+    "inactive-staging-approval",
+    "exact-pair-traffic-approval"
+  ]
+}
