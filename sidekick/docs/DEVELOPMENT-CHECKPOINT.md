@@ -1,5 +1,49 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Exact flags-off core hosted completion · 11 December 2026
+
+**The single authorised protected fixture passed.** [Final hosted receipt](../qa/evidence/nonanatomy-core-hosted-complete-2026-12-11.json)
+ties harness checkpoint `62bde2b` and its unchanged source hashes to release manifest
+`2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
+Both versions retained all three sealed modules byte-for-byte inside a fourth,
+fixture-only access wrapper. Stored module hashes, six disposable bindings and
+runtime were checked. Normal fictional gate/account authentication, anonymous
+denial, all 64 backing hashes and both changed overlay hashes passed in each phase.
+
+The candidate verified browser-only pathway persistence without workspace overwrite,
+forced-off preference GET/PUT despite a hostile true flag, export without optional
+preference tables, one fictional workspace save/export, separate-account isolation
+and foreign-account echo refusal. An actual candidate-to-paired-floor traffic switch
+preserved the exact same-D1 accounts/workspace. Floor read/export and member deletion
+cascade passed, with continued owner access and optional tables still absent.
+TLS validation stayed enabled; no external browser requests were made. This is hosted
+Chromium evidence, not physical-device or independent qualified human approval.
+
+The disposable floor `60b433c4-9a51-4816-8aba-9c47b52b156d` and candidate
+`970c8713-3f11-45b3-a313-8e95658f975c` are **removed QA versions, not main staging IDs**.
+Worker/D1 inventory absence, removed URL 404, route shutdown, browser/trust cleanup,
+official OAuth logout, local credential absence and server rejection **403/9109**
+all passed. Private fixture client/secrets were removed after provider cleanup.
+Stable candidate `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` stayed at 100%; settings,
+routes, bindings, existing database and compatible rollback `5ed77f21` were preserved.
+No accepted artifact rebuild, 938-check repeat, closed Stripe/sync rerun, main write,
+optional activation, anatomy activity, supplier contact, extra agent or spend.
+
+**Next gate: separate inactive main staging approval for this exact pin.** Floor
+first, then candidate; exact three-module readback and complete 64-file attachment,
+33 overrides, strict inheritance of all existing 15 bindings/secrets and unchanged
+runtime/security settings. Recheck the current deployment and latest inheritance
+source read-only; stop on drift. Preserve every existing version and keep stable
+`1a4cee63` at 100%. No D1/schema/secret rewrite or traffic action is included. Only
+after verified staging can the new exact inactive IDs be presented for a separate
+promotion decision. The current QA IDs cannot be promoted into the main Worker.
+
+Remaining work is gated by those release decisions, consolidated native acceptance,
+qualified independent reviews, pre-existing recovery continuity for main passkeys,
+and written provider/institution permissions. Existing authorisation-review and
+native instructions below remain the sole consolidated owner actions. Career-sync
+and Stripe scenario workstreams remain closed; main optional features remain held.
+
 ## Latest provider checkpoint · 11 December 2026
 
 **The authorised hosted career-sync pilot is complete.** Exact corrected core
@@ -63,7 +107,10 @@ new protected release hosting/staging/promotion and billing activation. Remainin
 native-device acceptance and qualified independent reviews remain separate; the
 older entries below retain their historical scope.
 
-## Current completion checkpoint · 11 December 2026
+## Earlier local core checkpoint · 11 December 2026 · historical
+
+Historical local checkpoint retained below; its provider/access status is superseded
+by the completed hosted receipts above.
 
 Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.
 The final direct Node 24.22.3 suite passed **938/938**, with no failures/skips.

@@ -1,6 +1,6 @@
 # Protected non-anatomy core · 11 December 2026
 
-**Prepared locally; no staging, promotion or feature activation permission.**
+**Exact targeted hosted verification passed; no main staging, promotion or feature activation permission.**
 Tooling/source: `8eef309923129f7fff8b42b687636990ce082b80`.
 The [single completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
 
@@ -70,9 +70,9 @@ Remaining decisions follow the existing separate gates:
    rollback, same-D1 and cleanup receipt in `317a3e2`. Do not repeat it. That pilot's
    core is `9f8ec0fa…c013`; this flags-off release pair remains pinned to the distinct
    hashes above. Its hosted acceptance cannot be inferred from the pilot.
-2. Approve any targeted hosted verification of this exact **flags-off** core pair
-   separately. Retain unchanged inventories and accepted exports/workflows;
-   verify only changed routing/export/client behaviour and compatible rollback.
+2. **Exact flags-off hosted gate complete:** the owner-authorised single fixture
+   passed with unchanged modules and inventory. See the final receipt below. No
+   repeat fixture, rebuild or full regression is needed for this result.
 3. Only after applicable evidence passes, approve inactive main staging. Recheck
    exact current deployment/latest inheritance source and all protected settings;
    retain existing versions/secrets/bindings. Stage floor first, then candidate,
@@ -96,6 +96,8 @@ supplier contact, public access, live billing, new monitoring, extra agent or sp
 
 ## Minimum remaining release verification
 
+Retained procedure: the authorised single execution is complete in the result below.
+
 No application, dependency or accepted artifact change was needed for the latest
 provider-tool corrections; do not rebuild or repeat the 938-check suite for them.
 For a separately approved single protected fixture of this **exact flags-off pair**:
@@ -112,3 +114,41 @@ For a separately approved single protected fixture of this **exact flags-off pai
 If it passes, inactive floor-then-candidate staging and subsequent exact-ID traffic
 promotion each require their existing separate approvals. Any future career-sync
 main schema/activation, passkey rollout or billing activation is a separate gate.
+
+## Targeted hosted result and next decision
+
+[Final hosted evidence](../qa/evidence/nonanatomy-core-hosted-complete-2026-12-11.json)
+records successful normal fictional sign-in, anonymous denial, exact stored modules,
+six isolated bindings/runtime, all 64 backing and two changed overlay hashes in
+**each** phase. Browser-only chooser persistence, forced-off sync despite a true
+wrapper flag, absent-optional-table export, isolated save/export and foreign-account
+refusal passed. Actual candidate-to-floor transition preserved the exact same-D1
+records; floor reads/export, member deletion cascade and owner continuity passed.
+The main 15-binding inheritance is a future staging check, not inferred from this
+six-binding disposable fixture.
+
+Temporary Worker/D1 removal and URL 404, plaintext client/secret removal, browser
+cleanup, OAuth logout/local absence and independent old-token rejection 403/9109
+all passed. Main `1a4cee63` stayed at 100%, with unchanged settings/routes/bindings.
+No accepted artifacts were rebuilt and the 938-check suite was not repeated.
+QA candidate `970c8713-3f11-45b3-a313-8e95658f975c` and floor
+`60b433c4-9a51-4816-8aba-9c47b52b156d` have been removed and are not main IDs.
+
+**Reviewable approval request:** stage only this exact manifest's compatible floor,
+then candidate, as inactive main versions. Use the existing explicit three-module
+multipart factory and complete 64-file/33-override inventory; no QA wrapper or
+fictional credentials enter a main form. First establish unchanged active deployment,
+latest inheritance source, full non-secret binding values/runtime and protected
+asset configuration. Inherit existing secrets strictly without reading/replacing
+values. Stop on drift; independently verify each new stored module hash, asset
+completion, 15 inherited bindings, inactive ID and stable 100% traffic. Preserve all
+existing versions, records and rollback. This decision excludes D1 writes/schema,
+optional features and promotion. After staging, seek separate approval using the
+new exact main candidate/floor IDs; those IDs do not exist yet.
+
+Native acceptance and independent qualified human approval remain outstanding.
+The single consolidated device walkthrough remains the place to record device
+results; hosted Chromium is not Safari/iPhone/VoiceOver acceptance. Passkeys still
+require pre-established recovery/continuity and separate exact-main-RP/device/CPU
+and rollback approval. Written institutional permissions and optional pilot gates
+are unchanged. No new product code is justified by these evidence-only updates.

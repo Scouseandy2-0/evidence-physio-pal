@@ -1,7 +1,8 @@
 # Current consolidated physical acceptance · integrated 10 December release
 
 11 December: this walkthrough still targets the accepted deployed version below.
-The new core package is local-only; career sync stays off on the main preview.
+The new flags-off core passed isolated hosted verification; it is not staged or
+promoted on the main preview. Career sync stays off on the main preview.
 Hosted Chromium contexts are not physical devices. Complete phone-only cases when
 convenient and defer Mac/native Word cases until that device is available; no
 Terminal commands are required. Existing accepted cases need not be repeated.

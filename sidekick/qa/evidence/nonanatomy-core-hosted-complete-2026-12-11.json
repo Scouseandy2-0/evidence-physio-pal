@@ -1,0 +1,165 @@
+{
+  "kind": "pinned-flags-off-core-hosted-completion",
+  "date": "2026-12-11",
+  "harnessCheckpoint": "62bde2bafc73535d5773c0d91a4ee5c68760de74",
+  "sourceSHA256": {
+    "scripts/prepare-core-hosted-fixture.mjs": "3157e47ddd4ff5ab97990d8e8d200430a6adfa7ce16966c21f316cc42bc1d3ff",
+    "scripts/check-core-hosted.mjs": "5a58f6ab9acebaaaf402c0d7c89c217438160591e6bb58b28df4bc80e8016539",
+    "scripts/run-core-hosted-verification.mjs": "189486c556d636185bf17c6cea5ec5fcf60b394df16bdb7b8672f8d05e2cbc6c",
+    "qa/rehearse-core-hosted-journey.mjs": "40d2e9879882bdc1b619e974448d474cbc7ac8e152d8130601cc2f193dbb790a",
+    "tests/core-hosted-fixture.test.js": "72981a37083ed4abd51bc04a4f2c6e16f5c634940efe1bc965569d3d683fd7d0"
+  },
+  "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "mainActiveVersion": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "mainCompatibleRollback": "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+  "fictionalAccountsOnly": true,
+  "physicalDevice": false,
+  "independentHumanApproval": false,
+  "full938SuiteRepeated": false,
+  "acceptedArtifactsRebuilt": false,
+  "mainStagingPerformed": false,
+  "result": {
+    "kind": "pinned-flags-off-core-hosted",
+    "completed": true,
+    "additionalSpendGBP": 0,
+    "mainWrites": false,
+    "mainSchemaChanges": false,
+    "worker": "physiosidekick-core-qa-862f332f07131120",
+    "databaseName": "physiosidekick-core-db-862f332f07131120",
+    "checks": [
+      "anonymous disposable URL denied; four exact stored modules, six bindings and fictional D1 verified for both versions"
+    ],
+    "cleanup": {
+      "disposableRouteDisabled": true,
+      "workerAbsentFromInventory": true,
+      "workerRemoved": true,
+      "databaseRemoved": true,
+      "mainDeploymentAndSettingsUnchanged": true,
+      "oauthLogout": true,
+      "localCredentialsAbsent": true,
+      "revokedTokenStatus": 403,
+      "revokedTokenCodes": [
+        9109
+      ],
+      "serverOAuthRevocationVerified": true,
+      "plaintextClientAndSecretsRemoved": true
+    },
+    "transportPreflight": {
+      "browser": "143.0.7499.0",
+      "requestAndPage404": true,
+      "tlsValidationEnabled": true,
+      "providerWrites": 0
+    },
+    "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+    "applicationRebuilt": false,
+    "databaseId": "12d02749-c795-4b6e-93bb-ca6281b6cdf1",
+    "manifest": {
+      "kind": "pinned-flags-off-core-fixture",
+      "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+      "exactModules": {
+        "rollback": {
+          "index.mjs": {
+            "bytes": 270,
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+          },
+          "protected-core.mjs": {
+            "bytes": 2663044,
+            "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        },
+        "candidate": {
+          "index.mjs": {
+            "bytes": 270,
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+          },
+          "protected-core.mjs": {
+            "bytes": 2665224,
+            "sha256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        }
+      },
+      "wrapperHashes": {
+        "rollback": "b0b334a9c9ee75e93d2b2a8acdb195c8f29eeeeedaa30ce627e612ac1295d8a7",
+        "candidate": "f9949248005d056bf5f35950f7c5f78d605a8419011c725deebb38f1e7ebfe27"
+      },
+      "cutoff": 1796987639438,
+      "applicationRebuilt": false,
+      "optionalCareerTableCreated": false,
+      "hostileFlagCannotEnableSync": true
+    },
+    "floor": "60b433c4-9a51-4816-8aba-9c47b52b156d",
+    "candidate": "970c8713-3f11-45b3-a313-8e95658f975c",
+    "journeyPartial": {
+      "completed": false,
+      "localRehearsal": false,
+      "hosted": true,
+      "physicalDevice": false,
+      "tlsValidationEnabled": true,
+      "checks": [
+        "normal fictional sign-ins, exact candidate attachment and changed asset digests; hostile true flag stays off; export succeeds without optional table",
+        "one fictional workspace write/export, separate owner workspace and foreign account echo refusal",
+        "changed client chooser persists locally with sync off and cannot overwrite the saved workspace",
+        "actual hosted candidate-to-paired-floor transition preserves same-D1 records/export; account deletion and owner continuity pass"
+      ],
+      "assetAttachments": [
+        {
+          "phase": "candidate",
+          "backingPaths": 64,
+          "backingHashesMatched": true,
+          "changedOverlays": 2,
+          "phaseProvenance": true
+        },
+        {
+          "phase": "rollback",
+          "backingPaths": 64,
+          "backingHashesMatched": true,
+          "changedOverlays": 2,
+          "phaseProvenance": true
+        }
+      ]
+    },
+    "rollbackTransitionVerified": true,
+    "journey": {
+      "completed": true,
+      "localRehearsal": false,
+      "hosted": true,
+      "physicalDevice": false,
+      "tlsValidationEnabled": true,
+      "checks": [
+        "normal fictional sign-ins, exact candidate attachment and changed asset digests; hostile true flag stays off; export succeeds without optional table",
+        "one fictional workspace write/export, separate owner workspace and foreign account echo refusal",
+        "changed client chooser persists locally with sync off and cannot overwrite the saved workspace",
+        "actual hosted candidate-to-paired-floor transition preserves same-D1 records/export; account deletion and owner continuity pass"
+      ],
+      "assetAttachments": [
+        {
+          "phase": "candidate",
+          "backingPaths": 64,
+          "backingHashesMatched": true,
+          "changedOverlays": 2,
+          "phaseProvenance": true
+        },
+        {
+          "phase": "rollback",
+          "backingPaths": 64,
+          "backingHashesMatched": true,
+          "changedOverlays": 2,
+          "phaseProvenance": true
+        }
+      ],
+      "browser": "143.0.7499.0",
+      "externalRequests": 0,
+      "browserClosed": true,
+      "workspaceTrustEntryRemoved": true
+    },
+    "hostedVerified": true
+  }
+}
