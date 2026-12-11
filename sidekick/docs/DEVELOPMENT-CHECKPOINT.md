@@ -1,68 +1,59 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
-## Latest targeted sync checkpoint · 11 December 2026 · hosted save verified, remainder held
+## Latest provider checkpoint · 11 December 2026
 
-The one additionally approved corrected fixture used the exact `9f8ec0fa…c013`
-core; the application, additive schema, API and two updated assets were unchanged.
-The original active-reader failure is now **verified corrected on the hosted
-fixture**: three normal fictional sign-ins, both asset hashes, actual workspace
-capability and UI Student save/read-back from the other signed-in context passed.
-The fixture then stopped because the verifier tried to select Advanced in browser
-A after the first successful save had closed its chooser. The exact stack and
-pinned source show browser B's conflict refusal, explicit Student reload and
-Professional save/toast completed before that stop; these extra steps are
-source/control-flow evidence, not a separate per-step hosted journal.
+**The authorised hosted career-sync pilot is complete.** Exact corrected core
+`9f8ec0fa…c013`, unchanged additive schema and both updated asset hashes passed
+with normal fictional sign-ins and TLS validation. The unchanged accepted browser
+sequence was checked before resource creation. Hosted evidence covers two-client
+conflict recovery, clearing/tombstones, stale-write refusal, lost committed
+acknowledgement and explicit GET without PUT replay, account isolation, cross-origin
+refusal, exports, actual candidate-to-compatible-floor traffic transition, exact
+same-D1 preference/workspace preservation, disabled writes, deletion cascade and
+continued owner authentication. Workspace records were not modified by this pilot.
 
-The missing chooser-open step was reproduced with the exact sealed modules in
-local Chromium/SQLite and corrected in the verifier. The complete remaining
-journey then passed locally: two-client conflicts/clear tombstones, lost committed
-acknowledgement without PUT replay, account isolation/export, flags-off module
-switch preserving SQLite records, disabled writes and member deletion cascade.
-TLS validation stayed enabled, using a one-use trusted loopback certificate;
-all local browser/server/SQLite/private client/trust/key cleanup passed. This is
-**not** hosted D1 or traffic-transition completion. The shared verifier now labels
-local phase/SQLite evidence explicitly and journals smaller checkpoints.
+Temporary candidate `d655a0e7-1401-463c-9c4d-3d3795d4f71d` and floor
+`89f9dc2f-955c-40a5-bb11-c7e320a110cc` belonged only to the disposable fixture.
+Its Worker and D1 are verified removed, URL returns 404, private client/secrets
+were removed afterwards, and official OAuth logout/local absence plus old-token
+server rejection **403/9109** passed. Main deployment/settings/routes stayed
+unchanged. Cleanup permissions were checked against Cloudflare's documented
+Workers Scripts Write/D1 Write requirements; two focused tests cover documented
+empty successful DELETE responses. [Complete hosted receipt](../qa/evidence/career-sync-hosted-complete-2026-12-11.json).
 
-Automatic remote cleanup disabled the fixture route, but did not remove its
-Worker or D1; its old catch blocks did not retain the provider error. Do not infer
-the cause. Both exact disposable resources were subsequently deleted using the
-existing signed-in Cloudflare dashboard, with Worker exact-name search returning
-No projects found, D1 absent from the complete inventory, and real Chromium
-request/page reads returning 404 with TLS validation. No new OAuth grant was used
-for reconciliation. The original grant's logout/local absence and **server-side
-revocation (403/9109)** passed. Main deployment/settings were unchanged. Plaintext
-fixture client/secrets were removed after cleanup was verified. The runner now
-retains exact cleanup stages/provider error codes and separates inventory absence
-from edge availability; that API cleanup correction is not claimed hosted-proven.
+**Stripe is verified partial, then stopped as instructed.** Owner passkey pairing
+established only sandbox `acct_1UgcxcJJqY1gvwew` in test mode, with exact account,
+balance and both existing GBP prices. The interrupted first clock/customer were
+reconciled and removed; its sole test payment method was explicitly detached and
+provider GET confirmed no customer. The resumed monthly run durably verified first
+paid term, renewal, original signed duplicate-event replay, persisted entitlement
+expiry boundary, failed-payment event and Free entitlement. Cancellation returned
+HTTP 200 but stopped in the CLI transport before a verified terminal observation;
+no cause or successful cancellation is inferred. No mutation retry or annual
+fixture followed this uncertainty. All exact resumed resources, handler and
+forwarder were verified cleaned up. [Genuine monthly partial and cleanup](../qa/evidence/stripe-monthly-genuine-partial-2026-12-11.json).
 
-[Preserved raw result, cleanup reconciliation and local reproduction/rehearsal](../qa/evidence/career-sync-corrected-hosted-partial-2026-12-11.json).
-The approved single corrected fixture is consumed and closed. Hosted clearing,
-lost acknowledgement, isolation/export/deletion and actual rollback/same-D1
-preservation still require one separately approved disposable fixture; none has
-been started. The exact approved application core remains unchanged. Accepted
-`3f52182` flags-off artifacts and **938/938** evidence are preserved; neither full
-regression nor release preparation was repeated.
+The OAuth loopback collector verifies real Stripe SDK signatures, fixture identity
+and account before calling unchanged application reconciliation/membership code.
+It does not exercise the production billingAPI key/configuration gate. No key,
+password or private credential extraction was used. Current official Stripe logout
+reported provider revocation without warnings; CLI now reports unauthenticated.
+The older grant lost in executor restart cannot be independently verified revoked;
+owner review of prior Stripe CLI authorisations remains one security action.
+Genuine annual/recovery and terminal lifecycle completion remain open. Prior
+checkout/portal/refund/cancellation and local downgrade/export evidence is retained.
 
-Stripe authentication is now established: the owner completed official CLI
-pairing in their own browser with a **passkey**. `whoami` verifies only sandbox
-`acct_1UgcxcJJqY1gvwew` in test mode; independent account/balance and both active
-GBP 799p/month and 7900p/year inclusive prices match. No password, API key or
-private credential extraction was needed. Official temporary CLI storage is mode
-0600 and remains due for logout/revocation after execution. The new CLI OAuth
-transport passes 26 affected checks. Its signed loopback collector invokes the
-unchanged application event reconciler/membership reader, separately from the
-production billingAPI key/configuration gate; no placeholder key or main change.
-The first execution was stopped by auto-review's rejection of an unexpected
-GitHub release check before resource creation. Pinned official source identifies
-the update check, and documented `--skip-update` removes it. The first resource-creating run was interrupted by executor restart before
-any signed lifecycle result was saved. Its exact marked clock/customer are now
-verified removed; the remaining fictional payment method was explicitly detached
-and read back. Supported passkey pairing restored only the exact test sandbox.
-The resumed monthly run saves each signed observation immediately; completion and
-OAuth cleanup remain pending. The corrected cleanup checks the owned payment
-method explicitly rather than assuming clock deletion detaches it.
-[Exact access, scope, transport tests and evidence limits](../qa/evidence/stripe-sandbox-oauth-transport-2026-12-11.json).
+Code/transport preparation and **30 affected provider-tool checks** were saved in
+`976d887`; the accepted **938/938** application regression and sealed release
+artifacts are unchanged and were not repeated or rebuilt. The stable protected
+candidate `1a4cee63` remains at 100%; rollback `5ed77f21`, records, bindings,
+authentication and optional flags are preserved. No main schema, deployment,
+billing activation, anatomy, supplier outreach, additional agent or expenditure.
 
+Separate owner approval remains mandatory for any main career schema/activation,
+new protected release hosting/staging/promotion and billing activation. Remaining
+native-device acceptance and qualified independent reviews remain separate; the
+older entries below retain their historical scope.
 
 ## Current completion checkpoint · 11 December 2026
 

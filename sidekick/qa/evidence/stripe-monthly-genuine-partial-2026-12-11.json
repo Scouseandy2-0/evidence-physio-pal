@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-11",
+  "kind": "genuine-stripe-monthly-partial",
+  "sourceCheckpoint": "976d887a5d6cced297d9c164119239c8585c9588",
+  "account": "acct_1UgcxcJJqY1gvwew",
+  "monthly": {
+    "kind": "stripe-clock-execution-core",
+    "receipt": {
+      "scope": "physiosidekick-stripe-clock-test-only",
+      "account": "acct_1UgcxcJJqY1gvwew",
+      "preflight": {
+        "testPrefixChecked": true,
+        "providerAccountMatched": true,
+        "balanceTestMode": true,
+        "approvedCatalogueMatched": true,
+        "fictionalClockAndCustomer": true,
+        "noOutboundEmail": true
+      },
+      "observations": {
+        "firstPaid": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT001",
+          "invoiceRef": "QA-INVOICE01",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1796980727000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1799659127000
+        },
+        "renewedPaid": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT002",
+          "invoiceRef": "QA-INVOICE02",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1799662727000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1802337527000
+        },
+        "replayedRenewal": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT002",
+          "invoiceRef": "QA-INVOICE02",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1799662727000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1802337527000
+        },
+        "failedPayment": {
+          "livemode": false,
+          "type": "invoice.payment_failed",
+          "eventRef": "QA-EVENT003",
+          "invoiceRef": "QA-INVOICE03",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1802341127000,
+          "invoiceState": "payment-failed",
+          "appStatus": "free",
+          "paidThrough": 0
+        },
+        "ended": {
+          "livemode": null,
+          "type": null,
+          "eventRef": null,
+          "invoiceRef": null,
+          "subscriptionRef": null,
+          "customerRef": null,
+          "clockRef": null,
+          "providerReadback": null,
+          "signedEventAccepted": null,
+          "observedAt": null,
+          "invoiceState": null,
+          "appStatus": null,
+          "paidThrough": null
+        }
+      },
+      "cleanup": {
+        "handlerStopped": true,
+        "fixtureResourcesRemoved": true,
+        "liveUntouched": true
+      }
+    },
+    "checks": [
+      "persisted paid term is paid immediately before expiry and Free at expiry"
+    ],
+    "providerAuthenticationVerifiedByTool": true,
+    "access": "sandbox-only-cli-oauth",
+    "failure": {
+      "phase": "controlled terminal cancellation",
+      "reason": "unverified observation; no mutation replay",
+      "type": "StripeCLIError",
+      "providerStatus": 200
+    },
+    "completed": false,
+    "execution": {
+      "transport": "sandbox-only-official-CLI-OAuth",
+      "applicationBoundary": "signed-loopback-application-reconciler",
+      "profile": "physiosidekick-qa",
+      "account": "acct_1UgcxcJJqY1gvwew",
+      "apiVersion": "2026-11-18.endive",
+      "genuineClockRunCompleted": false
+    }
+  },
+  "priorInterruptedFixtureCleanup": {
+    "kind": "stripe-interrupted-fictional-clock-reconciliation",
+    "account": "acct_1UgcxcJJqY1gvwew",
+    "newResources": 0,
+    "completed": true,
+    "cleanup": {
+      "clockRemoved": true,
+      "customerRemoved": true,
+      "paymentMethodsDetached": true,
+      "detachment": "explicit detach of the single exact journalled test method after verified ownership; subsequent provider GET confirmed null customer"
+    },
+    "providerReadback": {
+      "clockStatus": "ready",
+      "subscriptionStatus": "active",
+      "latestInvoiceStatus": "paid",
+      "latestInvoiceAmountPaid": 799,
+      "latestInvoiceCurrency": "gbp"
+    },
+    "limits": "Provider readback only; the interrupted process left no durable signed-handler lifecycle receipt.",
+    "paymentMethodReadback": {
+      "stillAttachedToDeletedFixtureCustomer": true,
+      "livemode": false
+    },
+    "resolvedFailure": {
+      "phase": "verify payment methods detached",
+      "type": "AssertionError",
+      "providerCode": "ERR_ASSERTION"
+    }
+  },
+  "oauthCleanup": {
+    "currentGrantLogoutExit": 0,
+    "providerRevocationReported": true,
+    "revocationWarning": false,
+    "logoutOutput": "\u2713 Logged out of all accounts and revoked session.",
+    "localUnauthenticated": true,
+    "independentReplayOfOldToken": false,
+    "interruptedEarlierGrantRevocation": "Not independently verifiable: its credentials were lost in the executor restart; current grant revocation must not be claimed to prove that earlier grant revoked."
+  },
+  "limits": [
+    "Signed provider events were forwarded by the official CLI to a loopback-only collector, with actual Stripe SDK signature verification and unchanged application reconciliation/membership code against disposable SQLite.",
+    "This OAuth collector does not exercise the production billingAPI configuration/key gate; earlier separate route evidence is preserved.",
+    "Cancellation returned HTTP 200 but CLI transport did not produce a verified observation. Its exact failure mechanism and outcome are not asserted; no mutation retry was made.",
+    "No annual clock was started after the monthly transport uncertainty. Genuine annual completion and payment recovery remain open.",
+    "Earlier checkout/portal/cancellation/refund receipts and accepted downgrade/record/export evidence were not repeated."
+  ],
+  "stoppedAfterFailure": true,
+  "newResourcesAfterFailure": 0,
+  "mainChanges": false,
+  "additionalSpendGBP": 0
+}

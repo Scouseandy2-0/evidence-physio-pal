@@ -1,0 +1,128 @@
+{
+  "kind": "isolated-career-sync-hosted",
+  "completed": true,
+  "additionalSpendGBP": 0,
+  "mainWrites": false,
+  "mainSchemaChanges": false,
+  "worker": "physiosidekick-career-qa-c23c14fc3f267b43",
+  "databaseName": "physiosidekick-career-db-c23c14fc3f267b43",
+  "checks": [
+    "anonymous disposable URL denied; exact stored modules, six bindings and fictional D1 verified for both versions"
+  ],
+  "cleanup": {
+    "disposableRouteDisabled": true,
+    "workerAbsentFromInventory": true,
+    "workerRemoved": true,
+    "databaseRemoved": true,
+    "mainDeploymentAndSettingsUnchanged": true,
+    "oauthLogout": true,
+    "localCredentialsAbsent": true,
+    "revokedTokenStatus": 403,
+    "revokedTokenCodes": [
+      9109
+    ],
+    "serverOAuthRevocationVerified": true
+  },
+  "transportPreflight": {
+    "browser": "143.0.7499.0",
+    "requestAndPage404": true,
+    "tlsValidationEnabled": true,
+    "providerWrites": 0
+  },
+  "approvedCorrectedCoreSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+  "databaseId": "4a0896da-a6a7-4705-8a2b-9a19621c3b78",
+  "manifest": {
+    "kind": "isolated-career-sync-pilot",
+    "source": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+    "sealedCandidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+    "workerModuleSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+    "careerAPISHA256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+    "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+    "assets": {
+      "/app.js": {
+        "bytes": 335236,
+        "sha256": "ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6"
+      },
+      "/career-pathways.js": {
+        "bytes": 6435,
+        "sha256": "ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef"
+      }
+    },
+    "wrappers": {
+      "candidate": "e584850e42367a823d17886142ae9747f68a1b70974104bbd9a832790575eb32",
+      "rollback": "9fa320dbbadb799ad46128179372618438e46d369957799b5a773b3afdd028d1"
+    },
+    "sameCodeFlagsOffRollback": true,
+    "mainSchemaChanges": false,
+    "mainUploads": false,
+    "credentialsUnchanged": true,
+    "cutoff": 1796984240179
+  },
+  "floor": "89f9dc2f-955c-40a5-bb11-c7e320a110cc",
+  "candidate": "d655a0e7-1401-463c-9c4d-3d3795d4f71d",
+  "journeyPartial": {
+    "checks": [
+      "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+      "both updated asset SHA-256 values and serving module/phase verified",
+      "first UI save persisted and the other signed-in browser context read it back",
+      "stale second browser save refused; explicit reload read the first saved pathway",
+      "second browser saved Professional after explicit conflict recovery",
+      "conflict recovery, clear tombstone and stale resurrection refusal verified",
+      "lost committed acknowledgement blocks edits; explicit GET recovers without PUT replay",
+      "foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation"
+    ],
+    "realHostedAuthentication": true,
+    "localRehearsal": false,
+    "fictionalAccountsOnly": true,
+    "physicalDeviceEvidence": false,
+    "tlsValidationEnabled": true,
+    "externalRequests": 0,
+    "workspaceWrites": 0,
+    "authenticatedBrowserContexts": 3
+  },
+  "rollbackTransitionVerified": true,
+  "journey": {
+    "checks": [
+      "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+      "both updated asset SHA-256 values and serving module/phase verified",
+      "first UI save persisted and the other signed-in browser context read it back",
+      "stale second browser save refused; explicit reload read the first saved pathway",
+      "second browser saved Professional after explicit conflict recovery",
+      "conflict recovery, clear tombstone and stale resurrection refusal verified",
+      "lost committed acknowledgement blocks edits; explicit GET recovers without PUT replay",
+      "foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation",
+      "actual candidate-to-existing-floor traffic transition; exact same-D1 preferences/workspaces preserved; disabled writes cannot mutate",
+      "flags-off account export includes saved choice and cleared value; actual member deletion cascades its preference; owner remains signed in"
+    ],
+    "realHostedAuthentication": true,
+    "localRehearsal": false,
+    "fictionalAccountsOnly": true,
+    "physicalDeviceEvidence": false,
+    "tlsValidationEnabled": true,
+    "externalRequests": 0,
+    "workspaceWrites": 0,
+    "authenticatedBrowserContexts": 3,
+    "browser": "143.0.7499.0",
+    "completed": true,
+    "browserClosed": true,
+    "workspaceTrustEntryRemoved": true
+  },
+  "hostedVerified": true,
+  "privateFixtureFilesRemovedAfterVerifiedCleanup": [
+    "package/client.json",
+    "package/secrets.json",
+    "offline/client.json",
+    "offline/secrets.json"
+  ],
+  "preResourceCleanupReview": {
+    "correctedBrowserSequenceUnchangedFrom": "943b99abfdc6e3b8dbffebb3f4cc97f24436964c",
+    "previousFullLocalJourneyReceiptAccepted": true,
+    "documentedRequiredPermissions": [
+      "Workers Scripts Write",
+      "D1 Write"
+    ],
+    "documentedEmptySuccessfulWorkerDeleteHandled": true,
+    "focusedResponseChecksPassed": 2,
+    "newCoreBuildOrFullRegression": false
+  }
+}

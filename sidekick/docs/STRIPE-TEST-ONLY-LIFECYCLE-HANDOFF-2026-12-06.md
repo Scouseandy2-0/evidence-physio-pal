@@ -1,26 +1,28 @@
 # Stripe renewal and failure: test-only handoff
 
-## Current sandbox access · 11 December 2026
+## Current genuine monthly partial · 11 December 2026
 
-Stripe authentication is now established: the owner completed official CLI
-pairing in their own browser with a **passkey**. `whoami` verifies only sandbox
-`acct_1UgcxcJJqY1gvwew` in test mode; independent account/balance and both active
-GBP 799p/month and 7900p/year inclusive prices match. No password, API key or
-private credential extraction was needed. Official temporary CLI storage is mode
-0600 and remains due for logout/revocation after execution. The new CLI OAuth
-transport passes 26 affected checks. Its signed loopback collector invokes the
-unchanged application event reconciler/membership reader, separately from the
-production billingAPI key/configuration gate; no placeholder key or main change.
-The first execution was stopped by auto-review's rejection of an unexpected
-GitHub release check before resource creation. Pinned official source identifies
-the update check, and documented `--skip-update` removes it. The first resource-creating run was interrupted by executor restart before
-any signed lifecycle result was saved. Its exact marked clock/customer are now
-verified removed; the remaining fictional payment method was explicitly detached
-and read back. Supported passkey pairing restored only the exact test sandbox.
-The resumed monthly run saves each signed observation immediately; completion and
-OAuth cleanup remain pending. The corrected cleanup checks the owned payment
-method explicitly rather than assuming clock deletion detaches it.
-[Exact access, scope, transport tests and evidence limits](../qa/evidence/stripe-sandbox-oauth-transport-2026-12-11.json).
+**Stripe is verified partial, then stopped as instructed.** Owner passkey pairing
+established only sandbox `acct_1UgcxcJJqY1gvwew` in test mode, with exact account,
+balance and both existing GBP prices. The interrupted first clock/customer were
+reconciled and removed; its sole test payment method was explicitly detached and
+provider GET confirmed no customer. The resumed monthly run durably verified first
+paid term, renewal, original signed duplicate-event replay, persisted entitlement
+expiry boundary, failed-payment event and Free entitlement. Cancellation returned
+HTTP 200 but stopped in the CLI transport before a verified terminal observation;
+no cause or successful cancellation is inferred. No mutation retry or annual
+fixture followed this uncertainty. All exact resumed resources, handler and
+forwarder were verified cleaned up. [Genuine monthly partial and cleanup](../qa/evidence/stripe-monthly-genuine-partial-2026-12-11.json).
+
+The OAuth loopback collector verifies real Stripe SDK signatures, fixture identity
+and account before calling unchanged application reconciliation/membership code.
+It does not exercise the production billingAPI key/configuration gate. No key,
+password or private credential extraction was used. Current official Stripe logout
+reported provider revocation without warnings; CLI now reports unauthenticated.
+The older grant lost in executor restart cannot be independently verified revoked;
+owner review of prior Stripe CLI authorisations remains one security action.
+Genuine annual/recovery and terminal lifecycle completion remain open. Prior
+checkout/portal/refund/cancellation and local downgrade/export evidence is retained.
 
 Earlier handover entries below retain their original historical scope.
 

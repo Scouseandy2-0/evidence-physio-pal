@@ -48,7 +48,10 @@
     "privateCredentialFilesNotRead": true,
     "officialCLIPlaintextStorageMode": "0600",
     "noAPIKeyCreatedOrRequested": true,
-    "logoutAndProviderRevocationPending": true
+    "logoutAndProviderRevocationPending": false,
+    "currentGrantRevocationReported": true,
+    "localUnauthenticated": true,
+    "olderInterruptedGrantRevocationUnverified": true
   },
   "localAffectedVerification": {
     "node": "24.22.3",
@@ -70,7 +73,7 @@
       "https://github.com/stripe/stripe-cli/blob/v1.56.2/pkg/version/version.go"
     ]
   },
-  "genuineLifecycleStatus": "Resumed monthly clock execution in progress, with immediate signed observation journalling; no completion claim.",
+  "genuineLifecycleStatus": "Monthly genuine first paid term, renewal, signed duplicate replay, expiry boundary and failed payment verified. Terminal cancellation observation incomplete on CLI transport with HTTP 200. All exact fixture resources removed; no annual run or further mutation retry.",
   "mainApplicationChanged": false,
   "additionalSpendGBP": 0,
   "sourceSHA256": {
