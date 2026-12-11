@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-11",
+  "scope": "genuine public provider responses through local executor; NOT protected hosted verification",
+  "checks": [
+    {
+      "provider": "openalex",
+      "status": 200,
+      "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cids%2Ctitle%2Cpublication_year%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cprimary_location%2Cauthorships&per_page=8&search=shoulder&filter=open_access.is_oa%3Atrue%2Cfrom_publication_date%3A2024-12-11%2Cto_publication_date%3A2026-12-11&sort=publication_date%3Adesc",
+      "metadata": [
+        {
+          "id": "https://openalex.org/W7222555024",
+          "doi": "10.54878/213pkx17",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.54878/213pkx17"
+        },
+        {
+          "id": "https://openalex.org/W7240107497",
+          "doi": "",
+          "year": 2026,
+          "oaURL": "https://hdl.handle.net/10447/722447"
+        },
+        {
+          "id": "https://openalex.org/W7240357095",
+          "doi": "",
+          "year": 2026,
+          "oaURL": "https://hdl.handle.net/11250/5603417"
+        },
+        {
+          "id": "https://openalex.org/W7250052275",
+          "doi": "10.26635/6965.7549",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.26635/6965.7549"
+        },
+        {
+          "id": "https://openalex.org/W7250206186",
+          "doi": "10.1007/978-3-032-43539-2_49",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.1007/978-3-032-43539-2_49"
+        },
+        {
+          "id": "https://openalex.org/W7250206823",
+          "doi": "10.36074/grail-of-science.11.12.2026.037",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.36074/grail-of-science.11.12.2026.037"
+        },
+        {
+          "id": "https://openalex.org/W7250260309",
+          "doi": "10.1007/978-3-032-43539-2_31",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.1007/978-3-032-43539-2_31"
+        },
+        {
+          "id": "https://openalex.org/W4407927816",
+          "doi": "10.1038/s41598-026-81800-7",
+          "year": 2026,
+          "oaURL": "https://doi.org/10.1038/s41598-026-81800-7"
+        }
+      ]
+    },
+    {
+      "provider": "crossref",
+      "status": 200,
+      "url": "https://api.crossref.org/v1/works/10.1097/00005768-199804001-00007",
+      "metadata": {
+        "doi": "10.1097/00005768-199804001-00007",
+        "title": "Shoulder rehabilitation: principles and practice",
+        "type": "journal-article",
+        "authors": [
+          {
+            "family": "KIBLER",
+            "given": "W. BEN",
+            "name": ""
+          }
+        ],
+        "authorsTruncated": false,
+        "journal": "Medicine &amp Science in Sports &amp Exercise",
+        "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+        "date": "1998-04",
+        "year": "1998",
+        "volume": "30",
+        "issue": "Supplement 1",
+        "pages": "40-50",
+        "articleNumber": "",
+        "missing": []
+      }
+    }
+  ],
+  "activation": false
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "premium-provider-baseline",
+  "date": "2026-12-11",
+  "scope": "local executor to genuine public provider; not hosted application",
+  "checks": [
+    {
+      "provider": "openalex",
+      "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cids%2Ctitle%2Cpublication_year%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cprimary_location%2Cauthorships&per_page=8&search=shoulder+rehabilitation",
+      "status": 200,
+      "location": null,
+      "papers": [
+        {
+          "id": "https://openalex.org/W2115445284",
+          "title": "A kinetic chain approach for shoulder rehabilitation.",
+          "doi": "",
+          "year": 2000,
+          "source": "PubMed Central",
+          "authors": 2,
+          "oaURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1323395/"
+        },
+        {
+          "id": "https://openalex.org/W2073249232",
+          "title": "Shoulder rehabilitation: principles and practice",
+          "doi": "10.1097/00005768-199804001-00007",
+          "year": 1998,
+          "source": "Medicine & Science in Sports & Exercise",
+          "authors": 1,
+          "oaURL": null
+        },
+        {
+          "id": "https://openalex.org/W1965178632",
+          "title": "SHOULDER REHABILITATION STRATEGIES, GUIDELINES, AND PRACTICE",
+          "doi": "10.1016/s0030-5898(05)70222-4",
+          "year": 2001,
+          "source": "Orthopedic Clinics of North America",
+          "authors": 3,
+          "oaURL": null
+        },
+        {
+          "id": "https://openalex.org/W2092309196",
+          "title": "Robotics in shoulder rehabilitation",
+          "doi": "10.32098/mltj.02.2014.21",
+          "year": 2014,
+          "source": "Muscles Ligaments and Tendons Journal",
+          "authors": 3,
+          "oaURL": "https://doi.org/10.32098/mltj.02.2014.21"
+        },
+        {
+          "id": "https://openalex.org/W2099797522",
+          "title": "Postoperative shoulder rehabilitation",
+          "doi": "10.1016/j.pmr.2004.01.002",
+          "year": 2004,
+          "source": "Physical Medicine and Rehabilitation Clinics of North America",
+          "authors": 1,
+          "oaURL": null
+        },
+        {
+          "id": "https://openalex.org/W2101899452",
+          "title": "Shoulder Muscle Activity and Function in Common Shoulder Rehabilitation Exercises",
+          "doi": "10.2165/00007256-200939080-00004",
+          "year": 2009,
+          "source": "Sports Medicine",
+          "authors": 4,
+          "oaURL": null
+        },
+        {
+          "id": "https://openalex.org/W3023737614",
+          "title": "Shoulder Rehabilitation",
+          "doi": "10.1016/b978-032302588-1.50035-x",
+          "year": 2006,
+          "source": "Elsevier eBooks",
+          "authors": 1,
+          "oaURL": null
+        },
+        {
+          "id": "https://openalex.org/W2030586185",
+          "title": "A Kinematic and Electromyographic Study of Shoulder Rehabilitation Exercises",
+          "doi": "10.1097/00003086-199303000-00023",
+          "year": 1993,
+          "source": "Clinical Orthopaedics and Related Research",
+          "authors": 4,
+          "oaURL": null
+        }
+      ]
+    },
+    {
+      "provider": "crossref",
+      "url": "https://api.crossref.org/v1/works/10.1136/bmj.l418",
+      "status": 200,
+      "location": null,
+      "statusResult": {
+        "doi": "10.1136/bmj.l418",
+        "matched": true,
+        "status": "unknown",
+        "notices": [],
+        "incomplete": false
+      },
+      "metadataFields": [
+        "indexed",
+        "reference-count",
+        "publisher",
+        "license",
+        "content-domain",
+        "short-container-title",
+        "DOI",
+        "type",
+        "created",
+        "page",
+        "update-policy",
+        "source",
+        "is-referenced-by-count",
+        "title",
+        "prefix",
+        "author",
+        "member",
+        "published-online",
+        "reference",
+        "container-title",
+        "original-title",
+        "language",
+        "link",
+        "deposited",
+        "score",
+        "resource",
+        "subtitle",
+        "short-title",
+        "issued",
+        "references-count",
+        "alternative-id",
+        "URL",
+        "relation",
+        "ISSN",
+        "issn-type",
+        "subject",
+        "published"
+      ],
+      "title": [
+        "MPs demand answers on medicine supply in a no deal Brexit"
+      ]
+    }
+  ]
+}

@@ -175,8 +175,8 @@ async function openAlexSearch(request,env,input) {
   if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email'))
     return json({error:'Sign in to use the OpenAlex pilot.'},401);
   if (env.OPENALEX_PILOT!=='true') return openAlexFailure('OPENALEX_DISABLED');
-  if (input.cursor!=='*' || Object.keys(input.filters).length) return json({error:'OpenAlex uses a separate first page without PubMed-specific filters.'},400);
-  let query;try {query=openAlexQuery(input.term);}catch(error){return json({error:error.message},400);}
+  if (input.cursor!=='*') return json({error:'OpenAlex currently supports the first page only. Refine the topic or open its source record.'},400);
+  let query;try {query=openAlexQuery(input.term,input.filters);}catch(error){return json({error:error.message},400);}
   const secret=env.OPENALEX_API_KEY;
   // The keyed QA fixture must prove the binding reached the actual Worker.
   if (env.OPENALEX_REQUIRE_KEY==='true' && secret===undefined)

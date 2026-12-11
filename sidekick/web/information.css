@@ -1,0 +1,11 @@
+/* Shared reading layout for protected support, installation and policy pages. */
+.information-page{margin:0;background:#f1f6fc;color:#173653;font:1rem/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.information-page main{overflow-wrap:anywhere;box-sizing:border-box;width:calc(100% - 32px);max-width:58rem;margin:32px auto;padding:28px;background:white;border:1px solid #dce6f1;border-radius:16px}
+.information-page h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.25;margin:20px 0 16px;letter-spacing:-.03em}
+.information-page h2{line-height:1.4;margin:0 0 16px;font-size:1.35rem}.information-page h3{line-height:1.4;margin:24px 0 12px;font-size:1.1rem}
+.information-page section{margin-top:28px;padding-top:24px;border-top:1px solid #dce6f1}.information-page p,.information-page ul,.information-page ol,.information-page dl{margin:0 0 16px}
+.information-page li{margin:8px 0}.information-page a{color:#1767ad;text-underline-offset:.2em;overflow-wrap:anywhere}.information-page nav{display:flex;flex-wrap:wrap;gap:12px 20px;margin:20px 0}
+.information-page nav a{display:inline-flex;align-items:center;min-height:44px}.information-page details{margin:12px 0;padding:12px 16px;border:1px solid #dce6f1;border-radius:8px}.information-page summary{cursor:pointer;font-weight:600;line-height:1.6}.information-page details[open]>summary{margin-bottom:12px}
+.information-page a:focus-visible,.information-page summary:focus-visible{outline:3px solid #1767ad;outline-offset:4px}.information-page table{width:100%;border-collapse:collapse;font-size:.95rem}.information-page th,.information-page td{padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #dce6f1}
+.information-page dt{font-weight:700;margin-top:16px}.information-page dd{margin:6px 0 16px}
+@media(max-width:600px){.information-page main{margin:16px auto;padding:20px}.information-page table{font-size:.875rem}.information-page td,.information-page th{padding:8px 6px}}

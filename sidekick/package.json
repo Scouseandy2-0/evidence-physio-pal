@@ -24,7 +24,8 @@
     "verify:passkey-artifacts": "node scripts/verify-passkey-release-artifacts.mjs",
     "verify:operator-safeguards": "node --test tests/passkey-release-operations.test.js",
     "verify:main-auth-promotion": "node scripts/check-main-auth-promotion.mjs",
-    "build:core-preview": "node scripts/build-core-preview.mjs"
+    "build:core-preview": "node scripts/build-core-preview.mjs",
+    "build:documents": "node scripts/build-document-renderer.mjs"
   },
   "devDependencies": {
     "docx": "9.16.1",

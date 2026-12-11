@@ -1,0 +1,719 @@
+{
+  "date": "2026-12-11",
+  "baseCheckpoint": "15deba86ea84507fa4dc233dd75ad20b9ac44b3d",
+  "scope": "Local Chromium emulation and targeted tests; genuine direct provider requests are recorded separately. No hosted application, physical-device or independent human approval claim.",
+  "browser": {
+    "uniqueSuccessfulChecks": 97,
+    "batches": [
+      {
+        "file": "premium-refinement-verified/result.json",
+        "successfulChecks": 89,
+        "errors": []
+      },
+      {
+        "file": "premium-refinement-remainder-verified/result.json",
+        "successfulChecks": 9,
+        "errors": []
+      },
+      {
+        "file": "premium-refinement-finish-verified/result.json",
+        "successfulChecks": 3,
+        "errors": []
+      },
+      {
+        "file": "premium-refinement-metadata-verified/result.json",
+        "successfulChecks": 1,
+        "errors": []
+      }
+    ],
+    "checks": [
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "home",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "research",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "library",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "appraisal",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "learn",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "macbook",
+        "gap": 14
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "fcp",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "cpd",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "macbook",
+        "route": "practice",
+        "width": 1366,
+        "height": 900,
+        "textScale": 1
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "macbook",
+        "path": "installation"
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "home",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "research",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "library",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "appraisal",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "learn",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "desktop",
+        "gap": 14
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "fcp",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "cpd",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "desktop",
+        "route": "practice",
+        "width": 1920,
+        "height": 1080,
+        "textScale": 1
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "desktop",
+        "path": "installation"
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "home",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "research",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "library",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "appraisal",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "learn",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "iphone",
+        "gap": 16
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "fcp",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "cpd",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "iphone",
+        "route": "practice",
+        "width": 390,
+        "height": 844,
+        "textScale": 1
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "iphone",
+        "path": "installation"
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "home",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "research",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "library",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "appraisal",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "learn",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "android",
+        "gap": 16
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "fcp",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "cpd",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "android",
+        "route": "practice",
+        "width": 412,
+        "height": 915,
+        "textScale": 1
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "android",
+        "path": "installation"
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "home",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "research",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "library",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "appraisal",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "learn",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "landscape",
+        "gap": 14
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "fcp",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "cpd",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "reflow",
+        "viewport": "landscape",
+        "route": "practice",
+        "width": 844,
+        "height": 390,
+        "textScale": 1
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "landscape",
+        "path": "installation"
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "home",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "research",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "library",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "appraisal",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "learn",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "learning-action-spacing",
+        "viewport": "enlarged",
+        "gap": 12
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "fcp",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "cpd",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "reflow",
+        "viewport": "enlarged",
+        "route": "practice",
+        "width": 390,
+        "height": 844,
+        "textScale": 2
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "support"
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "privacy"
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "storage"
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "terms"
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "cancellation"
+      },
+      {
+        "name": "information-page",
+        "viewport": "enlarged",
+        "path": "installation"
+      },
+      {
+        "name": "style-selector-and-preview"
+      },
+      {
+        "name": "actual-filtered-Word-and-PDF-opened-and-parsed"
+      },
+      {
+        "name": "OpenAlex-filter-request-and-empty-state"
+      },
+      {
+        "name": "empty-revision-export-guard"
+      },
+      {
+        "name": "keyboard-focus-visible",
+        "style": "solid",
+        "width": "3px"
+      },
+      {
+        "name": "same-tab-help-navigation-with-delayed-response"
+      },
+      {
+        "name": "matching-DOI-metadata-preview-and-structured-name-citation"
+      }
+    ],
+    "correctedReproductions": [
+      "Learn action separation: 0px before, 14px desktop / 16px phone after",
+      "200% narrow installation heading overflow: reproduced, shared wrapping correction reverified",
+      "Empty revision set could export an empty document: reproduced; controls now disabled with explanatory text, plus defensive handler guard"
+    ]
+  },
+  "preservedFailures": [
+    "First browser harness closed a single-process Chromium context; corrected only QA launch flags; no application/security-control change",
+    "Initial local browser pass stopped on installation overflow; its successful checks were retained",
+    "Affected UI assertions referencing removed Markdown controls were updated to exercise supported PDF/printable exports and keep stale-filter/unsaved-draft safeguards"
+  ],
+  "limitations": [
+    "Original hosted Help loading delay is not reproduced or attributed. Same-tab navigation and controlled local delay are verified.",
+    "Owner-observed red workspace outline was not reproduced; existing focus safeguards retained with explicit blue main focus-visible treatment.",
+    "Reference templates currently support journal articles only. Other publication types are explicitly flagged; do not claim their style formatting complete.",
+    "Unstructured author names and unverified journal abbreviations require checking. No missing metadata is invented.",
+    "Browser preference is device-specific; no new preference schema or activation.",
+    "Cloudflare credential collection remains policy-blocked. No new authorisation attempts.",
+    "OpenAlex and Crossref remain disabled in the deployed application; direct public endpoint success is not hosted operational evidence.",
+    "Full final regression and reproducible integrated release remain future gates after remaining refinement."
+  ],
+  "accepted938Rerun": false,
+  "anatomyActivity": false,
+  "mainSchemaChanges": false,
+  "deploymentActions": false,
+  "featureActivation": false,
+  "newDependencyPackages": false,
+  "additionalSpendGBP": 0,
+  "standardsReviewed": [
+    "https://help.openalex.org/api/authentication/",
+    "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/",
+    "https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references",
+    "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK7282/",
+    "https://guides.library.sc.edu/citation/ama",
+    "https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios",
+    "https://support.google.com/chrome/answer/9658361"
+  ],
+  "artifacts": {
+    "learn-phone-before.png": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/learn-phone-before.png",
+      "sha256": "0efe1c49e1b7e445935c9dbf8b1df68aaff9bd50dfe5ff70a2a7d912d625fb8e",
+      "bytes": 196568
+    },
+    "learn-phone-after.png": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/learn-phone-after.png",
+      "sha256": "7cea1f2c61f2453581f8f901f744996f314ba7fa454c84cb8fa6a49e2b043be3",
+      "bytes": 211574
+    },
+    "fcp-desktop-after.png": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/fcp-desktop-after.png",
+      "sha256": "85aa2af42f05dd9bb5904dacb3e3b074cf85b46f8142773b2391b307ab1c7bf5",
+      "bytes": 413079
+    },
+    "reference-preview.png": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/reference-preview.png",
+      "sha256": "13953287f56414cc0b9abb5588486784aabb0f74f888bce27bdcb0885241dc72",
+      "bytes": 362338
+    },
+    "filtered-reference-list.pdf": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/filtered-reference-list.pdf",
+      "sha256": "d9e59377d3e87a14f233a11f7b529ede6a6a7fc643efdc5591586890dc9fcfce",
+      "bytes": 23174
+    },
+    "filtered-reference-list.docx": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/filtered-reference-list.docx",
+      "sha256": "27b857c0283e07e21f065e08fdc45d5c44ecb80100e5a02bbb9cc2e813b73004",
+      "bytes": 10802
+    }
+  },
+  "changedDocumentBundleSHA256": "07c3203bc06050ced9031f8634a9fd1c3dd14c217e1041e84732378b1ed56d8c"
+}

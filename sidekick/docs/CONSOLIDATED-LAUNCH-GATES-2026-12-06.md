@@ -1,5 +1,49 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Premium refinement programme · local verified checkpoint · 11 December 2026
+
+The owner’s 18:41 continuation supersedes earlier continuation scripts while
+retaining this authoritative 32-section checklist and all accepted evidence.
+Last owner-reported allowance: 11%; live usage is unavailable. Work is isolated
+from the stable preview and exact career package in a separate development worktree.
+No further Cloudflare authentication has been attempted.
+
+[Local evidence and representative before/after artifacts](../qa/evidence/premium-refinement-local-2026-12-11.json)
+record shared spacing/card/action fixes, footer grouping, same-tab Help feedback,
+a shared information-page layout and dedicated installation guidance. Learn's
+0px control gap reproduced and is now 14–16px. Narrow 200% installation overflow
+and empty-set document export were reproduced, corrected and reverified. The
+original hosted Help latency and red workspace outline remain unattributed.
+Keyboard focus is preserved; native Safari/Chrome/VoiceOver acceptance is separate.
+
+Genuine public OpenAlex searches (including bounded year/OA/order filters) and
+Crossref exact-DOI metadata returned HTTP 200 from the local executor. Provider
+metadata limits, transport errors, budgets and inactive gates are retained. The
+Crossref response now includes bounded names, publication/date/type and missing
+metadata; it does not imply full-text entitlement or comprehensive retraction coverage.
+These are direct-provider receipts, not protected hosted verification or activation.
+
+Journal reference templates now offer Harvard (Leeds variant), APA 7, Vancouver
+(six-author variant) and AMA 11 previews, browser-specific preference, full/in-text
+copy and filtered Word/PDF reference lists. RIS remains a reference-manager export.
+Actual filtered Word and PDF files were downloaded and parsed; excluded records
+were absent. Journal templates explicitly flag unstructured/incomplete names,
+unverified abbreviations and unsupported publication types. Non-journal formatting
+and further standard-example coverage remain actionable; do not claim all referencing
+requirements complete. Only the changed document renderer was built locally.
+Accepted app artifacts and the 938 checks were not rebuilt/repeated.
+
+**Remaining coordinated refinement:** broader citation publication types and
+reference formatting review; remaining resource Markdown exports; relevant modal/
+state visual coverage and owner visual acceptance; source-specific metadata
+completeness/pagination decisions; genuine protected hosted provider verification
+and separately approved activation. Reconcile the final changed frontend/backend
+into one new protected release only after targeted checks and final regression.
+Keep exact career staging approval/artifacts separate and unchanged. Existing
+passkey recovery continuity, external rights, independent reviews, branded privacy
+mailbox proposal and commercial gates remain. No new paywalls, mail configuration,
+main schema, feature activation, deployment, anatomy, outreach or spend.
+
 ## Supported network recovery investigated · original failure persists · 11 December 2026
 
 Normal environment startup completed. Unauthenticated checks reached the sign-in

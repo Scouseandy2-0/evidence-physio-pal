@@ -291,7 +291,7 @@ export function openAlexDOIPaper(p, now = new Date()) {
   const ref=paperReference(id), oa=typeof p.oaURL==='string'?safeURL(p.oaURL):null;
   const authorList=Array.isArray(p.authors)?p.authors.filter(a=>typeof a==='string').slice(0,8).map(a=>a.slice(0,100)):[];
   return {id,doi:ref.doi,pmid:'',title:p.title.slice(0,500),authors:authorList.join(', '),authorList,
-    journal:typeof p.source==='string'?p.source.slice(0,160):'',year:Number.isInteger(p.year)?String(p.year):'',
+    types:typeof p.type==='string'?[p.type.slice(0,80)]:[],journal:typeof p.source==='string'?p.source.slice(0,160):'',year:Number.isInteger(p.year)?String(p.year):'',
     openAccess:!!oa,retracted:p.retracted===true,fullText:oa,
     fullTextLinks:oa?[{url:oa,style:'full text',provider:'OpenAlex'}]:[],openAlexURL:p.id,
     recordURL:ref.url,indexedURL:p.id,retrievedAt:now.toISOString()};

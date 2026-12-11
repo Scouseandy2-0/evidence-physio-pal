@@ -1,4 +1,4 @@
-import {identifyPaper} from '../web/research.js';
+import {identifyPaper,plain} from '../web/research.js';
 
 export const CROSSREF_DAILY_LIMIT=30;
 const BUCKET='provider:crossref:doi:global:v1', SPACING=15000, DAY=86400000, TIMEOUT=7000;
@@ -36,6 +36,26 @@ export function crossrefNoticeStatus(data,doi) {
   const retracted=has('retraction'), reinstated=has('reinstatement');
   const status=reinstated?'unknown':retracted?'retracted':has('withdrawal')?'withdrawn':has('concern')?'concern':has('correction')?'corrected':'unknown';
   return {doi,matched:true,status,notices,incomplete};
+}
+
+// Deposited bibliographic metadata only: never infer full-text entitlement or
+// treat missing update notices as proof a paper is current.
+export function crossrefPublicationMetadata(data,doi) {
+  crossrefNoticeStatus(data,doi); // Bind every field to the exact requested DOI.
+  const r=data.message, text=(v,n=500)=>typeof v==='string'?plain(v.replace(/&amp(?=\s|$)/g,'&')).slice(0,n):'';
+  const first=v=>Array.isArray(v)?text(v[0]):'';
+  const date=key=>{const x=r[key]?.['date-parts']?.[0];
+    if(!Array.isArray(x)||x.length<1||x.length>3||!x.every(Number.isInteger)||x[0]<1000||x[0]>9999)return '';
+    if(x.length>1&&(x[1]<1||x[1]>12))return '';
+    if(x.length>2){const d=new Date(Date.UTC(x[0],x[1]-1,x[2]));if(d.getUTCMonth()!==x[1]-1||d.getUTCDate()!==x[2])return '';}
+    return x.map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join('-');};
+  const authors=(Array.isArray(r.author)?r.author:[]).slice(0,100).map(a=>({family:text(a?.family,160),given:text(a?.given,160),name:text(a?.name,200)})).filter(a=>a.family||a.given||a.name);
+  const published=date('published')||date('issued')||date('published-online')||date('published-print');
+  const result={doi,title:first(r.title),type:text(r.type,80),authors,authorsTruncated:(r.author?.length??0)>100,
+    journal:first(r['container-title']),publisher:text(r.publisher,240),date:published,year:published.slice(0,4),
+    volume:text(r.volume,40),issue:text(r.issue,40),pages:text(r.page,100),articleNumber:text(r['article-number'],100)};
+  result.missing=['title','authors','year'].filter(k=>!result[k]?.length);
+  return result;
 }
 
 export async function reserveCrossref(DB,now=Date.now()) {
@@ -84,7 +104,8 @@ export async function lookupCrossrefStatus(term,env,readJSON,fetcher=globalThis.
         return unknown('Crossref is temporarily unavailable. Check the publisher or try later.',429,{'retry-after':String(seconds)});
       }
       if(!response.ok){await response.body?.cancel();throw Error();}
-      const data={...crossrefNoticeStatus(await readJSON(response,512*1024),doi),checkedAt:new Date().toISOString()};
+      const deposited=await readJSON(response,512*1024);
+      const data={...crossrefNoticeStatus(deposited,doi),metadata:crossrefPublicationMetadata(deposited,doi),checkedAt:new Date().toISOString()};
       const policy=response.headers.get('cache-control')||'';
       const ages=[...policy.matchAll(/(?:^|,)\s*(?:s-maxage|max-age)=("?)(\d+)\1/g)].map(m=>Number(m[2]));
       const age=Number(response.headers.get('age')||0);

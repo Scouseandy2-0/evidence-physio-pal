@@ -55,7 +55,7 @@ export async function documentPDF(sections,title) {
   pageSize:'A4',pageMargins:[45,48,45,48],info:{title,author:'',creator:'PhysioSidekick'},
   defaultStyle:{font:'Roboto',fontSize:11,lineHeight:1.25,color:'#173550'},
   pageBreakBefore:(node,container)=>Boolean(node.headlineLevel)&&container.getFollowingNodesOnPage().length===0,
-  content:sections.map(s=>({text:s.text,
+  content:sections.map(s=>({text:s.runs?.map(r=>({text:r.text,italics:r.italic===true}))||s.text,
    ...(['heading','label'].includes(s.kind)?{headlineLevel:1}:{}),
    ...(s.kind==='title'?{fontSize:23,bold:true,margin:[0,0,0,14]}:s.kind==='heading'?{fontSize:15,bold:true,margin:[0,16,0,8]}:s.kind==='label'?{bold:true,margin:[0,9,0,4]}:{margin:[0,0,0,8]}),
    ...(s.id?{id:s.id}:{}),
@@ -71,7 +71,7 @@ export async function documentWord(sections,title) {
   children:s.url?[new ExternalHyperlink({link:s.url,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.jump?[new InternalHyperlink({anchor:s.jump,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.id&&index===0?[new Bookmark({id:s.id,children:[new TextRun(line)]})]
-   :[new TextRun({text:line,bold:s.kind==='label'})]
+   :s.runs?s.runs.map(r=>new TextRun({text:r.text,italics:r.italic===true})):[new TextRun({text:line,bold:s.kind==='label'})]
  })));
  const document=new Document({title,creator:'PhysioSidekick',description:'Selected personal learning records and linked evidence',styles:{default:{document:{run:{font:'Calibri',size:22,color:'173550'},paragraph:{spacing:{after:100,line:280}}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1000,right:1000,bottom:1000,left:1000}}},footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun('PhysioSidekick · '),new TextRun({children:[PageNumber.CURRENT]})]})]})},children}]});
  return new Uint8Array(await Packer.toArrayBuffer(document));

@@ -1,10 +1,10 @@
-import {buildQuery, doiURL, identifyPaper, plain, publicationWords, safeURL} from '../web/research.js';
+import {buildQuery, doiURL, identifyPaper, plain, publicationWords, safeURL,publicationDateRange} from '../web/research.js';
 
 export const OPENALEX_DAY_LIMIT = 40;
 export const OPENALEX_MINUTE_LIMIT = 4;
 const PAGE = 8, DAY = 86400000, MINUTE = 60000;
 const BUCKET = 'provider:openalex:anonymous:global:v1';
-const SELECT = 'id,doi,ids,title,publication_year,is_retracted,open_access,best_oa_location,primary_location,authorships';
+const SELECT = 'id,doi,ids,title,publication_year,is_retracted,open_access,best_oa_location,primary_location,authorships,type';
 
 export async function reserveOpenAlex(DB, now = Date.now()) {
   if (!DB?.prepare || !Number.isSafeInteger(now) || now < 0) throw Error('OpenAlex counter unavailable');
@@ -27,7 +27,8 @@ export async function reserveOpenAlex(DB, now = Date.now()) {
   return true;
 }
 
-export function openAlexQuery(term) {
+export function openAlexQuery(term, filters={}, now=new Date()) {
+  if(Object.keys(filters).some(k=>!['years','openAccess','sort'].includes(k))||![undefined,'','2','5'].includes(filters.years)||![undefined,true,false].includes(filters.openAccess)||![undefined,'relevance','newest'].includes(filters.sort)) throw Error('OpenAlex supports year, open-access and ordering filters only.');
   if (typeof term !== 'string') throw Error('Enter research keywords, DOI or PMID.');
   buildQuery(term);
   const exact=identifyPaper(term);
@@ -41,6 +42,11 @@ export function openAlexQuery(term) {
     url.searchParams.set('filter',`${exact.kind.toLowerCase()}:${exact.value}`);
   } else {
     url.searchParams.set('search',publicationWords(term).join(' '));
+    const clauses=[];
+    if(filters.openAccess===true)clauses.push('open_access.is_oa:true');
+    if(filters.years){const [since,until]=publicationDateRange(now,filters.years);clauses.push('from_publication_date:'+since,'to_publication_date:'+until);}
+    if(clauses.length)url.searchParams.set('filter',clauses.join(','));
+    if(filters.sort==='newest')url.searchParams.set('sort','publication_date:desc');
   }
   return {url,exact};
 }
@@ -65,7 +71,7 @@ export function openAlexResults(data, exact) {
     const oaURL=x.open_access?.is_oa===true && loc?.is_oa===true ?
       safe(loc.landing_page_url)||safe(loc.pdf_url) : null;
     const authors=Array.isArray(x.authorships)?x.authorships.slice(0,8).map(a=>text(a?.author?.display_name,100)).filter(Boolean):[];
-    papers.push({id:x.id,title,doi,pmid,authors,retracted:x.is_retracted===true,
+    papers.push({id:x.id,title,doi,pmid,authors,type:text(x.type,80),retracted:x.is_retracted===true,
       year:Number.isInteger(x.publication_year)&&x.publication_year>=1000&&x.publication_year<=9999?x.publication_year:null,
       source:text(x.primary_location?.source?.display_name,160),publisherURL:doiURL(doi),oaURL});
   }

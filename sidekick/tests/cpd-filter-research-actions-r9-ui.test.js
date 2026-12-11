@@ -78,21 +78,21 @@ test('saved search, research focus, and CPD filter safety with fictional records
   });
   await t.test('unapplied CPD edits block every export and Discard restores the actual selection',async()=>{
    await visit('#cpd');
-   $('#export-cpd').click();assert.equal(downloads.length,1);
+   $('#export-portfolio-print').click();assert.equal(downloads.length,1);
    type('#portfolio-term','knee');
    assert.match($('#portfolio-draft-status').textContent,/not been applied/);
    assert.match($('#portfolio-selection').textContent,/7 of 7/);
-   for(const id of ['export-cpd','export-portfolio-print','export-portfolio-word','export-portfolio-pdf']){
+   for(const id of ['export-portfolio-print','export-portfolio-word','export-portfolio-pdf']){
     assert.equal($('#'+id).disabled,true);$('#'+id).click();
    }
    assert.equal(downloads.length,1);
    $('#discard-portfolio-filter-edits').click();
    assert.equal($('#portfolio-term').value,'');
    assert.equal(document.activeElement,$('#apply-portfolio-filters'));
-   assert.equal($('#export-cpd').disabled,false);
+   assert.equal($('#export-portfolio-print').disabled,false);
    type('#portfolio-term','knee');submit('#portfolio-filters');
    assert.match($('#portfolio-selection').textContent,/1 of 7/);
-   $('#export-cpd').click();
+   $('#export-portfolio-print').click();
    assert.equal(downloads.length,2);
    const exported=await downloads[1].text();
    assert.match(exported,/FICTIONAL INCLUDED knee learning/);
@@ -106,7 +106,7 @@ test('saved search, research focus, and CPD filter safety with fictional records
    assert.equal($('#portfolio-term').value,'knee');
    assert.equal(document.activeElement,$('#apply-portfolio-filters'));
    assert.match($('#portfolio-selection').textContent,/1 of 7/);
-   assert.equal($('#export-cpd').disabled,true);
+   assert.equal($('#export-portfolio-print').disabled,true);
    $('#portfolio-current-year').click();
    assert.equal($('#portfolio-from').value,localDay(new Date(year,0,1)));
    assert.equal($('#portfolio-to').value,localDay(new Date(year,11,31)));

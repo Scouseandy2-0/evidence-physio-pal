@@ -163,9 +163,9 @@ test('a refused revision queue retains text and retry does not duplicate the new
   submit(ctx,'#revision-card-form');await flush(ctx);assert.equal(ctx.stored.studySets[0].cards.length,1);assert.equal(ctx.stored.studySets[0].cards[0].answer,'Edited answer');
  });
 });
-test('revision Markdown and deletion cannot silently omit or erase a dirty card draft',async()=>{
+test('revision document exports and deletion cannot silently omit or erase a dirty card draft',async()=>{
  await app('#paper/456',async()=>Response.json(payload(['456'])),async ctx=>{
-  await revisionDraft(ctx);ctx.document.querySelector('#export-study').click();assert.match(ctx.document.querySelector('#toast').textContent,/before exporting/);assert.ok(ctx.document.querySelector('#revision-card-form'));
+  await revisionDraft(ctx);ctx.document.querySelector('[data-document-format=pdf]').click();assert.match(ctx.document.querySelector('#toast').textContent,/before exporting/);assert.ok(ctx.document.querySelector('#revision-card-form'));
   ctx.document.querySelector('#remove-study').click();assert.match(ctx.document.querySelector('#toast').textContent,/before removing/);assert.equal(ctx.document.querySelector('dialog').open,false);
   ctx.document.querySelector('#cancel-study-card').click();assert.ok(ctx.document.querySelector('#keep-draft'));ctx.document.querySelector('#keep-draft').click();assert.equal(ctx.document.querySelector('#revision-question').value,'Fictional question?');
   ctx.document.querySelector('#cancel-study-card').click();ctx.document.querySelector('#discard-draft').click();assert.equal(ctx.document.querySelector('#revision-card-form'),null);await flush(ctx);assert.equal(ctx.stored.studySets[0].cards.length,0);
@@ -266,7 +266,7 @@ test('refused reading-basis edit restores the visible selection and saved snapsh
 test('invalid teaching duration survives navigation, blocks exports and can restore the saved value',async()=>{
  await app('#fcp',async()=>Response.json(payload([])),async ctx=>{
   await openFixtureTeaching(ctx);input(ctx,'#session-minutes','');assert.equal(ctx.document.querySelector('#session-minutes').getAttribute('aria-invalid'),'true');
-  ctx.document.querySelector('#export-teaching').click();assert.ok(ctx.document.querySelector('#session-duration-status'));assert.equal(ctx.stored.teachingPlans[0].minutes,15);
+  ctx.document.querySelector('[data-document-format=pdf]').click();assert.ok(ctx.document.querySelector('#session-duration-status'));assert.equal(ctx.stored.teachingPlans[0].minutes,15);
   ctx.location.hash='#fcp';await tick();await openFixtureTeaching(ctx);assert.equal(ctx.document.querySelector('#session-minutes').value,'');assert.match(ctx.document.querySelector('#session-duration-status').textContent,/has not been saved/);
   const event=new ctx.window.Event('beforeunload',{cancelable:true});ctx.window.dispatchEvent(event);assert.equal(event.defaultPrevented,true);
   ctx.document.querySelector('#restore-session-duration').click();assert.equal(ctx.document.querySelector('#session-minutes').value,'15');assert.equal(ctx.document.querySelector('#session-minutes').getAttribute('aria-invalid'),'false');
@@ -289,7 +289,7 @@ test('refused appraisal text stays separate from accepted notes, survives naviga
   ctx.document.querySelector('[data-open-appraisal]').click();await tick();refuseQueue(()=>input(ctx,'#appraisal-findings','Unqueued finding'));
   assert.equal(ctx.stored.appraisals[0].findings,'Accepted finding');assert.equal(ctx.document.querySelector('#unsubmitted-drafts').hidden,false);
   ctx.location.hash='#home';await tick();ctx.location.hash='#appraisal';await tick();assert.equal(ctx.document.querySelector('#appraisal-findings').value,'Unqueued finding');
-  ctx.document.querySelector('#export-appraisal').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
+  ctx.document.querySelector('[data-document-format=pdf]').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
   const panel=ctx.document.querySelector('[data-edit-draft]');panel.querySelector('button').click();await flush(ctx);assert.equal(ctx.stored.appraisals[0].findings,'Unqueued finding');assert.equal(ctx.document.querySelector('#unsubmitted-drafts').hidden,true);
  },{workspace:{...emptyWorkspace(),appraisals:[a]}});
 });
@@ -314,7 +314,7 @@ test('revision title autosave refusal cannot disappear on navigation or record e
  await app('#learn',async()=>Response.json(payload([])),async ctx=>{
   ctx.document.querySelector('[data-learn-tab="revision"]').click();ctx.document.querySelector('[data-new-study]').click();await tick();await flush(ctx);
   refuseQueue(()=>input(ctx,'#study-title','Unqueued revision title'));ctx.location.hash='#home';await tick();ctx.location.hash='#study';await tick();assert.equal(ctx.document.querySelector('#study-title').value,'Unqueued revision title');
-  ctx.document.querySelector('#export-study').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
+  ctx.document.querySelector('[data-document-format=pdf]').click();assert.match(ctx.document.querySelector('#toast').textContent,/unsaved text/);
   ctx.document.querySelector('[data-edit-draft] button').click();await flush(ctx);assert.equal(ctx.stored.studySets[0].title,'Unqueued revision title');
  });
 });
