@@ -1,0 +1,30 @@
+{
+  "kind": "career-main-schema-staging-local-guards",
+  "date": "2026-12-11",
+  "node": "v24.22.3",
+  "candidateManifestSHA256": "3a54fbf3d277638b262509fd2659645a263fd765686c6c7421ac3dedaf2fad9e",
+  "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+  "focusedChecks": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "scope": [
+      "real SQLite additive CREATE with pre-existing fictional record preservation",
+      "incompatible table/key rejection without repair",
+      "exact named main SQL and inactive-write allowlist; destructive/other-DB/traffic refusal",
+      "15 inherited bindings plus only explicit career flag; missing schema/changed code rejection"
+    ]
+  },
+  "sourceSHA256": {
+    "scripts/career-main-schema-guard.mjs": "9c96732ec5cd8376e90c8414044cb16c59255d804d8cdcec73a1790fca100079",
+    "scripts/prepare-career-inactive-candidate.mjs": "013b7a81ab3a4fc730f5d43a9d6b842499c60a08c4747802cd12266d2289bda8",
+    "scripts/career-main-version-form.mjs": "17c80e914ed5cbff63cefa414cb0e14c8205556a8741049a64a47d450fb706f8",
+    "scripts/stage-career-main-inactive.mjs": "b5978370706fd8cd5cce40e76dcd7522865ddc2e725cdf795ee923babf6c80de",
+    "tests/career-main-schema-staging.test.js": "c6f356e922cb396a2a9742232c4eb1dab5da461d17735cbcc6ede5e970dcc982"
+  },
+  "applicationRebuilt": false,
+  "closedHostedPilotRepeated": false,
+  "full938Repeated": false,
+  "providerCalls": 0,
+  "mainChangesExecuted": false
+}
