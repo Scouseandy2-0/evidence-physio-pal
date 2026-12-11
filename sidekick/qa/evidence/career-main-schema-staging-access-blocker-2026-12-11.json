@@ -1,0 +1,65 @@
+{
+  "kind": "career-main-schema-staging-access-blocker",
+  "date": "2026-12-11",
+  "preparedCheckpoint": "dfe7836e48f12d82dbbcc762a3cbf95469d89816",
+  "candidateManifestSHA256": "3a54fbf3d277638b262509fd2659645a263fd765686c6c7421ac3dedaf2fad9e",
+  "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+  "database": {
+    "id": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+    "name": "physiosidekick-preview-db"
+  },
+  "authorisation": {
+    "exactAdditiveSchema": true,
+    "oneInactiveCandidate": true,
+    "traffic": false,
+    "activation": false,
+    "backfill": false,
+    "destructiveMigration": false
+  },
+  "failure": {
+    "phase": "official CLI device OAuth result collection",
+    "class": "execution-environment-network-policy",
+    "message": "Unified exec process failed: Network access to \"https://dash.cloudflare.com:443\" was blocked by policy."
+  },
+  "officialCLIReadback": "You are not authenticated. Please run `wrangler login`.",
+  "runnerStarted": false,
+  "mainReadOnlyPreflightExecuted": false,
+  "mainSchemaExecuted": false,
+  "mainRecordWrites": false,
+  "assetRegistrationExecuted": false,
+  "candidateUploadExecuted": false,
+  "newCandidateID": null,
+  "trafficChanged": false,
+  "preserved": {
+    "lastAcceptedLiveVersion": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+    "lastAcceptedTrafficPercentage": 100,
+    "rollback": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+    "freshTrafficReadbackClaimed": false,
+    "acceptedArtifactsRebuilt": false,
+    "closedCareerPilotRepeated": false,
+    "stripeLifecycleRepeated": false,
+    "full938Repeated": false
+  },
+  "cleanup": {
+    "method": "Cloudflare Connected Applications UI",
+    "separateOwnerApproval": true,
+    "application": "Wrangler / workers.cloudflare.com",
+    "lastAccessedGMT": "2026-12-11 15:20",
+    "visiblePermissions": [
+      "Account Read",
+      "Workers Scripts Write",
+      "D1 Write"
+    ],
+    "revoked": true,
+    "absentAfterFreshReload": true,
+    "otherConnectionsRetained": [
+      "Cloudflare MCP Server",
+      "The Cloudflare CLI (cf)"
+    ],
+    "browserSignInsRetained": true,
+    "CLIlogoutClaimed": false,
+    "oldBearerRejectionClaimed": false
+  },
+  "next": "Resume the saved guarded runner only after permitted provider network access is available; no repeated code requests or security-control changes to evade this denial.",
+  "additionalSpendGBP": 0
+}

@@ -1,5 +1,43 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Approved career schema and inactive candidate · blocked before execution · 11 December 2026
+
+The owner accepted the protected promotion through `9581d533` and closed that
+release workstream. The exact additive career table on
+`physiosidekick-preview-db` (`c8e0f027-6af8-420a-891d-5a6bd80b1fbd`) and one
+inactive career candidate are now explicitly authorised, conditional on the
+recorded read-only schema/configuration preflight. Promotion and activation remain
+separate decisions; reuse floor `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` only
+within its recorded compatibility scope.
+
+Preparation is saved at `dfe7836e48f12d82dbbcc762a3cbf95469d89816`.
+The copy-only candidate is pinned by manifest SHA-256
+`3a54fbf3d277638b262509fd2659645a263fd765686c6c7421ac3dedaf2fad9e`:
+accepted corrected core/API, direct-export entry, existing 64 backing assets and
+33 unchanged overlays. Four focused safety checks passed; no accepted application
+rebuild, closed pilot, Stripe programme or 938-check rerun occurred.
+
+[Access-blocker and revocation receipt](../qa/evidence/career-main-schema-staging-access-blocker-2026-12-11.json):
+the owner approved the temporary four-scope grant, but collecting the CLI login
+result failed with an execution-environment network-policy denial for
+`https://dash.cloudflare.com:443`. Official Wrangler readback reports not
+authenticated. The staging runner never started: no main read-only preflight,
+DDL, backfill, asset registration, version upload or traffic change ran, and no
+new version ID exists.
+
+The owner separately approved revoking only Wrangler, last accessed 11 December
+15:20 GMT, with Account Read, Workers Scripts Write and D1 Write. Connected
+Applications confirmed its removal after a fresh reload; Cloudflare MCP Server
+and the separate cf CLI connection remain. Browser sign-ins were retained.
+This is provider UI revocation evidence, not an unavailable bearer-token replay.
+
+Resume only when the approved CLI has permitted provider network access. Do not
+mint more pairing codes to address the same policy denial, alter network/security
+controls, substitute an unreviewed dashboard upload, or partially apply the table
+while staging remains unavailable. Retain the prepared bytes and existing approvals.
+Do not spend further allowance investigating 72-hour credentials. The last accepted
+live version remains `8e5e9152` at 100%; it was not reverified in this blocked attempt.
+
 ## Protected core promoted · interrupted acceptance recovered · 11 December 2026
 
 The exact approved candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39` is at 100%.
@@ -29,8 +67,9 @@ change, feature activation, anatomy activity or additional spend occurred.
 
 **Latest owner programme:** retain the 32 sections and accepted evidence; last
 owner-reported allowance 22%, desired reserve about six percentage points. Live
-usage is not visible. Investigate bounded reusable access before establishing it;
-prepare main career schema/activation for separate approval. Continue genuinely
+usage is not visible. Retain browser sessions and stop bounded-credential research.
+Exact main career schema and inactive staging are approved; provider network access
+is blocked as recorded above. Activation remains separately gated. Continue genuinely
 outstanding non-anatomy work; existing device/reviewer/provider/passkey continuity
 gates remain. No repeated promotion approval or preview sign-in is needed now.
 
@@ -531,7 +570,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
 | 19 Stripe | Remaining authorised sandbox lifecycle COMPLETE: annual paid/renewal/replay/expiry/failure/recovery/terminal events, exact provider readbacks and app entitlement changes passed. Original DELETE stdout warning reproduced, corrected and verified with genuine cancellation. Accepted monthly partial and older checkout/refund/downgrade/export evidence retained. Exact fixture cleanup and current OAuth logout/revocation reported; earlier interrupted grant needs owner review. No live activation. |
-| 20 Sync/privacy | Hosted career pilot CLOSED. Exact offline main schema/candidate decision prepared with two guard checks and all 33 overlay matches; existing floor optional-row export evidence retained. No main query/schema/activation. Workspace saving remains deployed; library, goals and bookmark preference pilots retain separate gates. |
+| 20 Sync/privacy | Hosted career pilot CLOSED. Exact main additive schema and one inactive candidate approved; copy-only manifest 3a54fbf3 pinned with four new focused safety checks. Provider login collection blocked by network policy before the runner; no main query/schema/upload/activation. Temporary Wrangler grant revoked with reload proof. Workspace saving remains deployed; library, goals and bookmark preferences retain separate gates. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
@@ -543,7 +582,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
 | 30 Evidence | Closed sync/Stripe evidence retained. Exact flags-off core hosted receipt now complete, including candidate-to-floor same-D1 preservation, both asset attachments, fixture removal and OAuth server rejection 403/9109. Accepted 938 checks and sealed artifacts unchanged; no native/independent-human approval implied. |
 | 31 Order/gates | Stable 1a4cee63 preserved. Exact core hosted gate closed and separately authorised floor-first/candidate main inactive staging passed. New exact-ID promotion completed with recovered acceptance and OAuth revocation; main career schema, optional activation, billing and passkeys retain separate gates. Bounded reusable access proposal remains unestablished pending secure storage/injection. |
-| 32 Standing scope | Closed hosted core, career-sync and sandbox workstreams preserved. Remaining main staging/promotion, optional schema/activation, recovery continuity, native and independent review gates are separate. No current main upload/schema/traffic permission, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
+| 32 Standing scope | Closed release, hosted career pilot and Stripe workstreams preserved. Exact additive career table and one inactive candidate authorised, blocked before execution by provider network policy. No traffic/activation approval. No destructive migration/backfill/restore, other optional activation, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
 
@@ -552,14 +591,17 @@ post-checks are complete at `8e5e9152`, rollback `8a1c5c2e`; Wrangler-only serve
 revocation is verified and existing browser sessions are preserved. No deployment,
 login or promotion decision needs repeating. Remaining owner/external actions:
 
-- **Career sync:** review the exact [main schema/candidate decision](CAREER-SYNC-LOCAL-2026-12-10.md).
-  Two offline guards passed; all 33 current overlays match. A flag-only change cannot
-  activate the forced-off current entry. No main SQL, new candidate or activation
-  is authorised; reuse the existing compatible floor if its recorded evidence is accepted.
-- **Bounded authentication:** the [72-hour design](NONANATOMY-CORE-RELEASE-2026-12-11.md)
-  uses one-Worker Content Read-Only and a hard provider expiry. Secure executor
-  injection/persistence is unavailable; no credential is created or approval implied.
-  Existing browser access is retained, with no invented 72-hour session guarantee.
+- **Career sync:** exact additive main schema and one inactive candidate are approved.
+  Manifest `3a54fbf3` and four focused guard checks are saved; all 33 overlays match.
+  The runner has not executed because CLI credential collection was blocked by
+  environment network policy. No further owner approval or repeated tests fixes
+  that restriction. Once permitted access is restored, run the approved preflight
+  and guarded writer once; then present the exact new ID for separate promotion
+  and activation approval. Reuse floor `8a1c5c2e` within its accepted scope.
+- **Authentication:** the unused 15:20 GMT Wrangler grant was revoked with separate
+  owner approval and fresh reload proof. Existing browser sessions remain. Stop
+  72-hour credential investigation; do not issue replacement codes while the same
+  environment network-policy blocker remains.
 - **Devices:** use only the six cases in the existing Mac/iPhone walkthrough,
   updated to the current candidate. Keep previous acceptance and defer unavailable
   devices; no Mac Terminal/Cloudflare commands.

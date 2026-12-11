@@ -1,6 +1,44 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
-## Minimal career activation preparation · 11 December 2026
+## Approved career schema and inactive candidate · blocked before execution · 11 December 2026
+
+The owner accepted the protected promotion through `9581d533` and closed that
+release workstream. The exact additive career table on
+`physiosidekick-preview-db` (`c8e0f027-6af8-420a-891d-5a6bd80b1fbd`) and one
+inactive career candidate are now explicitly authorised, conditional on the
+recorded read-only schema/configuration preflight. Promotion and activation remain
+separate decisions; reuse floor `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` only
+within its recorded compatibility scope.
+
+Preparation is saved at `dfe7836e48f12d82dbbcc762a3cbf95469d89816`.
+The copy-only candidate is pinned by manifest SHA-256
+`3a54fbf3d277638b262509fd2659645a263fd765686c6c7421ac3dedaf2fad9e`:
+accepted corrected core/API, direct-export entry, existing 64 backing assets and
+33 unchanged overlays. Four focused safety checks passed; no accepted application
+rebuild, closed pilot, Stripe programme or 938-check rerun occurred.
+
+[Access-blocker and revocation receipt](../qa/evidence/career-main-schema-staging-access-blocker-2026-12-11.json):
+the owner approved the temporary four-scope grant, but collecting the CLI login
+result failed with an execution-environment network-policy denial for
+`https://dash.cloudflare.com:443`. Official Wrangler readback reports not
+authenticated. The staging runner never started: no main read-only preflight,
+DDL, backfill, asset registration, version upload or traffic change ran, and no
+new version ID exists.
+
+The owner separately approved revoking only Wrangler, last accessed 11 December
+15:20 GMT, with Account Read, Workers Scripts Write and D1 Write. Connected
+Applications confirmed its removal after a fresh reload; Cloudflare MCP Server
+and the separate cf CLI connection remain. Browser sign-ins were retained.
+This is provider UI revocation evidence, not an unavailable bearer-token replay.
+
+Resume only when the approved CLI has permitted provider network access. Do not
+mint more pairing codes to address the same policy denial, alter network/security
+controls, substitute an unreviewed dashboard upload, or partially apply the table
+while staging remains unavailable. Retain the prepared bytes and existing approvals.
+Do not spend further allowance investigating 72-hour credentials. The last accepted
+live version remains `8e5e9152` at 100%; it was not reverified in this blocked attempt.
+
+## Earlier offline career proposal · superseded by approval/status above
 
 The [held decision manifest](../release/career-main-activation-plan-2026-12-11.json)
 pins the exact main D1/table SQL, corrected accepted core/API and new opt-in entry,
