@@ -659,12 +659,12 @@
   "limitations": [
     "Original hosted Help loading delay is not reproduced or attributed. Same-tab navigation and controlled local delay are verified.",
     "Owner-observed red workspace outline was not reproduced; existing focus safeguards retained with explicit blue main focus-visible treatment.",
-    "Reference templates currently support journal articles only. Other publication types are explicitly flagged; do not claim their style formatting complete.",
     "Unstructured author names and unverified journal abbreviations require checking. No missing metadata is invented.",
     "Browser preference is device-specific; no new preference schema or activation.",
     "Cloudflare credential collection remains policy-blocked. No new authorisation attempts.",
     "OpenAlex and Crossref remain disabled in the deployed application; direct public endpoint success is not hosted operational evidence.",
-    "Full final regression and reproducible integrated release remain future gates after remaining refinement."
+    "Full final regression and reproducible integrated release remain future gates after remaining refinement.",
+    "Journal, whole-book and edited-book chapter templates now exist. Other types retain their deposited RIS type or an explicit generic warning; native Zotero/EndNote/Mendeley import acceptance is not claimed."
   ],
   "accepted938Rerun": false,
   "anatomyActivity": false,
@@ -681,7 +681,12 @@
     "https://www.ncbi.nlm.nih.gov/sites/books/NBK7282/",
     "https://guides.library.sc.edu/citation/ama",
     "https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios",
-    "https://support.google.com/chrome/answer/9658361"
+    "https://support.google.com/chrome/answer/9658361",
+    "https://apastyle.apa.org/style-grammar-guidelines/references/examples/book-references",
+    "https://apastyle.apa.org/style-grammar-guidelines/references/examples/edited-book-chapter-references",
+    "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+    "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+    "https://raw.githubusercontent.com/zotero/translators/master/RIS.js"
   ],
   "artifacts": {
     "learn-phone-before.png": {
@@ -713,7 +718,85 @@
       "path": "qa/evidence/premium-refinement-2026-12-11/filtered-reference-list.docx",
       "sha256": "27b857c0283e07e21f065e08fdc45d5c44ecb80100e5a02bbb9cc2e813b73004",
       "bytes": 10802
+    },
+    "student-unit.docx": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/student-unit.docx",
+      "bytes": 11919,
+      "sha256": "dc848c0f6a462f0fa0f6b6a99b201f3d5078f5568c90516749714a3c6d77af50"
+    },
+    "teaching-pack.pdf": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/teaching-pack.pdf",
+      "bytes": 34358,
+      "sha256": "2deac2f5166f22e54c4cb490f30b86b9b4145dc65672f29cad0f905549572c13"
+    },
+    "phone-research-filters-200.png": {
+      "path": "qa/evidence/premium-refinement-2026-12-11/phone-research-filters-200.png",
+      "bytes": 309521,
+      "sha256": "15ae0a83ff2f6128cc662d4262e6dcde84b5650136c145c243a47411e5b3e632"
     }
   },
-  "changedDocumentBundleSHA256": "07c3203bc06050ced9031f8634a9fd1c3dd14c217e1041e84732378b1ed56d8c"
+  "changedDocumentBundleSHA256": "07c3203bc06050ced9031f8634a9fd1c3dd14c217e1041e84732378b1ed56d8c",
+  "secondDelta": {
+    "scope": "Local implementation after a61634b; no new hosted, auth, schema, Stripe or anatomy work",
+    "browserBatches": [
+      {
+        "name": "premium-resource-documents-verified",
+        "successfulChecks": [
+          {
+            "name": "student-resource-Word-downloaded-and-parsed"
+          },
+          {
+            "name": "teaching-resource-PDF-downloaded-and-parsed"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "premium-openalex-ui-verified",
+        "successfulChecks": [
+          {
+            "name": "OpenAlex-page-failure-preserves-cards-without-auto-retry"
+          },
+          {
+            "name": "OpenAlex-applied-filter-pagination-deduplication-retraction-and-page-cap"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "premium-interface-polish-verified",
+        "successfulChecks": [
+          {
+            "name": "mobile-disclosure-filters-remain-available-at-enlarged-text"
+          },
+          {
+            "name": "desktop-research-filters-default-open"
+          },
+          {
+            "name": "numeric-reference-control-validates-and-hides-for-author-date-styles"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "genuineProviderReceipts": [
+      "premium-book-provider-2026-12-11.json",
+      "premium-openalex-pagination-provider-2026-12-11.json"
+    ],
+    "targetedChecks": [
+      "Book/edited-chapter formatting, missing metadata and editor roles",
+      "Typed reference-manager exports without workspace mutation",
+      "Student-unit and teaching-pack PDF/Word generation and actual browser download/parse",
+      "OpenAlex bounded pagination, applied-query continuity, duplicate retraction warning upgrade and no automatic retry",
+      "Provider Retry-After handling reproduced failing, corrected and reverified",
+      "Mobile filter disclosure at 200%, desktop filter visibility and numeric citation validation",
+      "Loading feedback does not cancel native navigation"
+    ],
+    "knownRemaining": [
+      "Independent style/content review and owner visual acceptance",
+      "Protected hosted genuine provider verification and activation approval",
+      "Final pinned integrated artifact and changed-functionality regression",
+      "Cloudflare schema and inactive staging remain blocked with existing approvals retained"
+    ]
+  }
 }

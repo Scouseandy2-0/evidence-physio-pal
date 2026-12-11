@@ -1,6 +1,7 @@
 import {buildQuery, doiURL, identifyPaper, plain, publicationWords, safeURL,publicationDateRange} from '../web/research.js';
 
 export const OPENALEX_DAY_LIMIT = 40;
+export const OPENALEX_MAX_PAGES = 3;
 export const OPENALEX_MINUTE_LIMIT = 4;
 const PAGE = 8, DAY = 86400000, MINUTE = 60000;
 const BUCKET = 'provider:openalex:anonymous:global:v1';
@@ -27,7 +28,13 @@ export async function reserveOpenAlex(DB, now = Date.now()) {
   return true;
 }
 
-export function openAlexQuery(term, filters={}, now=new Date()) {
+export async function deferOpenAlex(DB,seconds,now=Date.now()) {
+ if(!DB?.prepare||!Number.isSafeInteger(seconds)||seconds<1||seconds>1800||!Number.isSafeInteger(now))throw Error('Invalid provider backoff');
+ await DB.prepare('UPDATE publication_budgets SET updated_at=MAX(updated_at,?) WHERE subject_hash=?').bind(now+seconds*1000,BUCKET).run();
+}
+
+export function openAlexQuery(term, filters={}, now=new Date(), page=1) {
+  if(!Number.isInteger(page)||page<1||page>OPENALEX_MAX_PAGES)throw Error('Refine your OpenAlex search after three pages.');
   if(Object.keys(filters).some(k=>!['years','openAccess','sort'].includes(k))||![undefined,'','2','5'].includes(filters.years)||![undefined,true,false].includes(filters.openAccess)||![undefined,'relevance','newest'].includes(filters.sort)) throw Error('OpenAlex supports year, open-access and ordering filters only.');
   if (typeof term !== 'string') throw Error('Enter research keywords, DOI or PMID.');
   buildQuery(term);
@@ -35,7 +42,9 @@ export function openAlexQuery(term, filters={}, now=new Date()) {
   const url=new URL('https://api.openalex.org/works');
   url.searchParams.set('select',SELECT);
   url.searchParams.set('per_page',String(PAGE));
+  if(page>1)url.searchParams.set('page',String(page));
   if (exact) {
+    if(page!==1)throw Error('Exact paper lookups have one result page.');
     // OpenAlex filters parse commas and pipes after URL decoding. Unusual
     // DOI syntax stays available in the normal PubMed-index search.
     if (exact.kind==='DOI'&&!/^10\.\d{4,9}\/[a-z0-9._/()-]+$/i.test(exact.value)) throw Error('Use the primary search for this DOI.');

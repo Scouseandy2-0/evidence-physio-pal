@@ -230,14 +230,18 @@ function citationYear(indexYear,date) {
 }
 export function toRIS(papers) {
   const records = papers.map(p => {
-    const lines = ['TY  - JOUR'];
+    const rawType=Array.isArray(p.types)?p.types[0]:'';
+    const kind=({article:'JOUR',review:'JOUR','journal-article':'JOUR',book:'BOOK',monograph:'BOOK','edited-book':'BOOK','reference-book':'BOOK','book-chapter':'CHAP','book-section':'CHAP','proceedings-article':'CPAPER','conference-paper':'CPAPER',proceedings:'CONF',dissertation:'THES',dataset:'DATA',report:'RPRT','posted-content':'MANSCPT',preprint:'MANSCPT'})[String(rawType).toLowerCase()]||(!rawType||/journal article|randomized controlled trial|clinical trial|systematic review|meta-analysis/i.test(rawType)?'JOUR':'GEN');
+    const lines = ['TY  - '+kind];
     const field = (tag, value) => { if (value) lines.push(`${tag}  - ${value}`); };
     const title = risText(p.title);
     if (!title) throw new Error('A reference is missing its title.');
     field('TI', title);
     const authors = Array.isArray(p.authorList) ? p.authorList.map(risText).filter(Boolean) : [];
     for (const author of authors.length ? authors : [risText(p.authors)]) field('AU', author);
-    field('JO', risText(p.journal));
+    field(kind==='CPAPER'?'C3':kind==='CHAP'?'T2':'JO', risText(p.journal));
+    if(kind==='GEN'&&rawType)field('N1','Deposited publication type: '+risText(rawType)+'. Check the imported reference type.');
+    if(kind!=='JOUR'){field('PB',risText(p.publisher));field('CY',risText(p.publisherPlace));field('ET',risText(p.edition));for(const editor of Array.isArray(p.editors)?p.editors:[])field(kind==='BOOK'?'A3':'A2',risText(editor));}
     const date = risPublicationDate(p.date);
     field('PY', citationYear(p.year,p.date));
     field('DA', date?.ris);
@@ -254,7 +258,7 @@ export function toRIS(papers) {
     if (typeof p.pmid === 'string' && /^[1-9]\d{0,8}$/.test(p.pmid)) {
       field('UR', `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`);
       field('AN', p.pmid);
-    }
+    } else if(doiURL(p.doi))field('UR',doiURL(p.doi));
     if (p.retracted===true) field('N1', retractionNotice);
     lines.push('ER  - ');
     return lines.join('\r\n');
@@ -295,4 +299,12 @@ export function openAlexDOIPaper(p, now = new Date()) {
     openAccess:!!oa,retracted:p.retracted===true,fullText:oa,
     fullTextLinks:oa?[{url:oa,style:'full text',provider:'OpenAlex'}]:[],openAlexURL:p.id,
     recordURL:ref.url,indexedURL:p.id,retrievedAt:now.toISOString()};
+}
+
+// Keep earlier pages and upgrade a duplicate retraction warning without replacing
+// the saved paper or mixing an unrelated provider's records.
+export function mergeOpenAlexPapers(prior,incoming){
+ const result=prior.map(p=>({...p}));
+ for(const paper of incoming){const existing=result.find(p=>p.id===paper.id||(p.doi&&paper.doi&&p.doi.toLowerCase()===paper.doi.toLowerCase())||(p.pmid&&paper.pmid&&p.pmid===paper.pmid));if(existing){if(paper.retracted===true)existing.retracted=true;}else if(result.length<24)result.push({...paper});}
+ return result;
 }

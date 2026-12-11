@@ -15,20 +15,28 @@ import {unzipSync,strFromU8} from 'fflate';
 assert(process.env.SIDEKICK_QA_TOOLS,'Set SIDEKICK_QA_TOOLS to an existing local QA tools package directory.');
 const require=createRequire(resolve(process.env.SIDEKICK_QA_TOOLS,'package.json'));
 const {chromium}=require('playwright-core'),binary=require('@sparticuz/chromium');
+const polishOnly=process.argv[3]==='--polish';
+const paginationOnly=process.argv[3]==='--openalex';
+const resourcesOnly=process.argv[3]==='--resources';
 const metadataOnly=process.argv[3]==='--metadata';
-const finish=metadataOnly||process.argv[3]==='--finish';
+const finish=polishOnly||paginationOnly||resourcesOnly||metadataOnly||process.argv[3]==='--finish';
 const remaining=finish||process.argv[3]==='--remaining';
 const app=resolve('web'),out=resolve(process.argv[2]);await mkdir(out,{recursive:true});
 const workspace=emptyWorkspace();const paper=normalizePaper({source:'MED',id:'999999987',title:'Fictional shoulder rehabilitation review',pubYear:'2026',authorString:'Example A, Researcher B',journalTitle:'Fictional Journal',doi:'10.1234/fictional'});
 workspace.saved=[paper,normalizePaper({source:'MED',id:'999999986',title:'EXCLUDED REFERENCE FIXTURE',pubYear:'2025',authorString:'Other A'})];workspace.appraisals=[newAppraisal(paper)];
 const teaching=newTeachingPlan();teaching.title='Fictional team teaching';workspace.teachingPlans=[teaching];workspace.studySets=[newStudySet()];
 const account={id:'fictional-visual-qa',name:'Fictional visual review'},checks=[],errors=[],providerRequests=[];
-let delayedHelp=false;
+let delayedHelp=false,failedPage=false;
 const server=createServer(async(req,res)=>{try{
  const path=new URL(req.url,'http://local').pathname;
  if(path.startsWith('/api/')){const chunks=[];for await(const c of req)chunks.push(c);const input=chunks.length?JSON.parse(Buffer.concat(chunks)):{};let data;
  if(path==='/api/research'){
-  providerRequests.push(input);data=input.provider==='openalex'?{provider:'OpenAlex',doiWorkspace:false,papers:[]}:{matched:true,doi:paper.doi,status:'unknown',notices:[],metadata:{doi:paper.doi,title:paper.title,type:'journal-article',journal:paper.journal,year:'2026',date:'2026',authors:[{family:'Example',given:'Alice'},{family:'Researcher',given:'Ben'}]}};
+  providerRequests.push(input);
+  if(paginationOnly&&input.provider==='openalex'){
+   if(input.cursor==='openalex:2'&&!failedPage){failedPage=true;res.writeHead(503,{'content-type':'application/json'});res.end(JSON.stringify({error:'Fictional upstream outage'}));return;}
+   const page=input.cursor==='*'?1:Number(input.cursor.split(':')[1]),start=page===1?1:page===2?8:16;
+   data={provider:'OpenAlex',doiWorkspace:false,nextCursor:page<3?'openalex:'+(page+1):null,papers:Array.from({length:page===3?3:8},(_,i)=>({id:'https://openalex.org/W'+(start+i),doi:'10.1234/oa'+(start+i),title:'Fictional OpenAlex '+(start+i),authors:[],retracted:page===2&&i===0}))};
+  }else data=input.provider==='openalex'?{provider:'OpenAlex',doiWorkspace:false,papers:[]}:{matched:true,doi:paper.doi,status:'unknown',notices:[],metadata:{doi:paper.doi,title:paper.title,type:'journal-article',journal:paper.journal,year:'2026',date:'2026',authors:[{family:'Example',given:'Alice'},{family:'Researcher',given:'Ben'}]}};
  }else data=path==='/api/account'?{mode:'single',account,preview:true}:path==='/api/workspace'?{account,revision:0,workspace,membership:{kind:'owner'},updatedAt:'2026-12-11T12:00:00Z'}:{plan:'free',billingEnabled:false};
  res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(data));return;
  }
@@ -68,6 +76,18 @@ try{
  }
  if(metadataOnly){
  await page.goto(origin+'/#library');await page.locator('[data-detail]').first().click();await page.locator('#check-doi-status').click();await page.locator('#doi-bibliographic-metadata').waitFor();assert.match(await page.locator('#doi-bibliographic-metadata').innerText(),/Alice Example/);await page.locator('[data-copy]').first().click();await page.locator('#reference-style').selectOption('apa');assert.match(await page.locator('#reference-preview').innerText(),/Example, A., & Researcher, B./);assert.equal(await page.locator('#reference-copy-text').isDisabled(),false);await page.screenshot({path:join(out,'reference-preview.png'),fullPage:true});record('matching-DOI-metadata-preview-and-structured-name-citation');
+ }else if(polishOnly){
+ await page.setViewportSize({width:390,height:844});await page.goto(origin+'/#research');assert.equal(await page.locator('.filter-disclosure').getAttribute('open'),null);assert.equal(await page.locator('#year-filter').isVisible(),false);await page.locator('.filter-disclosure summary').click();assert.equal(await page.locator('#year-filter').isVisible(),true);await page.evaluate(()=>document.documentElement.style.fontSize='200%');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:join(out,'phone-research-filters-200.png'),fullPage:true});record('mobile-disclosure-filters-remain-available-at-enlarged-text');
+ await page.setViewportSize({width:1366,height:900});await page.goto(origin+'/#research');assert.notEqual(await page.locator('.filter-disclosure').getAttribute('open'),null);record('desktop-research-filters-default-open');
+ await page.goto(origin+'/#library');await page.locator('[data-copy]').first().click();await page.locator('#reference-style').selectOption('vancouver');assert.equal(await page.locator('#reference-number-field').isVisible(),true);await page.locator('#reference-number').fill('7');assert.equal(await page.locator('#reference-copy-text').isDisabled(),false);await page.locator('#reference-number').fill('0');assert.equal(await page.locator('#reference-copy-text').isDisabled(),true);await page.locator('#reference-style').selectOption('apa');assert.equal(await page.locator('#reference-number-field').isVisible(),false);record('numeric-reference-control-validates-and-hides-for-author-date-styles');
+ }else if(paginationOnly){
+ await page.goto(origin+'/#research');await page.locator('#research-search [name=topic]').fill('shoulder');await page.locator('#year-filter').selectOption('2');await page.locator('#open-access').check();await page.locator('#openalex-panel summary').click();await page.locator('#openalex-search').click();await page.locator('#openalex-more').waitFor();assert.equal(await page.locator('#openalex-results li').count(),8);
+ await page.locator('#research-search [name=topic]').fill('UNSENT OTHER TOPIC');await page.locator('#year-filter').selectOption('5');await page.locator('#openalex-more').click();await page.locator('#openalex-status').filter({hasText:'Fictional upstream outage'}).waitFor();assert.equal(await page.locator('#openalex-results li').count(),8);assert.equal(providerRequests.length,2);record('OpenAlex-page-failure-preserves-cards-without-auto-retry');
+ await page.locator('#openalex-more').click();await page.locator('#openalex-results li').nth(14).waitFor();assert.equal(await page.locator('#openalex-results li').count(),15);assert.equal(providerRequests[2].term,'shoulder');assert.deepEqual(providerRequests[2].filters,{years:'2',openAccess:true,sort:'relevance'});assert.match(await page.locator('#openalex-results').innerText(),/Marked retracted/);
+ await page.locator('#openalex-more').click();await page.locator('#openalex-results li').nth(17).waitFor();assert.equal(await page.locator('#openalex-more').count(),0);assert.equal(await page.locator('#openalex-results li').count(),18);record('OpenAlex-applied-filter-pagination-deduplication-retraction-and-page-cap');
+ }else if(resourcesOnly){
+ await page.goto(origin+'/#learn');await page.locator('[data-open-unit]').first().click();await page.locator('#unit-word').click();const unitLink=page.locator('#resource-download a');await unitLink.waitFor();let pending=page.waitForEvent('download');await unitLink.click();const unit=await pending,unitPath=join(out,'student-unit.docx');await unit.saveAs(unitPath);const xml=strFromU8(unzipSync(await readFile(unitPath))['word/document.xml']);assert.match(xml,/Finding real research papers/);assert.match(xml,/review/i);assert.match(xml,/https:\/\//);await page.locator('.dialog-close').click();record('student-resource-Word-downloaded-and-parsed');
+ await page.goto(origin+'/#fcp');await page.locator('[data-open-pack]').first().click();await page.locator('#pack-pdf').click();const packLink=page.locator('#resource-download a');await packLink.waitFor();pending=page.waitForEvent('download');await packLink.click();const pack=await pending,packPath=join(out,'teaching-pack.pdf');await pack.saveAs(packPath);const extracted=execFileSync('pdftotext',[packPath,'-'],{encoding:'utf8'});assert.match(extracted,/Knee OA/);assert.match(extracted,/review/i);record('teaching-resource-PDF-downloaded-and-parsed');
  }else{
  await page.goto(origin+'/#learn');await page.getByRole('tab',{name:'My revision',exact:true}).click();await page.locator('[data-open-study]').first().click();assert.equal(await page.locator('[data-document-format=pdf]').isDisabled(),true);assert.match(await page.locator('.learning-exports').innerText(),/Add a revision card/);assert.equal(await page.locator('dialog[open]').count(),0);record('empty-revision-export-guard');
  await page.goto(origin+'/#home');await page.keyboard.press('Tab');const focus=await page.evaluate(()=>({style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth}));assert.notEqual(focus.style,'none');record('keyboard-focus-visible',focus);

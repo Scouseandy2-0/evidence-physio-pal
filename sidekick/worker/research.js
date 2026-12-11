@@ -1,12 +1,12 @@
 import {lookupCrossrefStatus} from './crossref.js';
-import {openAlexQuery,openAlexResults,reserveOpenAlex} from './openalex.js';
+import {openAlexQuery,openAlexResults,reserveOpenAlex,deferOpenAlex,OPENALEX_MAX_PAGES} from './openalex.js';
 import { publicationBudget } from './publication-budget.js';
 import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange, publicationWords } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
 const PAGE_SIZE = 8;
 const cache = new Map();
 const pending = new Map();
-const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store, private', 'x-content-type-options': 'nosniff' } });
+const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'cache-control': 'no-store, private', 'x-content-type-options': 'nosniff', ...headers } });
 export function pubmedQuery(term, filters = {}, now = new Date()) {
   buildQuery(term, filters, now); // Share input validation and exact-identifier rules.
   const exact = identifyPaper(term);
@@ -164,19 +164,19 @@ function openAlexTTL(headers){
 }
 // Only fixed classifications cross this boundary. Never forward upstream
 // bodies, exception messages, request headers, credentials or Cloudflare logs.
-function openAlexFailure(code, status=503) {
+function openAlexFailure(code, status=503, seconds=null) {
   const error = status===429
     ? 'OpenAlex search is at its limit. Use the normal search or try again later.'
     : 'OpenAlex search is unavailable. Your normal search is unchanged.';
-  return json({error,code},status);
+  return json({error,code},status,seconds?{'retry-after':String(seconds)}:{});
 }
 
 async function openAlexSearch(request,env,input) {
   if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email'))
     return json({error:'Sign in to use the OpenAlex pilot.'},401);
   if (env.OPENALEX_PILOT!=='true') return openAlexFailure('OPENALEX_DISABLED');
-  if (input.cursor!=='*') return json({error:'OpenAlex currently supports the first page only. Refine the topic or open its source record.'},400);
-  let query;try {query=openAlexQuery(input.term,input.filters);}catch(error){return json({error:error.message},400);}
+  const page=input.cursor==='*'?1:/^openalex:[23]$/.test(input.cursor)?Number(input.cursor.split(':')[1]):0;
+  let query;try {query=openAlexQuery(input.term,input.filters,new Date(),page);}catch(error){return json({error:error.message},400);}
   const secret=env.OPENALEX_API_KEY;
   // The keyed QA fixture must prove the binding reached the actual Worker.
   if (env.OPENALEX_REQUIRE_KEY==='true' && secret===undefined)
@@ -188,7 +188,7 @@ async function openAlexSearch(request,env,input) {
   const denied=await publicationBudget(request,env);if(denied)return denied;
   const key=query.exact?`${query.exact.kind}:${query.exact.value.toLowerCase()}`:null;
   const ready=key&&openAlexExactCache.get(key);
-  const reply=papers=>json({provider:'OpenAlex',doiWorkspace:env.DOI_WORKSPACE==='true',papers});
+  const reply=(papers,paging={})=>json({provider:'OpenAlex',doiWorkspace:env.DOI_WORKSPACE==='true',papers,...paging});
   if (ready && ready.until>Date.now() && (!secret || !JSON.stringify(ready.papers).includes(secret))) return reply(ready.papers);
   if(ready)openAlexExactCache.delete(key);
   try {
@@ -210,7 +210,11 @@ async function openAlexSearch(request,env,input) {
     if(!response.ok){
       void response.body?.cancel().catch(()=>{});
       if(response.status>=300&&response.status<400) return openAlexFailure('OPENALEX_UPSTREAM_REDIRECT');
-      if(response.status===429) return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429);
+      if(response.status===429){
+        const raw=response.headers.get('retry-after'),now=Date.now(),until=Number(raw)>0?now+Number(raw)*1000:Date.parse(raw??'');
+        if(Number.isFinite(until)&&until>now){const seconds=Math.min(1800,Math.max(1,Math.ceil((until-now)/1000)));try{await deferOpenAlex(env.DB,seconds,now);}catch{return openAlexFailure('OPENALEX_APP_BUDGET');}return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429,seconds);}
+        return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429);
+      }
       if(response.status===401||response.status===403){
         if(response.headers.get('cf-mitigated')==='challenge') return openAlexFailure('OPENALEX_EDGE_CHALLENGE');
         const media=(response.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
@@ -220,13 +224,15 @@ async function openAlexSearch(request,env,input) {
       if(response.status>=500) return openAlexFailure('OPENALEX_UPSTREAM_HTTP_5XX');
       return openAlexFailure('OPENALEX_UPSTREAM_HTTP_OTHER');
     }
-    let papers;
+    let papers,paging;
     try {
       const data=await readPublicationJSON(response,256*1024);
       // Do not accept credentials echoed by a malformed upstream in selected
       // metadata (including result strings later saved or exported by clients).
       if(secret && JSON.stringify(data).includes(secret)) return openAlexFailure('OPENALEX_RESPONSE');
       papers=openAlexResults(data,query.exact);
+      const total=Number.isSafeInteger(data.meta?.count)&&data.meta.count>=0?data.meta.count:null;
+      paging={page,total,nextCursor:!query.exact&&page<OPENALEX_MAX_PAGES&&data.results.length===8&&(total===null||page*8<total)?'openalex:'+(page+1):null};
       if(secret && JSON.stringify(papers).includes(secret)) return openAlexFailure('OPENALEX_RESPONSE');
     }catch{return openAlexFailure(controller.signal.aborted?'OPENALEX_TIMEOUT':'OPENALEX_RESPONSE');}
     const ttl=key&&papers.length?openAlexTTL(response.headers):0;
@@ -234,6 +240,6 @@ async function openAlexSearch(request,env,input) {
       if(openAlexExactCache.size>=64)openAlexExactCache.delete(openAlexExactCache.keys().next().value);
       openAlexExactCache.set(key,{until:Date.now()+ttl,papers});
     }
-    return reply(papers);
+    return reply(papers,paging);
   }finally{clearTimeout(timer);}
 }

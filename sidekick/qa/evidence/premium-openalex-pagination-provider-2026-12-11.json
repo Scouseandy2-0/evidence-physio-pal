@@ -1,0 +1,59 @@
+{
+  "scope": "genuine anonymous OpenAlex basic page two from local executor; not hosted application",
+  "date": "2026-12-11",
+  "status": 200,
+  "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cids%2Ctitle%2Cpublication_year%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cprimary_location%2Cauthorships%2Ctype&per_page=8&page=2&search=shoulder+rehabilitation",
+  "appDayLimit": 40,
+  "appMinuteLimit": 4,
+  "total": 232141,
+  "records": [
+    {
+      "id": "https://openalex.org/W4243855896",
+      "doi": "10.5005/jp/books/12869_245",
+      "title": "Shoulder Rehabilitation",
+      "type": "book-chapter"
+    },
+    {
+      "id": "https://openalex.org/W4416993505",
+      "doi": "10.5772/intechopen.1011398",
+      "title": "Shoulder Rehabilitation",
+      "type": "book-chapter"
+    },
+    {
+      "id": "https://openalex.org/W4247887956",
+      "doi": "10.1053/otsm.2000.17775",
+      "title": "Shoulder rehabilitation strategies,guidelines, and practice",
+      "type": "article"
+    },
+    {
+      "id": "https://openalex.org/W377727847",
+      "doi": "10.1055/b-002-52052",
+      "title": "Shoulder Rehabilitation: Non-Operative Treatment",
+      "type": "book"
+    },
+    {
+      "id": "https://openalex.org/W2153081145",
+      "doi": "10.1109/icar.2005.1507459",
+      "title": "Design of an arm exoskeleton with scapula motion for shoulder rehabilitation",
+      "type": "conference-paper"
+    },
+    {
+      "id": "https://openalex.org/W4233305650",
+      "doi": "10.1016/s0278-5919(20)31209-6",
+      "title": "Shoulder Rehabilitation",
+      "type": "article"
+    },
+    {
+      "id": "https://openalex.org/W2981127584",
+      "doi": "10.3390/electronics8101178",
+      "title": "Wearable Augmented Reality Application for Shoulder Rehabilitation",
+      "type": "article"
+    },
+    {
+      "id": "https://openalex.org/W2940475535",
+      "doi": "10.3390/info10050154",
+      "title": "Review of the Augmented Reality Systems for Shoulder Rehabilitation",
+      "type": "article"
+    }
+  ]
+}

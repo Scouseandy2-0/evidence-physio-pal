@@ -36,3 +36,17 @@ export function learningSections(kind,record,now=new Date()){
  }
  return out;
 }
+
+// Render the existing authored resource export into readable document sections.
+// Content, source locations and review caveats are retained; no generated advice.
+export function resourceDocumentSections(markdown,title) {
+ if(typeof markdown!=='string'||!markdown.trim()||markdown.length>200000||typeof title!=='string'||!title.trim())throw Error('Choose a complete learning resource.');
+ const sections=[{kind:'title',text:title},{kind:'text',text:'PhysioSidekick · Learning resource · Review status and source limitations are retained below.'}];
+ const plain=value=>value.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'$1 ($2)');
+ for(const line of markdown.split(/\r?\n/)){
+  const value=line.trim();if(!value)continue;
+  const heading=/^(#{1,3})\s+(.+)$/.exec(value);if(heading){if(heading[1].length===1&&heading[2]===title)continue;sections.push({kind:'heading',level:heading[1].length>1?2:1,text:plain(heading[2])});}
+  else sections.push({kind:'text',text:plain(value.replace(/^[-*] /,'• '))});
+ }
+ return sections;
+}

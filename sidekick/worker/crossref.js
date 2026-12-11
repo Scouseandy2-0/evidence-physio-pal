@@ -50,9 +50,10 @@ export function crossrefPublicationMetadata(data,doi) {
     if(x.length>2){const d=new Date(Date.UTC(x[0],x[1]-1,x[2]));if(d.getUTCMonth()!==x[1]-1||d.getUTCDate()!==x[2])return '';}
     return x.map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join('-');};
   const authors=(Array.isArray(r.author)?r.author:[]).slice(0,100).map(a=>({family:text(a?.family,160),given:text(a?.given,160),name:text(a?.name,200)})).filter(a=>a.family||a.given||a.name);
+  const editors=(Array.isArray(r.editor)?r.editor:[]).slice(0,100).map(a=>({family:text(a?.family,160),given:text(a?.given,160),name:text(a?.name,200)})).filter(a=>a.family||a.given||a.name);
   const published=date('published')||date('issued')||date('published-online')||date('published-print');
   const result={doi,title:first(r.title),type:text(r.type,80),authors,authorsTruncated:(r.author?.length??0)>100,
-    journal:first(r['container-title']),publisher:text(r.publisher,240),date:published,year:published.slice(0,4),
+    journal:first(r['container-title']),publisher:text(r.publisher,240),publisherPlace:text(r['publisher-location'],160),edition:text(typeof r.edition==='number'?String(r.edition):r.edition,80),editors,date:published,year:published.slice(0,4),
     volume:text(r.volume,40),issue:text(r.issue,40),pages:text(r.page,100),articleNumber:text(r['article-number'],100)};
   result.missing=['title','authors','year'].filter(k=>!result[k]?.length);
   return result;

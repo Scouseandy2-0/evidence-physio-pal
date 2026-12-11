@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "scope": "genuine direct Crossref book metadata; local executor, not hosted app",
+  "status": 200,
+  "metadata": {
+    "doi": "10.1037/0000168-000",
+    "title": "The psychology of prejudice: From attitudes to social action (2nd ed.).",
+    "type": "book",
+    "authors": [
+      {
+        "family": "Jackson",
+        "given": "Lynne M.",
+        "name": ""
+      }
+    ],
+    "authorsTruncated": false,
+    "journal": "",
+    "publisher": "American Psychological Association",
+    "publisherPlace": "Washington",
+    "edition": "",
+    "editors": [],
+    "date": "2020",
+    "year": "2020",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "articleNumber": "",
+    "missing": []
+  },
+  "apa": {
+    "text": "Jackson, L. M. (2020). The psychology of prejudice: From attitudes to social action (2nd ed.).. American Psychological Association. https://doi.org/10.1037/0000168-000",
+    "runs": [
+      {
+        "text": "Jackson, L. M. (2020). "
+      },
+      {
+        "text": "The psychology of prejudice: From attitudes to social action (2nd ed.).",
+        "italic": true
+      },
+      {
+        "text": ". "
+      },
+      {
+        "text": "American Psychological Association. https://doi.org/10.1037/0000168-000"
+      }
+    ],
+    "inText": "(Jackson, 2020)",
+    "notes": [
+      "Check the edition and year against the book’s title/copyright page."
+    ],
+    "complete": false,
+    "type": "book"
+  }
+}

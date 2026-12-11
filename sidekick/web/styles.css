@@ -273,3 +273,7 @@ main:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
 @media(max-width:700px){.card{padding:20px}.resource-grid,.cards{gap:20px}.app-footer-links{grid-template-columns:minmax(0,1fr)}.button-row{gap:12px 16px}.form-row{grid-template-columns:minmax(0,1fr)}}
 
 .navigation-loading{margin:16px 24px;padding:16px;line-height:1.6}
+
+.filter-disclosure>summary{cursor:pointer;font-weight:700;line-height:1.5;min-height:44px;padding-block:8px}.filter-disclosure[open]>summary{margin-bottom:16px}.filter-disclosure-body{min-width:0}
+
+#reference-number-field[hidden]{display:none}

@@ -1,5 +1,38 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Continued premium refinement · local verified delta · 11 December 2026
+
+Checkpoint `a61634b` preserves the first 97 local browser checks and artifacts.
+The next verified local delta adds books/edited-book chapter formats, explicit
+numeric citation controls, typed export-only reference-manager metadata, and
+Word/PDF downloads for existing student units and teaching packs. Actual resource
+files were downloaded and parsed. Existing authored content/review caveats and
+workspace records are retained; no anatomy content was developed or processed.
+
+OpenAlex now supports three explicitly requested pages of eight results within
+unchanged global 4/minute and 40/day caps. The original term/applied filters survive
+draft edits, duplicates are merged and retraction warnings can only strengthen.
+A failed follow-up keeps earlier cards; no automatic retry occurs. A genuine
+anonymous public page-two query returned HTTP 200. A fixture reproduced ignored
+provider Retry-After; the bounded time fence and response header now pass that
+original check. Crossref genuine book metadata also returned HTTP 200; missing
+edition data stays missing rather than being inferred from a style example.
+
+Seven additional focused local browser checks passed for resource downloads,
+pagination/error recovery and mobile/numeric controls. Phone research filters
+start collapsed but remain available at 200%; desktop filters remain open.
+These are Chromium emulation/fictional-API checks, not hosted activation, native
+Safari/Chrome acceptance or independent review. Evidence is appended to the
+existing local receipt. Original hosted Help latency/red-outline cause remains
+unattributed. The journal-only and remaining-resource-export limitations in the
+earlier narrative below are superseded by this delta.
+
+Cloudflare remains paused; the stable deployment and exact approved career
+package are preserved. No new authentication, schema, billing, paywall or feature
+activation, supplier action, new package, public access or expenditure occurred.
+Remaining local release integration must retain sealed auth and existing rollback;
+new hosted/staging/promotion/activation decisions remain separate.
+
 ## Premium refinement programme · local verified checkpoint · 11 December 2026
 
 The owner’s 18:41 continuation supersedes earlier continuation scripts while
@@ -620,36 +653,36 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | --- | --- |
 | 1 Vision | Retained: lifelong companion, three preferences, two subscriptions, five shared pillars. |
 | 2 Starting point | Accepted fddf8ad hosted completion preserved; explicit inventory/staging decisions recorded and main pair staged with exact source/config readback. |
-| 3 Preserve work | Existing work retained; 900 final automated checks pass on the current feature tree. Historical hosted/device evidence retains its exact scope. |
+| 3 Preserve work | Accepted 938 base regression checks and earlier evidence preserved. Premium refinement has targeted unit/document/browser verification; the final integrated non-anatomy regression is still a release gate. |
 | 4 Architecture | One coherent integrated static release prepared on exact sealed auth/API code. Old sealed rollback now hosted-verified; no intermediate main promotion needed. Historical 404 cause remains unattributed. |
 | 5 Asset baseline | Owner accepted exact 64-file/33-override forward baseline with explicit historical uncertainty. Complete manifest/completion attachment receipts verified for both main versions; no historical equivalence claim. |
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
 | 8 Release engineering | Exact core 2026697d hosted fixture closed. Separately approved main floor 8a1c5c2e then candidate 8e5e9152 staged inactive once; all three stored modules per phase, full 64-path completion, 33 overlays, all 15 inherited bindings and runtime/security settings verified. Three new staging safety checks passed; accepted artifacts/938 checks untouched. |
-| 9 Promotion | Existing integrated 1a4cee63 remains at 100%, same deployment through nine staging confirmations; old floor 5ed77f21 retained. Exact new candidate 8e5e9152 promoted once to 100%; post-checks recovered after usage interruption. Floor 8a1c5c2e retained; Wrangler server authorisation removed with separate owner approval and fresh reload proof. |
+| 9 Promotion | Stable protected 8e5e9152 remains the accepted 100% release; compatible 8a1c5c2e and older versions retained. No premium refinement traffic/upload action occurred. |
 | 10 Career pathways | Student/Professional/Advanced dashboards verified on promoted protected preview; original browser preference restored. Native acceptance remains separate. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
 | 12 Unified workflow | Hosted real fictional save/appraisal/linked-CPD progress and duplicate-safe resume passed, with synthetic research interception. Earlier actual filtered PDF/Word evidence retained; no real entitlement claim. |
-| 13 Providers/DOI | Existing tests/caps retained; provider and typed-write pilots remain off and separately gated. |
+| 13 Providers/DOI | Gated OpenAlex filters/pagination and Crossref bibliographic/update metadata implemented locally; genuine direct public requests succeeded. Existing caps retained, Retry-After handling verified. Protected hosted verification and separate activation remain open. |
 | 14 OpenAthens | Existing fixed NHS/MyAthens links retained. No credential/session handling or institution-specific Redirector enabled; written commercial/library permission missing. |
 | 15 GetFTR | Dot's existing enquiry watch unchanged; no duplicate monitoring or contact. |
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
-| 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
+| 18 Portfolio | Accepted filtered portfolio exports preserved. New filtered reference Word/PDF and existing-resource Word/PDF were downloaded and parsed locally; native-device and independent formatting acceptance remain separate. |
 | 19 Stripe | Remaining authorised sandbox lifecycle COMPLETE: annual paid/renewal/replay/expiry/failure/recovery/terminal events, exact provider readbacks and app entitlement changes passed. Original DELETE stdout warning reproduced, corrected and verified with genuine cancellation. Accepted monthly partial and older checkout/refund/downgrade/export evidence retained. Exact fixture cleanup and current OAuth logout/revocation reported; earlier interrupted grant needs owner review. No live activation. |
-| 20 Sync/privacy | Hosted career pilot CLOSED. Exact main additive schema and one inactive candidate approved; copy-only manifest 3a54fbf3 pinned with four new focused safety checks. Provider login collection blocked by network policy before the runner; no main query/schema/upload/activation. Temporary Wrangler grant revoked with reload proof. Workspace saving remains deployed; library, goals and bookmark preferences retain separate gates. |
-| 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
+| 20 Sync/privacy | Hosted career pilot closed. Exact main additive schema and one inactive candidate approved but provider credential collection remains policy-blocked; no main changes. Existing library/learning local pilots retain separate hosted/schema/activation gates. |
+| 21 UX | Shared blue spacing/card/action rules, grouped footer, information layouts, installation page, same-tab loading feedback and mobile filter disclosure corrected locally. 104 distinct local browser checks across first/second delta; actual owner visual acceptance remains open. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
 | 24 Governance | Exact existing ten clinical/education drafts and reviewer packets retained. Updated core/package and security delta are identifiable; qualified independent decisions, supplier/privacy evidence and native acceptance remain open. No outreach or approvals fabricated. |
-| 25 Security | 938 final checks pass. Dev-only css-what security failures reproduced and patched; audit reports zero known advisories. Raw/main passkey source remains blocked, including newly stale owner lock pin. Existing auth/continuity gates intact. |
+| 25 Security | Existing auth/KDF/session/record safeguards remain unchanged; no raw passkey source compiled. Recovery continuity/native/free-CPU and independent gates remain. No new dependency packages; accepted security correction retained. |
 | 26 Finance | £0 incremental spend. Commits skip Actions; tests run locally. No suppliers, upgrades, live billing or agents. |
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
-| 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
+| 29 Efficiency | No closed pilot/Stripe/938-check repeat. New changed-functionality checks and 104 local browser cases preserve prior passes, with explicit failing reproductions for actual corrections. |
 | 30 Evidence | Closed sync/Stripe evidence retained. Exact flags-off core hosted receipt now complete, including candidate-to-floor same-D1 preservation, both asset attachments, fixture removal and OAuth server rejection 403/9109. Accepted 938 checks and sealed artifacts unchanged; no native/independent-human approval implied. |
-| 31 Order/gates | Stable 1a4cee63 preserved. Exact core hosted gate closed and separately authorised floor-first/candidate main inactive staging passed. New exact-ID promotion completed with recovered acceptance and OAuth revocation; main career schema, optional activation, billing and passkeys retain separate gates. Bounded reusable access proposal remains unestablished pending secure storage/injection. |
-| 32 Standing scope | Closed release, hosted career pilot and Stripe workstreams preserved. Exact additive career table and one inactive candidate authorised, blocked before execution by provider network policy. No traffic/activation approval. No destructive migration/backfill/restore, other optional activation, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
+| 31 Order/gates | Stable 8e5e9152/floor8a1c5c2e retained. Career schema/staging authorisation remains valid but blocked. Premium refinement is a separate local development delta requiring exact new artifact, hosted verification and staged/promotion/activation approvals. |
+| 32 Standing scope | Latest 18:41 refinement programme incorporated within the authoritative 32 sections. Continue non-anatomy local work; no unsupported auth retries, main traffic/schema changes beyond gated exact career approval, optional activation, public launch, billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
 

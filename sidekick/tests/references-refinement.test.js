@@ -19,8 +19,8 @@ test('long names, organisations, missing metadata and unsupported publication ty
  assert.match(formatReference(p,'vancouver',{metadata:{...metadata,authors}}).text,/Author5 F, et al./);
  const raw=formatReference(p,'apa');assert.equal(raw.inText,'');assert.match(raw.notes.join(' '),/not guessed/);
  const mismatch=formatReference(p,'apa',{metadata:{...metadata,doi:'10.1234/other',title:'Wrong paper'}});assert.doesNotMatch(mismatch.text,/Wrong paper/);
- assert.equal(formatReference(p,'apa',{metadata:{...metadata,type:'book-chapter'}}).complete,false);
- assert.match(formatReference(p,'apa',{metadata:{...metadata,type:'book-chapter'}}).notes.join(' '),/book-chapter/);
+ assert.equal(formatReference(p,'apa',{metadata:{...metadata,type:'dataset'}}).complete,false);
+ assert.match(formatReference(p,'apa',{metadata:{...metadata,type:'dataset'}}).notes.join(' '),/dataset/);
  const org=formatReference(p,'apa',{metadata:{...metadata,authors:[{name:'Fictional Research Group'}]}});assert.equal(org.inText,'(Fictional Research Group, 2024)');
  assert.throws(()=>formatReference(p,'bad'));assert.throws(()=>formatReference(p,'ama',{number:0}));
 });

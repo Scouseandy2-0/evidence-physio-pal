@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';
+import {openAlexQuery} from '../worker/openalex.js';import {researchAPI} from '../worker/research.js';import {mergeOpenAlexPapers} from '../web/research.js';
+test('OpenAlex bounds basic pages and refuses exact-identifier pagination or injected cursor values',()=>{
+ assert.equal(openAlexQuery('shoulder',{},new Date(),2).url.searchParams.get('page'),'2');for(const page of [0,4,1.5,'2'])assert.throws(()=>openAlexQuery('shoulder',{},new Date(),page));assert.throws(()=>openAlexQuery('10.1234/test',{},new Date(),2),/one result page/);
+});
+test('continuation uses the same fixed origin and existing counters, returns a bounded next cursor and never paginates beyond three pages',async t=>{
+ const db=new DatabaseSync(':memory:');db.exec(readFileSync('drizzle/0008_publication_budgets.sql','utf8'));t.after(()=>db.close());const DB={prepare:s=>({bind:(...a)=>({first:async()=>db.prepare(s).get(...a)??null,run:async()=>db.prepare(s).run(...a)})})};
+ const prior=globalThis.fetch;let calls=0;globalThis.fetch=async url=>{calls++;assert.equal(url.origin,'https://api.openalex.org');return Response.json({meta:{count:32},results:Array.from({length:8},(_,i)=>({id:'https://openalex.org/W'+(i+100),title:'Fictional '+i,ids:{},open_access:{is_oa:false}}))});};t.after(()=>globalThis.fetch=prior);
+ const req=cursor=>new Request('https://app.example/api/research',{method:'POST',headers:{origin:'https://app.example','content-type':'application/json','oai-authenticated-user-id':'fixture','oai-authenticated-user-email':'fixture@example.invalid'},body:JSON.stringify({provider:'openalex',term:'shoulder',filters:{years:'2'},cursor})});
+ const env={DB,OPENALEX_PILOT:'true'};const first=await(await researchAPI(req('*'),env)).json();assert.equal(first.nextCursor,'openalex:2');assert.equal(first.total,32);const last=await(await researchAPI(req('openalex:3'),env)).json();assert.equal(last.nextCursor,null);assert.equal((await researchAPI(req('openalex:4'),env)).status,400);assert.equal(calls,2);assert.equal(db.prepare("SELECT day_requests FROM publication_budgets WHERE subject_hash LIKE 'provider:%'").get().day_requests,2);
+});
+test('cross-page deduplication preserves old records and upgrades retraction warnings without mutating caller data',()=>{
+ const old=[{id:'https://openalex.org/W1',doi:'10.1234/a',title:'First',retracted:false}];const merged=mergeOpenAlexPapers(old,[{id:'https://openalex.org/W2',doi:'10.1234/A',title:'Duplicate',retracted:true},{id:'https://openalex.org/W3',doi:'10.1234/b',title:'Second'}]);assert.equal(merged.length,2);assert.equal(merged[0].title,'First');assert.equal(merged[0].retracted,true);assert.equal(old[0].retracted,false);
+});

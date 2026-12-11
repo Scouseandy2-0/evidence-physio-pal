@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';import {researchAPI} from '../worker/research.js';
+test('a provider Retry-After fence blocks immediate manual repeats without another upstream call',async t=>{
+ const db=new DatabaseSync(':memory:');db.exec(readFileSync('drizzle/0008_publication_budgets.sql','utf8'));t.after(()=>db.close());const DB={prepare:s=>({bind:(...a)=>({first:async()=>db.prepare(s).get(...a)??null,run:async()=>db.prepare(s).run(...a)})})};const prior=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;return calls===1?new Response('',{status:429,headers:{'retry-after':'120'}}):Response.json({results:[]});};t.after(()=>globalThis.fetch=prior);
+ const req=()=>new Request('https://app.example/api/research',{method:'POST',headers:{origin:'https://app.example','content-type':'application/json','oai-authenticated-user-id':'fixture','oai-authenticated-user-email':'fixture@example.invalid'},body:JSON.stringify({provider:'openalex',term:'shoulder'})});const env={DB,OPENALEX_PILOT:'true'};
+ const limited=await researchAPI(req(),env);assert.equal(limited.status,429);assert.equal(limited.headers.get('retry-after'),'120');assert.equal((await researchAPI(req(),env)).status,429);assert.equal(calls,1);
+});
