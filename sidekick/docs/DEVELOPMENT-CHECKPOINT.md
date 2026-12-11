@@ -1,5 +1,54 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Exact flags-off core inactive staging complete · 11 December 2026
+
+**The separately authorised staging passed, rollback first then candidate.**
+[Final staging receipt](../qa/evidence/nonanatomy-core-inactive-staging-2026-12-11.json)
+records runner checkpoint `5d8acaaa` and exact release pin
+`2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
+
+| Inactive role | Exact main Worker version ID |
+| --- | --- |
+| Compatible rollback | `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` |
+| Candidate | `8e5e9152-beda-46c1-8514-1da1b4c9df39` |
+
+All three stored modules in each version matched the sealed hashes. Both complete
+64-path backing manifests received authenticated completion and were attached to
+the inactive versions; Cloudflare requested zero new asset bytes. The 33 overlays
+are in the exact verified sealed modules. No provider full-manifest readback or
+complete historical equivalence is claimed. All 15 binding descriptors and full
+non-secret values matched; secrets used strict provider inheritance and were never
+read or rewritten. Runtime, worker-first assets, security settings, disabled billing
+and optional features were preserved. No QA wrapper or fictional credential was
+uploaded to the main Worker.
+
+Nine read-only traffic confirmations retained the same deployment with stable
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` at 100%. Version URLs stayed disabled; all
+64 pre-existing versions, including rollback `5ed77f21`, remain retained. Main D1
+was not queried or written. Temporary OAuth used Account Read, Workers Scripts
+Write and mandatory Background Access only; D1 permission was not requested.
+Logout, local credential absence and independent server rejection **403/9109** passed.
+Three new staging safety checks passed before execution. No accepted artifact
+rebuild, 938-check repeat, hosted scenario repeat, feature activation or extra spend.
+
+**Next mandatory owner decision:** promote only candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` to 100% on the existing protected preview,
+with separately authorised failure-only rollback to
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb` if mandatory post-promotion checks fail.
+No promotion is authorised or executed yet. Reuse both existing version IDs; do
+not upload again. On approval, recheck exact current deployment, version/module
+provenance and settings read-only before the one traffic action. Verify only
+required signed-out/protected and signed-in changed-function checks, with fictional
+records and controlled cleanup; preserve all existing records. This decision would
+not activate career sync, passkeys, providers, billing or a schema change.
+
+The exact hosted verification accepted at `30bc6d4` is closed. Native acceptance,
+independent qualified reviews, pre-existing recovery continuity for main passkeys,
+written institutional permissions and the older lost Stripe grant review remain
+in the consolidated owner actions. Reviewer handover now links the completed sync,
+Stripe and flags-off evidence without claiming independent approval. No remaining
+product change or repeated test is justified merely to fill those external gates.
+
 ## Exact flags-off core hosted completion · 11 December 2026
 
 **The single authorised protected fixture passed.** [Final hosted receipt](../qa/evidence/nonanatomy-core-hosted-complete-2026-12-11.json)

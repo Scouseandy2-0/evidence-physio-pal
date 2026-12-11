@@ -1,5 +1,54 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Exact flags-off core inactive staging complete · 11 December 2026
+
+**The separately authorised staging passed, rollback first then candidate.**
+[Final staging receipt](../qa/evidence/nonanatomy-core-inactive-staging-2026-12-11.json)
+records runner checkpoint `5d8acaaa` and exact release pin
+`2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
+
+| Inactive role | Exact main Worker version ID |
+| --- | --- |
+| Compatible rollback | `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` |
+| Candidate | `8e5e9152-beda-46c1-8514-1da1b4c9df39` |
+
+All three stored modules in each version matched the sealed hashes. Both complete
+64-path backing manifests received authenticated completion and were attached to
+the inactive versions; Cloudflare requested zero new asset bytes. The 33 overlays
+are in the exact verified sealed modules. No provider full-manifest readback or
+complete historical equivalence is claimed. All 15 binding descriptors and full
+non-secret values matched; secrets used strict provider inheritance and were never
+read or rewritten. Runtime, worker-first assets, security settings, disabled billing
+and optional features were preserved. No QA wrapper or fictional credential was
+uploaded to the main Worker.
+
+Nine read-only traffic confirmations retained the same deployment with stable
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` at 100%. Version URLs stayed disabled; all
+64 pre-existing versions, including rollback `5ed77f21`, remain retained. Main D1
+was not queried or written. Temporary OAuth used Account Read, Workers Scripts
+Write and mandatory Background Access only; D1 permission was not requested.
+Logout, local credential absence and independent server rejection **403/9109** passed.
+Three new staging safety checks passed before execution. No accepted artifact
+rebuild, 938-check repeat, hosted scenario repeat, feature activation or extra spend.
+
+**Next mandatory owner decision:** promote only candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` to 100% on the existing protected preview,
+with separately authorised failure-only rollback to
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb` if mandatory post-promotion checks fail.
+No promotion is authorised or executed yet. Reuse both existing version IDs; do
+not upload again. On approval, recheck exact current deployment, version/module
+provenance and settings read-only before the one traffic action. Verify only
+required signed-out/protected and signed-in changed-function checks, with fictional
+records and controlled cleanup; preserve all existing records. This decision would
+not activate career sync, passkeys, providers, billing or a schema change.
+
+The exact hosted verification accepted at `30bc6d4` is closed. Native acceptance,
+independent qualified reviews, pre-existing recovery continuity for main passkeys,
+written institutional permissions and the older lost Stripe grant review remain
+in the consolidated owner actions. Reviewer handover now links the completed sync,
+Stripe and flags-off evidence without claiming independent approval. No remaining
+product change or repeated test is justified merely to fill those external gates.
+
 ## Exact flags-off core hosted completion · 11 December 2026
 
 **The single authorised protected fixture passed.** [Final hosted receipt](../qa/evidence/nonanatomy-core-hosted-complete-2026-12-11.json)
@@ -397,8 +446,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 5 Asset baseline | Owner accepted exact 64-file/33-override forward baseline with explicit historical uncertainty. Complete manifest/completion attachment receipts verified for both main versions; no historical equivalence claim. |
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
-| 8 Release engineering | Exact core manifest 2026697d passed its one protected hosted fixture: all three stored modules per version, 64 backing hashes and two changed overlays per phase, normal auth, forced-off export/isolation and same-D1 rollback/deletion. Two reproducible packages retained unchanged. Main inactive staging is a separate approval. |
-| 9 Promotion | Exact integrated candidate 1a4cee63 promoted once to 100%. Fresh dashboard readback and targeted signed-in/anonymous smoke passed; exact floor 5ed77f21 remains failure-only rollback. |
+| 8 Release engineering | Exact core 2026697d hosted fixture closed. Separately approved main floor 8a1c5c2e then candidate 8e5e9152 staged inactive once; all three stored modules per phase, full 64-path completion, 33 overlays, all 15 inherited bindings and runtime/security settings verified. Three new staging safety checks passed; accepted artifacts/938 checks untouched. |
+| 9 Promotion | Existing integrated 1a4cee63 remains at 100%, same deployment through nine staging confirmations; old floor 5ed77f21 retained. New inactive candidate 8e5e9152 and floor 8a1c5c2e require separate exact-ID promotion/failure-only rollback approval. No traffic action performed. |
 | 10 Career pathways | Student/Professional/Advanced dashboards verified on promoted protected preview; original browser preference restored. Native acceptance remains separate. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
 | 12 Unified workflow | Hosted real fictional save/appraisal/linked-CPD progress and duplicate-safe resume passed, with synthetic research interception. Earlier actual filtered PDF/Word evidence retained; no real entitlement claim. |
@@ -420,7 +469,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
 | 30 Evidence | Closed sync/Stripe evidence retained. Exact flags-off core hosted receipt now complete, including candidate-to-floor same-D1 preservation, both asset attachments, fixture removal and OAuth server rejection 403/9109. Accepted 938 checks and sealed artifacts unchanged; no native/independent-human approval implied. |
-| 31 Order/gates | Existing stable promotion remains accepted. Exact flags-off core targeted hosted gate passed; no main upload. Inactive floor-first/candidate staging, resulting exact-ID promotion and optional schema/activation remain separate decisions. |
+| 31 Order/gates | Stable 1a4cee63 preserved. Exact core hosted gate closed and separately authorised floor-first/candidate main inactive staging passed. New exact-ID promotion remains unapproved; main schema, optional activation, billing and passkeys retain separate gates. |
 | 32 Standing scope | Closed hosted core, career-sync and sandbox workstreams preserved. Remaining main staging/promotion, optional schema/activation, recovery continuity, native and independent review gates are separate. No current main upload/schema/traffic permission, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
@@ -430,14 +479,15 @@ verification of the already prepared **flags-off** core pair pinned by manifest
 SHA-256 `2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
 The exact candidate/floor module hashes and minimum changed-behaviour checks are
 in [the existing release handover](NONANATOMY-CORE-RELEASE-2026-12-11.md).
-This exact sealed-pair fixture is now complete and closed; see the final hosted
-receipt above. Do not repeat it or the accepted rehearsal, 938 checks, closed sync
-pilot or genuine Stripe scenarios. **Approval now required:** inactive staging of
-this exact pin, compatible floor first and candidate second, with strict protected
-binding inheritance, exact stored hashes and 64-file asset completion; stable traffic
-stays at 100%. Present new main inactive IDs afterwards for separate promotion approval.
-No D1 write, schema application, secret replacement or optional activation is included.
-Main career sync, billing and passkeys stay off/held.
+This exact sealed-pair fixture is complete and closed. The separately approved
+main inactive staging also passed; see both final receipts above. Do not repeat
+uploads, the accepted rehearsal, 938 checks, hosted sync or genuine Stripe scenarios.
+**Next decision:** approve candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%
+with failure-only compatible rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`.
+Current stable `1a4cee63` remains at 100% until that separate approval. Both new IDs
+are already main Worker versions; no further upload is needed. No D1/schema change,
+secret replacement or optional activation is bundled. Main career sync, billing
+and passkeys stay off/held.
 
 
 1. **Inventory accepted:** exact forward baseline and historical-uncertainty

@@ -1,6 +1,6 @@
 # Protected non-anatomy core · 11 December 2026
 
-**Exact targeted hosted verification passed; no main staging, promotion or feature activation permission.**
+**Exact targeted hosted verification and separately authorised inactive staging passed. No promotion or feature activation permission.**
 Tooling/source: `8eef309923129f7fff8b42b687636990ce082b80`.
 The [single completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
 
@@ -73,12 +73,11 @@ Remaining decisions follow the existing separate gates:
 2. **Exact flags-off hosted gate complete:** the owner-authorised single fixture
    passed with unchanged modules and inventory. See the final receipt below. No
    repeat fixture, rebuild or full regression is needed for this result.
-3. Only after applicable evidence passes, approve inactive main staging. Recheck
-   exact current deployment/latest inheritance source and all protected settings;
-   retain existing versions/secrets/bindings. Stage floor first, then candidate,
-   with complete manifest and exact stored module readback, while current traffic
-   stays unchanged. Stop on drift. No main upload is authorised now.
-4. Present the resulting exact inactive IDs for a separate traffic decision.
+3. **Inactive staging complete:** separate approval was received and the exact
+   floor then candidate passed all required readbacks. See the final IDs and
+   receipt below. No repeat upload is authorised or needed; stable traffic remains
+   unchanged and all prior versions/secrets/bindings are retained.
+4. The resulting exact inactive IDs below now require a separate traffic decision.
    Keep the currently accepted rollback until its replacement is accepted.
 5. Main sync schema/activation, other preference/provider pilots, passkeys, billing,
    native acceptance and independent reviews each retain their own gate. This
@@ -134,7 +133,7 @@ No accepted artifacts were rebuilt and the 938-check suite was not repeated.
 QA candidate `970c8713-3f11-45b3-a313-8e95658f975c` and floor
 `60b433c4-9a51-4816-8aba-9c47b52b156d` have been removed and are not main IDs.
 
-**Reviewable approval request:** stage only this exact manifest's compatible floor,
+**Historical pre-staging request (now completed below):** stage only this exact manifest's compatible floor,
 then candidate, as inactive main versions. Use the existing explicit three-module
 multipart factory and complete 64-file/33-override inventory; no QA wrapper or
 fictional credentials enter a main form. First establish unchanged active deployment,
@@ -144,7 +143,7 @@ values. Stop on drift; independently verify each new stored module hash, asset
 completion, 15 inherited bindings, inactive ID and stable 100% traffic. Preserve all
 existing versions, records and rollback. This decision excludes D1 writes/schema,
 optional features and promotion. After staging, seek separate approval using the
-new exact main candidate/floor IDs; those IDs do not exist yet.
+new exact main candidate/floor IDs; the resulting IDs are now recorded below.
 
 Native acceptance and independent qualified human approval remain outstanding.
 The single consolidated device walkthrough remains the place to record device
@@ -152,3 +151,36 @@ results; hosted Chromium is not Safari/iPhone/VoiceOver acceptance. Passkeys sti
 require pre-established recovery/continuity and separate exact-main-RP/device/CPU
 and rollback approval. Written institutional permissions and optional pilot gates
 are unchanged. No new product code is justified by these evidence-only updates.
+
+## Inactive main pair verified · promotion decision pending
+
+[Staging receipt](../qa/evidence/nonanatomy-core-inactive-staging-2026-12-11.json)
+records exactly one floor upload followed by one candidate upload:
+
+| Role | Exact inactive main version |
+| --- | --- |
+| Compatible rollback | `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` |
+| Candidate | `8e5e9152-beda-46c1-8514-1da1b4c9df39` |
+
+All three stored module hashes per version matched the table above. The complete
+64-path manifests received authenticated completion for each inactive attachment;
+zero new asset byte uploads were requested. No direct provider full-manifest
+readback is claimed. Exact modules retain all 33 verified overlays. Strict binding
+inheritance retained all 15 binding descriptors and full non-secret values without
+reading/replacing secret values. Runtime, security settings, closed billing and
+disabled optional features matched throughout. Initial latest inheritance source
+was the exact stored stable `1a4cee63` module; the candidate then inherited the
+verified new floor. All 64 pre-existing versions remain preserved. Nine read-only
+confirmations retained stable `1a4cee63` at 100% and unchanged deployment/routes.
+OAuth logout/local absence and server rejection 403/9109 passed; no D1 permission,
+query or write, schema change, rebuild, full suite repeat, optional activation or spend.
+
+**Separate promotion approval to review:** candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` to 100%, with failure-only controlled rollback
+to `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` if mandatory post-promotion verification
+fails. Reuse existing versions; recheck exact provenance/settings/deployment before
+the traffic action and verify only required authentication, protected assets,
+account isolation, changed chooser/export and application access afterwards.
+Use fictional records only with controlled cleanup and preserve existing records.
+Stop on drift or unexpected risk; verify OAuth cleanup. Main sync/schema, providers,
+passkeys and billing remain separately held. No promotion has been performed.

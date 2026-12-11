@@ -1,0 +1,315 @@
+{
+  "kind": "verified-nonanatomy-core-inactive-main-staging",
+  "date": "2026-12-11",
+  "executedWriterCheckpoint": "5d8acaaa3374735661ca382a0f205391cef9e102",
+  "sourceSHA256": {
+    "scripts/stage-nonanatomy-core-inactive.mjs": "33b2fc25d311219f62e80f9b3f161c9855d0043371c5ab077a7647a081474f80",
+    "tests/nonanatomy-core-staging.test.js": "5138036148479463d1efd84478cc10b80dbdbf44b8ea76b2d42bc8901429a436"
+  },
+  "acceptedHostedCheckpoint": "30bc6d4dedc8dc3dc95ec6594647b50254256d13",
+  "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "focusedNewStagingGuardChecks": 3,
+  "full938SuiteRepeated": false,
+  "acceptedArtifactsRebuilt": false,
+  "oauthScopes": [
+    "account:read",
+    "workers_scripts:write",
+    "offline_access"
+  ],
+  "d1WritePermissionRequested": false,
+  "mainSchemaChanges": false,
+  "trafficChanges": false,
+  "optionalFeaturesActivated": false,
+  "providerFullManifestReadbackClaimed": false,
+  "manifestVerifiedBy": "Previously verified exact backing hashes and 33 sealed overlays; complete pinned 64-path registrations and authenticated completion tokens attached to each inactive upload; exact stored module readback. No new serving-URL inventory test.",
+  "result": {
+    "kind": "nonanatomy-core-inactive-main-staging",
+    "inventoryAcceptedByOwner": true,
+    "historicalEquivalenceProved": false,
+    "stagingAuthorised": true,
+    "trafficAuthorised": false,
+    "stagingVerified": true,
+    "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+    "acceptedHostedCheckpoint": "30bc6d4dedc8dc3dc95ec6594647b50254256d13",
+    "moduleHashes": {
+      "rollback": {
+        "index.mjs": {
+          "bytes": 270,
+          "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+        },
+        "protected-core.mjs": {
+          "bytes": 2663044,
+          "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      },
+      "candidate": {
+        "index.mjs": {
+          "bytes": 270,
+          "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+        },
+        "protected-core.mjs": {
+          "bytes": 2665224,
+          "sha256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      }
+    },
+    "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+    "manifestFiles": 64,
+    "overrides": 33,
+    "versions": [
+      {
+        "role": "rollback",
+        "id": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+        "uploaded": true,
+        "verified": true,
+        "inheritanceSource": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "code": {
+          "protected-core.mjs": {
+            "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1",
+            "bytes": 2663044
+          },
+          "career-api.mjs": {
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+            "bytes": 5032
+          },
+          "index.mjs": {
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9",
+            "bytes": 270
+          }
+        },
+        "providerEtag": "7c923e4fa2d65ffae8fb52d84e0fbef358eada58cdc3ee4bf30399e6ba400462",
+        "bindingsInherited": 15,
+        "settingsPreserved": true,
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "manifestAttachmentVerifiedByAuthenticatedCompletion": true,
+        "inactive": true
+      },
+      {
+        "role": "candidate",
+        "id": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+        "uploaded": true,
+        "verified": true,
+        "inheritanceSource": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+        "code": {
+          "career-api.mjs": {
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+            "bytes": 5032
+          },
+          "index.mjs": {
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9",
+            "bytes": 270
+          },
+          "protected-core.mjs": {
+            "sha256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871",
+            "bytes": 2665224
+          }
+        },
+        "providerEtag": "98a3e103899f948fee69ed7c33ec6cb6b626730f31451b1bc21412313b486579",
+        "bindingsInherited": 15,
+        "settingsPreserved": true,
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "manifestAttachmentVerifiedByAuthenticatedCompletion": true,
+        "inactive": true
+      }
+    ],
+    "trafficChecks": [
+      {
+        "label": "initial",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before asset session",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback before version upload",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "rollback after exact readback",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "candidate before asset session",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "candidate before version upload",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "candidate after exact readback",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "final",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      },
+      {
+        "label": "closing read-only confirmation",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100,
+        "normalRouteEnabled": true,
+        "extraVersionURLsEnabled": false
+      }
+    ],
+    "assetReceipts": [
+      {
+        "role": "rollback",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 0,
+        "uploads": [],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "a4b125630e61cf582e1bc7d849ff40a93bb37e8223a41de3fb2ac7979f5358cb",
+        "providerFullManifestReadbackAvailable": false
+      },
+      {
+        "role": "candidate",
+        "manifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+        "paths": 64,
+        "registrationStatus": 200,
+        "requestedFiles": 0,
+        "uploads": [],
+        "authenticatedCompletionReceived": true,
+        "completionTokenSHA256": "f5084fd2f8f824c74d07bcf5d6541d6f6b15bfe25d53263888bfefd5c5b69d80",
+        "providerFullManifestReadbackAvailable": false
+      }
+    ],
+    "allExistingVersionsPreserved": true,
+    "mainDatabaseWrites": false,
+    "secretValuesWritten": false,
+    "additionalSpendGBP": 0,
+    "preservedExistingVersionIDs": [
+      "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+      "5ed77f21-5639-4b18-9c8a-969ab7f72e28",
+      "a0667ea8-487c-496d-b92e-aab38e6e997f",
+      "36b74f3d-52d6-443c-abde-1e42ede466ae",
+      "49165ebf-543b-4a10-be51-1a5bab44eb19",
+      "c70efc94-c6bf-4872-9843-9a5601f7c5a9",
+      "e7de026e-6289-4548-be10-e4a53573e534",
+      "4abd765a-6ad9-4e49-aedd-3fca7448cfa1",
+      "154e8f2f-e0ce-4042-98ee-561c228038e0",
+      "e8645bc5-3781-4b15-a6da-d28951dcba21",
+      "8ea98d07-8c3f-41b2-af12-78caff090807",
+      "d8865c6d-1aa4-4a5f-82ba-5b41492ff1fb",
+      "2d89e1de-5f38-45d6-a7d5-6378dff67e64",
+      "2f20c82e-d8cb-45db-8df2-d4b963520e66",
+      "c4ab943b-4cd2-40b6-9d22-028c5ae1195f",
+      "1f228fd3-ad93-4c26-a189-b078c9eb9eb7",
+      "99f0528e-e42e-438b-a95b-1f1cd66ef7fb",
+      "43285992-69ee-46a0-bd81-55098507f9dd",
+      "fd9c97d7-c533-4b34-bed8-f38bb797fdfd",
+      "99fc31b1-db29-4755-a575-495c74aaf98c",
+      "a86bcbf2-529e-4ad3-9b35-8e5a11229014",
+      "6e1d762d-d3ac-4ceb-a6e6-54332da6f587",
+      "1b286d85-5ef1-44cd-9cbd-b5423c89d5c2",
+      "86e60247-0934-468c-a20c-3d64d4d30c1d",
+      "7b370646-4a95-4650-bccd-bc1fe21a69d1",
+      "3803ec84-d43b-4ef5-b39a-b6643a1dafb0",
+      "b46d80e8-b263-4f8e-8e36-31ce31f6f824",
+      "60765941-fc2f-47da-89a7-91d995267296",
+      "d1f78da0-de4e-4dec-85da-8512748b4c0f",
+      "069d81f1-2191-4f54-819e-d6ba6f40b2b0",
+      "4ff818e7-3e32-4692-8c88-f2f8fd94d405",
+      "eda990d1-359b-4eec-8fd1-dc149bd1e52a",
+      "8fb0f9f0-0020-4986-9f4e-90e016bcac1d",
+      "4df232b4-3778-4f8b-b0b5-457f64f70247",
+      "39930900-98cb-4bf3-8a61-402ef478c851",
+      "ace90d4e-9096-464c-a85c-b8987e79c184",
+      "e4c4afc8-b4b3-45d3-a410-c60c31c459f1",
+      "61b91dfc-05bd-40f7-a07f-a28009bf3d87",
+      "10d2abec-8057-4335-9bf7-5a2ef5c017bc",
+      "1a87c61a-b07b-4ec9-9afb-a8fdd8abeba2",
+      "633f47f3-0cd2-40a6-8273-a9bdf9d7ef08",
+      "0eb9863f-412d-4b6b-b8fa-a51f645dca69",
+      "57f335e9-04a1-4337-b10d-75bd0112ff9a",
+      "ec420d46-a6fc-418b-b7ad-83d4be169005",
+      "3ca6df48-4c16-43bb-addd-6742e5f57832",
+      "4b6da584-98d0-4eef-9204-2f6f1ddaa585",
+      "de2976a2-edd6-47b4-8854-042d24f1378c",
+      "8cec6cb3-9dbe-440f-b750-587dbebde792",
+      "05252aba-d931-485c-9a25-0cfb3efee80d",
+      "6b96dfb2-4ef6-40eb-a339-ccb31e557859",
+      "d7706140-06d7-4d75-9454-5055d081a000",
+      "9f81a31c-a3e7-4107-87b7-a3d307d5527e",
+      "34cb4ebe-8cd6-404a-8954-951d7077066a",
+      "84e4d45c-6cea-4641-9a24-6caf8ef0943e",
+      "a5ef9bfa-fd3c-4e97-99c7-38faf783eb46",
+      "472f4319-3778-47cf-b11b-20b6eb7b35ce",
+      "3c2734b8-70ee-4ae9-aac5-218b710d2335",
+      "e50d677c-0ff2-42b8-a540-eab4dcaac214",
+      "c9e337fb-ad77-4c37-bc44-cd2685df4d5c",
+      "315f0ac3-0549-4c7e-9ef7-aeb88ab673a7",
+      "b26bc39b-2d38-4e57-b85b-29ab9cdb9583",
+      "05f1c17a-d412-412e-9928-65fb7bf5b4b2",
+      "1444b0cf-6b00-4896-8e17-0874e6a9906e",
+      "74d2a1a8-a821-49ab-b9f0-3676b1bf09d8"
+    ],
+    "inheritanceSource": {
+      "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+      "code": {
+        "index.js": {
+          "sha256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+          "bytes": 2662710
+        }
+      },
+      "bindings": 15,
+      "fullNonSecretBindingValuesCompared": true,
+      "secretValuesRead": false,
+      "strictProviderInheritanceRequired": true,
+      "secretValueEqualityInferredFromNames": false
+    },
+    "oauth": {
+      "logoutCompleted": true,
+      "localCredentialsAbsent": true,
+      "serverRevocationVerified": true,
+      "serverStatus": 403,
+      "providerErrorCodes": [
+        9109
+      ]
+    }
+  }
+}

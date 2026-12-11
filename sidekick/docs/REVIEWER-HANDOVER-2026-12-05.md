@@ -3,8 +3,18 @@
 11 December delta: [pinned non-anatomy core release](NONANATOMY-CORE-RELEASE-2026-12-11.md),
 938 passing local checks and a dev-only selector security patch are recorded.
 No new clinical draft or independent approval. Review the exact core/module and
-dependency pins separately from the deployed accepted foundation. Hosted sync,
-genuine Stripe, native accessibility and main-RP passkeys remain open gates.
+dependency pins separately from the deployed accepted foundation. The approved
+[hosted career-sync pilot](../qa/evidence/career-sync-hosted-complete-2026-12-11.json),
+[genuine Stripe annual/recovery/terminal lifecycle](../qa/evidence/stripe-annual-genuine-complete-2026-12-11.json)
+and [exact flags-off core hosted fixture](../qa/evidence/nonanatomy-core-hosted-complete-2026-12-11.json)
+are complete and closed. Their distinct local/hosted/provider scopes are retained;
+none is independent human approval or permission for main optional activation.
+Native accessibility and main-RP passkeys remain open gates. Use the existing
+[one device walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md), without
+repeating previously accepted cases. Passkeys still require pre-established
+independent recovery channels, every-account continuity and exact-main-RP/device,
+Free-tier CPU and compatible rollback verification before rollout. Existing
+authentication and recovery remain in place.
 
 ## Current review targets · 10 December
 
@@ -27,13 +37,16 @@ CAS/clear tombstones, lost acknowledgement/restart handling, late account replie
 export while disabled and account-closure cascade. Local fictional tests are not
 independent security review or permission to activate the pilot.
 
-The separately prepared [Stripe clock implementation](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md)
-also needs operator/security review before genuine execution. Its local evidence
-pins the source and distinguishes mocked provider objects from real SDK signature
-verification. Review named-account/test-key/default-off guards, snapshot filtering,
-expiry before failure, replay, interruption and exact-resource cleanup/private
-references. No public handler, real records, institutional access or new reviewer
-permission is implied.
+The [Stripe lifecycle implementation](STRIPE-TEST-ONLY-LIFECYCLE-HANDOFF-2026-12-06.md)
+now has genuine sandbox evidence linked above, alongside the preserved monthly,
+checkout/refund and local records/export evidence. Review the exact named-sandbox,
+test-only/default-off guards, genuine SDK signature and application reconciliation,
+expiry/failure/recovery/replay and resource cleanup. The provider-event loopback
+used disposable SQLite; it does not prove a production billing configuration or
+permit activation. The older lost CLI grant still needs the owner's targeted
+review in the consolidated checklist. Do not repeat completed lifecycle scenarios
+or infer independent security approval. No public handler, real records,
+institutional access or new reviewer permission is implied.
 
 Scope: non-anatomy protected educational preview; no actual patient data,
 public access, sales, external contact or provision of credentials. The
