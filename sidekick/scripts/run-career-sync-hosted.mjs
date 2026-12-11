@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {randomBytes} from 'node:crypto';
 import {readFile,mkdir,writeFile,open} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
-import {prepareCareerPilot,forbiddenDBs,sha} from './prepare-career-sync-hosted.mjs';
+import {prepareCareerPilot,forbiddenDBs,sha,assertApprovedCareerPilot} from './prepare-career-sync-hosted.mjs';
 import {checkHostedCareer,preflightHostedCareerTransport} from './check-career-sync-hosted.mjs';
 import {readWhenVersionVisible} from './stage-integrated-inactive.mjs';
 const [sealedArg,rootArg,approval]=process.argv.slice(2);
@@ -78,11 +78,12 @@ try{
  const workers=await api('/workers/scripts');assert.ok(!workers.some(w=>w.id===worker));const dbs=await listDB();assert.ok(dbs.length<10&&!dbs.some(d=>d.name===dbName));
  assert.equal((await fetch(origin+'/',{redirect:'manual',signal:AbortSignal.timeout(8000)})).status,404);
  stage='browser transport preflight';proof.transportPreflight=await preflightHostedCareerTransport(origin);
- const offline=join(root,'offline');await prepareCareerPilot({sealed,output:offline,worker,dbId:'11111111-1111-4111-8111-111111111111'});
+ const offline=join(root,'offline');const offlineManifest=await prepareCareerPilot({sealed,output:offline,worker,dbId:'11111111-1111-4111-8111-111111111111'});
+ assertApprovedCareerPilot(offlineManifest);proof.approvedCorrectedCoreSHA256=offlineManifest.workerModuleSHA256;
  // Validate normal authentication and exact additive behaviour before provider writes.
  await log.write(execFileSync(process.execPath,['qa/career-pilot-local.mjs',offline],{env,encoding:'utf8',stdio:['ignore','pipe','pipe']}));
  stage='create isolated database';attemptedDB=true;const made=await api('/d1/database','POST',{name:dbName});dbId=made.uuid;assert.equal(made.name,dbName);await dbExact();proof.databaseId=dbId;await save();
- proof.manifest=await prepareCareerPilot({sealed,output:pkg,worker,dbId});await dry('rollback');await dry('candidate');
+ proof.manifest=await prepareCareerPilot({sealed,output:pkg,worker,dbId});assertApprovedCareerPilot(proof.manifest);await dry('rollback');await dry('candidate');
  stage='seed fictional database';await query(await readFile(join(pkg,'seed.sql'),'utf8'));
  stage='deploy protected flags-off floor';attemptedWorker=true;await log.write(wr('deploy','--config',join(pkg,'rollback.json'),'--secrets-file',join(pkg,'secrets.json')));
  floor=(await active(path)).versions[0].version_id;proof.floor=floor;await settings(floor);await storedCode('rollback');
@@ -93,13 +94,13 @@ try{
  assert.equal((await active(path)).versions[0].version_id,candidate);await api(path+'/subdomain','POST',{enabled:true,previews_enabled:false});await ready('candidate');
  assert.equal((await fetch(origin+'/',{redirect:'manual',signal:AbortSignal.timeout(8000)})).status,404);proof.checks.push('anonymous disposable URL denied; exact stored modules, six bindings and fictional D1 verified for both versions');await save();
  stage='targeted hosted browser verification';
- proof.journey=await checkHostedCareer(pkg,{snapshot,switchToFloor:async()=>{
+ proof.journey=await checkHostedCareer(pkg,{snapshot,onCheckpoint:async partial=>{proof.journeyPartial=partial;await save();},switchToFloor:async()=>{
   await mainUnchanged();assert.equal((await active(path)).versions[0].version_id,candidate);
   await api(path+'/deployments','POST',{strategy:'percentage',versions:[{version_id:floor,percentage:100}]});
   assert.equal((await active(path)).versions[0].version_id,floor);await ready('rollback');proof.rollbackTransitionVerified=true;
  }});
  await mainUnchanged();proof.completed=proof.journey.completed===true;await save();
-}catch(e){proof.failure={stage,type:e.name,...(e.pilotStage?{browserStage:e.pilotStage,cause:e.pilotCause}:{}),...(e.providerStatus?{providerStatus:e.providerStatus,providerCodes:e.providerCodes}:{}),...(e.name==='AssertionError'?{assertion:e.message.slice(0,300)}:{})};await writeFile(join(root,'failure-private.txt'),e.privateCause??e.stack??e.message,{flag:'wx',mode:0o600});console.error('STOP: '+stage);}
+}catch(e){if(e.pilotPartialProof)proof.journeyPartial=e.pilotPartialProof;proof.failure={stage,type:e.name,...(e.pilotStage?{browserStage:e.pilotStage,cause:e.pilotCause}:{}),...(e.providerStatus?{providerStatus:e.providerStatus,providerCodes:e.providerCodes}:{}),...(e.name==='AssertionError'?{assertion:e.message.slice(0,300)}:{})};await writeFile(join(root,'failure-private.txt'),e.privateCause??e.stack??e.message,{flag:'wx',mode:0o600});console.error('STOP: '+stage);}
 finally{
  if(token){
   if(attemptedWorker)try{

@@ -1,5 +1,11 @@
 # Stripe renewal and failure: test-only handoff
 
+Latest owner correction: Stripe uses **passkey** authentication. The attempted
+secure password prompt was declined. Do not request the password again. Native
+passkey sign-in needs owner takeover in the supported browser; no browser cookie
+extraction, credential reset or alternative account. Verify exact sandbox identity
+and test-only runner access after sign-in; Dashboard sign-in alone is not that proof.
+
 11 December: genuine monthly and annual execution is now owner-approved, conditional
 on exact sandbox `acct_1UgcxcJJqY1gvwew` and secure test-only access. Official CLI
 1.56.2 is installed outside the app; it currently reports no profiles. Secure

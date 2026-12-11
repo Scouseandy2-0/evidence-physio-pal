@@ -1,5 +1,42 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Latest targeted sync checkpoint · 11 December 2026
+
+The owner accepted `3f52182`, all 938 checks and the reproducible flags-off core.
+These artifacts and the deployed candidate/floor remain preserved. No full suite
+or core release preparation was repeated.
+
+The owner explicitly reviewed and approved account:read, workers_scripts:write,
+d1:write and mandatory offline_access, including temporary local CLI storage.
+The new targeted fixture passed browser TLS transport preflight, exact stored
+module/binding checks and anonymous denial. It then stopped at a preference
+assertion (`'' != 'student'`); no hosted sync or rollback completion is claimed.
+The three fictional sign-ins/app renders and two changed-asset hash checks precede
+that assertion in the pinned journey; this is source/control-flow evidence, not a
+separate per-step journal. Worker/D1 removal, unchanged main deployment/settings,
+OAuth logout/local absence and server rejection (403/9109) all passed. Plaintext
+fixture client/secrets files were removed only after verified remote cleanup.
+
+[Exact failure, diagnosis and local correction](../qa/evidence/career-sync-active-reader-correction-2026-12-11.json).
+The actual sealed workspace response reproduced the missing capability locally.
+The pilot had patched the bypassed legacy workspace handler; the accepted typed
+reader owns this route. The exact active-reader capability substitution now passes
+normal sign-in, capability advertisement, save/CAS/isolation, flags-off export and
+actual deletion cascade against local SQLite. Five affected package/trust guards
+pass. Corrected unpublished pilot core: `9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013`.
+Authentication, additive schema, API module and client source are unchanged. This
+is a local integration correction, not hosted acceptance or a new core release.
+Future targeted QA journals completed steps immediately and checks the actual
+workspace capability before saving. The owner approved one further corrected fixture and temporary grant; execution
+is pending after this checkpoint. The prior run/resources remain closed.
+
+Stripe uses the owner's **passkey**. The secure password request was declined;
+do not ask for the password again. Browser controls cannot operate passkeys;
+prepare normal native passkey sign-in for owner takeover. Exact sandbox identity
+and secure test-only runner access remain unverified. No Stripe billing write,
+main change, anatomy, independent approval, extra agent or spend.
+
+
 ## Current completion checkpoint · 11 December 2026
 
 Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.

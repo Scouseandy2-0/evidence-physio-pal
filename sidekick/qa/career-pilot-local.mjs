@@ -33,6 +33,8 @@ try{
   assert.equal((await send(index,'/__preview/account/login','POST',new URLSearchParams({email:account.email,password:account.password,next:'/'}).toString())).status,303);
  }
  const read=async index=>(await send(index,'/api/career-preference')).json();
+ assert.equal((await (await send(1,'/api/workspace')).json()).account.careerPreferences,true,
+  'The actual sealed workspace response must advertise the enabled career capability');
  const member=client.accounts[1].id;
  assert.deepEqual(await read(1),{accountId:member,choice:'',revision:0});
  assert.equal((await send(1,'/api/career-preference','PUT',{accountId:member,choice:'student',revision:0})).status,200);

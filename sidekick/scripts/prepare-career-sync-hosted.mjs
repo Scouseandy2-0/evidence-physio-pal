@@ -12,6 +12,14 @@ import {verifyIntegratedPackage} from './prepare-integrated-hosted-fixture.mjs';
 export const pilotSource='c07610eed983aff4ee5b7afad6ee76c038013cfd';
 export const forbiddenDBs=['c8e0f027-6af8-420a-891d-5a6bd80b1fbd','4ba4483b-fd98-4b1b-84d6-269021c1d895'];
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+export function assertApprovedCareerPilot(manifest){
+ assert.equal(manifest.workerModuleSHA256,'9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013','Owner-approved corrected core mismatch');
+ assert.equal(manifest.careerAPISHA256,'91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a');
+ assert.equal(manifest.schemaSHA256,'7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04');
+ assert.deepEqual(Object.keys(manifest.assets).sort(),['/app.js','/career-pathways.js']);
+ assert.equal(manifest.assets['/app.js'].sha256,'ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6');
+ assert.equal(manifest.assets['/career-pathways.js'].sha256,'ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef');
+}
 const replace=(source,from,to)=>{assert.equal(source.split(from).length,2,'Sealed patch location changed');return source.replace(from,to);};
 
 export function patchCareerPilot(source,assets){
@@ -19,8 +27,10 @@ export function patchCareerPilot(source,assets){
  // session, preview-gate and deletion implementations. Do not rebuild raw auth.
  source=replace(source,'async function Zb(t,e){let r=new URL(t.url);',
   'async function Zb(t,e){let r=new URL(t.url);if(r.pathname==="/api/career-preference")return careerPilotAPI(t,e);');
- source=replace(source,'account:{id:o,name:P},workspace:',
-  'account:{id:o,name:P,...(careerPilotEnabled(e)?{careerPreferences:true}:{})},workspace:');
+ // The accepted typed reader owns /api/workspace. The earlier legacy Zb
+ // workspace branch is bypassed for that path; patch its actual response.
+ source=replace(source,'account:{id:r,name:c,...P(i)?{learningPreferences:!0}:{}},workspace:',
+  'account:{id:r,name:c,...(careerPilotEnabled(i)?{careerPreferences:true}:{}),...P(i)?{learningPreferences:!0}:{}},workspace:');
  source=replace(source,'privacyRequests:l?.results||[]},200,{"content-disposition":',
   'privacyRequests:l?.results||[],preferences:await careerPilotExport(e.DB,i.id)},200,{"content-disposition":');
  const marker='const b=Object.freeze(',start=source.lastIndexOf(marker)+marker.length,end=source.indexOf(');\n const direct=',start);

@@ -1,0 +1,126 @@
+{
+  "kind": "career-sync-targeted-stop-and-active-reader-correction",
+  "executionSource": "3f521825e58d8fc4cff71047649514d807a5207b",
+  "ownerApprovedOAuthScopes": [
+    "account:read",
+    "workers_scripts:write",
+    "d1:write",
+    "offline_access"
+  ],
+  "ownerAcknowledgedTemporaryLocalCredentialStorage": true,
+  "hostedResult": {
+    "kind": "isolated-career-sync-hosted",
+    "completed": false,
+    "additionalSpendGBP": 0,
+    "mainWrites": false,
+    "mainSchemaChanges": false,
+    "worker": "physiosidekick-career-qa-b64a49b31137dd10",
+    "databaseName": "physiosidekick-career-db-b64a49b31137dd10",
+    "checks": [
+      "anonymous disposable URL denied; exact stored modules, six bindings and fictional D1 verified for both versions"
+    ],
+    "cleanup": {
+      "workerRemoved": true,
+      "databaseRemoved": true,
+      "mainDeploymentAndSettingsUnchanged": true,
+      "oauthLogout": true,
+      "localCredentialsAbsent": true,
+      "revokedTokenStatus": 403,
+      "revokedTokenCodes": [
+        9109
+      ],
+      "serverOAuthRevocationVerified": true
+    },
+    "transportPreflight": {
+      "browser": "143.0.7499.0",
+      "requestAndPage404": true,
+      "tlsValidationEnabled": true,
+      "providerWrites": 0
+    },
+    "databaseId": "2a4c569b-dddd-40d0-95a7-afdafb2619bb",
+    "manifest": {
+      "kind": "isolated-career-sync-pilot",
+      "source": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+      "sealedCandidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+      "workerModuleSHA256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871",
+      "careerAPISHA256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+      "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+      "assets": {
+        "/app.js": {
+          "bytes": 335236,
+          "sha256": "ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6"
+        },
+        "/career-pathways.js": {
+          "bytes": 6435,
+          "sha256": "ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef"
+        }
+      },
+      "wrappers": {
+        "candidate": "6d8429ae64a5995a9c112ee92d98b76d02c284f8853556e8d4435f423a899783",
+        "rollback": "31b76075b468cdb62b7dfd00b4d9bd06a7fcc62f28e7c0c2fc2beb892d0fb70d"
+      },
+      "sameCodeFlagsOffRollback": true,
+      "mainSchemaChanges": false,
+      "mainUploads": false,
+      "credentialsUnchanged": true,
+      "cutoff": 1796968284489
+    },
+    "floor": "dd4d37e0-c472-4355-9688-b368fbd45477",
+    "candidate": "93073e10-21f3-4f52-aac4-6f7bb2608e5b",
+    "failure": {
+      "stage": "targeted hosted browser verification",
+      "type": "Error",
+      "browserStage": "candidate sync assertions",
+      "cause": "AssertionError"
+    },
+    "hostedVerified": false
+  },
+  "capturedAssertion": "Expected values to be strictly equal:\n\n'' !== 'student'\n",
+  "diagnosis": {
+    "localBefore": {
+      "actualSealedWorkspaceCareerCapability": "absent",
+      "expected": true,
+      "reproduced": true
+    },
+    "cause": "The sealed entry routes /api/workspace to the accepted typed reader, bypassing the older Zb workspace handler that the original pilot patched. The client therefore correctly used browser-only preference storage.",
+    "correction": "Patch the exact capability field in the active typed workspace reader; leave the bypassed legacy response untouched. Existing authentication, schema and client source are unchanged.",
+    "localAfter": {
+      "actualSealedCapability": true,
+      "normalGateAndAccountLoginPassed": true,
+      "actualPreferenceSaveCASIsolationPassed": true,
+      "flagsOffCapabilityAbsent": true,
+      "flagsOffExportAndAccountDeletionCascadePassed": true,
+      "packageAndTrustGuardsPassed": 5
+    },
+    "correctedPilotCoreSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+    "correctedAPIAndSchemaUnchanged": true,
+    "hostedCorrectionVerified": false
+  },
+  "hostedStepsBeforeFailure": {
+    "normalFictionalSignInsAndAppRenders": 3,
+    "changedAssetsSHA256Checks": 2,
+    "basis": "Inferred from the pinned journey control flow and the captured choice assertion, which occurs after all three authenticated app renders and both asset assertions. No per-step journal existed for this run.",
+    "futurePerStepRedactedJournalPrepared": true
+  },
+  "furtherHostedRunApprovalPending": false,
+  "full938RegressionNotRepeated": true,
+  "acceptedFlagsOffCoreReleasePreserved": true,
+  "stripe": {
+    "ownerPreferredMethod": "passkey",
+    "passwordCredentialRequestDeclined": true,
+    "passwordWillNotBeRequestedAgain": true,
+    "passkeyRequiresNativeOwnerInteraction": true,
+    "sandboxIdentityStillUnverified": true,
+    "genuineLifecycleUnexecuted": true
+  },
+  "sourceHashes": {
+    "scripts/prepare-career-sync-hosted.mjs": "c08be550f6290a258e3ff551afa1421f5bf48cf5f616f2d0761900f327976138",
+    "scripts/check-career-sync-hosted.mjs": "f511f9bcf3fb746864d3aaf6e34bc991036bd64af36d4cee66e7928b4fd035f6",
+    "scripts/run-career-sync-hosted.mjs": "81e149edc13cfccf7c2287e78c67aaa1c3a92c41734bed130b1dda200a092ab3",
+    "qa/career-pilot-local.mjs": "c79bf1e63faa5a688d017e1a0d4a680c1bcc248930eb1b7d6313f9c28ae4f793",
+    "tests/career-hosted-package.test.js": "f56dbd96f1b149630803f989af472ca924d71b826c7a9dd675a1adeb57a2f7c1"
+  },
+  "additionalSpendGBP": 0,
+  "cleanupLocalFixturePlaintextFilesRemoved": true,
+  "ownerApprovedOneCorrectedFixtureAndTemporaryGrant": true
+}

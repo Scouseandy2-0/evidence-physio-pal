@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareCareerPilot,patchCareerPilot,forbiddenDBs} from '../scripts/prepare-career-sync-hosted.mjs';
+import {prepareCareerPilot,patchCareerPilot,forbiddenDBs,assertApprovedCareerPilot} from '../scripts/prepare-career-sync-hosted.mjs';
 import {prepareWorkspaceBrowserTrust} from '../scripts/workspace-browser-trust.mjs';
 import {mkdtempSync,existsSync,readdirSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
@@ -13,6 +13,9 @@ test('career pilot refuses existing databases, main Worker names and unbounded l
 });
 test('sealed source patch fails closed when exact reviewed function location is absent',()=>{
  assert.throws(()=>patchCareerPilot('export default {}',{}),/Sealed patch location changed/);
+});
+test('corrected hosted run refuses a different core before any hosted write',()=>{
+ assert.throws(()=>assertApprovedCareerPilot({workerModuleSHA256:'0'.repeat(64)}),/Owner-approved corrected core mismatch/);
 });
 test('fresh executor NSS database is created for the existing platform CA and fully removed after use',{skip:!process.env.CODEX_PROXY_CERT},()=>{
  const root=mkdtempSync(join(tmpdir(),'sidekick-nss-fresh-')),databaseDirectory=join(root,'nssdb');

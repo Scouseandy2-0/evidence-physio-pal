@@ -1,5 +1,42 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Latest targeted sync checkpoint · 11 December 2026
+
+The owner accepted `3f52182`, all 938 checks and the reproducible flags-off core.
+These artifacts and the deployed candidate/floor remain preserved. No full suite
+or core release preparation was repeated.
+
+The owner explicitly reviewed and approved account:read, workers_scripts:write,
+d1:write and mandatory offline_access, including temporary local CLI storage.
+The new targeted fixture passed browser TLS transport preflight, exact stored
+module/binding checks and anonymous denial. It then stopped at a preference
+assertion (`'' != 'student'`); no hosted sync or rollback completion is claimed.
+The three fictional sign-ins/app renders and two changed-asset hash checks precede
+that assertion in the pinned journey; this is source/control-flow evidence, not a
+separate per-step journal. Worker/D1 removal, unchanged main deployment/settings,
+OAuth logout/local absence and server rejection (403/9109) all passed. Plaintext
+fixture client/secrets files were removed only after verified remote cleanup.
+
+[Exact failure, diagnosis and local correction](../qa/evidence/career-sync-active-reader-correction-2026-12-11.json).
+The actual sealed workspace response reproduced the missing capability locally.
+The pilot had patched the bypassed legacy workspace handler; the accepted typed
+reader owns this route. The exact active-reader capability substitution now passes
+normal sign-in, capability advertisement, save/CAS/isolation, flags-off export and
+actual deletion cascade against local SQLite. Five affected package/trust guards
+pass. Corrected unpublished pilot core: `9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013`.
+Authentication, additive schema, API module and client source are unchanged. This
+is a local integration correction, not hosted acceptance or a new core release.
+Future targeted QA journals completed steps immediately and checks the actual
+workspace capability before saving. The owner approved one further corrected fixture and temporary grant; execution
+is pending after this checkpoint. The prior run/resources remain closed.
+
+Stripe uses the owner's **passkey**. The secure password request was declined;
+do not ask for the password again. Browser controls cannot operate passkeys;
+prepare normal native passkey sign-in for owner takeover. Exact sandbox identity
+and secure test-only runner access remain unverified. No Stripe billing write,
+main change, anatomy, independent approval, extra agent or spend.
+
+
 ## Current completion checkpoint · 11 December 2026
 
 Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.
@@ -301,8 +338,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Monthly/annual genuine lifecycle remains approved but unverified: secure sign-in reached email device check, then expired; CLI has no profiles and connector is live-only. Exact sandbox/test-only access required. Earlier receipts preserved. |
-| 20 Sync/privacy | Career sync implemented locally; one hosted fixture proved stored modules/bindings and cleanup but stopped before browser launch. NSS transport fault corrected/verified; targeted lost-ack/conflict/clear/isolation/export/deletion/rollback remainder awaits mandatory Background Access approval. Other preference pilots remain off. |
+| 19 Stripe | Genuine lifecycle remains approved but exact sandbox/test-only access is unverified. Owner uses passkey; secure password request declined. Native passkey authentication requires owner takeover; no password re-request or live-account fallback. |
+| 20 Sync/privacy | Targeted fixture passed TLS, stored modules/bindings and anonymous denial, then stopped on preference readback. Actual sealed workspace lacked the sync capability because the legacy response was patched instead of its active typed reader. Reproduced and corrected locally; new core 9f8ec0fa. Fixture/OAuth cleanup verified. The next single corrected fixture/grant is approved; execution pending; other optional sync stays off. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |

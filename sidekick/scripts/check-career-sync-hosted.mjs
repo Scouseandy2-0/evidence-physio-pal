@@ -20,12 +20,13 @@ export async function preflightHostedCareerTransport(origin){
  }catch(e){throw Object.assign(Error('Career browser preflight failed'),{pilotStage:stage,pilotCause:e.name,privateCause:e.message});}
  finally{try{await browser?.close();}finally{releaseTrust();}}
 }
-export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
+export async function checkHostedCareer(folder,{switchToFloor,snapshot,onCheckpoint=async()=>{}}){
  const client=JSON.parse(await readFile(join(folder,'client.json'))),manifest=JSON.parse(await readFile(join(folder,'pilot-manifest.json')));
  const {chromium}=require(process.env.SIDEKICK_PLAYWRIGHT),provider=require(process.env.SIDEKICK_CHROMIUM_PROVIDER);
  let releaseTrust=()=>{},browser,stage='platform trust';
- const proof={checks:[],realHostedAuthentication:true,fictionalAccountsOnly:true,physicalDeviceEvidence:false,tlsValidationEnabled:true,externalRequests:0,workspaceWrites:0};
+ const proof={checks:[],realHostedAuthentication:false,fictionalAccountsOnly:true,physicalDeviceEvidence:false,tlsValidationEnabled:true,externalRequests:0,workspaceWrites:0};
  const errors=[],external=[];
+ const checkpoint=async label=>{proof.checks.push(label);proof.externalRequests=external.length;await onCheckpoint(structuredClone(proof));};
  try{
   releaseTrust=prepareWorkspaceBrowserTrust();stage='browser launch';
   browser=await chromium.launch({executablePath:await provider.executablePath(),args:provider.args.filter(a=>a!=='--disable-web-security'&&!a.startsWith('--ignore-certificate-errors'))});
@@ -40,6 +41,8 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
    stage='authenticated app render';await page.goto(client.host+'/#home');await page.locator('#change-career-pathway').waitFor();return {context,page,account};
   };
   const a=await make(client.accounts[0]),b=await make(client.accounts[0]),other=await make(client.accounts[1]);
+  proof.realHostedAuthentication=true;proof.authenticatedBrowserContexts=3;
+  await checkpoint('three isolated browser contexts passed actual preview/account sign-in and rendered the protected app');
   const get=async(w,path)=>{const r=await w.context.request.get(client.host+path);assert.equal(r.status(),200);return r.json();};
   const put=async(w,choice,revision,accountId=w.account.id)=>w.context.request.put(client.host+'/api/career-preference',{data:{choice,revision,accountId},headers:{origin:client.host,'sec-fetch-site':'same-origin'}});
   const open=async w=>{await w.page.locator('#change-career-pathway').click();await w.page.locator('#career-pathway:not([disabled])').waitFor();};
@@ -50,9 +53,15 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
    const r=await a.context.request.get(client.host+path);assert.equal(r.status(),200);assert.equal(r.headers()['x-sidekick-qa-phase'],'candidate');
    assert.equal(r.headers()['x-sidekick-qa-module'],manifest.workerModuleSHA256);assert.equal(sha(await r.body()),spec.sha256);
   }
+  await checkpoint('both updated asset SHA-256 values and serving module/phase verified');
+  stage='actual workspace career capability';
+  assert.equal((await get(a,'/api/workspace')).account.careerPreferences,true,'The serving workspace reader must advertise the enabled career capability');
+  stage='first career save and independent readback';
   await open(a);await open(b);assert.equal(await a.page.locator('#career-pathway').inputValue(),'');assert.equal(await b.page.locator('#career-pathway').inputValue(),'');
   await save(a,'student');await a.page.getByText('Student priorities selected.',{exact:true}).waitFor();
   assert.equal((await get(b,'/api/career-preference')).choice,'student');
+  await checkpoint('first UI save persisted and the other signed-in browser context read it back');
+  stage='conflict and explicit reload';
   await save(b,'advanced');await b.page.locator('#career-account-status').getByText(/Changed elsewhere/).waitFor();
   await reload(b);assert.equal(await b.page.locator('#career-pathway').inputValue(),'student');
   await save(b,'professional');await b.page.getByText('Professional priorities selected.',{exact:true}).waitFor();
@@ -61,6 +70,8 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
   await save(a,'');await a.page.getByText('General Overview restored.',{exact:true}).waitFor();
   await open(b);await save(b,'student');await b.page.locator('#career-account-status').getByText(/Changed elsewhere/).waitFor();
   assert.deepEqual(await get(a,'/api/career-preference'),{accountId:a.account.id,choice:'',revision:3});
+  await checkpoint('conflict recovery, clear tombstone and stale resurrection refusal verified');
+  stage='lost committed acknowledgement';
   // Lose only the acknowledgement after the actual hosted PUT committed. The
   // client must stop, then reconcile by explicit GET without replaying a write.
   let lost=false,writeAttempts=0;
@@ -77,6 +88,8 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
   await reload(a);assert.equal(await a.page.locator('#career-pathway').inputValue(),'advanced');assert.equal(writeAttempts,1);
   await save(a,'');await a.page.getByText('General Overview restored.',{exact:true}).waitFor();assert.equal(writeAttempts,2);
   assert.deepEqual(await get(a,'/api/career-preference'),{accountId:a.account.id,choice:'',revision:5});
+  await checkpoint('lost hosted committed acknowledgement blocks edits; explicit GET recovers without PUT replay');
+  stage='account isolation and private export';
   assert.deepEqual(await get(other,'/api/career-preference'),{accountId:other.account.id,choice:'',revision:0});
   assert.equal((await put(other,'student',3,a.account.id)).status(),409);
   assert.equal((await put(other,'advanced',0)).status(),200);
@@ -84,7 +97,7 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
   const ownerExport=await get(a,'/api/account/export');assert.equal(ownerExport.preferences.careerPathway,null);
   const crossOrigin=await a.context.request.put(client.host+'/api/career-preference',{data:{accountId:a.account.id,choice:'student',revision:5},headers:{origin:'https://fictional.invalid','sec-fetch-site':'cross-site'}});assert.equal(crossOrigin.status(),403);
   const saved=await snapshot();assert.deepEqual(saved.workspaces,before.workspaces);assert.equal(saved.preferences.length,2);
-  proof.checks.push('three separately authenticated browser contexts; two-device server readback, explicit conflict recovery, clear tombstone and stale resurrection refusal','lost hosted committed acknowledgement blocks edits; explicit GET recovers without PUT replay','foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation','two updated asset SHA-256 values and serving module/phase verified');
+  await checkpoint('foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation');
   stage='flags-off rollback assertions';await switchToFloor();
   assert.deepEqual(await snapshot(),saved);
   const paused=await a.context.request.get(client.host+'/api/career-preference');assert.equal(paused.status(),503);assert.equal(paused.headers()['x-sidekick-qa-phase'],'rollback');
@@ -99,7 +112,7 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
   assert.equal((await get(a,'/api/account/export')).account.id,a.account.id);
   proof.checks.push('actual candidate-to-existing-floor traffic transition; exact same-D1 preferences/workspaces preserved; disabled writes cannot mutate','flags-off account export includes saved choice and cleared value; actual member deletion cascades its preference; owner remains signed in');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);proof.browser=browser.version();proof.completed=true;
- }catch(e){throw Object.assign(Error('Career hosted journey incomplete'),{pilotStage:stage,pilotCause:e.name,privateCause:e.message});}
+ }catch(e){throw Object.assign(Error('Career hosted journey incomplete'),{pilotStage:stage,pilotCause:e.name,privateCause:e.stack??e.message,pilotPartialProof:structuredClone(proof)});}
  finally{try{await browser?.close();}finally{releaseTrust();}}
  proof.browserClosed=!browser.isConnected();proof.workspaceTrustEntryRemoved=true;return proof;
 }
