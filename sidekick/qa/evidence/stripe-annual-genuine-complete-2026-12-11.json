@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-11",
+  "kind": "genuine-stripe-annual-recovery-terminal-complete",
+  "sourceCheckpoint": "84a11f99bb5bb25173bcae9fbe5627031f51c133",
+  "account": "acct_1UgcxcJJqY1gvwew",
+  "run": {
+    "kind": "stripe-clock-execution-core",
+    "receipt": {
+      "scope": "physiosidekick-stripe-clock-test-only",
+      "account": "acct_1UgcxcJJqY1gvwew",
+      "preflight": {
+        "testPrefixChecked": true,
+        "providerAccountMatched": true,
+        "balanceTestMode": true,
+        "approvedCatalogueMatched": true,
+        "fictionalClockAndCustomer": true,
+        "noOutboundEmail": true
+      },
+      "observations": {
+        "firstPaid": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT001",
+          "invoiceRef": "QA-INVOICE01",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1796981822000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1828517822000
+        },
+        "renewedPaid": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT002",
+          "invoiceRef": "QA-INVOICE02",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1828521422000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1860140222000
+        },
+        "replayedRenewal": {
+          "livemode": false,
+          "type": "invoice.paid",
+          "eventRef": "QA-EVENT002",
+          "invoiceRef": "QA-INVOICE02",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1828521422000,
+          "invoiceState": "paid",
+          "appStatus": "paid",
+          "paidThrough": 1860140222000
+        },
+        "failedPayment": {
+          "livemode": false,
+          "type": "invoice.payment_failed",
+          "eventRef": "QA-EVENT003",
+          "invoiceRef": "QA-INVOICE03",
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1860143822000,
+          "invoiceState": "payment-failed",
+          "appStatus": "free",
+          "paidThrough": 0
+        },
+        "ended": {
+          "livemode": false,
+          "type": "customer.subscription.deleted",
+          "eventRef": "QA-EVENT004",
+          "invoiceRef": null,
+          "subscriptionRef": "QA-SUBSCR01",
+          "customerRef": "QA-CUSTOM01",
+          "clockRef": "QA-CLOCK001",
+          "providerReadback": true,
+          "signedEventAccepted": true,
+          "observedAt": 1860143822000,
+          "invoiceState": "not-applicable",
+          "appStatus": "free",
+          "paidThrough": 0
+        }
+      },
+      "cleanup": {
+        "handlerStopped": true,
+        "fixtureResourcesRemoved": true,
+        "liveUntouched": true
+      }
+    },
+    "checks": [
+      "persisted paid term is paid immediately before expiry and Free at expiry"
+    ],
+    "providerAuthenticationVerifiedByTool": true,
+    "access": "sandbox-only-cli-oauth",
+    "paymentRecovery": {
+      "livemode": false,
+      "type": "invoice.paid",
+      "eventRef": "QA-EVENT005",
+      "invoiceRef": "QA-INVOICE03",
+      "subscriptionRef": "QA-SUBSCR01",
+      "customerRef": "QA-CUSTOM01",
+      "clockRef": "QA-CLOCK001",
+      "providerReadback": true,
+      "signedEventAccepted": true,
+      "observedAt": 1860143822000,
+      "invoiceState": "paid",
+      "appStatus": "paid",
+      "paidThrough": 1891676222000
+    },
+    "evidenceContract": {
+      "receiptContractSatisfied": true,
+      "providerAuthenticationVerifiedByTool": false,
+      "liveBillingAllowed": false
+    },
+    "completed": true,
+    "execution": {
+      "transport": "sandbox-only-official-CLI-OAuth",
+      "applicationBoundary": "signed-loopback-application-reconciler",
+      "profile": "physiosidekick-qa",
+      "account": "acct_1UgcxcJJqY1gvwew",
+      "apiVersion": "2026-11-18.endive",
+      "genuineClockRunCompleted": true
+    }
+  },
+  "currentOAuthCleanup": {
+    "logoutExit": 0,
+    "providerRevocationReported": true,
+    "revocationWarnings": false,
+    "localUnauthenticated": true,
+    "independentOldTokenReplay": false
+  },
+  "priorMonthlyEvidencePreserved": "stripe-monthly-genuine-partial-2026-12-11.json",
+  "originalTransportFailureVerifiedCorrected": {
+    "cause": "Pinned Stripe CLI prints a warning before JSON when DELETE has an idempotency key. The original adapter supplied that flag.",
+    "localOriginalFailureReproduced": true,
+    "postIdempotencyRetainedDeleteFlagOmitted": true,
+    "genuineCancellationResponseReadbackAndSignedEventPassed": true,
+    "priorMonthlyReceiptRewritten": false
+  },
+  "evidenceBoundary": "Genuine provider clock/invoices/events through official CLI OAuth, Stripe SDK signature verification and unchanged application event reconciler/membership reader in disposable SQLite. Not a main billingAPI configuration/key-gate rollout, physical-device acceptance or independent review.",
+  "cleanupScope": "Only one annual marked clock/customer and its two fictional payment methods; handler/forwarder stopped; exact provider removal/detachment readbacks passed. No live or existing customer records used.",
+  "olderLostGrantReviewStillRequired": true,
+  "mainChanges": false,
+  "additionalSpendGBP": 0
+}

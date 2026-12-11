@@ -21,30 +21,38 @@ unchanged. Cleanup permissions were checked against Cloudflare's documented
 Workers Scripts Write/D1 Write requirements; two focused tests cover documented
 empty successful DELETE responses. [Complete hosted receipt](../qa/evidence/career-sync-hosted-complete-2026-12-11.json).
 
-**Stripe is verified partial, then stopped as instructed.** Owner passkey pairing
-established only sandbox `acct_1UgcxcJJqY1gvwew` in test mode, with exact account,
-balance and both existing GBP prices. The interrupted first clock/customer were
-reconciled and removed; its sole test payment method was explicitly detached and
-provider GET confirmed no customer. The resumed monthly run durably verified first
-paid term, renewal, original signed duplicate-event replay, persisted entitlement
-expiry boundary, failed-payment event and Free entitlement. Cancellation returned
-HTTP 200 but stopped in the CLI transport before a verified terminal observation;
-no cause or successful cancellation is inferred. No mutation retry or annual
-fixture followed this uncertainty. All exact resumed resources, handler and
-forwarder were verified cleaned up. [Genuine monthly partial and cleanup](../qa/evidence/stripe-monthly-genuine-partial-2026-12-11.json).
+**The remaining authorised Stripe sandbox lifecycle is complete.** The exact
+sandbox `acct_1UgcxcJJqY1gvwew` was authorised through owner passkey pairing, with
+only test mode available. The new annual fixture verified GBP 7900p first paid
+term and renewal, genuine signed events, exact duplicate replay, expiry, failed
+payment/Free downgrade, payment of that exact failed invoice with the original
+success test method, signed recovery/Paid restoration, and terminal cancellation
+with provider readback plus signed event and Free entitlement. The original
+cancellation failure reproduced locally: the pinned CLI writes a warning before
+JSON if DELETE has an idempotency key. The corrected command omits that flag only
+for GET/DELETE and retains POST idempotency and strict JSON validation. Actual
+provider cancellation now passes. Accepted monthly observations remain intact in
+the correctly labelled partial receipt; they were not repeated or rewritten.
+[Complete annual/recovery/terminal evidence](../qa/evidence/stripe-annual-genuine-complete-2026-12-11.json).
 
-The OAuth loopback collector verifies real Stripe SDK signatures, fixture identity
-and account before calling unchanged application reconciliation/membership code.
-It does not exercise the production billingAPI key/configuration gate. No key,
-password or private credential extraction was used. Current official Stripe logout
-reported provider revocation without warnings; CLI now reports unauthenticated.
-The older grant lost in executor restart cannot be independently verified revoked;
-owner review of prior Stripe CLI authorisations remains one security action.
-Genuine annual/recovery and terminal lifecycle completion remain open. Prior
-checkout/portal/refund/cancellation and local downgrade/export evidence is retained.
+The annual clock/customer/payment methods and loopback handler/forwarder are
+verified removed/detached/stopped. Official logout reported provider revocation
+without warnings; CLI is unauthenticated. No token was extracted for independent
+replay. The older lost grant still requires owner review using the app/account/time
+window in the consolidated owner actions. No new API key, password request,
+public billing route, main configuration change or live access was used.
+
+The OAuth loopback evidence covers genuine Stripe SDK signatures and unchanged
+application reconciliation/membership code in disposable SQLite, separately from
+the production billingAPI key/configuration gate. Prior accepted checkout,
+portal, cancellation/refund and downgrade/record/export evidence remains scoped
+and preserved. This is sandbox verification, not live billing activation or
+independent security approval.
 
 Code/transport preparation and **30 affected provider-tool checks** were saved in
-`976d887`; the accepted **938/938** application regression and sealed release
+`976d887`; the reproduced DELETE correction and recovery additions passed **23
+focused checks** and were saved in `84a11f9`. These overlapping counts are not
+added to the accepted regression total; the accepted **938/938** application regression and sealed release
 artifacts are unchanged and were not repeated or rebuilt. The stable protected
 candidate `1a4cee63` remains at 100%; rollback `5ed77f21`, records, bindings,
 authentication and optional flags are preserved. No main schema, deployment,
@@ -356,8 +364,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Exact sandbox-only passkey/CLI OAuth access and prices verified. Genuine monthly first payment, renewal, signed duplicate replay, expiry and failure-to-Free passed. Terminal cancellation observation stopped in CLI transport with HTTP 200; no retry or annual run. All exact fixture resources/handler/forwarder removed. Current grant revocation reported and local unauthenticated; earlier interrupted grant needs owner security review. Genuine annual/recovery remain open. Prior accepted Checkout/refund/downgrade/export evidence retained; main billing stays off. |
-| 20 Sync/privacy | Approved exact-core hosted pilot COMPLETE: conflicts/clear/lost-ACK/isolation/export/deletion, actual compatible rollback and same-D1 preservation verified. Both changed asset hashes and normal auth passed; temporary Worker/D1 removed; OAuth independently rejected 403/9109. Main deployment/settings unchanged. Main schema and optional activation remain separately gated/off. |
+| 19 Stripe | Remaining authorised sandbox lifecycle COMPLETE: annual paid/renewal/replay/expiry/failure/recovery/terminal events, exact provider readbacks and app entitlement changes passed. Original DELETE stdout warning reproduced, corrected and verified with genuine cancellation. Accepted monthly partial and older checkout/refund/downgrade/export evidence retained. Exact fixture cleanup and current OAuth logout/revocation reported; earlier interrupted grant needs owner review. No live activation. |
+| 20 Sync/privacy | Hosted pilot complete, owner-accepted and CLOSED at 317a3e2. No further run. Main schema/activation stay unapproved/off; other preference pilots retain separate gates. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
@@ -367,11 +375,21 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
-| 30 Evidence | Complete hosted career-sync receipt and genuine monthly Stripe partial/cleanup saved alongside all earlier evidence. Accepted 938 checks/release pins preserved; 30 focused provider-tool checks passed. No annual/terminal/recovery, native device or independent human approval fabricated. |
+| 30 Evidence | Closed hosted career-sync receipt, preserved monthly partial and complete genuine annual/recovery/terminal plus cleanup recorded. Accepted 938 checks/release pins unchanged; only affected provider-tool checks ran. No native-device/independent-human approval implied. |
 | 31 Order/gates | Existing stable promotion remains accepted. New core is local only: targeted hosted evidence, any inactive staging, exact-ID traffic approval and optional schema/activation decisions remain separate. |
 | 32 Standing scope | Continue remaining approved non-anatomy local work and conditional isolated sync/sandbox scopes. No main upload/schema/traffic/optional activation, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
+
+**Next concrete release decision:** approve one targeted protected disposable
+verification of the already prepared **flags-off** core pair pinned by manifest
+SHA-256 `2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
+The exact candidate/floor module hashes and minimum changed-behaviour checks are
+in [the existing release handover](NONANATOMY-CORE-RELEASE-2026-12-11.md).
+No rebuild, full regression, completed sync pilot or accepted unchanged workflow
+retest is needed. Inactive staging and exact-ID traffic promotion remain separate
+later decisions. Main career schema/activation, billing and passkeys stay off/held.
+
 
 1. **Inventory accepted:** exact forward baseline and historical-uncertainty
    acknowledgement recorded. No repeated owner action is needed.
@@ -392,10 +410,10 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
      clock/customer per approved interval, signed loopback handler and scoped
      cleanup/key revocation. Named profile/test credential access must first be
      established securely; the available PhysioSidekick connector is live-only. No public endpoint or preview billing activation.
-   Sync is complete and closed. Genuine monthly first payment, renewal, signed
-   replay, expiry and failure evidence is retained. The remaining annual,
-   cancellation and recovery scope is prioritised; sandbox-only access and cleanup
-   remain mandatory. No completed provider evidence is repeated.
+   Both authorised scopes are now complete and closed. Monthly partial observations
+   remain preserved; annual/recovery/terminal provider verification and cleanup
+   passed. Do not repeat either programme without a material change or new fault.
+   Main schema, feature activation, billing and release rollout remain separate gates.
 6. Written institution/OpenAthens commercial permissions, independent reviews,
    anatomy development and private beta/commercial access each retain their
    own gate. These are not bundled into any release approval.

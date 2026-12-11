@@ -1,28 +1,34 @@
 # Stripe renewal and failure: test-only handoff
 
-## Current genuine monthly partial · 11 December 2026
+## Current sandbox lifecycle completion · 11 December 2026
 
-**Stripe is verified partial, then stopped as instructed.** Owner passkey pairing
-established only sandbox `acct_1UgcxcJJqY1gvwew` in test mode, with exact account,
-balance and both existing GBP prices. The interrupted first clock/customer were
-reconciled and removed; its sole test payment method was explicitly detached and
-provider GET confirmed no customer. The resumed monthly run durably verified first
-paid term, renewal, original signed duplicate-event replay, persisted entitlement
-expiry boundary, failed-payment event and Free entitlement. Cancellation returned
-HTTP 200 but stopped in the CLI transport before a verified terminal observation;
-no cause or successful cancellation is inferred. No mutation retry or annual
-fixture followed this uncertainty. All exact resumed resources, handler and
-forwarder were verified cleaned up. [Genuine monthly partial and cleanup](../qa/evidence/stripe-monthly-genuine-partial-2026-12-11.json).
+**The remaining authorised Stripe sandbox lifecycle is complete.** The exact
+sandbox `acct_1UgcxcJJqY1gvwew` was authorised through owner passkey pairing, with
+only test mode available. The new annual fixture verified GBP 7900p first paid
+term and renewal, genuine signed events, exact duplicate replay, expiry, failed
+payment/Free downgrade, payment of that exact failed invoice with the original
+success test method, signed recovery/Paid restoration, and terminal cancellation
+with provider readback plus signed event and Free entitlement. The original
+cancellation failure reproduced locally: the pinned CLI writes a warning before
+JSON if DELETE has an idempotency key. The corrected command omits that flag only
+for GET/DELETE and retains POST idempotency and strict JSON validation. Actual
+provider cancellation now passes. Accepted monthly observations remain intact in
+the correctly labelled partial receipt; they were not repeated or rewritten.
+[Complete annual/recovery/terminal evidence](../qa/evidence/stripe-annual-genuine-complete-2026-12-11.json).
 
-The OAuth loopback collector verifies real Stripe SDK signatures, fixture identity
-and account before calling unchanged application reconciliation/membership code.
-It does not exercise the production billingAPI key/configuration gate. No key,
-password or private credential extraction was used. Current official Stripe logout
-reported provider revocation without warnings; CLI now reports unauthenticated.
-The older grant lost in executor restart cannot be independently verified revoked;
-owner review of prior Stripe CLI authorisations remains one security action.
-Genuine annual/recovery and terminal lifecycle completion remain open. Prior
-checkout/portal/refund/cancellation and local downgrade/export evidence is retained.
+The annual clock/customer/payment methods and loopback handler/forwarder are
+verified removed/detached/stopped. Official logout reported provider revocation
+without warnings; CLI is unauthenticated. No token was extracted for independent
+replay. The older lost grant still requires owner review using the app/account/time
+window in the consolidated owner actions. No new API key, password request,
+public billing route, main configuration change or live access was used.
+
+The OAuth loopback evidence covers genuine Stripe SDK signatures and unchanged
+application reconciliation/membership code in disposable SQLite, separately from
+the production billingAPI key/configuration gate. Prior accepted checkout,
+portal, cancellation/refund and downgrade/record/export evidence remains scoped
+and preserved. This is sandbox verification, not live billing activation or
+independent security approval.
 
 Earlier handover entries below retain their original historical scope.
 

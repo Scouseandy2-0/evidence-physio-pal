@@ -84,10 +84,11 @@ Remaining decisions follow the existing separate gates:
    native acceptance and independent reviews each retain their own gate. This
    package cannot enable career sync by changing a binding alone.
 
-Preserved genuine monthly Stripe evidence now covers first payment, renewal,
-signed duplicate replay, expiry and failed-payment entitlement removal. Terminal,
-annual and recovery completion remain a separate sandbox workstream; live access
-is never an alternative. Native acceptance is consolidated in the existing
+Preserved genuine monthly Stripe evidence covers first payment, renewal, signed
+replay, expiry and failed-payment entitlement removal. The remaining annual,
+payment-recovery and terminal cancellation verification is now complete with
+provider/handler signatures, readbacks and cleanup; see the consolidated checklist.
+This does not enable billing or replace the separate live/commercial approval gate. Native acceptance is consolidated in the existing
 [Mac/iPhone walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md). Written
 institution/provider permissions, independent qualified reviews and every-account
 recovery continuity remain external/human requirements. No anatomy development,
