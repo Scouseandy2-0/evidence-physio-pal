@@ -1,0 +1,90 @@
+{
+  "kind": "local-pinned-core-hosted-harness",
+  "hosted": false,
+  "physicalDevice": false,
+  "providerWrites": 0,
+  "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "applicationRebuilt": false,
+  "partial": {
+    "completed": false,
+    "localRehearsal": true,
+    "hosted": false,
+    "physicalDevice": false,
+    "tlsValidationEnabled": true,
+    "checks": [
+      "normal fictional sign-ins, exact candidate attachment and changed asset digests; hostile true flag stays off; export succeeds without optional table",
+      "one fictional workspace write/export, separate owner workspace and foreign account echo refusal",
+      "changed client chooser persists locally with sync off and cannot overwrite the saved workspace",
+      "local same-SQLite floor switch preserves data/export; account deletion and owner continuity pass"
+    ],
+    "assetAttachments": [
+      {
+        "phase": "candidate",
+        "backingPaths": 64,
+        "backingHashesMatched": true,
+        "changedOverlays": 2,
+        "phaseProvenance": true
+      },
+      {
+        "phase": "rollback",
+        "backingPaths": 64,
+        "backingHashesMatched": true,
+        "changedOverlays": 2,
+        "phaseProvenance": true
+      }
+    ]
+  },
+  "journey": {
+    "completed": true,
+    "localRehearsal": true,
+    "hosted": false,
+    "physicalDevice": false,
+    "tlsValidationEnabled": true,
+    "checks": [
+      "normal fictional sign-ins, exact candidate attachment and changed asset digests; hostile true flag stays off; export succeeds without optional table",
+      "one fictional workspace write/export, separate owner workspace and foreign account echo refusal",
+      "changed client chooser persists locally with sync off and cannot overwrite the saved workspace",
+      "local same-SQLite floor switch preserves data/export; account deletion and owner continuity pass"
+    ],
+    "assetAttachments": [
+      {
+        "phase": "candidate",
+        "backingPaths": 64,
+        "backingHashesMatched": true,
+        "changedOverlays": 2,
+        "phaseProvenance": true
+      },
+      {
+        "phase": "rollback",
+        "backingPaths": 64,
+        "backingHashesMatched": true,
+        "changedOverlays": 2,
+        "phaseProvenance": true
+      }
+    ],
+    "browser": "143.0.7499.0",
+    "externalRequests": 0,
+    "browserClosed": true,
+    "workspaceTrustEntryRemoved": true
+  },
+  "passed": true,
+  "cleanup": {
+    "loopbackClosed": true,
+    "sqliteClosed": true,
+    "plaintextClientAndSecretsRemoved": true,
+    "temporaryTrustAndKeyRemoved": true
+  },
+  "guardChecks": {
+    "passed": 2,
+    "scope": "existing DB/main-name/lifetime refusal and altered release-pin rejection"
+  },
+  "newHarnessOnly": true,
+  "full938SuiteRepeated": false,
+  "sourceSHA256": {
+    "scripts/prepare-core-hosted-fixture.mjs": "3157e47ddd4ff5ab97990d8e8d200430a6adfa7ce16966c21f316cc42bc1d3ff",
+    "scripts/check-core-hosted.mjs": "5a58f6ab9acebaaaf402c0d7c89c217438160591e6bb58b28df4bc80e8016539",
+    "scripts/run-core-hosted-verification.mjs": "189486c556d636185bf17c6cea5ec5fcf60b394df16bdb7b8672f8d05e2cbc6c",
+    "qa/rehearse-core-hosted-journey.mjs": "40d2e9879882bdc1b619e974448d474cbc7ac8e152d8130601cc2f193dbb790a",
+    "tests/core-hosted-fixture.test.js": "72981a37083ed4abd51bc04a4f2c6e16f5c634940efe1bc965569d3d683fd7d0"
+  }
+}

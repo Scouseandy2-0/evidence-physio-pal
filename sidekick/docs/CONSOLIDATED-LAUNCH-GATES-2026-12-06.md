@@ -381,13 +381,15 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 
 ### Consolidated remaining approvals and physical acceptance
 
-**Next concrete release decision:** approve one targeted protected disposable
+**Current authorised release scope:** the owner approved one targeted protected disposable
 verification of the already prepared **flags-off** core pair pinned by manifest
 SHA-256 `2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
 The exact candidate/floor module hashes and minimum changed-behaviour checks are
 in [the existing release handover](NONANATOMY-CORE-RELEASE-2026-12-11.md).
-No rebuild, full regression, completed sync pilot or accepted unchanged workflow
-retest is needed. Inactive staging and exact-ID traffic promotion remain separate
+The exact sealed modules will be copied unchanged into an outer protected fixture.
+The new harness passed its focused local Chromium/SQLite rehearsal and two guard
+checks before cloud writes. No rebuild, full regression, completed sync pilot or
+accepted unchanged workflow retest is needed. Inactive staging and exact-ID traffic promotion remain separate
 later decisions. Main career schema/activation, billing and passkeys stay off/held.
 
 
@@ -423,9 +425,27 @@ later decisions. Main career schema/activation, billing and passkeys stay off/he
    profile was `physiosidekick-qa`; the observed access-token expiry was 06:25:47
    GMT. This identifies the app/account/time window, not a unique grant ID. Its
    refresh-grant revocation cannot be proved from the deleted credential state.
-   The later session was explicitly revoked at about 09:23 GMT. Review the older
-   Stripe CLI entry using Stripe's own account controls; do not guess an entry or
-   remove the separate ChatGPT Stripe connection/Project Sherlock access.
+   The later session was explicitly revoked at about 09:23 GMT; the subsequent
+   annual-test session also reported revocation. A grant-specific self-service
+   removal control has not been verified, so use this precise owner procedure:
+   1. Open your normal Stripe Dashboard in your own browser and sign in with your
+      passkey. Select Physiosidekick + sandbox and confirm the account ID above.
+   2. Open Help (question-mark icon, top right), then Support centre. Request
+      account/security help through that signed-in support flow.
+   3. Supply: “Please identify and revoke only the abandoned Stripe CLI OAuth
+      refresh/session grant used against sandbox acct_1UgcxcJJqY1gvwew in test mode
+      around 05:30–05:34 GMT on 11 December 2026. OAuth client is
+      oacli_V18aOD6v0hs9CU; local project label was physiosidekick-qa. Its observed
+      access-token expiry was 06:25:47 GMT. The executor restarted and lost its
+      local credentials before logout. Please confirm the exact grant targeted
+      and server-side revocation. Leave all other sessions, API keys, connected
+      applications, ChatGPT Stripe access and Project Sherlock unchanged.”
+   4. If Stripe cannot distinguish that individual grant, ask them to identify it
+      first; do not select a revoke-all or disconnect-apps action. Share no API
+      keys, tokens, recovery codes or pairing codes. Record Stripe's confirmation.
+   Verified provider guidance: [Support centre location](https://support.stripe.com/questions/view-your-support-cases-from-the-dashboard)
+   and [signed-in support](https://support.stripe.com/questions/getting-started-with-stripe-through-a-third-party-platform).
+   Work has not contacted Stripe or changed any other connected service.
 8. Before any main passkey change, establish independently verified pre-existing
    recovery channels, exact operator delivery authority and a continuity path for
    every existing account. Main-RP device/CPU/compatible rollback acceptance stays
