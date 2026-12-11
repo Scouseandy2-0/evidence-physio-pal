@@ -1,5 +1,44 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## 11 December continuation · partial pilot preserved
+
+The authorised career-sync fixture verified both exact stored module sets, six
+bindings, the new fictional D1 and anonymous denial. It stopped **before browser
+launch**: this fresh executor had no usable Chromium NSS trust database
+(`certutil: SEC_ERROR_BAD_DATABASE`). No hosted sync, account-login, asset-serving
+hash or candidate-to-floor transition acceptance is claimed.
+
+The temporary Worker and D1 are verified removed. Main candidate `1a4cee63` remains
+at 100% with unchanged deployment/settings/bindings. OAuth logout, local credential
+absence and server rejection (403/9109) passed. [Exact partial receipt and verified
+transport correction](../qa/evidence/career-sync-hosted-partial-2026-12-11.json).
+
+The missing-store condition was reproduced locally. The helper now initialises
+only an absent/empty executor NSS store using its existing platform CA, removes
+its own entry/new store, and refuses to replace a nonempty invalid store. Four
+new package/trust checks pass. Real Chromium request **and page** TLS reads of
+the already-removed fixture return 404 with validation enabled; no new hosted
+fixture was created by that check. Browser transport is preflighted before
+future resource creation. This verifies the transport correction, not hosted sync.
+The sealed-code delta also passed normal gate/account sign-in, CAS/isolation,
+flags-off export and deletion cascade against real local SQLite. Raw development
+KDF/passkey code was not substituted.
+
+Andrew separately approved temporary Cloudflare account-read/script-write/D1-write
+OAuth and secure Stripe sandbox sign-in. Stripe accepted secure sign-in and the
+authenticator step, then required an email verification link opened in the same
+cloud browser. The matching personal mailbox had no message; the exact approved
+sandbox identity is not yet established. No lifecycle/customer/billing mutation,
+API key handling or live-account workaround occurred. Official CLI 1.56.2 is
+installed separately from app dependencies. Provider execution approval persists;
+secure sandbox access is the blocker.
+
+The 11 December completion programme resumes remaining non-anatomy work. Keep
+accepted 900-test/deployment/export evidence; use one final appropriate full
+regression for the completed release. No main schema, feature activation, upload,
+traffic change, anatomy, new expenditure or additional agent is authorised.
+
+
 ## Independent local continuation · accepted stable foundation
 
 Andrew accepted `e02b637` and resumed outstanding non-anatomy development. The
@@ -210,8 +249,8 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Executable named-sandbox clock runner and actual-billing-code loopback collector prepared; 28 affected local checks passed using doubles/synthetic signed snapshots. Genuine monthly/annual clock execution requires separate approval and sandbox access; live connector unused. |
-| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Stable release stays browser-only. Gated career sync now implemented and locally verified through real SQLite/Chromium, including clear/conflict/readback/export/closure. Hosted pilot and activation remain unapproved. |
+| 19 Stripe | Executable named-sandbox clock runner and actual-billing-code loopback collector prepared; 28 affected local checks passed using doubles/synthetic signed snapshots. Genuine monthly/annual clock execution now approved; secure sign-in reached additional email device verification. Exact sandbox access remains blocked; live connector unused. |
+| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Stable release stays browser-only. Gated career sync now implemented and locally verified through real SQLite/Chromium, including clear/conflict/readback/export/closure. Hosted pilot approved and partially executed; exact module/binding and cleanup evidence retained. Browser trust fault corrected and locally rechecked; hosted sync/rollback remainder still open. Main activation remains unapproved. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
@@ -223,7 +262,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
 | 30 Evidence | Immutable local/hosted evidence retained; main staging and read-only reconciliation saved, including original 100146 stop and exact code/config closure. No new physical-device claim. |
 | 31 Order/gates | Inventory, staging and protected promotion executed under separate approvals. Native/independent/provider gates remain distinct. |
-| 32 Standing scope | Protected candidate promoted, one fictional-record save/cleanup verified, OAuth revoked. No public launch, new fixture, live billing, anatomy, optional activation, outreach, spend or delegation authorised. |
+| 32 Standing scope | Protected candidate promoted, one fictional-record save/cleanup verified, OAuth revoked. New completion programme resumes outstanding authorised non-anatomy work and the isolated pilot/sandbox scope. No public launch, live billing, anatomy, main optional activation, outreach, spend or delegation authorised. |
 
 ### Consolidated remaining approvals and physical acceptance
 
@@ -238,7 +277,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
    filtered documents, keyboard/VoiceOver, installation, sessions/sign-out and
    new pathway visuals. Keep prior accepted checks; no public launch implied.
 
-5. **Consolidated execution approvals still required:**
+5. **Consolidated execution scopes approved; access/verification still required:**
    - One isolated career-sync hosted pilot with the additive schema, compatible
      flags-off read/export/deletion floor, fictional accounts and verified cleanup.
      This does not approve main schema application, new preview uploads or activation.
@@ -246,7 +285,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
      clock/customer per approved interval, signed loopback handler and scoped
      cleanup/key revocation. Named profile/test credential access must first be
      established securely; the available PhysioSidekick connector is live-only. No public endpoint or preview billing activation.
-   These are concrete prepared implementation gates, not completed provider proof.
+   These scopes were explicitly approved after c07610e. The sync pilot has partial hosted evidence and verified cleanup; Stripe needs additional secure email verification. Neither scope is completed provider proof.
 6. Written institution/OpenAthens commercial permissions, independent reviews,
    anatomy development and private beta/commercial access each retain their
    own gate. These are not bundled into any release approval.

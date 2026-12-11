@@ -1,0 +1,95 @@
+{
+  "kind": "career-sync-hosted-partial-and-transport-correction",
+  "acceptedSource": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+  "partialHostedRun": {
+    "kind": "isolated-career-sync-hosted",
+    "completed": false,
+    "additionalSpendGBP": 0,
+    "mainWrites": false,
+    "mainSchemaChanges": false,
+    "worker": "physiosidekick-career-qa-6b30183474a39107",
+    "databaseName": "physiosidekick-career-db-6b30183474a39107",
+    "checks": [
+      "anonymous disposable URL denied; exact stored modules, six bindings and fictional D1 verified for both versions"
+    ],
+    "cleanup": {
+      "workerRemoved": true,
+      "databaseRemoved": true,
+      "mainDeploymentAndSettingsUnchanged": true,
+      "oauthLogout": true,
+      "localCredentialsAbsent": true,
+      "revokedTokenStatus": 403,
+      "revokedTokenCodes": [
+        9109
+      ],
+      "serverOAuthRevocationVerified": true
+    },
+    "databaseId": "f9bb5c39-d115-40ce-935d-6402f65b8821",
+    "manifest": {
+      "kind": "isolated-career-sync-pilot",
+      "source": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+      "sealedCandidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+      "workerModuleSHA256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871",
+      "careerAPISHA256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+      "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+      "assets": {
+        "/app.js": {
+          "bytes": 335236,
+          "sha256": "ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6"
+        },
+        "/career-pathways.js": {
+          "bytes": 6435,
+          "sha256": "ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef"
+        }
+      },
+      "wrappers": {
+        "candidate": "34707b015f7ceb644e8245238d5e73592353e1a1c1d09c70411dbbedb68f20f0",
+        "rollback": "47983c922f70fcf87faa30bc06ff2ed93d7b6a6dcd5ddfd82d7175f66ffbcd77"
+      },
+      "sameCodeFlagsOffRollback": true,
+      "mainSchemaChanges": false,
+      "mainUploads": false,
+      "credentialsUnchanged": true,
+      "cutoff": 1796943921213
+    },
+    "floor": "149cdfbf-954c-4600-b964-54903774ef48",
+    "candidate": "edb86e3f-28c9-450a-979a-db98da0e779d",
+    "failure": {
+      "stage": "targeted hosted browser verification",
+      "type": "Error"
+    },
+    "hostedVerified": false
+  },
+  "transportCorrection": {
+    "kind": "career-hosted-transport-correction",
+    "originalFailure": "certutil SEC_ERROR_BAD_DATABASE before browser launch",
+    "browser": "143.0.7499.0",
+    "requestAndPage404": true,
+    "tlsValidationEnabled": true,
+    "providerWrites": 0,
+    "hostedApplicationVerified": false,
+    "newFixtureCreated": false,
+    "browserClosed": true,
+    "ownedTrustEntryAndNewDatabaseRemoved": true
+  },
+  "newLocalPackageChecksPassed": 4,
+  "sealedAuthenticationLocalSmokePassed": true,
+  "noAdditionalHostedFixtureAfterCorrection": true,
+  "stripe": {
+    "securePasswordAccepted": true,
+    "authenticatorAccepted": true,
+    "additionalEmailDeviceVerificationRequired": true,
+    "sandboxIdentityEstablished": false,
+    "providerLifecycleExecuted": false,
+    "liveConnectorUsed": false,
+    "credentialsInEvidence": false
+  },
+  "sourceHashes": {
+    "scripts/prepare-career-sync-hosted.mjs": "41b846938b9fa5c019deff029ec5a3ef24d74d3c0ee54d80b4b46c2699308dd8",
+    "scripts/check-career-sync-hosted.mjs": "5e5e18c1f6d2685648f6346b5002d696bca51498f809947379550032f1d68a39",
+    "scripts/run-career-sync-hosted.mjs": "5817089e5b463383f1ebe0e6e2b817d9d1372c40ed7addabaf252be6fe32fdaa",
+    "scripts/workspace-browser-trust.mjs": "87a51e243303c7cc8983da673c0da4f8373993befaf5f7b8ce5f087b634bc013",
+    "qa/career-pilot-local.mjs": "65724154e8a2faf3c293c86b65becf16203db43cc194043dfac3636a2ab6ff2d",
+    "tests/career-hosted-package.test.js": "272c9054a0e863820c4d36b104231e33f6c7b9982f500cf1699c3bfab133040c"
+  }
+}

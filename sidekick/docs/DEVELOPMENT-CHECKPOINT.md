@@ -1,5 +1,44 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## 11 December continuation · partial pilot preserved
+
+The authorised career-sync fixture verified both exact stored module sets, six
+bindings, the new fictional D1 and anonymous denial. It stopped **before browser
+launch**: this fresh executor had no usable Chromium NSS trust database
+(`certutil: SEC_ERROR_BAD_DATABASE`). No hosted sync, account-login, asset-serving
+hash or candidate-to-floor transition acceptance is claimed.
+
+The temporary Worker and D1 are verified removed. Main candidate `1a4cee63` remains
+at 100% with unchanged deployment/settings/bindings. OAuth logout, local credential
+absence and server rejection (403/9109) passed. [Exact partial receipt and verified
+transport correction](../qa/evidence/career-sync-hosted-partial-2026-12-11.json).
+
+The missing-store condition was reproduced locally. The helper now initialises
+only an absent/empty executor NSS store using its existing platform CA, removes
+its own entry/new store, and refuses to replace a nonempty invalid store. Four
+new package/trust checks pass. Real Chromium request **and page** TLS reads of
+the already-removed fixture return 404 with validation enabled; no new hosted
+fixture was created by that check. Browser transport is preflighted before
+future resource creation. This verifies the transport correction, not hosted sync.
+The sealed-code delta also passed normal gate/account sign-in, CAS/isolation,
+flags-off export and deletion cascade against real local SQLite. Raw development
+KDF/passkey code was not substituted.
+
+Andrew separately approved temporary Cloudflare account-read/script-write/D1-write
+OAuth and secure Stripe sandbox sign-in. Stripe accepted secure sign-in and the
+authenticator step, then required an email verification link opened in the same
+cloud browser. The matching personal mailbox had no message; the exact approved
+sandbox identity is not yet established. No lifecycle/customer/billing mutation,
+API key handling or live-account workaround occurred. Official CLI 1.56.2 is
+installed separately from app dependencies. Provider execution approval persists;
+secure sandbox access is the blocker.
+
+The 11 December completion programme resumes remaining non-anatomy work. Keep
+accepted 900-test/deployment/export evidence; use one final appropriate full
+regression for the completed release. No main schema, feature activation, upload,
+traffic change, anatomy, new expenditure or additional agent is authorised.
+
+
 ## Independent local continuation · accepted stable foundation
 
 Andrew accepted `e02b637` and resumed outstanding non-anatomy development. The
