@@ -4,19 +4,20 @@
 import assert from 'node:assert/strict';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {blankStripeLifecycle,checkStripeLifecycle} from './check-stripe-lifecycle-qa-receipt.mjs';
+import {assertClockTransport} from './stripe-cli-sandbox-transport.mjs';
 export const sandboxAccount='acct_1UgcxcJJqY1gvwew';
 const id=x=>typeof x==='string'?x:x?.id;
 const missing=e=>e?.statusCode===404&&e?.code==='resource_missing';
 const priceOK=(p,amount,interval)=>p?.livemode===false&&p.active===true&&p.currency==='gbp'&&p.unit_amount===amount&&p.tax_behavior==='inclusive'&&p.recurring?.interval===interval&&p.recurring.interval_count===1;
-export async function runStripeClockLifecycle({stripe,handler,approval,key,monthly,annual,interval='monthly',run,frozenTime=Math.floor(Date.now()/1000),wait=sleep,signal,onResource=async()=>{}}){
+export async function runStripeClockLifecycle({stripe,handler,approval,key,monthly,annual,interval='monthly',run,frozenTime=Math.floor(Date.now()/1000),wait=sleep,signal,onResource=async()=>{},onCheckpoint=async()=>{}}){
  assert.equal(approval?.executeSandboxLifecycle,true,'Separate sandbox execution approval required');
  assert.equal(approval.profile,'physiosidekick-qa');assert.equal(approval.account,sandboxAccount);
- assert.match(key??'',/^rk_test_[A-Za-z0-9]+$/,'Restricted test credential required');
+ const access=assertClockTransport(stripe,key);
  assert.match(run??'',/^[a-f0-9]{24}$/);assert.ok(['monthly','annual'].includes(interval));
  assert.ok(Number.isSafeInteger(frozenTime)&&frozenTime>0);
  assert.match(monthly??'',/^price_[A-Za-z0-9_]+$/);assert.match(annual??'',/^price_[A-Za-z0-9_]+$/);assert.notEqual(monthly,annual);
  for(const name of ['ready','bindFixture','signedEvent','membershipAt','replay','stop'])assert.equal(typeof handler?.[name],'function','Verified handler required');
- const proof={kind:'stripe-clock-execution-core',receipt:blankStripeLifecycle(),checks:[],providerAuthenticationVerifiedByTool:false};
+ const proof={kind:'stripe-clock-execution-core',receipt:blankStripeLifecycle(),checks:[],providerAuthenticationVerifiedByTool:access==='sandbox-only-cli-oauth',access};
  const receipt=proof.receipt;receipt.account=sandboxAccount;
  let clock,customer,subscription,phase='preflight',clockAttempted=false,finished=false;
  const methods=[];const name='PhysioSidekick fictional lifecycle '+run;
@@ -87,18 +88,22 @@ export async function runStripeClockLifecycle({stripe,handler,approval,key,month
   let state=await membership(frozenTime*1000,'paid',term*1000);
   receipt.preflight=Object.fromEntries(Object.keys(receipt.preflight).map(k=>[k,true]));
   receipt.observations.firstPaid=row('invoice.paid','QA-EVENT001','QA-INVOICE01',state,'paid');
+  await onCheckpoint(structuredClone(proof));
   const firstInvoice=inv.id;
   phase='renewal';await advance(term+3600);s=await readSubscription();assert.equal(s.status,'active');
   inv=await invoice('paid',[firstInvoice]);paidInvoice(inv);const renewal=await event('invoice.paid',inv);
   const nextTerm=s.items.data[0].current_period_end??s.current_period_end;assert.ok(Number.isSafeInteger(nextTerm)&&nextTerm>term);term=nextTerm;
   state=await membership(frozenTime*1000,'paid',term*1000);
   receipt.observations.renewedPaid=row('invoice.paid','QA-EVENT002','QA-INVOICE02',state,'paid');
+  await onCheckpoint(structuredClone(proof));
   phase='controlled signed replay';
   const replay=await handler.replay(renewal.event.id);assert.equal(replay.eventId,renewal.event.id);assert.equal(replay.originalSignedPayload,true);assert.equal(replay.signatureVerified,true);
   state=await membership(frozenTime*1000,'paid',term*1000);receipt.observations.replayedRenewal=row('invoice.paid','QA-EVENT002','QA-INVOICE02',state,'paid');
+  await onCheckpoint(structuredClone(proof));
   // Verify expiry against persisted paid_until BEFORE a failure event can zero it.
   phase='expiry boundary';await membership(term*1000-1,'paid',term*1000);await membership(term*1000,'free',term*1000);
   proof.checks.push('persisted paid term is paid immediately before expiry and Free at expiry');
+  await onCheckpoint(structuredClone(proof));
   const renewalInvoice=inv.id;phase='renewal decline';
   const failure=await method('tok_chargeCustomerFail','failure-method');
   await mutate(()=>stripe.subscriptions.update(subscription.id,{default_payment_method:failure,proration_behavior:'none'},options('failure-default')));
@@ -106,11 +111,13 @@ export async function runStripeClockLifecycle({stripe,handler,approval,key,month
   await advance(term+3600);inv=await invoice('open',[firstInvoice,renewalInvoice]);assert.ok(inv.attempt_count>0);assert.equal(inv.currency,'gbp');assert.equal(inv.amount_due,amount);assert.equal(inv.amount_paid,0);
   await event('invoice.payment_failed',inv);state=await membership(frozenTime*1000,'free');assert.ok(state.paidThrough<=term*1000);
   receipt.observations.failedPayment=row('invoice.payment_failed','QA-EVENT003','QA-INVOICE03',state,'payment-failed');
+  await onCheckpoint(structuredClone(proof));
   phase='controlled terminal cancellation';
   await mutate(()=>stripe.subscriptions.cancel(subscription.id,{invoice_now:false,prorate:false},options('cancel')));
   assert.equal((await readSubscription()).status,'canceled');await event('customer.subscription.deleted');state=await membership(frozenTime*1000,'free');
   receipt.observations.ended=row('customer.subscription.deleted','QA-EVENT004',null,state,'not-applicable');finished=true;
- }catch{proof.failure={phase,reason:'unverified observation; no mutation replay'};}
+  await onCheckpoint(structuredClone(proof));
+ }catch(e){proof.failure={phase,reason:'unverified observation; no mutation replay',type:e.name,...(e.code?{providerCode:e.code}:{}),...(e.statusCode?{providerStatus:e.statusCode}:{})};}
  finally{
   let stopped=false,removed=false;
   try{await handler.stop();stopped=true;}catch{}
@@ -119,7 +126,15 @@ export async function runStripeClockLifecycle({stripe,handler,approval,key,month
    const result=await stripe.testHelpers.testClocks.del(clock.id);assert.equal(result.id,clock.id);assert.equal(result.deleted,true);
    try{await stripe.testHelpers.testClocks.retrieve(clock.id);throw Error('Clock remains');}catch(e){if(!missing(e))throw e;}
    if(customer){const c=await stripe.customers.retrieve(customer.id);assert.equal(c.deleted,true);}
-   for(const pm of methods){try{const p=await stripe.paymentMethods.retrieve(pm);assert.ok(!p.customer);}catch(e){if(!missing(e))throw e;}}
+   for(const [index,pm]of methods.entries()){try{
+    const p=await stripe.paymentMethods.retrieve(pm);
+    if(p.customer){
+     assert.equal(p.livemode,false);assert.equal(id(p.customer),customer.id);
+     const detached=await stripe.paymentMethods.detach(pm,{},options('detach-'+index));
+     assert.equal(detached.id,pm);assert.ok(!detached.customer);
+     assert.ok(!(await stripe.paymentMethods.retrieve(pm)).customer);
+    }
+   }catch(e){if(!missing(e))throw e;}}
    removed=true;
   }catch{}}
   else removed=!clockAttempted;

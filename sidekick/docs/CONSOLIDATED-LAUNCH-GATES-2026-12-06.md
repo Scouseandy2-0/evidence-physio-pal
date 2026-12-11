@@ -43,11 +43,25 @@ been started. The exact approved application core remains unchanged. Accepted
 `3f52182` flags-off artifacts and **938/938** evidence are preserved; neither full
 regression nor release preparation was repeated.
 
-Stripe uses the owner's **passkey**, reaffirmed this turn. Do not request a
-password, use an expired code or fall back to the connected live account. Native
-passkey authentication requires owner takeover; exact sandbox
-`acct_1UgcxcJJqY1gvwew` and secure test-only runner access remain unverified. No
-Stripe billing write, main change, anatomy, independent approval, agent or spend.
+Stripe authentication is now established: the owner completed official CLI
+pairing in their own browser with a **passkey**. `whoami` verifies only sandbox
+`acct_1UgcxcJJqY1gvwew` in test mode; independent account/balance and both active
+GBP 799p/month and 7900p/year inclusive prices match. No password, API key or
+private credential extraction was needed. Official temporary CLI storage is mode
+0600 and remains due for logout/revocation after execution. The new CLI OAuth
+transport passes 26 affected checks. Its signed loopback collector invokes the
+unchanged application event reconciler/membership reader, separately from the
+production billingAPI key/configuration gate; no placeholder key or main change.
+The first execution was stopped by auto-review's rejection of an unexpected
+GitHub release check before resource creation. Pinned official source identifies
+the update check, and documented `--skip-update` removes it. The first resource-creating run was interrupted by executor restart before
+any signed lifecycle result was saved. Its exact marked clock/customer are now
+verified removed; the remaining fictional payment method was explicitly detached
+and read back. Supported passkey pairing restored only the exact test sandbox.
+The resumed monthly run saves each signed observation immediately; completion and
+OAuth cleanup remain pending. The corrected cleanup checks the owned payment
+method explicitly rather than assuming clock deletion detaches it.
+[Exact access, scope, transport tests and evidence limits](../qa/evidence/stripe-sandbox-oauth-transport-2026-12-11.json).
 
 
 ## Current completion checkpoint · 11 December 2026
@@ -351,7 +365,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Genuine lifecycle remains approved but exact sandbox/test-only access is unverified. Owner uses passkey; secure password request declined. Native passkey authentication requires owner takeover; no password re-request or live-account fallback. |
+| 19 Stripe | Owner passkey pairing completed. Exact approved sandbox/test-only OAuth grant, account/balance and both GBP prices verified; no API key extracted/created. 26 affected OAuth/collector/lifecycle checks pass. First run stopped before resources on ancillary GitHub update request; official skip-update flag removes that request. Monthly genuine execution pending; no completion claim. Main billing remains off. |
 | 20 Sync/privacy | Corrected exact-core fixture verified hosted sign-in, asset hashes, actual capability and first UI save/read-back. Verifier stopped on a closed chooser; reproduced and full remaining journey passed locally after correction. Worker/D1 removed through existing dashboard; edge 404 and OAuth 403/9109 verified. Hosted remaining conflicts/clear/lost-ACK/isolation/export/delete/rollback/same-D1 proof stays partial; any further fixture needs separate approval. Optional sync remains off. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |

@@ -5,14 +5,16 @@ import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import Stripe from 'stripe';
-import {billingAPI} from '../worker/billing.js';
+import {billingAPI,processBillingEvent} from '../worker/billing.js';
 import {membershipFor} from '../worker/membership.js';
 import {sandboxAccount} from '../scripts/stripe-clock-lifecycle.mjs';
+import {assertClockTransport,isSandboxCliTransport} from '../scripts/stripe-cli-sandbox-transport.mjs';
 const types=new Set(['invoice.paid','invoice.payment_failed','customer.subscription.deleted']);
 const id=x=>typeof x==='string'?x:x?.id;
 export async function createStripeClockHandler({stripe,key,run,approval,webhookSecret,eventSource='synthetic-local'}){
  assert.equal(approval?.executeSandboxLifecycle,true);assert.equal(approval.profile,'physiosidekick-qa');assert.equal(approval.account,sandboxAccount);
- assert.match(key??'',/^rk_test_[A-Za-z0-9]+$/);assert.match(run??'',/^[a-f0-9]{24}$/);
+ assertClockTransport(stripe,key);assert.match(run??'',/^[a-f0-9]{24}$/);
+ const cliOAuth=isSandboxCliTransport(stripe);
  assert.ok(['synthetic-local','stripe-cli-forwarded'].includes(eventSource));
  const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../drizzle/0001_clean_lilith.sql',import.meta.url),'utf8'));
  const DB={prepare:query=>({bind:(...args)=>({first:async()=>sql.prepare(query).get(...args)??null})})};
@@ -39,9 +41,18 @@ export async function createStripeClockHandler({stripe,key,run,approval,webhookS
    const verified=await stripe.subscriptions.retrieve(subscription);
    assert.equal(verified.livemode,false);assert.equal(id(verified.customer),bound.customer);assert.equal(verified.metadata?.sidekick_qa_run,run);
    if(!deliveries.has(event.id))assert.ok(deliveries.size<32);
-   const response=await billingAPI(new Request(origin+'/api/billing/webhook',{method:'POST',headers:{'stripe-signature':signature},body:raw}),
-    {...env,STRIPE_WEBHOOK_SECRET:secret,STRIPE_PLUS_MONTHLY_PRICE:bound.monthly,STRIPE_PLUS_ANNUAL_PRICE:bound.annual},()=>stripe);
-   assert.equal(response.status,200);
+   const billingEnv={...env,STRIPE_WEBHOOK_SECRET:secret,STRIPE_PLUS_MONTHLY_PRICE:bound.monthly,STRIPE_PLUS_ANNUAL_PRICE:bound.annual};
+   if(cliOAuth){
+    // OAuth is used only by this disposable collector, never the production
+    // billing route. No dummy API key or bypass of its key gate is introduced.
+    // Verify the genuine signature above and exact account, then execute the
+    // unchanged application reconciler and duplicate-event journal directly.
+    assert.equal((await stripe.accounts.retrieve()).id,sandboxAccount);
+    await processBillingEvent(event,stripe,billingEnv);
+   }else{
+    const response=await billingAPI(new Request(origin+'/api/billing/webhook',{method:'POST',headers:{'stripe-signature':signature},body:raw}),billingEnv,()=>stripe);
+    assert.equal(response.status,200);
+   }
    const recorded=sql.prepare('SELECT event_id FROM billing_events WHERE event_id=?').get(event.id);assert.ok(recorded);
    deliveries.set(event.id,{event,signature,raw,subscription});res.writeHead(200,{'content-type':'application/json'});res.end('{"received":true}');
   }catch{res.writeHead(400);res.end('{"error":"Unverified fixture delivery"}');}
@@ -51,7 +62,7 @@ export async function createStripeClockHandler({stripe,key,run,approval,webhookS
  const signed=entry=>({event:structuredClone(entry.event),signatureVerified:true,providerDelivery:eventSource==='stripe-cli-forwarded',storageReconciled:true});
  return {
   origin,setSigningSecret,
-  ready:async()=>({origin,profile:'physiosidekick-qa',account:sandboxAccount,disposableStorage:!stopped,signatureVerification:!!secret,eventSource,providerEmailDisabled:true,emailHandlersDisabled:true}),
+  ready:async()=>({origin,profile:'physiosidekick-qa',account:sandboxAccount,disposableStorage:!stopped,signatureVerification:!!secret,eventSource,providerEmailDisabled:true,emailHandlersDisabled:true,applicationBoundary:cliOAuth?'signed-loopback-application-reconciler':'billing-api-route'}),
   async bindFixture(value){
    assert.equal(stopped,false);assert.equal(bound,null);assert.equal(value.run,run);
    assert.match(value.customer,/^cus_[A-Za-z0-9_]+$/);assert.match(value.clock,/^clock_[A-Za-z0-9_]+$/);

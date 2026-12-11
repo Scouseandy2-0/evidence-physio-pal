@@ -15,10 +15,10 @@ function fixture(mode='normal',interval='monthly'){
    create:async(data,options)=>{calls.push(['create-clock',data,options]);clock={...data,id:'clock_fixture',livemode:false,status:'ready'};if(mode==='lost-create')throw Error('lost response');return {...clock};},
    retrieve:async()=>{calls.push(['read-clock']);if(!clock)throw missing();return {...clock,status:mode==='never-ready'||advancing-->0?'advancing':'ready'};},
    advance:async(_,{frozen_time})=>{calls.push(['advance',frozen_time]);clock.frozen_time=frozen_time;advancing=1;subscription.items.data[0].current_period_end+=period;subscription.status=subscription.default_payment_method==='pm_failure'?'past_due':'active';invoice();return {...clock,status:'advancing'};},
-   del:async()=>{calls.push(['delete-clock']);if(mode!=='cleanup-remains'){clock=null;customer={id:'cus_fixture',deleted:true};for(const p of paymentMethods.values())p.customer=null;}return {id:'clock_fixture',deleted:true};}
+   del:async()=>{calls.push(['delete-clock']);if(mode!=='cleanup-remains'){clock=null;customer={id:'cus_fixture',deleted:true};if(mode!=='retained-payment-customer')for(const p of paymentMethods.values())p.customer=null;}return {id:'clock_fixture',deleted:true};}
   }},
   customers:{create:async data=>(customer={...data,id:'cus_fixture',livemode:false}),retrieve:async()=>customer},
-  paymentMethods:{create:async data=>{const p={id:data.card.token==='tok_visa'?'pm_success':'pm_failure',livemode:false,customer:null};paymentMethods.set(p.id,p);return {...p};},attach:async(id,data)=>{paymentMethods.get(id).customer=data.customer;return {...paymentMethods.get(id)};},retrieve:async id=>({...paymentMethods.get(id)})},
+  paymentMethods:{create:async data=>{const p={id:data.card.token==='tok_visa'?'pm_success':'pm_failure',livemode:false,customer:null};paymentMethods.set(p.id,p);return {...p};},attach:async(id,data)=>{paymentMethods.get(id).customer=data.customer;return {...paymentMethods.get(id)};},retrieve:async id=>({...paymentMethods.get(id)}),detach:async id=>{calls.push(['detach-method',id]);paymentMethods.get(id).customer=null;return {...paymentMethods.get(id)};}},
   subscriptions:{
    create:async data=>{subscription={...data,id:'sub_fixture',livemode:false,status:'active',items:{has_more:false,data:[{price:data.items[0].price,current_period_end:clock.frozen_time+period}]}};invoice();return {...subscription};},
    retrieve:async()=>structuredClone(subscription),
@@ -76,4 +76,20 @@ test('interruption stops new mutations and creation uncertainty retains its exac
  const lost=fixture('lost-create'),ledger=[];
  const proof=await runStripeClockLifecycle({...lost.args,onResource:async row=>ledger.push(row)});
  assert.equal(proof.completed,false);assert.deepEqual(ledger.map(x=>x.kind),['clock-attempt']);assert.ok(ledger[0].name.includes(lost.args.run));
+});
+test('verified signed lifecycle observations are checkpointed before subsequent mutations',async()=>{
+ const {args}=fixture(),snapshots=[];
+ const proof=await runStripeClockLifecycle({...args,onCheckpoint:async value=>snapshots.push(value)});
+ assert.equal(proof.completed,true);assert.equal(snapshots.length,6);
+ assert.equal(snapshots[0].receipt.observations.firstPaid.signedEventAccepted,true);
+ assert.equal(snapshots[0].receipt.observations.renewedPaid.signedEventAccepted,null);
+ assert.ok(snapshots[1].receipt.observations.renewedPaid);
+ assert.ok(snapshots[4].receipt.observations.failedPayment);
+ assert.ok(snapshots[5].receipt.observations.ended);
+ assert.equal(snapshots[0].receipt.cleanup.fixtureResourcesRemoved,null);
+});
+test('payment methods retaining a deleted fictional customer are explicitly detached and read back',async()=>{
+ const {args,calls}=fixture('retained-payment-customer'),proof=await runStripeClockLifecycle(args);
+ assert.equal(proof.completed,true);assert.equal(proof.receipt.cleanup.fixtureResourcesRemoved,true);
+ assert.equal(calls.filter(x=>x[0]==='detach-method').length,2);
 });

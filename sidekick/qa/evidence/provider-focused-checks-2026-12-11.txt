@@ -1,0 +1,38 @@
+✔ documented empty Worker DELETE success accepts 200 and 204 without a JSON parse failure (4.33027ms)
+✔ empty error or read responses cannot masquerade as successful deletion or inventory readback (1.344888ms)
+✔ OAuth transport rejects wrong, extra and live grants before billing reads or mutations (5.798119ms)
+✔ only account and test-balance readback establish the in-memory OAuth capability (1.799347ms)
+✔ CLI transport pins context/version, flattens nested fields and rejects arbitrary paths and keys (0.792896ms)
+✔ default sandbox clock command is inert with no CLI available and never prints a supplied secret (185.514127ms)
+✔ unknown commands, live mode and incomplete price/output scope cannot start a run (7.296713ms)
+✔ a live key is refused before CLI use or evidence/resource creation (174.199178ms)
+✔ forwarder shutdown confirms the owned child exits (6.521253ms)
+✔ loopback uses actual SDK signature and billing handler; expiry, failure and old signed replay preserve correct entitlement (73.2552ms)
+✔ unsigned and live deliveries fail before provider reads, and an unrelated signed customer is ignored (22.729286ms)
+✔ synthetic loopback collector cannot pass the real-provider runner gate (4.349409ms)
+✔ verified CLI OAuth uses genuine SDK signature and unchanged application reconciler without a placeholder API key (17.927462ms)
+✔ clock core orchestrates monthly renewal, replay, expiry, decline and cancellation with scoped cleanup using doubles (6.908102ms)
+✔ clock core orchestrates annual renewal, replay, expiry, decline and cancellation with scoped cleanup using doubles (1.875319ms)
+✔ no approval, live credentials and incorrect profile reject before any provider call (1.852926ms)
+✔ wrong-account stops before resource creation (0.410293ms)
+✔ live stops before resource creation (0.339259ms)
+✔ wrong-price stops before resource creation (4.377019ms)
+✔ public-handler stops before resource creation (0.274434ms)
+✔ email-enabled stops before resource creation (0.236598ms)
+✔ ignored-default cannot produce accepted lifecycle evidence and still removes only its clock (1.090865ms)
+✔ expiry-bug cannot produce accepted lifecycle evidence and still removes only its clock (0.805995ms)
+✔ unsigned cannot produce accepted lifecycle evidence and still removes only its clock (0.432707ms)
+✔ wrong-replay cannot produce accepted lifecycle evidence and still removes only its clock (0.443292ms)
+✔ never-ready cannot produce accepted lifecycle evidence and still removes only its clock (0.487107ms)
+✔ unconfirmed cleanup and uncertain create are incomplete and never trigger another mutation attempt (0.901926ms)
+✔ interruption stops new mutations and creation uncertainty retains its exact private attempt marker (1.26407ms)
+✔ verified signed lifecycle observations are checkpointed before subsequent mutations (0.486195ms)
+✔ payment methods retaining a deleted fictional customer are explicitly detached and read back (0.5985ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 675.564266

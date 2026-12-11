@@ -1,5 +1,31 @@
 # Stripe renewal and failure: test-only handoff
 
+## Current sandbox access · 11 December 2026
+
+Stripe authentication is now established: the owner completed official CLI
+pairing in their own browser with a **passkey**. `whoami` verifies only sandbox
+`acct_1UgcxcJJqY1gvwew` in test mode; independent account/balance and both active
+GBP 799p/month and 7900p/year inclusive prices match. No password, API key or
+private credential extraction was needed. Official temporary CLI storage is mode
+0600 and remains due for logout/revocation after execution. The new CLI OAuth
+transport passes 26 affected checks. Its signed loopback collector invokes the
+unchanged application event reconciler/membership reader, separately from the
+production billingAPI key/configuration gate; no placeholder key or main change.
+The first execution was stopped by auto-review's rejection of an unexpected
+GitHub release check before resource creation. Pinned official source identifies
+the update check, and documented `--skip-update` removes it. The first resource-creating run was interrupted by executor restart before
+any signed lifecycle result was saved. Its exact marked clock/customer are now
+verified removed; the remaining fictional payment method was explicitly detached
+and read back. Supported passkey pairing restored only the exact test sandbox.
+The resumed monthly run saves each signed observation immediately; completion and
+OAuth cleanup remain pending. The corrected cleanup checks the owned payment
+method explicitly rather than assuming clock deletion detaches it.
+[Exact access, scope, transport tests and evidence limits](../qa/evidence/stripe-sandbox-oauth-transport-2026-12-11.json).
+
+Earlier handover entries below retain their original historical scope.
+
+---
+
 Latest owner correction: Stripe uses **passkey** authentication. The attempted
 secure password prompt was declined. Do not request the password again. Native
 passkey sign-in needs owner takeover in the supported browser; no browser cookie

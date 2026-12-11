@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-11",
+  "kind": "stripe-sandbox-cli-oauth-transport",
+  "account": "acct_1UgcxcJJqY1gvwew",
+  "profile": "physiosidekick-qa",
+  "authentication": "Owner completed official CLI pairing in their own browser using passkey",
+  "whoami": {
+    "authorized": true,
+    "account_id": "acct_1UgcxcJJqY1gvwew",
+    "mode": "test",
+    "authorized_accounts": [
+      {
+        "id": "acct_1UgcxcJJqY1gvwew",
+        "modes": [
+          "test"
+        ]
+      }
+    ]
+  },
+  "independentReadback": {
+    "accountMatches": true,
+    "balanceLivemode": false,
+    "prices": [
+      {
+        "id": "price_1UiNK2JJqY1gvwewhjmK8385",
+        "livemode": false,
+        "currency": "gbp",
+        "unit_amount": 799,
+        "tax_behavior": "inclusive",
+        "recurring": "month",
+        "interval_count": 1,
+        "active": true
+      },
+      {
+        "id": "price_1UiNK4JJqY1gvwewWVBghKcg",
+        "livemode": false,
+        "currency": "gbp",
+        "unit_amount": 7900,
+        "tax_behavior": "inclusive",
+        "recurring": "year",
+        "interval_count": 1,
+        "active": true
+      }
+    ]
+  },
+  "credentialHandling": {
+    "tokensNotExtracted": true,
+    "privateCredentialFilesNotRead": true,
+    "officialCLIPlaintextStorageMode": "0600",
+    "noAPIKeyCreatedOrRequested": true,
+    "logoutAndProviderRevocationPending": true
+  },
+  "localAffectedVerification": {
+    "node": "24.22.3",
+    "passed": 30,
+    "failed": 0,
+    "fullAccepted938RegressionRepeated": false,
+    "scope": "Five affected provider-tool test files; new OAuth access, unchanged key mode, journal, known payment detachment and documented Cloudflare empty DELETE handling",
+    "providerDoublesAreNotGenuineLifecycleProof": true
+  },
+  "applicationBoundary": "OAuth collector verifies actual SDK raw-event signatures, test mode, exact account and fixture subscription, then calls unchanged processBillingEvent and membershipFor against disposable SQLite. It does not execute the production billingAPI configuration/key gate. The restricted-key runner retains that separate boundary.",
+  "reviewStop": {
+    "beforeFixtureResources": true,
+    "privateResourceJournalEmpty": true,
+    "reason": "automatic approval review rejected unexpected api.github.com request",
+    "diagnosis": "pinned official listen.go calls version.CheckLatestVersion unless --skip-update; version.go queries stripe/stripe-cli latest release via GitHub client",
+    "saferChange": "documented --skip-update removes ancillary update request; no network-policy bypass",
+    "sourceURLs": [
+      "https://github.com/stripe/stripe-cli/blob/v1.56.2/pkg/cmd/listen.go",
+      "https://github.com/stripe/stripe-cli/blob/v1.56.2/pkg/version/version.go"
+    ]
+  },
+  "genuineLifecycleStatus": "Resumed monthly clock execution in progress, with immediate signed observation journalling; no completion claim.",
+  "mainApplicationChanged": false,
+  "additionalSpendGBP": 0,
+  "sourceSHA256": {
+    "scripts/stripe-cli-sandbox-transport.mjs": "ebc0beb7f68dec000067ad2c1d74ce225dedf9c4e5314c5fbc2df73057d5371e",
+    "scripts/run-stripe-clock-sandbox.mjs": "879579f6a6fefac88c97640f6db5d21c1f249f0bab5ffead4d91bf88323e579d",
+    "scripts/stripe-clock-lifecycle.mjs": "8e4c9eb0d28f928a2355d6a017edd15b5f141bbf78e4f40c0819c90dd0f09a7b",
+    "qa/stripe-clock-handler-local.mjs": "a824ad915e143129aec82bb93dca010e420c79393a9b3ddf80381ec64f16e2ef",
+    "tests/stripe-cli-sandbox-transport.test.js": "a23fdef9c7de40116b5307a16be929da11999343fc87e37c6b11fef483e61bca",
+    "tests/stripe-clock-handler-local.test.js": "02fc34e527a6b107133f097b915f4630c754269e4e490c5d78a9a990d1c7fc56"
+  },
+  "interruptedFixtureReconciliation": {
+    "kind": "stripe-interrupted-fictional-clock-reconciliation",
+    "account": "acct_1UgcxcJJqY1gvwew",
+    "newResources": 0,
+    "completed": true,
+    "cleanup": {
+      "clockRemoved": true,
+      "customerRemoved": true,
+      "paymentMethodsDetached": true,
+      "detachment": "explicit detach of the single exact journalled test method after verified ownership; subsequent provider GET confirmed null customer"
+    },
+    "providerReadback": {
+      "clockStatus": "ready",
+      "subscriptionStatus": "active",
+      "latestInvoiceStatus": "paid",
+      "latestInvoiceAmountPaid": 799,
+      "latestInvoiceCurrency": "gbp"
+    },
+    "limits": "Provider readback only; the interrupted process left no durable signed-handler lifecycle receipt.",
+    "paymentMethodReadback": {
+      "stillAttachedToDeletedFixtureCustomer": true,
+      "livemode": false
+    },
+    "resolvedFailure": {
+      "phase": "verify payment methods detached",
+      "type": "AssertionError",
+      "providerCode": "ERR_ASSERTION"
+    }
+  },
+  "cleanupCorrection": "A test payment method can retain its deleted customer reference. Exact owned fictional method was explicitly detached and subsequent provider GET returned null customer. The lifecycle cleanup now applies this verified procedure.",
+  "executionRestart": "Executor restarted after first subscription creation, before any durable signed lifecycle result. Official passkey pairing restored only exact sandbox/test mode. Original private resource journal retained."
+}

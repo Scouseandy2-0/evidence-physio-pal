@@ -10,14 +10,15 @@ import {pathToFileURL} from 'node:url';
 import Stripe from 'stripe';
 import {createStripeClockHandler} from '../qa/stripe-clock-handler-local.mjs';
 import {runStripeClockLifecycle,sandboxAccount} from './stripe-clock-lifecycle.mjs';
+import {createSandboxCliTransport} from './stripe-cli-sandbox-transport.mjs';
 const profile='physiosidekick-qa';
 export function clockRunOptions(args){
  if(!args.length||args.length===1&&args[0]==='--plan')return null;
- assert.equal(args.length,5);assert.equal(args[0],'--run-approved-sandbox');
+ assert.equal(args.length,5);assert.ok(['--run-approved-sandbox','--run-approved-cli-sandbox'].includes(args[0]));
  const [,monthly,annual,interval,output]=args;
  assert.match(monthly,/^price_[A-Za-z0-9_]+$/);assert.match(annual,/^price_[A-Za-z0-9_]+$/);assert.notEqual(monthly,annual);
  assert.ok(['monthly','annual'].includes(interval));assert.ok(output&&!output.startsWith('--'));
- return {monthly,annual,interval,output};
+ return {monthly,annual,interval,output,...(args[0]==='--run-approved-cli-sandbox'?{cliOAuth:true}:{})};
 }
 const childEnvironment=()=>Object.fromEntries(Object.entries({...process.env,STRIPE_NO_AUTO_UPDATE:'1'}).filter(([k])=>!/(?:STRIPE|PSK).*(?:KEY|SECRET|TOKEN)/i.test(k)));
 async function restrictedKey(){
@@ -47,14 +48,14 @@ async function main(){
  let key,collector,forwarder,proof,evidenceFile,cleanupFile;const cancellation=new AbortController();
  const stop=()=>cancellation.abort();process.on('SIGINT',stop);process.on('SIGTERM',stop);
  try{
-  key=await restrictedKey();assert.match(key,/^rk_test_[A-Za-z0-9]+$/);
+  if(!config.cliOAuth){key=await restrictedKey();assert.match(key,/^rk_test_[A-Za-z0-9]+$/);}
   assert.equal(profileRead('/v1/account').id,sandboxAccount);assert.equal(profileRead('/v1/balance').livemode,false);
   evidenceFile=await open(config.output,'wx',0o600);
   cleanupFile=await open(config.output+'.cleanup-private.ndjson','wx',0o600);
-  const stripe=new Stripe(key,{apiVersion:'2026-11-18.endive',httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:0,timeout:10000});
+  const stripe=config.cliOAuth?await createSandboxCliTransport():new Stripe(key,{apiVersion:'2026-11-18.endive',httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:0,timeout:10000});
   const run=randomBytes(12).toString('hex'),approval={executeSandboxLifecycle:true,profile,account:sandboxAccount};
   collector=await createStripeClockHandler({stripe,key,run,approval,eventSource:'stripe-cli-forwarded'});
-  forwarder=spawn('stripe',['listen','--project-name',profile,'--events','invoice.paid,invoice.payment_failed,customer.subscription.deleted',
+  forwarder=spawn('stripe',['listen','--skip-update','--project-name',profile,'--events','invoice.paid,invoice.payment_failed,customer.subscription.deleted',
    '--events-from','@self','--latest','--forward-to',collector.origin+'/api/billing/webhook'],{env:childEnvironment(),stdio:['ignore','pipe','pipe']});
   await new Promise((ok,no)=>{
    let text='',settled=false;const timer=setTimeout(()=>finish(false),45000);
@@ -63,10 +64,11 @@ async function main(){
    forwarder.stdout.on('data',receive);forwarder.stderr.on('data',receive);forwarder.once('error',()=>finish(false));forwarder.once('exit',()=>finish(false));
   });
   const handler={...collector,ready:async()=>{assert.equal(forwarder.exitCode,null);assert.equal(forwarder.signalCode,null);return collector.ready();},stop:async()=>{try{await stopStripeForwarder(forwarder);}finally{await collector.stop();}}};
-  proof=await runStripeClockLifecycle({stripe,handler,approval,key,...config,run,signal:cancellation.signal,onResource:async row=>{await cleanupFile.appendFile(JSON.stringify(row)+'\n');await cleanupFile.sync();}});
-  proof.execution={transport:'named-sandbox-sdk-and-Stripe-CLI',profile,account:sandboxAccount,apiVersion:'2026-11-18.endive',genuineClockRunCompleted:proof.completed};
+  const saveProof=async value=>{const bytes=Buffer.from(JSON.stringify(value,null,2)+'\n');await evidenceFile.write(bytes,0,bytes.length,0);await evidenceFile.truncate(bytes.length);await evidenceFile.sync();};
+  proof=await runStripeClockLifecycle({stripe,handler,approval,key,...config,run,signal:cancellation.signal,onCheckpoint:saveProof,onResource:async row=>{await cleanupFile.appendFile(JSON.stringify(row)+'\n');await cleanupFile.sync();}});
+  proof.execution={transport:config.cliOAuth?'sandbox-only-official-CLI-OAuth':'named-sandbox-sdk-and-Stripe-CLI',applicationBoundary:config.cliOAuth?'signed-loopback-application-reconciler':'billing-api-route',profile,account:sandboxAccount,apiVersion:'2026-11-18.endive',genuineClockRunCompleted:proof.completed};
   // Opaque fixture labels only; no raw provider events, IDs, keys or secret.
-  const bytes=Buffer.from(JSON.stringify(proof,null,2)+'\n');await evidenceFile.write(bytes,0,bytes.length,0);await evidenceFile.sync();
+  await saveProof(proof);
   console.log(JSON.stringify({completed:proof.completed,evidenceSaved:true,privateCleanupReferencesSaved:true,cleanup:proof.receipt.cleanup}));if(!proof.completed)process.exitCode=1;
  }finally{
   try{await stopStripeForwarder(forwarder);}finally{await collector?.stop();await evidenceFile?.close();await cleanupFile?.close();key=null;process.off('SIGINT',stop);process.off('SIGTERM',stop);}

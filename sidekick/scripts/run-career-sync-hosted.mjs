@@ -7,6 +7,7 @@ import {resolve,join} from 'node:path';
 import {prepareCareerPilot,forbiddenDBs,sha,assertApprovedCareerPilot} from './prepare-career-sync-hosted.mjs';
 import {checkHostedCareer,preflightHostedCareerTransport} from './check-career-sync-hosted.mjs';
 import {readWhenVersionVisible} from './stage-integrated-inactive.mjs';
+import {careerFixtureResponse} from './career-fixture-response.mjs';
 const [sealedArg,rootArg,approval]=process.argv.slice(2);
 assert.equal(process.argv.length,5);assert.equal(approval,'--approved-one-disposable-career-pilot');
 const sealed=resolve(sealedArg),root=resolve(rootArg),account='671951196d158c64338d275cbf853653';
@@ -30,8 +31,7 @@ const request=async(p,method='GET',body)=>{
  return fetch('https://api.cloudflare.com/client/v4/accounts/'+account+p,{method,body:body===undefined?undefined:JSON.stringify(body),headers:{authorization:'Bearer '+token,'content-type':'application/json'},redirect:'error',signal:AbortSignal.timeout(20000)});
 };
 const api=async(p,method,body)=>{
- const response=await request(p,method,body);if(response.status===204)return true;
- const data=await response.json();if(!response.ok||data.success!==true)throw Object.assign(Error('Cloudflare request refused'),{providerStatus:response.status,providerCodes:(data.errors??[]).map(e=>e.code)});return data.result;
+ return careerFixtureResponse(await request(p,method,body),method);
 };
 const active=async p=>{const list=await api(p+'/deployments'),row=(list.deployments??list)[0];assert.equal(row.versions.length,1);assert.equal(row.versions[0].percentage,100);return row;};
 const listDB=()=>api('/d1/database?per_page=100');
