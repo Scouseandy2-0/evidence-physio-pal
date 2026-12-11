@@ -1,5 +1,11 @@
 # PhysioSidekick: first-use pilot and reviewer briefs
 
+11 December current review target: protected candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39`,
+rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`, manifest `2026697d…2b9f`.
+[Recovered deployment](../qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json)
+adds signed-in/browser and dashboard evidence without independent human approval.
+Earlier stable-version rows retain their historical scope. No new content or reviewer access.
+
 11 December delta: [pinned non-anatomy core release](NONANATOMY-CORE-RELEASE-2026-12-11.md),
 938 passing local checks and a dev-only selector security patch are recorded.
 No new clinical draft or independent approval. Review the exact core/module and

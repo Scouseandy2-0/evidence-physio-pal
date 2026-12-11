@@ -1,0 +1,212 @@
+{
+  "kind": "recovered-exact-core-protected-promotion",
+  "date": "2026-12-11",
+  "candidate": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "compatibleRollback": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "percentage": 100,
+  "trafficTransitionVerified": true,
+  "promotionSubmissions": 1,
+  "versionUploads": 0,
+  "preparedControllerCheckpoint": "55a158a153abe91f99ceab8383342d5d8989a5ab",
+  "originalPartialReceiptSHA256": "e6e2bc1cb6af773927be84cc196c527bd2360c7060537ff26d8c3fa4507676cd",
+  "originalPartialReceipt": {
+    "kind": "exact-core-protected-promotion",
+    "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+    "candidate": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+    "floor": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+    "priorStable": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+    "uploads": 0,
+    "schemaChanges": false,
+    "workspaceRecordWrites": 0,
+    "trafficWrites": [
+      {
+        "version": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+        "percentage": 100,
+        "attempted": true,
+        "confirmed": true,
+        "deploymentId": "64ed3928-0132-48bc-9865-5b5539dd1f5b",
+        "lostAcknowledgementRecovered": false
+      }
+    ],
+    "checks": [
+      {
+        "kind": "traffic",
+        "label": "initial",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100
+      },
+      {
+        "kind": "traffic",
+        "label": "immediately before approved promotion",
+        "deploymentId": "df46e790-e6bd-460c-a796-117724179d00",
+        "version": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+        "percentage": 100
+      },
+      {
+        "kind": "traffic",
+        "label": "candidate active",
+        "deploymentId": "64ed3928-0132-48bc-9865-5b5539dd1f5b",
+        "version": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+        "percentage": 100
+      },
+      {
+        "kind": "anonymous-denial",
+        "path": "/app.js",
+        "status": 401
+      },
+      {
+        "kind": "anonymous-denial",
+        "path": "/career-pathways.js",
+        "status": 401
+      },
+      {
+        "kind": "anonymous-denial",
+        "path": "/api/workspace",
+        "status": 401
+      },
+      {
+        "kind": "anonymous-denial",
+        "path": "/api/account/export",
+        "status": 401
+      },
+      {
+        "kind": "anonymous-denial",
+        "path": "/api/career-preference",
+        "status": 401
+      }
+    ],
+    "preflightVerified": true,
+    "postPromotionAccepted": false,
+    "rollbackNeeded": false,
+    "additionalSpendGBP": 0,
+    "exactVersions": [
+      {
+        "id": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+        "etag": "7c923e4fa2d65ffae8fb52d84e0fbef358eada58cdc3ee4bf30399e6ba400462",
+        "bindings": 15
+      },
+      {
+        "id": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+        "etag": "98a3e103899f948fee69ed7c33ec6cb6b626730f31451b1bc21412313b486579",
+        "bindings": 15
+      }
+    ],
+    "candidateStoredModules": {
+      "career-api.mjs": {
+        "bytes": 5032,
+        "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+      },
+      "index.mjs": {
+        "bytes": 270,
+        "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+      },
+      "protected-core.mjs": {
+        "bytes": 2665224,
+        "sha256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871"
+      }
+    },
+    "preservedExistingVersionCount": 66,
+    "browserBaseline": {
+      "origin": "https://physiosidekick-preview.theconfidentphysio.workers.dev",
+      "authenticated": true,
+      "workspaceReadable": true,
+      "originalCareerPathway": "general",
+      "visibleSavedPaperCount": 1,
+      "visibleReflectionCount": 3,
+      "visiblePortfolioMinutes": 45,
+      "evidence": "Fresh signed-in Overview DOM: Account saved, General Overview and existing record summaries visible.",
+      "recordWrites": 0
+    },
+    "untrustedIdentityHeadersDenied": true
+  },
+  "platformInterruption": {
+    "action": "post-promotion browser reload",
+    "cause": "automatic approval review could not complete because the Work usage limit was reached",
+    "browserActionExecuted": false,
+    "workaroundAttempted": false,
+    "controllerFinalisationRecorded": false
+  },
+  "recoveryReadOnlyCLI": {
+    "kind": "read-only-core-promotion-recovery",
+    "at": "2026-12-11T14:20:51.266Z",
+    "providerMutations": 0,
+    "databaseQueries": 0,
+    "readRequests": 0,
+    "credentialAvailable": false,
+    "verified": false,
+    "failure": {
+      "type": "Error",
+      "notLoggedIn": true
+    }
+  },
+  "freshPostPromotion": {
+    "normalAuthenticatedWorkspaceLoaded": true,
+    "browserOnlyStudentChoiceSaved": true,
+    "studentChoiceSurvivedReload": true,
+    "syncOffDisclosureVisible": true,
+    "originalGeneralOverviewRestored": true,
+    "accountExportActualDownloadCompleted": true,
+    "researchControlsLoaded": true,
+    "cpdPortfolioLoaded": true,
+    "visibleSavedPaperCountBeforeAndAfter": 1,
+    "visibleReflectionCountBeforeAndAfter": 3,
+    "visiblePortfolioMinutesBeforeAndAfter": 45,
+    "workspaceRecordWrites": 0,
+    "fictionalTestRecordsCreated": 0,
+    "fictionalCleanupRequired": false,
+    "nativeDeviceAcceptance": false
+  },
+  "freshCloudflareDashboard": {
+    "activeVersionPrefix": "8e5e9152",
+    "allocatedPercentage": 100,
+    "reportedErrorRatePercentage": 0,
+    "reportedMedianCPUms": 1.32,
+    "candidateReady": true,
+    "compatibleRollbackReady": true,
+    "priorStableAndRollbackStillListed": true,
+    "versionPreviewsDisabled": true,
+    "freshAPITrafficReadbackClaimed": false
+  },
+  "freshSettingsVisible": {
+    "accountMode": "multi",
+    "billingEnabled": false,
+    "merchantReady": false,
+    "secretValuesEncryptedNotRead": true,
+    "mainD1Binding": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd",
+    "loginRateLimitNamespace": "76030191",
+    "compatibilityDate": "2026-11-30",
+    "placement": "Default",
+    "cache": "Disabled",
+    "newCronOrQueueConfigured": false,
+    "assetBindingAndAll15ExactDescriptors": "accepted exact API preflight retained; current dashboard shows 12 variables/secrets and two resource bindings; implicit ASSETS not separately listed",
+    "freshCompleteGlobalAPISettingsComparisonClaimed": false
+  },
+  "oauthCleanup": {
+    "lostExecutorCredentialAbsent": true,
+    "ownerApprovedWranglerApplicationRevocation": true,
+    "approvedTarget": "Wrangler / workers.cloudflare.com; last accessed 2026-12-11 10:58 GMT; Workers Scripts Write and Account Read",
+    "dashboardRevocationCompleted": true,
+    "serverAuthorisationAbsentAfterReload": true,
+    "cloudflareMCPServerConnectionRetained": true,
+    "separateCfCLIConnectionRetained": true,
+    "apiTokensModified": false,
+    "browserSessionsPreserved": true,
+    "oldTokenReplayPossible": false,
+    "revocationProof": "Cloudflare Connected Applications reloaded after confirmed Wrangler-only revocation; Wrangler absent, other two original connections retained."
+  },
+  "postPromotionAccepted": true,
+  "rollbackNeeded": false,
+  "allAcceptedHostedStripeSyncEvidencePreserved": true,
+  "full938SuiteRepeated": false,
+  "acceptedArtifactsRebuilt": false,
+  "schemaChanges": false,
+  "optionalFeaturesActivated": false,
+  "additionalSpendGBP": 0,
+  "evidenceLimits": [
+    "Fresh post-promotion traffic/settings evidence is the authenticated dashboard; the original exact API/code preflight is retained.",
+    "Visible record summaries and zero record writes establish the recorded preservation scope; no new all-record byte comparison is claimed.",
+    "OAuth revocation is verified by provider application removal surviving reload; no revoked-token HTTP replay claim is possible after credential loss."
+  ]
+}

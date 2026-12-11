@@ -1,6 +1,6 @@
 # Protected non-anatomy core · 11 December 2026
 
-**Hosted verification and inactive staging passed. Exact candidate promotion/failure-only rollback is approved; secure access is pending before execution. Optional activation remains unapproved.**
+**Exact candidate promoted to 100%; interrupted post-checks recovered and Wrangler authorisation revoked. Optional activation remains unapproved.**
 Tooling/source: `8eef309923129f7fff8b42b687636990ce082b80`.
 The [single completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
 
@@ -197,3 +197,52 @@ browser preview/account authentication before obtaining the next short-lived
 Cloudflare code. Continue with exact read-only preflight, approved promotion,
 targeted browser/anonymous acceptance and failure-only rollback if mandatory
 checks fail; revoke temporary OAuth. All other release restrictions remain.
+
+## Current protected deployment and bounded access proposal
+
+The [recovered promotion receipt](../qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json)
+closes application acceptance of candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39`
+at 100%, with compatible floor `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` retained.
+It distinguishes the original exact API/module preflight and single traffic POST,
+the usage-blocked browser step, and later successful browser/dashboard checks.
+No second traffic action or new upload occurred. Existing record summaries matched;
+actual account export downloaded; no record writes or full-data equality claim.
+Wrangler was revoked through the provider UI after separate owner approval and
+remained absent after reload. Other connections, tokens and browser sessions remain.
+
+**Proposal only; not established or permission to create a token:**
+
+| Property | Minimum supported design |
+| --- | --- |
+| Method | Account-owned API token, created through the owner's authenticated Cloudflare settings. |
+| Resource | Specified Workers: only `physiosidekick-preview`, account `671951196d158c64338d275cbf853653`. No Sherlock/OPSS resource. |
+| Current permission | Individual Workers **Content Read-Only**, because promotion is complete and remaining cloud review is read-only. |
+| Future write scope | Editor for this Worker only, solely if separately approved operations need it. No Admin, account-wide Workers Write, D1, DNS, billing or token-provisioning permission. |
+| Hard expiry | Provider `expires_on` no later than creation + 72 hours; no renewal/extension. For creation today, dashboard Custom end date 14 December 2026 means 00:00 UTC, below 72 hours. Recalculate if approval is later; reject expired/overlong bounds. API supports exact timestamps. |
+| Storage | Owner keeps the one-time secret in an encrypted password manager. Executor use only through supported secure secret injection, in process memory; no chat, Git, receipts, application files, plaintext handoff or invented encrypted storage. |
+| Current blocker | No supported secure executor injection/persistence tool was found. Do not create a token until its safe delivery/use path is established and owner approves the full arrangement. |
+| Revocation | Revoke only its exact token ID in Account API tokens upon completion, security concern or detectable allowance exhaustion; verify provider revocation before destroying any accessible local secret. Provider expiry remains the backstop if Work stops. |
+
+Cloudflare's current granular roles support one-Worker scoping and existing-version
+deployment. Content Read-Only cannot mutate the Worker; Editor also permits code,
+settings, deployments, renaming and secret changes. **Inference:** an Editor able
+to replace code can exercise that Worker's existing D1 binding even without direct
+D1 permission. Thus Editor is not a deployment-only permission and is unnecessary
+for current read-only follow-up. The execution guard remains narrower than the
+credential. No account-level scope is presently justified by this design; stop if
+an endpoint rejects the individual scope rather than silently widening it.
+
+TTL is a provider capability; a normal refreshing Wrangler OAuth grant is **not**
+a verified configurable 72-hour grant. The executor restart demonstrated that
+local credential persistence is unreliable. Existing authenticated browser sessions
+are the supported interim access route and stay preserved; they are not claimed
+to have a provider-enforced 72-hour lifetime. No token or new OAuth grant is created
+by this proposal, and no authentication approval grants infrastructure-change consent.
+
+Primary provider evidence reviewed 11 December 2026:
+[granular Workers roles](https://developers.cloudflare.com/workers/authorization/workers/),
+[account-token scopes](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/),
+[TTL and midnight semantics](https://developers.cloudflare.com/fundamentals/api/how-to/restrict-tokens/),
+[account token expiry metadata](https://developers.cloudflare.com/api/accounts/tokens/methods/create/),
+[Wrangler automatic refresh](https://developers.cloudflare.com/workers/wrangler/commands/general/),
+and [individual application revocation](https://developers.cloudflare.com/fundamentals/oauth/authorizing-an-application/).

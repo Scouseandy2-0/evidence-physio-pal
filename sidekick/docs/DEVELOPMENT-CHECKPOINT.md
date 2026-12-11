@@ -1,5 +1,47 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Protected core promoted · interrupted acceptance recovered · 11 December 2026
+
+The exact approved candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39` is at 100%.
+Compatible rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` remains ready; prior
+`1a4cee63` / `5ed77f21` remain retained. [Recovered deployment receipt](../qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json)
+preserves the original exact API/code preflight and one confirmed traffic action.
+The subsequent browser reload was not executed because automatic approval review
+hit the Work usage limit. The controller did not record finalisation before the
+environment stopped. Do not rerun promotion or infer its cleanup from a lost process.
+
+On normal supported resumption, the authenticated dashboard confirmed `8e5e9152`
+at 100%, Ready, and the floor retained. Fresh app reload, account workspace access,
+Student chooser/save/reload, restoration of General Overview, actual account-data
+download, Research controls and CPD navigation passed. Existing visible summaries
+remained one saved paper, three reflections and 45 minutes. No workspace record
+was created/modified; no new whole-record byte comparison or physical-device claim.
+The original candidate anonymous denial/header-spoof checks remain accepted.
+
+The rebuilt executor no longer had its OAuth credential. The owner separately
+approved removal of only Connected Applications > Wrangler (Account Read/Workers
+Scripts Write, last access 10:58 GMT). Revoke completed; Wrangler stayed absent
+after a fresh page reload, while Cloudflare MCP Server and separate cf CLI remained.
+Browser sessions and API tokens were preserved. This is provider-authorisation
+revocation proof, not an unavailable old-token replay or fictitious CLI logout.
+No repeat upload, staging, hosted pilot, 938-check suite, artifact rebuild, schema
+change, feature activation, anatomy activity or additional spend occurred.
+
+**Latest owner programme:** retain the 32 sections and accepted evidence; last
+owner-reported allowance 22%, desired reserve about six percentage points. Live
+usage is not visible. Investigate bounded reusable access before establishing it;
+prepare main career schema/activation for separate approval. Continue genuinely
+outstanding non-anatomy work; existing device/reviewer/provider/passkey continuity
+gates remain. No repeated promotion approval or preview sign-in is needed now.
+
+The [existing release handover](NONANATOMY-CORE-RELEASE-2026-12-11.md) records the
+72-hour proposal and storage blocker. Cloudflare supports an account token scoped
+to a specified Worker and a fixed expiry; current minimum is Content Read-Only for
+`physiosidekick-preview`. No new credential has been created. Secure executor
+injection/persistence is not available through the discovered tools, so a reusable
+72-hour automation arrangement is not claimed complete. Keep the authenticated
+browser for current approved work rather than creating an unusable/broad token.
+
 ## Exact core promotion authorised · secure access pending · 11 December 2026
 
 The owner accepted inactive staging at `3837e7b` and explicitly approved candidate

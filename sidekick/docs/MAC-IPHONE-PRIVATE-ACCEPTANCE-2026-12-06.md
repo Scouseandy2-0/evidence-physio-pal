@@ -1,5 +1,13 @@
 # Current consolidated physical acceptance · integrated 10 December release
 
+11 December current target: protected candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, compatible floor
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. Use the same normal protected preview.
+[Recovered deployment evidence](../qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json)
+records hosted/browser acceptance, not native acceptance. Keep the six existing
+cases below as the single walkthrough; no repeat of already accepted device cases.
+The previous target rows below remain historical. Main career sync stays off.
+
 11 December: this walkthrough still targets the accepted deployed version below.
 The new flags-off core passed isolated hosted verification and is staged inactive;
 it is not promoted on the main preview. Career sync stays off on the main preview.
