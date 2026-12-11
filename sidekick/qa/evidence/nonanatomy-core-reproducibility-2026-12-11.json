@@ -1,0 +1,18 @@
+{
+  "kind": "nonanatomy-core-release-reproducibility",
+  "toolingSource": "8eef309923129f7fff8b42b687636990ce082b80",
+  "releaseManifestSHA256": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "identicalIndependentPackages": 2,
+  "exactModulesAndOverlaysMatchVerifiedRuntime": true,
+  "verifiedRuntimeReceiptSHA256": "182a1bea25eb5ad5140524cfcfa67209c414fbc35f78c3e970884cebba75d7b8",
+  "verifiedRuntimeReleaseManifestSHA256": "8c2ca7813b0d3865981f618e187ff0f8df094f3dfcc43de783f90200cc0865ad",
+  "samePatchedLockfile": true,
+  "backingFiles": 64,
+  "overrides": 33,
+  "hostedVerified": false,
+  "staged": false,
+  "promoted": false,
+  "mainSchemaApplied": false,
+  "optionalSyncActivated": false,
+  "newAnatomyProcessing": false
+}

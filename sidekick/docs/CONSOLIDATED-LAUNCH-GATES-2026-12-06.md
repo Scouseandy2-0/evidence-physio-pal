@@ -1,5 +1,57 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Current completion checkpoint · 11 December 2026
+
+Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.
+The final direct Node 24.22.3 suite passed **938/938**, with no failures/skips.
+[Archived regression, exact-module and dependency evidence](../qa/evidence/nonanatomy-core-local-2026-12-11.json).
+A newly reported dev-only selector-parser issue was reproduced, patched from
+css-what 8.0.0 to 8.1.0 in the sole changed lock entry, and rechecked against both
+original failures plus deep serialisation. npm audit now reports zero known
+advisories; this is not independent security certification. Stable dependencies
+were preserved in their own worktree. The old held owner-auth release still
+refuses its changed lockfile and passkey-close source; no verifier was weakened.
+
+The [new non-anatomy core release](NONANATOMY-CORE-RELEASE-2026-12-11.md) is prepared
+from the sealed application, with exact normal authentication retained, the career
+route/export reader and updated chooser/client. It **forces sync and billing off**
+and needs no main schema application. Two independently built packages have the
+same complete release manifest, all six module copies and both 33-override
+inventories over the retained 64 backing paths. Local exact-module checks prove
+protected assets, actual sign-in, export without the optional table, paid-to-Free
+record read/edit/export, blocked over-quota additions, account isolation and the
+same-SQLite floor/deletion cascade. New package runtime bytes were checked identical
+after the tool-only security patch. [Reproducibility receipt](../qa/evidence/nonanatomy-core-reproducibility-2026-12-11.json).
+No updated package is hosted, staged, promoted or independently accepted.
+
+**Hosted sync remains partial.** The earlier fixture and its OAuth credentials
+were verified removed/revoked; its exact stored modules/bindings and anonymous
+denial are retained. The missing executor NSS store was reproduced and corrected,
+with validated Chromium request/page transport and owned-store cleanup. The
+targeted remainder now also checks a lost committed acknowledgement. Its new
+OAuth attempt was stopped by automatic approval review because the official flow
+requires mandatory Background Access. Separate approval is pending; no new grant
+or hosted fixture was created. Account & Billing expands to Account Read only.
+No new hosted sync/rollback claim is made.
+
+**Stripe remains blocked on secure access.** Prior secure password/authenticator
+acceptance reached an additional same-browser email check, then sign-in expired.
+The official CLI reports no profiles; the connected tool still exposes only a
+different live account. Genuine monthly/annual execution remains approved only
+for `acct_1UgcxcJJqY1gvwew`, after exact identity, prices and secure restricted
+test-only access are established. No key in chat, live account, provider lifecycle
+write or new public handler has been used. Preserved previous genuine receipts
+are not repeated or relabelled as current renewal/failure proof.
+
+Remaining human/external gates are unchanged: one native-device walkthrough;
+independent qualified clinical/education/security/accessibility/governance reviews;
+pre-established recovery channels and every-account continuity before main-RP
+passkeys; written institutional/provider rights and permitted future pilots.
+No anatomy activity, supplier outreach, monitoring changes, extra agents or spend.
+The stable protected candidate `1a4cee63` and rollback `5ed77f21` are preserved.
+All earlier entries below retain their historical scope.
+
+
 ## 11 December continuation · partial pilot preserved
 
 The authorised career-sync fixture verified both exact stored module sets, six
@@ -238,7 +290,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 5 Asset baseline | Owner accepted exact 64-file/33-override forward baseline with explicit historical uncertainty. Complete manifest/completion attachment receipts verified for both main versions; no historical equivalence claim. |
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
-| 8 Release engineering | Integrated package reproducible and hosted-verified; bounded version-only writer staged exact floor then candidate with strict inheritance, code/asset receipts and unchanged traffic. |
+| 8 Release engineering | New core package pinned to 8eef309; two independent builds match all module, 64-backing and 33-override inventories. Offline multipart factory validates exact three modules and strict protected binding inheritance; no cloud writer or staging permission. |
 | 9 Promotion | Exact integrated candidate 1a4cee63 promoted once to 100%. Fresh dashboard readback and targeted signed-in/anonymous smoke passed; exact floor 5ed77f21 remains failure-only rollback. |
 | 10 Career pathways | Student/Professional/Advanced dashboards verified on promoted protected preview; original browser preference restored. Native acceptance remains separate. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
@@ -249,20 +301,20 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 16 Appraisal | Existing reading basis/source linking and duplicate-safe CPD retained; independent content review open. |
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
-| 19 Stripe | Executable named-sandbox clock runner and actual-billing-code loopback collector prepared; 28 affected local checks passed using doubles/synthetic signed snapshots. Genuine monthly/annual clock execution now approved; secure sign-in reached additional email device verification. Exact sandbox access remains blocked; live connector unused. |
-| 20 Sync/privacy | Existing learning/library CAS/export/delete/off-switch prep retained. Stable release stays browser-only. Gated career sync now implemented and locally verified through real SQLite/Chromium, including clear/conflict/readback/export/closure. Hosted pilot approved and partially executed; exact module/binding and cleanup evidence retained. Browser trust fault corrected and locally rechecked; hosted sync/rollback remainder still open. Main activation remains unapproved. |
+| 19 Stripe | Monthly/annual genuine lifecycle remains approved but unverified: secure sign-in reached email device check, then expired; CLI has no profiles and connector is live-only. Exact sandbox/test-only access required. Earlier receipts preserved. |
+| 20 Sync/privacy | Career sync implemented locally; one hosted fixture proved stored modules/bindings and cleanup but stopped before browser launch. NSS transport fault corrected/verified; targeted lost-ack/conflict/clear/isolation/export/deletion/rollback remainder awaits mandatory Background Access approval. Other preference pilots remain off. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
-| 24 Governance | Independent reviewer target updated to accepted stable release and separate development deltas. All ten non-anatomy draft hashes remain unchanged. Qualified clinical/educational/security/accessibility decisions still open; no outreach/access granted. |
-| 25 Security | Integrated package auth/APIs byte-preserved. Passkey KDF/continuity/durable D1 transport/CPU/main-RP requirements reviewed and held; exact activation-boundary tests pass. |
+| 24 Governance | Exact existing ten clinical/education drafts and reviewer packets retained. Updated core/package and security delta are identifiable; qualified independent decisions, supplier/privacy evidence and native acceptance remain open. No outreach or approvals fabricated. |
+| 25 Security | 938 final checks pass. Dev-only css-what security failures reproduced and patched; audit reports zero known advisories. Raw/main passkey source remains blocked, including newly stale owner lock pin. Existing auth/continuity gates intact. |
 | 26 Finance | £0 incremental spend. Commits skip Actions; tests run locally. No suppliers, upgrades, live billing or agents. |
 | 27 Beta/launch | No new access or invitations. Commercial/legal/IP/financial, reviewer, supplier and anatomy gates remain. |
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
-| 29 Efficiency | Original sealed proof retained, affected feature tests separated. Browser harness limitations/failures recorded in feature report. |
-| 30 Evidence | Immutable local/hosted evidence retained; main staging and read-only reconciliation saved, including original 100146 stop and exact code/config closure. No new physical-device claim. |
-| 31 Order/gates | Inventory, staging and protected promotion executed under separate approvals. Native/independent/provider gates remain distinct. |
-| 32 Standing scope | Protected candidate promoted, one fictional-record save/cleanup verified, OAuth revoked. New completion programme resumes outstanding authorised non-anatomy work and the isolated pilot/sandbox scope. No public launch, live billing, anatomy, main optional activation, outreach, spend or delegation authorised. |
+| 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
+| 30 Evidence | Current exact-module, dependency, regression archive and two-build release pins saved separately from older accepted receipts. Hosted sync partial, genuine Stripe and physical/human evidence remain explicitly open. |
+| 31 Order/gates | Existing stable promotion remains accepted. New core is local only: targeted hosted evidence, any inactive staging, exact-ID traffic approval and optional schema/activation decisions remain separate. |
+| 32 Standing scope | Continue remaining approved non-anatomy local work and conditional isolated sync/sandbox scopes. No main upload/schema/traffic/optional activation, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
 

@@ -1,5 +1,57 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Current completion checkpoint · 11 December 2026
+
+Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.
+The final direct Node 24.22.3 suite passed **938/938**, with no failures/skips.
+[Archived regression, exact-module and dependency evidence](../qa/evidence/nonanatomy-core-local-2026-12-11.json).
+A newly reported dev-only selector-parser issue was reproduced, patched from
+css-what 8.0.0 to 8.1.0 in the sole changed lock entry, and rechecked against both
+original failures plus deep serialisation. npm audit now reports zero known
+advisories; this is not independent security certification. Stable dependencies
+were preserved in their own worktree. The old held owner-auth release still
+refuses its changed lockfile and passkey-close source; no verifier was weakened.
+
+The [new non-anatomy core release](NONANATOMY-CORE-RELEASE-2026-12-11.md) is prepared
+from the sealed application, with exact normal authentication retained, the career
+route/export reader and updated chooser/client. It **forces sync and billing off**
+and needs no main schema application. Two independently built packages have the
+same complete release manifest, all six module copies and both 33-override
+inventories over the retained 64 backing paths. Local exact-module checks prove
+protected assets, actual sign-in, export without the optional table, paid-to-Free
+record read/edit/export, blocked over-quota additions, account isolation and the
+same-SQLite floor/deletion cascade. New package runtime bytes were checked identical
+after the tool-only security patch. [Reproducibility receipt](../qa/evidence/nonanatomy-core-reproducibility-2026-12-11.json).
+No updated package is hosted, staged, promoted or independently accepted.
+
+**Hosted sync remains partial.** The earlier fixture and its OAuth credentials
+were verified removed/revoked; its exact stored modules/bindings and anonymous
+denial are retained. The missing executor NSS store was reproduced and corrected,
+with validated Chromium request/page transport and owned-store cleanup. The
+targeted remainder now also checks a lost committed acknowledgement. Its new
+OAuth attempt was stopped by automatic approval review because the official flow
+requires mandatory Background Access. Separate approval is pending; no new grant
+or hosted fixture was created. Account & Billing expands to Account Read only.
+No new hosted sync/rollback claim is made.
+
+**Stripe remains blocked on secure access.** Prior secure password/authenticator
+acceptance reached an additional same-browser email check, then sign-in expired.
+The official CLI reports no profiles; the connected tool still exposes only a
+different live account. Genuine monthly/annual execution remains approved only
+for `acct_1UgcxcJJqY1gvwew`, after exact identity, prices and secure restricted
+test-only access are established. No key in chat, live account, provider lifecycle
+write or new public handler has been used. Preserved previous genuine receipts
+are not repeated or relabelled as current renewal/failure proof.
+
+Remaining human/external gates are unchanged: one native-device walkthrough;
+independent qualified clinical/education/security/accessibility/governance reviews;
+pre-established recovery channels and every-account continuity before main-RP
+passkeys; written institutional/provider rights and permitted future pilots.
+No anatomy activity, supplier outreach, monitoring changes, extra agents or spend.
+The stable protected candidate `1a4cee63` and rollback `5ed77f21` are preserved.
+All earlier entries below retain their historical scope.
+
+
 ## 11 December continuation · partial pilot preserved
 
 The authorised career-sync fixture verified both exact stored module sets, six

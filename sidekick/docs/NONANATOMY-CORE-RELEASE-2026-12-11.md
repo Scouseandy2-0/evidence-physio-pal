@@ -1,0 +1,92 @@
+# Protected non-anatomy core · 11 December 2026
+
+**Prepared locally; no staging, promotion or feature activation permission.**
+Tooling/source: `8eef309923129f7fff8b42b687636990ce082b80`.
+The [single completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
+
+The [complete release pin](../release/nonanatomy-core-2026-12-11.json) has SHA-256
+`2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f`.
+Two separately generated packages match exactly. Their 64 backing files retain
+manifest `735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1`;
+each effective inventory has 33 overrides. Historical equivalence remains unproved.
+
+| Module | Candidate SHA-256 | Compatible floor SHA-256 |
+| --- | --- | --- |
+| index.mjs | `316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9` | Same |
+| protected-core.mjs | `7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871` | `b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1` |
+| career-api.mjs | `91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a` | Same |
+
+The sealed authentication/session/recovery implementations are retained. Three
+exact substitutions add career routing, gated capability and optional preference
+export. Two browser files change: app.js and career-pathways.js. The entry forces
+career sync off even if a true flag is supplied. Billing stays off in the sealed
+application. No main schema change is needed; export checks for the optional table
+and succeeds when it does not exist. The floor includes the same optional export
+reader with the preceding accepted UI. No rejected raw KDF/passkey build is used.
+
+The reviewed lock change is only dev-only css-what 8.0.0 → 8.1.0. Both reproduced
+parser failures and deep serialization now pass; audit reports zero known
+advisories. Candidate/floor modules, all overlays and backing bytes are identical
+before and after that tool patch. No deployed dependency was changed. Old held
+owner-auth pins remain stale and blocked; they were not rewritten.
+
+[Local verification](../qa/evidence/nonanatomy-core-local-2026-12-11.json): final
+Node 24.22.3 regression **938/938**, no failures/skips, with archived full output.
+The exact modules passed actual normal gate/account sign-in against fictional
+SQLite, protected changed-asset hashes, forced-off behaviour, absent-schema
+export, account isolation, Paid→Free retention/edit/export of 11 papers, refusal
+of extra over-quota creation, same-database rollback and actual member deletion
+cascade. No external requests in that rehearsal. The four expected blocked-owner
+checks also pass; the production interlock remains unchanged.
+
+[Reproducibility](../qa/evidence/nonanatomy-core-reproducibility-2026-12-11.json)
+ties both final package inventories to the exact module/dependency bytes in the
+runtime receipt. Package status booleans are conservative creation-time defaults;
+separate evidence closes local checks only. Hosted/device/independent acceptance
+is not inferred from local evidence. The earlier successful PDF/Word, research,
+education and stable deployment receipts retain their original scope.
+
+Reproduction uses the pinned Node version and existing locked dependencies:
+
+```sh
+node scripts/prepare-nonanatomy-core-release.mjs VERIFIED_INTEGRATED_PACKAGE NEW_OUTPUT
+node scripts/rehearse-nonanatomy-core-release.mjs NEW_OUTPUT VERIFIED_INTEGRATED_PACKAGE
+```
+
+These are internal reproduction steps, not a request for Andrew to run Terminal.
+The builder verifies dependencies and exact inputs and contains no cloud writer.
+The offline multipart factory includes all three exact modules, explicit asset
+completion and protected binding inheritance; altered modules/manifests, QA
+credentials, the wrong D1 and optional activation are rejected. It does not grant
+access to a provider or establish an inheritance source.
+
+The existing protected application remains candidate
+`1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` with rollback
+`5ed77f21-5639-4b18-9c8a-969ab7f72e28`. Do not replace either automatically.
+
+Remaining decisions follow the existing separate gates:
+
+1. Finish the approved isolated sync remainder after the mandatory OAuth
+   Background Access decision. The earlier fixture proved stored modules/bindings
+   and cleanup but stopped before browser launch. Its NSS transport fault is
+   corrected and verified; no hosted functional or rollback success is claimed.
+2. Approve any targeted hosted verification of this exact **flags-off** core pair
+   separately. Retain unchanged inventories and accepted exports/workflows;
+   verify only changed routing/export/client behaviour and compatible rollback.
+3. Only after applicable evidence passes, approve inactive main staging. Recheck
+   exact current deployment/latest inheritance source and all protected settings;
+   retain existing versions/secrets/bindings. Stage floor first, then candidate,
+   with complete manifest and exact stored module readback, while current traffic
+   stays unchanged. Stop on drift. No main upload is authorised now.
+4. Present the resulting exact inactive IDs for a separate traffic decision.
+   Keep the currently accepted rollback until its replacement is accepted.
+5. Main sync schema/activation, other preference/provider pilots, passkeys, billing,
+   native acceptance and independent reviews each retain their own gate. This
+   package cannot enable career sync by changing a binding alone.
+
+Stripe renewal/failure execution is still blocked on exact sandbox access, not
+approval to use live mode. Native acceptance is consolidated in the existing
+[Mac/iPhone walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md). Written
+institution/provider permissions, independent qualified reviews and every-account
+recovery continuity remain external/human requirements. No anatomy development,
+supplier contact, public access, live billing, new monitoring, extra agent or spend.

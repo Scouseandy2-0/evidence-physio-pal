@@ -1,5 +1,11 @@
 # PhysioSidekick: first-use pilot and reviewer briefs
 
+11 December delta: [pinned non-anatomy core release](NONANATOMY-CORE-RELEASE-2026-12-11.md),
+938 passing local checks and a dev-only selector security patch are recorded.
+No new clinical draft or independent approval. Review the exact core/module and
+dependency pins separately from the deployed accepted foundation. Hosted sync,
+genuine Stripe, native accessibility and main-RP passkeys remain open gates.
+
 ## Current review targets · 10 December
 
 The accepted deployed foundation is engineering checkpoint `e02b637`, candidate

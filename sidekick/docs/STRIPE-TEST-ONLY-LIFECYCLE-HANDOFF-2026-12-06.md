@@ -1,5 +1,16 @@
 # Stripe renewal and failure: test-only handoff
 
+11 December: genuine monthly and annual execution is now owner-approved, conditional
+on exact sandbox `acct_1UgcxcJJqY1gvwew` and secure test-only access. Official CLI
+1.56.2 is installed outside the app; it currently reports no profiles. Secure
+sign-in/password and authenticator succeeded earlier, but an additional email
+device check was not completed and the partial session expired. No API key was
+handled, no lifecycle object was created, and live connector access was not used.
+Finish supported secure sign-in first, then verify identity/prices/restricted access.
+Do not infer that Dashboard login alone provides the runner's restricted test key;
+never request it in chat or extract browser cookies/private credential files.
+Historical unapproved/unavailable wording below retains its original scope.
+
 ## 10 December implementation · provider execution still held
 
 The executable [clock command](../scripts/run-stripe-clock-sandbox.mjs),
