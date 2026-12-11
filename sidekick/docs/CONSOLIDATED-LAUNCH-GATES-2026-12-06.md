@@ -531,7 +531,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 17 Education | Shared learning/revision/teaching reused; draft content/review packs retained. |
 | 18 Portfolio | Actual filtered PDF/Word parsed: selected entry/date/basis/source/review date/time present, excluded entry absent. PDF page one visually checked; native device/Word acceptance separate. |
 | 19 Stripe | Remaining authorised sandbox lifecycle COMPLETE: annual paid/renewal/replay/expiry/failure/recovery/terminal events, exact provider readbacks and app entitlement changes passed. Original DELETE stdout warning reproduced, corrected and verified with genuine cancellation. Accepted monthly partial and older checkout/refund/downgrade/export evidence retained. Exact fixture cleanup and current OAuth logout/revocation reported; earlier interrupted grant needs owner review. No live activation. |
-| 20 Sync/privacy | Hosted pilot complete, owner-accepted and CLOSED at 317a3e2. No further run. Main schema/activation stay unapproved/off; other preference pilots retain separate gates. |
+| 20 Sync/privacy | Hosted career pilot CLOSED. Exact offline main schema/candidate decision prepared with two guard checks and all 33 overlay matches; existing floor optional-row export evidence retained. No main query/schema/activation. Workspace saving remains deployed; library, goals and bookmark preference pilots retain separate gates. |
 | 21 UX | Blue design retained; optional priorities lead Overview, general tools in expandable shared section and stable global nav. Local Chromium mobile/desktop/200% text checks. |
 | 22 Devices | One consolidated integrated-artifact walkthrough prepared without a current Mac/Terminal request. Prior saves/footer acceptance retained; new native checks outstanding. |
 | 23 Anatomy | Research/preparation retained; BodyParts3D 4.3 exact mirror terms unresolved, AnatomyTOOL provenance unverified, Alvar V1–V8 stopped. No assets developed or changed. |
@@ -546,6 +546,36 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 32 Standing scope | Closed hosted core, career-sync and sandbox workstreams preserved. Remaining main staging/promotion, optional schema/activation, recovery continuity, native and independent review gates are separate. No current main upload/schema/traffic permission, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
+
+**Current consolidated position · 11 December:** protected promotion and recovered
+post-checks are complete at `8e5e9152`, rollback `8a1c5c2e`; Wrangler-only server
+revocation is verified and existing browser sessions are preserved. No deployment,
+login or promotion decision needs repeating. Remaining owner/external actions:
+
+- **Career sync:** review the exact [main schema/candidate decision](CAREER-SYNC-LOCAL-2026-12-10.md).
+  Two offline guards passed; all 33 current overlays match. A flag-only change cannot
+  activate the forced-off current entry. No main SQL, new candidate or activation
+  is authorised; reuse the existing compatible floor if its recorded evidence is accepted.
+- **Bounded authentication:** the [72-hour design](NONANATOMY-CORE-RELEASE-2026-12-11.md)
+  uses one-Worker Content Read-Only and a hard provider expiry. Secure executor
+  injection/persistence is unavailable; no credential is created or approval implied.
+  Existing browser access is retained, with no invented 72-hour session guarantee.
+- **Devices:** use only the six cases in the existing Mac/iPhone walkthrough,
+  updated to the current candidate. Keep previous acceptance and defer unavailable
+  devices; no Mac Terminal/Cloudflare commands.
+- **Older Stripe grant:** existing targeted app/account/time-window review instructions
+  below still apply; do not disconnect ChatGPT Stripe, other apps or Sherlock.
+- **Human/external gates:** independent clinical/education/security/accessibility/
+  privacy decisions; pre-established every-account recovery/delivery continuity
+  before main passkey changes; written institutional/GetFTR rights; private beta,
+  commercial/legal/IP and live billing decisions. No recruitment, outreach or new
+  monitoring is authorised. Anatomy stays fully suspended.
+
+All available affected implementation/preparation is saved. Accepted 938 checks,
+Stripe scenarios, sync pilot, filtered exports and release bytes remain preserved;
+no new full regression, deployment, anatomy work or expenditure is justified by
+these held decisions. This does not declare commercial readiness.
+
 
 **Current authorised release scope:** the owner approved one targeted protected disposable
 verification of the already prepared **flags-off** core pair pinned by manifest

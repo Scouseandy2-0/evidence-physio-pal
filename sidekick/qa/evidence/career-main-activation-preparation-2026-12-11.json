@@ -1,0 +1,43 @@
+{
+  "kind": "offline-career-main-activation-preparation",
+  "date": "2026-12-11",
+  "node": "v24.22.3",
+  "planSHA256": "67b5323ae3de30d714b46e9db1110733f4a2c90a42566d3edbcef2569f5cfef8",
+  "sourceSHA256": {
+    "scripts/prepare-career-main-activation-plan.mjs": "81c1a2f69777b14f5a0e0e4f91a03f94bc8e0645c2b542101002a708bddfe3d6",
+    "tests/career-main-activation-plan.test.js": "948a7d06785f31cd4a4412d3671cd02967be82d677e826cf184fbd2f1da70b61"
+  },
+  "focusedGuardChecks": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "source": "existing accepted career-sync-final-targeted package, never rebuilt",
+    "ordinarySuiteBehaviour": "Artifact-specific guards are opt-in when SIDEKICK_ACCEPTED_CAREER_PACKAGE is supplied; ordinary app tests do not require a scratch artifact."
+  },
+  "sourceModuleSHA256": {
+    "index.mjs": {
+      "bytes": 48,
+      "sha256": "b98f23fcaef9354d27a224408088ebc44871d6e53acff5a1fa4cc0c74febcd15",
+      "source": "export { default } from './protected-core.mjs';\n"
+    },
+    "protected-core.mjs": {
+      "bytes": 2665224,
+      "sha256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013"
+    },
+    "career-api.mjs": {
+      "bytes": 5032,
+      "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    }
+  },
+  "currentAll33OverlaysMatchAcceptedCorrectedPilot": true,
+  "exactSchemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+  "existingRollbackRetained": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "compatibilityEvidenceScope": "Accepted exact-module local rehearsal preserved/exported existing advanced choice and cascaded member deletion; closed hosted pilot separately verified same-D1 preferences with flags-off corrected core.",
+  "newDeployableReleaseBuilt": false,
+  "closedHostedPilotRepeated": false,
+  "full938SuiteRepeated": false,
+  "mainDatabaseQueries": 0,
+  "providerCalls": 0,
+  "mainChangesExecuted": false,
+  "additionalSpendGBP": 0
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "held-career-main-activation-decision",
+  "deployableRelease": false,
+  "providerCalls": 0,
+  "mainChangesExecuted": false,
+  "target": {
+    "worker": "physiosidekick-preview",
+    "accountId": "671951196d158c64338d275cbf853653",
+    "databaseName": "physiosidekick-preview-db",
+    "databaseId": "c8e0f027-6af8-420a-891d-5a6bd80b1fbd"
+  },
+  "current": {
+    "candidate": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+    "rollback": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+    "manifestPin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+    "entryForcesSyncOff": true,
+    "flagsOnlyActivationPossible": false
+  },
+  "proposedSchema": {
+    "table": "account_career_preferences",
+    "sha256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+    "sql": "-- Local/disposable pilot only; deliberately outside normal migrations.\n-- No activation on the protected preview is authorised by this file.\nCREATE TABLE IF NOT EXISTS account_career_preferences (\n account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,\n choice TEXT NOT NULL CHECK(choice IN ('','student','professional','advanced')),\n revision INTEGER NOT NULL CHECK(revision > 0)\n);\n",
+    "preflight": [
+      "Read sqlite_master, PRAGMA table_info and foreign_key_list for this exact table; stop on unexpected existing shape.",
+      "Confirm the existing accounts id key and enabled-account reader compatibility; do not export account identities."
+    ],
+    "existingAccountUpdates": 0,
+    "automaticPreferenceBackfill": false,
+    "automaticBrowserImport": false
+  },
+  "proposedCandidate": {
+    "modules": {
+      "index.mjs": {
+        "bytes": 48,
+        "sha256": "b98f23fcaef9354d27a224408088ebc44871d6e53acff5a1fa4cc0c74febcd15",
+        "source": "export { default } from './protected-core.mjs';\n"
+      },
+      "protected-core.mjs": {
+        "bytes": 2665224,
+        "sha256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013"
+      },
+      "career-api.mjs": {
+        "bytes": 5032,
+        "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+      }
+    },
+    "bindingDelta": {
+      "CAREER_PREFERENCE_SYNC": {
+        "type": "plain_text",
+        "text": "true"
+      }
+    },
+    "existing15Bindings": "Strictly inherit without reading or replacing secrets.",
+    "otherOptionalFlags": "Unchanged/off",
+    "requiresNewVersion": true
+  },
+  "assets": {
+    "backingManifestSHA256": "735a595c67eec603fd3c635a0c12143dcc4aebcebb7313a41c1fe88fd297a0a1",
+    "backingPaths": 64,
+    "overrides": 33,
+    "allCurrentOverlayHashesEqualAcceptedPilot": true,
+    "newFrontendBytes": 0,
+    "historicalEquivalenceClaimed": false
+  },
+  "rollback": {
+    "reuseExistingVersion": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+    "exactModules": {
+      "index.mjs": {
+        "bytes": 270,
+        "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+      },
+      "protected-core.mjs": {
+        "bytes": 2663044,
+        "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+      },
+      "career-api.mjs": {
+        "bytes": 5032,
+        "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+      }
+    },
+    "forcesSyncOffEvenWithTrueBinding": true,
+    "preserveSchemaAndRows": true,
+    "dropTable": false,
+    "databaseRestore": false,
+    "compatibilityEvidence": "Accepted exact-module local rehearsal preserved/exported existing advanced choice and cascaded member deletion; closed hosted pilot separately verified same-D1 preferences with flags-off corrected core.",
+    "evidenceLimit": "No new main database or hosted current-floor career-row exercise is claimed."
+  },
+  "releaseApproach": "Prepare and verify one new exact candidate from copied accepted corrected modules plus the small opt-in entry; retain the existing compatible floor rather than uploading it again. The inactive candidate may carry the explicit true flag; the serving forced-off release remains off until separately approved promotion.",
+  "accountControl": {
+    "initialChoice": "empty choice, revision zero without a stored row",
+    "choiceAllowlist": [
+      "",
+      "student",
+      "professional",
+      "advanced"
+    ],
+    "clearing": "new-revision empty tombstone",
+    "conflicts": "conditional write; explicit readback without write retry",
+    "accountIsolation": "server-authenticated account plus account/revision echo",
+    "exportAndDeletion": "existing account export reader and account foreign-key cascade",
+    "recordScope": "pathway and revision only; no workspace, role, entitlement or credentials"
+  },
+  "consumption": {
+    "storage": "at most one small indexed preference row per participating account",
+    "writes": "one bounded conditional statement per explicit save/clear",
+    "backgroundPolling": false,
+    "paidInfrastructure": false,
+    "capacityGuaranteeClaimed": false
+  },
+  "separateOwnerApprovals": [
+    "Exact additive schema on the named main D1 only.",
+    "Exact candidate preparation/staging with the explicit candidate-only career flag; reuse accepted pilot evidence, no repeat pilot.",
+    "Resulting exact-ID protected promotion and career activation with controlled fictional acceptance/cleanup."
+  ],
+  "otherPreferencePilots": "Library/learning/bookmark/CPD preference implementations remain held behind their own flags/schema/hosted gates; no bundled activation.",
+  "acceptedArtifactsRebuilt": false,
+  "closedHostedPilotRepeated": false,
+  "additionalSpendGBP": 0
+}

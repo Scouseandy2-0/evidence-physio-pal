@@ -1,5 +1,52 @@
 # Career preference sync · local gated implementation
 
+## Current status · 11 December 2026
+
+The hosted career pilot is accepted and closed; do not repeat it. The current
+protected application is `8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, rollback
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. Career sync remains off. The entry forces
+the flag false; changing a binding alone cannot activate it.
+
+[Offline activation decision](../release/career-main-activation-plan-2026-12-11.json)
+and [two focused guard checks](../qa/evidence/career-main-activation-preparation-2026-12-11.json)
+prepare the exact changes below. This is not a built/staged release or permission
+to write the main database. The accepted pilot and full suite were not repeated.
+
+| Element | Exact controlled proposal |
+| --- | --- |
+| Main database | `physiosidekick-preview-db`, `c8e0f027-6af8-420a-891d-5a6bd80b1fbd` only. |
+| Additive schema | Existing `db/career-preferences-pilot.sql`, SHA-256 `7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04`: one `account_career_preferences` table, account primary/foreign key, choice allowlist and positive revision. |
+| Before SQL | Read existing table/column/foreign-key metadata and account-key compatibility; stop on unexpected shape. No account identities or records exported. |
+| Existing accounts | No updates/backfill. Missing preference means empty choice/revision zero. Local browser choices are never imported without explicit user selection/save. |
+| Candidate code | Copy accepted corrected core `9f8ec0fa…c013` and API `91c7d28c…c98a`; use the small direct-export entry whose full source/hash are in the plan. Preserve sealed auth; no raw KDF/passkey build. |
+| Candidate binding | One explicit `CAREER_PREFERENCE_SYNC=true` plain-text binding in the future inactive candidate; strictly inherit the other 15 bindings. All other optional flags/billing stay off. |
+| Assets | Reuse the accepted 64-path backing manifest. All 33 candidate overlay hashes were compared equal to the current release; zero new frontend bytes. |
+| Rollback | Retain existing `8a1c5c2e` rather than upload another floor. Accepted local exact-module evidence covers existing preference export, same-database preservation and deletion cascade; its entry forces off even with a true flag. No new hosted current-floor/row test is claimed. |
+| Data rollback | Keep the additive table and rows; no DROP, D1 restore, destructive migration or stale choice resurrection. |
+| Resource use | One small indexed row per participating account; bounded explicit conditional writes, no background polling. This is a design bound, not measured main capacity. |
+
+Three distinct gates remain: approve exact additive main schema; prepare/review and
+approve the exact new inactive candidate carrying its explicit flag; approve its
+resulting exact ID for protected promotion/activation. The current serving entry
+stays forced off during preparation. The closed pilot's functional evidence can
+be reused for byte-identical modules; verify only genuinely new release composition,
+provider metadata and controlled acceptance at the relevant future gates.
+
+No normal migrations, records, subscription state, credentials, main flags or cloud
+resources were changed. No extra Worker, service or database is proposed.
+
+## Remaining synchronisation inventory
+
+| Data | Existing functionality/evidence | Held requirement |
+| --- | --- | --- |
+| Main workspace papers, appraisals and CPD | Existing account workspace saving is deployed; preservation/export and cross-device evidence retained. | No redesign or repeat pilot justified. |
+| Career pathway | Full isolated hosted conflict/clear/lost-ack/isolation/export/delete/rollback programme accepted. | Main schema and exact candidate activation decisions above. |
+| Preferred library route | Local `account_library_preferences` row stores only empty/NHS/MyAthens preference and revision; it stores no credentials or entitlement. | Separate schema/flag/hosted approval; institutional integration and written permissions remain held. |
+| CPD monthly goal and learning bookmarks | Local `account_learning_preferences` supports allowlisted goal minutes, bounded unit/pack bookmark IDs and revision; export retains retired stored IDs. | Separate hosted/schema/activation gates. Current UI remains browser-specific where disclosed. |
+| Other preference state | No new arbitrary settings sync is introduced. | Review an actual requirement before adding fields or duplicating shared workspace records. |
+
+The following 10 December narrative retains its original local-only scope.
+
 The accepted protected candidate and compatible floor remain pinned to
 `1a4cee63-1ea0-4183-99ac-4ca8c48d0caf` / `5ed77f21-5639-4b18-9c8a-969ab7f72e28`.
 This development delta is not deployed and does not replace their artifacts.

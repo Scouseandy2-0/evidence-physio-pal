@@ -1,5 +1,18 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Minimal career activation preparation · 11 December 2026
+
+The [held decision manifest](../release/career-main-activation-plan-2026-12-11.json)
+pins the exact main D1/table SQL, corrected accepted core/API and new opt-in entry,
+with all 33 overlay hashes equal to the deployed release. Two new focused guards
+passed under Node 24.22.3; no accepted artifact was rebuilt, no hosted pilot was
+repeated, and no database/provider mutation occurred. Existing floor `8a1c5c2e`
+has accepted local existing-row export/deletion evidence, so another floor upload
+is not proposed. This is a reviewable decision, not a deployable release or activation
+permission. See the authoritative checklist for the consolidated schema, secure
+auth-storage, device, review and external gates. No further unblocked product
+change is justified without a new defect or one of those decisions.
+
 ## Protected core promoted · interrupted acceptance recovered · 11 December 2026
 
 The exact approved candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39` is at 100%.
