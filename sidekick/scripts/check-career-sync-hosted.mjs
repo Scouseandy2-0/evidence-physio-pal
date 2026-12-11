@@ -61,18 +61,34 @@ export async function checkHostedCareer(folder,{switchToFloor,snapshot}){
   await save(a,'');await a.page.getByText('General Overview restored.',{exact:true}).waitFor();
   await open(b);await save(b,'student');await b.page.locator('#career-account-status').getByText(/Changed elsewhere/).waitFor();
   assert.deepEqual(await get(a,'/api/career-preference'),{accountId:a.account.id,choice:'',revision:3});
+  // Lose only the acknowledgement after the actual hosted PUT committed. The
+  // client must stop, then reconcile by explicit GET without replaying a write.
+  let lost=false,writeAttempts=0;
+  await a.page.route('**/api/career-preference',async route=>{
+   if(route.request().method()==='PUT'){
+    writeAttempts++;
+    if(!lost){lost=true;const committed=await route.fetch();assert.equal(committed.status(),200);await route.abort('failed');return;}
+   }
+   await route.continue();
+  });
+  await open(a);await save(a,'advanced');await a.page.locator('#career-account-status').getByText(/nothing retries automatically/).waitFor();
+  assert.equal(await a.page.locator('#career-pathway').isDisabled(),true);assert.equal(writeAttempts,1);
+  assert.deepEqual(await get(a,'/api/career-preference'),{accountId:a.account.id,choice:'advanced',revision:4});
+  await reload(a);assert.equal(await a.page.locator('#career-pathway').inputValue(),'advanced');assert.equal(writeAttempts,1);
+  await save(a,'');await a.page.getByText('General Overview restored.',{exact:true}).waitFor();assert.equal(writeAttempts,2);
+  assert.deepEqual(await get(a,'/api/career-preference'),{accountId:a.account.id,choice:'',revision:5});
   assert.deepEqual(await get(other,'/api/career-preference'),{accountId:other.account.id,choice:'',revision:0});
   assert.equal((await put(other,'student',3,a.account.id)).status(),409);
   assert.equal((await put(other,'advanced',0)).status(),200);
   const memberExport=await get(other,'/api/account/export');assert.equal(memberExport.preferences.careerPathway,'advanced');assert.equal(memberExport.account.id,other.account.id);
   const ownerExport=await get(a,'/api/account/export');assert.equal(ownerExport.preferences.careerPathway,null);
-  const crossOrigin=await a.context.request.put(client.host+'/api/career-preference',{data:{accountId:a.account.id,choice:'student',revision:3},headers:{origin:'https://fictional.invalid','sec-fetch-site':'cross-site'}});assert.equal(crossOrigin.status(),403);
+  const crossOrigin=await a.context.request.put(client.host+'/api/career-preference',{data:{accountId:a.account.id,choice:'student',revision:5},headers:{origin:'https://fictional.invalid','sec-fetch-site':'cross-site'}});assert.equal(crossOrigin.status(),403);
   const saved=await snapshot();assert.deepEqual(saved.workspaces,before.workspaces);assert.equal(saved.preferences.length,2);
-  proof.checks.push('three separately authenticated browser contexts; two-device server readback, explicit conflict recovery, clear tombstone and stale resurrection refusal','foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation','two updated asset SHA-256 values and serving module/phase verified');
+  proof.checks.push('three separately authenticated browser contexts; two-device server readback, explicit conflict recovery, clear tombstone and stale resurrection refusal','lost hosted committed acknowledgement blocks edits; explicit GET recovers without PUT replay','foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation','two updated asset SHA-256 values and serving module/phase verified');
   stage='flags-off rollback assertions';await switchToFloor();
   assert.deepEqual(await snapshot(),saved);
   const paused=await a.context.request.get(client.host+'/api/career-preference');assert.equal(paused.status(),503);assert.equal(paused.headers()['x-sidekick-qa-phase'],'rollback');
-  assert.equal((await put(a,'student',3)).status(),503);assert.deepEqual(await snapshot(),saved);
+  assert.equal((await put(a,'student',5)).status(),503);assert.deepEqual(await snapshot(),saved);
   assert.equal((await get(a,'/api/workspace')).account.careerPreferences,undefined);
   const floorExport=await get(other,'/api/account/export');assert.equal(floorExport.preferences.careerPathway,'advanced');
   assert.equal((await get(a,'/api/account/export')).preferences.careerPathway,null);

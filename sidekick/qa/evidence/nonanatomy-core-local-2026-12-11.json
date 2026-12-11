@@ -1,0 +1,131 @@
+{
+  "kind": "nonanatomy-core-local-completion",
+  "featureSource": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+  "baseCheckpoint": "80e2db27f42f5956adfe911c021dfa1f8f6a9a67",
+  "node": "v24.22.3",
+  "finalRegression": {
+    "passed": 938,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "05c5cf581e4ea20722d231a3e5986c19cf5a4b9d933484662bdf7ab455a1504a",
+    "compressedEvidence": "nonanatomy-regression-2026-12-11.txt.gz.b64",
+    "archiveSHA256": "35fbdfc52a060f6efa95fdf6d06b1f921b2232923356033b0a992cfb7e859589"
+  },
+  "retainedEarlierChecks": {
+    "prePatchFullPassed": 934,
+    "postPatchFirstFullPassed": 937,
+    "postPatchFirstFullFailed": 1,
+    "failure": "Old held owner-release test expected one drift refusal; security lock update correctly added SOURCE_DRIFT:package-lock.json. Production verifier and old manifests unchanged. Expected blocked state updated, affected four checks passed, final full suite passed."
+  },
+  "exactModuleRehearsal": {
+    "kind": "nonanatomy-core-exact-module-rehearsal",
+    "checks": [
+      "exact modules and protected changed assets; unchanged normal gate/account authentication",
+      "forced-off sync despite supplied true flag; export works without additive table",
+      "actual paid-to-Free downgrade retains and exports 11 papers; edits allowed, extra creation refused; account export isolation",
+      "same-SQLite compatible floor retains downgraded workspace and optional preference export; actual account deletion cascades only member data"
+    ],
+    "releaseManifestSHA256": "8c2ca7813b0d3865981f618e187ff0f8df094f3dfcc43de783f90200cc0865ad",
+    "lockfileSHA256": "fb782cbab2ad93baf0b77666e7efcf8ec96b8d5b5741ca21bea4aa229f56562f",
+    "exactModules": {
+      "rollback": {
+        "index.mjs": {
+          "bytes": 270,
+          "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+        },
+        "protected-core.mjs": {
+          "bytes": 2663044,
+          "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      },
+      "candidate": {
+        "index.mjs": {
+          "bytes": 270,
+          "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+        },
+        "protected-core.mjs": {
+          "bytes": 2665224,
+          "sha256": "7d42e4ef5d187ffbfc9a550b00044fdd2b5e024d9badf38c8f28f7107ec46871"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      }
+    },
+    "networkRequests": 0,
+    "fictionalSQLite": true,
+    "hostedVerified": false,
+    "physicalDeviceEvidence": false,
+    "localVerified": true
+  },
+  "dependencies": {
+    "reviewedPatch": {
+      "name": "css-what",
+      "from": "8.0.0",
+      "to": "8.1.0",
+      "devOnly": true,
+      "beforeReproduction": {
+        "version": "8.0.0",
+        "deepNestedParse": "RangeError",
+        "escapedInput": ".scope\\{\\} body",
+        "serialized": ".scope{} body",
+        "scopeDelimiterReemitted": true
+      },
+      "originalParseAndEscapingConditionsNowPass": true,
+      "deepStringificationAlsoPasses": true,
+      "advisories": [
+        "https://github.com/advisories/GHSA-4x64-245j-54h4",
+        "https://github.com/advisories/GHSA-2xp8-p559-r942",
+        "https://github.com/advisories/GHSA-9j36-46c5-8qff"
+      ]
+    },
+    "beforeCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "afterCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "onlyOneLockEntryChanged": true,
+    "allApplicationModulesOverlaysBackingUnchangedByToolPatch": true,
+    "stableWorktreeDependenciesPreserved": true
+  },
+  "hostedSyncRemainder": {
+    "completed": false,
+    "blocker": "Automatic approval review refused mandatory OAuth Background Access; separate question pending. No new grant or fixture created."
+  },
+  "stripe": {
+    "completed": false,
+    "blocker": "Additional same-browser email verification was not completed; sign-in later expired. Official named CLI reports no profiles. Exact approved sandbox identity not established.",
+    "liveCredentialsUsed": false,
+    "providerLifecycleExecuted": false
+  },
+  "mainReleaseChanged": false,
+  "physicalDeviceEvidence": false,
+  "independentHumanApproval": false,
+  "additionalSpendGBP": 0,
+  "sourceHashes": {
+    "package-lock.json": "fb782cbab2ad93baf0b77666e7efcf8ec96b8d5b5741ca21bea4aa229f56562f",
+    "scripts/prepare-nonanatomy-core-release.mjs": "a215221513c912a1076d82b7220daa6ce5e73dff04955bad6055646000685e79",
+    "scripts/rehearse-nonanatomy-core-release.mjs": "8226cefad467b9c857960d6c5cfb81c2340608cee0eb1b0afcfcb80520fefec0",
+    "scripts/nonanatomy-core-version-form.mjs": "6ba3358f28d9a5695361459a0cb264b2e28ec9a763f1564484ad3d12bb7cbb5d",
+    "scripts/check-career-sync-hosted.mjs": "b7aaaf9fd197b28afd101377c9c5de790b9291b6c145bd1828e862ea182907a8",
+    "tests/owner-settings.test.js": "2374929a85d7dc736cd5881b6a4814204280899374b461e59596e2e7bf9eb206",
+    "tests/nonanatomy-core-version-form.test.js": "e4722ac17050c9c7bd767f9974e22ebb78ccaa561d9f0848330d41e81b3f2b55",
+    "tests/selector-parser-security.test.js": "df197cb939fb13f973926a9aa8f3236bb72aaf30977a2a4536f211d99a11a7de"
+  }
+}

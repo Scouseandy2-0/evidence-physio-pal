@@ -17,7 +17,10 @@ test('normal account dialog receives safe passkey controls and status, without g
 test('selected owner release refuses source drift and leaves default source blocked',async()=>{
  const current=await verifyCleanOwnerRelease();
  assert.equal(current.prepared,false);
- assert.deepEqual(current.errors,['SOURCE_DRIFT:worker/passkey-close.js']);
+ // The dev-only selector security update also invalidates the old owner's
+ // pinned dependency source. Preserve both refusals; do not re-pin that held
+ // authentication release or weaken its production verifier.
+ assert.deepEqual(current.errors,['SOURCE_DRIFT:package-lock.json','SOURCE_DRIFT:worker/passkey-close.js']);
  assert.equal(current.defaultSourcePromotionAllowed,false);
  const altered=await verifyCleanOwnerRelease((p,e)=>p==='release/account-controls.js'?'changed':readFile(p,e));assert.ok(altered.errors.some(x=>x.startsWith('SOURCE_DRIFT')));assert.equal(altered.defaultSourcePromotionAllowed,false);
 });
