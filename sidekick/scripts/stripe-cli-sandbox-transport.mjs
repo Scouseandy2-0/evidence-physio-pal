@@ -11,9 +11,9 @@ export function assertClockTransport(stripe,key){
  assert.ok(verified.has(stripe),'Verified sandbox-only CLI OAuth transport required');return 'sandbox-only-cli-oauth';
 }
 export const isSandboxCliTransport=stripe=>verified.has(stripe);
-export function cliJSON(args){
+export function cliJSON(args,{spawnCLI=spawn}={}){
  return new Promise((resolve,reject)=>{
-  const child=spawn('stripe',args,{env:stripeCliEnvironment(),stdio:['ignore','pipe','pipe']});
+  const child=spawnCLI('stripe',args,{env:stripeCliEnvironment(),stdio:['ignore','pipe','pipe']});
   let stdout='',length=0,timedOut=false,httpStatus,stderrLine='';
   const timer=setTimeout(()=>{timedOut=true;child.kill('SIGKILL');},35000);
   child.stdout.on('data',chunk=>{length+=chunk.length;if(length>2*1024*1024)child.kill('SIGKILL');else stdout+=chunk.toString();});
@@ -42,10 +42,15 @@ function flatten(value,prefix='',result=[]){
 }
 export function sandboxCliArgs(method,path,params={},options={}){
  assert.ok(['get','post','delete'].includes(method));
- assert.match(path,/^\/v1\/(?:account|balance|prices(?:\/price_[A-Za-z0-9_]+)?|test_helpers\/test_clocks(?:\/clock_[A-Za-z0-9_]+(?:\/advance)?)?|customers(?:\/cus_[A-Za-z0-9_]+)?|payment_methods(?:\/pm_[A-Za-z0-9_]+(?:\/(?:attach|detach))?)?|subscriptions(?:\/sub_[A-Za-z0-9_]+)?|invoices)$/);
+ assert.match(path,/^\/v1\/(?:account|balance|prices(?:\/price_[A-Za-z0-9_]+)?|test_helpers\/test_clocks(?:\/clock_[A-Za-z0-9_]+(?:\/advance)?)?|customers(?:\/cus_[A-Za-z0-9_]+)?|payment_methods(?:\/pm_[A-Za-z0-9_]+(?:\/(?:attach|detach))?)?|subscriptions(?:\/sub_[A-Za-z0-9_]+)?|invoices(?:\/in_[A-Za-z0-9_]+\/pay)?)$/);
  const args=[method,path,'--project-name',profile,'--stripe-context',account,'--stripe-version',version,'--color','off','--show-headers'];
  if(method!=='get')args.push('--confirm');
- if(options.idempotencyKey){assert.match(options.idempotencyKey,/^psk-clock-[a-f0-9]{24}-[a-z0-9-]+$/);args.push('--idempotency',options.idempotencyKey);}
+ if(options.idempotencyKey){
+  assert.match(options.idempotencyKey,/^psk-clock-[a-f0-9]{24}-[a-z0-9-]+$/);
+  // The pinned CLI prints a stdout warning for GET/DELETE idempotency keys,
+  // corrupting otherwise valid JSON. Stripe does not use such keys for DELETE.
+  if(method==='post')args.push('--idempotency',options.idempotencyKey);
+ }
  args.push(...flatten(params));return args;
 }
 export async function createSandboxCliTransport({execute=cliJSON}={}){
@@ -73,7 +78,7 @@ export async function createSandboxCliTransport({execute=cliJSON}={}){
    retrieve:(id,p={})=>call('get','/v1/subscriptions/'+one('sub',id),p),
    update:(id,p,o)=>call('post','/v1/subscriptions/'+one('sub',id),p,o),
    cancel:(id,p,o)=>call('delete','/v1/subscriptions/'+one('sub',id),p,o)},
-  invoices:{list:read('/v1/invoices')}
+  invoices:{list:read('/v1/invoices'),pay:(id,p,o)=>call('post','/v1/invoices/'+one('in',id)+'/pay',p,o)}
  };
  assert.equal((await stripe.accounts.retrieve()).id,account);
  assert.equal((await stripe.balance.retrieve()).livemode,false);

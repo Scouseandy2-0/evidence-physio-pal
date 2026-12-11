@@ -55,7 +55,7 @@ new protected release hosting/staging/promotion and billing activation. Remainin
 native-device acceptance and qualified independent reviews remain separate; the
 older entries below retain their historical scope.
 
-## Current completion checkpoint · 11 December 2026
+## Earlier local core checkpoint · 11 December 2026 · historical
 
 Verified implementation and release tooling are saved at `8eef309923129f7fff8b42b687636990ce082b80`.
 The final direct Node 24.22.3 suite passed **938/938**, with no failures/skips.
@@ -385,18 +385,30 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
    new pathway visuals. Keep prior accepted checks; no public launch implied.
 
 5. **Consolidated execution scopes approved; access/verification still required:**
-   - One isolated career-sync hosted pilot with the additive schema, compatible
-     flags-off read/export/deletion floor, fictional accounts and verified cleanup.
-     This does not approve main schema application, new preview uploads or activation.
+   - **Career-sync hosted pilot closed and owner-accepted at 317a3e2.** Do not
+     repeat it. Main schema application, new preview uploads and activation remain
+     unapproved; the existing optional flag stays off.
    - Genuine named Stripe sandbox monthly/annual lifecycle scenarios, one marked
      clock/customer per approved interval, signed loopback handler and scoped
      cleanup/key revocation. Named profile/test credential access must first be
      established securely; the available PhysioSidekick connector is live-only. No public endpoint or preview billing activation.
-   These scopes were explicitly approved after c07610e. The corrected sync fixture has partial hosted evidence and verified cleanup; another fixture is not assumed approved. Stripe requires native passkey sign-in, exact sandbox identity and secure test-only access. Neither scope is completed provider proof.
+   Sync is complete and closed. Genuine monthly first payment, renewal, signed
+   replay, expiry and failure evidence is retained. The remaining annual,
+   cancellation and recovery scope is prioritised; sandbox-only access and cleanup
+   remain mandatory. No completed provider evidence is repeated.
 6. Written institution/OpenAthens commercial permissions, independent reviews,
    anatomy development and private beta/commercial access each retain their
    own gate. These are not bundled into any release approval.
-7. Before any main passkey change, establish independently verified pre-existing
+7. **Older Stripe authorisation for owner review:** Stripe CLI OAuth client
+   `oacli_V18aOD6v0hs9CU`, sandbox `acct_1UgcxcJJqY1gvwew` test mode, used around
+   **05:30–05:34 GMT on 11 December 2026**, before the executor restart. Local
+   profile was `physiosidekick-qa`; the observed access-token expiry was 06:25:47
+   GMT. This identifies the app/account/time window, not a unique grant ID. Its
+   refresh-grant revocation cannot be proved from the deleted credential state.
+   The later session was explicitly revoked at about 09:23 GMT. Review the older
+   Stripe CLI entry using Stripe's own account controls; do not guess an entry or
+   remove the separate ChatGPT Stripe connection/Project Sherlock access.
+8. Before any main passkey change, establish independently verified pre-existing
    recovery channels, exact operator delivery authority and a continuity path for
    every existing account. Main-RP device/CPU/compatible rollback acceptance stays
    separate. Local issuer/journal proofs do not establish delivery or continuity.

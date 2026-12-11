@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSandboxCliTransport,assertClockTransport,sandboxCliArgs} from '../scripts/stripe-cli-sandbox-transport.mjs';
+import {createSandboxCliTransport,assertClockTransport,sandboxCliArgs,cliJSON} from '../scripts/stripe-cli-sandbox-transport.mjs';
+import {EventEmitter} from 'node:events';
+import {PassThrough} from 'node:stream';
 const account='acct_1UgcxcJJqY1gvwew';
 const identity={authorized:true,account_id:account,mode:'test',authorized_accounts:[{id:account,modes:['test']}]};
 test('OAuth transport rejects wrong, extra and live grants before billing reads or mutations',async()=>{
@@ -10,6 +12,22 @@ test('OAuth transport rejects wrong, extra and live grants before billing reads 
  }
  assert.throws(()=>assertClockTransport({},undefined));
  assert.throws(()=>assertClockTransport({},'sk_live_invalid'));
+});
+test('original DELETE warning reproduces HTTP-200 JSON failure; corrected arguments retain strict JSON verification',async()=>{
+ const key='psk-clock-'+'a'.repeat(24)+'-cancel';
+ const spawnCLI=(_command,args)=>{
+  const child=new EventEmitter();child.stdout=new PassThrough();child.stderr=new PassThrough();child.kill=()=>{};
+  setImmediate(()=>{
+   if(args.includes('--idempotency'))child.stdout.write('Warning: sending an idempotency key with a DELETE request has no effect.\n');
+   child.stderr.write('< HTTP 200\n');child.stdout.end(JSON.stringify({id:'sub_fictional',livemode:false,status:'canceled'}));child.stderr.end();
+   child.emit('exit',0);
+  });return child;
+ };
+ const corrected=sandboxCliArgs('delete','/v1/subscriptions/sub_fictional',{invoice_now:false,prorate:false},{idempotencyKey:key});
+ await assert.rejects(cliJSON([...corrected,'--idempotency',key],{spawnCLI}),e=>e.statusCode===200);
+ assert.ok(!corrected.includes('--idempotency'));
+ assert.equal((await cliJSON(corrected,{spawnCLI})).status,'canceled');
+ const post=sandboxCliArgs('post','/v1/subscriptions',{}, {idempotencyKey:key});assert.ok(post.includes('--idempotency'));
 });
 test('only account and test-balance readback establish the in-memory OAuth capability',async()=>{
  for(const bad of ['account','balance',null]){

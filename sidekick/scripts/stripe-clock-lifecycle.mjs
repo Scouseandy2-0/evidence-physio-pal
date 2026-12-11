@@ -9,7 +9,7 @@ export const sandboxAccount='acct_1UgcxcJJqY1gvwew';
 const id=x=>typeof x==='string'?x:x?.id;
 const missing=e=>e?.statusCode===404&&e?.code==='resource_missing';
 const priceOK=(p,amount,interval)=>p?.livemode===false&&p.active===true&&p.currency==='gbp'&&p.unit_amount===amount&&p.tax_behavior==='inclusive'&&p.recurring?.interval===interval&&p.recurring.interval_count===1;
-export async function runStripeClockLifecycle({stripe,handler,approval,key,monthly,annual,interval='monthly',run,frozenTime=Math.floor(Date.now()/1000),wait=sleep,signal,onResource=async()=>{},onCheckpoint=async()=>{}}){
+export async function runStripeClockLifecycle({stripe,handler,approval,key,monthly,annual,interval='monthly',verifyRecovery=false,run,frozenTime=Math.floor(Date.now()/1000),wait=sleep,signal,onResource=async()=>{},onCheckpoint=async()=>{}}){
  assert.equal(approval?.executeSandboxLifecycle,true,'Separate sandbox execution approval required');
  assert.equal(approval.profile,'physiosidekick-qa');assert.equal(approval.account,sandboxAccount);
  const access=assertClockTransport(stripe,key);
@@ -112,6 +112,19 @@ export async function runStripeClockLifecycle({stripe,handler,approval,key,month
   await event('invoice.payment_failed',inv);state=await membership(frozenTime*1000,'free');assert.ok(state.paidThrough<=term*1000);
   receipt.observations.failedPayment=row('invoice.payment_failed','QA-EVENT003','QA-INVOICE03',state,'payment-failed');
   await onCheckpoint(structuredClone(proof));
+  if(verifyRecovery){
+   phase='failed invoice payment recovery';
+   await mutate(()=>stripe.subscriptions.update(subscription.id,{default_payment_method:success,proration_behavior:'none'},options('recovery-default')));
+   assert.equal(id((await readSubscription()).default_payment_method),success);
+   const recovered=await mutate(()=>stripe.invoices.pay(inv.id,{payment_method:success},options('recovery-pay')));
+   assert.equal(recovered.id,inv.id);assert.equal(recovered.livemode,false);assert.equal(id(recovered.customer),customer.id);
+   assert.equal(recovered.status,'paid');paidInvoice(recovered);
+   s=await poll(readSubscription,x=>x.status==='active');
+   const recoveredTerm=s.items.data[0].current_period_end??s.current_period_end;assert.ok(recoveredTerm>frozenTime);
+   await event('invoice.paid',recovered);state=await membership(frozenTime*1000,'paid',recoveredTerm*1000);
+   proof.paymentRecovery=row('invoice.paid','QA-EVENT005','QA-INVOICE03',state,'paid');
+   await onCheckpoint(structuredClone(proof));
+  }
   phase='controlled terminal cancellation';
   await mutate(()=>stripe.subscriptions.cancel(subscription.id,{invoice_now:false,prorate:false},options('cancel')));
   assert.equal((await readSubscription()).status,'canceled');await event('customer.subscription.deleted');state=await membership(frozenTime*1000,'free');

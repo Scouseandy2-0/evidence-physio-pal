@@ -66,10 +66,10 @@ The existing protected application remains candidate
 
 Remaining decisions follow the existing separate gates:
 
-1. Finish the approved isolated sync remainder after the mandatory OAuth
-   Background Access decision. The earlier fixture proved stored modules/bindings
-   and cleanup but stopped before browser launch. Its NSS transport fault is
-   corrected and verified; no hosted functional or rollback success is claimed.
+1. **Career-sync pilot closed:** the owner accepted the complete hosted functional,
+   rollback, same-D1 and cleanup receipt in `317a3e2`. Do not repeat it. That pilot's
+   core is `9f8ec0fa…c013`; this flags-off release pair remains pinned to the distinct
+   hashes above. Its hosted acceptance cannot be inferred from the pilot.
 2. Approve any targeted hosted verification of this exact **flags-off** core pair
    separately. Retain unchanged inventories and accepted exports/workflows;
    verify only changed routing/export/client behaviour and compatible rollback.
@@ -84,9 +84,30 @@ Remaining decisions follow the existing separate gates:
    native acceptance and independent reviews each retain their own gate. This
    package cannot enable career sync by changing a binding alone.
 
-Stripe renewal/failure execution is still blocked on exact sandbox access, not
-approval to use live mode. Native acceptance is consolidated in the existing
+Preserved genuine monthly Stripe evidence now covers first payment, renewal,
+signed duplicate replay, expiry and failed-payment entitlement removal. Terminal,
+annual and recovery completion remain a separate sandbox workstream; live access
+is never an alternative. Native acceptance is consolidated in the existing
 [Mac/iPhone walkthrough](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md). Written
 institution/provider permissions, independent qualified reviews and every-account
 recovery continuity remain external/human requirements. No anatomy development,
 supplier contact, public access, live billing, new monitoring, extra agent or spend.
+
+## Minimum remaining release verification
+
+No application, dependency or accepted artifact change was needed for the latest
+provider-tool corrections; do not rebuild or repeat the 938-check suite for them.
+For a separately approved single protected fixture of this **exact flags-off pair**:
+
+- Read the complete existing pin and verify all three stored modules per phase,
+  runtime/bindings, protected asset inventory completion and the two changed asset
+  digests. Reuse accepted unchanged export/research/education evidence.
+- Use fictional accounts only: normal sign-in, changed chooser/export behaviour,
+  optional-table-absent export, forced-off sync even with a true binding, one
+  isolated workspace/save and account-isolation check. No main database change.
+- Switch to the exact paired floor on the same disposable database and confirm
+  preservation/read/export/deletion. Verify fixture removal and OAuth revocation.
+
+If it passes, inactive floor-then-candidate staging and subsequent exact-ID traffic
+promotion each require their existing separate approvals. Any future career-sync
+main schema/activation, passkey rollout or billing activation is a separate gate.

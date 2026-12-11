@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "kind": "stripe-terminal-transport-correction-and-annual-recovery-preparation",
+  "priorCheckpoint": "317a3e218c883753cc3d0fc4bae14be429f39c5a",
+  "originalFailure": {
+    "phase": "controlled terminal cancellation",
+    "httpStatus": 200,
+    "localFailure": "strict JSON parsing of stdout containing a warning before the subscription JSON",
+    "deterministicCause": "Original sandboxCliArgs added the POST idempotency flag to DELETE as well; pinned CLI setIdempotencyHeader prints its GET/DELETE warning to stdout before the request result.",
+    "pinnedSource": "https://github.com/stripe/stripe-cli/blob/v1.56.2/pkg/requests/base.go",
+    "sourceFunction": "setIdempotencyHeader"
+  },
+  "localVerification": {
+    "originalWarningPlusJSONRejectedWithHTTP200": true,
+    "correctedDELETENoIdempotencyFlagParsesCanceledJSON": true,
+    "POSTIdempotencyRetained": true,
+    "strictJSONChecksRetained": true,
+    "affectedChecksPassed": 23,
+    "node": "24.22.3",
+    "providerCalls": 0,
+    "genuineCancellationStillPending": true
+  },
+  "annualRemainingScope": [
+    "annual first paid term and renewal",
+    "signed duplicate replay and entitlement expiry",
+    "failed-payment Free downgrade",
+    "exact failed invoice paid with original success test method; signed paid event and restored entitlement",
+    "terminal cancellation/readback/signed event and Free entitlement",
+    "only exact marked clock/customer/payment methods cleaned up"
+  ],
+  "completedMonthlySuiteRepeated": false,
+  "completedSyncPilotRepeated": false,
+  "oldOAuthReview": {
+    "application": "Stripe CLI",
+    "oauthClientID": "oacli_V18aOD6v0hs9CU",
+    "account": "acct_1UgcxcJJqY1gvwew",
+    "modes": [
+      "test"
+    ],
+    "activityWindowGMT": "2026-12-11 approximately 05:30–05:34",
+    "localProfile": "physiosidekick-qa",
+    "observedAccessTokenExpiryGMT": "2026-12-11 06:25:47",
+    "uniqueGrantIDAvailable": false,
+    "laterSessionRevokedGMT": "2026-12-11 approximately 09:23",
+    "revocationOfLostRefreshGrantVerified": false
+  },
+  "sourceSHA256": {
+    "scripts/stripe-cli-sandbox-transport.mjs": "33d602bed8c42db897428c815a278105b8daa5be28a2b6f866f928ae000b8d14",
+    "scripts/stripe-clock-lifecycle.mjs": "28f91ee23ec53118eeef65816c943f8530137996be1f48ee0b78d2c42a4659e5",
+    "scripts/run-stripe-clock-sandbox.mjs": "0bec988cf47bafc5f94fc282a919211d020315af68ba25e218be5b0c51550c0b",
+    "tests/stripe-cli-sandbox-transport.test.js": "59ad1d9a466ac0bdeb37bbecee67e1100a65e4ae3a557fd3fc8da2e7df7fa315",
+    "tests/stripe-clock-lifecycle.test.js": "e35676714eb5feafca8635839ebaae810191f8ca83135798407e6ba4cfa27ee2"
+  },
+  "stableReleaseChanged": false,
+  "mainChanges": false,
+  "additionalSpendGBP": 0
+}

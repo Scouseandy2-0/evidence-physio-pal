@@ -65,7 +65,7 @@ async function main(){
   });
   const handler={...collector,ready:async()=>{assert.equal(forwarder.exitCode,null);assert.equal(forwarder.signalCode,null);return collector.ready();},stop:async()=>{try{await stopStripeForwarder(forwarder);}finally{await collector.stop();}}};
   const saveProof=async value=>{const bytes=Buffer.from(JSON.stringify(value,null,2)+'\n');await evidenceFile.write(bytes,0,bytes.length,0);await evidenceFile.truncate(bytes.length);await evidenceFile.sync();};
-  proof=await runStripeClockLifecycle({stripe,handler,approval,key,...config,run,signal:cancellation.signal,onCheckpoint:saveProof,onResource:async row=>{await cleanupFile.appendFile(JSON.stringify(row)+'\n');await cleanupFile.sync();}});
+  proof=await runStripeClockLifecycle({stripe,handler,approval,key,...config,verifyRecovery:config.interval==='annual',run,signal:cancellation.signal,onCheckpoint:saveProof,onResource:async row=>{await cleanupFile.appendFile(JSON.stringify(row)+'\n');await cleanupFile.sync();}});
   proof.execution={transport:config.cliOAuth?'sandbox-only-official-CLI-OAuth':'named-sandbox-sdk-and-Stripe-CLI',applicationBoundary:config.cliOAuth?'signed-loopback-application-reconciler':'billing-api-route',profile,account:sandboxAccount,apiVersion:'2026-11-18.endive',genuineClockRunCompleted:proof.completed};
   // Opaque fixture labels only; no raw provider events, IDs, keys or secret.
   await saveProof(proof);

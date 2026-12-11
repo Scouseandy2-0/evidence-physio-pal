@@ -25,7 +25,12 @@ function fixture(mode='normal',interval='monthly'){
    update:async(_,data)=>{calls.push(['default-payment-update']);if(mode!=='ignored-default')Object.assign(subscription,data);return {...subscription};},
    cancel:async()=>{calls.push(['cancel']);subscription.status='canceled';return {...subscription};}
   },
-  invoices:{list:async filter=>{assert.equal(filter.customer,customer.id);assert.equal(filter.subscription,subscription.id);return {has_more:false,data:invoices.map(x=>({...x}))};}}
+  invoices:{list:async filter=>{assert.equal(filter.customer,customer.id);assert.equal(filter.subscription,subscription.id);return {has_more:false,data:invoices.map(x=>({...x}))};},pay:async(id,data)=>{
+   calls.push(['pay-failed-invoice',id,data]);assert.equal(data.payment_method,'pm_success');assert.equal(subscription.default_payment_method,'pm_success');
+   const inv=invoices.find(x=>x.id===id);assert.equal(inv.status,'open');
+   if(mode!=='recovery-unpaid'){inv.status='paid';inv.amount_paid=inv.amount_due;subscription.status='active';subscription.latest_invoice=inv;}
+   return {...inv};
+  }}
  };
  const handler={
   ready:async()=>({origin:mode==='public-handler'?'https://public.example':'http://127.0.0.1:12345',profile:'physiosidekick-qa',account:sandboxAccount,disposableStorage:true,signatureVerification:true,eventSource:'stripe-cli-forwarded',providerEmailDisabled:mode!=='email-enabled',emailHandlersDisabled:true}),
@@ -92,4 +97,18 @@ test('payment methods retaining a deleted fictional customer are explicitly deta
  const {args,calls}=fixture('retained-payment-customer'),proof=await runStripeClockLifecycle(args);
  assert.equal(proof.completed,true);assert.equal(proof.receipt.cleanup.fixtureResourcesRemoved,true);
  assert.equal(calls.filter(x=>x[0]==='detach-method').length,2);
+});
+test('annual failed-payment recovery requires paid provider readback, signed delivery and restored paid entitlement before cancellation',async()=>{
+ const {args,calls}=fixture('normal','annual'),saved=[];
+ const proof=await runStripeClockLifecycle({...args,verifyRecovery:true,onCheckpoint:async x=>saved.push(x)});
+ assert.equal(proof.completed,true);assert.equal(proof.paymentRecovery.signedEventAccepted,true);assert.equal(proof.paymentRecovery.appStatus,'paid');
+ assert.equal(calls.filter(x=>x[0]==='pay-failed-invoice').length,1);
+ assert.ok(saved.some(x=>x.paymentRecovery?.signedEventAccepted));assert.equal(proof.receipt.observations.ended.appStatus,'free');
+});
+test('an unpaid recovery response stops without another payment attempt and removes its fixture',async()=>{
+ const {args,calls}=fixture('recovery-unpaid','annual');
+ const proof=await runStripeClockLifecycle({...args,verifyRecovery:true});
+ assert.equal(proof.completed,false);assert.equal(proof.failure.phase,'failed invoice payment recovery');
+ assert.equal(calls.filter(x=>x[0]==='pay-failed-invoice').length,1);assert.equal(calls.filter(x=>x[0]==='cancel').length,0);
+ assert.equal(proof.receipt.cleanup.fixtureResourcesRemoved,true);
 });
