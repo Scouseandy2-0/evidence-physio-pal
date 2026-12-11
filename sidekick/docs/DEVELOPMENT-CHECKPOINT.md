@@ -1,5 +1,36 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
+## Exact core promotion authorised · secure access pending · 11 December 2026
+
+The owner accepted inactive staging at `3837e7b` and explicitly approved candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, with failure-only rollback
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. No further promotion decision is needed.
+The prepared existing-version-only controller is saved at `55a158a`; three new
+focused guards passed. It permits only those traffic changes, waits for normal
+signed-in browser readiness/acceptance, and holds temporary OAuth through checks.
+It has not yet executed hosted; no correction is declared verified from code alone.
+
+[Exact access blocker](../qa/evidence/nonanatomy-core-promotion-authentication-blocker-2026-12-11.json):
+the official five-minute Cloudflare pairing request expired while secure preview
+sign-in was pending. Official CLI readback confirms no temporary credential.
+The normal preview gate rejected the one securely entered password (HTTP 401).
+No automatic retry, reset, bypass, credential extraction or traffic change occurred.
+The current traffic has not been freshly read back in this attempt; last verified
+stable `1a4cee63` remains the accepted foundation. Existing records and staged
+versions were not touched. No upload, rebuild or 938-check repeat occurred.
+
+**Unavoidable owner action:** complete the existing normal preview gate and account
+sign-in through supported browser takeover, with no password in chat. Once that
+session is ready, issue one fresh official Cloudflare code for the already-reviewed
+Account Read/Workers Scripts Write/Background Access temporary grant. Do not issue
+more short-lived pairing codes while preview authentication is still pending.
+Then run the saved exact read-only preflight and approved promotion/post-checks;
+verify OAuth cleanup. No main schema, optional activation, live billing, public
+access, anatomy work, additional agents or spend. Other remaining gates are the
+single native walkthrough, every-account recovery continuity for main passkeys,
+qualified independent review and written provider permissions; no repeated local
+work is justified merely to fill those external requirements.
+
 ## Exact flags-off core inactive staging complete · 11 December 2026
 
 **The separately authorised staging passed, rollback first then candidate.**

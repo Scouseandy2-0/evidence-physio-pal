@@ -1,5 +1,36 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Exact core promotion authorised · secure access pending · 11 December 2026
+
+The owner accepted inactive staging at `3837e7b` and explicitly approved candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, with failure-only rollback
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. No further promotion decision is needed.
+The prepared existing-version-only controller is saved at `55a158a`; three new
+focused guards passed. It permits only those traffic changes, waits for normal
+signed-in browser readiness/acceptance, and holds temporary OAuth through checks.
+It has not yet executed hosted; no correction is declared verified from code alone.
+
+[Exact access blocker](../qa/evidence/nonanatomy-core-promotion-authentication-blocker-2026-12-11.json):
+the official five-minute Cloudflare pairing request expired while secure preview
+sign-in was pending. Official CLI readback confirms no temporary credential.
+The normal preview gate rejected the one securely entered password (HTTP 401).
+No automatic retry, reset, bypass, credential extraction or traffic change occurred.
+The current traffic has not been freshly read back in this attempt; last verified
+stable `1a4cee63` remains the accepted foundation. Existing records and staged
+versions were not touched. No upload, rebuild or 938-check repeat occurred.
+
+**Unavoidable owner action:** complete the existing normal preview gate and account
+sign-in through supported browser takeover, with no password in chat. Once that
+session is ready, issue one fresh official Cloudflare code for the already-reviewed
+Account Read/Workers Scripts Write/Background Access temporary grant. Do not issue
+more short-lived pairing codes while preview authentication is still pending.
+Then run the saved exact read-only preflight and approved promotion/post-checks;
+verify OAuth cleanup. No main schema, optional activation, live billing, public
+access, anatomy work, additional agents or spend. Other remaining gates are the
+single native walkthrough, every-account recovery continuity for main passkeys,
+qualified independent review and written provider permissions; no repeated local
+work is justified merely to fill those external requirements.
+
 ## Exact flags-off core inactive staging complete · 11 December 2026
 
 **The separately authorised staging passed, rollback first then candidate.**
@@ -447,7 +478,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 6 Hosted failure | Approved old-pair hosted diagnostic passed: exact serving provenance, 63 rollback hashes, same-D1 typed preservation, isolation, stale writes and verified fixture removal. Historical application 404 did not reproduce; no historical cause claimed. |
 | 7 Reproduction | Existing local exact-pair proof retained. Integrated hosted journey and compatible same-D1 floor now passed; no full-suite or old diagnostic rerun. |
 | 8 Release engineering | Exact core 2026697d hosted fixture closed. Separately approved main floor 8a1c5c2e then candidate 8e5e9152 staged inactive once; all three stored modules per phase, full 64-path completion, 33 overlays, all 15 inherited bindings and runtime/security settings verified. Three new staging safety checks passed; accepted artifacts/938 checks untouched. |
-| 9 Promotion | Existing integrated 1a4cee63 remains at 100%, same deployment through nine staging confirmations; old floor 5ed77f21 retained. New inactive candidate 8e5e9152 and floor 8a1c5c2e require separate exact-ID promotion/failure-only rollback approval. No traffic action performed. |
+| 9 Promotion | Existing integrated 1a4cee63 remains at 100%, same deployment through nine staging confirmations; old floor 5ed77f21 retained. New exact candidate 8e5e9152 promotion/failure-only floor 8a1c5c2e now approved; secure preview sign-in and temporary OAuth pending. No traffic action performed. |
 | 10 Career pathways | Student/Professional/Advanced dashboards verified on promoted protected preview; original browser preference restored. Native acceptance remains separate. |
 | 11 Subscriptions | Free and proposed Sidekick+ £7.99/month or £79/year retained; no billing/entitlement changes. |
 | 12 Unified workflow | Hosted real fictional save/appraisal/linked-CPD progress and duplicate-safe resume passed, with synthetic research interception. Earlier actual filtered PDF/Word evidence retained; no real entitlement claim. |
@@ -469,7 +500,7 @@ real-Chromium/synthetic-API journey. Evidence includes final file hashes.
 | 28 Product discipline | Small shared-dashboard slice; no duplicated accounts, records, permissions or modules. |
 | 29 Efficiency | Accepted release/900-test/export evidence retained. New full regression ran for the final artifact; dependency audit exposed a new security patch and expected stale-owner fixture adjustment, justifying final 938-check verification. Full final log archived. |
 | 30 Evidence | Closed sync/Stripe evidence retained. Exact flags-off core hosted receipt now complete, including candidate-to-floor same-D1 preservation, both asset attachments, fixture removal and OAuth server rejection 403/9109. Accepted 938 checks and sealed artifacts unchanged; no native/independent-human approval implied. |
-| 31 Order/gates | Stable 1a4cee63 preserved. Exact core hosted gate closed and separately authorised floor-first/candidate main inactive staging passed. New exact-ID promotion remains unapproved; main schema, optional activation, billing and passkeys retain separate gates. |
+| 31 Order/gates | Stable 1a4cee63 preserved. Exact core hosted gate closed and separately authorised floor-first/candidate main inactive staging passed. New exact-ID promotion now approved but blocked before execution by secure access; main schema, optional activation, billing and passkeys retain separate gates. |
 | 32 Standing scope | Closed hosted core, career-sync and sandbox workstreams preserved. Remaining main staging/promotion, optional schema/activation, recovery continuity, native and independent review gates are separate. No current main upload/schema/traffic permission, public launch, live billing, anatomy, supplier outreach, spend or delegation. |
 
 ### Consolidated remaining approvals and physical acceptance
@@ -482,9 +513,11 @@ in [the existing release handover](NONANATOMY-CORE-RELEASE-2026-12-11.md).
 This exact sealed-pair fixture is complete and closed. The separately approved
 main inactive staging also passed; see both final receipts above. Do not repeat
 uploads, the accepted rehearsal, 938 checks, hosted sync or genuine Stripe scenarios.
-**Next decision:** approve candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%
-with failure-only compatible rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`.
-Current stable `1a4cee63` remains at 100% until that separate approval. Both new IDs
+**Promotion and failure-only rollback approved:** candidate
+`8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, floor
+`8a1c5c2e-549b-4434-9157-b684f9aaf0eb` only on mandatory-check failure.
+Secure access is pending before execution; last verified stable `1a4cee63` remains
+our foundation. Do not request the same traffic approval again. Both new IDs
 are already main Worker versions; no further upload is needed. No D1/schema change,
 secret replacement or optional activation is bundled. Main career sync, billing
 and passkeys stay off/held.

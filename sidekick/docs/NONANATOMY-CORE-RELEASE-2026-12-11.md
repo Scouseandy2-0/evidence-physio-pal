@@ -1,6 +1,6 @@
 # Protected non-anatomy core · 11 December 2026
 
-**Exact targeted hosted verification and separately authorised inactive staging passed. No promotion or feature activation permission.**
+**Hosted verification and inactive staging passed. Exact candidate promotion/failure-only rollback is approved; secure access is pending before execution. Optional activation remains unapproved.**
 Tooling/source: `8eef309923129f7fff8b42b687636990ce082b80`.
 The [single completion checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) remains authoritative.
 
@@ -184,3 +184,16 @@ account isolation, changed chooser/export and application access afterwards.
 Use fictional records only with controlled cleanup and preserve existing records.
 Stop on drift or unexpected risk; verify OAuth cleanup. Main sync/schema, providers,
 passkeys and billing remain separately held. No promotion has been performed.
+
+## Promotion approved · authentication pending
+
+The owner has approved the exact candidate/floor traffic decision above. Do not
+seek that decision again or repeat uploads. Controller checkpoint `55a158a` and
+its three focused safety checks are saved; hosted operation is not yet verified.
+[Authentication blocker](../qa/evidence/nonanatomy-core-promotion-authentication-blocker-2026-12-11.json)
+records expired Cloudflare pairing and one rejected secure preview-gate entry,
+with no temporary CLI credential and no traffic or record changes. Finish normal
+browser preview/account authentication before obtaining the next short-lived
+Cloudflare code. Continue with exact read-only preflight, approved promotion,
+targeted browser/anonymous acceptance and failure-only rollback if mandatory
+checks fail; revoke temporary OAuth. All other release restrictions remain.

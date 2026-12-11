@@ -1,0 +1,31 @@
+{
+  "kind": "exact-core-promotion-authentication-blocker",
+  "date": "2026-12-11",
+  "promotionAuthorised": true,
+  "candidate": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "failureOnlyRollback": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "releasePin": "2026697dd69713ca36099c5d20d3aa38642fd1d48685dcedbf2cf4f6a82a2b9f",
+  "preparedControllerCheckpoint": "55a158a153abe91f99ceab8383342d5d8989a5ab",
+  "newFocusedControllerGuardChecksPassed": 3,
+  "controllerHostedVerified": false,
+  "trafficChanges": 0,
+  "versionUploads": 0,
+  "workspaceRecordWrites": 0,
+  "schemaChanges": false,
+  "currentMainTrafficReadbackPerformed": false,
+  "lastVerifiedStableVersion": "1a4cee63-1ea0-4183-99ac-4ca8c48d0caf",
+  "cloudflareDeviceAuthorisation": "expired after five-minute pairing window while secure preview sign-in was pending",
+  "localTemporaryCredentialAbsent": true,
+  "previewSignIn": {
+    "normalGatePresented": true,
+    "secureCredentialEntryAttempted": 1,
+    "observedHTTPStatus": 401,
+    "visibleResult": "That password did not match. Try again.",
+    "credentialReset": false,
+    "securityBypass": false
+  },
+  "acceptedArtifactsRebuilt": false,
+  "full938SuiteRepeated": false,
+  "additionalSpendGBP": 0,
+  "nextSupportedStep": "Owner completes normal preview gate then account sign-in in the handed-over browser; obtain one fresh official Cloudflare code only after preview access is ready."
+}
