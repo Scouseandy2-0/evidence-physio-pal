@@ -61,5 +61,70 @@
     "oldBearerRejectionClaimed": false
   },
   "next": "Resume the saved guarded runner only after permitted provider network access is available; no repeated code requests or security-control changes to evade this denial.",
-  "additionalSpendGBP": 0
+  "additionalSpendGBP": 0,
+  "supportedRecoveryInvestigation": {
+    "date": "2026-12-11",
+    "environmentStartupCompleted": true,
+    "unauthenticatedChecks": [
+      {
+        "endpoint": "https://dash.cloudflare.com/oauth2/device/verify",
+        "pythonStatus": 200,
+        "nodeStatus": 302,
+        "interpretation": "Endpoint reachable; ordinary redirect"
+      },
+      {
+        "endpoint": "https://api.cloudflare.com/client/v4/accounts",
+        "nodeStatus": 403,
+        "cloudflareErrorCodes": [
+          9106,
+          9107
+        ],
+        "interpretation": "Provider unauthenticated response"
+      },
+      {
+        "endpoint": "https://dash.cloudflare.com/oauth2/token",
+        "method": "POST",
+        "nodeStatus": 400,
+        "error": "invalid_request",
+        "credentialsUsed": false,
+        "validGrantRequested": false
+      }
+    ],
+    "networkControlsModified": false,
+    "proxyOrCertificateSettingsChanged": false,
+    "oneReplacementSameScopeGrantAuthorised": true,
+    "officialLoginResult": {
+      "successful": false,
+      "originalFailureReproduced": true,
+      "message": "Unified exec process failed: Network access to \"https://dash.cloudflare.com:443\" was blocked by policy."
+    },
+    "officialTokenReadback": {
+      "authenticated": false,
+      "notLoggedIn": true,
+      "credentialPrinted": false
+    },
+    "supportedNetworkPermissionPromptAvailableInThisSession": false,
+    "normalRecoveryResolvedOriginalFailure": false,
+    "cleanup": {
+      "application": "Wrangler / workers.cloudflare.com",
+      "lastAccessedGMT": "2026-12-11 15:38",
+      "visiblePermissions": [
+        "Account Read",
+        "Workers Scripts Write",
+        "D1 Write"
+      ],
+      "revoked": true,
+      "absentAfterFreshReload": true,
+      "otherConnectionsRetained": [
+        "Cloudflare MCP Server",
+        "The Cloudflare CLI (cf)"
+      ],
+      "browserSignInsRetained": true,
+      "oldBearerRejectionClaimed": false
+    },
+    "mainRunnerStarted": false,
+    "mainResourceActionsExecuted": false,
+    "additionalAuthenticationAttemptsPermittedWithoutSupportedResolution": false,
+    "conclusion": "Endpoint reachability did not establish usable OAuth result collection. Stop; preserve exact approved preparation and require a supported platform-side resolution. No bypass or speculative retry."
+  }
 }

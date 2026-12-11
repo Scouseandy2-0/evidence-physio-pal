@@ -1,5 +1,28 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Supported network recovery investigated · original failure persists · 11 December 2026
+
+Normal environment startup completed. Unauthenticated checks reached the sign-in
+page (200/302), API (Cloudflare JSON 403, codes 9106/9107), and official token
+endpoint (400 invalid_request for a deliberately malformed, credential-free probe).
+These establish endpoint reachability only. The owner then approved one fresh
+same-scope grant, but collecting official Wrangler's login result again failed
+with the identical environment network-policy denial for
+`https://dash.cloudflare.com:443`. Official token readback confirms not logged in.
+The full OAuth failure condition remains unresolved; the earlier statement that
+connectivity was restored did not establish a working authenticated CLI.
+
+The unused Wrangler grant, last accessed 15:38 GMT, was revoked; fresh dashboard
+reload confirms it absent and the other two connections retained. Browser sessions
+remain. No main preflight, table, data, assets, version or traffic action ran.
+There is no supported network-permission escalation prompt available in this
+session. No security/network controls were changed or bypassed. Stop here:
+no further auth codes, recovery loops, authentication alternatives or repeated
+tests. Preserve checkpoint `2dbe433`, exact approved schema and manifest
+`3a54fbf3`; resume only after a supported platform-side resolution permits the
+actual official OAuth flow. Last owner-reported allowance is 15%; live usage is
+not visible. All existing deployment, anatomy and financial restrictions remain.
+
 ## Approved career schema and inactive candidate · blocked before execution · 11 December 2026
 
 The owner accepted the protected promotion through `9581d533` and closed that
