@@ -1,0 +1,226 @@
+{
+  "kind": "corrected-career-sync-hosted-partial-and-closed-chooser-rehearsal",
+  "date": "2026-12-11",
+  "priorCheckpoint": "a88c9647d8abf7196b5af043b0a324d308fe9c65",
+  "ownerApproval": "one corrected targeted fixture and temporary four-scope grant",
+  "runnerReceipt": {
+    "kind": "isolated-career-sync-hosted",
+    "completed": false,
+    "additionalSpendGBP": 0,
+    "mainWrites": false,
+    "mainSchemaChanges": false,
+    "worker": "physiosidekick-career-qa-08b3f13214336f50",
+    "databaseName": "physiosidekick-career-db-08b3f13214336f50",
+    "checks": [
+      "anonymous disposable URL denied; exact stored modules, six bindings and fictional D1 verified for both versions"
+    ],
+    "cleanup": {
+      "workerRemoved": false,
+      "databaseRemoved": false,
+      "mainDeploymentAndSettingsUnchanged": true,
+      "oauthLogout": true,
+      "localCredentialsAbsent": true,
+      "revokedTokenStatus": 403,
+      "revokedTokenCodes": [
+        9109
+      ],
+      "serverOAuthRevocationVerified": true
+    },
+    "transportPreflight": {
+      "browser": "143.0.7499.0",
+      "requestAndPage404": true,
+      "tlsValidationEnabled": true,
+      "providerWrites": 0
+    },
+    "approvedCorrectedCoreSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+    "databaseId": "ef3b464e-241a-4fcf-afb9-1a35f8c364f2",
+    "manifest": {
+      "kind": "isolated-career-sync-pilot",
+      "source": "c07610eed983aff4ee5b7afad6ee76c038013cfd",
+      "sealedCandidateSHA256": "f24b970c822892586652805f2462d605ffa102146dce6516f39b748c2117231d",
+      "workerModuleSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+      "careerAPISHA256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a",
+      "schemaSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+      "assets": {
+        "/app.js": {
+          "bytes": 335236,
+          "sha256": "ce3f147e9e1c6dbe08e9e72125b9b05ec05a5649e63d5744d2cc8e6faab27cb6"
+        },
+        "/career-pathways.js": {
+          "bytes": 6435,
+          "sha256": "ecf6c75087330fb5bffc20ed5088ed283a6f5975f35f496e31e7e311ea71c5ef"
+        }
+      },
+      "wrappers": {
+        "candidate": "f109fe13ea2f83285f699dc0fa893c51747d5952899e866865cc5fda2fe4539d",
+        "rollback": "17164016ac0b0557233898c77cd21dea2c6b1240c298ade268899141f9258227"
+      },
+      "sameCodeFlagsOffRollback": true,
+      "mainSchemaChanges": false,
+      "mainUploads": false,
+      "credentialsUnchanged": true,
+      "cutoff": 1796969059130
+    },
+    "floor": "a8ee9a8d-8670-4ea2-a9d9-8e13c7733368",
+    "candidate": "9032fb47-a4c7-4b4a-af61-57d585e72b78",
+    "journeyPartial": {
+      "checks": [
+        "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+        "both updated asset SHA-256 values and serving module/phase verified",
+        "first UI save persisted and the other signed-in browser context read it back"
+      ],
+      "realHostedAuthentication": true,
+      "fictionalAccountsOnly": true,
+      "physicalDeviceEvidence": false,
+      "tlsValidationEnabled": true,
+      "externalRequests": 0,
+      "workspaceWrites": 0,
+      "authenticatedBrowserContexts": 3
+    },
+    "failure": {
+      "stage": "targeted hosted browser verification",
+      "type": "Error",
+      "browserStage": "conflict and explicit reload",
+      "cause": "TimeoutError"
+    },
+    "hostedVerified": false
+  },
+  "cleanupReconciliation": {
+    "workerName": "physiosidekick-career-qa-08b3f13214336f50",
+    "workerWasDisabledBeforeRemoval": true,
+    "workerDeletedThroughAuthenticatedDashboard": true,
+    "workerExactNameSearch": "No projects found",
+    "databaseId": "ef3b464e-241a-4fcf-afb9-1a35f8c364f2",
+    "databaseName": "physiosidekick-career-db-08b3f13214336f50",
+    "databaseDeletedThroughAuthenticatedDashboard": true,
+    "databaseAbsentFromCompleteEightRowInventory": true,
+    "removedURLChromiumRequestAndPageStatus": 404,
+    "tlsValidationEnabled": true,
+    "newOAuthGrant": false,
+    "mainChanges": false,
+    "privateFixtureFilesRemoved": [
+      "package/client.json",
+      "package/secrets.json",
+      "offline/client.json",
+      "offline/secrets.json"
+    ]
+  },
+  "failureDiagnosis": {
+    "originalActiveReaderSaveFailureVerifiedCorrectedHosted": true,
+    "newStop": "verifier attempted to select Advanced in browser A after successful Student save had closed its chooser",
+    "privateStackLocation": "check-career-sync-hosted.mjs:68",
+    "sourceExecutionEvidenceBeyondLastJournal": [
+      "second browser stale write refused and explicit reload returned Student",
+      "second browser saved Professional and success toast appeared"
+    ],
+    "sourceExecutionEvidenceLimit": "These two steps precede the exact timeout in the pinned source; no separate original per-step checkpoint exists.",
+    "applicationChange": false,
+    "harnessCorrection": "explicitly reopen browser A chooser before stale edit",
+    "cloudCleanupFailureCause": "unknown: old runner swallowed provider errors; do not infer a cause or claim an API correction verified",
+    "cleanupObservabilityCorrection": "record exact operation, exception type/provider status/codes; verify Worker inventory absence separately from edge 404 before DB cleanup"
+  },
+  "localOriginalFailureReproduction": {
+    "kind": "local-sealed-career-browser-journey",
+    "hosted": false,
+    "physicalDevice": false,
+    "providerWrites": 0,
+    "mode": "--reproduce-closed-chooser",
+    "coreSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+    "partial": {
+      "checks": [
+        "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+        "both updated asset SHA-256 values and serving module/phase verified",
+        "first UI save persisted and the other signed-in browser context read it back",
+        "stale second browser save refused; explicit reload read the first saved pathway",
+        "second browser saved Professional after explicit conflict recovery"
+      ],
+      "realHostedAuthentication": false,
+      "localRehearsal": true,
+      "fictionalAccountsOnly": true,
+      "physicalDeviceEvidence": false,
+      "tlsValidationEnabled": true,
+      "externalRequests": 0,
+      "workspaceWrites": 0,
+      "authenticatedBrowserContexts": 3
+    },
+    "failure": {
+      "stage": "conflict and explicit reload",
+      "cause": "TimeoutError"
+    },
+    "reproduced": true,
+    "cleanup": {
+      "loopbackClosed": true,
+      "sqliteClosed": true,
+      "plaintextClientAndSecretsRemoved": true,
+      "temporaryTrustAndKeyRemoved": true
+    }
+  },
+  "localCorrectedJourney": {
+    "kind": "local-sealed-career-browser-journey",
+    "hosted": false,
+    "physicalDevice": false,
+    "providerWrites": 0,
+    "mode": "--corrected",
+    "coreSHA256": "9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013",
+    "partial": {
+      "checks": [
+        "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+        "both updated asset SHA-256 values and serving module/phase verified",
+        "first UI save persisted and the other signed-in browser context read it back",
+        "stale second browser save refused; explicit reload read the first saved pathway",
+        "second browser saved Professional after explicit conflict recovery",
+        "conflict recovery, clear tombstone and stale resurrection refusal verified",
+        "lost hosted committed acknowledgement blocks edits; explicit GET recovers without PUT replay",
+        "foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation"
+      ],
+      "realHostedAuthentication": false,
+      "localRehearsal": true,
+      "fictionalAccountsOnly": true,
+      "physicalDeviceEvidence": false,
+      "tlsValidationEnabled": true,
+      "externalRequests": 0,
+      "workspaceWrites": 0,
+      "authenticatedBrowserContexts": 3
+    },
+    "journey": {
+      "checks": [
+        "three isolated browser contexts passed actual preview/account sign-in and rendered the protected app",
+        "both updated asset SHA-256 values and serving module/phase verified",
+        "first UI save persisted and the other signed-in browser context read it back",
+        "stale second browser save refused; explicit reload read the first saved pathway",
+        "second browser saved Professional after explicit conflict recovery",
+        "conflict recovery, clear tombstone and stale resurrection refusal verified",
+        "lost hosted committed acknowledgement blocks edits; explicit GET recovers without PUT replay",
+        "foreign account echo and cross-origin writes refused; separate member preference/export; no workspace mutation",
+        "actual candidate-to-existing-floor traffic transition; exact same-D1 preferences/workspaces preserved; disabled writes cannot mutate",
+        "flags-off account export includes saved choice and cleared value; actual member deletion cascades its preference; owner remains signed in"
+      ],
+      "realHostedAuthentication": false,
+      "localRehearsal": true,
+      "fictionalAccountsOnly": true,
+      "physicalDeviceEvidence": false,
+      "tlsValidationEnabled": true,
+      "externalRequests": 0,
+      "workspaceWrites": 0,
+      "authenticatedBrowserContexts": 3,
+      "browser": "143.0.7499.0",
+      "completed": true,
+      "browserClosed": true,
+      "workspaceTrustEntryRemoved": true
+    },
+    "passed": true,
+    "cleanup": {
+      "loopbackClosed": true,
+      "sqliteClosed": true,
+      "plaintextClientAndSecretsRemoved": true,
+      "temporaryTrustAndKeyRemoved": true
+    }
+  },
+  "evidenceLimits": [
+    "Local phase switching and SQLite are not hosted traffic or D1 proof, regardless of old shared journey label wording.",
+    "Hosted first save/read-back, sign-in and changed asset hashes passed. Remaining hosted clearing, lost acknowledgement, isolation/export/deletion, candidate-to-floor and same-D1 preservation remain open.",
+    "No main changes, new release preparation, full regression repeat or new hosted fixture after this stop."
+  ],
+  "remainingApproval": "one new disposable fixture/temporary grant would be required; not assumed or started",
+  "stripe": "Owner passkey only; no password re-request. Native takeover and exact approved sandbox/test-only identity remain required."
+}

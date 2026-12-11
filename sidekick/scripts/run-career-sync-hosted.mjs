@@ -103,17 +103,30 @@ try{
 }catch(e){if(e.pilotPartialProof)proof.journeyPartial=e.pilotPartialProof;proof.failure={stage,type:e.name,...(e.pilotStage?{browserStage:e.pilotStage,cause:e.pilotCause}:{}),...(e.providerStatus?{providerStatus:e.providerStatus,providerCodes:e.providerCodes}:{}),...(e.name==='AssertionError'?{assertion:e.message.slice(0,300)}:{})};await writeFile(join(root,'failure-private.txt'),e.privateCause??e.stack??e.message,{flag:'wx',mode:0o600});console.error('STOP: '+stage);}
 finally{
  if(token){
+  let cleanupStage;
+  const cleanupError=(resource,e)=>{
+   (proof.cleanup.errors??=[]).push({resource,stage:cleanupStage,type:e.name,
+    ...(e.providerStatus?{providerStatus:e.providerStatus,providerCodes:e.providerCodes}:{}),
+    ...(e.name==='AssertionError'?{assertion:e.message.slice(0,200)}:{})});
+  };
   if(attemptedWorker)try{
+   cleanupStage='disable disposable route';
    await api(path+'/subdomain','POST',{enabled:false,previews_enabled:false});assert.equal((await api(path+'/subdomain')).enabled,false);
-   await api(path,'DELETE');assert.ok(!(await api('/workers/scripts')).some(w=>w.id===worker));
+   proof.cleanup.disposableRouteDisabled=true;
+   cleanupStage='delete disposable Worker';await api(path,'DELETE');
+   cleanupStage='verify Worker inventory absence';assert.ok(!(await api('/workers/scripts')).some(w=>w.id===worker));
+   proof.cleanup.workerAbsentFromInventory=true;
+   cleanupStage='verify removed fixture URL';
    assert.equal((await fetch(origin+'/',{redirect:'manual',signal:AbortSignal.timeout(8000)})).status,404);proof.cleanup.workerRemoved=true;
-  }catch{proof.cleanup.workerRemoved=false;}
+  }catch(e){proof.cleanup.workerRemoved=false;cleanupError('worker',e);}
   if(attemptedDB)try{
-   assert.ok(!attemptedWorker||proof.cleanup.workerRemoved);
+   cleanupStage='verify Worker detached before database deletion';
+   assert.ok(!attemptedWorker||proof.cleanup.workerAbsentFromInventory);
    if(!dbId){const matches=(await listDB()).filter(d=>d.name===dbName);assert.ok(matches.length<=1);dbId=matches[0]?.uuid;}
-   if(dbId){await dbExact();await api('/d1/database/'+dbId,'DELETE');}
+   if(dbId){cleanupStage='confirm exact disposable database';await dbExact();cleanupStage='delete disposable database';await api('/d1/database/'+dbId,'DELETE');}
+   cleanupStage='verify database inventory absence';
    assert.ok(!(await listDB()).some(d=>d.name===dbName||d.uuid===dbId));proof.cleanup.databaseRemoved=true;
-  }catch{proof.cleanup.databaseRemoved=false;}
+  }catch(e){proof.cleanup.databaseRemoved=false;cleanupError('database',e);}
   if(originalDeployment)try{await mainUnchanged();proof.cleanup.mainDeploymentAndSettingsUnchanged=true;}catch{proof.cleanup.mainDeploymentAndSettingsUnchanged=false;}
   // Logout without CLOUDFLARE_API_TOKEN so the official OAuth session is revoked.
   const old=token;token=null;try{wr('logout');proof.cleanup.oauthLogout=true;}catch{proof.cleanup.oauthLogout=false;}

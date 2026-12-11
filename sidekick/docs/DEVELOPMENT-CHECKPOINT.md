@@ -1,40 +1,53 @@
 # Current continuation · 10 December 2026 · protected integrated release promoted
 
-## Latest targeted sync checkpoint · 11 December 2026
+## Latest targeted sync checkpoint · 11 December 2026 · hosted save verified, remainder held
 
-The owner accepted `3f52182`, all 938 checks and the reproducible flags-off core.
-These artifacts and the deployed candidate/floor remain preserved. No full suite
-or core release preparation was repeated.
+The one additionally approved corrected fixture used the exact `9f8ec0fa…c013`
+core; the application, additive schema, API and two updated assets were unchanged.
+The original active-reader failure is now **verified corrected on the hosted
+fixture**: three normal fictional sign-ins, both asset hashes, actual workspace
+capability and UI Student save/read-back from the other signed-in context passed.
+The fixture then stopped because the verifier tried to select Advanced in browser
+A after the first successful save had closed its chooser. The exact stack and
+pinned source show browser B's conflict refusal, explicit Student reload and
+Professional save/toast completed before that stop; these extra steps are
+source/control-flow evidence, not a separate per-step hosted journal.
 
-The owner explicitly reviewed and approved account:read, workers_scripts:write,
-d1:write and mandatory offline_access, including temporary local CLI storage.
-The new targeted fixture passed browser TLS transport preflight, exact stored
-module/binding checks and anonymous denial. It then stopped at a preference
-assertion (`'' != 'student'`); no hosted sync or rollback completion is claimed.
-The three fictional sign-ins/app renders and two changed-asset hash checks precede
-that assertion in the pinned journey; this is source/control-flow evidence, not a
-separate per-step journal. Worker/D1 removal, unchanged main deployment/settings,
-OAuth logout/local absence and server rejection (403/9109) all passed. Plaintext
-fixture client/secrets files were removed only after verified remote cleanup.
+The missing chooser-open step was reproduced with the exact sealed modules in
+local Chromium/SQLite and corrected in the verifier. The complete remaining
+journey then passed locally: two-client conflicts/clear tombstones, lost committed
+acknowledgement without PUT replay, account isolation/export, flags-off module
+switch preserving SQLite records, disabled writes and member deletion cascade.
+TLS validation stayed enabled, using a one-use trusted loopback certificate;
+all local browser/server/SQLite/private client/trust/key cleanup passed. This is
+**not** hosted D1 or traffic-transition completion. The shared verifier now labels
+local phase/SQLite evidence explicitly and journals smaller checkpoints.
 
-[Exact failure, diagnosis and local correction](../qa/evidence/career-sync-active-reader-correction-2026-12-11.json).
-The actual sealed workspace response reproduced the missing capability locally.
-The pilot had patched the bypassed legacy workspace handler; the accepted typed
-reader owns this route. The exact active-reader capability substitution now passes
-normal sign-in, capability advertisement, save/CAS/isolation, flags-off export and
-actual deletion cascade against local SQLite. Five affected package/trust guards
-pass. Corrected unpublished pilot core: `9f8ec0fafe53a658053b786ff1aad4ebc816bb0e7af9aea116b4a79c27ccc013`.
-Authentication, additive schema, API module and client source are unchanged. This
-is a local integration correction, not hosted acceptance or a new core release.
-Future targeted QA journals completed steps immediately and checks the actual
-workspace capability before saving. The owner approved one further corrected fixture and temporary grant; execution
-is pending after this checkpoint. The prior run/resources remain closed.
+Automatic remote cleanup disabled the fixture route, but did not remove its
+Worker or D1; its old catch blocks did not retain the provider error. Do not infer
+the cause. Both exact disposable resources were subsequently deleted using the
+existing signed-in Cloudflare dashboard, with Worker exact-name search returning
+No projects found, D1 absent from the complete inventory, and real Chromium
+request/page reads returning 404 with TLS validation. No new OAuth grant was used
+for reconciliation. The original grant's logout/local absence and **server-side
+revocation (403/9109)** passed. Main deployment/settings were unchanged. Plaintext
+fixture client/secrets were removed after cleanup was verified. The runner now
+retains exact cleanup stages/provider error codes and separates inventory absence
+from edge availability; that API cleanup correction is not claimed hosted-proven.
 
-Stripe uses the owner's **passkey**. The secure password request was declined;
-do not ask for the password again. Browser controls cannot operate passkeys;
-prepare normal native passkey sign-in for owner takeover. Exact sandbox identity
-and secure test-only runner access remain unverified. No Stripe billing write,
-main change, anatomy, independent approval, extra agent or spend.
+[Preserved raw result, cleanup reconciliation and local reproduction/rehearsal](../qa/evidence/career-sync-corrected-hosted-partial-2026-12-11.json).
+The approved single corrected fixture is consumed and closed. Hosted clearing,
+lost acknowledgement, isolation/export/deletion and actual rollback/same-D1
+preservation still require one separately approved disposable fixture; none has
+been started. The exact approved application core remains unchanged. Accepted
+`3f52182` flags-off artifacts and **938/938** evidence are preserved; neither full
+regression nor release preparation was repeated.
+
+Stripe uses the owner's **passkey**, reaffirmed this turn. Do not request a
+password, use an expired code or fall back to the connected live account. Native
+passkey authentication requires owner takeover; exact sandbox
+`acct_1UgcxcJJqY1gvwew` and secure test-only runner access remain unverified. No
+Stripe billing write, main change, anatomy, independent approval, agent or spend.
 
 
 ## Current completion checkpoint · 11 December 2026
