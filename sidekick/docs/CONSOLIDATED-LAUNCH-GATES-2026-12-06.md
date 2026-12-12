@@ -1,5 +1,18 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## R6 consolidated private review prepared · 12 December 2026
+
+[Exact review record](../release/private-ctr-consolidated-2026-12-12-r6/release.json), source `c3ed39fb4380589f3733b6eed448df89f686faae`, release SHA-256 `983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914`. [Sealing evidence](../qa/evidence/private-ctr-consolidated-r6-2026-12-12.json) confirms two matching **148-file builds**, 41 protected overlays and all 68 unchanged backing assets. The candidate combines R5 academic corrections, private CTR review and the exact previously reviewed provider/career opt-in wrapper. Defaults remain false, caps unchanged, OpenAlex key mandatory, exact career SQL unchanged and not executed hosted. New candidate/floor staging approval is absent; the separately approved old career package is preserved.
+
+The [consolidated source regression](../qa/evidence/ctr-integrated-source-final-2026-12-12.json) is **1,065 passed, zero failed, two skipped, across 186 non-anatomy test files**. This is a new clean run for this consolidated source, not a rewrite of the historical navigation failures or R4's accepted 979 passes. Exact-module checks cover both sign-ins, forged/anonymous refusal, all 41 asset hashes/HEADs, provider defaults, unchanged quotas/backoffs, fictional career ownership/stale-write rejection and same-SQLite floor/export continuity. Intercepted responses prove local dispatch only; real hosted OpenAlex and Crossref remain unfulfilled and inactive.
+
+Compressed upper bound **2,783,214 / 3,145,728 bytes**; internal headroom **362,514 bytes (11.52%)**, growth **13,714 bytes** over R5. Uncompressed module total **4,182,980 bytes**. Current official 64 MiB uncompressed documentation does not establish actual account/deployment-route capacity or runtime CPU/memory/startup acceptance. No further Cloudflare login is attempted.
+
+The five-style native pack uses exact renderer SHA-256 `4061e2e65ae190b375af7b4b66e8cd85fa27d253804c115cdd972afb667f8ba3`. Four original styles retain R5 reference text and byte-identical authored-PDF raster output. The fifth style has its own 12 explicitly fictional sources, with documented conditional chapter acceptance and explicit publication-notice decisions. Each Word/PDF pair has matching reference text, genuine full link targets, embedded black academic fonts and measured paragraph geometry. All 14 academic pages were visually inspected locally. Separate reports and both fictional RIS samples are retained. Native Word/Preview, physical-device and reference-manager acceptance remain owner decisions; prior successful opening/layout evidence is preserved, not requested again wholesale.
+
+Passkey main-realm recovery/CPU/security gates remain as [recorded](PASSKEY-RELEASE-GATES-2026-12-04.md). R6 changes no authentication/KDF/credential/recovery behavior; do not deploy loose branch source. The billing patch remains separately reviewed and unintegrated. Warning-ledger persistence remains a design proposal. No resources, provider requests, schema execution, staging, promotion, activation, live billing, public launch or additional expenditure occurred in this batch.
+
+
 ## Private Cite Them Right continuation · 12 December 2026
 
 Remote R5 checkpoint `04e2cf2335717bcac37e677bb10c38c744bf1305` was independently confirmed after the owner's verified Mac transfer. Preserve R4's 979 accepted passes and R5's exact sealed package; this continuation does not replace their evidence.

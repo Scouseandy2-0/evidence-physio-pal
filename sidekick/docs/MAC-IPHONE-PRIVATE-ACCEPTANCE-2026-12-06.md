@@ -1,5 +1,14 @@
 # Academic reference-format successor · 12 December 2026
 
+## Current R6 academic spot acceptance · 12 December 2026
+
+Keep the accepted six-document R3 opening and eight-document R4 layout/text-equivalence inspection. R5 is saved remotely at `04e2cf2335717bcac37e677bb10c38c744bf1305`. The new five-style review pack consolidates the remaining native work; do not repeat the entire old walkthrough.
+
+Open the new Harvard (Cite Them Right) Word/PDF pair and confirm 12 fictional references, hanging indents, italics, whole-reference page flow and matching text. Check the accompanying separate report, the anonymous title, chapter editor punctuation and visible retraction marker. In one corrected original-style pair each, spot-check APA title/editor/page-range changes, Leeds online-book/chapter [Online] position, and AMA ed./eds./book title case. Vancouver remains preserved. Inspect actual link destinations without navigating to fictional identifiers; long DOI fragments must retain the full target. Academic text remains black.
+
+Import each supplied fictional RIS sample into a new temporary collection with automatic lookup/enrichment disabled. Check authors, editors, publication types, article numbers and notice notes. Delete only those temporary fictional collections after review. Do not resolve dummy DOIs. Record app versions, filename/page, passed/issues and observed substitution. Reports can paginate differently; no submission-readiness certification is implied. This acceptance does not authorise deployment, provider activation or account authentication changes.
+
+
 ## R5 targeted academic audit corrections complete locally · 12 December 2026
 
 The independently inspected R4 layout, all 12 references per file and four-pair
