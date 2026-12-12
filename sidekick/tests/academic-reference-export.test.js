@@ -13,6 +13,7 @@ test('same complete byline/year is lettered by title within the selection and in
 test('incomplete bylines, duplicate IDs and indistinguishable titles never receive guessed letters',()=>{
  const truncated=new Map([...metadata].map(([k,v])=>[k,{...v,authorsTruncated:true}]));assert.ok(referenceListEntries(papers,'apa',{metadata:truncated}).every(r=>r.yearSuffix===''));
  const mixed=new Map(metadata);mixed.set(papers[0].doi,{...metadata.get(papers[0].doi),authorsTruncated:true});assert.ok(referenceListEntries(papers,'apa',{metadata:mixed}).every(r=>r.yearSuffix===''));
+ const initialsMissing=new Map([...metadata].map(([k,v])=>[k,{...v,authors:[{family:'Example'}]}]));assert.ok(referenceListEntries(papers,'apa',{metadata:initialsMissing}).every(r=>r.yearSuffix===''&&r.notes.some(n=>n.includes('incomplete given-name'))));
  const repeated=referenceListEntries([papers[0],papers[0]],'apa',options);assert.ok(repeated.every(r=>r.yearSuffix===''&&r.notes.some(n=>n.includes('cannot be assigned safely'))));
  const sameTitle=new Map([...metadata].map(([k,v])=>[k,{...v,title:'Same title'}]));assert.ok(referenceListEntries(papers,'harvard',{...options,metadata:sameTitle}).every(r=>r.yearSuffix===''));
 });
@@ -41,8 +42,13 @@ test('shared academic renderer measures APA half-inch indent/double spacing, and
  for(const style of ['apa','harvard','vancouver','ama']){
   const sections=referenceSections(papers,style,options),definition=academicDocumentDefinition(sections),word=await documentWord(sections,'References'),files=unzipSync(word),xml=strFromU8(files['word/document.xml']),styles=strFromU8(files['word/styles.xml']);
   assert.deepEqual(definition.pageMargins,[72,72,72,72]);assert.equal(definition.defaultStyle.color,'#000000');assert.equal(definition.defaultStyle.fontSize,12);assert.match(xml,/w:top="1440"/);assert.match(styles,/Liberation Serif/);assert.doesNotMatch(xml,/PhysioSidekick|Check:|WARNING:/);assert.equal(Object.keys(files).filter(k=>k.startsWith('word/fonts/')&&k.endsWith('.odttf')).length,4);
-  if(style==='apa'){assert.match(xml,/w:hanging="720"/);assert.match(xml,/w:line="480"/);assert.match(xml,/w:val="center"/);assert.equal(definition.defaultStyle.lineHeight,2);assert.equal(definition.content[1].leadingIndent,-36);assert.equal(definition.content[1].margin[0],36);}
-  if(['ama','vancouver'].includes(style)){assert.match(xml,/w:tab/);assert.ok(definition.content[1].columns);assert.notEqual(definition.defaultStyle.lineHeight,2);}
+  if(style==='apa'){assert.match(xml,/w:hanging="720"/);assert.match(xml,/w:line="480"/);assert.match(xml,/w:val="center"/);assert.ok(Math.abs(definition.defaultStyle.lineHeight-2*(1825+443+87)/(1825+443))<1e-9);assert.equal(definition.content[1].leadingIndent,-36);assert.equal(definition.content[1].margin[0],36);}
+  if(['ama','vancouver'].includes(style)){assert.match(xml,/w:tab/);assert.ok(definition.content[1].columns);assert.equal(definition.content[1].columns[1].width,595.28-144-24);assert.notEqual(definition.defaultStyle.lineHeight,2);}
+  assert.equal(definition.pageBreakBefore({headlineLevel:2,pageNumbers:[1,2],startPosition:{top:100}},{getPreviousNodesOnPage:()=>[{headlineLevel:1}]}),false);assert.equal(definition.pageBreakBefore({headlineLevel:2,pageNumbers:[1,2],startPosition:{top:300}},{getPreviousNodesOnPage:()=>[{headlineLevel:2}]}),true);
   const pdf=await documentPDF(sections,'References');assert.ok(Buffer.from(pdf).subarray(0,5).equals(Buffer.from('%PDF-')));
  }
+});
+
+test('RIS review retains integrity warnings without imposing rendered-style dates, letters or abbreviations',()=>{
+ const review=referenceReview(papers,'harvard',{metadata,managerTransfer:true});assert.equal(review.missingAccessDates.length,0);assert.ok(review.entries.every(r=>!r.accessDateRequired));assert.doesNotMatch(JSON.stringify(review.guidance),/first-citation|APA sentence|actual access date/);
 });

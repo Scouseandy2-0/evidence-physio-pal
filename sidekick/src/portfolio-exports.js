@@ -1,6 +1,6 @@
 // Loaded only when a portfolio PDF or Word document is requested. No remote conversion.
 import {academicReferenceLayout} from '../web/references.js';
-import {academicFontName,academicFontFiles,academicWordFonts} from './academic-fonts.js';
+import {academicFontName,academicFontFiles,academicWordFonts,academicFontLineHeightCorrection} from './academic-fonts.js';
 import {appraisalSourceURL} from '../web/appraisal.js';
 import pdfMake from 'pdfmake/build/pdfmake.js';
 import virtualFonts from 'pdfmake/build/vfs_fonts.js';
@@ -99,16 +99,16 @@ export function academicDocumentDefinition(sections,title='References'){
  const content=sections.map(s=>{
   if(s.kind==='title')return {text:s.text,fontSize:layout.titleSize,bold:true,alignment:layout.titleAlignment,headlineLevel:1,margin:[0,0,0,layout.spaceAfter]};
   const runs=(s.runs||[{text:s.text}]).map(r=>({text:r.text,italics:r.italic===true}));
-  return layout.numeric?{columns:[{width:layout.numberIndent,text:s.number+'.'},{width:'*',text:runs}],columnGap:0,headlineLevel:2,margin:[0,0,0,layout.spaceAfter]}
+  return layout.numeric?{columns:[{width:layout.numberIndent,text:s.number+'.'},{width:595.28-2*layout.margin-layout.numberIndent,text:runs}],columnGap:0,headlineLevel:2,margin:[0,0,0,layout.spaceAfter]}
    :{text:runs,leadingIndent:-layout.hanging,headlineLevel:2,margin:[layout.hanging,0,0,layout.spaceAfter]};
  });
- return {pageSize:'A4',pageMargins:[layout.margin,layout.margin,layout.margin,layout.margin],info:{title,author:'',creator:'PhysioSidekick'},defaultStyle:{font:layout.font,fontSize:layout.fontSize,color:'#000000',lineHeight:layout.lineMultiple},content,
-  pageBreakBefore:(node,container)=>node.headlineLevel===1&&container.getFollowingNodesOnPage().length===0||node.headlineLevel===2&&node.pageNumbers.length>1&&node.startPosition.top>layout.margin+1,
+ return {pageSize:'A4',pageMargins:[layout.margin,layout.margin,layout.margin,layout.margin],info:{title,author:'',creator:'PhysioSidekick'},defaultStyle:{font:layout.font,fontSize:layout.fontSize,color:'#000000',lineHeight:layout.lineMultiple*academicFontLineHeightCorrection},content,
+  pageBreakBefore:(node,container)=>node.headlineLevel===1&&container.getFollowingNodesOnPage().length===0||node.headlineLevel===2&&node.pageNumbers.length>1&&node.startPosition.top>layout.margin+1&&container.getPreviousNodesOnPage().some(previous=>previous.headlineLevel===2),
   header:page=>({text:String(page),alignment:'right',font:layout.font,fontSize:layout.fontSize,color:'#000000',lineHeight:1,margin:[layout.margin,36,layout.margin,0]})};
 }
 async function academicPDF(sections,title){return new Uint8Array(await pdfMake.createPdf(academicDocumentDefinition(sections,title)).getBuffer());}
 async function academicWord(sections,title){
- const layout=academicReferenceLayout(sections[0].academicStyle,sections.length-1),run={font:layout.font,size:layout.fontSize*2,color:'000000'};
+ const layout=academicReferenceLayout(sections[0].academicStyle,sections.length-1),run={font:layout.font,size:layout.fontSize*2,color:'000000',kern:0};
  const line=Math.round(240*layout.lineMultiple),paragraph={spacing:{before:0,after:Math.round(layout.spaceAfter*20),line,lineRule:'auto'},widowControl:true};
  const children=sections.map(s=>new Paragraph({
   ...paragraph,keepLines:true,keepNext:s.kind==='title',

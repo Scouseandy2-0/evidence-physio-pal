@@ -22,6 +22,7 @@ function referenceChecks(p,m,style) {
  if(m.publicationNoticesIncomplete)notes.push('Some publication-status records could not be retained or interpreted. Check the publisher.');
  if(m.authorsTruncated||(!m.authors?.length&&p.openAlexURL))notes.push('The author list is truncated or may be incomplete. OpenAlex saves at most eight names here; retrieve the complete byline before submitting.');
  if(m.editorsTruncated)notes.push('The provider editor list was truncated; retrieve all editor names.');
+ if([...(Array.isArray(m.authors)?m.authors:[]),...(Array.isArray(m.editors)?m.editors:[])].some(a=>a?.family&&!a.given&&!a.name))notes.push('Some personal names have incomplete given-name metadata. Confirm the full byline or legitimate single-name author before submission.');
  if(style==='apa')notes.push('Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely.');
  if(['apa','harvard'].includes(style))notes.push('Same-author/same-year letters are scoped to the selected list. Match every letter and in-text citation to your complete assignment; ambiguous et al. citations still need review.');
  return notes;
@@ -144,7 +145,7 @@ const effectiveMetadata=(p,options)=>{const m=options.metadata?.get(p.doi?.toLow
 const byline=(p,options)=>{
  const m=effectiveMetadata(p,options),role=m.authors?.length?'author':'editor',names=role==='author'?m.authors:m.editors;
  const editorByline=role!=='editor'||['book','monograph','edited-book'].includes(m.type);
- const complete=editorByline&&matchedMetadata(p,m)&&Array.isArray(names)&&names.length>0&&names.every(a=>a&&(a.family||a.name))&&!m.authorsTruncated&&!p.authorsTruncated&&!m.editorsTruncated;
+ const complete=editorByline&&matchedMetadata(p,m)&&Array.isArray(names)&&names.length>0&&names.every(a=>a&&(a.name||a.family&&a.given))&&!m.authorsTruncated&&!p.authorsTruncated&&!m.editorsTruncated;
  return {role,names:Array.isArray(names)&&names.length&&names.every(a=>a&&(a.family||a.name))?names.map(a=>[text(a.family)||text(a.name),text(a.given)].map(s=>s.normalize('NFC').trim()).join(' ')):Array.isArray(p.authorList)?p.authorList.map(text):[text(p.authors)||text(p.title)],complete};
 };
 const suffixAt=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(97+(i-1)%26)+s;return s;};
@@ -179,9 +180,10 @@ export function referenceListEntries(papers,style,options={}) {
 }
 const isGuidance=n=>/^(?:Check APA sentence case|Same-author\/same-year|Harvard conventions|Match (?:this|the citation).*number|Check (?:that this|the edition))/.test(n);
 export function referenceReview(papers,style,options={}){
- const entries=referenceListEntries(papers,style,options);
- const guidance=[...new Set(entries.flatMap(r=>r.notes.filter(isGuidance)))];
- if(['apa','harvard'].includes(style))guidance.unshift('Year letters and in-text citations must match your complete assignment. Letters here apply only to this selected list; no assignment-wide citation fields are created.');
+ let entries=referenceListEntries(papers,style,options);
+ if(options.managerTransfer)entries=entries.map(r=>({...r,text:text(effectiveMetadata(papers[r.inputIndex],options).title)||r.text,yearSuffix:'',inText:'',journalVerification:null,notes:r.notes.filter(n=>!isGuidance(n)&&n!==accessNote&&!n.startsWith('Journal abbreviation has not been verified')&&!n.includes('These journal templates do not format it')&&!n.startsWith('Year letters cannot be assigned safely')),accessDateRequired:false}));
+ const guidance=options.managerTransfer?['RIS transfers source metadata, not an assignment-ready citation style. Choose your style and resolve complete-assignment citations in Zotero, EndNote or Mendeley; check imported author/editor roles and notes.']:[...new Set(entries.flatMap(r=>r.notes.filter(isGuidance)))];
+ if(!options.managerTransfer&&['apa','harvard'].includes(style))guidance.unshift('Year letters and in-text citations must match your complete assignment. Letters here apply only to this selected list; no assignment-wide citation fields are created.');
  return {style,entries:entries.map(r=>({...r,issues:r.notes.filter(n=>!isGuidance(n)),flagged:r.notes.some(n=>!isGuidance(n))})),guidance,missingAccessDates:entries.filter(r=>r.accessDateRequired).map(r=>r.key)};
 }
 export function referenceSections(papers,style,options={}) {
@@ -192,7 +194,7 @@ export function referenceSections(papers,style,options={}) {
  return sections;
 }
 export function referenceVerificationSections(papers,style,options={}){
- const review=referenceReview(papers,style,options),sections=[{kind:'title',text:'Reference verification report'},{kind:'text',text:'PhysioSidekick · '+referenceStyles[style]},{kind:'text',text:'Formatting and metadata checks only. This report does not certify submission readiness, source reliability or full-text entitlement.'}];
+ const review=referenceReview(papers,style,options),sections=[{kind:'title',text:'Reference verification report'},{kind:'text',text:'PhysioSidekick · '+(options.managerTransfer?'Structured RIS metadata':referenceStyles[style])},{kind:'text',text:'Formatting and metadata checks only. This report does not certify submission readiness, source reliability or full-text entitlement.'}];
  for(const text of review.guidance)sections.push({kind:'text',text});
  for(const r of review.entries){sections.push({kind:'heading',text:r.number+'. '+r.text});if(r.yearSuffix)sections.push({kind:'text',text:'Selected-list year suffix: '+r.yearSuffix+'; in-text citation: '+r.inText});if(r.journalVerification)sections.push({kind:'link',text:'NLM abbreviation verified '+r.journalVerification.checkedOn+': '+r.journalVerification.abbreviation,url:r.journalVerification.url});for(const note of r.issues)sections.push({kind:'text',text:note.replace(/^(?:Check:\s*)+/,'')});if(!r.issues.length)sections.push({kind:'text',text:'No missing-field or publication-status warning detected in this snapshot. Review the original source and institution requirements.'});}
  return sections;
