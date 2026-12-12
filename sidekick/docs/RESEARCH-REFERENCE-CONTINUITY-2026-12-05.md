@@ -64,4 +64,3 @@ Existing account records stay unchanged; the career schema approval does not cov
 this proposal. Do not implement SQL, enable writes or modify privacy disclosures
 until the schema/retention/isolation/rollback and feature-behaviour decision is
 reviewed and separately authorised.
-

@@ -1,5 +1,31 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Resumed checkpoint and remaining owner dependencies · 12 December 2026
+
+R3 exact-module/native-file preparation and the consolidated provider/career
+capability review are locally verified at their stated source pins. Main remains
+unchanged. The owner was given the fictional native sample ZIP and one read-only
+Mac `wrangler whoami` check, which does not start login. Both results are pending;
+no further authentication code or hosted approval is requested in advance.
+
+The [billing patch static review](../qa/evidence/billing-candidate-static-review-2026-12-12.json)
+now independently confirms the ownership-cleanup and scheduled account-verification
+concerns in the supplied handover. A read-only `git apply --check` is clean against
+this checkout; no patch was applied or executed. There are 15 test definitions,
+11 labelled ADVERSARIAL, not independent evidence of 144 distinct passing tests.
+The rollback test does not execute the actual old Worker. Migration filename 0013
+is unused, but metadata/runtime sequencing is still unverified. Keep billing outside
+these review candidates; no integration approval, new migration, cron or Stripe call.
+
+Remaining concrete dependencies: finish native Word/Preview/RIS owner acceptance;
+establish supported Cloudflare execution using existing Mac auth if available;
+then request the precise selected-candidate hosted verification decision. Provider
+permission, revised candidate/floor staging, traffic, each feature activation,
+warning-storage schema/privacy approval and passkey recovery/security gates stay
+separate. No further source suite rerun is warranted for these documentation-only
+changes. Ordinary non-destructive development pushes are already authorised; use
+one guarded exact-commit Mac transfer while Work transport remains unavailable.
+
 ## Remaining permission, warning-retention and authentication reviews
 
 The existing [capacity record](COMMERCIAL-CAPACITY-AND-NEXT-PREVIEW-2026-12-05.md)

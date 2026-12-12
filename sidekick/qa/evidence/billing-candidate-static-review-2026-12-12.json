@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "reviewedAtSource": "b9ab1977b6733ce5016c224c3769ad35516dd34c",
+  "patchSHA256": "52a597c6ea0c423d928f24bf60f631bbf0350b5f502ea6505df9d72423b38104",
+  "patchBytes": 34942,
+  "readOnlyApplyCheckExitCode": 0,
+  "applied": false,
+  "executed": false,
+  "testDefinitions": 15,
+  "adversarialDefinitions": 11,
+  "reported129And15TestsIndependentlyRerun": false,
+  "confirmedStaticFindings": [
+    "Claim cleanup deletes by event_id without an ownership token; old invocation can target a replacement claim. Journal completion is not conditionally fenced to current owner. Runtime overlap remains untested.",
+    "Generated scheduled path calls billingReady and reconciliation but does not explicitly verify Stripe account identity; no cron installed.",
+    "Patch rollback test manipulates SQLite rows rather than executing the actual older Worker.",
+    "0013 filename is unused in current checkout; migration metadata/ordering and old/new runtime compatibility remain unverified."
+  ],
+  "integrationApproved": false,
+  "cloudWrites": 0,
+  "providerCalls": 0,
+  "additionalSpendGBP": 0
+}
