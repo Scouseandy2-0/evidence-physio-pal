@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-12",
+  "reviewBaseSource": "511409be23ad708d58d78d322d592f5c14a4ddca",
+  "originalPatchSHA256": "52a597c6ea0c423d928f24bf60f631bbf0350b5f502ea6505df9d72423b38104",
+  "correctedPatchPath": "qa/candidates/billing-reliability-fenced-2026-12-12.patch",
+  "correctedPatchSHA256": "c9da3031bf2889814bd5347a9a9662d59f9b3f238a8d0e89a00fc86ade0334a5",
+  "patchFiles": [
+    "sidekick/qa/stripe-clock-handler-local.mjs",
+    "sidekick/scripts/build.mjs",
+    "sidekick/worker/billing.js",
+    "sidekick/worker/billing-cancellation-notices.js",
+    "sidekick/worker/operations.js",
+    "sidekick/drizzle/0013_billing_reliability.sql",
+    "sidekick/tests/billing-reliability-candidate.test.js"
+  ],
+  "fileSHA256": {
+    "sidekick/qa/stripe-clock-handler-local.mjs": "b06f071f849a9225e70da7689427b8f1dbe69c343369c2637ca9e31046a0940f",
+    "sidekick/scripts/build.mjs": "bf82cae45bf43aee95e63cb4549d7b57414e7896e342edd8155fc4c6d8d703d6",
+    "sidekick/worker/billing.js": "50f4e392dbf7627ae17a48bf2ac565a1e2fc95205f0390facc7278ae2da1af9b",
+    "sidekick/worker/billing-cancellation-notices.js": "40e473c893f3f25e16006981c8839c82866f1b916cfb10d492995323f95533c6",
+    "sidekick/worker/operations.js": "0b56fe04cdbbf1d9c8aec378f18d443e57ae798adc55cf7db0acb296538b760e",
+    "sidekick/drizzle/0013_billing_reliability.sql": "97680db58afa2334c21cc64da4a82c04fb1f3199eb0bb7fd962b442be4168e9e",
+    "sidekick/tests/billing-reliability-candidate.test.js": "77c222f0c3146d4dc615bb46c55cab71a8f0c97e9fa582f2f91db209694c8fa2"
+  },
+  "counts": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  "newFencingCases": 6,
+  "selectedSchemaOnly": [
+    "0001_clean_lilith.sql",
+    "0013_billing_reliability.sql"
+  ],
+  "rejected0009NotRun": true,
+  "verifiedCorrections": [
+    "Unique claim token and compare-and-swap reclaim",
+    "Token/lease fences on entitlement/risk writes and journal completion",
+    "Only exact owner may delete its claim; seen duplicates do not delete arbitrary claims",
+    "QA cancellation outbox uses the same ownership fence",
+    "Scheduled dispatcher checks exact Stripe account before any membership read/write",
+    "Forced overlap success/failure, delayed completion, source-specific outbox and wrong-account cases pass"
+  ],
+  "limitations": [
+    "Patch remains outside application sources and R6 artifact; not integrated",
+    "Migration metadata/ordering, clean exact schema transition and interrupted upgrade/downgrade not accepted",
+    "The inherited SQL rollback test is explicitly labelled limited: exact pinned older Worker not executed",
+    "No live billing/cron/provider calls, no hosted D1, no new monitoring task",
+    "Original reported 129-test claim remains unverified; this is 29 focused checks only"
+  ],
+  "appliedToReleaseCheckout": false,
+  "appliedOnlyToTemporaryFictionalReviewTree": true,
+  "integrationApproved": false,
+  "log": "billing-fenced-focused-2026-12-12.log.gz",
+  "logSHA256": "75836c48cf9dac50951e11f52be1f980a32595c63de23e3de7174de14a5ae393",
+  "additionalSpendGBP": 0,
+  "independentReproduction": {
+    "script": "qa/rehearse-billing-fenced-candidate.mjs",
+    "recreatedFromPinnedBaseAndPatch": true,
+    "networkDenied": true,
+    "same29CasesNotAdditionalDistinctTests": true,
+    "log": "billing-fenced-reproduction-2026-12-12.log.gz",
+    "logSHA256": "08f4ba1d55f0fac1d5e1ab89a2e59622f3c218827e05afd1c2f60da98ce8a5e6"
+  }
+}

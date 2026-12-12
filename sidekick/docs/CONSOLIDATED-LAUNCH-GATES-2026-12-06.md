@@ -1,5 +1,14 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Separate billing follow-up · 12 December 2026
+
+[Corrected private patch](../qa/candidates/billing-reliability-fenced-2026-12-12.patch), SHA-256 `c9da3031bf2889814bd5347a9a9662d59f9b3f238a8d0e89a00fc86ade0334a5`, remains **unintegrated and outside R6**. [Review receipt](../qa/evidence/billing-fenced-private-review-2026-12-12.json) records 29 passing focused checks, including six new ownership/account-gate cases. An independently recreated temporary tree from pinned base plus patch reproduces the same 29 cases with network denied; these are not 58 distinct tests. The original 129-test claim is not adopted.
+
+Unique tokens fence reclaim, entitlement/risk writes, completion, cleanup and the existing QA cancellation outbox. An expired invocation cannot delete a replacement claim or journal success. The scheduled path validates the exact Stripe account before membership access and stays disabled unless both existing billing flags and configuration permit it. Fictional test setup uses only explicit 0001/0013 schema; rejected 0009 is not executed. This proposes revised unapproved 0013 bytes; no existing database approval transfers.
+
+Exact migration metadata/order/interruption, actual older pinned Worker rollback, standalone release/runtime review and integration approval remain open. The old SQL-only rollback test is now explicitly labelled limited. No real Stripe request, hosted database, cron, monitoring task, entitlement activation or live billing change occurred. R6's source regression and prepared bytes remain unchanged; no unnecessary R6 full-suite repeat is required for an unapplied review patch.
+
+
 ## R6 consolidated private review prepared · 12 December 2026
 
 [Exact review record](../release/private-ctr-consolidated-2026-12-12-r6/release.json), source `c3ed39fb4380589f3733b6eed448df89f686faae`, release SHA-256 `983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914`. [Sealing evidence](../qa/evidence/private-ctr-consolidated-r6-2026-12-12.json) confirms two matching **148-file builds**, 41 protected overlays and all 68 unchanged backing assets. The candidate combines R5 academic corrections, private CTR review and the exact previously reviewed provider/career opt-in wrapper. Defaults remain false, caps unchanged, OpenAlex key mandatory, exact career SQL unchanged and not executed hosted. New candidate/floor staging approval is absent; the separately approved old career package is preserved.
