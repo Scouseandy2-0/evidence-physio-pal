@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "sourceCheckpoint": "3c702820eb2ead8c5b56196e1c168e894962bbf5",
+  "remoteCheckpointIndependentlyConfirmed": true,
+  "ownerReportedPreflightResult": "READ_FAILURE_UNCLASSIFIED_STOP_NO_RETRY",
+  "preflightStageReached": "Unknown: previous runner did not include stage in error output",
+  "authenticationEstablished": false,
+  "workNetworkRestrictionResolved": false,
+  "failureCauseEstablished": false,
+  "rawCredentialsOrLogsRequested": false,
+  "newAuthenticationOrRemoteRetryPerformed": false,
+  "publicPinnedPackageInspection": {
+    "archiveSHA256": "93107daf49419d6522698b929bb114f4ed167c34d4ce456b91d2aec10532e6bb",
+    "deploymentsStatusJsonSupported": true,
+    "versionsViewJsonSupported": true,
+    "CLIExecuted": false,
+    "note": "Public archive read only. This does not identify the owner failure or establish Cloudflare access."
+  },
+  "deploymentOrDatabaseChangeRequested": false,
+  "nextSafeDiagnostic": "Inspect existing local Wrangler error line/code only; no rerun, login, pairing or credential collection."
+}

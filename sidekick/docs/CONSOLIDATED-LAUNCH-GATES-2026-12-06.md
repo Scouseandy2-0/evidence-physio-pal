@@ -1,5 +1,10 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Owner read-only preflight stopped · 12 December 2026
+
+Remote checkpoint `3c702820eb2ead8c5b56196e1c168e894962bbf5` independently confirmed. The owner reported `READ_FAILURE_UNCLASSIFIED_STOP_NO_RETRY`. [Receipt](../qa/evidence/owner-preflight-unclassified-stop-2026-12-12.json) records an unknown stage/cause: this establishes neither authentication nor resolution of Work's restriction. Public inspection of the hash-pinned Wrangler archive confirms the two JSON command flags are supported, without executing the CLI. No rerun/login/pairing is requested. The next safe diagnostic is the plain error line/code from existing local logs, with no credentials or raw full logs. R6, deployments, schemas and activation gates remain unchanged.
+
+
 ## Targeted limited-allowance continuation · 12 December 2026
 
 Remote/local starting checkpoint `f9667a7d59883c672255fc9e6f7326a8984918f4` independently confirmed; working tree clean. Owner reported 14% five-hour / 55% weekly remaining, with 20% weekly reserve. This batch intentionally stops at the following bounded deliverables; no full regression, R6 rebuild, R7 or new native pack.
