@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-12",
+  "source": "3498f2aea6cdeee6d03e443ed26fb17b27111c39",
+  "kind": "premium-audit-successor-local-release",
+  "releaseRecordSHA256": "dde628093c3ab6330c3883c13b269092f0f5e0844675c46795a95680f47bd55f",
+  "assetManifestSHA256": "c5be75e611f91af1dafb51203055e454b36e7d73cd90c5a69000645553b07da3",
+  "candidateCoreSHA256": "a7c797d0ca672d1fe339a7abd095db0969c53dd73859f8d697e01f543c9d6143",
+  "reproducibility": {
+    "matchingFiles": 144,
+    "separateOutputDirectories": true,
+    "all144FilesByteIdentical": true
+  },
+  "testedRendererMatchesArtifact": true,
+  "accepted64BackingUnchanged": true,
+  "changedNewBackingFiles": [
+    "/information.css",
+    "/installation.html",
+    "/references.js"
+  ],
+  "candidateCoreGzipBytes": 1689601,
+  "exactModuleRehearsal": {
+    "date": "2026-12-12",
+    "kind": "premium-exact-module-local-rehearsal",
+    "releaseManifestSHA256": "dde628093c3ab6330c3883c13b269092f0f5e0844675c46795a95680f47bd55f",
+    "source": "3498f2aea6cdeee6d03e443ed26fb17b27111c39",
+    "modules": {
+      "candidate": {
+        "mainModule": "index.mjs",
+        "modules": {
+          "index.mjs": {
+            "bytes": 337,
+            "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+          },
+          "protected-core.mjs": {
+            "bytes": 2721677,
+            "sha256": "a7c797d0ca672d1fe339a7abd095db0969c53dd73859f8d697e01f543c9d6143"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        }
+      },
+      "rollback": {
+        "mainModule": "index.mjs",
+        "modules": {
+          "index.mjs": {
+            "bytes": 270,
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+          },
+          "protected-core.mjs": {
+            "bytes": 2663044,
+            "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        }
+      }
+    },
+    "checks": [
+      "Both ordinary sign-in layers; five anonymous/forged-identity denials; all 38 signed-in overlay hashes and HEAD responses.",
+      "Hostile true flags cannot activate career/OpenAlex/Crossref; normal search traverses the existing protected dispatcher, new adapter and account budget with one intercepted fictional response.",
+      "One fictional typed record save/export; foreign account and stale writes refused; exact existing rollback preserves same-SQLite record and export without an additive table."
+    ],
+    "overlaysVerified": 38,
+    "interceptedFictionalProviderCalls": 1,
+    "realNetworkRequests": 0,
+    "localVerified": true,
+    "hostedVerified": false,
+    "physicalDeviceEvidence": false,
+    "temporaryHostedResources": 0,
+    "inMemoryDatabaseClosed": true
+  },
+  "previousPremiumRecordPreserved": "0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc",
+  "deployedVersionPreserved": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "rollbackVersionPreserved": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "approvedCareerSchemaSHA256Preserved": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+  "authAndSharedBudgetSourcePreserved": true,
+  "verificationCorrection": "An initial comparison incorrectly required all 68 backing assets to equal the old premium package. The 64 accepted core assets and old floor are unchanged; three of the four later-added frontend assets intentionally changed and have a separate new manifest. Both complete new builds match.",
+  "hostedVerified": false,
+  "staged": false,
+  "promoted": false,
+  "schemaChanges": false,
+  "providerOrSyncActivation": false,
+  "newCloudRequests": 0,
+  "additionalSpendGBP": 0,
+  "gitHubCheckpointUploadBlocked": true,
+  "gitHubRemoteStillAt": "64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb"
+}

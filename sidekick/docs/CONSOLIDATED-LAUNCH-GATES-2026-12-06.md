@@ -43,7 +43,77 @@ An initial security source-drift assertion led to separating provider helpers in
 their own module, restoring the pinned shared security source without altering its
 guard. Both initial and final logs are retained. This clean run is for the new
 source, not a retrospective clean-run claim about `64dd3379…`.
-Successor release pins follow after exact-module assembly. Original 938-check evidence,
+
+The [separate successor release record](../release/premium-audit-successor-2026-12-12/release.json)
+and [exact verification receipt](../qa/evidence/premium-audit-successor-local-2026-12-12.json)
+pin source `3498f2aea6cdeee6d03e443ed26fb17b27111c39`. Two offline builds
+match all 144 files. The tested renderer matches the assembled asset. All 38
+overrides and HEAD responses, anonymous/forged-identity denial, both existing
+sign-in layers, ordinary research dispatch, hostile optional true flags, fictional
+typed save/export, account/stale-write rejection and same-SQLite rollback passed.
+No real provider, Cloudflare, Stripe, credential, production database or serving
+configuration was used. Shared authentication/publication-budget source is unchanged.
+
+| Successor pin | Exact value |
+| --- | --- |
+| Release record SHA-256 | `dde628093c3ab6330c3883c13b269092f0f5e0844675c46795a95680f47bd55f` |
+| 68-file manifest SHA-256 | `c5be75e611f91af1dafb51203055e454b36e7d73cd90c5a69000645553b07da3` |
+| Candidate core SHA-256 | `a7c797d0ca672d1fe339a7abd095db0969c53dd73859f8d697e01f543c9d6143` |
+| Deployed version preserved | `8e5e9152-beda-46c1-8514-1da1b4c9df39` |
+| Compatible floor preserved | `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` |
+
+The 64 accepted core backing files and complete rollback modules match their old
+pins. The new package separately updates three later-added backing assets:
+`information.css`, `installation.html`, `references.js`; it does not overwrite the
+old premium package. Source/evidence are local commits; automatic approval review
+rejected the requested GitHub push by interpreting “no new uploads” as repository
+uploads. Read-only remote ref still reports `64dd3379…`. Do not claim a remote
+checkpoint until the owner explicitly approves that push and it succeeds. Do not
+route around the rejection through the connector, another branch or an indirect
+upload. No new permission for deployment follows from a GitHub checkpoint.
+
+**Safest consolidated release sequence (reviewed locally; no cloud action):**
+
+1. Keep the deployed core, floor, old premium package and exact approved career
+   schema/candidate intact. Cloudflare recovery is still a supported-access blocker;
+   do not restart authentication/pairing or ask for desktop Terminal work.
+2. Once supported access exists and separately authorised, verify this exact
+   flags-off successor and existing floor in one protected disposable fixture.
+   Check changed bytes, serving identity, both sign-in layers and minimal fictional
+   continuity/rollback on the same temporary D1; verify cleanup. Reuse completed
+   Stripe/career evidence for unchanged scope. This local rehearsal is not hosted proof.
+3. Batch the existing Mac/iPhone acceptance for changed reference/clipboard/native
+   documents, account modals, help and accessibility. iPhone cases can proceed once
+   an authorised fixture exists; desktop-only cases remain deferred. Inactive upload
+   and exact-ID traffic promotion remain distinct decisions after the relevant checks.
+4. Reconcile career sync before selecting the next release. Its existing exact
+   approval remains attached to its old candidate/schema. Uploading that candidate
+   after the new premium release would restore older frontend bytes; do not silently
+   do so. A consolidated premium/career/provider-capable successor would require a
+   fresh exact-candidate review and staging decision. Preserve the exact existing
+   schema approval; do not transfer it to different SQL. The current premium entry
+   forces career/OpenAlex/Crossref off and cannot activate them by changing bindings.
+5. OpenAlex and Crossref remain mandatory functional completion gates, independently
+   pending hosted success and controlled activation with existing budgets/key,
+   provider-permission review and compatible flags-off rollback. Direct-provider
+   receipts are not hosted functionality. Other library/learning preference sync
+   needs its own exact schema/candidate, isolation/retention/rollback review and
+   activation approval. No new disposable resource or schema action is authorised here.
+6. Keep passkeys as a separate authentication release. Retain password strength,
+   existing sessions and recovery routes. Require pre-established independent recovery,
+   every-account continuity, exact main relying-party/device testing, Free-tier CPU,
+   independent security review and compatible rollback before an auth-change decision.
+   None is replaced by the premium/provider fixture; no enrollment/activation occurred.
+
+**Owner action now:** approve only publishing the completed local Git checkpoints
+to the specified existing development branch if desired. No token, pairing code,
+Terminal command, desktop task or hosted approval is requested now. Independent
+clinical/educational, reference-format, security/privacy and accessibility reviews;
+commercial/IP, support/privacy-mailbox and provider permissions; native acceptance
+and explicit activation/promotion remain separate gates. £0 additional spend,
+no public launch, live billing, anatomy development, supplier contact, new monitoring
+or changes to Sherlock/OPSS. Live allowance percentage is unavailable; none is inferred.
+ Original 938-check evidence,
 104 browser checks, 144-file package and the failed integrated run/64-check repair
 retain their original scope. No full clean rerun of that older checkpoint is claimed.
 

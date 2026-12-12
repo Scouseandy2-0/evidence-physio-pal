@@ -1,0 +1,278 @@
+{
+  "requestBody": {
+    "manifest": {
+      "/account.js": {
+        "hash": "90452ac80659d0487dd5176f9e4b83ee",
+        "size": 1941
+      },
+      "/anatomy-catalog.js": {
+        "hash": "4432ae7f48f3e355cad3ad8e8290895a",
+        "size": 53345
+      },
+      "/anatomy-catalog.json": {
+        "hash": "a98184f61d13ee1df2f85ce53d08457b",
+        "size": 53314
+      },
+      "/anatomy-coverage.md": {
+        "hash": "f0afed8d72078bb1090da87d14d2b573",
+        "size": 3881
+      },
+      "/anatomy-details.js": {
+        "hash": "a47ea0a37260f17a2c3bf216f8ab0327",
+        "size": 16167
+      },
+      "/anatomy-inventory.js": {
+        "hash": "5bd3b221be1f23421f07bdf51222e519",
+        "size": 2190
+      },
+      "/anatomy-parts.tsv": {
+        "hash": "8a83f9a7f6e17af508e874af83526ab9",
+        "size": 24055
+      },
+      "/anatomy-practice.js": {
+        "hash": "518f1cdd062d5acd59cfcdfb030ca5de",
+        "size": 2846
+      },
+      "/anatomy-source-license.txt": {
+        "hash": "ee2f0298d49bff51f7b2adabbaa77946",
+        "size": 716
+      },
+      "/anatomy-third-party.txt": {
+        "hash": "af4f2d3590b24c0d89eb442d28300072",
+        "size": 1120
+      },
+      "/anatomy-upstream-attribution.md": {
+        "hash": "f81ac9670768fbd42ebb6a79b1b94436",
+        "size": 1746
+      },
+      "/anatomy-upstream-manifest.json": {
+        "hash": "180a55214a9555b19532b43916edab20",
+        "size": 170856
+      },
+      "/anatomy-upstream-provenance.md": {
+        "hash": "e6db6939ee08a51ffb8a247ac54c66b5",
+        "size": 7724
+      },
+      "/anatomy-viewer.js": {
+        "hash": "93680ccc73741d483fd056d623ea8df4",
+        "size": 745088
+      },
+      "/anatomy.js": {
+        "hash": "edefce92038d9edc8c25405618a8cfa8",
+        "size": 2330
+      },
+      "/app.js": {
+        "hash": "05d7b5475c66f39760afac71ccf5fb92",
+        "size": 247077
+      },
+      "/appraisal.js": {
+        "hash": "720e10d3e19703d1ab1d9310e3dddc06",
+        "size": 3405
+      },
+      "/backup.js": {
+        "hash": "3279cac431fbef5dc23b5f673f32edc3",
+        "size": 1801
+      },
+      "/cancellation.html": {
+        "hash": "651beae1d222214eaee3c2f3887a192b",
+        "size": 3512
+      },
+      "/career-pathways.js": {
+        "hash": "3a85ae33b12ea5c405325ce9784f24b8",
+        "size": 3907
+      },
+      "/content.js": {
+        "hash": "a4df97aa0137dbdb2e5f67ea4f5c29e4",
+        "size": 4333
+      },
+      "/edit-drafts.js": {
+        "hash": "14a0053f2b6de750e92901154ac82ea7",
+        "size": 1732
+      },
+      "/export-third-party.txt": {
+        "hash": "5f583cbe0744e5df63b579f89145cd93",
+        "size": 66905
+      },
+      "/help.js": {
+        "hash": "91ad4a002b946d0b4e1b03ac155665fb",
+        "size": 5372
+      },
+      "/icon-180.png": {
+        "hash": "993d58b591a609ecb8c492211cfd195b",
+        "size": 5280
+      },
+      "/icon-192.png": {
+        "hash": "037acee90bfc8416a6b998e26a7ed4a5",
+        "size": 5752
+      },
+      "/icon-512.png": {
+        "hash": "f4af7c06bb28d064ac58385438d6c492",
+        "size": 15650
+      },
+      "/icon.svg": {
+        "hash": "d58c9112ee6d87fbd7efe12085afef3f",
+        "size": 342
+      },
+      "/index.html": {
+        "hash": "f6caf4afeb2984010d79f2162b110d23",
+        "size": 3880
+      },
+      "/information.css": {
+        "hash": "56a682b8bc147661bb321c39575a2c83",
+        "size": 2534
+      },
+      "/installation.html": {
+        "hash": "048b9a25bc4603d00094f62e4ec0e955",
+        "size": 4034
+      },
+      "/internal-navigation.js": {
+        "hash": "e82e43939abfed10b9de7bdf60e74f36",
+        "size": 1532
+      },
+      "/learning-documents.js": {
+        "hash": "316e3c723064e24271feb58fd6597388",
+        "size": 3577
+      },
+      "/learning-library.js": {
+        "hash": "1b6ef84e89b0dae173ec904644aec7f3",
+        "size": 20468
+      },
+      "/learning-packs.js": {
+        "hash": "075564f66670a72aebd154f84770038a",
+        "size": 34268
+      },
+      "/lifecycle-saves.js": {
+        "hash": "5060b14b6f2bc3793281dbcd5ff63eef",
+        "size": 686
+      },
+      "/manifest.webmanifest": {
+        "hash": "ab5acd663ed678213289cbefaeabec2f",
+        "size": 505
+      },
+      "/muscles-catalog.js": {
+        "hash": "888d545383730ed8cb06f5144082a8ef",
+        "size": 54725
+      },
+      "/muscles-manifest.json": {
+        "hash": "b6b59d055ff0de7ed6217130ea17ed00",
+        "size": 151075
+      },
+      "/muscles-source-license.txt": {
+        "hash": "d85a1355ed6c92168dc16336fe063d99",
+        "size": 715
+      },
+      "/muscles-upstream-attribution.md": {
+        "hash": "4e78650b9bc59470781bda4503fe835f",
+        "size": 2082
+      },
+      "/muscles-upstream-code-license.txt": {
+        "hash": "932dbfc018bffed305261f377a9fa657",
+        "size": 1077
+      },
+      "/muscles-upstream-provenance.md": {
+        "hash": "0d6f08a63d716bc13b0c1d308e377d97",
+        "size": 8361
+      },
+      "/muscles.glb": {
+        "hash": "a4298f6a57376187f6d07826979e57d6",
+        "size": 5624592
+      },
+      "/navigation-diagnostics.js": {
+        "hash": "c07782f6226c79f75fb234360262b6cd",
+        "size": 2040
+      },
+      "/paper-details.js": {
+        "hash": "e94e4574e27476c17a6f4ba98409101b",
+        "size": 2694
+      },
+      "/plans.js": {
+        "hash": "2d41bda485a17bbbf900a033eecba8e2",
+        "size": 1615
+      },
+      "/portfolio-exports.js": {
+        "hash": "c6f5ee7a6838f00f7c9d69e827d6e03c",
+        "size": 1968191
+      },
+      "/portfolio.js": {
+        "hash": "6137e4781cd6e0d27091491b01a4093f",
+        "size": 10770
+      },
+      "/privacy.html": {
+        "hash": "70c78806587d1ce953efb50136df3fa2",
+        "size": 11588
+      },
+      "/readiness.js": {
+        "hash": "5875e212a4fed3a9a51f10c3f89e64b9",
+        "size": 3433
+      },
+      "/reading.js": {
+        "hash": "5226effad6c00dd03742b8ccabf79b35",
+        "size": 1145
+      },
+      "/references.js": {
+        "hash": "1db4cdecc36d3527eeed2df01dc528ec",
+        "size": 19218
+      },
+      "/regional-anatomy.js": {
+        "hash": "fbf0637d7b7780ea9705ab7bbb10582a",
+        "size": 12147
+      },
+      "/research.js": {
+        "hash": "eafd58b5944171cb312137f15b3f833f",
+        "size": 11313
+      },
+      "/skeleton.glb": {
+        "hash": "78466c2d460177b50f0e3d54e4221a30",
+        "size": 5221116
+      },
+      "/storage.html": {
+        "hash": "0b51484fe4fee18434e95fc30c1614d6",
+        "size": 3782
+      },
+      "/student-units.js": {
+        "hash": "50f554bfc221612a133fe0b2e3c97712",
+        "size": 14049
+      },
+      "/study.js": {
+        "hash": "a5c3fe88c4a579642903dad19d2c594b",
+        "size": 3375
+      },
+      "/styles.css": {
+        "hash": "7d98abd2c32f6096e8e0f464dd4a2d46",
+        "size": 42469
+      },
+      "/support.html": {
+        "hash": "69307b39dd90e1dd00f4cc5296a7c1f7",
+        "size": 4940
+      },
+      "/sync.js": {
+        "hash": "bb967f8197233021ce5ae82e65d75ac6",
+        "size": 13354
+      },
+      "/tab-navigation.js": {
+        "hash": "39e6cc944dcb778c06d867824c96f5ab",
+        "size": 1602
+      },
+      "/teaching.js": {
+        "hash": "e83061285d2c91111642cb7a3d9a8bc8",
+        "size": 3038
+      },
+      "/terms.html": {
+        "hash": "2d8ccab0dbc0d046cad83e70b36ee06b",
+        "size": 5465
+      },
+      "/trial.js": {
+        "hash": "0b6bc9ddc7d508e2a6ec81e0ab79a4bc",
+        "size": 2307
+      },
+      "/workspace-data.js": {
+        "hash": "52de72436ac0cc7d8110a70cf2b56d1c",
+        "size": 13091
+      },
+      "/workspace-search.js": {
+        "hash": "0079f2c14e4985c0b8397e182f51de4f",
+        "size": 3276
+      }
+    }
+  }
+}

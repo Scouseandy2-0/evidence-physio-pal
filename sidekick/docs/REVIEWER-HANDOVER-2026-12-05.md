@@ -1,3 +1,27 @@
+## Implementation Status 2 continuation · 12 December 2026
+
+New local source `3498f2aea6cdeee6d03e443ed26fb17b27111c39` corrects reference
+punctuation/order/warnings, explicit style limitations, provider author truncation,
+deduplication and Retry-After handling. The [authoritative checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md)
+contains the consolidated release sequence and owner action. The [source receipt](../qa/evidence/audit-corrections-local-2026-12-12.json)
+records 971 passing checks, two skipped optional planning checks and zero failures
+for the new source, plus 47 local browser observations. Earlier failed source
+regression/64-check repair remains historical; no retrospective clean run is claimed.
+
+The [separate successor](../release/premium-audit-successor-2026-12-12/release.json)
+has two 144-file matching builds and exact-module local protection/continuity/rollback
+verification, with career/OpenAlex/Crossref forced off. It is not hosted, staged,
+promoted or independently approved. Deployed `8e5e9152…` and floor `8a1c5c2e…`,
+old premium release `0c091531…`, career candidate/schema and completed pilots remain
+intact. No clinical content or auth policy changed. Crossref enrichment is visit-only;
+APA title judgement, year-letter disambiguation and automatic NLM abbreviation lookup
+are explicit limitations. Genuine human review and provider/commercial gates remain.
+
+The local checkpoint push was rejected by automatic approval review; remote still
+points to `64dd3379…`. No workaround or cloud-auth retry was attempted. After explicit
+approval, publish only the completed local commits to the existing development branch,
+then continue from the consolidated checklist. No owner desktop commands are required.
+
 # PhysioSidekick: first-use pilot and reviewer briefs
 
 12 December local premium target: source `716bb620`, release-record SHA-256
