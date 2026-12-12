@@ -1,0 +1,16 @@
+{
+  "source": "67fea2044317d9f833604bf44757a59279a473f7",
+  "node": "v24.22.3",
+  "testFiles": 182,
+  "anatomyFilesExcluded": 8,
+  "exitCode": 0,
+  "counts": {
+    "tests": 973,
+    "pass": 971,
+    "fail": 0,
+    "skipped": 2
+  },
+  "log": "reference-pagination-final-integrated-2026-12-12.log.gz",
+  "logSHA256": "baa87ae597470f92806beea41c5574ca5a27c94ea31570bf35413b7f607ba66f",
+  "logBytes": 241014
+}

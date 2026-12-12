@@ -14,14 +14,15 @@ retain the original PDFs and exact section text/italics. The source renderer mov
 an ordinary split reference to a new page and allows an oversized reference to
 flow across pages without clipping. Four styles retain every reference on one
 page in the supplied fixture; the oversized control retains its full text over
-four pages. Twelve targeted export tests pass. Full integrated verification of
-this new source is pending; earlier 971-pass evidence remains tied to its source.
+four pages. Twelve targeted export tests pass. The new full integrated run at
+`67fea2044317d9f833604bf44757a59279a473f7` reports 973 checks: 971 passed, zero
+failed, two optional checks skipped, across 182 non-anatomy files. Earlier source
+evidence remains tied to its own checkpoint.
 No sealed R2 or previous package was edited. The native review pack is withheld
 until the corrected renderer has an exact successor pin; do not ask the owner to
 accept the known defective R2 pagination or claim this source fix is already hosted.
 
-Next local work: complete the changed-source integrated run, then pin a narrowly
-derived successor preserving R2 authentication, provider/career-off guards,
+Next local work: pin a narrowly derived successor preserving R2 authentication, provider/career-off guards,
 backing inventory and the exact rollback. Supported hosted access, native file
 acceptance, new hosted fixtures, staging and promotion remain separate gates.
 
