@@ -113,8 +113,8 @@ reviewed and separately authorised.
 
 ### Primary formatting and abbreviation sources checked
 
-- APA: https://apastyle.apa.org/style-grammar-guidelines/references/basic-principles
-- APA same-author/date: https://apastyle.apa.org/style-grammar-guidelines/references/examples/references-same-author-same-date
+- APA: https://apastyle.apa.org/instructional-aids/beginner-student-paper-checklist.pdf
+- APA same-author/date: https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/same-year-author
 - Leeds journal article and article numbers/access dates: https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article
 - Exact NLM catalogue entries: https://www.ncbi.nlm.nih.gov/nlmcatalog/0022623 ; https://www.ncbi.nlm.nih.gov/nlmcatalog/7908150 ; https://www.ncbi.nlm.nih.gov/nlmcatalog/0432520 ; https://www.ncbi.nlm.nih.gov/nlmcatalog/100968565 .
 
