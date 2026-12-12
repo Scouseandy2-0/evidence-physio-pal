@@ -53,7 +53,8 @@ test('library filters by exact collection and independent search; support drafts
   assert.deepEqual(ids(),['MED:199999991']);
   assert.match($('#export-ris').textContent,/Export 1 reference/);
   $('#export-ris').click();
-  assert.equal(downloads.length,1);
+  assert.equal(downloads.length,0);assert.equal($('#reference-export-confirm').disabled,true);assert.match($('#reference-review-summary').textContent,/1 of 1/);$('#reference-review-ack').checked=true;$('#reference-review-ack').dispatchEvent(new window.Event('change'));$('#reference-export-confirm').click();
+  assert.equal(downloads.length,2);assert.match(await downloads[1].text(),/Reference verification report/);dialog.close();
   const ris=await downloads[0].text();
   assert.match(ris,/Fictional knee reference/);
   assert.doesNotMatch(ris,/EXCLUDED reference|Fictional shoulder reference/);

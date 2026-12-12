@@ -17,6 +17,6 @@ test('Harvard and Vancouver retain known place, AMA omits location, and missing 
 });
 test('Crossref bibliographic fields and ordered reference lists do not invent dates, roles or numbering',()=>{
  const m=crossrefPublicationMetadata({status:'ok','message-type':'work',message:{DOI:p.doi,type:'book-chapter',editor:[{given:'Ben',family:'Editor'}],edition:'2','publisher-location':'Leeds'}},p.doi);assert.equal(m.editors[0].family,'Editor');assert.equal(m.edition,'2');assert.equal(m.publisherPlace,'Leeds');assert.equal(m.date,'');
- const numeric=referenceSections([p],'vancouver',{metadata:new Map([[p.doi,book]])});assert.match(numeric[3].text,/^1\. /);
- const letters=referenceSections([{...p,doi:'10.1234/second',title:'A title'},p],'apa',{metadata:new Map([[p.doi,{...book,authors:[{family:'Aardvark',given:'A'}]}],['10.1234/second',{...book,doi:'10.1234/second',authors:[{family:'Zebra',given:'Z'}]}]])});assert.match(letters[3].text,/^Aardvark/);
+ const numeric=referenceSections([p],'vancouver',{metadata:new Map([[p.doi,book]])});assert.equal(numeric[1].number,1);assert.match(numeric[1].text,/^Example/);
+ const letters=referenceSections([{...p,doi:'10.1234/second',title:'A title'},p],'apa',{metadata:new Map([[p.doi,{...book,authors:[{family:'Aardvark',given:'A'}]}],['10.1234/second',{...book,doi:'10.1234/second',authors:[{family:'Zebra',given:'Z'}]}]])});assert.match(letters[1].text,/^Aardvark/);
 });

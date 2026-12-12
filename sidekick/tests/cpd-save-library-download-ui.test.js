@@ -40,23 +40,18 @@ test('library download status and just-saved CPD reflection navigation',async t=
  const visit=route=>{location.hash='#'+route;window.dispatchEvent(new window.Event('hashchange'));};
  try{
   await import('../web/app.js?cpd-save-library-download');await new Promise(r=>setImmediate(r));
-  await t.test('library names attempted format and current scope, handles blocked downloads and can retry',async()=>{
+  await t.test('review names selected scope, separates reports, handles blocked files and can retry',async()=>{
    const search=$('#library-search'),status=$('#library-export-status');
    assert.equal(status.getAttribute('role'),'status');
-   $('#export-ris').click();
-   assert.match(status.textContent,/RIS download requested for 3 papers/);
-   assert.match(await downloads[0].text(),/Fictional knee reference/);
-   search.value='199999992';search.dispatchEvent(new window.Event('input'));
-   assert.equal(status.textContent,'');
-   failDownload=true;$('#export-citations').click();
-   assert.match(status.textContent,/Citation text download could not start/);
-   assert.equal(downloads.length,1);
-   failDownload=false;$('#export-citations').click();
-   assert.match(status.textContent,/Citation text download requested for 1 paper/);
-   const text=await downloads[1].text();
-   assert.match(text,/Fictional shoulder reference/);
-   assert.doesNotMatch(text,/Fictional knee reference|EXCLUDED reference/);
-   assert.equal(writes.length,0);
+   const approve=()=>{$('#reference-review-ack').checked=true;$('#reference-review-ack').dispatchEvent(new window.Event('change'));$('#reference-export-confirm').click();};
+   $('#export-ris').click();assert.equal(downloads.length,0);assert.equal($('#reference-export-confirm').disabled,true);assert.match($('#reference-review-summary').textContent,/3 of 3/);approve();
+   assert.match($('#reference-export-status').textContent,/Files prepared/);assert.equal($('#reference-download').querySelectorAll('a').length,2);
+   assert.match(await downloads[0].text(),/Fictional knee reference/);assert.match(await downloads[1].text(),/Reference verification report/);dialog.close();
+   search.value='199999992';search.dispatchEvent(new window.Event('input'));assert.equal(status.textContent,'');
+   $('#library-reference-style').value='apa';failDownload=true;$('#export-citations').click();assert.match($('#reference-review-summary').textContent,/1 of 1/);approve();
+   assert.match($('#reference-export-status').textContent,/Files could not be prepared/);assert.equal(downloads.length,2);assert.equal($('#reference-download').querySelectorAll('a').length,0);
+   failDownload=false;$('#reference-export-confirm').click();assert.match($('#reference-export-status').textContent,/Files prepared/);
+   const text=await downloads[2].text();assert.match(text,/Fictional shoulder reference/);assert.doesNotMatch(text,/Fictional knee reference|EXCLUDED reference|PhysioSidekick/);assert.match(await downloads[3].text(),/Reference verification report/);dialog.close();assert.equal(writes.length,0);
   });
   await t.test('saving a reflection leaves filters in place and allows revealing the exact saved card',async()=>{
    visit('cpd');

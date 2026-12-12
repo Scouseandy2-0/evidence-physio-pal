@@ -72,8 +72,8 @@ test('workspace and saved-paper workflow improvements preserve scope and accessi
    const filter=value=>{select.value=value;select.dispatchEvent(new window.Event('change'));};
    filter('cpd');assert.deepEqual(ids(),['MED:199999991']);
    assert.match($('#library-results .paper-learning-status').textContent,/Appraisal saved · Linked CPD reflection/);
-   $('#export-citations').click();
-   const result=await downloads.pop().text();
+   $('#library-reference-style').value='vancouver';$('#export-citations').click();assert.equal($('#reference-export-confirm').disabled,true);$('#reference-review-ack').checked=true;$('#reference-review-ack').dispatchEvent(new window.Event('change'));$('#reference-export-confirm').click();
+   const result=await downloads.at(-2).text();assert.match(await downloads.at(-1).text(),/Reference verification report/);dialog.close();
    assert.match(result,/Fictional knee reference/);
    assert.doesNotMatch(result,/Fictional shoulder reference|EXCLUDED/);
    $('#library-without-collection').click();
@@ -88,8 +88,8 @@ test('workspace and saved-paper workflow improvements preserve scope and accessi
    const sort=$('#library-sort');sort.focus();sort.value='title';sort.dispatchEvent(new window.Event('change'));
    assert.deepEqual(ids(),['MED:199999993','MED:199999991','MED:199999992']);
    assert.equal(document.activeElement,sort);
-   $('#export-citations').click();
-   const citation=await downloads[0].text();
+   $('#library-reference-style').value='vancouver';$('#export-citations').click();$('#reference-review-ack').checked=true;$('#reference-review-ack').dispatchEvent(new window.Event('change'));$('#reference-export-confirm').click();
+   const citation=await downloads.at(-2).text();dialog.close();
    assert.ok(citation.indexOf('EXCLUDED reference')<citation.indexOf('Fictional knee reference'));
    assert.ok(citation.indexOf('Fictional knee reference')<citation.indexOf('Fictional shoulder reference'));
    type('#library-search','fictional');$('#clear-library-filters').click();
