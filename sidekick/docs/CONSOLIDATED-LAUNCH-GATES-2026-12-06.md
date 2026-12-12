@@ -1,5 +1,68 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Premium integrated artifact ready for separate hosted decision · 12 December 2026
+
+Local source `716bb6201605e08e9a4749b41d8298e240c76b7e` now produces one
+reproducible flags-off release. [Exact release record](../release/premium-refinement-2026-12-12/release.json),
+[complete asset manifest](../release/premium-refinement-2026-12-12/manifest-plan.json)
+and [local verification](../qa/evidence/premium-release-local-2026-12-12.json)
+are saved separately from every accepted artifact. Two builds match all 144 files.
+The tested document renderer matches the assembled bytes. Both entry guard tests
+pass. The original source regression correction and 64 affected checks remain
+recorded below; no second full source run occurred.
+
+| Pin | Exact value |
+| --- | --- |
+| New release-record SHA-256 | `0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc` |
+| New 68-file asset-manifest SHA-256 | `12fac605beec2985ad72f8f222f7598b88bd9b728b5ea33c999f36335bc6500f` |
+| New candidate core SHA-256 | `79da038cd5d240c8349ee2b5aaf01e00d30e79dcb46cbc7ab0c92cef39335263` |
+| Preserved live version | `8e5e9152-beda-46c1-8514-1da1b4c9df39` |
+| Reused compatible floor | `8a1c5c2e-549b-4434-9157-b684f9aaf0eb` |
+
+The exact-module local rehearsal verifies both real sign-in layers with fictional
+accounts; five anonymous/forged-identity denials; all 38 protected overrides and
+HEAD responses; forced-off career/OpenAlex/Crossref despite hostile true flags;
+normal research through the existing account guard and new adapter with one
+intercepted fictional provider response; one typed record save/export, foreign
+account and stale-write refusal; and same-SQLite record/export preservation through
+the exact old floor. The existing account adapter's HTML script insertion is
+explicitly verified rather than misreported as an asset hash failure. No external
+request, hosted resource, schema, main record, optional flag or traffic changed.
+The existing 64 backing files and authentication bytes are proved unchanged;
+unidentified historical asset equivalence is still not claimed.
+
+**Remaining coordinated decisions, no action required now:**
+
+- Once supported Cloudflare access returns, separately approve one protected,
+  disposable verification of this exact new artifact and existing floor. Verify
+  candidate-specific serving provenance, changed asset hashes and minimal
+  fictional continuity. Do not repeat closed Stripe/career pilots or the old suite.
+- Active OpenAlex/Crossref verification and activation require their own explicit
+  controlled flags/budget/schema/provider readiness decision. This package forces
+  them off; no normal binding can activate them. The genuine public-provider
+  receipts do not substitute for protected hosted evidence.
+- Inactive staging of this new premium package and subsequent exact-ID promotion
+  remain separate approvals. The older exact career candidate/schema approval is
+  retained unchanged, not applied to this package. Reconcile their disposition
+  before scheduling sequential releases; never silently substitute a candidate.
+- Use the existing single device walkthrough after the appropriate candidate is
+  available: phone/desktop reflow and focus, same-tab Help/installation, reference
+  style/missing-metadata clarity, actual Word/PDF opening and native reference-
+  manager import. Previously accepted device cases remain accepted for their scope.
+- Independent clinical/educational, security/privacy, accessibility and reference-
+  format review remain distinct from AI/local checks. Passkey recovery continuity,
+  institutional permissions, support/privacy-mailbox and commercial/IP decisions
+  remain held; no new contact or independent approval is claimed.
+
+Reproduce from the pinned source and accepted unchanged career package/floor with
+Node 24.22.3: `node scripts/prepare-premium-refinement-release.mjs BASE_CAREER_PACKAGE EXISTING_ROLLBACK_MODULE_FOLDER NEW_OUTPUT`.
+Then run `node scripts/rehearse-premium-refinement-release.mjs NEW_OUTPUT` from the
+current verification checkpoint. These are offline commands for Work, not owner
+Terminal requirements. Existing lockfiles are pinned; no new dependencies.
+All actionable changes in this refinement batch are implemented and verified
+locally. Stop at the recorded hosted, native-device, permission and human-review
+gates; do not generate speculative work. Anatomy stays suspended. Extra spend £0.
+
 ## Final premium source regression and offline release integration · 12 December 2026
 
 Preserve premium implementation checkpoints `a61634b` and `340a848`. One final

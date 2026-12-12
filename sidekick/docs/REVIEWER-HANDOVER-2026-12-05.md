@@ -1,5 +1,19 @@
 # PhysioSidekick: first-use pilot and reviewer briefs
 
+12 December local premium target: source `716bb620`, release-record SHA-256
+`0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc`.
+[Exact 68-file/38-override record](../release/premium-refinement-2026-12-12/release.json)
+and [reproducibility/exact-module evidence](../qa/evidence/premium-release-local-2026-12-12.json)
+are local only. Nothing new is hosted or staged. The 11 December protected target
+below remains live. Review the new reference templates (Harvard Leeds variant,
+APA 7, Vancouver six-author variant, AMA 11), book/chapter and structured RIS field
+handling, missing metadata/abbreviation/edition warnings, and actual Word/PDF
+outputs separately from independent clinical approval. No new clinical content,
+reviewer access, anatomy development or external approval is claimed. Local
+Chromium emulation and direct public-provider responses have distinct evidence;
+Safari/Chrome/native reference-manager acceptance and qualified human reviews are
+still open. Use the existing authoritative checklist and one device walkthrough.
+
 11 December current review target: protected candidate `8e5e9152-beda-46c1-8514-1da1b4c9df39`,
 rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`, manifest `2026697d…2b9f`.
 [Recovered deployment](../qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json)

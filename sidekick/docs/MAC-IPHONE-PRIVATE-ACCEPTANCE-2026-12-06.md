@@ -1,5 +1,16 @@
 # Current consolidated physical acceptance · integrated 10 December release
 
+12 December: the premium candidate remains **local**, release-record SHA-256
+`0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc`.
+Do not look for these changes on the current stable preview. After separate hosted
+and deployment decisions, extend the existing six cases below with one selected
+paper: verify style selection and missing-author/edition warnings; open filtered
+Word/PDF and one RIS import in the actual chosen reference manager; check 200%
+research filters, keyboard focus, same-tab Help/installation and native Home Screen
+launch. Provider pagination only applies after separately approved provider
+activation. Do not repeat accepted cases or infer VoiceOver/native approval from
+Chromium emulation. No physical testing, credentials or Terminal work is required now.
+
 11 December current target: protected candidate
 `8e5e9152-beda-46c1-8514-1da1b4c9df39` at 100%, compatible floor
 `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. Use the same normal protected preview.
