@@ -1,5 +1,48 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## R5 targeted academic audit corrections complete locally · 12 December 2026
+
+The independently inspected R4 layout, all 12 references per file and four-pair
+text-equivalence evidence are preserved at `c1fc95a`. The [R5 source/output receipt](../qa/evidence/academic-audit-output-local-2026-12-12.json)
+records 31 focused checks, including literal primary APA/Leeds/NLM/JAMA
+examples rather than a self-generated-format snapshot. Existing R4's 979 passes remain accepted; no new
+full integrated source run is claimed or needed for this narrow document delta.
+
+R5 fixes APA journal title case, two-editor chapter comma and page-range en dashes;
+Leeds [Online] for online authored/edited books and chapters in its required
+position; AMA whole-book ed./eds. and book/container title case; and real canonical
+DOI hyperlink actions in Word and PDF. The Word/PDF files retain all 12 records,
+black embedded academic typography, old paragraph geometry, italics, scoped year
+letters, actual access dates, warnings and whole-reference pagination. All 12 DOI
+targets are checked in each file; wrapped fragments preserve the complete target.
+Vancouver citation text is unchanged and its PDF raster is R4-identical. Separate
+reports and RIS remain; existing incomplete-metadata/capitalisation judgement is
+explicit and no blanket lowercasing or invented values is used.
+
+[Separate R5 release](../release/premium-academic-audit-2026-12-12-r5/release.json),
+source `fafeb033c75e71cf4ca19d4822ad665ff97475f8`, release SHA-256
+`edbd8f8f8d46794b91e6a2567fcb8698c8116ac2cdf758381b086a6eb8dc53cf`, has two matching 144-file builds.
+[Exact-module evidence](../qa/evidence/premium-academic-audit-r5-prepared-2026-12-12.json)
+retains all 68 backing files, other 35 overlays, authentication/API modules and
+complete compatible rollback bytes. Both sign-ins, 38 protected asset hashes,
+hostile-flags-off enforcement, account/stale-write refusal and save/export/floor
+continuity pass locally. This is a justified changed-module check, not a repeated
+hosted pilot or claim of genuine hosted provider functionality.
+
+Compressed module upper bound: 2,769,500 / 3,145,728 bytes,
+about 11.96% headroom. Recheck after any provider/career consolidation.
+New targeted native spot-check: corrected APA/Leeds/AMA fields and wrapped DOI
+link destinations. Preserve previous native acceptance; do not demand its entire
+walkthrough again. Detailed report pagination/style still differs by format and
+some guidance paragraphs continue across pages; do not call those independently
+accepted or submission-ready. No existing approval transfers to changed bytes.
+
+After these targeted corrections are accepted, prioritise the separate provider/
+career-capable reconciliation. Genuine hosted OpenAlex and Crossref remain
+mandatory and inactive; schema, disposable hosted verification, inactive staging,
+promotion, each activation, authentication/recovery and commercial entitlement
+gates remain distinct. No Cloudflare login, deployment, activation or extra spend.
+
 ## R4 academic-format package prepared · 12 December 2026
 
 [Separate R4 record](../release/premium-academic-successor-2026-12-12-r4/release.json),

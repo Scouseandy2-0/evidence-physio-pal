@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "scope": "Oracle fixtures now use only the initials actually printed in primary examples rather than expanding given names. Expected citation strings and application bytes are unchanged.",
+  "supplementalFixtureChecks": 7,
+  "passed": 7,
+  "failed": 0,
+  "node": "v24.24.0",
+  "originalFocused31TestsRetained": true,
+  "countsAreOverlappingNot38DistinctTests": true,
+  "logSHA256": "3be8ea51af9944847e90e4c3576f383941a687b30a5eff48626b30beeca4435c"
+}

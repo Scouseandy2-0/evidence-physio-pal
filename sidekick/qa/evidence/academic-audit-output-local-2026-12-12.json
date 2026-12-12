@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-12",
+  "applicationSource": "8f8c5eddac62376fa0d17c1e3a3e54acec41c2d2",
+  "releaseRecordSHA256": "edbd8f8f8d46794b91e6a2567fcb8698c8116ac2cdf758381b086a6eb8dc53cf",
+  "exactAssembledRendererMatchesFiles": true,
+  "rendererSHA256": "a502690f4f8820b879c0c7475f7d8bdb26599bd9379eccfd22fd193535406827",
+  "referencesSHA256": "aeb5e3aef688c5670a40fb454e2ea5390e5325daf7b42b07bba105b87b871a7f",
+  "actualAcademicOutputMeasurements": {
+    "apa": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.59765625,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 103,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.5999755859375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 17,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 2,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "harvard": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.6982421875,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 103,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.70001220703125,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 16,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.5,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "vancouver": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 91,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 14,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "ama": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 91,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 16,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "scope": "Actual Word OOXML/font deobfuscation and LibreOffice rendering versus generated PDF. Not native Microsoft Word/Safari acceptance, an independent style-expert sign-off or a submission-readiness certificate."
+  },
+  "separateVerificationReportChecks": {
+    "apa": {
+      "pages": {
+        "pdf": 3,
+        "word": 3
+      },
+      "wordAndPDFContentMatchesExpected": true,
+      "everyPageRendered": true,
+      "allTextWithinPageBounds": true,
+      "macrosOrEmbeddedObjects": false
+    },
+    "harvard": {
+      "pages": {
+        "pdf": 4,
+        "word": 4
+      },
+      "wordAndPDFContentMatchesExpected": true,
+      "everyPageRendered": true,
+      "allTextWithinPageBounds": true,
+      "macrosOrEmbeddedObjects": false
+    },
+    "vancouver": {
+      "pages": {
+        "pdf": 3,
+        "word": 3
+      },
+      "wordAndPDFContentMatchesExpected": true,
+      "everyPageRendered": true,
+      "allTextWithinPageBounds": true,
+      "macrosOrEmbeddedObjects": false
+    },
+    "ama": {
+      "pages": {
+        "pdf": 4,
+        "word": 3
+      },
+      "wordAndPDFContentMatchesExpected": true,
+      "everyPageRendered": true,
+      "allTextWithinPageBounds": true,
+      "macrosOrEmbeddedObjects": false
+    },
+    "scope": "Focused checks of regenerated R5 separate verification reports. Corrected academic lists are verified separately; accepted R4 and its full regression are retained without rerun."
+  },
+  "pagesVisuallyInspected": {
+    "academic": 12,
+    "separateReports": 27
+  },
+  "vancouverTextUnchangedFromR4": true,
+  "vancouverPDFRasterByteIdentical": true,
+  "RISBytesUnchanged": true,
+  "actualDOIHyperlinks": {
+    "wordOOXMLDestinations": 12,
+    "PDFAndWordRenderedPDFAllDestinationsMatch": true,
+    "longDOIWrappedFragmentsKeepCompleteTarget": true,
+    "blackTypography": true,
+    "noFakeDOIResolutionAttempted": true
+  },
+  "reportLayoutNotes": "Detailed reports retain branded styling and their existing guidance-paragraph continuation behaviour. AMA PDF report has four pages versus three in Word. Academic lists retain 2/2/1/1 pages in each format.",
+  "capitalisationLimits": "Exact known NLM names corrected; conservative fallback only raises lowercase major words and preserves existing acronyms/mixed-case proper names. Uncommon/all-capital metadata and institution variants still require source judgement.",
+  "nativeFollowupAccepted": false,
+  "independentAcademicSubmissionReadyClaim": false,
+  "hostedVerified": false,
+  "additionalSpendGBP": 0
+}
