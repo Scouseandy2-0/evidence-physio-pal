@@ -1,5 +1,23 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Native academic document corrections authorised · 12 December 2026
+
+Owner confirms six native MacBook file openings: APA/Harvard/Vancouver Word and
+PDF. [Opening receipt](../qa/evidence/native-academic-file-opening-2026-12-12.json)
+retains that acceptance only; academic formatting, AMA and RIS import are not signed
+off. Remote now independently confirms checkpoint `32f6234`; preserve newer local
+Cloudflare-preflight correction `3853ed1`.
+
+New authorised implementation separates black academic lists from branded detailed
+verification reports, adds reviewed pre-export issues/exclusion and real Harvard
+access dates, style-specific shared Word/PDF typography/indents/numbering, scoped
+same-author/year letters and authoritative journal abbreviations where available.
+Letters apply to the selected list only and must match the full assignment and
+in-text citations; incomplete bylines and unsupported ambiguities must stay explicit.
+Retraction identification remains inside references as well as the separate report.
+No submission-ready claim for unresolved metadata. Preserve all old sealed packages,
+authentication, account data and rollback; no deployment or schema approval follows.
+
 ## Cloudflare read-only check correction · 12 December 2026
 
 The owner reports that the suggested interactive `whoami` command opened a

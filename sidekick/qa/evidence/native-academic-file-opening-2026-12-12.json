@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "source": "Owner native MacBook report in this conversation",
+  "targetReleaseSHA256": "3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057",
+  "openedSuccessfully": [
+    "apa.docx",
+    "apa.pdf",
+    "harvard.docx",
+    "harvard.pdf",
+    "vancouver.docx",
+    "vancouver.pdf"
+  ],
+  "fileOpeningAccepted": true,
+  "academicFormattingAccepted": false,
+  "amaNativeAcceptance": false,
+  "referenceManagerImportAccepted": false,
+  "applicationVersions": "not supplied",
+  "limitations": "Successful opening only. Formatting corrections separately authorised; no hosted functionality, security, source accuracy or commercial acceptance implied."
+}
