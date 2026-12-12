@@ -1,3 +1,49 @@
+# Academic reference-format successor · 12 December 2026
+
+The latest academic-formatting source is `eae3027`; the new export review separates
+black academic reference lists from detailed verification reports, offers flagged
+source exclusion, requires actual user-entered Leeds access dates (including bulk
+entry), and retains essential retraction identification in references. APA uses a
+centred bold heading, 0.5-inch hanging indent, double spacing and scoped safe year
+letters. Leeds preserves its conventions and actual access date; Vancouver six-author
+and AMA 11 remain distinct, with first-citation ordering controls and verified NLM
+abbreviations only for four explicitly covered titles. Full unknown journal names
+and incomplete metadata remain flagged; no invented abbreviations or access dates.
+
+[Local evidence](../qa/evidence/academic-formatting-local-2026-12-12.json) records
+979 passes, zero failures and two skips across 183 non-anatomy source files, 20 local
+Chromium observations and actual Word OOXML/font and PDF/LibreOffice measurements
+for all eight files. All 12 rendered pages were inspected. Unbroken DOI wrapping,
+number alignment, black 12pt embedded Liberation Serif, italics, page margins,
+paragraph spacing and ordinary whole-reference pagination pass. The oversized-first
+reference stress case keeps heading and content together and continues without loss.
+The original failed run is retained: old automatic-download/report-preamble tests
+were updated to the explicit reviewed-export contract; filtering, numeric order,
+CPD saves, isolation/no-write and return-focus checks remain. Old 64dd337 regression
+history is not retrospectively changed.
+
+Six **R3 opening passes** remain accepted in their exact historical scope.
+Academic formatting acceptance remains open for the revised APA, Leeds Harvard,
+Vancouver and AMA Word/PDF files. Compare each pair and its TXT; inspect italic
+journal/volume text, hanging/numbered alignment, year letters, page breaks and the
+long dummy DOI. Compare the separate style verification report; its warnings must
+not appear as repeated guidance inside the academic list. The 12 records are
+fictional; do not run DOI lookup. RIS can be imported into a disposable collection
+with metadata lookup disabled, checked for 12 records and author/editor/retraction
+notes, then that collection alone removed. Record the actual app versions and
+specific filename/page issues. Ordinary editable Word text is supplied, not live
+citation-manager fields. Full-assignment letters and in-text citations still need
+matching; ambiguous/incomplete bylines remain unlettered and explicit.
+
+The deployed preview, compatible floor, old premium/R2/R3, original career schema
+and separately approved inactive candidate are retained. This is local academic
+correction evidence only, with no clinical, authentication, schema, entitlement,
+provider activation, cloud write or staging/promotion approval. The older provider/
+career capable review retains its old UI and does not silently acquire these bytes
+or an approval. Cloudflare retries remain stopped. Remote was independently read
+at `32f6234`; later local commits need the guarded GitHub transfer using existing
+Mac credentials, with no fresh login or deployment. No additional spend.
+
 # Current native document sample target · R3 · 12 December 2026
 
 The owner has confirmed allowance is available again. R3 exact-module verification

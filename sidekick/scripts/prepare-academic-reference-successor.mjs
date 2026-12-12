@@ -9,7 +9,7 @@ import {gzipSync} from 'fflate';
 import {digest,verifyDependencies} from './prepare-integrated-feature-release.mjs';
 import {premiumOverlayLocation} from './prepare-premium-refinement-release.mjs';
 assert.equal(process.version,'v24.22.3');assert.equal(process.argv.length,4,'SEALED_R3 NEW_OUTPUT');
-const [base,out]=process.argv.slice(2).map(resolve),parentSHA='3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057';
+const [base,out]=process.argv.slice(2).map(p=>resolve(p)),parentSHA='3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057';
 const parentBytes=await readFile(join(base,'release.json'));assert.equal(digest(parentBytes),parentSHA);
 const parent=JSON.parse(parentBytes),proof=JSON.parse(await readFile('qa/evidence/premium-pagination-successor-r3-prepared-2026-12-12.json'));
 assert.equal(Object.keys(proof.files).length,144);for(const [path,sha]of Object.entries(proof.files))assert.equal(digest(await readFile(join(base,path))),sha,'Parent drift: '+path);

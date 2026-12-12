@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-12",
+  "applicationSource": "eae3027a8ec882e546d63e4ee590bad51f8cf014",
+  "regressionSource": "da29f1d65711440a23a5a8c953bc36209645c0c1",
+  "rendererSHA256": "740f28ab9447553b145562b458393617fb32ad448143437925a5bef90c6687c0",
+  "referencesSHA256": "890ad69b39d21e430ff9d2a121199e5aa5921e8f1ccb5da8cb7bfee50bf1df08",
+  "regression": {
+    "testFiles": 183,
+    "tests": 981,
+    "pass": 979,
+    "fail": 0,
+    "skipped": 2,
+    "firstFailedRunRetained": true,
+    "correctedWorkflowFiles": [
+      "book-reference-formats.test.js",
+      "cpd-save-library-download-ui.test.js",
+      "library-support-ui.test.js",
+      "workspace-library-r8-ui.test.js"
+    ],
+    "targetedWorkflowTestsPassed": 14
+  },
+  "browser": {
+    "scope": "Local Chromium emulation with fictional account/API; not Safari, physical device, hosted provider or independent review",
+    "checks": [
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "apa",
+        "format": "pdf"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "apa",
+        "format": "docx"
+      },
+      {
+        "name": "Harvard-date-required-and-bulk-entry",
+        "format": "pdf"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "harvard",
+        "format": "pdf"
+      },
+      {
+        "name": "Harvard-date-required-and-bulk-entry",
+        "format": "docx"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "harvard",
+        "format": "docx"
+      },
+      {
+        "name": "numeric-order-controls",
+        "style": "vancouver",
+        "format": "pdf"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "vancouver",
+        "format": "pdf"
+      },
+      {
+        "name": "numeric-order-controls",
+        "style": "vancouver",
+        "format": "docx"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "vancouver",
+        "format": "docx"
+      },
+      {
+        "name": "numeric-order-controls",
+        "style": "ama",
+        "format": "pdf"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "ama",
+        "format": "pdf"
+      },
+      {
+        "name": "numeric-order-controls",
+        "style": "ama",
+        "format": "docx"
+      },
+      {
+        "name": "review-exclusion-two-downloads-and-focus-return",
+        "style": "ama",
+        "format": "docx"
+      },
+      {
+        "name": "text-manager-review-download-and-revocation",
+        "format": "txt"
+      },
+      {
+        "name": "text-manager-review-download-and-revocation",
+        "format": "ris"
+      },
+      {
+        "name": "review-responsive-large-text",
+        "width": 390,
+        "height": 844,
+        "scale": 1
+      },
+      {
+        "name": "review-responsive-large-text",
+        "width": 390,
+        "height": 844,
+        "scale": 2
+      },
+      {
+        "name": "review-responsive-large-text",
+        "width": 844,
+        "height": 390,
+        "scale": 1
+      },
+      {
+        "name": "no-saved-paper-mutation"
+      }
+    ],
+    "errors": []
+  },
+  "actualFileMeasurements": {
+    "apa": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.59765625,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.5999755859375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 2,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "harvard": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.6982421875,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.70001220703125,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.5,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "vancouver": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "ama": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "scope": "Actual Word OOXML/font deobfuscation and LibreOffice rendering versus generated PDF. Not native Microsoft Word/Safari acceptance, an independent style-expert sign-off or a submission-readiness certificate."
+  },
+  "fileManifest": {
+    "apa.pdf": {
+      "bytes": 36652,
+      "sha256": "d076d7a4c9c80c234187497a2d4beae11727de68d21ccac825608170998ba914"
+    },
+    "apa.docx": {
+      "bytes": 864438,
+      "sha256": "384480d2d2796865744d49e7c2086a2097cc827b2a9a811623ebaceab5d7ab53"
+    },
+    "apa.txt": {
+      "bytes": 2899,
+      "sha256": "5c9cf9d41c3a980fa980daf10e9fe3c77439a7325da637006fd24b37762cf31c"
+    },
+    "apa-verification.txt": {
+      "bytes": 5717,
+      "sha256": "f94a563506c49b85e0fc44f941937c0949322960b0d1da6050718bad56c39454"
+    },
+    "harvard.pdf": {
+      "bytes": 36485,
+      "sha256": "b06eca2badd82f6841a9dd2372aa25f9a94c1108c92b060400afe7f0c807cda4"
+    },
+    "harvard.docx": {
+      "bytes": 864514,
+      "sha256": "0843a1ecfcdaeb7b5f7bb92ebb8ed6c68b0aeb4f82f3e1d20882936e47f87426"
+    },
+    "harvard.txt": {
+      "bytes": 3594,
+      "sha256": "8e1ad28e7ceb20df97bbbc9868797a888c6b33668f62edcc374e1c4451f7742d"
+    },
+    "harvard-verification.txt": {
+      "bytes": 6339,
+      "sha256": "0ce1b59c726bf524a47282791e4f4056ba53ce71883668f0be0cd90e9ebda12d"
+    },
+    "vancouver.pdf": {
+      "bytes": 24970,
+      "sha256": "cb7d1f2943e3af36a78a3f4aff6f8ed5d119a1220400087ea0315b2f17c4b372"
+    },
+    "vancouver.docx": {
+      "bytes": 864413,
+      "sha256": "0c4474771687eba26989a1bb085dff630cb6502a65125383d3190825615e8218"
+    },
+    "vancouver.txt": {
+      "bytes": 2345,
+      "sha256": "abc65645424f93fef7f0089271b69de42193f2a3714b22a2c144a49124089328"
+    },
+    "vancouver-verification.txt": {
+      "bytes": 5149,
+      "sha256": "f9d4d1920b029b03d16e1cade20ece0860c8f42c4a2e6b96c1efbb563a16a0ab"
+    },
+    "ama.pdf": {
+      "bytes": 33692,
+      "sha256": "b1f20788f515908dcc259f2d1518f1a17b22e7914087fc1f75c16ab57fa09069"
+    },
+    "ama.docx": {
+      "bytes": 864431,
+      "sha256": "03b75c5b81251bed52bd97fd45863b8e9da88a9022a4b729584e87377b4198d3"
+    },
+    "ama.txt": {
+      "bytes": 2253,
+      "sha256": "671f905c03ee32565022b100d1e1679a1320baa203112a72c0ded654d5dd7f1b"
+    },
+    "ama-verification.txt": {
+      "bytes": 5042,
+      "sha256": "423b1e825907d730eb853ef334666a415779d7c24914e5959d2b6f0bd277a547"
+    },
+    "fictional-references.ris": {
+      "bytes": 5452,
+      "sha256": "2bf82b665380e5302751b9e002a250ecf0f2e8400375ca5ecd889b804d7c6528"
+    },
+    "font-license.txt": {
+      "bytes": 5756,
+      "sha256": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9"
+    },
+    "README.txt": {
+      "bytes": 1145,
+      "sha256": "57a78fb8103dd00c1cc3736bba04724ea1481b637d99c850b598bbc6eb4aafbc"
+    }
+  },
+  "visualInspection": {
+    "all12PagesInspected": true,
+    "finalPagesByteIdenticalToInspectedPages": true,
+    "longDOIIncludes160UnbrokenCharacters": true
+  },
+  "failuresFoundAndFixed": [
+    "PDF font leading omitted hhea line gap; corrected from unchanged embedded font metrics.",
+    "Numeric star-width column overflowed with long unbroken DOI; explicit usable column width now wraps without altering DOI.",
+    "Oversized first reference could leave heading alone; first-reference continuation now starts with heading."
+  ],
+  "harnessCorrections": [
+    "Restored isolated free Chromium; ESM default export accepted. No installed app dependency change.",
+    "Browser case and line-wrap matching corrected; final complete academic run has 20 observations, zero page/assertion errors.",
+    "PDF bounds measure non-whitespace ink, excluding invisible trailing spaces; 1-inch margins were not relaxed."
+  ],
+  "nativeOpeningEvidence": "native-academic-file-opening-2026-12-12.json",
+  "nativeFormattingAccepted": false,
+  "realProviderRequests": 0,
+  "hostedVerified": false,
+  "deployment": false,
+  "authenticationChanges": false,
+  "schemaChanges": false,
+  "additionalSpendGBP": 0,
+  "limitations": [
+    "Native Microsoft Word/Preview formatting and AMA opening remain pending.",
+    "RIS manager import remains pending.",
+    "Letters apply to selected list, not automatic assignment-wide citation fields.",
+    "Abbreviation coverage is exact and limited to four verified NLM titles; unsupported titles remain full and flagged.",
+    "Provider capitalisation is preserved with APA sentence-case/proper-noun review guidance.",
+    "Visit-only metadata/warning retention is unchanged; durable ledger proposal still needs separate approval."
+  ]
+}

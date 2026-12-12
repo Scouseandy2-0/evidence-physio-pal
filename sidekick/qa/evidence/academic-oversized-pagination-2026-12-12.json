@@ -1,0 +1,22 @@
+{
+  "apa": {
+    "pages": 2,
+    "headingAndFirstReferenceOnFirstPage": true,
+    "lastDOIPresent": true
+  },
+  "harvard": {
+    "pages": 3,
+    "headingAndFirstReferenceOnFirstPage": true,
+    "lastDOIPresent": true
+  },
+  "vancouver": {
+    "pages": 1,
+    "headingAndFirstReferenceOnFirstPage": true,
+    "lastDOIPresent": true
+  },
+  "ama": {
+    "pages": 1,
+    "headingAndFirstReferenceOnFirstPage": true,
+    "lastDOIPresent": true
+  }
+}
