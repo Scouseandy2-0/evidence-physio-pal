@@ -1,3 +1,32 @@
+# Current acceptance target · MacBook now available · 12 December 2026
+
+Mac/Safari/Chrome, native Word/PDF and reference-manager tests can now be arranged.
+The changed premium reference/UI target is **R2**, source
+`07026697c274018fd9bb6572542ca8bd59cc90c7`, release record
+`d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2`.
+It remains local, not the normal deployed preview. The earlier premium target
+`0c091531…` below is retained as historical evidence. Do not accept changed R2
+features against the stable preview's older bytes.
+
+Use the six existing cases below; add reference style/metadata/warning clarity,
+actual filtered TXT/Word/PDF agreement and a RIS import in the chosen manager when
+an appropriate exact-candidate native test route is ready. Existing accepted saves
+and footer cases remain accepted for their scope. Record the actual device/browser,
+source/version and observations; an automated browser or HTTP pass is not native
+acceptance. No additional patient/real-user records, passkey enrollment or optional
+provider/sync activation in this walkthrough.
+
+The new prepared hosted R2 fixture requires a token header and is automated
+verification only. It does not provide a normal Safari/Chrome manual URL, and no
+new fixture is authorised just by this document. Cloudflare Mac authorisation
+currently timed out; stop login retries and do not ask for credentials in chat.
+Wait for the supported route and separately approved fixture/serving decision.
+The [authoritative checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md) consolidates
+remaining approvals and the staged sequence. No further owner Terminal action is
+requested at this point.
+
+---
+
 # Current consolidated physical acceptance · integrated 10 December release
 
 12 December: the premium candidate remains **local**, release-record SHA-256

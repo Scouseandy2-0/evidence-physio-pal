@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-12",
+  "localCheckpointBeforeNewPreparation": "165844a",
+  "remoteHeadLastRead": "64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb",
+  "checkpointPushExplicitlyApproved": [
+    "3498f2a",
+    "6d20cce",
+    "0702669",
+    "165844a"
+  ],
+  "automaticApprovalRejections": 2,
+  "postApprovalGitTransport": "No authenticated GitHub Git transport in the new environment; gh auth status confirms not logged in. No remote mutation succeeded.",
+  "connectedGitHubAPILimitation": "Available commit writer cannot set the original author/committer timestamps, so it cannot preserve the four existing commit hashes. No replacement commit history uploaded.",
+  "cloudflareBrowser": {
+    "existingSignedInSessionUsable": true,
+    "observedActiveVersionPrefix": "8e5e9152",
+    "observedTrafficPercentage": 100,
+    "observedRetainedFloorPrefix": "8a1c5c2e",
+    "fullUUIDFreshReadbackClaimed": false,
+    "secretsRevealed": false,
+    "settingsChanged": false,
+    "sessionsRevoked": false
+  },
+  "workWrangler": {
+    "version": "4.169.1",
+    "readOnlyWhoami": "Not authenticated",
+    "loginAttempted": false,
+    "newPairingCodeRequested": false,
+    "originalOAuthCollectionRestrictionResolved": false
+  },
+  "ownerMacReported": {
+    "command": "wrangler deployments status",
+    "result": "Timed out waiting for authorization code",
+    "newDeploymentResultObtained": false,
+    "causeEstablished": false,
+    "sameWorkNetworkPolicyFailureClaimed": false,
+    "furtherCloudflareLoginAttemptsRequested": false
+  },
+  "connectorDiscovery": "No callable Cloudflare connector found; focused plugin search returned no result.",
+  "preservedR2Packages": {
+    "copies": 2,
+    "matchingPinnedFilesPerCopy": 144,
+    "releaseRecordSHA256": "d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2"
+  },
+  "newHostedResources": 0,
+  "mainWrites": 0,
+  "additionalSpendGBP": 0
+}

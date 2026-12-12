@@ -1,5 +1,61 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## MacBook availability and supported-access check · 12 December 2026
+
+MacBook availability resumes desktop acceptance opportunities; it does not change
+existing cloud-write/activation approvals. [Access receipt](../qa/evidence/macbook-access-readiness-2026-12-12.json)
+records the current checkout at `165844a` before this preparation and the remote
+at `64dd3379…`. Andrew explicitly approved publishing the four named existing
+commits. Automatic approval review previously rejected two push attempts; after
+explicit approval the Git transport instead reported no authenticated GitHub
+credential. Preserve their exact hashes; do not silently recreate them through a
+connector that cannot set original commit metadata. Secure GitHub authentication
+is now the checkpoint blocker. That approval does not cover uploading newly
+prepared hosted-fixture code without an appropriate checkpoint decision.
+
+The existing Cloudflare browser session works. Its deployments UI shows prefix
+`8e5e9152` at 100% and retained floor prefix `8a1c5c2e`; this is a fresh dashboard
+observation, not a full UUID/code-hash/API readback. Secrets stayed encrypted and
+no settings, records or session grants changed. A focused connector/plugin search
+found no callable Cloudflare integration. Work Wrangler 4.169.1 `whoami` reports
+not authenticated; no new Work login/code was requested. The owner's Mac status
+command entered an OAuth flow but timed out waiting for the code; its cause is
+unconfirmed, and it is not a new deployment result or proof of Work policy recovery.
+Stop further Cloudflare login attempts. Do not update npm or alter browser/network
+security in response to its unrelated update notice.
+
+**Concrete hosted preparation, not permission to run:** the new
+`prepare-premium-hosted-fixture.mjs`, `check-premium-hosted.mjs` and
+`run-premium-hosted-verification.mjs` target only exact R2 release
+`d8d3a02e…e00c2` and existing floor. The old core runner targets another artifact
+and revokes its temporary login, so it was retained unchanged. The new runner
+uses only pre-existing OAuth, never starts login/logout, verifies the unchanged
+main version/settings, and can write only its one random temporary Worker/D1.
+It requires the explicit `--approved-one-pinned-premium-r2-fixture` guard; never
+run it merely because the owner is available. Cleanup disables/removes only its
+own Worker and temporary D1, checks their absence and preserves the existing login.
+
+[Local rehearsal](../qa/evidence/premium-hosted-readiness-local-2026-12-12.json)
+passed six invalid-package/target/expiry/limiter guard cases, raw/anonymous/wrong-origin
+and expiry denial, both fictional sign-ins, all 68 backing files and 38 protected
+overlays, disabled providers/career, one write/export/isolation/stale-write sequence,
+and same-SQLite exact-floor continuity. Both Wrangler 4.169.1 dry-runs match all
+four input modules per phase. No real provider request or cloud resource was used.
+This is a new wrapper/checker verification, not repetition of the closed pilots
+or a new source regression. R2 application bytes and the earlier 971-pass/two-skip
+source evidence are unchanged. The token-header fixture is automated acceptance
+only; it is not a ready Safari/Chrome owner walkthrough or a native acceptance pass.
+
+**Next:** complete secure Git transport for the four approved commits. Keep the
+new hosted runner local pending its own review/approval. Once a supported execution
+route exists, seek one precise hosted verification decision for R2 (one Worker/D1,
+fictional data, no main write), followed separately by any inactive staging,
+promotion, provider/career/sync activation or authentication decision. Current R2
+still forces OpenAlex/Crossref/career off; its verification cannot satisfy their
+mandatory active-provider gates. Preserve the exact earlier career schema/candidate
+approval. Keep the existing device checklist below current; passkey every-account
+recovery, exact main-RP/native/CPU and independent review gates remain open.
+
 ## Implementation Status 2 · audit correction checkpoint · 12 December 2026
 
 **Latest local revision:** [warning continuity correction](../qa/evidence/audit-warning-continuity-local-2026-12-12.json)

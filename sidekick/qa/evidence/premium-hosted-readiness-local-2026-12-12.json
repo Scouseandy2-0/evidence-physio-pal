@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-12",
+  "scope": "Offline exact-module rehearsal of new R2 hosted wrapper and HTTP checker",
+  "releasePin": "d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2",
+  "guardCasesDenied": 6,
+  "anonymousRawAndWrongOriginDenied": true,
+  "expiryDenied": true,
+  "exactApplicationModulesUnchanged": true,
+  "checks": [
+    "Both ordinary fictional sign-ins; anonymous/forged-identity resource denials.",
+    "All 68 backing assets and 38 protected overlays match R2; exact existing index script insertion accounted for.",
+    "Hostile optional flags stay off; one fictional write/export; foreign-account and stale writes denied.",
+    "Exact existing floor serves and preserves the same temporary D1 records/export without optional tables."
+  ],
+  "localHTTPCalls": 130,
+  "realNetworkRequests": 0,
+  "optionalTablesCreated": false,
+  "hostedVerified": false,
+  "nativeBrowserAcceptance": false,
+  "authenticationChanges": false,
+  "additionalSpendGBP": 0,
+  "node": "v24.22.3",
+  "wrangler": "4.169.1",
+  "dryRunModules": {
+    "candidate": {
+      "worker.mjs": "5da32a7a43e774e549b7a1469ae0a4354a282f972c178ac7f574dfc71893e410",
+      "index.mjs": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca",
+      "protected-core.mjs": "ae9e6edea21a48274fd667b8a8385809c4cb235401cd2af40d1760c8be4e9101",
+      "career-api.mjs": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    },
+    "rollback": {
+      "worker.mjs": "27ef0f8026db3080be0eda00950971dbd1fc54d838c72e3188a351d30afe6cb7",
+      "index.mjs": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9",
+      "protected-core.mjs": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1",
+      "career-api.mjs": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    }
+  },
+  "allEightDryRunModulesMatchInputs": true,
+  "explicitApprovalMissingStopsBeforeAuthOrOutput": true,
+  "newRunnerUsesExistingOAuthOnly": true,
+  "noLoginOrLogoutInNewRunner": true,
+  "sourceSHA256": {
+    "scripts/prepare-premium-hosted-fixture.mjs": "ca31ab2ca916b0c18cb5353926e867b8d399bac2701358f09f8342d415f88de4",
+    "scripts/check-premium-hosted.mjs": "56ad22a190b9ac48f5d4a5f4faf359c96c65bd42fee2f46fbe35382ab83deb56",
+    "scripts/run-premium-hosted-verification.mjs": "bf081e58ea5fc82c2ce44f6ec915aafa8c3bdeb17e6dff524ae638738fcf053b",
+    "qa/rehearse-premium-hosted-fixture.mjs": "237c28ff1277bbedc12efd04c3d656ee48a72261cde2bd40a0f22640819981dc"
+  },
+  "requestedHostedScope": {
+    "workers": 1,
+    "databases": 1,
+    "maximumLifetimeSeconds": 3600,
+    "fictionalAccounts": 2,
+    "mainWrites": 0,
+    "schemaInTemporaryDatabaseOnly": true,
+    "mainVersionsAndDatabasePreserved": true,
+    "billingEnabled": false,
+    "providersActivated": false,
+    "careerSyncActivated": false,
+    "passkeysActivated": false,
+    "nativeAcceptanceProvidedByThisHeaderFixture": false
+  },
+  "approvalStatus": "NOT APPROVED; local preparation only"
+}
