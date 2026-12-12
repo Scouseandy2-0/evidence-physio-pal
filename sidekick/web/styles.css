@@ -277,3 +277,5 @@ main:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
 .filter-disclosure>summary{cursor:pointer;font-weight:700;line-height:1.5;min-height:44px;padding-block:8px}.filter-disclosure[open]>summary{margin-bottom:16px}.filter-disclosure-body{min-width:0}
 
 #reference-number-field[hidden]{display:none}
+
+.reference-review-item{border-top:1px solid var(--border,#cbd5e1);padding-block:16px}.reference-review-item h3{font-size:1.05rem}.reference-review-item .reference-preview{padding:12px;line-height:1.6}.reference-review-item label,.reference-ack{display:block;line-height:1.6}.reference-issues{padding-left:24px}.reference-ack{margin-block:20px}.reference-review-item input[type="checkbox"],.reference-ack input{width:auto;margin-right:8px}

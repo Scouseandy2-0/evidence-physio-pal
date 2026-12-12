@@ -1,5 +1,5 @@
 import {resourceDocumentSections} from './learning-documents.js';
-import {referenceStyles,formatReference,preferredReferenceStyle,rememberReferenceStyle,referenceSections,referenceManagerRecords,referenceListText,copyFormattedReference,mergeReferenceMetadata} from './references.js';
+import {referenceStyles,formatReference,preferredReferenceStyle,rememberReferenceStyle,referenceSections,referenceReview,referenceVerificationSections,referenceVerificationText,referenceKey,actualAccessDate,referenceManagerRecords,referenceListText,copyFormattedReference,mergeReferenceMetadata} from './references.js';
 import {installInformationNavigation} from './internal-navigation.js';
 import {careerPathways,validCareerPathway,createCareerPreferences,createCareerPreferenceClient,careerDashboard} from './career-pathways.js';
 import { anatomyPracticeModes, anatomyPracticeCards, createAnatomyPractice } from './anatomy-practice.js';
@@ -129,6 +129,7 @@ const editDrafts = new EditDrafts();
 let activeStudy = null;
 let studyFilters = {setId:null,term:'',rating:'all'};
 let learningDownloadURL = null;
+let referenceReportDownloadURL = null;
 let studyPractice = null;
 let studyDraft = null;
 let toastTimer;
@@ -284,6 +285,7 @@ let dialogGeneration=0;
 function openDialog(html, opener = null) {
   dialogGeneration++;
   if (!dialog.open) dialogReturnFocus = opener || document.activeElement;
+  if(referenceReportDownloadURL){URL.revokeObjectURL(referenceReportDownloadURL);referenceReportDownloadURL=null;}
   if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}
   dialog.dataset.paperId = '';
   const content=dialog.querySelector('#dialog-content');
@@ -1176,20 +1178,8 @@ function library(editedId='') {
   if(sort)sort.onchange=()=>{librarySort=sort.value;showPapers();};
   progress?.addEventListener('change',()=>{libraryProgress=progress.value;showPapers();});
   rename?.addEventListener('click',()=>renameLibraryCollection(libraryCollection,rename));
-  const exportPapers=format=>{
-    const count=papers.length;
-    if(!count)return;
-    const isRIS=format==='ris', label=isRIS?'RIS':'Citation text';
-    try{
-      if(isRIS)download('physiosidekick-references.ris',toRIS(referenceManagerRecords(papers.map(referencePaper),referenceMetadata)),'application/x-research-info-systems');
-      else download('physiosidekick-citations.txt',referenceListText(papers.map(referencePaper),referenceStyle.value,{metadata:referenceMetadata}),'text/plain');
-      exportStatus.textContent=`${label} download requested for ${count} ${count===1?'paper':'papers'}. If it does not open, check your browser’s downloads.`;
-    }catch{
-      exportStatus.textContent=`${label} download could not start. Try again. Your saved papers have not changed.`;
-    }
-  };
-  ris.onclick=()=>exportPapers('ris');
-  citations.onclick=()=>exportPapers('text');
+  ris.onclick=()=>exportReferenceDocument(papers,referenceStyle.value,'ris');
+  citations.onclick=()=>exportReferenceDocument(papers,referenceStyle.value,'txt');
   referencePDF.onclick=()=>exportReferenceDocument(papers,referenceStyle.value,'pdf');referenceWord.onclick=()=>exportReferenceDocument(papers,referenceStyle.value,'docx');
   showPapers();
   if(editedId){
@@ -2012,27 +2002,65 @@ async function exportResourceDocument(title,id,markdown,format) {
  }catch{if(status.isConnected)status.textContent='This file could not be prepared. Your learning records are unchanged. Close this window and reopen the resource to retry.';}
 }
 async function exportReferenceDocument(papers,style,format) {
- const selected=structuredClone(papers.map(referencePaper)),epoch=workspaceEpoch,now=new Date();if(!selected.length)return;
- const sections=referenceSections(selected,style,{metadata:referenceMetadata});
- openDialog(`<h2 id="dialog-title">Preparing reference list</h2><p id="reference-export-status" role="status">Preparing your ${format==='pdf'?'PDF':'Word'} file on this device…</p><div id="reference-download"></div>`);
- const status=document.querySelector('#reference-export-status'),area=document.querySelector('#reference-download');
- try{const exporter=await import('./portfolio-exports.js');const bytes=await(format==='pdf'?exporter.documentPDF:exporter.documentWord)(sections,'My reference list');if(!status.isConnected||!dialog.open||epoch!==workspaceEpoch)return;
- const type=format==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document';learningDownloadURL=URL.createObjectURL(new Blob([bytes],{type}));const a=document.createElement('a');a.className='button';a.href=learningDownloadURL;a.download=`physiosidekick-references-${style}-${now.toISOString().slice(0,10)}.${format}`;a.textContent='Save reference list ('+(format==='pdf'?'PDF':'Word')+')';area.append(a);status.textContent='Reference list ready. Choose Save reference list, then check your browser’s downloads.';a.focus();
- }catch{if(status.isConnected)status.textContent='The reference list could not be prepared. Your saved papers are unchanged. Close this window and retry or export to a reference manager.';}
+ const items=structuredClone(papers.map(referencePaper)).map((p,i)=>({p,id:i,included:true})),epoch=workspaceEpoch;
+ if(!items.length)return;
+ const metadata=new Map(structuredClone([...referenceMetadata])),dates=new Map(),numeric=['ama','vancouver'].includes(style),formatted=format!=='ris';
+ openDialog(`<h2 id="dialog-title">Review references before export</h2><p>${esc(referenceStyles[style])}. Academic lists contain references and essential retraction identification; detailed checks are provided in a separate report. Unresolved references are not verified for submission.</p><p id="reference-style-guidance">${numeric?'Arrange included sources in the order you first cite them in your document. The numbers below apply to this selection.':'Year letters apply only to this selection. They and the in-text citations must match your complete assignment. Independent sentence-case and metadata checks still apply.'}</p>${style==='harvard'&&formatted?'<div class="field"><label for="reference-bulk-date">Actual access date for selected online sources</label><input id="reference-bulk-date" type="date"><button type="button" class="button secondary" id="reference-apply-date">Apply this date to included online sources</button><p>Enter the date you actually accessed them. You can change individual dates below; none is invented or saved to your account.</p></div>':''}<div class="button-row"><button type="button" class="button secondary" id="reference-exclude-flagged">Exclude sources with warnings</button><button type="button" class="text-button" id="reference-select-all">Include all sources</button></div><p id="reference-review-summary" role="status" aria-live="polite"></p><div id="reference-export-alert" class="notice" role="alert" hidden></div><div id="reference-review-list"></div><label class="reference-ack"><input id="reference-review-ack" type="checkbox"> I have reviewed the issues and will match this list to my complete assignment. This export is not a submission-readiness certificate.</label><p>This form affects this export only. Your saved research records stay unchanged.</p><div class="button-row"><button type="button" class="button" id="reference-export-confirm" disabled>Prepare ${format==='ris'?'RIS and report':'academic list and report'}</button></div><p id="reference-export-status" role="status" aria-atomic="true"></p><div id="reference-download" class="button-row"></div>`);
+ const list=document.querySelector('#reference-review-list'),alert=document.querySelector('#reference-export-alert'),summary=document.querySelector('#reference-review-summary'),ack=document.querySelector('#reference-review-ack'),confirm=document.querySelector('#reference-export-confirm'),status=document.querySelector('#reference-export-status'),area=document.querySelector('#reference-download');
+ let currentReview;
+ const active=()=>epoch===workspaceEpoch&&status.isConnected&&dialog.open;
+ const snapshot=()=>({selected:items.filter(x=>x.included).map(x=>x.p),options:{metadata,accessDates:dates}});
+ const updateButton=()=>{confirm.disabled=!items.some(x=>x.included)||!ack.checked||formatted&&style==='harvard'&&currentReview?.missingAccessDates.length>0;};
+ const draw=(focusId)=>{
+  const included=items.filter(x=>x.included),all=referenceReview(items.map(x=>x.p),style,{metadata,accessDates:dates});
+  currentReview=included.length?referenceReview(included.map(x=>x.p),style,{metadata,accessDates:dates}):null;
+  const byItem=new Map((currentReview?.entries||[]).map(r=>[included[r.inputIndex],r])),allByItem=new Map(all.entries.map(r=>[items[r.inputIndex],r]));
+  const flagged=currentReview?.entries.filter(r=>r.flagged).length||0,missing=formatted&&style==='harvard'?currentReview?.missingAccessDates.length||0:0;
+  summary.textContent=included.length+' of '+items.length+' sources included; '+flagged+' with warnings.';
+  alert.hidden=!flagged&&!missing;alert.textContent=(flagged?'Publication-status or metadata issues need review. You may exclude affected sources. ':'')+(missing?'Enter actual access dates for '+missing+' included online sources before export.':'');
+  list.innerHTML=items.map((item,i)=>{const r=byItem.get(item)||allByItem.get(item),dateKey=referenceKey(item.p),dateValue=dates.get(dateKey)||'';
+   return `<section class="reference-review-item"><h3><label for="reference-include-${item.id}"><input type="checkbox" id="reference-include-${item.id}" ${item.included?'checked':''}> ${esc(item.p.title||'Untitled source')}</label></h3><p class="reference-preview">${esc((item.included&&numeric?r.number+'. ':'')+r.text)}</p>${r.issues.length?'<ul class="reference-issues">'+r.issues.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No missing-field or publication-status issue detected in this snapshot. Check the original source.</p>'}${style==='harvard'&&formatted&&(r.accessDateRequired||dateValue)?`<div class="field"><label for="reference-date-${item.id}">Actual access date</label><input type="date" id="reference-date-${item.id}" value="${esc(dateValue)}" ${item.included?'required':''}></div>`:''}${numeric?`<div class="button-row"><button type="button" class="text-button" id="reference-up-${item.id}" ${i===0?'disabled':''} aria-label="Move ${esc(item.p.title)} earlier">Move earlier</button><button type="button" class="text-button" id="reference-down-${item.id}" ${i===items.length-1?'disabled':''} aria-label="Move ${esc(item.p.title)} later">Move later</button></div>`:''}</section>`;
+  }).join('');
+  for(const item of items){const id='reference-include-'+item.id;document.getElementById(id).onchange=e=>{item.included=e.target.checked;ack.checked=false;draw(id);};const date=document.getElementById('reference-date-'+item.id);if(date)date.onchange=()=>{dates.set(referenceKey(item.p),date.value);ack.checked=false;draw(date.id);};
+   for(const [direction,delta]of [['up',-1],['down',1]]){const button=document.getElementById('reference-'+direction+'-'+item.id);if(button)button.onclick=()=>{const at=items.indexOf(item),next=at+delta;if(next<0||next>=items.length)return;[items[at],items[next]]=[items[next],items[at]];ack.checked=false;draw(id);};}
+  }
+  updateButton();if(focusId)document.getElementById(focusId)?.focus({preventScroll:true});
+ };
+ ack.onchange=updateButton;
+ document.querySelector('#reference-select-all').onclick=()=>{for(const item of items)item.included=true;ack.checked=false;draw();};
+ document.querySelector('#reference-exclude-flagged').onclick=()=>{const all=referenceReview(items.map(x=>x.p),style,{metadata,accessDates:dates});for(const r of all.entries)if(r.flagged)items[r.inputIndex].included=false;ack.checked=false;draw();};
+ const bulk=document.querySelector('#reference-apply-date');if(bulk)bulk.onclick=()=>{const value=document.querySelector('#reference-bulk-date').value;if(!actualAccessDate(value)){status.textContent='Enter a valid actual access date, no later than today.';return;}const all=referenceReview(items.map(x=>x.p),style,{metadata,accessDates:dates});for(const r of all.entries)if(items[r.inputIndex].included&&(r.accessDateRequired||dates.has(r.key)))dates.set(r.key,value);ack.checked=false;status.textContent='Access date applied to included online sources. Check individual dates below.';draw();};
+ confirm.onclick=async()=>{
+  if(!active()||confirm.disabled)return;const {selected,options}=snapshot();confirm.disabled=true;status.textContent='Preparing files on this device…';area.replaceChildren();
+  try{
+   const report=referenceVerificationSections(selected,style,options),sections=formatted?referenceSections(selected,style,options):null;
+   const binary=['pdf','docx'].includes(format),type=format==='pdf'?'application/pdf':format==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':format==='ris'?'application/x-research-info-systems':'text/plain';
+   let bytes,reportBytes;
+   if(binary){const exporter=await import('./portfolio-exports.js'),render=format==='pdf'?exporter.documentPDF:exporter.documentWord;bytes=await render(sections,'References');reportBytes=await render(report,'Reference verification report');}
+   else{bytes=format==='ris'?toRIS(referenceManagerRecords(selected,metadata)):referenceListText(selected,style,options);reportBytes=referenceVerificationText(selected,style,options);}
+   if(!active())return;
+   if(learningDownloadURL)URL.revokeObjectURL(learningDownloadURL);if(referenceReportDownloadURL)URL.revokeObjectURL(referenceReportDownloadURL);
+   learningDownloadURL=URL.createObjectURL(new Blob([bytes],{type}));referenceReportDownloadURL=URL.createObjectURL(new Blob([reportBytes],{type:binary?type:'text/plain'}));
+   for(const [url,name,label]of [[learningDownloadURL,`physiosidekick-references-${style}.${format}`,format==='ris'?'Save RIS':'Save academic reference list'],[referenceReportDownloadURL,`physiosidekick-reference-verification-${style}.${binary?format:'txt'}`,'Save detailed verification report']]){const a=document.createElement('a');a.className='button';a.href=url;a.download=name;a.textContent=label;area.append(a);}
+   status.textContent='Files prepared. Retraction identification remains in the references; detailed checks are in the separate report. Review unresolved items before submission.';area.querySelector('a').focus();
+  }catch{if(active())status.textContent='Files could not be prepared. Check access dates and metadata, or export RIS. Saved records are unchanged.';}
+  finally{if(active())updateButton();}
+ };
+ draw();
 }
 async function copyCitation(id) {
   const saved=paperMap.get(id);if(!saved)return;const p=referencePaper(saved);
   let style=preferredReferenceStyle(referenceStorage);
-  openDialog(`<h2 id="dialog-title">Reference this paper</h2><p>Choose the style requested by your university or journal. This does not change the saved paper.</p><div class="field"><label for="reference-style">Referencing style</label><select id="reference-style">${Object.entries(referenceStyles).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><p class="subtle">Your preference is remembered on this browser only when storage is available. Harvard conventions vary. These templates cover journal articles, books and edited-book chapters. Other publication types need a reference manager.</p><div class="field" id="reference-number-field" hidden><label for="reference-number">Reference number in your document</label><input id="reference-number" type="number" min="1" max="9999" value="1"><p class="subtle">Use first-citation order in your own document. This tool does not know the other references in your writing.</p></div><div id="reference-preview" class="reference-preview"></div><p id="reference-in-text" class="reference-preview"></p><ul id="reference-notes"></ul><div class="button-row"><button type="button" class="button" id="reference-copy">Copy full reference</button><button type="button" class="button secondary" id="reference-copy-text">Copy in-text citation</button><button type="button" class="button secondary" id="reference-ris">Export to a reference manager (.ris)</button></div><p id="reference-status" role="status"></p>`);
+  openDialog(`<h2 id="dialog-title">Reference this paper</h2><p>Choose the style requested by your university or journal. This does not change the saved paper.</p><div class="field"><label for="reference-style">Referencing style</label><select id="reference-style">${Object.entries(referenceStyles).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><p class="subtle" id="reference-style-info"></p><div class="field" id="reference-access-date-field" hidden><label for="reference-access-date">Date you actually accessed the online source</label><input type="date" id="reference-access-date"><p>No access date is invented or saved to your account.</p></div><div class="field" id="reference-number-field" hidden><label for="reference-number">Reference number in your document</label><input id="reference-number" type="number" min="1" max="9999" value="1"><p class="subtle">Use first-citation order in your own document. This tool does not know the other references in your writing.</p></div><div id="reference-preview" class="reference-preview"></div><p id="reference-in-text" class="reference-preview"></p><ul id="reference-notes"></ul><div class="button-row"><button type="button" class="button" id="reference-copy">Copy full reference</button><button type="button" class="button secondary" id="reference-copy-text">Copy in-text citation</button><button type="button" class="button secondary" id="reference-ris">Export to a reference manager (.ris)</button></div><p id="reference-status" role="status"></p>`);
   const selector=document.querySelector('#reference-style');selector.value=style;
   let formatted;
-  const draw=()=>{style=selector.value;const numeric=['ama','vancouver'].includes(style),number=Number(document.querySelector('#reference-number').value),valid=Number.isInteger(number)&&number>=1&&number<=9999;document.querySelector('#reference-number-field').hidden=!numeric;formatted=formatReference(p,style,{metadata:referenceMetadata.get(p.doi?.toLowerCase()),number:valid?number:1});if(numeric&&!valid){formatted.inText='';formatted.notes.push('Enter a reference number from 1 to 9999 before copying an in-text citation.');}const preview=document.querySelector('#reference-preview');preview.replaceChildren();for(const run of formatted.runs){const node=document.createElement(run.italic?'em':'span');node.textContent=run.text;preview.append(node);}const notes=document.querySelector('#reference-notes');notes.replaceChildren();for(const note of formatted.notes){const li=document.createElement('li');li.textContent=note;notes.append(li);}document.querySelector('#reference-copy-text').disabled=!formatted.inText;document.querySelector('#reference-in-text').textContent=formatted.inText?'In-text citation: '+formatted.inText:'In-text citation unavailable until names are verified.';};
-  document.querySelector('#reference-number').oninput=draw;
+  const draw=()=>{style=selector.value;const numeric=['ama','vancouver'].includes(style),number=Number(document.querySelector('#reference-number').value),valid=Number.isInteger(number)&&number>=1&&number<=9999;document.querySelector('#reference-number-field').hidden=!numeric;formatted=formatReference(p,style,{metadata:referenceMetadata.get(p.doi?.toLowerCase()),number:valid?number:1,accessDate:document.querySelector('#reference-access-date').value});document.querySelector('#reference-access-date-field').hidden=style!=='harvard';document.querySelector('#reference-style-info').textContent=style==='harvard'?'Leeds Harvard uses full journal titles and actual access dates for online sources. Check your institution’s variant.':style==='apa'?'APA 7: review title sentence case, proper nouns and abbreviations. Match year letters to your complete assignment.':'Use the named '+referenceStyles[style]+' variant and match numbers to first-citation order. Missing NLM abbreviations are not guessed.';document.querySelector('#reference-copy').disabled=style==='harvard'&&!actualAccessDate(document.querySelector('#reference-access-date').value);if(numeric&&!valid){formatted.inText='';formatted.notes.push('Enter a reference number from 1 to 9999 before copying an in-text citation.');}const preview=document.querySelector('#reference-preview');preview.replaceChildren();for(const run of formatted.runs){const node=document.createElement(run.italic?'em':'span');node.textContent=run.text;preview.append(node);}const notes=document.querySelector('#reference-notes');notes.replaceChildren();for(const note of formatted.notes){const li=document.createElement('li');li.textContent=note;notes.append(li);}document.querySelector('#reference-copy-text').disabled=!formatted.inText;document.querySelector('#reference-in-text').textContent=formatted.inText?'In-text citation: '+formatted.inText:'In-text citation unavailable until names are verified.';};
+  document.querySelector('#reference-number').oninput=draw;document.querySelector('#reference-access-date').onchange=draw;
   selector.onchange=()=>{draw();if(!rememberReferenceStyle(referenceStorage,style))document.querySelector('#reference-status').textContent='Style changed for this visit; this browser could not remember it.';};
   const status=document.querySelector('#reference-status');
   document.querySelector('#reference-copy').onclick=async()=>{try{const kind=await copyFormattedReference(formatted);if(status.isConnected)status.textContent=kind==='rich'?'Reference and checks copied with formatting. Review before submission.':'Reference and checks copied as plain text. Apply italics in your document.';}catch{if(status.isConnected)status.textContent='Clipboard unavailable. Select and copy the reference preview and checks instead.';}};
   document.querySelector('#reference-copy-text').onclick=async()=>{try{await navigator.clipboard.writeText(formatted.inText);if(status.isConnected)status.textContent='In-text citation copied. Review the publication warnings and resolve same-author/year ambiguity in your complete document.';}catch{if(status.isConnected)status.textContent='Clipboard unavailable. Select and copy the in-text citation in your reference manager.';}};
-  document.querySelector('#reference-ris').onclick=()=>download('physiosidekick-reference.ris',toRIS(referenceManagerRecords([p],referenceMetadata)),'application/x-research-info-systems');draw();
+  document.querySelector('#reference-ris').onclick=()=>exportReferenceDocument([p],style,'ris');draw();
 }
 
 function downloadWorkspaceBackup(recovery = false) {
@@ -2463,6 +2491,7 @@ function accountDeleteDialog() {
 }
 function about() { openDialog('<span class="eyebrow">YOUR LIFELONG PHYSIOTHERAPY COMPANION</span><h2 id="dialog-title">From your first lecture to your final day in practice.</h2><p>This is a working review prototype of a career companion for physiotherapists and students.</p><h3>Working now</h3><ul><li>Live publication search from Europe PMC’s indexed PubMed records.</li><li>Original paper links, indexed abstracts and source access information.</li><li>Saved papers, notes, collections and reference exports.</li><li>Five source-linked student starter units with 25 questions and explanations (independent review pending), plus personal revision cards with self-test practice and saved recall ratings.</li><li>Saved teaching sessions with attached paper references and editable exports.</li><li>Structured paper appraisals linked to editable CPD reflections.</li><li>Filtered CPD portfolios with follow-up outcomes, printable exports and linked evidence appendices.</li><li>Personal learning reflections and editable FCP teaching outlines.</li><li>Account saving across devices, backup import and conflict recovery.</li></ul><h3>Remaining release checks</h3><p>Independent review of supplied learning content, remaining device and accessibility checks, and final privacy, commercial and billing approvals remain separate release gates. Anatomy development is on hold; this protected release does not establish commercial launch readiness. The existing web app can be used from a Home Screen; native App Store distribution is a separate decision and approval process.</p><p>PhysioSidekick is a working name pending trademark clearance. This prototype is for product testing, not patient-specific decision support.</p>'); }
 function render() {
+  if(referenceReportDownloadURL){URL.revokeObjectURL(referenceReportDownloadURL);referenceReportDownloadURL=null;}
   if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}
   if (portfolioDownloadURL) { URL.revokeObjectURL(portfolioDownloadURL); portfolioDownloadURL = null; }
   learningTabsCleanup?.();learningTabsCleanup=null;
@@ -2574,6 +2603,7 @@ dialog.addEventListener('close',()=>{
     if(opener?.isConnected && !opener.closest('dialog'))opener.focus({preventScroll:true});
     else main.focus({preventScroll:true});
   }
+  if(referenceReportDownloadURL){URL.revokeObjectURL(referenceReportDownloadURL);referenceReportDownloadURL=null;}
   if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}
 });
 // Close through explicit controls or native Escape. Assistive activation may have no pointer coordinates; never treat that as a backdrop tap.

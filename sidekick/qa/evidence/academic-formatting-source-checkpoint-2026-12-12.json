@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-12",
+  "baseline": "3853ed18174c046b912f9cb5e4b9c2288b0a3123",
+  "scope": "Academic-formatting implementation checkpoint; actual file measurements, browser and final integration pending",
+  "targetedTests": {
+    "passed": 24,
+    "failed": 0,
+    "files": 4
+  },
+  "changedTestContracts": [
+    "Leeds academic export now needs explicitly supplied actual dates, including in fictional fixtures.",
+    "Academic APA hanging indent is 720 twips, not the old 360.",
+    "Essential retraction identification stays in references; detailed WARNING text moves to a separate report.",
+    "Numeric number is a separate paragraph field for proper alignment."
+  ],
+  "initialTargetedRun": {
+    "passed": 22,
+    "failed": 2,
+    "cause": "Two old assertions expected the superseded access-date/indent/report contract; corrected explicitly to new authorised requirements."
+  },
+  "font": {
+    "family": "Liberation Serif",
+    "license": "SIL Open Font License 1.1; unchanged faces embedded in both Word and PDF",
+    "files": {
+      "LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+      "LiberationSerif-BoldItalic.ttf": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+      "LiberationSerif-Italic.ttf": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+      "LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4"
+    }
+  },
+  "sourceSHA256": {
+    "sidekick/web/references.js": "6ac1623c9bc2bad8e3c7e63e2e755456ac8d9e456694ebc805e119b1d9041052",
+    "sidekick/src/portfolio-exports.js": "516673409f30848094ca4950d8ac4a69ba4b94c00a070b47678a4eeee0e3095c",
+    "sidekick/src/academic-fonts.js": "7344085b8467f49a27c94e28943cb8267ca35f453596cef4815eb9a18c070725",
+    "sidekick/web/app.js": "b8e5343788d8f890b4c7f4f46e44d56d9dff83648e9ed8043b1f90c2a797884d",
+    "sidekick/web/styles.css": "0cda70353fb6110c3fceaf510389f27fc3e2ecc5722f8649fa23fb1f60da565d"
+  },
+  "nativeOpeningEvidenceRetained": "native-academic-file-opening-2026-12-12.json",
+  "academicAcceptance": false,
+  "schemaChanges": false,
+  "authChanges": false,
+  "deployment": false,
+  "additionalSpendGBP": 0
+}

@@ -1,13 +1,16 @@
 // Loaded only when a portfolio PDF or Word document is requested. No remote conversion.
+import {academicReferenceLayout} from '../web/references.js';
+import {academicFontName,academicFontFiles,academicWordFonts} from './academic-fonts.js';
 import {appraisalSourceURL} from '../web/appraisal.js';
 import pdfMake from 'pdfmake/build/pdfmake.js';
 import virtualFonts from 'pdfmake/build/vfs_fonts.js';
-import {Document,Paragraph,TextRun,Bookmark,InternalHyperlink,ExternalHyperlink,HeadingLevel,Packer,Footer,PageNumber,AlignmentType} from 'docx';
+import {Document,Paragraph,TextRun,Bookmark,InternalHyperlink,ExternalHyperlink,HeadingLevel,Packer,Footer,Header,PageNumber,AlignmentType,TabStopType} from 'docx';
 import {filterReflections,portfolioSummary,portfolioEvidence,portfolioScope,portfolioActivityBreakdown,portfolioActivityLine,
  portfolioReviewChecklist,portfolioReviewLine,portfolioReviewNotice,portfolioSourceLink,portfolioReviewDate,portfolioAppraisalLabel} from '../web/portfolio.js';
 import {learningSections,learningTitles} from '../web/learning-documents.js';
 import {appraisalFields,basisLabels} from '../web/appraisal.js';
-pdfMake.addVirtualFileSystem(virtualFonts);
+pdfMake.addVirtualFileSystem({...virtualFonts,...academicFontFiles});
+pdfMake.addFonts({[academicFontName]:{normal:'LiberationSerif-Regular.ttf',bold:'LiberationSerif-Bold.ttf',italics:'LiberationSerif-Italic.ttf',bolditalics:'LiberationSerif-BoldItalic.ttf'}});
 const notice='Personal records and self-reported time. This export does not establish accreditation, regulatory approval or competence. Planned sessions and revision ratings are not counted as completed learning.';
 const value=text=>String(text || 'Not recorded');
 // Both formats use the same ordered sections, sources and snapshot warnings.
@@ -49,6 +52,7 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
  return sections;
 }
 export async function documentPDF(sections,title) {
+ if(sections[0]?.academicStyle)return academicPDF(sections,title);
  // Like Word's keepNext, keep a heading/field label with the first line
  // of its following content; long reflection bodies can still span pages.
  const definition={
@@ -68,6 +72,7 @@ export async function documentPDF(sections,title) {
  return new Uint8Array(await pdfMake.createPdf(definition).getBuffer());
 }
 export async function documentWord(sections,title) {
+ if(sections[0]?.academicStyle)return academicWord(sections,title);
  const children=sections.flatMap(s=>s.text.split(/\r\n|\r|\n/).map((line,index)=>new Paragraph({
   ...(s.kind==='title'?{heading:HeadingLevel.TITLE}:s.kind==='heading'?{heading:s.level===2?HeadingLevel.HEADING_2:HeadingLevel.HEADING_1}:{}),
   ...(s.kind==='reference'?{indent:{left:360,hanging:360}}:{}),
@@ -85,3 +90,33 @@ export const portfolioPDF=(workspace,filters={},now=new Date())=>documentPDF(por
 export const portfolioWord=(workspace,filters={},now=new Date())=>documentWord(portfolioSections(workspace,filters,now),'My personal CPD portfolio');
 export const learningPDF=(kind,record,now=new Date())=>documentPDF(learningSections(kind,record,now),learningTitles[kind]);
 export const learningWord=(kind,record,now=new Date())=>documentWord(learningSections(kind,record,now),learningTitles[kind]);
+
+// Academic lists deliberately share one style contract across Word and PDF.
+// Detailed checks remain in a separate verification report; source warnings are
+// still identified in the actual reference text before reaching this renderer.
+export function academicDocumentDefinition(sections,title='References'){
+ const layout=academicReferenceLayout(sections[0].academicStyle,sections.length-1);
+ const content=sections.map(s=>{
+  if(s.kind==='title')return {text:s.text,fontSize:layout.titleSize,bold:true,alignment:layout.titleAlignment,headlineLevel:1,margin:[0,0,0,layout.spaceAfter]};
+  const runs=(s.runs||[{text:s.text}]).map(r=>({text:r.text,italics:r.italic===true}));
+  return layout.numeric?{columns:[{width:layout.numberIndent,text:s.number+'.'},{width:'*',text:runs}],columnGap:0,headlineLevel:2,margin:[0,0,0,layout.spaceAfter]}
+   :{text:runs,leadingIndent:-layout.hanging,headlineLevel:2,margin:[layout.hanging,0,0,layout.spaceAfter]};
+ });
+ return {pageSize:'A4',pageMargins:[layout.margin,layout.margin,layout.margin,layout.margin],info:{title,author:'',creator:'PhysioSidekick'},defaultStyle:{font:layout.font,fontSize:layout.fontSize,color:'#000000',lineHeight:layout.lineMultiple},content,
+  pageBreakBefore:(node,container)=>node.headlineLevel===1&&container.getFollowingNodesOnPage().length===0||node.headlineLevel===2&&node.pageNumbers.length>1&&node.startPosition.top>layout.margin+1,
+  header:page=>({text:String(page),alignment:'right',font:layout.font,fontSize:layout.fontSize,color:'#000000',lineHeight:1,margin:[layout.margin,36,layout.margin,0]})};
+}
+async function academicPDF(sections,title){return new Uint8Array(await pdfMake.createPdf(academicDocumentDefinition(sections,title)).getBuffer());}
+async function academicWord(sections,title){
+ const layout=academicReferenceLayout(sections[0].academicStyle,sections.length-1),run={font:layout.font,size:layout.fontSize*2,color:'000000'};
+ const line=Math.round(240*layout.lineMultiple),paragraph={spacing:{before:0,after:Math.round(layout.spaceAfter*20),line,lineRule:'auto'},widowControl:true};
+ const children=sections.map(s=>new Paragraph({
+  ...paragraph,keepLines:true,keepNext:s.kind==='title',
+  ...(s.kind==='title'?{heading:HeadingLevel.HEADING_1,alignment:layout.titleAlignment=== 'center'?AlignmentType.CENTER:AlignmentType.LEFT}:
+   {indent:{left:Math.round((layout.numeric?layout.numberIndent:layout.hanging)*20),hanging:Math.round((layout.numeric?layout.numberIndent:layout.hanging)*20)},...(layout.numeric?{tabStops:[{type:TabStopType.LEFT,position:Math.round(layout.numberIndent*20)}]}:{})}),
+  children:s.kind==='title'?[new TextRun({...run,text:s.text,bold:true,size:layout.titleSize*2})]:[...(layout.numeric?[new TextRun({...run,text:s.number+'.\t'})]:[]),...(s.runs||[{text:s.text}]).map(r=>new TextRun({...run,text:r.text,italics:r.italic===true}))]
+ }));
+ const doc=new Document({title,creator:'PhysioSidekick',description:'Academic reference list; detailed checks are supplied separately',fonts:academicWordFonts(),styles:{default:{document:{run,paragraph}},paragraphStyles:[{id:'Heading1',name:'heading 1',basedOn:'Normal',next:'Normal',run:{...run,bold:true,size:layout.titleSize*2},paragraph:{...paragraph,keepNext:true}}]},
+  sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1440,right:1440,bottom:1440,left:1440,header:720}}},headers:{default:new Header({children:[new Paragraph({alignment:AlignmentType.RIGHT,spacing:{before:0,after:0,line:240},children:[new TextRun({...run,children:[PageNumber.CURRENT]})]})]})},children}]});
+ return new Uint8Array(await Packer.toArrayBuffer(doc));
+}

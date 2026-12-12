@@ -25,8 +25,8 @@ test('author-date lists compare full bylines, single authors, years and titles; 
  const papers=Array.from({length:5},(_,i)=>({...p,doi:'10.1234/'+i,title:'Saved '+i}));
  const authors=[m.authors,[...m.authors,{family:'Zebra',given:'Ben'}],[...m.authors,{family:'Abbott',given:'Ben'}],m.authors,m.authors];
  const metadata=new Map(papers.map((paper,i)=>[paper.doi,{...m,doi:paper.doi,authors:authors[i],title:['Z title','Coauthor Z','Coauthor A','B title','A title'][i],year:i===0?'2023':'2024'}]));
- for(const style of ['apa','harvard']){const sections=referenceSections(papers,style,{metadata});const refs=sections.filter(s=>s.kind==='reference');assert.deepEqual(refs.map(r=>r.text.match(/(?:Z title|Coauthor Z|Coauthor A|B title|A title)/)[0]),['Z title','B title','A title','Coauthor A','Coauthor Z']);assert.equal(referenceListText(papers,style,{metadata}),sections.map(s=>s.text).join('\n\n'));}
- const numeric=referenceSections(papers,'ama',{metadata}).filter(s=>s.kind==='reference');assert.match(numeric[0].text,/^1\. .*Z title/);
+ for(const style of ['apa','harvard']){const sections=referenceSections(papers,style,{metadata,accessDates:new Map(papers.map(p=>[p.doi,'2026-12-01']))});const refs=sections.filter(s=>s.kind==='reference');assert.deepEqual(refs.map(r=>r.text.match(/(?:Z title|Coauthor Z|Coauthor A|B title|A title)/)[0]),['Z title','B title','A title','Coauthor A','Coauthor Z']);assert.equal(referenceListText(papers,style,{metadata,accessDates:new Map(papers.map(p=>[p.doi,'2026-12-01']))}),sections.map(s=>s.text).join('\n\n'));}
+ const numeric=referenceSections(papers,'ama',{metadata}).filter(s=>s.kind==='reference');assert.equal(numeric[0].number,1);assert.match(numeric[0].text,/Z title/);
 });
 test('Leeds online journal pattern distinguishes article numbers and flags a missing actual access date',()=>{
  const r=formatReference(p,'harvard',{metadata:{...m,type:'journal-article',journal:'Fictional Journal',volume:'12',articleNumber:'e104'}});
@@ -54,7 +54,7 @@ test('OpenAlex provenance and Crossref truncation never export as a complete byl
  const r=formatReference(p,'apa',{metadata:{...m,authorsTruncated:true}});assert.match(r.notes.join(' '),/truncated/);
 });
 test('genuine Word/PDF lists contain the same ordered text and warnings as TXT, with Word hanging indentation',async()=>{
- const sections=referenceSections([p],'apa',{metadata:new Map([[p.doi,m]])}),word=await documentWord(sections,'References');const xml=strFromU8(unzipSync(word)['word/document.xml']);assert.match(xml,/w:hanging="360"/);assert.match(xml,/WARNING/);assert.match(xml,/w:i/);
+ const sections=referenceSections([p],'apa',{metadata:new Map([[p.doi,m]])}),word=await documentWord(sections,'References');const xml=strFromU8(unzipSync(word)['word/document.xml']);assert.match(xml,/w:hanging="720"/);assert.match(xml,/Retracted source/);assert.doesNotMatch(xml,/WARNING:|Check: Check/);assert.match(xml,/w:i/);
  const dir=await mkdtemp(join(tmpdir(),'psk-reference-'));
  try{const path=join(dir,'references.pdf');await writeFile(path,await documentPDF(sections,'References'));const text=execFileSync('pdftotext',['-layout',path,'-'],{encoding:'utf8'}).replace(/\s+/g,'');let at=0;for(const section of sections){const value=section.text.replace(/\s+/g,''),found=text.indexOf(value,at);assert.ok(found>=at,'PDF section missing or out of order: '+value);at=found+value.length;}}finally{await rm(dir,{recursive:true,force:true});}
 });
