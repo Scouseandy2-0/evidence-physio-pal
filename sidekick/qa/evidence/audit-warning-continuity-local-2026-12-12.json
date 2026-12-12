@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "baseline": "6d20cce2c4052f7d8b2a3ab2f87954563362a01b",
+  "scope": "Local clear-results warning continuity; fictional APIs, no hosted or saved-record mutation",
+  "originalFailureReproduced": true,
+  "originalFailure": "After viewing an OpenAlex retraction for an already saved paper, clearing results removed the citation warning.",
+  "correction": "Retain public DOI/PMID retraction identifiers for the current account visit; clear on account change/sign-out/reload. Do not rewrite saved records.",
+  "browser": {
+    "scope": "Local Chromium emulation with fictional account/API; not Safari, physical device, hosted provider or independent review",
+    "checks": [
+      {
+        "name": "OpenAlex-cleared-results-retain-existing-saved-paper-warning-in-citation-and-RIS"
+      },
+      {
+        "name": "visit-index-warning-clears-on-reload-without-rewriting-saved-record"
+      }
+    ],
+    "errors": []
+  },
+  "sourceSHA256": {
+    "web/app.js": "b6bbe34698fd5d1c806a1465ae27e4f2298c5f4a4fe9ce2d7689878951b973a1",
+    "web/references.js": "899f4be6a70b2b77c5fb4508838275b954515b27a18dd68473f9154cd760a012",
+    "scripts/check-premium-refinement-local.mjs": "9f7e2cd5ceacc5b960f0c98628ec09c7808613e5c10700c86ba0f45fea5e83a3"
+  },
+  "fullIntegrated": {
+    "node": "v24.22.3",
+    "testFiles": 182,
+    "anatomyFilesExcluded": 8,
+    "reported": 973,
+    "passed": 971,
+    "failed": 0,
+    "skipped": 2,
+    "exitCode": 0
+  },
+  "rawLogs": {
+    "audit-warning-clear-original-2026-12-12.log": {
+      "sha256": "5599fdb85f4bd680905e36d2f9739dfc33128398337f24996918a0d90e732693",
+      "bytes": 1459,
+      "gzip": "audit-warning-clear-original-2026-12-12.log.gz"
+    },
+    "audit-warning-final-integrated-2026-12-12.log": {
+      "sha256": "ea956854fa1e8d1fc3ceee1d56e225ba809f928a5fdce8dfca17b9948f366d08",
+      "bytes": 104964,
+      "gzip": "audit-warning-final-integrated-2026-12-12.log.gz"
+    }
+  },
+  "initialBaselineHarnessCorrection": "A first replay resolved web/ against the current checkout working directory and was discarded as baseline evidence. The recorded failing replay ran in the isolated baseline working directory.",
+  "previousLocalCandidateRetained": "dde628093c3ab6330c3883c13b269092f0f5e0844675c46795a95680f47bd55f",
+  "newCloudRequests": 0,
+  "additionalSpendGBP": 0
+}

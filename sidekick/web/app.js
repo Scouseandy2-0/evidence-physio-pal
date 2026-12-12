@@ -661,6 +661,7 @@ function dropOpenAlexCards(){
   }
 }
 function indexOpenAlexCards(state){
+    for(const hit of state.papers)if(hit.retracted===true){if(doiURL(hit.doi))indexedRetractions.add('doi:'+hit.doi.toLowerCase());if(/^[1-9]\d{0,8}$/.test(hit.pmid||''))indexedRetractions.add('pmid:'+hit.pmid);}
     const paperIDs=new Map();
     for(const hit of state.papers){
       const doiOnly=state.doiWorkspace===true?openAlexDOIPaper(hit):null;
@@ -983,9 +984,11 @@ function paperRecordContent(p,quickBack){
 }
 const referenceStorage={getItem:key=>window.localStorage.getItem(key),setItem:(key,value)=>window.localStorage.setItem(key,value)};
 const referenceMetadata=new Map();
+// Public identifiers only, scoped to this account visit. Clearing/changing search
+// results must not erase a warning already seen; no saved workspace is rewritten.
+const indexedRetractions=new Set();
 function referencePaper(p){
- const hits=openAlexState?.owner===(sync?.account?.id||null)?openAlexState?.papers:[];
- const warned=hits?.some(hit=>hit.retracted===true&&(hit.pmid&&hit.pmid===p.pmid||hit.doi&&p.doi&&hit.doi.toLowerCase()===p.doi.toLowerCase()));
+ const warned=(p.doi&&indexedRetractions.has('doi:'+p.doi.toLowerCase()))||(p.pmid&&indexedRetractions.has('pmid:'+p.pmid));
  return warned?{...p,retracted:true}:p;
 }
 const doiNoticeLabels={retraction:'Retraction notice',withdrawal:'Withdrawal notice',concern:'Expression of concern',correction:'Correction notice',reinstatement:'Reinstatement notice'};
@@ -2633,7 +2636,7 @@ function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
  if(researchOwner!==undefined&&researchOwner!==incoming){
   if(!incoming)careerPreferences.forgetVisit();
   if(dialog.querySelector('#career-pathway-form'))dialog.close();
-  referenceMetadata.clear();clearOpenAlexState();controller?.abort();requestNumber++;
+  referenceMetadata.clear();indexedRetractions.clear();clearOpenAlexState();controller?.abort();requestNumber++;
   searchState={term:'',papers:[],total:0,nextCursor:'*',error:'',searched:false,loading:false};
   researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
   abstractErrors.clear();paperReturn={route:'research',id:'',scrollY:0};

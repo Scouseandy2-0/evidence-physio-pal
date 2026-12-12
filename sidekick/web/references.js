@@ -10,7 +10,7 @@ const matchedMetadata=(p,m)=>m&&doiURL(p.doi)&&m.doi?.toLowerCase()===p.doi.toLo
 const accessNote='For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time.';
 export function publicationWarnings(p,m={}) {
  const notes=[];
- if(p.retracted===true)notes.push('WARNING: This source is marked retracted in the saved index record; check the notice before using it.');
+ if(p.retracted===true)notes.push('WARNING: This source is marked retracted by a research index; check the notice before using it.');
  for(const n of Array.isArray(m.publicationNotices)?m.publicationNotices:[]){
   const label=({retraction:'Retraction',withdrawal:'Withdrawal',concern:'Expression of concern',correction:'Correction',reinstatement:'Reinstatement'})[n?.kind];
   if(label&&doiURL(n.doi))notes.push('WARNING: '+label+' notice indexed by Crossref: '+doiURL(n.doi)+'. Review the notice and publisher record.');

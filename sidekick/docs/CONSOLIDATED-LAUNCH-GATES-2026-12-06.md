@@ -2,6 +2,17 @@
 
 ## Implementation Status 2 · audit correction checkpoint · 12 December 2026
 
+**Latest local revision:** [warning continuity correction](../qa/evidence/audit-warning-continuity-local-2026-12-12.json)
+reproduces a further case against `6d20cce2…`: clearing OpenAlex results must not
+remove a newly seen retraction warning for an already saved paper. Public DOI/PMID
+warning identifiers now survive search changes/clearing for the current account
+visit, without rewriting saved records; account change/sign-out/reload clears them.
+The exact clear → citation → RIS case and reload scope pass in local Chromium.
+The revised source again completes all 182 non-anatomy files: 973 reported checks,
+971 passed, zero failed, two optional planning checks skipped. The first local
+successor below is retained; a separate R2 package is being pinned. No previous
+accepted evidence or approved candidate is replaced.
+
 Resumed at remote branch head `64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb`;
 no newer branch work was present. The accepted premium release record remains
 `0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc`.
@@ -44,7 +55,7 @@ their own module, restoring the pinned shared security source without altering i
 guard. Both initial and final logs are retained. This clean run is for the new
 source, not a retrospective clean-run claim about `64dd3379…`.
 
-The [separate successor release record](../release/premium-audit-successor-2026-12-12/release.json)
+The [initial unpromoted successor release record](../release/premium-audit-successor-2026-12-12/release.json)
 and [exact verification receipt](../qa/evidence/premium-audit-successor-local-2026-12-12.json)
 pin source `3498f2aea6cdeee6d03e443ed26fb17b27111c39`. Two offline builds
 match all 144 files. The tested renderer matches the assembled asset. All 38
