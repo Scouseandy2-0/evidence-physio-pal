@@ -1,5 +1,16 @@
 # Invited-user recovery: local operator durability checkpoint
 
+## Isolated real local D1 port · 12 December 2026
+
+[Prototype](../qa/candidates/passkey-operator-d1-local.mjs) and [new evidence](../qa/evidence/passkey-operator-d1-2026-12-12.json) exercise the existing issuer/journal boundaries against actual local workerd D1, replacing the SQLite-only transaction assumption for this narrow proposal. Eight scenario groups pass, including lost committed-response discovery: concurrent instances, atomic failure, restart/reissue/replay, changed and consumed grants, strict independent-channel/realm/account bindings and minimised receipts. Sixteen affected existing operator cases also pass. No real proof, destination or credentials are logged; no live grant or delivery is issued.
+
+The offline preflight previously compared approved channels by delimiter-joining strings. Distinct arrays containing that delimiter could compare equal. It now compares array length and each element exactly. This is a QA/operator metadata correction, not a main authentication change. Initial SQL-parser and fixture-check-constraint errors are retained with the successful correction evidence.
+
+The D1 module is a fictional issuer/reconciliation prototype only. It has no application import, HTTP route, delivery adapter, hosting configuration or activation path. New `candidate_operator_jobs` schema is a proposal, not an approved migration. It does not establish end-to-end transport or every-account recovery. Current password hashing, sessions, native email recovery and deployed/R6 code remain unchanged. Existing challenge/origin/RP/credential/removal/recovery tests and native pilot evidence remain accepted; they were not replayed for reassurance.
+
+Remaining main gates are unchanged: independently pre-established channels for every account; exact confidential delivery/operator integration; main RP/native multi-device acceptance; Free hosted CPU/memory/startup; security review and compatible post-activation rollback. Never derive identity from a newly supplied destination, weaken password/KDF settings or restore password-only code after passkey-only activation. See [release gates](PASSKEY-RELEASE-GATES-2026-12-04.md).
+
+
 This continues [operator delivery](PASSKEY-OPERATOR-DELIVERY-2026-12-04.md)
 without external sending or a hosted change. The existing delivered-recipient
 and real-device tests are not repeated. Main and real accounts remain untouched.

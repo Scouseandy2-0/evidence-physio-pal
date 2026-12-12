@@ -1,0 +1,49 @@
+{
+  "checks": [
+    "Independent D1 operator instances atomically issue only one grant/job per account",
+    "D1 failure after grant/job statements rolls back both, without an orphan grant",
+    "Restart cannot resend or overwrite; exact cleanup precedes fresh identity/approval; old approval is single-use",
+    "A changed grant is held for review, without revoking credentials/sessions or inferring delivery",
+    "A consumed grant is held for review, without revoking credentials/sessions or inferring delivery",
+    "Wrong RP, newly supplied contact, shared channel control and cross-account approval and ambiguous delimiter-joined channel bindings are refused",
+    "D1 journal omits raw proof codes, destinations, approval contacts and provider payloads; public receipts reveal no proof hash",
+    "Lost committed response is discoverable through a minimised account job receipt; restart cleans exact grant without resending lost proofs"
+  ],
+  "cases": 8,
+  "runtime": "5.20261129.0-beta",
+  "realLocalD1": true,
+  "prototypeOnly": true,
+  "noDeliveryAdapter": true,
+  "existingNativePilotRepeated": false,
+  "mainAuthChanged": false,
+  "hostedGrantMinted": false,
+  "accountRecoveryCoverageEstablished": false,
+  "additionalSpendGBP": 0,
+  "date": "2026-12-12",
+  "sourceInputs": {
+    "qa/candidates/passkey-operator-d1-local.mjs": "6e5ae0fade8ba2a99efba47c7a18800633601e20bb712bc6bf22156d2e2b3e19",
+    "qa/check-passkey-operator-d1-local.mjs": "099d6cbdee29158769e1f73d03810e607fa1b1f873a2fcceddb4a8ac8af891b0",
+    "qa/passkey-operator-workflow.js": "6e2e5164c8beae39ccf9c58e0b35f239080e9f8430e4ea8f1db0caa11b79af47"
+  },
+  "logs": {
+    "passkey-operator-d1-2026-12-12.log.gz": "5c020d1e8c81e1f1bba5161043f29e9152406850944ca8f2cf337af154898256",
+    "passkey-operator-d1-corrected-2026-12-12.log.gz": "7f784fbe85b1aedda13df8454ebe2f8018bfdc26c26e184b88417c00b73acdea",
+    "passkey-operator-d1-final-binding-2026-12-12.log.gz": "87c743517cf2e77618787a3fc59bd057a7bd45bdbc0e9555908fda0781e3a5ea",
+    "passkey-operator-affected-2026-12-12.log.gz": "36c90466074f4978c6b92a45b2f8ef00c7e424e01262b30a686c9e41dadf92ca",
+    "passkey-operator-d1-complete-2026-12-12.log.gz": "3ce20829b5cd6d1407aa577c5294d3c4cfc07b81a956ebcb77c94242a2f95852"
+  },
+  "affectedRegression": {
+    "cases": 16,
+    "passed": 16,
+    "failed": 0,
+    "scope": "Existing operator/journal tests affected by exact array channel binding correction; no native or old RP pilot repeated."
+  },
+  "remainingGates": [
+    "Independently verified real recovery channels for every account",
+    "Usable confidential transport and exact delivery approval",
+    "Full lifecycle integration and independent security review",
+    "Main-RP native/device and exact hosted CPU/memory/startup",
+    "Compatible post-activation auth rollback; rejected KDF excluded"
+  ],
+  "counting": "Eight current scenario groups include the preceding seven; they are not fifteen distinct groups. The sixteen affected existing regression cases are a separate component."
+}

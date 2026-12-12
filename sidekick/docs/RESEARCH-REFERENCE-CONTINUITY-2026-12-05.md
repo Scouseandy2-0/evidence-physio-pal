@@ -1,5 +1,18 @@
 # Academic reference-format successor · 12 December 2026
 
+## Durable-warning design refinement · 12 December 2026
+
+The owner authorised the minimum design and isolated verification; application/schema integration remains unapproved. [Policy model and exact proposed columns](../qa/candidates/publication-warning-ledger-model.mjs), with [nine design checks](../qa/evidence/warning-ledger-design-2026-12-12.json), extend the existing proposal below without restarting provider research. No Worker imports the model; no saved paper, export schema, privacy disclosure or real database is changed.
+
+Proposed account-scoped publications, aliases, events and reference links retain only canonical DOI/PMID, allowlisted provider/kind, notice DOI/index URL, first/last observation times and linkage IDs. These are lookup observation times, never invented access dates. Unknown responses cannot clear a retraction; reinstatement and retraction coexist as a conflict requiring review. Exact same-publication evidence is required to join DOI/PMID identities; imported alias relationships need separate review. No title-based merging, search history, text, credentials or global account-linked ledger.
+
+Proposed caps are 500 publications, eight events and three aliases per publication, **plus a stricter 64 KiB serialised-data budget per account**, with reserved overflow signalling. Refuse new persistence at capacity, preserve prior warnings and tell the user that the current-visit warning was not saved across devices. Never silently evict a warning to claim completeness. At 100 accounts the raw cap is 6,553,600 bytes, excluding SQLite/index/page overhead and all existing app data; this is not proof of live Free capacity.
+
+Proposed retention: no automatic expiry while any saved/appraisal/CPD/teaching reference still links the source; removing only its library link preserves the CPD warning. Explicit final unlink or account closure would delete it, with this consequence explained before approval. This policy needs privacy/owner review; it is not current behaviour. Export/restore retain incompleteness flags and bind to the authenticated destination account. Composite foreign keys prevent cross-account alias attachment and cascade deletion in the isolated schema check.
+
+Quota/link/identity transitions still need atomic D1 implementation and adversarial concurrency verification. The supplied SQL is a design specimen for temporary fictional verification, not a production migration. R6 and older flags-off Workers do not yet read such a ledger; an approved compatible reader/export must exist before writes can activate. Schema, retention, linkage/import semantics, privacy review, migration and feature-behaviour approval remain separate. No polling, monitoring, provider request or supplier contact was added.
+
+
 ## Independent R4 audit follow-up · 12 December 2026
 
 The owner reports independent inspection of all eight academic Word/PDF files:

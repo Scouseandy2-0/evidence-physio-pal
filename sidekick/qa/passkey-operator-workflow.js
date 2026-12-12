@@ -12,7 +12,7 @@ export function preflight(request,now=Date.now()){
  if(channels.length!==2||channels[0]?.kind!=='email'||!['sms','verified-messenger','verified-callback'].includes(channels[1]?.kind))errors.push('EMAIL_AND_DISTINCT_SECOND_CHANNEL_REQUIRED');
  for(const c of channels)if(c.subject!==request.accountId||!c.verificationRef||!c.destinationRef||!Number.isSafeInteger(c.verifiedAt)||c.verifiedAt>=request.requestedAt||!c.available)errors.push('ESTABLISHED_AVAILABLE_CHANNEL_REQUIRED');
  if(channels.length===2&&(!channels[0].controlDomain||!channels[1].controlDomain||channels[0].controlDomain===channels[1].controlDomain||channels[0].destinationRef===channels[1].destinationRef||channels[0].verificationRef===channels[1].verificationRef))errors.push('CHANNELS_NOT_INDEPENDENT');
- if(!approval||approval.requestId!==request.requestId||approval.accountId!==request.accountId||(!Number.isSafeInteger(approval.expiresAt)||approval.expiresAt<=now)||approval.channels?.join('|')!==channels.map(c=>c.destinationRef).join('|'))errors.push('EXACT_DELIVERY_APPROVAL_REQUIRED');
+ if(!approval||approval.requestId!==request.requestId||approval.accountId!==request.accountId||(!Number.isSafeInteger(approval.expiresAt)||approval.expiresAt<=now)||(!Array.isArray(approval.channels)||approval.channels.length!==channels.length||approval.channels.some((value,i)=>value!==channels[i]?.destinationRef)))errors.push('EXACT_DELIVERY_APPROVAL_REQUIRED');
  return [...new Set(errors)];
 }
 export function rehearsalOperator(db){

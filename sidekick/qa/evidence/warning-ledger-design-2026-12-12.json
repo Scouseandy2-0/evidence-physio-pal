@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "Account-isolated canonical DOI warning; no cross-account exposure",
+    "Unknown/missing provider response cannot clear stored retraction awareness",
+    "Retraction and reinstatement coexist with provenance; no automatic restoration claim",
+    "DOI/PMID reconciliation needs exact identity evidence and preserves both warning histories",
+    "Removing a library link retains warnings linked in CPD; final explicit unlink removes the proposed ledger item",
+    "64 KiB proposed account budget refuses further persistence without evicting earlier warnings; visit warning remains visible",
+    "Explicit restore binds to current destination account; deleting source account leaves other account intact",
+    "Imported alias relationships need separate review; incompleteness flag survives restore",
+    "Proposed composite foreign keys prevent cross-account alias attachment and cascade account deletion"
+  ],
+  "cases": 9,
+  "designOnly": true,
+  "policyModel": true,
+  "storagePrototypeOnly": true,
+  "schemaProposedNotApproved": true,
+  "quotaAndLinkTransactionsNotImplemented": true,
+  "accountBudget": {
+    "publications": 500,
+    "eventsPerPublication": 8,
+    "aliasesPerPublication": 3,
+    "accountBytes": 65536,
+    "reservedBytes": 256
+  },
+  "estimatedRawPayload100Accounts": 6553600,
+  "sqliteIndexAndPageOverheadNotIncluded": true,
+  "liveDatabaseCapacityNotEstablished": true,
+  "retention": "No automatic TTL for a linked source; explicit final unlink/account deletion proposed. Privacy/owner approval required.",
+  "writesToApplication": 0,
+  "providerRequests": 0,
+  "date": "2026-12-12",
+  "sourceInputs": {
+    "qa/candidates/publication-warning-ledger-model.mjs": "61af6bfd2c42f65d6ec7283680654fa641be37bc662bd6be9b47f730fc885e7a",
+    "qa/check-warning-ledger-design-local.mjs": "a8d9fcb5499f049708afdae9734b8473a65ad1f3ec1dccad55be91d0e29bcfac"
+  },
+  "logs": {
+    "warning-ledger-design-final-2026-12-12.log.gz": "b75df13699f3c0c28e591c9c90b824c6d81ef5803e154e2ec4d5fb1dadc763a8"
+  }
+}

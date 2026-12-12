@@ -1,0 +1,225 @@
+{
+  "kind": "exact-r6-hosted-verification-decision-only",
+  "date": "2026-12-12",
+  "executed": false,
+  "releasePath": "release/private-ctr-consolidated-2026-12-12-r6/release.json",
+  "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "applicationSource": "c3ed39fb4380589f3733b6eed448df89f686faae",
+  "candidateModules": {
+    "index.mjs": {
+      "bytes": 423,
+      "sha256": "f7bdf0485ae6f20ef65882eef484ac3cae57e4d067461b5d4b14143ce6dd5c11"
+    },
+    "protected-core.mjs": {
+      "bytes": 4177525,
+      "sha256": "01c6a019f727c65cbcf1ac1b3a6c2f1637ad91df031689266c9bf5a1d36bd3e5"
+    },
+    "career-api.mjs": {
+      "bytes": 5032,
+      "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    }
+  },
+  "compatibleFloorModules": {
+    "index.mjs": {
+      "bytes": 337,
+      "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+    },
+    "protected-core.mjs": {
+      "bytes": 2663044,
+      "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+    },
+    "career-api.mjs": {
+      "bytes": 5032,
+      "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    }
+  },
+  "manifestPath": "release/private-ctr-consolidated-2026-12-12-r6/manifest-plan.json",
+  "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+  "lastAcceptedMainVersion": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "retainedMainRollbackVersion": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "currentMainServingVersionReadback": "NOT established this session; no provider auth attempted",
+  "backingAssets": 68,
+  "protectedOverlays": 41,
+  "resourceProposal": {
+    "newDisposableWorkers": 1,
+    "newDisposableD1Databases": 1,
+    "assetsFiles": 68,
+    "lifetimeMinutes": 60,
+    "accountPlanAndFreeCapacityMustBeReadBeforeCreation": true,
+    "noPaidPlanOrQuotaIncrease": true,
+    "observabilityEnabled": false,
+    "cronSchedules": [],
+    "unrelatedResourcesTouched": false
+  },
+  "requiredBindings": {
+    "DB": "New fictional verification database only; reject main and all existing patient/project databases",
+    "ASSETS": "Exact 68-file R6 backing manifest",
+    "PREVIEW_LOGIN_LIMITER": "Independent disposable namespace; never main namespace 76030191",
+    "PREVIEW_OWNER_ID": "preview-owner in fictional D1 only",
+    "ACCOUNT_MODE": "multi",
+    "PREVIEW_PASSWORD": "New transient fixture secret, never in source/report/chat",
+    "PREVIEW_SESSION_SECRET": "New transient fixture secret, never in source/report/chat",
+    "PLUS_BILLING_ENABLED": "false",
+    "PLUS_MERCHANT_READY": "false",
+    "CAREER_PREFERENCE_SYNC": "false",
+    "OPENALEX_PILOT": "false",
+    "CROSSREF_DOI_STATUS": "false",
+    "LIBRARY_PREFERENCE_SYNC": "false",
+    "LEARNING_PREFERENCE_SYNC": "false",
+    "DOI_WORKSPACE": "false; exact R6 inner wrapper intentionally pauses new DOI-only workspace records"
+  },
+  "schema": {
+    "baseline": "Exact allowlisted R6 predecessor construction, excluding 0009; no automatic directory migration",
+    "careerSQLPath": "db/career-preferences-pilot.sql",
+    "careerSQLSHA256": "7e5eedf485863f6d3284786866b75df4ab873093474e966f7787e24428894d04",
+    "careerSQLAltered": false,
+    "existingApprovalPreservedButNotTransferred": true,
+    "billingSchemaIncluded": false,
+    "warningLedgerSchemaIncluded": false,
+    "newPasskeyMigrationOrCredentialChange": false
+  },
+  "approvalBoundaries": [
+    {
+      "action": "One supported non-interactive read-only preflight",
+      "approved": false
+    },
+    {
+      "action": "New exact disposable hosted fixture resources and verification",
+      "approved": false
+    },
+    {
+      "action": "Any schema execution on that new target including exact career SQL",
+      "approved": false
+    },
+    {
+      "action": "Inactive staging of this R6 candidate and floor",
+      "approved": false
+    },
+    {
+      "action": "Exact-ID main traffic promotion",
+      "approved": false
+    },
+    {
+      "action": "Career synchronisation activation",
+      "approved": false
+    },
+    {
+      "action": "OpenAlex activation",
+      "approved": false
+    },
+    {
+      "action": "Crossref activation",
+      "approved": false
+    },
+    {
+      "action": "Separate library/learning synchronisation activation",
+      "approved": false
+    },
+    {
+      "action": "Authentication or commercial entitlement change",
+      "approved": false
+    }
+  ],
+  "supportedRoute": {
+    "WorkNetworkRestrictionResolved": false,
+    "MacAndWorkCredentialsIndependent": true,
+    "onlyExistingAuthorisedCredentials": true,
+    "noInteractiveLoginOrPairing": true,
+    "nonInteractiveCIRequired": true,
+    "pinnedVendorGuardReceipt": "qa/evidence/wrangler-readonly-auth-guard-2026-12-12.json",
+    "preflightNeedsSeparateApproval": true,
+    "onAuthenticationOrPolicyFailure": "Stop once; do not refresh manually, regenerate pairing, collect tokens or repeat the same failed step",
+    "ownerActionRequired": "Approve one CI-only read-only Mac status/bindings/schema preflight once the supported route is selected. Do not begin another interactive login.",
+    "preparedOwnerPreflight": "scripts/r6-cloudflare-readonly-preflight.mjs",
+    "preflightReadsOnly": [
+      "Exact current deployment status",
+      "Exact current version bindings (redacted report)",
+      "D1 migration names and billing predecessor schema SHA-256 only; no user records"
+    ],
+    "cachedPinnedWranglerOnly": "4.169.1; stop if absent, never install or run npx",
+    "oneAttemptPerStage": "No repeated reads; stop on first auth/read/shape/version/binding mismatch. Existing credential refresh may be used by official CLI under CI; no new login flow."
+  },
+  "phaseA": {
+    "flags": "All optionals false",
+    "cases": [
+      "Anonymous and forged identities denied; both normal sign-ins work with fictional owner/member",
+      "Exact 41 overlay and 68 backing hashes, HEADs, 64-path inherited completion, HTML legacy injection and footer dependencies",
+      "Workspace save/read/export, isolation/stale-write rejection and exact same-D1 floor round trip with only fictional records",
+      "Optional endpoints refuse without provider calls; hostile flags do not turn on billing/auth features",
+      "Preserve all accepted UI/native/Stripe/career pilots; do not replay them without changed-behaviour justification"
+    ]
+  },
+  "phaseBSeparatelyApprovedOnly": {
+    "career": "Reuse completed hosted career pilot evidence; changed R6 wrapper/flag on/off and exact schema compatibility only, not a duplicate pilot",
+    "providers": {
+      "openalex": {
+        "serverKeyRequired": true,
+        "dailyCap": 40,
+        "minuteCap": 4,
+        "cases": [
+          {
+            "input": "shoulder rehabilitation",
+            "pages": [
+              1,
+              2,
+              3
+            ],
+            "maximumResults": 24,
+            "expected": "Normalised real records, stable query/filter/cursor progression, deduplication and labelled truncation/open-access metadata"
+          },
+          {
+            "input": "10.1053/otsm.2000.17775",
+            "basis": "Existing genuine response archived in premium-openalex-pagination-provider-2026-12-11.json",
+            "expected": "Exact DOI identity or explicit provider metadata change; no fabricated match"
+          }
+        ],
+        "maximumPlannedCalls": 4
+      },
+      "crossref": {
+        "dailyCap": 30,
+        "spacingSeconds": 15,
+        "cases": [
+          {
+            "input": "10.1053/otsm.2000.17775",
+            "expected": "Exact DOI match, source/type/byline/year provenance and any current publication notices; absence of notices is not a reliability certificate"
+          }
+        ],
+        "maximumPlannedCalls": 1
+      },
+      "sharedAccountCaps": {
+        "daily": 300,
+        "minute": 30
+      },
+      "noFictionalDOIResolution": true,
+      "noDeliberateProviderOverload": true,
+      "retryAfter": "Observe and honour any genuine 429/503 naturally encountered; do not manufacture upstream errors. Accepted local backoff evidence retained.",
+      "fullText": "Provider-reported OA remains distinct from full-text entitlement",
+      "commercialClarification": "Existing unsent OpenAlex clarification retained; no outreach/terms acceptance",
+      "doiOnlySaveBoundary": "R6 can verify hosted OpenAlex discovery and Crossref exact metadata, but its inner workspace policy forces DOI_WORKSPACE off. New DOI-only save activation requires a separately approved compatible candidate; a binding flip on R6 does not enable it. Existing DOI records must remain readable/exportable. Do not call the full discovery-to-CPD DOI-only workflow complete."
+    }
+  },
+  "cleanup": {
+    "removeOnlyNewExactFixtureResources": true,
+    "verifyZeroFixtureRowsAndDeletedResources": true,
+    "revokeOnlyFixtureIssuedSecretsOrGrants": true,
+    "preserveExistingSessionsAndGrants": true,
+    "cleanupMustNotDependOnMainTrafficMove": true
+  },
+  "stopTriggers": [
+    "Wrong current version/binding/hash, insufficient Free capacity or credential/policy failure",
+    "Unexpected schema or missing journal; any contact with a real account/workspace",
+    "Authentication/isolation/stale-write/asset failures",
+    "Runtime/package/resource cap failure",
+    "Any provider limit/backoff/metadata inconsistency requiring review"
+  ],
+  "packageMeasurements": {
+    "compressedUpperBoundBytes": 2783214,
+    "internalGuardBytes": 3145728,
+    "uncompressedModuleBytes": 4182980,
+    "hostedCPUOrStartupVerified": false
+  },
+  "staged": false,
+  "promoted": false,
+  "activated": false,
+  "additionalSpendGBP": 0
+}
