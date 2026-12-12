@@ -1,5 +1,25 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## R4 academic-format package prepared · 12 December 2026
+
+[Separate R4 record](../release/premium-academic-successor-2026-12-12-r4/release.json),
+source `cd9f28b9c49923e72c2876883ae1be60cd2548c5`, release SHA-256
+`59df0e4f5731a98f65f27a683ce6796b433a55b4bed572dc2e1f1eaf03f1378a`. [Reproducibility/runtime receipt](../qa/evidence/premium-academic-successor-r4-prepared-2026-12-12.json)
+records two 144-file matching builds, six changed effective academic/UI/notice assets,
+all 68 backing assets and 32 other overlays unchanged, authentication/API module
+bytes and the complete compatible rollback unchanged. The exact-module rehearsal
+passes both sign-ins, forged/anonymous denial, 38 protected hashes and HEADs, hostile
+flags-off enforcement, account/stale write protection, save/export and same-SQLite
+rollback continuity. Compressed module upper bound is 2,767,929 bytes, below the
+existing 3 MiB Free limit. This is local verification only: no cloud upload, hosted
+resource, staging, traffic promotion, feature activation or new approval. The R3
+opening acceptance remains historical; revised academic formatting is still pending.
+
+The older provider/career-capable review is a distinct artifact with its prior UI.
+Do not silently replace its bytes or reuse its review for R4; genuine hosted OpenAlex
+and Crossref remain mandatory, inactive and unverified in the deployed application.
+The separate approval gates and original career schema/staging decision are preserved.
+
 ## Latest academic-formatting verification · 12 December 2026
 
 The latest academic-formatting source is `eae3027`; the new export review separates

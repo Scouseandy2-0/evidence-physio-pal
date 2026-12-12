@@ -19,6 +19,19 @@ def lines(page):
             box=(min(c['bbox'][0] for c in ink),min(c['bbox'][1] for c in ink),max(c['bbox'][2] for c in ink),max(c['bbox'][3] for c in ink))
             result.append((''.join(s['text'] for s in spans),box,spans))
     return result
+def numeric_lines(page,indent):
+    result=[]
+    for text,box,spans in lines(page):
+        # PDF extractors may group a two-digit number and its body into one
+        # logical line. Split by measured character coordinates, not by text.
+        for lo,hi in [(0,72+indent-0.2),(72+indent-0.2,float('inf'))]:
+            parts=[]
+            for span in spans:
+                chars=[c for c in span['chars'] if lo<=c['bbox'][0]<hi]
+                if chars:parts.append({**span,'chars':chars,'text':''.join(c['c'] for c in chars)})
+            ink=[c for span in parts for c in span['chars'] if not c['c'].isspace()]
+            if ink:result.append((''.join(s['text']for s in parts),(min(c['bbox'][0]for c in ink),min(c['bbox'][1]for c in ink),max(c['bbox'][2]for c in ink),max(c['bbox'][3]for c in ink)),parts))
+    return result
 reports={}
 for style in ['apa','harvard','vancouver','ama']:
     expected=manifest['expected'][style];layout=expected['layout'];entries=expected['entries'];numeric=layout['numeric']
@@ -53,7 +66,16 @@ for style in ['apa','harvard','vancouver','ama']:
         pdf=fitz.open(path);alltext='\n'.join(p.get_text() for p in pdf);assert not re.search(r'PhysioSidekick|Check:|WARNING:|Numeric reference order',alltext)
         assert '\ufffd' not in alltext
         pages=[compact(p.get_text()) for p in pdf]
-        for ref in entries:assert any(compact(ref['text']) in t for t in pages),(style,kind,'reference split/missing',ref['number'])
+        sequence=[compact(alltext).index(compact(ref['text'])) for ref in entries];assert sequence==sorted(sequence),(style,kind,'reference ordering')
+        for ref in entries:
+            match=next((page for page in pdf if compact(ref['text']) in compact(page.get_text())),None)
+            assert match is not None,(style,kind,'reference split/missing',ref['number'])
+            rendered=numeric_lines(match,layout['numberIndent']) if numeric else lines(match);first=next(line for line in rendered if compact(ref['text']).startswith(compact(line[0])) and not line[0].strip().isdigit())
+            assert abs(first[1][0]-(72+layout['numberIndent'] if numeric else 72))<0.2,(style,kind,'paragraph first-line alignment',ref['number'])
+            if numeric:assert any(line[0].strip()==str(ref['number'])+'.' and abs(line[1][0]-72)<0.2 and abs(line[1][1]-first[1][1])<0.2 for line in rendered),(style,kind,'number-label alignment',ref['number'])
+            chars=[(c['c'],'Italic' in span['font']) for _,_,spans in lines(match) for span in spans for c in span['chars'] if not c['c'].isspace()]
+            stream=''.join(c for c,_ in chars);needle=compact(ref['text']);start=stream.index(needle);actual=''.join(c for c,italic in chars[start:start+len(needle)] if italic)
+            assert actual==compact(''.join(r['text'] for r in ref['runs'] if r.get('italic'))),(style,kind,'rendered italics mismatch',ref['number'])
         for page in pdf:
             assert abs(page.rect.width-595.28)<0.2 and abs(page.rect.height-841.89)<0.2
             for text,box,spans in lines(page):
@@ -73,7 +95,7 @@ for style in ['apa','harvard','vancouver','ama']:
         heading=next(x for x in lines(pdf[0]) if x[0]=='References');assert any('Bold' in s['font'] for s in heading[2])
         if style=='apa':assert abs((heading[1][0]+heading[1][2])/2-pdf[0].rect.width/2)<0.3
         for i,p in enumerate(pdf,1):p.get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(out/f'{style}-{kind.lower()}-{i}.png')
-        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True}
+        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True,'renderedItalicsMatchExpected':True}
     assert abs(docreports['PDF']['measuredLineAdvancePt']-docreports['Word']['measuredLineAdvancePt'])<0.06,(style,'line advance differs',docreports)
     reports[style]={'documents':docreports,'wordFontFaces':fontfaces,'wordParagraphLineMultiple':layout['lineMultiple'],'hangingIndentPt':None if numeric else 36,'numberColumnPt':layout['numberIndent'] if numeric else None,'italicsMatchExpectedRuns':True}
     print(style,json.dumps(docreports))

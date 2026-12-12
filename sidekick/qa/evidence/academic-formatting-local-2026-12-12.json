@@ -130,14 +130,16 @@
           "measuredLineAdvancePt": 27.59765625,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         },
         "Word": {
           "pages": 2,
           "measuredLineAdvancePt": 27.5999755859375,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         }
       },
       "wordFontFaces": [
@@ -174,14 +176,16 @@
           "measuredLineAdvancePt": 20.6982421875,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         },
         "Word": {
           "pages": 2,
           "measuredLineAdvancePt": 20.70001220703125,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         }
       },
       "wordFontFaces": [
@@ -218,14 +222,16 @@
           "measuredLineAdvancePt": 15.86865234375,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         },
         "Word": {
           "pages": 1,
           "measuredLineAdvancePt": 15.85003662109375,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         }
       },
       "wordFontFaces": [
@@ -262,14 +268,16 @@
           "measuredLineAdvancePt": 15.86865234375,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         },
         "Word": {
           "pages": 1,
           "measuredLineAdvancePt": 15.85003662109375,
           "blackAcademicFont": true,
           "marginAndAlignmentChecked": true,
-          "allReferencesWholeAndPresent": true
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true
         }
       },
       "wordFontFaces": [
@@ -392,7 +400,8 @@
   "harnessCorrections": [
     "Restored isolated free Chromium; ESM default export accepted. No installed app dependency change.",
     "Browser case and line-wrap matching corrected; final complete academic run has 20 observations, zero page/assertion errors.",
-    "PDF bounds measure non-whitespace ink, excluding invisible trailing spaces; 1-inch margins were not relaxed."
+    "PDF bounds measure non-whitespace ink, excluding invisible trailing spaces; 1-inch margins were not relaxed.",
+    "Two-digit labels may share a PDF extractor line with the reference; every label/body is measured by character coordinates. All rendered italic characters and the complete reference order also match expected runs."
   ],
   "nativeOpeningEvidence": "native-academic-file-opening-2026-12-12.json",
   "nativeFormattingAccepted": false,
@@ -409,5 +418,6 @@
     "Abbreviation coverage is exact and limited to four verified NLM titles; unsupported titles remain full and flagged.",
     "Provider capitalisation is preserved with APA sentence-case/proper-noun review guidance.",
     "Visit-only metadata/warning retention is unchanged; durable ledger proposal still needs separate approval."
-  ]
+  ],
+  "successorReleaseSHA256": "59df0e4f5731a98f65f27a683ce6796b433a55b4bed572dc2e1f1eaf03f1378a"
 }
