@@ -1,5 +1,38 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Provider/career-capable consolidated review candidate · local only · 12 December 2026
+
+[Exact capability review record](../release/provider-career-capable-review-2026-12-12/release.json)
+and [local evidence](../qa/evidence/provider-career-capable-local-2026-12-12.json)
+prepare a route to consolidate corrected premium presentation with optional
+providers/career. All R3 effective UI, protected core and API bytes are copied;
+only the candidate opt-in entry and strengthened flags-off floor entry change.
+Two builds match all 145 pinned files, including unchanged approved career SQL.
+Candidate settings propose all three flags **false**; no activation/staging occurs.
+OpenAlex requires the existing secret even if a false REQUIRE_KEY binding is set.
+No keyless fallback, new credential, raised cap or paid provider capacity is used.
+
+Local exact modules passed both sign-ins, forged-identity denial and 38 assets.
+Intercepted fictional responses exercised actual OpenAlex/Crossref dispatch,
+server-only key/identity stripping, truncation/OA warnings and retraction metadata,
+within/across-page dedupe, 24-result cursor boundary, existing provider/account
+caps, Crossref spacing and 7200-second 503 fences. These are **not genuine hosted
+provider connections**. One fictional career write on the unchanged in-memory
+schema verifies new-entry isolation/stale handling; the new floor disables all
+optionals while preserving same-SQLite workspace and career export. This is a new
+entry compatibility check, not repetition or replacement of the closed hosted pilot.
+The initial harness expected a capability marker after rollback disabled it; only
+that expected marker was corrected, with exact data/state comparisons retained.
+
+The existing separately approved career candidate/schema remain intact. This new
+combined candidate and new floor have **no staging, promotion or activation
+approval**. Inactive staging must explicitly set each optional flag false rather
+than blindly inheriting settings. Review one coordinated hosted decision once
+supported execution exists; keep each provider/career activation separately gated.
+Avoid promoting an older career package over these current UI bytes. R3 remains
+a separately verified flags-off option; choose the consolidated route only after
+its new hosted/security/permission gates. No auth/password/recovery change is included.
+
 ## Resumed R3 exact-module and native-file verification · 12 December 2026
 
 Owner confirmed allowance is available again; the earlier reported pause is

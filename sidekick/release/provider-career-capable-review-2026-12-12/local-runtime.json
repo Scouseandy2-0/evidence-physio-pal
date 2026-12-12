@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "kind": "provider-career-capable-exact-module-local",
+  "releaseRecordSHA256": "d859df3442a2d0af431dc2520554dc933db3538321db3862b38d48b9f3bf38b6",
+  "source": "58e1a3ab077dd095e1654bf2d76162285bcaa16c",
+  "checks": [
+    "Both ordinary sign-in layers; five anonymous/forged-identity denials; all 38 signed-in overlay hashes and HEAD responses.",
+    "Both sign-in layers and all 38 protected assets; defaults keep every optional off; ordinary Europe PMC dispatcher preserved.",
+    "Actual assembled provider dispatcher with intercepted responses: key required despite false override; bearer only to OpenAlex; no identity/cookie forwarding; dedupe and truncation/OA/retraction metadata; 24-result cursor boundary; 40/day and 4/min OpenAlex, 30/day and 15-second Crossref fences; 7200-second 503 backoffs; shared account budget. No genuine provider connection claimed.",
+    "New candidate entry with unchanged approved local schema: one fictional career choice; foreign/stale writes refused. New floor pins every optional off even with true flags while preserving same-SQLite workspace and career export. No closed hosted pilot repeated."
+  ],
+  "overlaysVerified": 38,
+  "interceptedFictionalRequests": {
+    "www.ebi.ac.uk": 1,
+    "api.openalex.org": 3,
+    "api.crossref.org": 2
+  },
+  "realProviderRequests": 0,
+  "cloudWrites": 0,
+  "localVerified": true,
+  "hostedVerified": false,
+  "nativeAcceptance": false,
+  "previousCareerApprovalTransferred": false,
+  "additionalSpendGBP": 0
+}
