@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "source": "Owner independent inspection reported in this conversation",
+  "releaseRecordSHA256": "59df0e4f5731a98f65f27a683ce6796b433a55b4bed572dc2e1f1eaf03f1378a",
+  "checkpoint": "c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d",
+  "wordPDFDocumentsInspected": 8,
+  "referencesInEveryDocument": 12,
+  "allFourPairsTextEquivalentAfterLayoutWhitespaceAndPageNumbers": true,
+  "acceptedPresentationToPreserve": [
+    "layout",
+    "typography",
+    "spacing",
+    "indentation",
+    "numbering",
+    "pagination",
+    "research integrity safeguards"
+  ],
+  "remainingTargetedFindings": [
+    "APA journal title case, two-editor chapter comma and en-dash page ranges",
+    "Leeds online books/edited books/chapters Online marker placement",
+    "AMA whole-book ed./eds. and book/container title case",
+    "Genuine complete clickable DOI links in Word/PDF"
+  ],
+  "vancouverBroadRedesignAuthorised": false,
+  "fullAcademicSubmissionReadinessAccepted": false,
+  "stagingOrDeploymentApproval": false
+}

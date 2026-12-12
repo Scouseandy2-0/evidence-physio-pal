@@ -38,7 +38,7 @@ function onlineHarvard(m,notes) {
 const initials=(given,dotted)=>text(given).split(/\s+/u).filter(Boolean).map(word=>word.split('-').filter(Boolean).map(v=>[...v][0].toUpperCase()+(dotted?'.':'')).join(dotted?'-':'')).join(dotted?' ':'');
 export function formatReference(p,style='harvard',options={}){
  const result=baseFormatReference(p,style,options),m=matchedMetadata(p,options.metadata)?options.metadata:p;
- return identifyRetraction(result,p,m);
+ return linkReferenceDOI(identifyRetraction(result,p,m),m);
 }
 function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',accessDate}={}){
  if(!Object.hasOwn(referenceStyles,style))throw Error('Choose a supported referencing style.');
@@ -48,7 +48,7 @@ function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',
  const sourceMetadata=verified?metadata:p;
  const m={...sourceMetadata,url:sourceMetadata.url||p.url||p.recordURL,accessDate:accessDate||'',yearSuffix}, indexedType=Array.isArray(p.types)?p.types.find(v=>/book|chapter|dataset|dissertation|proceeding|preprint/i.test(v)):'', type=text(m.type)||text(indexedType)||'journal-article', notes=referenceChecks(p,m,style);
  if(['book','monograph','edited-book','book-chapter','book-section'].includes(type))return formatBookReference(p,m,type,style,number,verified);
- const title=text(m.title), journal=text(m.journal).replace(/\.$/,''), year=/^[1-9]\d{3}$/.test(String(m.year))?String(m.year)+(m.yearSuffix||''):'n.d.';
+ const title=text(m.title), indexedJournal=text(m.journal).replace(/\.$/,''), journal=style==='apa'?apaJournalTitle(indexedJournal,m.year):indexedJournal, year=/^[1-9]\d{3}$/.test(String(m.year))?String(m.year)+(m.yearSuffix||''):'n.d.';
  const structured=verified&&Array.isArray(m.authors)&&m.authors.length>0&&m.authors.every(a=>a.name||a.family);
  const names=structured?m.authors:[], fallback=Array.isArray(p.authorList)?p.authorList.map(text).filter(Boolean):text(p.authors)?[text(p.authors)]:[];
  if(!structured&&fallback.length)notes.push('Author names are copied as indexed. Check surname order and initials against the source; this app has not guessed them.');
@@ -65,7 +65,7 @@ function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',
  const authorText=join(authors), volume=text(m.volume), issue=text(m.issue), pages=text(m.pages)||text(m.articleNumber), doi=doiURL(m.doi), runs=[];
  const add=(s,italic=false)=>{if(s)runs.push({text:s,...(italic?{italic:true}:{})});};
  if(style==='apa'){
-  add((authorText?sentence(authorText)+' ':'')+'('+year+'). '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);if(volume){add(', ');add(volume,true);}if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'Article ':'')+pages);add('.'+(doi?' '+doi:''));
+  add((authorText?sentence(authorText)+' ':'')+'('+year+'). '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);if(volume){add(', ');add(volume,true);}if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'Article ':'')+(m.pages?apaPageRange(pages):pages));add('.'+(doi?' '+doi:''));
  }else if(style==='harvard'){
   add((authorText?authorText+' ':'')+year+'. '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);add('.'+(doi?' [Online].':''));if(volume)add(' '+volume);if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'article no: '+pages+' [no pagination]':(/[–-]/.test(pages)?'pp.':'p.')+pages));add('.'+onlineHarvard(m,notes));notes.push('Harvard conventions vary. This uses the Leeds journal pattern.');
  }else{
@@ -85,7 +85,7 @@ function formatBookReference(p,m,type,style,number,verified){
  const dotted=['apa','harvard'].includes(style),name=a=>text(a.name)||text(a.family)+(a.given?(dotted?', ':' ')+(style==='harvard'?initials(a.given,true).replaceAll(' ',''):style==='vancouver'?[...initials(a.given,false)].slice(0,2).join(''):initials(a.given,dotted)):'');
  let listed=people.map(name);if(style==='apa'&&listed.length>20)listed=[...listed.slice(0,19),'…',listed.at(-1)];if(style==='vancouver'&&listed.length>6)listed=[...listed.slice(0,6),'et al.'];if(style==='ama'&&listed.length>6)listed=[...listed.slice(0,3),'et al'];
  const join=names=>style==='apa'&&names.includes('…')?names.slice(0,-2).join(', ')+', … '+names.at(-1):['apa','harvard'].includes(style)&&names.length>1?names.slice(0,-1).join(', ')+(style==='apa'?', & ':' and ')+names.at(-1):names.join(', ');
- const title=text(m.title)||'[Title unavailable]',container=text(m.journal)||'[Book title unavailable]',publisher=text(m.publisher)||'[Publisher unavailable]',place=text(m.publisherPlace)||'[Place unavailable]',pages=text(m.pages),doi=doiURL(m.doi),year=/^[1-9]\d{3}$/.test(String(m.year))?String(m.year)+(m.yearSuffix||''):'n.d.';
+ const indexedTitle=text(m.title)||'[Title unavailable]',indexedContainer=text(m.journal)||'[Book title unavailable]',title=style==='ama'&&!chapter?capitaliseTitleWords(indexedTitle,'ama'):indexedTitle,container=style==='ama'?capitaliseTitleWords(indexedContainer,'ama'):indexedContainer,publisher=text(m.publisher)||'[Publisher unavailable]',place=text(m.publisherPlace)||'[Place unavailable]',pages=style==='apa'?apaPageRange(text(m.pages)):text(m.pages),doi=doiURL(m.doi),year=/^[1-9]\d{3}$/.test(String(m.year))?String(m.year)+(m.yearSuffix||''):'n.d.';
  const ed=text(m.edition),match=/^(\d{1,2})(?:st|nd|rd|th)?(?:\s+(?:ed\.?|edition))?$/i.exec(ed),n=match?Number(match[1]):null;
  const ordinal=n?String(n)+(n%100>=11&&n%100<=13?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th'):'';
  const edition=ed&&n!==1?(ordinal?ordinal+' ed.':/\bed\.?$/i.test(ed)?sentence(ed):ed+' ed.'):'';
@@ -95,15 +95,15 @@ function formatBookReference(p,m,type,style,number,verified){
  if(chapter&&!m.journal)notes.push('The containing book title is missing.');if(chapter&&!editors.length)notes.push('The book editor metadata is missing.');if(chapter&&!pages)notes.push('The chapter page range is missing.');
  if(['harvard','vancouver'].includes(style)&&!m.publisherPlace)notes.push('The publisher place is missing.');
  const runs=[],add=(value,italic=false)=>{if(value)runs.push({text:value,...(italic?{italic:true}:{})});};
- const role=!chapter&&!authors.length&&editors.length?(style==='apa'?' ('+(editors.length===1?'Ed.':'Eds.')+')':style==='harvard'?(editors.length===1?' ed.':' eds.'):(editors.length===1?', editor':', editors')):'';
+ const role=!chapter&&!authors.length&&editors.length?(style==='apa'?' ('+(editors.length===1?'Ed.':'Eds.')+')':style==='harvard'?(editors.length===1?' ed.':' eds.'):style==='ama'?(editors.length===1?', ed.':', eds.'):(editors.length===1?', editor':', editors')):'';
  const by=join(listed)+role;
  if(style==='apa'){
   add((by?sentence(by)+' ':'')+'('+year+'). ');
-  if(chapter){add(sentence(title)+' In ');const names=editors.map(a=>text(a.name)||[initials(a.given,true),text(a.family)].filter(Boolean).join(' '));add((names.length?join(names):'[Editors unavailable]')+' ('+(names.length===1?'Ed.':'Eds.')+'), ');const detail=[edition,pages?'pp. '+pages:''].filter(Boolean).join(', ');add(detail?container.replace(/\.$/,''):container,true);if(detail)add(' ('+detail+')');add((detail?'.':terminated(container))+' ');}
+  if(chapter){add(sentence(title)+' In ');const names=editors.map(a=>text(a.name)||[initials(a.given,true),text(a.family)].filter(Boolean).join(' '));add((names.length===2?names.join(' & '):names.length?join(names):'[Editors unavailable]')+' ('+(names.length===1?'Ed.':'Eds.')+'), ');const detail=[edition,pages?'pp. '+pages:''].filter(Boolean).join(', ');add(detail?container.replace(/\.$/,''):container,true);if(detail)add(' ('+detail+')');add((detail?'.':terminated(container))+' ');}
   else{add(edition?title.replace(/\.$/,''):title,true);if(edition)add(' ('+edition+')');add((edition?'.':terminated(title))+' ');}
   add(sentence(publisher)+(doi?' '+doi:''));
  }else if(style==='harvard'){
-  add((by?by+' ':'')+year+'. ');if(chapter){add(sentence(title)+' In: '+(editors.length?join(editors.map(name)):'[Editors unavailable]')+(editors.length===1?' ed. ':' eds. '));add(container,true);add(terminated(container)+' ');}else{add(title,true);add(terminated(title)+' ');}if(edition)add(edition+' ');add(place+': '+publisher.replace(/\.$/,'')+(chapter&&pages?', pp.'+pages:'')+'.');add(onlineHarvard(m,notes));
+  add((by?by+' ':'')+year+'. ');if(chapter){add(sentence(title)+' In: '+(editors.length?join(editors.map(name)):'[Editors unavailable]')+(editors.length===1?' ed. ':' eds. '));add(container,true);add(terminated(container)+(doi||safeURL(m.url)?' [Online]. ':' '));}else{add(title,true);add(terminated(title)+(doi||safeURL(m.url)?' [Online]. ':' '));}if(edition)add(edition+' ');add(place+': '+publisher.replace(/\.$/,'')+(chapter&&pages?', pp.'+pages:'')+'.');add(onlineHarvard(m,notes));
  }else if(style==='vancouver'){
   add((by?sentence(by)+' ':'')+sentence(title)+' ');if(chapter){add('In: '+(editors.length?join(editors.map(name)):'[Editors unavailable]')+(editors.length===1?', editor. ':', editors. ')+sentence(container)+' ');}if(edition)add(edition+' ');add(place+': '+publisher.replace(/\.$/,'')+'; '+year+'.');if(chapter&&pages)add(' p. '+sentence(pages));if(doi)add(' doi: '+m.doi);
  }else{
@@ -112,21 +112,40 @@ function formatBookReference(p,m,type,style,number,verified){
  const family=people.map(a=>text(a.name)||text(a.family));let inText='';
  if(style==='vancouver')inText='['+number+']';else if(style==='ama')inText=String(number).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);else if(family.length)inText='('+(family.length>2?family[0]+' et al.':family.join(style==='apa'?' & ':' and '))+', '+year+')';
  notes.push(chapter?'Check that this is a chapter in an edited book. For a chapter of a wholly authored book, follow the whole-book convention.':'Check the edition and year against the book’s title/copyright page.');
+ if(style==='ama')notes.push('Check AMA book title case against the title page; existing acronyms and mixed-case proper names are preserved, and uncertain source capitalisation still needs review.');
  if(style==='harvard')notes.push('Harvard conventions vary; this uses the Leeds pattern.');if(['ama','vancouver'].includes(style))notes.push('Match the citation number to first-citation order in your document.');
  return {text:runs.map(r=>r.text).join(''),runs,inText,notes,complete:false,type};
 }
 
 // Exact titles from NLM Catalog; no guessed abbreviations or fuzzy matches.
 const nlmCatalog=[
- {titles:['Physical therapy','Physical therapy & rehabilitation journal'],abbreviation:'Phys Ther',id:'0022623',since:1964},
- {titles:['The Journal of orthopaedic and sports physical therapy'],abbreviation:'J Orthop Sports Phys Ther',id:'7908150',since:1979},
- {titles:['British journal of sports medicine'],abbreviation:'Br J Sports Med',id:'0432520',since:1969},
- {titles:['BMC musculoskeletal disorders'],abbreviation:'BMC Musculoskelet Disord',id:'100968565',since:2000}
+ {titles:['Physical therapy','Physical therapy & rehabilitation journal'],apaTitles:['Physical Therapy','Physical Therapy & Rehabilitation Journal'],abbreviation:'Phys Ther',id:'0022623',since:1964},
+ {titles:['The Journal of orthopaedic and sports physical therapy'],apaTitles:['The Journal of Orthopaedic and Sports Physical Therapy'],abbreviation:'J Orthop Sports Phys Ther',id:'7908150',since:1979},
+ {titles:['British journal of sports medicine'],apaTitles:['British Journal of Sports Medicine'],abbreviation:'Br J Sports Med',id:'0432520',since:1969},
+ {titles:['BMC musculoskeletal disorders'],apaTitles:['BMC Musculoskeletal Disorders'],abbreviation:'BMC Musculoskelet Disord',id:'100968565',since:2000}
 ];
 const titleKey=v=>text(v).normalize('NFC').replace(/\.$/,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('en');
 export function verifiedJournalAbbreviation(journal,year){
  const found=nlmCatalog.find(r=>r.titles.some(t=>titleKey(t)===titleKey(journal))&&Number(year)>=r.since);
  return found?{abbreviation:found.abbreviation,url:'https://www.ncbi.nlm.nih.gov/nlmcatalog/'+found.id,checkedOn:'2026-12-12'}:null;
+}
+// Raise only all-lowercase words: never lowercase acronyms, brand spellings or
+// existing proper-name capitals. Source-specific/non-English judgement remains explicit.
+const titleMinor={apa:new Set('a an the and as but for if nor or so yet at by in of off on per to up via de del da di van von'.split(' ')),ama:new Set('a an the and as but for if nor or so yet at by in of off on per to up via about above across after against along among around before behind below beneath beside between beyond despite down during except from inside into like near onto opposite outside over past since through throughout toward towards under underneath unlike until upon versus with within without de del da di van von'.split(' '))};
+function capitaliseTitleWords(value,style){return value.replace(/\p{L}[\p{L}\p{M}\p{N}'’]*/gu,(word,at)=>{
+ if(word!==word.toLocaleLowerCase('en'))return word;
+ const before=value.slice(0,at),first=!/\p{L}/u.test(before)||/[:—.!?]\s*$/u.test(before);
+ if(!first&&titleMinor[style].has(word))return word;
+ const initial=word[0].toUpperCase();return initial.length===1?initial+word.slice(1):word;
+});}
+function apaJournalTitle(journal,year){const found=nlmCatalog.find(r=>r.titles.some(t=>titleKey(t)===titleKey(journal))&&Number(year)>=r.since);return found?found.apaTitles[found.titles.findIndex(t=>titleKey(t)===titleKey(journal))]:capitaliseTitleWords(journal,'apa');}
+const apaPageRange=pages=>pages.replace(/(\d)\s*[-‐‑‒–]\s*(?=[A-Za-z]?\d)/g,'$1–');
+function linkReferenceDOI(row,m){
+ const target=doiURL(m.doi);if(!target)return row;
+ const display=row.text.includes(target)?target:row.text.includes(m.doi)?m.doi:null;if(!display)return row;
+ const start=row.text.lastIndexOf(display),end=start+display.length;let cursor=0;
+ const runs=row.runs.flatMap(run=>{const lo=cursor,hi=cursor+run.text.length;cursor=hi;if(hi<=start||lo>=end)return [run];const parts=[];if(lo<start)parts.push({...run,text:run.text.slice(0,start-lo)});parts.push({...run,text:run.text.slice(Math.max(0,start-lo),Math.min(run.text.length,end-lo)),link:target});if(hi>end)parts.push({...run,text:run.text.slice(end-lo)});return parts;});
+ return {...row,runs};
 }
 export function actualAccessDate(value,now=new Date()){
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
@@ -152,7 +171,7 @@ const suffixAt=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCo
 function identifyRetraction(row,p,m){
  if(!(p.retracted===true||m.publicationNotices?.some(n=>n.kind==='retraction')))return row;
  const title=text(m.title).replace(/\.$/,''),marker=m.publicationNotices?.some(n=>n.kind==='reinstatement')?' [Retraction and reinstatement notices; verify status]':row.type==='journal-article'?' [Retracted article]':' [Retracted source]';let done=false;
- const runs=row.runs.flatMap(run=>{const at=title?run.text.indexOf(title):-1;if(done||at<0)return [run];done=true;return [{...run,text:run.text.slice(0,at)+title},{text:marker},{...run,text:run.text.slice(at+title.length)}];});
+ const runs=row.runs.flatMap(run=>{const at=title?run.text.toLocaleLowerCase('en').indexOf(title.toLocaleLowerCase('en')):-1;if(done||at<0)return [run];done=true;return [{...run,text:run.text.slice(0,at+title.length)},{text:marker},{...run,text:run.text.slice(at+title.length)}];});
  if(!done)runs.push({text:marker});return {...row,runs,text:runs.map(r=>r.text).join('')};
 }
 export function referenceListEntries(papers,style,options={}) {
@@ -178,7 +197,7 @@ export function referenceListEntries(papers,style,options={}) {
   return {number:i+1,key:r.key,inputIndex:r.index,yearSuffix:r.suffix,...result,notes:[...result.notes,...r.issues],journalVerification:['ama','vancouver'].includes(style)?verifiedJournalAbbreviation(r.m.journal,r.m.year):null,accessDateRequired:style==='harvard'&&Boolean(doiURL(r.m.doi)||safeURL(r.m.url||r.p.url||r.p.recordURL||''))&&!actualAccessDate(date)};
  });
 }
-const isGuidance=n=>/^(?:Check APA sentence case|Same-author\/same-year|Harvard conventions|Match (?:this|the citation).*number|Check (?:that this|the edition))/.test(n);
+const isGuidance=n=>/^(?:Check APA sentence case|Check AMA book title case|Same-author\/same-year|Harvard conventions|Match (?:this|the citation).*number|Check (?:that this|the edition))/.test(n);
 export function referenceReview(papers,style,options={}){
  let entries=referenceListEntries(papers,style,options);
  if(options.managerTransfer)entries=entries.map(r=>({...r,text:text(effectiveMetadata(papers[r.inputIndex],options).title)||r.text,yearSuffix:'',inText:'',journalVerification:null,notes:r.notes.filter(n=>!isGuidance(n)&&n!==accessNote&&!n.startsWith('Journal abbreviation has not been verified')&&!n.includes('These journal templates do not format it')&&!n.startsWith('Year letters cannot be assigned safely')),accessDateRequired:false}));
@@ -196,7 +215,7 @@ export function referenceSections(papers,style,options={}) {
 export function referenceVerificationSections(papers,style,options={}){
  const review=referenceReview(papers,style,options),sections=[{kind:'title',text:'Reference verification report'},{kind:'text',text:'PhysioSidekick · '+(options.managerTransfer?'Structured RIS metadata':referenceStyles[style])},{kind:'text',text:'Formatting and metadata checks only. This report does not certify submission readiness, source reliability or full-text entitlement.'}];
  for(const text of review.guidance)sections.push({kind:'text',text});
- for(const r of review.entries){sections.push({kind:'heading',text:r.number+'. '+r.text});if(r.yearSuffix)sections.push({kind:'text',text:'Selected-list year suffix: '+r.yearSuffix+'; in-text citation: '+r.inText});if(r.journalVerification)sections.push({kind:'link',text:'NLM abbreviation verified '+r.journalVerification.checkedOn+': '+r.journalVerification.abbreviation,url:r.journalVerification.url});for(const note of r.issues)sections.push({kind:'text',text:note.replace(/^(?:Check:\s*)+/,'')});if(!r.issues.length)sections.push({kind:'text',text:'No missing-field or publication-status warning detected in this snapshot. Review the original source and institution requirements.'});}
+ for(const r of review.entries){sections.push({kind:'heading',text:r.number+'. '+r.text,...(!options.managerTransfer?{runs:[{text:r.number+'. '},...r.runs]}:{})});if(r.yearSuffix)sections.push({kind:'text',text:'Selected-list year suffix: '+r.yearSuffix+'; in-text citation: '+r.inText});if(r.journalVerification)sections.push({kind:'link',text:'NLM abbreviation verified '+r.journalVerification.checkedOn+': '+r.journalVerification.abbreviation,url:r.journalVerification.url});for(const note of r.issues)sections.push({kind:'text',text:note.replace(/^(?:Check:\s*)+/,'')});if(!r.issues.length)sections.push({kind:'text',text:'No missing-field or publication-status warning detected in this snapshot. Review the original source and institution requirements.'});}
  return sections;
 }
 export const referenceListText=(papers,style,options={})=>referenceSections(papers,style,options).map(s=>s.number?s.number+'. '+s.text:s.text).join('\n\n');

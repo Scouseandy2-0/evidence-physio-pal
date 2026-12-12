@@ -1,5 +1,48 @@
 # Academic reference-format successor · 12 December 2026
 
+## Independent R4 audit follow-up · 12 December 2026
+
+The owner reports independent inspection of all eight academic Word/PDF files:
+12 references in every file and all four pairs text-equivalent after normalising
+layout whitespace/page numbers. [Inspection receipt](../qa/evidence/r4-independent-academic-inspection-2026-12-12.json)
+preserves the successful R4 presentation and integrity evidence, not unresolved
+academic text acceptance or any deployment decision. GitHub independently reads
+`c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d`; subsequent changes build on it.
+
+The narrow follow-up changes APA journal title case, two-editor chapter punctuation
+and numerical page-range en dashes; Leeds [Online] after the book/container title
+and before edition/place; AMA whole-book ed./eds. and book/container title case;
+and genuine canonical DOI hyperlink actions with black typography. Existing
+acronyms and mixed-case names are preserved; no blanket lowercasing, guessed
+abbreviations, names, access dates or metadata. Chapter/article titles retain their
+source case and existing review guidance. Existing R4 geometry, fonts, pagination
+policy, year-letter scope, warnings, source exclusion, RIS and recovery remain.
+
+Independent expectations are based on these primary sources, not renderer snapshots:
+
+- APA reference guide: https://apastyle.apa.org/instructional-aids/reference-guide.pdf
+- APA two-editor chapter example (Hendrick and Hendrick): https://apastyle.apa.org/blog/publisher-locations-in-book-references
+- APA title-case rules: https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case
+- Leeds authored and edited ebook templates: https://library.leeds.ac.uk/directory_record/92/e-book-online-or-via-e-book-reader
+- Leeds online chapter template/example: https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter--in-an-edited-book-
+- JAMA official AMA reference examples (McPhee et al., eds.): https://jamanetwork.com/journals/jamanetworkopen/pages/instructions-for-authors
+- NLM journal identities: catalogue 0022623, 7908150, 0432520 and 100968565.
+
+Leeds' edited-ebook illustration omits [Online], while its explicit template
+requires it; this correction follows that template and the owner's explicit audit.
+The full AMA manual chapter was not accessible through the source tool; no claim
+to have read it is made. Existing location/other variants are not redesigned.
+Conservative capitalisation raises lowercase major words while preserving existing
+acronyms, mixed-case names and capitals; uncommon proper names, foreign titles and
+all-capital provider metadata still need original-source judgement.
+
+Focused source/template/link checks and actual changed documents replace an
+unjustified repeat of unrelated integrated tests. The accepted 979-pass R4 suite
+remains historical R4 evidence, not a claim of a fresh full successor run. New
+release/module verification is scoped separately. All native, provider, career,
+authentication, schema, staging and promotion gates remain distinct. No cloud
+login, feature activation or additional spend.
+
 The latest academic-formatting source is `eae3027`; the new export review separates
 black academic reference lists from detailed verification reports, offers flagged
 source exclusion, requires actual user-entered Leeds access dates (including bulk

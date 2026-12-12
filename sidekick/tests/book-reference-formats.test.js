@@ -6,7 +6,7 @@ const book={doi:p.doi,title:'Fictional learning methods',type:'book',year:'2024'
 const chapter={...book,type:'book-chapter',title:'Fictional reading skills',journal:'Fictional learning methods',editors:[{family:'Editor',given:'Ben'}],pages:'14-21'};
 test('APA book and edited-chapter patterns retain publisher, edition, editor roles and chapter DOI',()=>{
  assert.equal(formatReference(p,'apa',{metadata:book}).text,'Example, A. (2024). Fictional learning methods (2nd ed.). Fictional Press. https://doi.org/10.1234/book');
- assert.equal(formatReference(p,'apa',{metadata:chapter}).text,'Example, A. (2024). Fictional reading skills. In B. Editor (Ed.), Fictional learning methods (2nd ed., pp. 14-21). Fictional Press. https://doi.org/10.1234/book');
+ assert.equal(formatReference(p,'apa',{metadata:chapter}).text,'Example, A. (2024). Fictional reading skills. In B. Editor (Ed.), Fictional learning methods (2nd ed., pp. 14–21). Fictional Press. https://doi.org/10.1234/book');
  const edited=formatReference(p,'apa',{metadata:{...book,authors:[],editors:chapter.editors}});assert.match(edited.text,/Editor, B. \(Ed.\)\. \(2024\)/);
 });
 test('Harvard and Vancouver retain known place, AMA omits location, and missing book fields remain explicit',()=>{

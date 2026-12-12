@@ -26,7 +26,7 @@ test('author-date lists compare full bylines, single authors, years and titles; 
  const authors=[m.authors,[...m.authors,{family:'Zebra',given:'Ben'}],[...m.authors,{family:'Abbott',given:'Ben'}],m.authors,m.authors];
  const metadata=new Map(papers.map((paper,i)=>[paper.doi,{...m,doi:paper.doi,authors:authors[i],title:['Z title','Coauthor Z','Coauthor A','B title','A title'][i],year:i===0?'2023':'2024'}]));
  for(const style of ['apa','harvard']){const sections=referenceSections(papers,style,{metadata,accessDates:new Map(papers.map(p=>[p.doi,'2026-12-01']))});const refs=sections.filter(s=>s.kind==='reference');assert.deepEqual(refs.map(r=>r.text.match(/(?:Z title|Coauthor Z|Coauthor A|B title|A title)/)[0]),['Z title','B title','A title','Coauthor A','Coauthor Z']);assert.equal(referenceListText(papers,style,{metadata,accessDates:new Map(papers.map(p=>[p.doi,'2026-12-01']))}),sections.map(s=>s.text).join('\n\n'));}
- const numeric=referenceSections(papers,'ama',{metadata}).filter(s=>s.kind==='reference');assert.equal(numeric[0].number,1);assert.match(numeric[0].text,/Z title/);
+ const numeric=referenceSections(papers,'ama',{metadata}).filter(s=>s.kind==='reference');assert.equal(numeric[0].number,1);assert.match(numeric[0].text,/Z Title/);
 });
 test('Leeds online journal pattern distinguishes article numbers and flags a missing actual access date',()=>{
  const r=formatReference(p,'harvard',{metadata:{...m,type:'journal-article',journal:'Fictional Journal',volume:'12',articleNumber:'e104'}});
