@@ -1,5 +1,5 @@
 import {resourceDocumentSections} from './learning-documents.js';
-import {referenceStyles,formatReference,preferredReferenceStyle,rememberReferenceStyle,referenceSections,referenceManagerRecords} from './references.js';
+import {referenceStyles,formatReference,preferredReferenceStyle,rememberReferenceStyle,referenceSections,referenceManagerRecords,referenceListText,copyFormattedReference,mergeReferenceMetadata} from './references.js';
 import {installInformationNavigation} from './internal-navigation.js';
 import {careerPathways,validCareerPathway,createCareerPreferences,createCareerPreferenceClient,careerDashboard} from './career-pathways.js';
 import { anatomyPracticeModes, anatomyPracticeCards, createAnatomyPractice } from './anatomy-practice.js';
@@ -650,7 +650,7 @@ function updateOpenAlexStatus(){
   const was=state?.term;
   const prior=count!=null?`OpenAlex: ${count} shown for “${was}”.`:'';
   let message=request?`Searching OpenAlex for “${request.term}”.`:state?.error||'';
-  if(prior)message=[message,prior,current!==was?'The topic has changed. Search OpenAlex again to update these results.':''].filter(Boolean).join(' ');
+  if(prior)message=[message,prior,'This search shows up to 24 results across three pages of eight. Duplicates may reduce the count; refine your keywords for other results.',current!==was?'The topic has changed. Search OpenAlex again to update these results.':''].filter(Boolean).join(' ');
   if(!message&&state?.error)message=state.error;
   if(status.textContent!==message)status.textContent=message;
 }
@@ -684,7 +684,7 @@ function renderOpenAlex(){
     const link=(url,label)=>`<a class="button secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} (new tab)</a>`;
     const cards=state.papers;
     const paperIDs=indexOpenAlexCards(state);
-    if(cards.length)output.innerHTML=`<ul class="paper-list">${cards.map(p=>`<li class="card"><h3>${esc(p.title)}</h3><p class="subtle">${matchingPaperID(workspace.saved,p)?'Already in Saved papers · OpenAlex result':'OpenAlex result'}</p><p>${esc([...(Array.isArray(p.authors)?p.authors:[]),p.source,p.year].filter(Boolean).join(' · '))}</p>${p.retracted?'<p class="notice error">Marked retracted by OpenAlex. Check the original notice before using the findings.</p>':''}<div class="button-row">${link(p.id,'OpenAlex record')}${p.oaURL&&safeURL(p.oaURL)?link(p.oaURL,'Open-access link listed by OpenAlex'):''}${doiURL(p.doi)?link(doiURL(p.doi),'Publisher') : ''}${paperIDs.has(p.id)?`<a class="button secondary" data-detail="${esc(paperIDs.get(p.id))}" data-openalex-return="${esc(paperIDs.get(p.id))}" data-paper-link href="${esc(paperHref(paperIDs.get(p.id)))}">Open in Sidekick to save or appraise</a>`:''}</div>${paperIDs.has(p.id)?'':'<p class="subtle">This result can be opened at its original source but is not available to save from this copy.</p>'}</li>`).join('')}</ul>`;
+    if(cards.length)output.innerHTML=`<ul class="paper-list">${cards.map(p=>`<li class="card"><h3>${esc(p.title)}</h3><p class="subtle">${matchingPaperID(workspace.saved,p)?'Already in Saved papers · OpenAlex result':'OpenAlex result'}</p><p>${esc([...(Array.isArray(p.authors)?p.authors:[]),p.source,p.year].filter(Boolean).join(' · '))}</p>${p.authorsTruncated?'<p class="subtle">Author list shortened. Check the complete byline at the original source before citing.</p>':''}${p.providerOpenAccess?'<p class="subtle">Open access reported by OpenAlex; full-text access and reuse rights are not verified.</p>':''}${p.retracted?'<p class="notice error">Marked retracted by OpenAlex. Check the original notice before using the findings.</p>':''}<div class="button-row">${link(p.id,'OpenAlex record')}${p.oaURL&&safeURL(p.oaURL)?link(p.oaURL,'Open-access link listed by OpenAlex'):''}${doiURL(p.doi)?link(doiURL(p.doi),'Publisher') : ''}${paperIDs.has(p.id)?`<a class="button secondary" data-detail="${esc(paperIDs.get(p.id))}" data-openalex-return="${esc(paperIDs.get(p.id))}" data-paper-link href="${esc(paperHref(paperIDs.get(p.id)))}">Open in Sidekick to save or appraise</a>`:''}</div>${paperIDs.has(p.id)?'':'<p class="subtle">This result can be opened at its original source but is not available to save from this copy.</p>'}</li>`).join('')}</ul>`;
   if(state.nextCursor){const more=document.createElement('button');more.id='openalex-more';more.className='button secondary';more.type='button';more.textContent='Load more OpenAlex results';more.disabled=button.disabled;more.onclick=()=>runOpenAlex(state.nextCursor);output.append(more);}
 }
 async function runOpenAlex(cursor='*'){
@@ -970,6 +970,7 @@ async function loadPaperPage(pmid){
   }catch(error){if(paperLookup!==task||error.name==='AbortError')return;task.error=error.message;if(route==='paper' && location.hash===`#paper/${pmid}`)paperPage();}
 }
 function paperRecordContent(p,quickBack){
+ p=referencePaper(p);
   const id=p.id;
   const progress=paperLearningState(workspace,id);
   const doaj=!p.fullText?doajLookupURL(p.doi):null;
@@ -982,6 +983,11 @@ function paperRecordContent(p,quickBack){
 }
 const referenceStorage={getItem:key=>window.localStorage.getItem(key),setItem:(key,value)=>window.localStorage.setItem(key,value)};
 const referenceMetadata=new Map();
+function referencePaper(p){
+ const hits=openAlexState?.owner===(sync?.account?.id||null)?openAlexState?.papers:[];
+ const warned=hits?.some(hit=>hit.retracted===true&&(hit.pmid&&hit.pmid===p.pmid||hit.doi&&p.doi&&hit.doi.toLowerCase()===p.doi.toLowerCase()));
+ return warned?{...p,retracted:true}:p;
+}
 const doiNoticeLabels={retraction:'Retraction notice',withdrawal:'Withdrawal notice',concern:'Expression of concern',correction:'Correction notice',reinstatement:'Reinstatement notice'};
 async function checkPaperDOI(doi,button) {
   if(!doiURL(doi)||button.disabled)return;
@@ -1000,7 +1006,7 @@ async function checkPaperDOI(doi,button) {
         :'Publication status unknown: Crossref could not be checked. Check the publisher.';
       return;
     }
-    if(data.metadata?.doi?.toLowerCase()===doi.toLowerCase()){if(referenceMetadata.size>=64)referenceMetadata.delete(referenceMetadata.keys().next().value);referenceMetadata.set(doi.toLowerCase(),data.metadata);const block=document.createElement('div');block.id='doi-bibliographic-metadata';const heading=document.createElement('h3');heading.textContent='Publication metadata from Crossref';block.append(heading);for(const [name,value]of [['Title',data.metadata.title],['Authors',data.metadata.authors?.map(a=>a.name||[a.given,a.family].filter(Boolean).join(' ')).join('; ')],['Publication',data.metadata.journal],['Date',data.metadata.date],['Publication type',data.metadata.type]]){const row=document.createElement('p');row.textContent=name+': '+(value||'Not deposited');block.append(row);}result.after(block);}
+    if(data.metadata?.doi?.toLowerCase()===doi.toLowerCase()){if(referenceMetadata.size>=64)referenceMetadata.delete(referenceMetadata.keys().next().value);referenceMetadata.set(doi.toLowerCase(),mergeReferenceMetadata(doi,referenceMetadata.get(doi.toLowerCase()),data));const block=document.createElement('div');block.id='doi-bibliographic-metadata';const heading=document.createElement('h3');heading.textContent='Publication metadata from Crossref';block.append(heading);for(const [name,value]of [['Title',data.metadata.title],['Authors',data.metadata.authors?.map(a=>a.name||[a.given,a.family].filter(Boolean).join(' ')).join('; ')],['Publication',data.metadata.journal],['Date',data.metadata.date],['Publication type',data.metadata.type]]){const row=document.createElement('p');row.textContent=name+': '+(value||'Not deposited');block.append(row);}const scope=document.createElement('p');scope.className='subtle';scope.textContent='Metadata and notices are held for up to 64 DOI checks in this visit only. They are not saved to your account. Reloading or signing out clears them; check again before a later export. Saved index retraction warnings remain.';block.append(scope);result.after(block);}
     const labels={retracted:'Retraction notice indexed',withdrawn:'Withdrawal notice indexed',concern:'Expression of concern indexed',corrected:'Correction notice indexed'};
     for(const notice of data.notices.slice(0,30)) {
       if(!Object.hasOwn(doiNoticeLabels,notice?.kind))continue;
@@ -1172,8 +1178,8 @@ function library(editedId='') {
     if(!count)return;
     const isRIS=format==='ris', label=isRIS?'RIS':'Citation text';
     try{
-      if(isRIS)download('physiosidekick-references.ris',toRIS(referenceManagerRecords(papers,referenceMetadata)),'application/x-research-info-systems');
-      else download('physiosidekick-citations.txt',papers.map((p,i)=>formatReference(p,referenceStyle.value,{metadata:referenceMetadata.get(p.doi?.toLowerCase()),number:i+1})).map(r=>r.text+(r.notes.length?'\nCheck: '+r.notes.join(' '):'')).join('\n\n'),'text/plain');
+      if(isRIS)download('physiosidekick-references.ris',toRIS(referenceManagerRecords(papers.map(referencePaper),referenceMetadata)),'application/x-research-info-systems');
+      else download('physiosidekick-citations.txt',referenceListText(papers.map(referencePaper),referenceStyle.value,{metadata:referenceMetadata}),'text/plain');
       exportStatus.textContent=`${label} download requested for ${count} ${count===1?'paper':'papers'}. If it does not open, check your browser’s downloads.`;
     }catch{
       exportStatus.textContent=`${label} download could not start. Try again. Your saved papers have not changed.`;
@@ -2003,7 +2009,7 @@ async function exportResourceDocument(title,id,markdown,format) {
  }catch{if(status.isConnected)status.textContent='This file could not be prepared. Your learning records are unchanged. Close this window and reopen the resource to retry.';}
 }
 async function exportReferenceDocument(papers,style,format) {
- const selected=structuredClone(papers),epoch=workspaceEpoch,now=new Date();if(!selected.length)return;
+ const selected=structuredClone(papers.map(referencePaper)),epoch=workspaceEpoch,now=new Date();if(!selected.length)return;
  const sections=referenceSections(selected,style,{metadata:referenceMetadata});
  openDialog(`<h2 id="dialog-title">Preparing reference list</h2><p id="reference-export-status" role="status">Preparing your ${format==='pdf'?'PDF':'Word'} file on this device…</p><div id="reference-download"></div>`);
  const status=document.querySelector('#reference-export-status'),area=document.querySelector('#reference-download');
@@ -2012,17 +2018,17 @@ async function exportReferenceDocument(papers,style,format) {
  }catch{if(status.isConnected)status.textContent='The reference list could not be prepared. Your saved papers are unchanged. Close this window and retry or export to a reference manager.';}
 }
 async function copyCitation(id) {
-  const p=paperMap.get(id);if(!p)return;
+  const saved=paperMap.get(id);if(!saved)return;const p=referencePaper(saved);
   let style=preferredReferenceStyle(referenceStorage);
-  openDialog(`<h2 id="dialog-title">Reference this paper</h2><p>Choose the style requested by your university or journal. This does not change the saved paper.</p><div class="field"><label for="reference-style">Referencing style</label><select id="reference-style">${Object.entries(referenceStyles).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><p class="subtle">Your preference is remembered on this browser only when storage is available. Harvard conventions vary. These templates cover journal articles, books and edited-book chapters. Other publication types need a reference manager.</p><div class="field" id="reference-number-field" hidden><label for="reference-number">Reference number in your document</label><input id="reference-number" type="number" min="1" max="9999" value="1"><p class="subtle">Use first-citation order in your own document. This tool does not know the other references in your writing.</p></div><div id="reference-preview" class="reference-preview"></div><ul id="reference-notes"></ul><div class="button-row"><button type="button" class="button" id="reference-copy">Copy full reference</button><button type="button" class="button secondary" id="reference-copy-text">Copy in-text citation</button><button type="button" class="button secondary" id="reference-ris">Export to a reference manager (.ris)</button></div><p id="reference-status" role="status"></p>`);
+  openDialog(`<h2 id="dialog-title">Reference this paper</h2><p>Choose the style requested by your university or journal. This does not change the saved paper.</p><div class="field"><label for="reference-style">Referencing style</label><select id="reference-style">${Object.entries(referenceStyles).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></div><p class="subtle">Your preference is remembered on this browser only when storage is available. Harvard conventions vary. These templates cover journal articles, books and edited-book chapters. Other publication types need a reference manager.</p><div class="field" id="reference-number-field" hidden><label for="reference-number">Reference number in your document</label><input id="reference-number" type="number" min="1" max="9999" value="1"><p class="subtle">Use first-citation order in your own document. This tool does not know the other references in your writing.</p></div><div id="reference-preview" class="reference-preview"></div><p id="reference-in-text" class="reference-preview"></p><ul id="reference-notes"></ul><div class="button-row"><button type="button" class="button" id="reference-copy">Copy full reference</button><button type="button" class="button secondary" id="reference-copy-text">Copy in-text citation</button><button type="button" class="button secondary" id="reference-ris">Export to a reference manager (.ris)</button></div><p id="reference-status" role="status"></p>`);
   const selector=document.querySelector('#reference-style');selector.value=style;
   let formatted;
-  const draw=()=>{style=selector.value;const numeric=['ama','vancouver'].includes(style),number=Number(document.querySelector('#reference-number').value),valid=Number.isInteger(number)&&number>=1&&number<=9999;document.querySelector('#reference-number-field').hidden=!numeric;formatted=formatReference(p,style,{metadata:referenceMetadata.get(p.doi?.toLowerCase()),number:valid?number:1});if(numeric&&!valid){formatted.inText='';formatted.notes.push('Enter a reference number from 1 to 9999 before copying an in-text citation.');}const preview=document.querySelector('#reference-preview');preview.replaceChildren();for(const run of formatted.runs){const node=document.createElement(run.italic?'em':'span');node.textContent=run.text;preview.append(node);}const notes=document.querySelector('#reference-notes');notes.replaceChildren();for(const note of formatted.notes){const li=document.createElement('li');li.textContent=note;notes.append(li);}document.querySelector('#reference-copy-text').disabled=!formatted.inText;};
+  const draw=()=>{style=selector.value;const numeric=['ama','vancouver'].includes(style),number=Number(document.querySelector('#reference-number').value),valid=Number.isInteger(number)&&number>=1&&number<=9999;document.querySelector('#reference-number-field').hidden=!numeric;formatted=formatReference(p,style,{metadata:referenceMetadata.get(p.doi?.toLowerCase()),number:valid?number:1});if(numeric&&!valid){formatted.inText='';formatted.notes.push('Enter a reference number from 1 to 9999 before copying an in-text citation.');}const preview=document.querySelector('#reference-preview');preview.replaceChildren();for(const run of formatted.runs){const node=document.createElement(run.italic?'em':'span');node.textContent=run.text;preview.append(node);}const notes=document.querySelector('#reference-notes');notes.replaceChildren();for(const note of formatted.notes){const li=document.createElement('li');li.textContent=note;notes.append(li);}document.querySelector('#reference-copy-text').disabled=!formatted.inText;document.querySelector('#reference-in-text').textContent=formatted.inText?'In-text citation: '+formatted.inText:'In-text citation unavailable until names are verified.';};
   document.querySelector('#reference-number').oninput=draw;
   selector.onchange=()=>{draw();if(!rememberReferenceStyle(referenceStorage,style))document.querySelector('#reference-status').textContent='Style changed for this visit; this browser could not remember it.';};
-  const copy=async value=>{try{await navigator.clipboard.writeText(value);document.querySelector('#reference-status').textContent='Copied. Check source details before submission.';}catch{document.querySelector('#reference-status').textContent='Clipboard unavailable. Select and copy the reference preview instead.';}};
-  document.querySelector('#reference-copy').onclick=()=>copy(formatted.text);
-  document.querySelector('#reference-copy-text').onclick=()=>copy(formatted.inText);
+  const status=document.querySelector('#reference-status');
+  document.querySelector('#reference-copy').onclick=async()=>{try{const kind=await copyFormattedReference(formatted);if(status.isConnected)status.textContent=kind==='rich'?'Reference and checks copied with formatting. Review before submission.':'Reference and checks copied as plain text. Apply italics in your document.';}catch{if(status.isConnected)status.textContent='Clipboard unavailable. Select and copy the reference preview and checks instead.';}};
+  document.querySelector('#reference-copy-text').onclick=async()=>{try{await navigator.clipboard.writeText(formatted.inText);if(status.isConnected)status.textContent='In-text citation copied. Review the publication warnings and resolve same-author/year ambiguity in your complete document.';}catch{if(status.isConnected)status.textContent='Clipboard unavailable. Select and copy the in-text citation in your reference manager.';}};
   document.querySelector('#reference-ris').onclick=()=>download('physiosidekick-reference.ris',toRIS(referenceManagerRecords([p],referenceMetadata)),'application/x-research-info-systems');draw();
 }
 
@@ -2452,7 +2458,7 @@ function accountDeleteDialog() {
     catch (error) { if (status.isConnected) status.textContent = error.message; button.disabled = false; }
   };
 }
-function about() { openDialog('<span class="eyebrow">YOUR LIFELONG PHYSIOTHERAPY COMPANION</span><h2 id="dialog-title">From your first lecture to your final day in practice.</h2><p>This is a working review prototype of a career companion for physiotherapists and students.</p><h3>Working now</h3><ul><li>Live publication search from Europe PMC’s indexed PubMed records.</li><li>Original paper links, indexed abstracts and source access information.</li><li>Saved papers, notes, collections and reference exports.</li><li>Five source-linked student starter units with 25 questions and explanations (independent review pending), plus personal revision cards with self-test practice and saved recall ratings.</li><li>Saved teaching sessions with attached paper references and editable exports.</li><li>Structured paper appraisals linked to editable CPD reflections.</li><li>Filtered CPD portfolios with follow-up outcomes, printable exports and linked evidence appendices.</li><li>Personal learning reflections and editable FCP teaching outlines.</li><li>Account saving across devices, backup import and conflict recovery.</li></ul><h3>Remaining release checks</h3><p>Independent review of supplied learning content, remaining device and accessibility checks, and final privacy, commercial and billing approvals remain separate release gates. The private anatomy prototype is not part of the planned paid launch. The existing web app can be used from a Home Screen; native App Store distribution is a separate decision and approval process.</p><p>PhysioSidekick is a working name pending trademark clearance. This prototype is for product testing, not patient-specific decision support.</p>'); }
+function about() { openDialog('<span class="eyebrow">YOUR LIFELONG PHYSIOTHERAPY COMPANION</span><h2 id="dialog-title">From your first lecture to your final day in practice.</h2><p>This is a working review prototype of a career companion for physiotherapists and students.</p><h3>Working now</h3><ul><li>Live publication search from Europe PMC’s indexed PubMed records.</li><li>Original paper links, indexed abstracts and source access information.</li><li>Saved papers, notes, collections and reference exports.</li><li>Five source-linked student starter units with 25 questions and explanations (independent review pending), plus personal revision cards with self-test practice and saved recall ratings.</li><li>Saved teaching sessions with attached paper references and editable exports.</li><li>Structured paper appraisals linked to editable CPD reflections.</li><li>Filtered CPD portfolios with follow-up outcomes, printable exports and linked evidence appendices.</li><li>Personal learning reflections and editable FCP teaching outlines.</li><li>Account saving across devices, backup import and conflict recovery.</li></ul><h3>Remaining release checks</h3><p>Independent review of supplied learning content, remaining device and accessibility checks, and final privacy, commercial and billing approvals remain separate release gates. Anatomy development is on hold; this protected release does not establish commercial launch readiness. The existing web app can be used from a Home Screen; native App Store distribution is a separate decision and approval process.</p><p>PhysioSidekick is a working name pending trademark clearance. This prototype is for product testing, not patient-specific decision support.</p>'); }
 function render() {
   if(learningDownloadURL){URL.revokeObjectURL(learningDownloadURL);learningDownloadURL=null;}
   if (portfolioDownloadURL) { URL.revokeObjectURL(portfolioDownloadURL); portfolioDownloadURL = null; }
@@ -2627,7 +2633,7 @@ function receiveWorkspace(data) { schedulePlanExpiry();workspaceEpoch++;
  if(researchOwner!==undefined&&researchOwner!==incoming){
   if(!incoming)careerPreferences.forgetVisit();
   if(dialog.querySelector('#career-pathway-form'))dialog.close();
-  clearOpenAlexState();controller?.abort();requestNumber++;
+  referenceMetadata.clear();clearOpenAlexState();controller?.abort();requestNumber++;
   searchState={term:'',papers:[],total:0,nextCursor:'*',error:'',searched:false,loading:false};
   researchDraftTerm=null;filters={...defaultFilters};paperLookup?.controller?.abort();paperLookup=null;
   abstractErrors.clear();paperReturn={route:'research',id:'',scrollY:0};

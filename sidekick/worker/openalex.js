@@ -1,11 +1,12 @@
-import {buildQuery, doiURL, identifyPaper, plain, publicationWords, safeURL,publicationDateRange} from '../web/research.js';
+import {buildQuery, doiURL, identifyPaper, plain, publicationWords, safeURL,publicationDateRange,mergeOpenAlexPapers} from '../web/research.js';
 
 export const OPENALEX_DAY_LIMIT = 40;
 export const OPENALEX_MAX_PAGES = 3;
 export const OPENALEX_MINUTE_LIMIT = 4;
 const PAGE = 8, DAY = 86400000, MINUTE = 60000;
 const BUCKET = 'provider:openalex:anonymous:global:v1';
-const SELECT = 'id,doi,ids,title,publication_year,is_retracted,open_access,best_oa_location,primary_location,authorships,type';
+export const OPENALEX_BUDGET_BUCKET=BUCKET;
+const SELECT = 'id,doi,ids,title,publication_year,is_retracted,open_access,best_oa_location,primary_location,authorships,is_authors_truncated,type';
 
 export async function reserveOpenAlex(DB, now = Date.now()) {
   if (!DB?.prepare || !Number.isSafeInteger(now) || now < 0) throw Error('OpenAlex counter unavailable');
@@ -29,7 +30,7 @@ export async function reserveOpenAlex(DB, now = Date.now()) {
 }
 
 export async function deferOpenAlex(DB,seconds,now=Date.now()) {
- if(!DB?.prepare||!Number.isSafeInteger(seconds)||seconds<1||seconds>1800||!Number.isSafeInteger(now))throw Error('Invalid provider backoff');
+ if(!DB?.prepare||!Number.isSafeInteger(seconds)||seconds<1||!Number.isSafeInteger(now)||!Number.isSafeInteger(now+seconds*1000))throw Error('Invalid provider backoff');
  await DB.prepare('UPDATE publication_budgets SET updated_at=MAX(updated_at,?) WHERE subject_hash=?').bind(now+seconds*1000,BUCKET).run();
 }
 
@@ -66,7 +67,7 @@ const canonicalPMID = value => typeof value === 'string' && /^https:\/\/pubmed\.
 
 export function openAlexResults(data, exact) {
   if (!Array.isArray(data?.results) || data.results.length > PAGE) throw Error('Invalid OpenAlex response');
-  const papers=[], ids=new Set(), dois=new Set(), pmids=new Set();
+  const papers=[];
   for (const x of data.results) {
     if (typeof x?.id !== 'string' || !/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(x.id)) continue;
     const title=text(x.title,500); if (!title) continue;
@@ -74,15 +75,14 @@ export function openAlexResults(data, exact) {
     const doi=d?.kind==='DOI' ? d.value.toLowerCase() : '';
     const pmid=canonicalPMID(x.ids?.pmid);
     if (exact && (exact.kind==='PMID' ? pmid!==exact.value : doi!==exact.value.toLowerCase())) continue;
-    if (ids.has(x.id) || (doi && dois.has(doi)) || (pmid && pmids.has(pmid))) continue;
-    ids.add(x.id); if(doi)dois.add(doi); if(pmid)pmids.add(pmid);
     const loc=x.best_oa_location;
     const oaURL=x.open_access?.is_oa===true && loc?.is_oa===true ?
       safe(loc.landing_page_url)||safe(loc.pdf_url) : null;
     const authors=Array.isArray(x.authorships)?x.authorships.slice(0,8).map(a=>text(a?.author?.display_name,100)).filter(Boolean):[];
-    papers.push({id:x.id,title,doi,pmid,authors,type:text(x.type,80),retracted:x.is_retracted===true,
+    const authorsTruncated=x.is_authors_truncated===true||(Array.isArray(x.authorships)&&x.authorships.length>authors.length);
+    papers.push({id:x.id,title,doi,pmid,authors,authorsTruncated,providerOpenAccess:x.open_access?.is_oa===true,type:text(x.type,80),retracted:x.is_retracted===true,
       year:Number.isInteger(x.publication_year)&&x.publication_year>=1000&&x.publication_year<=9999?x.publication_year:null,
       source:text(x.primary_location?.source?.display_name,160),publisherURL:doiURL(doi),oaURL});
   }
-  return papers;
+  return mergeOpenAlexPapers([],papers);
 }

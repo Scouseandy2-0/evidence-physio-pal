@@ -1,4 +1,5 @@
 import {identifyPaper,plain} from '../web/research.js';
+import {providerRetryAfter,providerCooldown} from './provider-cooldown.js';
 
 export const CROSSREF_DAILY_LIMIT=30;
 const BUCKET='provider:crossref:doi:global:v1', SPACING=15000, DAY=86400000, TIMEOUT=7000;
@@ -54,7 +55,9 @@ export function crossrefPublicationMetadata(data,doi) {
   const published=date('published')||date('issued')||date('published-online')||date('published-print');
   const result={doi,title:first(r.title),type:text(r.type,80),authors,authorsTruncated:(r.author?.length??0)>100,
     journal:first(r['container-title']),publisher:text(r.publisher,240),publisherPlace:text(r['publisher-location'],160),edition:text(typeof r.edition==='number'?String(r.edition):r.edition,80),editors,date:published,year:published.slice(0,4),
-    volume:text(r.volume,40),issue:text(r.issue,40),pages:text(r.page,100),articleNumber:text(r['article-number'],100)};
+    volume:text(r.volume,40),issue:text(r.issue,40),pages:text(r.page,100),articleNumber:text(r['article-number'],100),
+    // A publisher's short-container-title is not an attested NLM abbreviation.
+    journalAbbreviationCandidate:first(r['short-container-title']),editorsTruncated:(r.editor?.length??0)>100};
   result.missing=['title','authors','year'].filter(k=>!result[k]?.length);
   return result;
 }
@@ -90,7 +93,7 @@ export async function lookupCrossrefStatus(term,env,readJSON,fetcher=globalThis.
   const cached=cache.get(doi);
   if(cached?.until>Date.now())return json(cached.data);
   try{
-    if(!await reserveCrossref(env.DB))return unknown('DOI checking is at its limit. Try later or check the publisher.',429,{'retry-after':'60'});
+    if(!await reserveCrossref(env.DB))return unknown('DOI checking is at its limit. Try later or check the publisher.',429,{'retry-after':String(await providerCooldown(env.DB,BUCKET,Date.now(),SPACING))});
     const url=new URL('https://api.crossref.org/v1/works/'+encodeURIComponent(doi));
     url.searchParams.set('mailto',contact);
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),TIMEOUT);
@@ -99,8 +102,7 @@ export async function lookupCrossrefStatus(term,env,readJSON,fetcher=globalThis.
       if(response.status===404){await response.body?.cancel();return unknown('This DOI was not found in Crossref. The publisher or another registry may still have it.',404);}
       if(response.status===429||response.status===503){
         await response.body?.cancel();
-        const after=response.headers.get('retry-after'), until=Number(after)>0?Date.now()+Number(after)*1000:Date.parse(after??'');
-        const seconds=Number.isFinite(until)?Math.max(60,Math.min(1800,Math.ceil((until-Date.now())/1000))):60;
+        const seconds=providerRetryAfter(response.headers.get('retry-after'));
         await env.DB.prepare('UPDATE publication_budgets SET updated_at=MAX(updated_at,?) WHERE subject_hash=?').bind(Date.now()+seconds*1000,BUCKET).run();
         return unknown('Crossref is temporarily unavailable. Check the publisher or try later.',429,{'retry-after':String(seconds)});
       }

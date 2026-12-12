@@ -21,7 +21,7 @@ export const premiumAssets=['app.js','cancellation.html','help.js','index.html',
  'privacy.html','references.js','research.js','storage.html','styles.css','support.html','terms.html'];
 const addedAssets=['information.css','installation.html','internal-navigation.js','references.js'];
 const researchInputs=['<stdin>','web/research.js','worker/crossref.js','worker/openalex.js',
- 'worker/publication-access.js','worker/publication-budget.js','worker/research.js'];
+ 'worker/publication-access.js','worker/publication-budget.js','worker/provider-cooldown.js','worker/research.js'];
 const oldDispatch='if(r.pathname==="/api/research")return __pskNonAnatomyPromotion20261206.research(t,e);';
 const nextDispatch='if(r.pathname==="/api/research")return __pskPremiumResearch20261211.research(t,e);';
 const separator='\n;\n// premium-research-only-20261211\n';

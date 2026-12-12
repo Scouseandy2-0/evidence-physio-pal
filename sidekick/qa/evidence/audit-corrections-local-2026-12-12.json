@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-12",
+  "baseline": "64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb",
+  "scope": "Local source and Chromium fictional fixtures; no hosted, native-device or independent review",
+  "node": "v24.22.3",
+  "originalDefectsReproduced": [
+    "book duplicate punctuation",
+    "book retraction warning omission",
+    "same-author year ordering",
+    "OpenAlex within-page retraction loss",
+    "undisclosed eight-author truncation",
+    "7200-second Retry-After shortened to 1800 on 429 and ignored on 503"
+  ],
+  "firstIntegrated": {
+    "testFiles": 182,
+    "reported": 973,
+    "passed": 970,
+    "failed": 1,
+    "skipped": 2,
+    "failure": "Existing owner release correctly detected an additional SOURCE_DRIFT in publication-budget.js; exact expected two-file fixture assertion failed.",
+    "correction": "Move new provider-only helpers to provider-cooldown.js. Restore publication-budget.js byte-for-byte; preserve the owner guard and its original expected rejection."
+  },
+  "targetedSecurityAndProviderRecheck": {
+    "passed": 11,
+    "failed": 0
+  },
+  "finalIntegrated": {
+    "testFiles": 182,
+    "anatomyFilesExcluded": 8,
+    "reported": 973,
+    "passed": 971,
+    "failed": 0,
+    "skipped": 2,
+    "exitCode": 0,
+    "skips": [
+      "Optional activation planning with an explicit career package",
+      "Optional tampered career-package planning checks"
+    ],
+    "fullCleanNewSourceRun": true,
+    "priorCheckpointFullCleanRerunClaimed": false
+  },
+  "testInventory": {
+    "node": "v24.22.3",
+    "files": [
+      "tests/account-ui.test.js",
+      "tests/account.test.js",
+      "tests/accounts.test.js",
+      "tests/appraisal-reflection-portability.test.js",
+      "tests/appraisal.test.js",
+      "tests/audit-provider-corrections.test.js",
+      "tests/audit-reference-corrections.test.js",
+      "tests/backup-account-portability.test.js",
+      "tests/backup-record-integrity.test.js",
+      "tests/backup.test.js",
+      "tests/billing-cancellation-notices.test.js",
+      "tests/billing-closure.test.js",
+      "tests/book-reference-formats.test.js",
+      "tests/cancellation-email-dispatch.test.js",
+      "tests/cancellation-exact-copy-review.test.js",
+      "tests/cancellation-recipient-eligibility.test.js",
+      "tests/career-fixture-response.test.js",
+      "tests/career-hosted-package.test.js",
+      "tests/career-main-activation-plan.test.js",
+      "tests/career-main-schema-staging.test.js",
+      "tests/career-pathways.test.js",
+      "tests/career-preference-sync.test.js",
+      "tests/clinical-review-intake.test.js",
+      "tests/clinical-review-packet.test.js",
+      "tests/collection-rename-cpd-outcome-ui.test.js",
+      "tests/content-link-audit.test.js",
+      "tests/content-review-pack.test.js",
+      "tests/core-hosted-fixture.test.js",
+      "tests/cpd-filter-research-actions-r9-ui.test.js",
+      "tests/cpd-portfolio-practical.test.js",
+      "tests/cpd-save-library-download-ui.test.js",
+      "tests/discover-mac-deployment-provenance.test.js",
+      "tests/doi-only-workspace.test.js",
+      "tests/doi-status-and-library-preferences.test.js",
+      "tests/doi-teaching-guidance.test.js",
+      "tests/edit-drafts.test.js",
+      "tests/education-source-crosswalk.test.js",
+      "tests/filtered-portfolio.test.js",
+      "tests/full-baseline-rollback-guard.test.js",
+      "tests/full-baseline-version-metadata.test.js",
+      "tests/guide-and-review-readiness.test.js",
+      "tests/help.test.js",
+      "tests/hosted-qa-readiness.test.js",
+      "tests/internal-information-navigation.test.js",
+      "tests/launch-plan-scope.test.js",
+      "tests/learning-backup-roundtrip.test.js",
+      "tests/learning-entitlement-boundary.test.js",
+      "tests/learning-outage-operations.test.js",
+      "tests/learning-packs.test.js",
+      "tests/learning-preferences-and-revision.test.js",
+      "tests/learning-record-quality.test.js",
+      "tests/learning-source-reader.test.js",
+      "tests/learning-ui.test.js",
+      "tests/learning-workflows.test.js",
+      "tests/library-support-ui.test.js",
+      "tests/lifecycle-saves.test.js",
+      "tests/local-origin.test.js",
+      "tests/membership.test.js",
+      "tests/navigation-diagnostics.test.js",
+      "tests/nonanatomy-core-promotion.test.js",
+      "tests/nonanatomy-core-staging.test.js",
+      "tests/nonanatomy-core-version-form.test.js",
+      "tests/notice-delivery-ledger.test.js",
+      "tests/notice-release-isolation.test.js",
+      "tests/openalex-pagination-refinement.test.js",
+      "tests/openalex-retry-after.test.js",
+      "tests/openalex.test.js",
+      "tests/operations.test.js",
+      "tests/operator-grants.test.js",
+      "tests/owner-identity.test.js",
+      "tests/owner-main-migration.test.js",
+      "tests/owner-privacy-ui.test.js",
+      "tests/owner-release.test.js",
+      "tests/owner-settings.test.js",
+      "tests/owner-transition.test.js",
+      "tests/paid-plan-preservation-contract.test.js",
+      "tests/paired-delivery-assets.test.js",
+      "tests/paper-details.test.js",
+      "tests/paper-learning-progress.test.js",
+      "tests/paper-pages-ui.test.js",
+      "tests/passkey-assistance.test.js",
+      "tests/passkey-close-ui.test.js",
+      "tests/passkey-close.test.js",
+      "tests/passkey-cutover-rehearsal.test.js",
+      "tests/passkey-main-promotion.test.js",
+      "tests/passkey-operator-journal-local.test.js",
+      "tests/passkey-operator.test.js",
+      "tests/passkey-recipient-ui.test.js",
+      "tests/passkey-recipient.test.js",
+      "tests/passkey-release-operations.test.js",
+      "tests/passkeys.test.js",
+      "tests/password-kdf.test.js",
+      "tests/portfolio-export-navigation.test.js",
+      "tests/portfolio-exports.test.js",
+      "tests/portfolio-reference-resolution.test.js",
+      "tests/portfolio.test.js",
+      "tests/premium-release-flags.test.js",
+      "tests/preview-auth.test.js",
+      "tests/preview-deploy-runner.test.js",
+      "tests/preview-entry.test.js",
+      "tests/privacy-inbox-pagination.test.js",
+      "tests/privacy-intake-transition.test.js",
+      "tests/privacy-operation-guardrails.test.js",
+      "tests/privacy.test.js",
+      "tests/private-beta-acceptance-gate.test.js",
+      "tests/private-beta-qa-receipt.test.js",
+      "tests/protected-appjs-rehearsal.test.js",
+      "tests/protected-preview-release.test.js",
+      "tests/provider-metadata-refinement.test.js",
+      "tests/publication-access.test.js",
+      "tests/publication-budget.test.js",
+      "tests/read-main-scoped-promotion-preflight.test.js",
+      "tests/readiness-ui.test.js",
+      "tests/reading-navigation-round4.test.js",
+      "tests/reading-tab-access.test.js",
+      "tests/record-controls.test.js",
+      "tests/record-workflows-round20-ui.test.js",
+      "tests/reference-manager-types.test.js",
+      "tests/references-refinement.test.js",
+      "tests/release-evidence-tools.test.js",
+      "tests/release-observation-provenance.test.js",
+      "tests/research-access-handoff.test.js",
+      "tests/research-api.test.js",
+      "tests/research-discovery-edges.test.js",
+      "tests/research-integrity.test.js",
+      "tests/research-pagination-ui.test.js",
+      "tests/research-reading-quality.test.js",
+      "tests/research-recovery.test.js",
+      "tests/research-reference-continuity.test.js",
+      "tests/research-workspace-roundtrip.test.js",
+      "tests/research.test.js",
+      "tests/resource-document-exports.test.js",
+      "tests/review-date.test.js",
+      "tests/review-preview-source-delta.test.js",
+      "tests/ris-portability.test.js",
+      "tests/run-hosted-billing-sandbox.test.js",
+      "tests/runtime-sender-probe.test.js",
+      "tests/search-workflow.test.js",
+      "tests/security-headers.test.js",
+      "tests/selector-parser-security.test.js",
+      "tests/signin-response.test.js",
+      "tests/signin-runner.test.js",
+      "tests/signin-scheduled.test.js",
+      "tests/signin-target.test.js",
+      "tests/sms-recovery.test.js",
+      "tests/static-asset-retention.test.js",
+      "tests/stripe-cancel-refund-entitlements.test.js",
+      "tests/stripe-cancel-refund-rehearsal.test.js",
+      "tests/stripe-cli-sandbox-transport.test.js",
+      "tests/stripe-clock-command.test.js",
+      "tests/stripe-clock-handler-local.test.js",
+      "tests/stripe-clock-lifecycle.test.js",
+      "tests/stripe-hosted-entry.test.js",
+      "tests/stripe-lifecycle-receipt.test.js",
+      "tests/stripe-portal-cancel.test.js",
+      "tests/stripe-sandbox-launch-contract.test.js",
+      "tests/stripe-sandbox-verify.test.js",
+      "tests/stripe-sandbox.test.js",
+      "tests/student-units.test.js",
+      "tests/study-source-integrity.test.js",
+      "tests/study.test.js",
+      "tests/support-ops-rehearsal.test.js",
+      "tests/support-page-ui.test.js",
+      "tests/support-release-readiness.test.js",
+      "tests/sync-pending-provenance.test.js",
+      "tests/sync-session-storage-safety.test.js",
+      "tests/tab-navigation.test.js",
+      "tests/teaching-and-revision-practical.test.js",
+      "tests/teaching.test.js",
+      "tests/trial-ui.test.js",
+      "tests/trial.test.js",
+      "tests/usability-ui.test.js",
+      "tests/verify-main-inactive-scoped-pair.test.js",
+      "tests/verify-promoted-scoped-preview.test.js",
+      "tests/verify-zero-percent-assets.test.js",
+      "tests/workspace-combine-fidelity.test.js",
+      "tests/workspace-cpd-report-ui.test.js",
+      "tests/workspace-identifier-search.test.js",
+      "tests/workspace-library-r8-ui.test.js",
+      "tests/workspace-reference-portability.test.js",
+      "tests/workspace-search-backup-continuity.test.js",
+      "tests/workspace-shell.test.js"
+    ],
+    "excluded": [
+      "anatomy-details.test.js",
+      "anatomy-geometry.test.js",
+      "anatomy-inventory.test.js",
+      "anatomy-practice.test.js",
+      "anatomy-review-pack.test.js",
+      "anatomy-selection.test.js",
+      "anatomy.test.js",
+      "regional-anatomy.test.js"
+    ]
+  },
+  "browser": {
+    "checks": 47,
+    "results": [
+      {
+        "name": "Crossref-notices-to-reference-dialog-and-plain-clipboard-fallback"
+      },
+      {
+        "name": "filtered-TXT-export-preserves-visit-notice"
+      },
+      {
+        "name": "workspace-focus-remains-blue",
+        "viewport": "desktop",
+        "color": "rgb(23, 103, 173)",
+        "width": "3px"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "account-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "data-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "report-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "reading-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "guide-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "desktop",
+        "dialog": "readiness-button"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "support"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "installation"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "privacy"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "storage"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "terms"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 1366,
+        "textScale": 1,
+        "page": "cancellation"
+      },
+      {
+        "name": "workspace-focus-remains-blue",
+        "viewport": "phone",
+        "color": "rgb(23, 103, 173)",
+        "width": "3px"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "account-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "data-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "report-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "reading-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "guide-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "phone",
+        "dialog": "readiness-button"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "support"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "installation"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "privacy"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "storage"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "terms"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 1,
+        "page": "cancellation"
+      },
+      {
+        "name": "workspace-focus-remains-blue",
+        "viewport": "large-text",
+        "color": "rgb(23, 103, 173)",
+        "width": "3px"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "account-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "data-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "report-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "reading-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "guide-button"
+      },
+      {
+        "name": "modal-reflow-and-keyboard-close",
+        "viewport": "large-text",
+        "dialog": "readiness-button"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "support"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "installation"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "privacy"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "storage"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "terms"
+      },
+      {
+        "name": "consistent-information-navigation",
+        "viewport": 390,
+        "textScale": 2,
+        "page": "cancellation"
+      },
+      {
+        "name": "Help-loading-feedback-before-delayed-document"
+      },
+      {
+        "name": "reload-clears-visit-only-Crossref-enrichment"
+      },
+      {
+        "name": "multi-account-owner-and-password-form-layout",
+        "viewport": "desktop",
+        "textScale": 1
+      },
+      {
+        "name": "multi-account-owner-and-password-form-layout",
+        "viewport": "phone",
+        "textScale": 1
+      },
+      {
+        "name": "multi-account-owner-and-password-form-layout",
+        "viewport": "large-text",
+        "textScale": 2
+      },
+      {
+        "name": "OpenAlex-existing-saved-paper-warning-to-citation-and-RIS"
+      }
+    ],
+    "pageErrors": [],
+    "runsCombined": true,
+    "scope": "Fictional APIs on loopback; outbound browser requests denied; no credential/session management",
+    "harnessCorrections": [
+      "Require keyboard modality before asserting a focus-visible outline; pointer focus does not require an outline.",
+      "Observe loading text before page navigation rather than letting a locator wait until the old document is gone.",
+      "RIS warning assertion is case insensitive; the original warning text was already present."
+    ],
+    "screenshotsInspected": [
+      "reference-preview.png",
+      "phone-account-button.png",
+      "large-text-password-form.png"
+    ],
+    "physicalDeviceEvidence": false
+  },
+  "referenceLimitsExplicit": [
+    "APA sentence-case/proper-noun judgement requires learner review",
+    "Same-author/year letters and ambiguous et al. disambiguation require complete-document manager",
+    "No automated NLM abbreviation verification",
+    "Actual Harvard access date required; never inferred",
+    "Crossref enrichment is visit-only, bounded to 64 results; durable history is not implemented"
+  ],
+  "rawLogs": {
+    "audit-original-findings-2026-12-12.log": {
+      "sha256": "243e6024da9400f3b0178ea4c628939623aeb7dc26f241535a8208ddbed1e7a4",
+      "bytes": 622,
+      "gzip": "audit-original-findings-2026-12-12.log.gz"
+    },
+    "audit-first-integrated-2026-12-12.log": {
+      "sha256": "3b124d0a214e0b0e4c618e3bc3e8e5b7651013abb80aa0b0c9ec1b363d9a1be0",
+      "bytes": 105984,
+      "gzip": "audit-first-integrated-2026-12-12.log.gz"
+    },
+    "audit-final-integrated-2026-12-12.log": {
+      "sha256": "73eb698b9db7e78ced6a4cc411182f2522532e603a1acacf9dc1640c369a8930",
+      "bytes": 104977,
+      "gzip": "audit-final-integrated-2026-12-12.log.gz"
+    }
+  },
+  "sourceSHA256": {
+    "sidekick/scripts/check-premium-refinement-local.mjs": "c5255a179c07838cc2c001c67777bd69467b2252ea66c40e72d9a8a0c8c9a5b4",
+    "sidekick/scripts/prepare-premium-refinement-release.mjs": "550c6610548e22efd21170065010b70cf915bb7af97f3cdc326b34e6514cfa72",
+    "sidekick/src/portfolio-exports.js": "681bbe6cbd84178000ae760e21d20c87fb8adcc67f9cf83831dd5789202c1a18",
+    "sidekick/tests/openalex.test.js": "4d7067e4e73451304afa6c62bed58781d167c7ddbb56c50c3c92ff99a096d81a",
+    "sidekick/web/app.js": "a12b78884f6396c5d63c1358feca205096f1227264947446a65264d7556836c6",
+    "sidekick/web/cancellation.html": "4c68d5dca044a0fa89b69d7ef27dc157110fdf092e2e88440444757b92b79681",
+    "sidekick/web/help.js": "080eae3f6c5af2533e28759d797f9a5eca10054ea4f6d1cb2126bd4ad928fdf5",
+    "sidekick/web/information.css": "53a886e40ce416fc107ddad3fb57bf0612897e2fde1e9c4d16048fa4bd27f05f",
+    "sidekick/web/installation.html": "5955ec161cdaa1236203936f6115d5eca8a4763092dd6f9cd871b74c2f691e48",
+    "sidekick/web/privacy.html": "6b7af952f560d1c74fcd925d15fa3a1d9c1a27bf5946dd1ced423490b936f24c",
+    "sidekick/web/references.js": "a33332aa8be2bf523aaf8c00e74d9f6a2db91ae66e5f5eab3c217681ebdb029f",
+    "sidekick/web/research.js": "453de91d031b39366894b3a49d92c3827692b0a9553df745e952984b50039499",
+    "sidekick/web/storage.html": "9655668678bc7be73fe12f71a87683f6a70a939dbab40bc510b9b0f38a8fefbe",
+    "sidekick/web/support.html": "109cf38e6deb5aa3cdcc777c6f2b5b394bbecb06269b5d3dca07a885eadf5690",
+    "sidekick/web/terms.html": "5c2d24f12c06af4d5592546ab7a664082ccd1492275e07aee90cdafb485a9b61",
+    "sidekick/worker/crossref.js": "181134f4c984f77e150b841ef03589068f70deaf4e769b411229f17ef117c1e8",
+    "sidekick/worker/openalex.js": "f6707373839749e18b8c2f355518b6de711a78e1d4c51d96c42366ca81258be3",
+    "sidekick/worker/research.js": "f0f8cf7c11c0f5fe701675040043d9922ca8a92427eb4eaad14a3c8f72882ead",
+    "sidekick/worker/provider-cooldown.js": "2c577a02c192bef7c8e260991d4aa00945b5aee205613d5e8e9965b5b5fcf7a9",
+    "sidekick/tests/audit-provider-corrections.test.js": "cfa9cf7e90163c2caf1293d3d23914633b2b791564910e4eae50572ea43abd6b",
+    "sidekick/tests/audit-reference-corrections.test.js": "60ea14e87136734a141cb1ab41ead829c231caea87d61ee18ed27b1876f5fd88"
+  },
+  "acceptedPremiumRecordSHA256": "0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc",
+  "deployedVersionPreserved": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "rollbackPreserved": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb",
+  "cloudRequests": 0,
+  "newHostedResources": 0,
+  "schemaChanges": false,
+  "authenticationChanges": false,
+  "providerActivation": false,
+  "additionalSpendGBP": 0
+}

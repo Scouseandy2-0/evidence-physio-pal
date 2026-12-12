@@ -247,7 +247,7 @@ export function toRIS(papers) {
     field('DA', date?.ris);
     field('VL', risText(p.volume));
     field('IS', risText(p.issue));
-    const pages = risText(p.pages);
+    const pages = risText(p.pages)||risText(p.articleNumber);
     // Split only clear two-endpoint ranges; article numbers and complex
     // pagination keep their full source value rather than synthesising a page.
     const range = /^([a-z]*\d+[a-z]*)\s*[-\u2010-\u2015\u2212]\s*([a-z]*\d+[a-z]*)$/i.exec(pages);
@@ -260,6 +260,8 @@ export function toRIS(papers) {
       field('AN', p.pmid);
     } else if(doiURL(p.doi))field('UR',doiURL(p.doi));
     if (p.retracted===true) field('N1', retractionNotice);
+    if(p.authorsTruncated===true||p.openAlexURL)field('N1','Author list may be incomplete. Verify the complete byline at the original source.');
+    for(const warning of (Array.isArray(p.publicationWarnings)?p.publicationWarnings:[]).slice(0,32))field('N1',risText(warning));
     lines.push('ER  - ');
     return lines.join('\r\n');
   });
@@ -304,7 +306,20 @@ export function openAlexDOIPaper(p, now = new Date()) {
 // Keep earlier pages and upgrade a duplicate retraction warning without replacing
 // the saved paper or mixing an unrelated provider's records.
 export function mergeOpenAlexPapers(prior,incoming){
- const result=prior.map(p=>({...p}));
- for(const paper of incoming){const existing=result.find(p=>p.id===paper.id||(p.doi&&paper.doi&&p.doi.toLowerCase()===paper.doi.toLowerCase())||(p.pmid&&paper.pmid&&p.pmid===paper.pmid));if(existing){if(paper.retracted===true)existing.retracted=true;}else if(result.length<24)result.push({...paper});}
- return result;
+ const rows=[];
+ const keys=p=>new Set([...(Array.isArray(p.openAlexIDs)?p.openAlexIDs.filter(id=>typeof id==='string'&&/^https:\/\/openalex\.org\/W[1-9]\d{0,19}$/.test(id)).slice(0,64).map(id=>'id:'+id):[]),p.id&&'id:'+p.id,p.doi&&'doi:'+p.doi.toLowerCase(),p.pmid&&'pmid:'+p.pmid].filter(Boolean));
+ for(const paper of [...prior,...incoming]){
+  const aliases=keys(paper),matches=rows.filter(row=>[...aliases].some(k=>row.aliases.has(k)));
+  if(!matches.length){rows.push({paper:{...paper},aliases});continue;}
+  const first=matches[0];
+  for(const other of [paper,...matches.slice(1).map(r=>r.paper)]){
+   if(other.retracted===true)first.paper.retracted=true;
+   if(!first.paper.doi&&other.doi)first.paper.doi=other.doi;
+   if(!first.paper.pmid&&other.pmid)first.paper.pmid=other.pmid;
+   if(other.authorsTruncated===true)first.paper.authorsTruncated=true;
+  }
+  for(const k of aliases)first.aliases.add(k);
+  for(const row of matches.slice(1)){for(const k of row.aliases)first.aliases.add(k);rows.splice(rows.indexOf(row),1);}
+ }
+ return rows.slice(0,24).map(row=>{const ids=[...row.aliases].filter(k=>k.startsWith('id:')).map(k=>k.slice(3)).slice(0,64);return {...row.paper,...(ids.length>1?{openAlexIDs:ids}:{})};});
 }

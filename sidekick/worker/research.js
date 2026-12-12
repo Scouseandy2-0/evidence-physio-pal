@@ -1,5 +1,6 @@
 import {lookupCrossrefStatus} from './crossref.js';
-import {openAlexQuery,openAlexResults,reserveOpenAlex,deferOpenAlex,OPENALEX_MAX_PAGES} from './openalex.js';
+import {openAlexQuery,openAlexResults,reserveOpenAlex,deferOpenAlex,OPENALEX_MAX_PAGES,OPENALEX_BUDGET_BUCKET} from './openalex.js';
+import {providerRetryAfter,providerCooldown} from './provider-cooldown.js';
 import { publicationBudget } from './publication-budget.js';
 import { buildQuery, identifyPaper, europePMCSearchURL, validPublicationData, publicationDateRange, publicationWords } from '../web/research.js';
 import { publicationAccess } from './publication-access.js';
@@ -192,7 +193,7 @@ async function openAlexSearch(request,env,input) {
   if (ready && ready.until>Date.now() && (!secret || !JSON.stringify(ready.papers).includes(secret))) return reply(ready.papers);
   if(ready)openAlexExactCache.delete(key);
   try {
-    if (!await reserveOpenAlex(env.DB)) return openAlexFailure('OPENALEX_APP_LIMIT',429);
+    if (!await reserveOpenAlex(env.DB)) return openAlexFailure('OPENALEX_APP_LIMIT',429,await providerCooldown(env.DB,OPENALEX_BUDGET_BUCKET));
   }catch{return openAlexFailure('OPENALEX_APP_BUDGET');}
 
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
@@ -210,10 +211,10 @@ async function openAlexSearch(request,env,input) {
     if(!response.ok){
       void response.body?.cancel().catch(()=>{});
       if(response.status>=300&&response.status<400) return openAlexFailure('OPENALEX_UPSTREAM_REDIRECT');
-      if(response.status===429){
-        const raw=response.headers.get('retry-after'),now=Date.now(),until=Number(raw)>0?now+Number(raw)*1000:Date.parse(raw??'');
-        if(Number.isFinite(until)&&until>now){const seconds=Math.min(1800,Math.max(1,Math.ceil((until-now)/1000)));try{await deferOpenAlex(env.DB,seconds,now);}catch{return openAlexFailure('OPENALEX_APP_BUDGET');}return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429,seconds);}
-        return openAlexFailure('OPENALEX_UPSTREAM_LIMIT',429);
+      if(response.status===429||response.status===503){
+        const now=Date.now(),seconds=providerRetryAfter(response.headers.get('retry-after'),now);
+        try{await deferOpenAlex(env.DB,seconds,now);}catch{return openAlexFailure('OPENALEX_APP_BUDGET');}
+        return openAlexFailure(response.status===429?'OPENALEX_UPSTREAM_LIMIT':'OPENALEX_UPSTREAM_HTTP_5XX',response.status,seconds);
       }
       if(response.status===401||response.status===403){
         if(response.headers.get('cf-mitigated')==='challenge') return openAlexFailure('OPENALEX_EDGE_CHALLENGE');

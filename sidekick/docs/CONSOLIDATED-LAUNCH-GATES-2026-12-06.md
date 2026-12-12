@@ -1,5 +1,52 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Implementation Status 2 · audit correction checkpoint · 12 December 2026
+
+Resumed at remote branch head `64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb`;
+no newer branch work was present. The accepted premium release record remains
+`0c0915316f32dc6ff3935a061bf19e41d4abdb864e3aac6fe5fb4273ac7650bc`.
+The preceding “all actionable changes” statement describes that older batch;
+the independent findings below required a further local correction. No accepted
+release/evidence file, approved career schema/candidate, deployed version or floor
+was overwritten. Source changes below are not hosted or physical-device fixes.
+
+| Existing programme area / audit finding | New local correction or explicit limit |
+| --- | --- |
+| §12–13 OpenAlex authors and deduplication | Request provider truncation flag; disclose both provider and local eight-author limits. Merge within and across pages, including DOI/PMID bridges and known work-ID aliases, without weakening retraction flags. Clarify 24-result window versus exhaustive search, and provider-reported OA versus entitlement. |
+| §12–13 Provider overload | Both 429 and 503 persist Retry-After fences, including HTTP dates, long delays and UTC day crossings. No arbitrary thirty-minute shortening, automatic replay, quota increase or keyless fallback was added. Repeated local refusal reports the remaining fence. |
+| §12,18 Reference accuracy | Remove duplicate book punctuation, normalise simple edition spellings and retain author/editor roles. Alphabetical styles compare the full known byline, then year/title; numeric styles retain selected order. Preserve distinct article numbers. |
+| §12,18 Citation limitations | APA title capitalisation is preserved with an explicit sentence-case/proper-noun/abbreviation check; automatic proper-noun identification is unsupported. Same-author/year letters and ambiguous et al. disambiguation are explicitly unsupported and delegated to a complete-document reference manager. Raw/incomplete bylines cannot establish correct name ordering. |
+| §12,18 Leeds Harvard / abbreviations | Online pattern includes [Online], access-date placeholder and DOI/URL; actual access date must be supplied by the learner and is never invented from export time. Crossref short-container-title is a candidate, not NLM verification. Vancouver/AMA retain the full journal name and a visible warning unless NLM provenance is explicitly present. No automatic journal-abbreviation lookup is claimed. |
+| §12,18 Publication warnings / copying / exports | Book and unsupported-type warnings are retained as well as journal warnings. Exact DOI notices strengthen visit metadata and appear in rich/plain full-reference copying, TXT/Word/PDF and RIS Notes. Rich text contains escaped text/emphasis only; HTML denial falls back to plain text. TXT now uses the same ordered sections as actual documents; Word references have hanging indentation. |
+| §12,20 Crossref persistence | Current enrichment is bounded and visit-only, with explicit reload/sign-out/recheck guidance. Durable metadata or notice history is not implemented and would need a reviewed schema/retention/rollback decision. |
+| §21 Visual and help | Shared blue presentation retained. Six information pages share labelled footer navigation/current-page state and touch-friendly summaries. Account/data/report/reading/guide/review dialogs checked at desktop, phone and 200% text. Blue keyboard focus remains; the original hosted Help-delay/red-outline causes are not established from local emulation. Existing loading feedback is checked without removing focus safeguards. Local release label updated. |
+| §26 Provider cost/capacity | [Existing capacity record updated](COMMERCIAL-CAPACITY-AND-NEXT-PREVIEW-2026-12-05.md#provider-audit-update--12-december-2026) for 5/10/20/50/100 daily active users, published free API costs and an official OpenAlex service-terms/data-reuse tension. Current shared pilot caps cannot guarantee 20–100 active users' sample demand. No provider permission gate waived. |
+
+Source checks use official [APA sentence-case guidance](https://apastyle.apa.org/style-grammar-guidelines/capitalization/sentence-case),
+[APA journal examples](https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references),
+[APA same-author/year rules](https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/same-year-author),
+[APA book/chapter guide](https://apastyle.apa.org/instructional-aids/reference-guide.pdf),
+[Leeds online journal pattern](https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article),
+[NLM Citing Medicine](https://www.ncbi.nlm.nih.gov/sites/books/NBK7282/) and
+[Oxford's journal-specific AMA instructions](https://academic.oup.com/biomedgerontology/pages/General_Instructions_1).
+These checks and fictional examples are developer evidence, not an independent
+style expert's approval or assurance that every deposited reference is complete.
+The named six-author Vancouver and AMA variants remain visible; institutional
+requirements take precedence. Human reference-format review remains open.
+
+[Local correction receipt](../qa/evidence/audit-corrections-local-2026-12-12.json)
+records original-checkpoint reproductions, 47 targeted Chromium observations and a
+new complete changed-source run: 182 files, 973 reported checks, 971 passed, zero
+failed, two optional career-package planning checks skipped. Eight anatomy files
+were explicitly excluded; the three non-anatomy core release tests were included.
+An initial security source-drift assertion led to separating provider helpers into
+their own module, restoring the pinned shared security source without altering its
+guard. Both initial and final logs are retained. This clean run is for the new
+source, not a retrospective clean-run claim about `64dd3379…`.
+Successor release pins follow after exact-module assembly. Original 938-check evidence,
+104 browser checks, 144-file package and the failed integrated run/64-check repair
+retain their original scope. No full clean rerun of that older checkpoint is claimed.
+
 ## Premium integrated artifact ready for separate hosted decision · 12 December 2026
 
 Local source `716bb6201605e08e9a4749b41d8298e240c76b7e` now produces one

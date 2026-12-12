@@ -49,7 +49,7 @@ test('SQL reserves a global 4/min and 40/UTC day across module instances',async 
 
 const post=(body,authenticated=true,origin='https://app.example')=>new Request('https://app.example/api/research',{method:'POST',headers:{origin,'sec-fetch-site':'same-origin','content-type':'application/json',...(authenticated?{'oai-authenticated-user-id':'fixture-user','oai-authenticated-user-email':'fixture@example.invalid'}:{})},body:JSON.stringify({provider:'openalex',term:'shoulder',...body})});
 test('feature is off by default, cross-origin and anonymous requests cannot call provider; no DB fails closed',async t=>{
- const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw Error('not expected');};t.after(()=>globalThis.fetch=old);
+ const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;let now=Date.now();t.mock.method(Date,'now',()=>now);globalThis.fetch=async()=>{calls++;throw Error('not expected');};t.after(()=>globalThis.fetch=old);
  assert.equal((await researchAPI(post({}),{DB})).status,503);
  assert.equal((await researchAPI(post({},false),{DB,OPENALEX_PILOT:'true'})).status,401);
  assert.equal((await researchAPI(post({},true,'https://external.example'),{DB,OPENALEX_PILOT:'true'})).status,403);
@@ -59,14 +59,15 @@ test('feature is off by default, cross-origin and anonymous requests cannot call
  assert.equal(calls,0);
 });
 test('a provider error consumes a slot, never retries or forwards identities, and excess calls never leave the Worker',async t=>{
- const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;
+ const {DB}=fixture(t);const old=globalThis.fetch;let calls=0;let now=Date.now();t.mock.method(Date,'now',()=>now);
  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url.hostname,'api.openalex.org');assert.deepEqual(options.headers,{accept:'application/json'});assert.equal(options.credentials,'omit');assert.equal(options.redirect,'manual');return calls===1?new Response('',{status:429}):Response.json({results:[record]});};
  t.after(()=>globalThis.fetch=old);
  const env={DB,OPENALEX_PILOT:'true'};
  assert.equal((await researchAPI(post({}),env)).status,429);
- for(let i=0;i<3;i++){const r=await researchAPI(post({}),env);assert.equal(r.status,200);assert.equal((await r.json()).papers[0].pmid,'123');}
+ assert.equal((await researchAPI(post({}),env)).status,429);assert.equal(calls,1);now+=60001;
+ for(let i=0;i<4;i++){const r=await researchAPI(post({}),env);assert.equal(r.status,200);assert.equal((await r.json()).papers[0].pmid,'123');}
  assert.equal((await researchAPI(post({}),env)).status,429);
- assert.equal(calls,4);
+ assert.equal(calls,5);
 });
 
 test('bounded exact metadata cache avoids provider quota writes but respects no-store and per-account controls',async t=>{

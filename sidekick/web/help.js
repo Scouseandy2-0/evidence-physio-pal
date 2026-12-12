@@ -1,5 +1,5 @@
 import {formatNavigationDiagnostics,navigationRoute} from './navigation-diagnostics.js';
-export const appRelease = '2026-12-11-premium-refinement-local';
+export const appRelease = '2026-12-12-audit-corrections-local';
 export const guideKey = 'physiosidekick.guide.hidden.v1';
 export function guideProgress(workspace = {}) {
   const has = key => Array.isArray(workspace?.[key]) && workspace[key].length > 0;

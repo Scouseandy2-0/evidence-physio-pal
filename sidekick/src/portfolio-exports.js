@@ -67,6 +67,7 @@ export async function documentPDF(sections,title) {
 export async function documentWord(sections,title) {
  const children=sections.flatMap(s=>s.text.split(/\r\n|\r|\n/).map((line,index)=>new Paragraph({
   ...(s.kind==='title'?{heading:HeadingLevel.TITLE}:s.kind==='heading'?{heading:s.level===2?HeadingLevel.HEADING_2:HeadingLevel.HEADING_1}:{}),
+  ...(s.kind==='reference'?{indent:{left:360,hanging:360}}:{}),
   keepNext:s.kind==='heading'||s.kind==='label',spacing:{before:index===0&&(s.kind==='heading'||s.kind==='label')?160:0,after:100},
   children:s.url?[new ExternalHyperlink({link:s.url,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.jump?[new InternalHyperlink({anchor:s.jump,children:[new TextRun({text:line,style:'Hyperlink'})]})]

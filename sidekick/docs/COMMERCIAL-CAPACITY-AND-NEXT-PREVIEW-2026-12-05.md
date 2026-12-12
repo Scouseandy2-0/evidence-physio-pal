@@ -1,6 +1,70 @@
 # Commercial capacity and next protected preview
 5 December 2026 · estimates, not measured production capacity or a revenue forecast. Existing protected preview stays on 49165ebf until separately authorised. No fees, migrations, credentials, live billing, learner records or public deployment changed.
 
+## Provider audit update · 12 December 2026
+
+This update supersedes older provider-demand assumptions for the new local source.
+Neither provider is activated in the deployed app. These are arithmetic scenarios,
+not measured hosted performance, guaranteed concurrency or a new allowance approval.
+
+| Daily active users | OpenAlex calls per user if equally shared (40/day) | Crossref checks per user if equally shared (30/day) | Three OpenAlex pages + two uncached DOI checks per user: demand OA / CR |
+| --- | --- | --- | --- |
+| 5 | 8 | 6 | 15 / 10: within daily caps |
+| 10 | 4 | 3 | 30 / 20: within daily caps |
+| 20 | 2 | 1.5 | 60 / 40: both exceed caps |
+| 50 | 0.8 | 0.6 | 150 / 100: both exceed caps |
+| 100 | 0.4 | 0.3 | 300 / 200: both exceed caps |
+
+Every page consumes one request even if duplicates reduce displayed results.
+OpenAlex permits four starts/minute globally; Crossref spaces starts by 15 seconds.
+There is no automatic queue or fairness allocation. A burst can be refused before
+the daily budget is exhausted, and a few heavy users can consume it. Failed upstream
+calls consume reservations too. Header-permitted process caches can reduce exact
+lookup traffic, but cold isolates/restarts and absent cache directives mean cache
+savings cannot be assumed. Ordinary Europe PMC/PubMed research and saved records
+remain separate fallbacks. Keep both current caps unchanged. The current design is
+a controlled pilot capacity, not evidence that either optional provider can support
+100 active users reliably. No paid upgrade is recommended or purchased here.
+
+The current [OpenAlex pricing](https://help.openalex.org/access/pricing/) reports
+one free $1/day budget per app/person/organisation, reset at UTC midnight, with no
+payment method required. Its [operation costs](https://help.openalex.org/access/example-costs/)
+list keyword search at $1/1,000 requests and non-search filtered lists at $0.10/1,000.
+Thus 40 keyword pages represent $0.04 of free daily usage; 40 exact filtered-list
+calls represent $0.004. Our exact-ID implementation uses a filtered list, not the
+free singleton endpoint. These are published usage equivalents, not charges incurred
+or a guarantee about this account. No reranking, PDF download, prepaid credits,
+extra accounts, key rotation for quota evasion or paid plan is used.
+
+[OpenAlex authentication guidance](https://help.openalex.org/api/authentication/)
+supports a server-side bearer header and one key for a multi-user app. Preserve the
+existing approved key, no new registration or keyless workaround. Its data-reuse
+pricing guidance explicitly permits commercial CC0 metadata reuse. However the
+linked [2 October 2026 service terms](https://openalex.org/OpenAlex_termsofservice.pdf)
+contain broader access/reproduction restrictions, without an explicit CC0 exception
+in that PDF. Record this official-source tension for the existing commercial/provider
+permission gate; do not infer legal clearance or contact the supplier here. CC0
+metadata is not a licence to the linked full-text articles.
+
+[Crossref's REST guidance](https://www.crossref.org/documentation/retrieve-metadata/rest-api)
+permits metadata use for any purpose, with separate abstract copyright caveats.
+The implementation excludes abstracts from bibliographic enrichment. Its
+[access/best-practice guidance](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/)
+recommends polite identification, caching, respecting rate/concurrency headers and
+backoff. Published polite DOI capacity is higher than our cap; that does not authorise
+raising it or establish service-level guarantees. Paid Metadata Plus is unnecessary
+for the currently authorised pilot scope.
+
+Crossref metadata and notices remain **visit-only**, up to 64 DOI results in the
+browser; sign-out/account change/reload clears them. Earlier notices strengthen the
+current visit's citations, rich/plain copying, TXT/Word/PDF and RIS Notes and are not
+silently cleared by a later unknown result. The server's existing bounded process
+cache honours provider cache directives and is not durable storage. A later visit
+requires a deliberate repeat lookup to enrich a reference. Durable bibliographic or
+notice snapshots would require an explicitly reviewed workspace/schema/retention
+change and compatible rollback; none was made. Saved index retraction flags remain
+in their existing record format. No background refresh or monitoring was added.
+
 ## Design assumptions and scenarios
 
 Under £7.99/month, use charge counts, not impressions. Model paid users separately from free-tier users, trials and any other Workers on the Cloudflare account. To show that account sharing matters, the Worker figures include an illustrative 2,000 requests/day for other traffic, **not a measured baseline**. Replace that with real account telemetry before signing off.
