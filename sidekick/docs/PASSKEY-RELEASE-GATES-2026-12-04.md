@@ -1,3 +1,22 @@
+# Current passkey hold · reconciled 12 December 2026
+
+The current accepted protected deployment is `8e5e9152-beda-46c1-8514-1da1b4c9df39`,
+with compatible core floor `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`. Version identifiers
+in the 4 December history below are historical, not current promotion targets.
+Premium R2/R3 and the new local provider/career capability review preserve sealed
+authentication; none activates passkeys, changes password KDF/security, grants new
+recovery channels or migrates credentials. Do not deploy raw branch auth source.
+
+Retain the completed QA-RP/device and operator tests. The remaining main-realm gates
+are genuine blockers: independently pre-established recovery for every existing
+account, usable private delivery and durable serialized operator reconciliation,
+exact main RP/native acceptance, bounded Free-tier CPU evidence, compatible
+post-activation rollback and independent security review. No new main auth candidate
+can be accepted merely by re-running the old pilot. No new contact mapping, fresh
+OTP or working owner session substitutes for every-account continuity. Preserve
+current passwords, sessions and recovery until the separately reviewed auth release
+can meet these gates. No owner credential, enrollment or new pairing is requested.
+
 # Remaining passkey release gates — 4 December 2026
 
 Decision: MAIN PROMOTION BLOCKED. Preparation is not rollout approval. The current

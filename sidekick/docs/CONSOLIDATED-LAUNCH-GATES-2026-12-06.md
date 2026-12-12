@@ -1,5 +1,21 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Remaining permission, warning-retention and authentication reviews
+
+The existing [capacity record](COMMERCIAL-CAPACITY-AND-NEXT-PREVIEW-2026-12-05.md)
+now contains a precise unsent OpenAlex clarification draft covering free-key paid-app
+API access, CC0/service-terms precedence, saved metadata/warning exports and no paid
+overage. No outreach, terms acceptance or change to the 5/10/20/50/100 scenarios.
+The [reference continuity record](RESEARCH-REFERENCE-CONTINUITY-2026-12-05.md)
+sets out a minimal account-isolated warning-ledger option with provenance, monotonic
+warnings, bounded retention/export/deletion and a warning-aware rollback. It is a
+proposal, not implemented storage; exact schema/privacy/behaviour review is required
+before approval or any automatic record change. The career approval does not apply.
+[Passkey gates](PASSKEY-RELEASE-GATES-2026-12-04.md) now distinguish current core
+versions from historical auth targets and preserve accepted pilots. Every-account
+independent recovery, main-RP/native/CPU and independent security evidence remain
+unmet; no password, recovery or enrollment control was weakened or activated.
+
 ## Provider/career-capable consolidated review candidate · local only · 12 December 2026
 
 [Exact capability review record](../release/provider-career-capable-review-2026-12-12/release.json)

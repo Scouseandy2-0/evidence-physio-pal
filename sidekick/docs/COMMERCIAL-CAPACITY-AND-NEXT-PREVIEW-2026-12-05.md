@@ -1,6 +1,50 @@
 # Commercial capacity and next protected preview
 5 December 2026 · estimates, not measured production capacity or a revenue forecast. Existing protected preview stays on 49165ebf until separately authorised. No fees, migrations, credentials, live billing, learner records or public deployment changed.
 
+## Prepared OpenAlex clarification · owner approval required before sending
+
+This is a draft only, based on the official-source tension recorded below; no
+supplier was contacted and no terms were accepted. The existing 5/10/20/50/100
+capacity calculations and current caps remain unchanged.
+
+**Subject:** Clarification of free API use and CC0 metadata in a subscription education app
+
+Hello OpenAlex team,
+
+We are developing PhysioSidekick, an educational research and professional-learning
+app for physiotherapists and students. It is currently a private protected preview;
+we may later offer free and paid subscriptions. We would use one organisation's
+existing server-side API key, with application limits of 40 requests per day and
+four per minute. We are not proposing full-text downloads, article redistribution,
+AI reranking, multiple accounts or additional paid capacity.
+
+Your pricing/data-reuse guidance describes commercial reuse of CC0 metadata, while
+the linked service-terms PDF dated 2 October 2026 appears to apply broader access
+and reproduction restrictions. Before any commercial use, please clarify in writing:
+
+1. May a free-key multi-user subscription app query the API and display bibliographic
+   metadata, publication-status warnings and provider-reported open-access links?
+2. May users save that metadata and warning provenance in their private account,
+   return to it on later visits, and export their selected bibliographic references
+   in TXT, Word, PDF and RIS? We would not infer full-text entitlement or reuse rights.
+3. Which service-terms provisions apply to those activities, how do they interact
+   with CC0 metadata reuse, and are any attribution, retention, caching, redistribution
+   or branding conditions required beyond the published guidance?
+4. Please confirm the applicable free usage budget and operation costs for our
+   existing organisation key, and whether usage can remain strictly free with no
+   payment method, purchased credits or automatic paid overage.
+
+A written response identifying the applicable current terms would help us keep the
+commercial release gate closed until permission and zero-cost suitability are clear.
+
+Thank you,
+Andrew Lockhart
+PhysioSidekick
+
+Do not send this draft, register another key or follow up without the owner's
+specific outreach instruction. A draft or metadata licence alone is not service
+permission, full-text licensing or commercial launch approval.
+
 ## Provider audit update · 12 December 2026
 
 This update supersedes older provider-demand assumptions for the new local source.
