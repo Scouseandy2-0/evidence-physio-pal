@@ -1,0 +1,43 @@
+{
+  "kind": "minimal-doi-workflow-correction-specification",
+  "date": "2026-12-12",
+  "basisSource": "f9667a7d59883c672255fc9e6f7326a8984918f4",
+  "R6ReleaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "implementedInR6": false,
+  "restriction": {
+    "workspaceSeam": "scripts/prepare-main-typed-rollback-floor.mjs: wrapped(env) fixes DOI_WORKSPACE false below immutable sign-in guards",
+    "researchSeam": "The scoped research wrapper and later premium research addon preserve a false DOI-workspace capability independently of provider availability",
+    "applicationGuard": "worker/api.js refuses NEW DOI-only saved/appraisal/reflection identities while disabled, but preserves reads, edits, export and removal of existing identities",
+    "clientProtocol": "doiWorkspaceVersion=1 required whenever either prior or proposed workspace contains DOI records; stale revisions still refuse writes",
+    "separateLearningGuard": "learningSourceVersion=1 protects existing typed teaching/revision snapshots; new DOI teaching/revision sources remain paused and are outside this minimum correction"
+  },
+  "originalRationale": "Reader-first rollout: old validators/clients could not safely write mixed PMID/DOI data. Compatible read/write/export floor and protocol guards must precede explicit creation approval. No schema migration or database restore is needed.",
+  "minimumCandidate": [
+    "Derive only from exact R6 source/modules. Do not build loose branch authentication or remove validator/protocol guards.",
+    "Replace only the identified current workspace and research-capability wrappers with explicit server-only DOI_WORKSPACE === true-string opt-in, default false. Do not blanket-replace archived copies or every false flag.",
+    "Keep OpenAlex key/caps, Crossref spacing/caps, shared account limits, all other sync/auth/billing defaults and student/professional entitlements unchanged.",
+    "Keep paired client capability display consistent with the actual server save policy; a provider switch must not falsely advertise DOI saving.",
+    "Use exact DOI syntax/canonical identity and matching OpenAlex provenance. No inferred PMID, author names, access date, full-text entitlement or research-quality claim.",
+    "Reuse existing DOI-capable saved-paper, reading-list, appraisal, reference and CPD/export functions; preserve notes, collections, source warnings and existing PMID records.",
+    "Reuse conservative duplicate reconciliation: exact identity/unambiguous DOI only; conflicting known PMIDs stay separate and require review.",
+    "Pair with an exact compatible DOI-capable floor that forces NEW creation off while preserving existing mixed data. Never use the historical pre-DOI Worker or restore an older database.",
+    "Keep persistent warning ledger outside this candidate: current visit warnings and persisted source snapshots continue unchanged. Ledger alias/link/quota/retention implementation needs its own approval."
+  ],
+  "focusedVerificationRequired": [
+    "Exact changed-wrapper fingerprint and non-wrapper byte identity; false/missing/boolean flags cannot enable saves",
+    "Fictional discovery to exact DOI identity to saved library/reading list to appraisal to CPD reflection and Word/PDF/RIS reference export",
+    "Case-insensitive duplicate DOI/PMID reconciliation without note loss; conflicting PMIDs and forged provider provenance rejected",
+    "Reload, same-account continuation, foreign-account writes, stale tabs and pre-protocol clients",
+    "Retraction/truncation/incomplete metadata warnings and selected-list citation safeguards survive each step",
+    "Same-database candidate to compatible flags-off floor: existing record edit/read/export preserved, new DOI creation refused, return to candidate preserves all records",
+    "No provider requests, schema changes, billing activation, new dependencies/fonts or academic redesign during local verification"
+  ],
+  "preservedEvidence": [
+    "docs/DOI-WORKSPACE-CHECKPOINT-2026-12-05.md",
+    "docs/DOI-ROLLBACK-AND-HOSTED-QA-2026-12-05.md: accepted ten packaged local Workerd checks; not repeated",
+    "tests/doi-only-workspace.test.js and existing DOI/status/reconciliation tests",
+    "R6 accepted source regression and exact typed compatible floor"
+  ],
+  "approvalState": "Correction requirements established; no active-module patch, release rebuild, staging, hosted DOI saves or feature activation performed. New compatible candidate/activation remains separately reviewable.",
+  "additionalSpendGBP": 0
+}

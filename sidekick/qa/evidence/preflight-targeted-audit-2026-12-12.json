@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "basisSource": "f9667a7d59883c672255fc9e6f7326a8984918f4",
+  "scope": "Bounded adversarial implementation review, not independent third-party security signoff or genuine Cloudflare access",
+  "script": "scripts/r6-cloudflare-readonly-preflight.mjs",
+  "scriptSHA256": "cea003d29842c21f4c1eb3ac2227d254a39f9cc82f418eb7a23e9152caf63fb3",
+  "node": "v24.24.0",
+  "originalSevenPreserved": {
+    "checks": [
+      "Only three fixed read-only commands; secret/plain binding values and DDL text omitted from report",
+      "Stops safely on changed-version with no fallback/auth attempt",
+      "Stops safely on wrong-DB with no fallback/auth attempt",
+      "Stops safely on billing-open with no fallback/auth attempt",
+      "Stops safely on missing-journal with no fallback/auth attempt",
+      "One failed credential/API read stops immediately; no repeated call",
+      "Owner runner requires separate approval and cached pinned Wrangler, sets CI and never installs or requests login"
+    ],
+    "cases": 7,
+    "contractFixturesOnly": true,
+    "realWranglerInvoked": false,
+    "credentialsRead": false,
+    "cloudflareRequests": 0,
+    "workRestrictionResolved": false
+  },
+  "additionalAuditCases": {
+    "checks": [
+      "EXISTING_AUTHENTICATION_UNAVAILABLE",
+      "AUTHORISATION_OR_ACCESS_DENIED_CAUSE_UNCONFIRMED",
+      "NETWORK_OR_TLS_FAILURE_REPORTED",
+      "PLATFORM_POLICY_RESTRICTION_REPORTED",
+      "READ_TIMEOUT_OR_TERMINATION_CAUSE_UNCONFIRMED",
+      "READ_FAILURE_UNCLASSIFIED",
+      "Version and actual vendor auth guard fingerprint both required"
+    ],
+    "cases": 7,
+    "realCLIExecuted": false,
+    "realCloudflareAccessEstablished": false,
+    "credentialRefreshImplication": "Official refresh can use/write an existing grant; CI is not a prohibition on credential-cache writes. No manual refresh, new login or pairing is attempted."
+  },
+  "corrections": [
+    "Check actual previously tested auth-function fingerprint as well as exact Wrangler version",
+    "Matching-version fingerprint failure stops immediately, not swallowed as a missing-cache result",
+    "Conservatively distinguish auth, permission/ambiguous 403, explicit policy report, network/TLS, timeout and unclassified failures without raw diagnostics",
+    "Report remote non-mutation separately from possible official credential-cache refresh and local log writes"
+  ],
+  "automaticRefresh": "May use existing refresh grant, send official refresh request and update local cache. No new interactive login/pairing/manual refresh loop. Separate approval must cover this implication.",
+  "supersedesOlderPreparedOwnerScript": true,
+  "realCLIExecuted": false,
+  "credentialsRead": false,
+  "cloudflareRequests": 0,
+  "deploymentOrDatabaseMutation": false,
+  "applicationSourceChanged": false,
+  "R6ReleaseChanged": false,
+  "additionalSpendGBP": 0
+}

@@ -137,7 +137,11 @@
       "D1 migration names and billing predecessor schema SHA-256 only; no user records"
     ],
     "cachedPinnedWranglerOnly": "4.169.1; stop if absent, never install or run npx",
-    "oneAttemptPerStage": "No repeated reads; stop on first auth/read/shape/version/binding mismatch. Existing credential refresh may be used by official CLI under CI; no new login flow."
+    "oneAttemptPerStage": "No repeated reads; stop on first auth/read/shape/version/binding mismatch. Existing credential refresh may be used by official CLI under CI; no new login flow.",
+    "preparedPreflightSHA256": "cea003d29842c21f4c1eb3ac2227d254a39f9cc82f418eb7a23e9152caf63fb3",
+    "actualVendorAuthGuardFingerprintRequired": "85bef58053f84f81fed33e51b94335521671a14142be7fa18e0351a89cc725c6",
+    "implementationReview": "qa/evidence/preflight-targeted-audit-2026-12-12.json",
+    "refreshAndLocalWrites": "Official existing-grant refresh and local CLI logs may occur; no remote deployment/database mutation. Supersedes older owner copy; no execution approved yet."
   },
   "phaseA": {
     "flags": "All optionals false",
