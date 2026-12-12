@@ -1,11 +1,38 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Cloudflare read-only check correction · 12 December 2026
+
+The owner reports that the suggested interactive `whoami` command opened a
+Cloudflare login page. Stop/cancel that invocation; no additional login, token,
+pairing code or owner command is requested. Usable Mac Cloudflare access has not
+been established, and the original Work network restriction remains unresolved.
+Do not infer which credential state caused the owner's result without evidence.
+
+The pinned official Wrangler 4.169.1 source explains a relevant path: `whoami`
+reads user info through the common API client; when configured credentials need
+refresh and refresh is rejected, an interactive process can invoke login. Thus a
+read-only API operation does not imply authentication cannot have side effects.
+[Seven vendor-function checks](../qa/evidence/wrangler-readonly-auth-guard-2026-12-12.json)
+with mocked storage/refresh/login demonstrate the interactive branch, CI refusal,
+no-credential refusal, unreachable-refresh refusal, existing valid credentials,
+successful refresh and existing environment credentials. No real token, provider
+request, OAuth code or credential mutation was involved. This is not an end-to-end
+Mac diagnosis or proof of network-policy recovery.
+
+Any later supported preflight must force non-interactive execution and structured
+status, e.g. the recorded `CI=true ... whoami --json`, then stop on failure. Do not
+ask the owner to rerun it now. The prepared hosted runner already sets `CI=true`,
+uses existing OAuth only and never starts login/logout. No runner or main app
+change was necessary. The previous GitHub transfer and native file review remain
+independent and may proceed; do not repeat GitHub login. No cloud write or activation.
+
 ## Resumed checkpoint and remaining owner dependencies · 12 December 2026
 
 R3 exact-module/native-file preparation and the consolidated provider/career
 capability review are locally verified at their stated source pins. Main remains
 unchanged. The owner was given the fictional native sample ZIP and one read-only
-Mac `wrangler whoami` check, which does not start login. Both results are pending;
+Mac `wrangler whoami` check. The owner reports that it opened a login page;
+the earlier no-login guarantee was incorrect. Native results are pending;
 no further authentication code or hosted approval is requested in advance.
 
 The [billing patch static review](../qa/evidence/billing-candidate-static-review-2026-12-12.json)

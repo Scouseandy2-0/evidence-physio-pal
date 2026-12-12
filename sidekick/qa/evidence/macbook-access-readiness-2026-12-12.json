@@ -64,5 +64,16 @@
     "guardedMacHelper": "sidekick/scripts/push-approved-checkpoint-mac-2026-12-12.sh",
     "helperVerificationReceipt": "sidekick/qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json",
     "ownerMacResult": "VERIFIED: four approved commits saved at exact tip; no deployment or activation."
+  },
+  "ownerMacWhoami": {
+    "command": "npx --yes wrangler@4.169.1 whoami",
+    "ownerReported": "Opened Cloudflare login page",
+    "cancelRequested": true,
+    "furtherLoginRequested": false,
+    "furtherCommandRequested": false,
+    "actualCredentialCauseEstablished": false,
+    "supportedAuthenticatedAccessEstablished": false,
+    "previousNoLoginGuaranteeCorrected": true,
+    "vendorGuardEvidence": "wrangler-readonly-auth-guard-2026-12-12.json"
   }
 }
