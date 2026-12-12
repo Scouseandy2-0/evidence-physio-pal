@@ -6,7 +6,7 @@ const p={title:'A fictional research question',authors:'Example A, Researcher B'
 const metadata={...p,type:'journal-article',authors:[{family:'Example',given:'Alice'},{family:'Researcher',given:'Ben'}]};
 test('four journal styles preserve DOI and metadata; APA punctuation and italics match its journal pattern',()=>{
  const apa=formatReference(p,'apa',{metadata});
- assert.equal(apa.text,'Example, A., & Researcher, B. (2024). A fictional research question. Fictional Journal, 12(2), 14-21. https://doi.org/10.1234/fictional');
+ assert.equal(apa.text,'Example, A., & Researcher, B. (2024). A fictional research question. Fictional Journal, 12(2), 14–21. https://doi.org/10.1234/fictional');
  assert.equal(apa.inText,'(Example & Researcher, 2024)');assert.deepEqual(apa.runs.filter(r=>r.italic).map(r=>r.text),['Fictional Journal','12']);
  assert.match(formatReference(p,'harvard',{metadata}).text,/Example, A. and Researcher, B. 2024/);
  assert.match(formatReference(p,'vancouver',{metadata,number:4}).text,/Example A, Researcher B/);assert.equal(formatReference(p,'vancouver',{metadata,number:4}).inText,'[4]');

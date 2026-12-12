@@ -1,0 +1,3691 @@
+{
+  "schemaVersion": 2,
+  "asOf": "2026-12-12",
+  "styleId": "harvard-ctr",
+  "basis": "CTR 13th-edition public-evidence profile. Final case audit of prior 54, plus J12 and A01. Private specification, not app test output.",
+  "rules": "Every record, author, publisher, institution, identifier and article used as fixture content is synthetic; named public authorities in sources and occasional real geographical words are context only. Do not resolve fake DOIs/URLs. Fixture clock: 2026-12-12 UK local. Plain strings are hand-authored, not output of an application formatter. For blocked fixtures an independent explanatory citation may be shown if byline/year can safely be known; this does not allow clean export. Warning codes are proposed test semantics. Preview-only cases are not supported production types. academicExportEligible null means an explicit named-profile approval or integrity acknowledgement is required; false means no academic export regardless of whether research preview text is shown. Offsets count Unicode code points, inclusive start/exclusive end. Warnings are semantic codes, not mandated public wording.",
+  "counts": {
+    "verified_pattern": 31,
+    "profile_choice": 6,
+    "research_preview": 3,
+    "product_safety": 2,
+    "blocked": 14
+  },
+  "cases": [
+    {
+      "id": "J01",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Alder",
+            "given": "Mira"
+          }
+        ],
+        "year": 2024,
+        "title": "Counting practice repetitions",
+        "journal": "Journal of Fictional Rehabilitation",
+        "volume": "12",
+        "issue": "2",
+        "pages": "14–22",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Alder, M. (2024) ‘Counting practice repetitions’, Journal of Fictional Rehabilitation, 12(2), pp. 14–22.",
+        "referenceMarkdown": "Alder, M. (2024) ‘Counting practice repetitions’, *Journal of Fictional Rehabilitation*, 12(2), pp. 14–22.",
+        "referenceItalicSpans": [
+          "Journal of Fictional Rehabilitation"
+        ],
+        "parentheticalCitation": "(Alder, 2024)",
+        "parentheticalCitationMarkdown": "(Alder, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Leeds: bare year, no quotes, full stop after journal and no space after pp.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J02",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Bexley",
+            "given": "Ina"
+          },
+          {
+            "family": "Cairn",
+            "given": "Tom"
+          }
+        ],
+        "year": 2025,
+        "title": "Measuring a teaching session",
+        "journal": "Journal of Fictional Rehabilitation",
+        "volume": "13",
+        "issue": "1",
+        "pages": "7",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.j02",
+        "accessDate": "2026-11-10"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Bexley, I. and Cairn, T. (2025) ‘Measuring a teaching session’, Journal of Fictional Rehabilitation, 13(1), p. 7. Available at: https://doi.org/10.55555/psk-fictional.j02.",
+        "referenceMarkdown": "Bexley, I. and Cairn, T. (2025) ‘Measuring a teaching session’, *Journal of Fictional Rehabilitation*, 13(1), p. 7. Available at: https://doi.org/10.55555/psk-fictional.j02.",
+        "referenceItalicSpans": [
+          "Journal of Fictional Rehabilitation"
+        ],
+        "parentheticalCitation": "(Bexley and Cairn, 2025)",
+        "parentheticalCitationMarkdown": "(Bexley and Cairn, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.j02",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 128,
+          "endExclusiveCodePoints": 170,
+          "href": "https://doi.org/10.55555/psk-fictional.j02"
+        }
+      },
+      "leedsDifference": "Leeds uses [Online], actual accessed date and Available from even for DOI.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J03",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Dale",
+            "given": "Maya"
+          }
+        ],
+        "year": 2025,
+        "title": "Practising a neutral grip",
+        "journal": "Fictional Movement Review",
+        "volume": "6",
+        "pages": "31–40",
+        "medium": "online",
+        "url": "https://journal.example.org/grip",
+        "accessDate": "2026-02-07"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Dale, M. (2025) ‘Practising a neutral grip’, Fictional Movement Review, 6, pp. 31–40. Available at: https://journal.example.org/grip (Accessed: 7 February 2026).",
+        "referenceMarkdown": "Dale, M. (2025) ‘Practising a neutral grip’, *Fictional Movement Review*, 6, pp. 31–40. Available at: https://journal.example.org/grip (Accessed: 7 February 2026).",
+        "referenceItalicSpans": [
+          "Fictional Movement Review"
+        ],
+        "parentheticalCitation": "(Dale, 2025)",
+        "parentheticalCitationMarkdown": "(Dale, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://journal.example.org/grip",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 100,
+          "endExclusiveCodePoints": 132,
+          "href": "https://journal.example.org/grip"
+        }
+      },
+      "leedsDifference": "Leeds places square-bracketed date before Available from; this explicitly tests URL, not DOI.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J04",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Eyre",
+            "given": "Nia"
+          }
+        ],
+        "year": 2024,
+        "title": "A sample on exercise recall",
+        "journal": "Fictional Movement Review",
+        "volume": "5",
+        "issue": "3",
+        "articleNumber": "e014",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.j04"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Eyre, N. (2024) ‘A sample on exercise recall’, Fictional Movement Review, 5(3), article e014. Available at: https://doi.org/10.55555/psk-fictional.j04.",
+        "referenceMarkdown": "Eyre, N. (2024) ‘A sample on exercise recall’, *Fictional Movement Review*, 5(3), article e014. Available at: https://doi.org/10.55555/psk-fictional.j04.",
+        "referenceItalicSpans": [
+          "Fictional Movement Review"
+        ],
+        "parentheticalCitation": "(Eyre, 2024)",
+        "parentheticalCitationMarkdown": "(Eyre, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.j04",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 108,
+          "endExclusiveCodePoints": 150,
+          "href": "https://doi.org/10.55555/psk-fictional.j04"
+        }
+      },
+      "leedsDifference": "Leeds labels an e-locator article no: e014 [no pagination].",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-AN",
+          "title": "De Montfort University, 13th-edition article locator",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/269571",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J05",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Fenn",
+            "given": "Ravi"
+          },
+          {
+            "family": "Gable",
+            "given": "Jo"
+          },
+          {
+            "family": "Holt",
+            "given": "Una"
+          }
+        ],
+        "year": 2026,
+        "title": "Comparing three reflection formats",
+        "journal": "Fictional Practice Quarterly",
+        "volume": "1",
+        "issue": "2",
+        "pages": "3–9",
+        "medium": "print",
+        "locator": {
+          "kind": "page",
+          "value": "5"
+        }
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fenn, R., Gable, J. and Holt, U. (2026) ‘Comparing three reflection formats’, Fictional Practice Quarterly, 1(2), pp. 3–9.",
+        "referenceMarkdown": "Fenn, R., Gable, J. and Holt, U. (2026) ‘Comparing three reflection formats’, *Fictional Practice Quarterly*, 1(2), pp. 3–9.",
+        "referenceItalicSpans": [
+          "Fictional Practice Quarterly"
+        ],
+        "parentheticalCitation": "(Fenn, Gable and Holt, 2026, p. 5)",
+        "parentheticalCitationMarkdown": "(Fenn, Gable and Holt, 2026, p. 5)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "CTR retains all three in text; Leeds uses first author plus et al.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J06",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Ives",
+            "given": "Eli"
+          },
+          {
+            "family": "Young",
+            "given": "Mara"
+          },
+          {
+            "family": "Bram",
+            "given": "Pia"
+          },
+          {
+            "family": "Zane",
+            "given": "Ira"
+          }
+        ],
+        "year": 2023,
+        "title": "Recall in a student clinic simulation",
+        "journal": "Fictional Practice Quarterly",
+        "volume": "4",
+        "pages": "55–63",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Ives, E., Young, M., Bram, P. and Zane, I. (2023) ‘Recall in a student clinic simulation’, Fictional Practice Quarterly, 4, pp. 55–63.",
+        "referenceMarkdown": "Ives, E., Young, M., Bram, P. and Zane, I. (2023) ‘Recall in a student clinic simulation’, *Fictional Practice Quarterly*, 4, pp. 55–63.",
+        "referenceItalicSpans": [
+          "Fictional Practice Quarterly"
+        ],
+        "parentheticalCitation": "(Ives et al., 2023)",
+        "parentheticalCitationMarkdown": "(Ives *et al.*, 2023)",
+        "citationItalicSpans": [
+          "et al."
+        ],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Both shorten this in text; preserve actual non-alphabetical byline. CTR references all four under the proposed policy.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL-NAMES",
+          "title": "Newcastle University, abbreviation guidance local threshold",
+          "url": "https://libhelp.ncl.ac.uk/faq/267801",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WMIN",
+          "title": "University of Westminster, alternative public full-reference author rule",
+          "url": "https://libguides.westminster.ac.uk/referencing/faqs",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J07",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Joss",
+            "given": "Pia"
+          }
+        ],
+        "year": 2024,
+        "title": "Using a mirror during revision",
+        "journal": "Fictional Study Methods",
+        "volume": "7",
+        "issue": "2",
+        "articleNumber": "0031",
+        "medium": "online",
+        "url": "https://journal.example.org/mirror",
+        "accessDate": "2024-02-29"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Joss, P. (2024) ‘Using a mirror during revision’, Fictional Study Methods, 7(2), article 0031. Available at: https://journal.example.org/mirror (Accessed: 29 February 2024).",
+        "referenceMarkdown": "Joss, P. (2024) ‘Using a mirror during revision’, *Fictional Study Methods*, 7(2), article 0031. Available at: https://journal.example.org/mirror (Accessed: 29 February 2024).",
+        "referenceItalicSpans": [
+          "Fictional Study Methods"
+        ],
+        "parentheticalCitation": "(Joss, 2024)",
+        "parentheticalCitationMarkdown": "(Joss, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://journal.example.org/mirror",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 109,
+          "endExclusiveCodePoints": 143,
+          "href": "https://journal.example.org/mirror"
+        }
+      },
+      "leedsDifference": "Keep leading zeros in e-locator; Leeds uses article no and paired no-pagination tag.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-AN",
+          "title": "De Montfort University, 13th-edition article locator",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/269571",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J08",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Keel",
+            "given": "Orla Mae"
+          }
+        ],
+        "year": 2024,
+        "title": "When can a student repeat a task?",
+        "journal": "Fictional Learning and Movement",
+        "volume": "7",
+        "pages": "17–21",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Keel, O.M. (2024) ‘When can a student repeat a task?’, Fictional Learning and Movement, 7, pp. 17–21.",
+        "referenceMarkdown": "Keel, O.M. (2024) ‘When can a student repeat a task?’, *Fictional Learning and Movement*, 7, pp. 17–21.",
+        "referenceItalicSpans": [
+          "Fictional Learning and Movement"
+        ],
+        "parentheticalCitation": "(Keel, 2024)",
+        "parentheticalCitationMarkdown": "(Keel, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "No duplicated terminal punctuation within the quoted title; Leeds has no quote wrapper.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J09",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Linn",
+            "given": "Gus"
+          }
+        ],
+        "year": 2025,
+        "title": "Explaining load with plain language",
+        "journal": "Teaching in Fictional Clinics",
+        "volume": "2",
+        "issue": "1",
+        "pages": "18–26",
+        "medium": "online",
+        "doi": "https://doi.org/10.55555/psk-fictional.j09/a-b.c",
+        "url": "https://journal.example.org/duplicate",
+        "accessDate": "2026-10-10"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Linn, G. (2025) ‘Explaining load with plain language’, Teaching in Fictional Clinics, 2(1), pp. 18–26. Available at: https://doi.org/10.55555/psk-fictional.j09/a-b.c.",
+        "referenceMarkdown": "Linn, G. (2025) ‘Explaining load with plain language’, *Teaching in Fictional Clinics*, 2(1), pp. 18–26. Available at: https://doi.org/10.55555/psk-fictional.j09/a-b.c.",
+        "referenceItalicSpans": [
+          "Teaching in Fictional Clinics"
+        ],
+        "parentheticalCitation": "(Linn, 2025)",
+        "parentheticalCitationMarkdown": "(Linn, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.j09/a-b.c",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 117,
+          "endExclusiveCodePoints": 165,
+          "href": "https://doi.org/10.55555/psk-fictional.j09/a-b.c"
+        }
+      },
+      "leedsDifference": "Prefer the DOI, no duplicate URL or access date here; Leeds still needs actual date.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Clinical Learning Group",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Running an evening journal club",
+        "journal": "Fictional Study Methods",
+        "volume": "6",
+        "pages": "41–44",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Clinical Learning Group (2025) ‘Running an evening journal club’, Fictional Study Methods, 6, pp. 41–44.",
+        "referenceMarkdown": "Fictional Clinical Learning Group (2025) ‘Running an evening journal club’, *Fictional Study Methods*, 6, pp. 41–44.",
+        "referenceItalicSpans": [
+          "Fictional Study Methods"
+        ],
+        "parentheticalCitation": "(Fictional Clinical Learning Group, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional Clinical Learning Group, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Do not parse group into initials; Leeds uses its author-year punctuation in reference.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Mere",
+            "given": "Alba"
+          }
+        ],
+        "year": 2022,
+        "title": "Learning to explain movement",
+        "publisher": "Lampwick Study Press",
+        "publisherPlace": "York",
+        "edition": 1,
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Mere, A. (2022) Learning to explain movement. Lampwick Study Press.",
+        "referenceMarkdown": "Mere, A. (2022) *Learning to explain movement*. Lampwick Study Press.",
+        "referenceItalicSpans": [
+          "Learning to explain movement"
+        ],
+        "parentheticalCitation": "(Mere, 2022)",
+        "parentheticalCitationMarkdown": "(Mere, 2022)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "13th omits York; Leeds retains place. Omit first edition.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Nairn",
+            "given": "Iona"
+          },
+          {
+            "family": "Orne",
+            "given": "Kit"
+          }
+        ],
+        "year": 2025,
+        "title": "Finding better study questions",
+        "publisher": "Lampwick Study Press",
+        "publisherPlace": "York",
+        "edition": 3,
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Nairn, I. and Orne, K. (2025) Finding better study questions. 3rd edn. Lampwick Study Press.",
+        "referenceMarkdown": "Nairn, I. and Orne, K. (2025) *Finding better study questions*. 3rd edn. Lampwick Study Press.",
+        "referenceItalicSpans": [
+          "Finding better study questions"
+        ],
+        "parentheticalCitation": "(Nairn and Orne, 2025)",
+        "parentheticalCitationMarkdown": "(Nairn and Orne, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "CTR edn. and no place; Leeds ed. and Place: Publisher.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Pyle",
+            "given": "Dara"
+          }
+        ],
+        "year": 2024,
+        "title": "Making small learning plans",
+        "publisher": "Fable Clinic Press",
+        "publisherPlace": "Bath",
+        "edition": 2,
+        "medium": "print_like_ebook",
+        "doi": "10.55555/psk-fictional.b03",
+        "accessDate": "2026-09-09"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Pyle, D. (2024) Making small learning plans. 2nd edn. Fable Clinic Press.",
+        "referenceMarkdown": "Pyle, D. (2024) *Making small learning plans*. 2nd edn. Fable Clinic Press.",
+        "referenceItalicSpans": [
+          "Making small learning plans"
+        ],
+        "parentheticalCitation": "(Pyle, 2024)",
+        "parentheticalCitationMarkdown": "(Pyle, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "CTR paginated print-equivalent ebook takes print path. Leeds online-book template may require online fields.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "GCU",
+          "title": "Glasgow Caledonian University, public type and journal notes",
+          "url": "https://gcu.libguides.com/referencing/CTRHarvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-E",
+          "title": "University of Leeds, Leeds Harvard e-book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/92/e-book--online-or-via-e-book-",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Quill",
+            "given": "Sara"
+          }
+        ],
+        "year": 2024,
+        "title": "Tracking practice in short sessions",
+        "publisher": "Fable Clinic Press",
+        "medium": "unpaginated_ebook",
+        "doi": "10.55555/psk-fictional.b04"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Quill, S. (2024) Tracking practice in short sessions. Fable Clinic Press. Available at: https://doi.org/10.55555/psk-fictional.b04.",
+        "referenceMarkdown": "Quill, S. (2024) *Tracking practice in short sessions*. Fable Clinic Press. Available at: https://doi.org/10.55555/psk-fictional.b04.",
+        "referenceItalicSpans": [
+          "Tracking practice in short sessions"
+        ],
+        "parentheticalCitation": "(Quill, 2024)",
+        "parentheticalCitationMarkdown": "(Quill, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.b04",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 88,
+          "endExclusiveCodePoints": 130,
+          "href": "https://doi.org/10.55555/psk-fictional.b04"
+        }
+      },
+      "leedsDifference": "Leeds uses its online label and actual access date even with DOI.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-E",
+          "title": "University of Leeds, Leeds Harvard e-book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/92/e-book--online-or-via-e-book-",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Rook",
+            "given": "Toby"
+          }
+        ],
+        "year": 2023,
+        "title": "Pacing fictional learning cases",
+        "publisher": "Fable Clinic Press",
+        "medium": "unpaginated_ebook",
+        "url": "https://press.example.org/pacing",
+        "accessDate": "2026-11-05"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Rook, T. (2023) Pacing fictional learning cases. Fable Clinic Press. Available at: https://press.example.org/pacing (Accessed: 5 November 2026).",
+        "referenceMarkdown": "Rook, T. (2023) *Pacing fictional learning cases*. Fable Clinic Press. Available at: https://press.example.org/pacing (Accessed: 5 November 2026).",
+        "referenceItalicSpans": [
+          "Pacing fictional learning cases"
+        ],
+        "parentheticalCitation": "(Rook, 2023)",
+        "parentheticalCitationMarkdown": "(Rook, 2023)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://press.example.org/pacing",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 83,
+          "endExclusiveCodePoints": 115,
+          "href": "https://press.example.org/pacing"
+        }
+      },
+      "leedsDifference": "Leeds puts [Online] on book entry and accessed date before Available from.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-E",
+          "title": "University of Leeds, Leeds Harvard e-book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/92/e-book--online-or-via-e-book-",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "type": "edited_book",
+      "input": {
+        "editors": [
+          {
+            "family": "Shaw",
+            "given": "Eden"
+          }
+        ],
+        "year": 2024,
+        "title": "Case discussions for learners",
+        "publisher": "Lantern Fictional Press",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Shaw, E. (ed.) (2024) Case discussions for learners. Lantern Fictional Press.",
+        "referenceMarkdown": "Shaw, E. (ed.) (2024) *Case discussions for learners*. Lantern Fictional Press.",
+        "referenceItalicSpans": [
+          "Case discussions for learners"
+        ],
+        "parentheticalCitation": "(Shaw, 2024)",
+        "parentheticalCitationMarkdown": "(Shaw, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Leeds has unparenthesised editor notation and place; editor is citation lead.",
+      "sources": [
+        {
+          "key": "WLV-B",
+          "title": "University of Wolverhampton, whole edited book subsection",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "type": "edited_book",
+      "input": {
+        "editors": [
+          {
+            "family": "Tern",
+            "given": "Hana"
+          },
+          {
+            "family": "Ure",
+            "given": "Ross"
+          }
+        ],
+        "year": 2025,
+        "title": "An atlas of revision prompts",
+        "publisher": "Lantern Fictional Press",
+        "edition": 2,
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Tern, H. and Ure, R. (eds) (2025) An atlas of revision prompts. 2nd edn. Lantern Fictional Press.",
+        "referenceMarkdown": "Tern, H. and Ure, R. (eds) (2025) *An atlas of revision prompts*. 2nd edn. Lantern Fictional Press.",
+        "referenceItalicSpans": [
+          "An atlas of revision prompts"
+        ],
+        "parentheticalCitation": "(Tern and Ure, 2025)",
+        "parentheticalCitationMarkdown": "(Tern and Ure, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Whole-book plural (eds) explicitly follows Wolverhampton; distinguish from chosen chapter punctuation, not a universal institutional convention.",
+      "sources": [
+        {
+          "key": "WLV-B",
+          "title": "University of Wolverhampton, whole edited book subsection",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "type": "chapter",
+      "input": {
+        "authors": [
+          {
+            "family": "Vale",
+            "given": "Anya"
+          }
+        ],
+        "editors": [
+          {
+            "family": "Wren",
+            "given": "Gail"
+          }
+        ],
+        "year": 2024,
+        "title": "Making room for explanation",
+        "container": "Fictional teaching rounds",
+        "publisher": "Lampwick Study Press",
+        "publisherPlace": "York",
+        "pages": "5–19",
+        "medium": "print",
+        "locator": {
+          "kind": "pages",
+          "value": "9–10"
+        }
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Vale, A. (2024) ‘Making room for explanation’, in G. Wren (ed.) Fictional teaching rounds. Lampwick Study Press, pp. 5–19.",
+        "referenceMarkdown": "Vale, A. (2024) ‘Making room for explanation’, in G. Wren (ed.) *Fictional teaching rounds*. Lampwick Study Press, pp. 5–19.",
+        "referenceItalicSpans": [
+          "Fictional teaching rounds"
+        ],
+        "parentheticalCitation": "(Vale, 2024, pp. 9–10)",
+        "parentheticalCitationMarkdown": "(Vale, 2024, pp. 9–10)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "CHAPTER_PUNCTUATION_PROFILE"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Leeds uses In: Wren, G. ed. and publication place. In text cite chapter author.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-H",
+          "title": "University of Leeds, Leeds Harvard chapter in an edited book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-C",
+          "title": "De Montfort University, 13th-edition chapter, editor punctuation",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241706",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "type": "chapter",
+      "input": {
+        "authors": [
+          {
+            "family": "Webb",
+            "given": "Alix"
+          },
+          {
+            "family": "Xen",
+            "given": "Sam"
+          }
+        ],
+        "editors": [
+          {
+            "family": "Yarrow",
+            "given": "Bo"
+          },
+          {
+            "family": "Zell",
+            "given": "Wen"
+          }
+        ],
+        "year": 2025,
+        "title": "Connecting learners with evidence",
+        "container": "Simulated learning reviews",
+        "publisher": "Lantern Fictional Press",
+        "edition": 2,
+        "pages": "29–48",
+        "medium": "print"
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Webb, A. and Xen, S. (2025) ‘Connecting learners with evidence’, in B. Yarrow and W. Zell (eds.) Simulated learning reviews. 2nd edn. Lantern Fictional Press, pp. 29–48.",
+        "referenceMarkdown": "Webb, A. and Xen, S. (2025) ‘Connecting learners with evidence’, in B. Yarrow and W. Zell (eds.) *Simulated learning reviews*. 2nd edn. Lantern Fictional Press, pp. 29–48.",
+        "referenceItalicSpans": [
+          "Simulated learning reviews"
+        ],
+        "parentheticalCitation": "(Webb and Xen, 2025)",
+        "parentheticalCitationMarkdown": "(Webb and Xen, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "CHAPTER_PUNCTUATION_PROFILE"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "CTR initials first for editors in chapter container. The OU comma after editor role differs; this project pins Newcastle-style punctuation.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-H",
+          "title": "University of Leeds, Leeds Harvard chapter in an edited book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-C",
+          "title": "De Montfort University, 13th-edition chapter, editor punctuation",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241706",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "type": "chapter",
+      "input": {
+        "authors": [
+          {
+            "family": "Zoric",
+            "given": "Sana"
+          }
+        ],
+        "editors": [
+          {
+            "family": "Ash",
+            "given": "Bea"
+          }
+        ],
+        "year": 2024,
+        "title": "Seeing a task from both sides",
+        "container": "Illustrative problems in practice",
+        "publisher": "Lantern Fictional Press",
+        "medium": "unpaginated_ebook",
+        "url": "https://press.example.org/both-sides",
+        "accessDate": "2026-06-04"
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Zoric, S. (2024) ‘Seeing a task from both sides’, in B. Ash (ed.) Illustrative problems in practice. Lantern Fictional Press. Available at: https://press.example.org/both-sides (Accessed: 4 June 2026).",
+        "referenceMarkdown": "Zoric, S. (2024) ‘Seeing a task from both sides’, in B. Ash (ed.) *Illustrative problems in practice*. Lantern Fictional Press. Available at: https://press.example.org/both-sides (Accessed: 4 June 2026).",
+        "referenceItalicSpans": [
+          "Illustrative problems in practice"
+        ],
+        "parentheticalCitation": "(Zoric, 2024)",
+        "parentheticalCitationMarkdown": "(Zoric, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://press.example.org/both-sides",
+        "warningCodes": [
+          "CHAPTER_PUNCTUATION_PROFILE"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 140,
+          "endExclusiveCodePoints": 176,
+          "href": "https://press.example.org/both-sides"
+        }
+      },
+      "leedsDifference": "Don't invent page numbers; Leeds has [Online] and date-before-link convention.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-H",
+          "title": "University of Leeds, Leeds Harvard chapter in an edited book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-C",
+          "title": "De Montfort University, 13th-edition chapter, editor punctuation",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241706",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "type": "chapter",
+      "input": {
+        "authors": [
+          {
+            "family": "Acorn",
+            "given": "Viv"
+          }
+        ],
+        "editors": [
+          {
+            "family": "Barn",
+            "given": "Lee"
+          }
+        ],
+        "year": 2025,
+        "title": "Sorting example exercises",
+        "container": "A fictional book of exercises",
+        "publisher": "Lantern Fictional Press",
+        "medium": "unpaginated_ebook",
+        "doi": "10.55555/psk-fictional.c04"
+      },
+      "evidenceStatus": "research_preview",
+      "expected": {
+        "reference": "Acorn, V. (2025) ‘Sorting example exercises’, in L. Barn (ed.) A fictional book of exercises. Lantern Fictional Press. Available at: https://doi.org/10.55555/psk-fictional.c04.",
+        "referenceMarkdown": "Acorn, V. (2025) ‘Sorting example exercises’, in L. Barn (ed.) *A fictional book of exercises*. Lantern Fictional Press. Available at: https://doi.org/10.55555/psk-fictional.c04.",
+        "referenceItalicSpans": [
+          "A fictional book of exercises"
+        ],
+        "parentheticalCitation": "(Acorn, 2025)",
+        "parentheticalCitationMarkdown": "(Acorn, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.c04",
+        "warningCodes": [
+          "CHAPTER_DOI_DATE_CONFLICT",
+          "PREVIEW_ONLY"
+        ],
+        "exportStatus": "preview_only",
+        "academicExportEligible": false,
+        "hyperlinkSpan": {
+          "startCodePoints": 133,
+          "endExclusiveCodePoints": 175,
+          "href": "https://doi.org/10.55555/psk-fictional.c04"
+        }
+      },
+      "leedsDifference": "Select chapter DOI not book DOI; Leeds still records real access date and online marker.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-H",
+          "title": "University of Leeds, Leeds Harvard chapter in an edited book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "ABER",
+          "title": "Abertay University, 13th-edition Harvard guide, edited chapter checklist",
+          "url": "https://intranet.abertay.ac.uk/students/skills-hub/guides/referencing/harvard/",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-C",
+          "title": "De Montfort University, 13th-edition chapter, editor punctuation",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241706",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "type": "webpage",
+      "input": {
+        "authors": [
+          {
+            "family": "Crane",
+            "given": "Lena"
+          }
+        ],
+        "year": 2023,
+        "title": "Finding a quiet place to revise",
+        "url": "https://study.example.org/quiet",
+        "accessDate": "2026-11-06",
+        "locator": {
+          "kind": "paragraph",
+          "value": "3"
+        }
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Crane, L. (2023) Finding a quiet place to revise. Available at: https://study.example.org/quiet (Accessed: 6 November 2026).",
+        "referenceMarkdown": "Crane, L. (2023) *Finding a quiet place to revise*. Available at: https://study.example.org/quiet (Accessed: 6 November 2026).",
+        "referenceItalicSpans": [
+          "Finding a quiet place to revise"
+        ],
+        "parentheticalCitation": "(Crane, 2023, para. 3)",
+        "parentheticalCitationMarkdown": "(Crane, 2023, para. 3)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://study.example.org/quiet",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 64,
+          "endExclusiveCodePoints": 95,
+          "href": "https://study.example.org/quiet"
+        }
+      },
+      "leedsDifference": "No [Online]; field labels and date placement differ.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-W",
+          "title": "University of Leeds, Leeds Harvard website",
+          "url": "https://library.leeds.ac.uk/directory_record/556/website_or_webpage",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "type": "webpage",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional College of Movement",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Preparing for a simulated placement",
+        "url": "https://college.example.org/placement",
+        "accessDate": "2026-11-02"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional College of Movement (2025) Preparing for a simulated placement. Available at: https://college.example.org/placement (Accessed: 2 November 2026).",
+        "referenceMarkdown": "Fictional College of Movement (2025) *Preparing for a simulated placement*. Available at: https://college.example.org/placement (Accessed: 2 November 2026).",
+        "referenceItalicSpans": [
+          "Preparing for a simulated placement"
+        ],
+        "parentheticalCitation": "(Fictional College of Movement, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional College of Movement, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://college.example.org/placement",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 88,
+          "endExclusiveCodePoints": 125,
+          "href": "https://college.example.org/placement"
+        }
+      },
+      "leedsDifference": "Publisher affiliation is not automatically the website author; here explicit named organisation.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-W",
+          "title": "University of Leeds, Leeds Harvard website",
+          "url": "https://library.leeds.ac.uk/directory_record/556/website_or_webpage",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "type": "webpage",
+      "input": {
+        "authors": [],
+        "authorAbsenceConfirmed": true,
+        "year": 2025,
+        "title": "A student study map",
+        "url": "https://study.example.org/map",
+        "accessDate": "2026-11-02"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "A student study map (2025) Available at: https://study.example.org/map (Accessed: 2 November 2026).",
+        "referenceMarkdown": "*A student study map* (2025) Available at: https://study.example.org/map (Accessed: 2 November 2026).",
+        "referenceItalicSpans": [
+          "A student study map"
+        ],
+        "parentheticalCitation": "(A Student Study Map, 2025)",
+        "parentheticalCitationMarkdown": "(*A Student Study Map*, 2025)",
+        "citationItalicSpans": [
+          "A Student Study Map"
+        ],
+        "hyperlink": "https://study.example.org/map",
+        "warningCodes": [
+          "AUTHOR_ABSENT_CONFIRMED_CHECK_SOURCE"
+        ],
+        "exportStatus": "allowed_with_source_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 41,
+          "endExclusiveCodePoints": 70,
+          "href": "https://study.example.org/map"
+        }
+      },
+      "leedsDifference": "Title in author position for this CTR branch; Leeds missing-author general guidance uses Anon unless own type exception.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "UWE",
+          "title": "UWE Bristol, 13th edition including omitted author/date",
+          "url": "https://www.uwe.ac.uk/study/study-support/study-skills/referencing/cite-them-right-harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU-13",
+          "title": "Open University, changes in the 13th edition, 8 October 2025",
+          "url": "https://university.open.ac.uk/library/library/news/referencing-made-easy-the-latest-cite-them-right-changes-explained",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-ORDER",
+          "title": "University of Wolverhampton, public reference-list ordering FAQ",
+          "url": "https://wlv.libanswers.com/faq/265372",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "type": "webpage",
+      "input": {
+        "authors": [
+          {
+            "family": "Dene",
+            "given": "Ari"
+          }
+        ],
+        "year": null,
+        "publicationDateAbsentConfirmed": true,
+        "title": "Reading with a timer",
+        "url": "https://study.example.org/timer",
+        "accessDate": "2026-03-01"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Dene, A. (no date) Reading with a timer. Available at: https://study.example.org/timer (Accessed: 1 March 2026).",
+        "referenceMarkdown": "Dene, A. (no date) *Reading with a timer*. Available at: https://study.example.org/timer (Accessed: 1 March 2026).",
+        "referenceItalicSpans": [
+          "Reading with a timer"
+        ],
+        "parentheticalCitation": "(Dene, no date)",
+        "parentheticalCitationMarkdown": "(Dene, no date)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://study.example.org/timer",
+        "warningCodes": [
+          "PUBLICATION_DATE_UNAVAILABLE"
+        ],
+        "exportStatus": "allowed_with_source_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 55,
+          "endExclusiveCodePoints": 86,
+          "href": "https://study.example.org/timer"
+        }
+      },
+      "leedsDifference": "No substitution of today or website copyright year; Leeds [no date] reference-list handling.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "UWE",
+          "title": "UWE Bristol, 13th edition including omitted author/date",
+          "url": "https://www.uwe.ac.uk/study/study-support/study-skills/referencing/cite-them-right-harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "type": "webpage",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Placement Resource Centre",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2026,
+        "title": "Using checklists in simulation",
+        "url": "https://study.example.org/checklists",
+        "accessDate": "2026-09-02",
+        "userCompletedAccessDateBulkEntry": true
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Placement Resource Centre (2026) Using checklists in simulation. Available at: https://study.example.org/checklists (Accessed: 2 September 2026).",
+        "referenceMarkdown": "Fictional Placement Resource Centre (2026) *Using checklists in simulation*. Available at: https://study.example.org/checklists (Accessed: 2 September 2026).",
+        "referenceItalicSpans": [
+          "Using checklists in simulation"
+        ],
+        "parentheticalCitation": "(Fictional Placement Resource Centre, 2026)",
+        "parentheticalCitationMarkdown": "(Fictional Placement Resource Centre, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://study.example.org/checklists",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 89,
+          "endExclusiveCodePoints": 125,
+          "href": "https://study.example.org/checklists"
+        }
+      },
+      "leedsDifference": "Actual explicit bulk entry is permitted in both; not computed from export time.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-W",
+          "title": "University of Leeds, Leeds Harvard website",
+          "url": "https://library.leeds.ac.uk/directory_record/556/website_or_webpage",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "type": "clinical_guideline",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Movement Standards Board",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Conducting fictional movement workshops",
+        "seriesId": "Teaching guideline FG01",
+        "url": "https://body.example.org/guidance/fg01",
+        "accessDate": "2026-04-09",
+        "medium": "online"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Movement Standards Board (2025) Conducting fictional movement workshops. Teaching guideline FG01. Available at: https://body.example.org/guidance/fg01 (Accessed: 9 April 2026).",
+        "referenceMarkdown": "Fictional Movement Standards Board (2025) *Conducting fictional movement workshops*. Teaching guideline FG01. Available at: https://body.example.org/guidance/fg01 (Accessed: 9 April 2026).",
+        "referenceItalicSpans": [
+          "Conducting fictional movement workshops"
+        ],
+        "parentheticalCitation": "(Fictional Movement Standards Board, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional Movement Standards Board, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://body.example.org/guidance/fg01",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 122,
+          "endExclusiveCodePoints": 160,
+          "href": "https://body.example.org/guidance/fg01"
+        }
+      },
+      "leedsDifference": "Guideline identifier is not volume/page. Leeds online report fields differ.",
+      "sources": [
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-G",
+          "title": "De Montfort University, guideline 13th edition",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/242709",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-R",
+          "title": "University of Leeds, Leeds Harvard reports",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/598/report",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-G",
+          "title": "University of Leeds, Leeds Harvard guidelines",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/79/clinical-guidelines",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "type": "government_publication",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Department for Learning Records",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2024,
+        "title": "Statistics on training-room reservations",
+        "url": "https://department.example.org/fl12",
+        "accessDate": "2026-11-07",
+        "medium": "online",
+        "subtype": "departmental_report",
+        "reportNumber": "Report FL12"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Department for Learning Records (2024) Statistics on training-room reservations. Report FL12. Available at: https://department.example.org/fl12 (Accessed: 7 November 2026).",
+        "referenceMarkdown": "Fictional Department for Learning Records (2024) *Statistics on training-room reservations*. Report FL12. Available at: https://department.example.org/fl12 (Accessed: 7 November 2026).",
+        "referenceItalicSpans": [
+          "Statistics on training-room reservations"
+        ],
+        "parentheticalCitation": "(Fictional Department for Learning Records, 2024)",
+        "parentheticalCitationMarkdown": "(Fictional Department for Learning Records, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://department.example.org/fl12",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 118,
+          "endExclusiveCodePoints": 153,
+          "href": "https://department.example.org/fl12"
+        }
+      },
+      "leedsDifference": "Use named issuing department rather than website host; Leeds [Online] and actual date then Available from.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "CUM-G",
+          "title": "University of Cumbria, legal and government subtypes",
+          "url": "https://my.cumbria.ac.uk/media/MyCumbria/Documents/Library/QuickGuideCTRLegalGovernmentReferencing.pdf#page=4",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-R",
+          "title": "University of Leeds, Leeds Harvard reports",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/598/report",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "type": "report",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Teaching and Learning Council",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2026,
+        "title": "Reviewing skills-session attendance",
+        "url": "https://council.example.org/evidence/08",
+        "accessDate": "2026-08-12",
+        "medium": "online",
+        "subtype": "professional_organisation_report",
+        "reportNumber": "Evidence note 08"
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Fictional Teaching and Learning Council (2026) Reviewing skills-session attendance. Evidence note 08. Available at: https://council.example.org/evidence/08 (Accessed: 12 August 2026).",
+        "referenceMarkdown": "Fictional Teaching and Learning Council (2026) *Reviewing skills-session attendance*. Evidence note 08. Available at: https://council.example.org/evidence/08 (Accessed: 12 August 2026).",
+        "referenceItalicSpans": [
+          "Reviewing skills-session attendance"
+        ],
+        "parentheticalCitation": "(Fictional Teaching and Learning Council, 2026)",
+        "parentheticalCitationMarkdown": "(Fictional Teaching and Learning Council, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://council.example.org/evidence/08",
+        "warningCodes": [
+          "REPORT_NUMBER_VS_SERIES_PROFILE"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 116,
+          "endExclusiveCodePoints": 155,
+          "href": "https://council.example.org/evidence/08"
+        }
+      },
+      "leedsDifference": "Preserve explicit unique report ID, no place from institutional name; Leeds online order differs.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-R",
+          "title": "University of Leeds, Leeds Harvard reports",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/598/report",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "type": "thesis",
+      "input": {
+        "authors": [
+          {
+            "family": "Fenwick",
+            "given": "Dina"
+          }
+        ],
+        "year": 2025,
+        "title": "Narratives of laboratory learning",
+        "degree": "PhD thesis",
+        "institution": "Fictional University of Nook",
+        "url": "https://repo.example.org/theses/fenwick",
+        "accessDate": "2026-08-18",
+        "medium": "online",
+        "yearRole": "submission",
+        "institutionRole": "awarding_body"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fenwick, D. (2025) Narratives of laboratory learning. PhD thesis. Fictional University of Nook. Available at: https://repo.example.org/theses/fenwick (Accessed: 18 August 2026).",
+        "referenceMarkdown": "Fenwick, D. (2025) *Narratives of laboratory learning*. PhD thesis. Fictional University of Nook. Available at: https://repo.example.org/theses/fenwick (Accessed: 18 August 2026).",
+        "referenceItalicSpans": [
+          "Narratives of laboratory learning"
+        ],
+        "parentheticalCitation": "(Fenwick, 2025)",
+        "parentheticalCitationMarkdown": "(Fenwick, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://repo.example.org/theses/fenwick",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 110,
+          "endExclusiveCodePoints": 149,
+          "href": "https://repo.example.org/theses/fenwick"
+        }
+      },
+      "leedsDifference": "Leeds thesis example uses qualification comma institution; its public page shows no distinct repository/DOI branch.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "UWS",
+          "title": "University of the West of Scotland, referencing styles",
+          "url": "https://uws-uk.libguides.com/c.php?g=727692&p=5297185",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-T",
+          "title": "University of Leeds, Leeds Harvard thesis or dissertation",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/548/thesis-or-dissertation",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ-T",
+          "title": "University of Reading, independent theses corroboration",
+          "url": "https://libguides.reading.ac.uk/food-research-project/citing",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "type": "dissertation",
+      "input": {
+        "authors": [
+          {
+            "family": "Hatch",
+            "given": "Edie"
+          }
+        ],
+        "year": 2024,
+        "title": "Revising from an invented movement diary",
+        "degree": "MSc dissertation",
+        "institution": "Fictional University of Nook",
+        "medium": "print",
+        "yearRole": "submission",
+        "institutionRole": "awarding_body"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Hatch, E. (2024) Revising from an invented movement diary. MSc dissertation. Fictional University of Nook.",
+        "referenceMarkdown": "Hatch, E. (2024) *Revising from an invented movement diary*. MSc dissertation. Fictional University of Nook.",
+        "referenceItalicSpans": [
+          "Revising from an invented movement diary"
+        ],
+        "parentheticalCitation": "(Hatch, 2024)",
+        "parentheticalCitationMarkdown": "(Hatch, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Leeds uses bare year and degree comma institution; preserve actual award name.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "UWS",
+          "title": "University of the West of Scotland, referencing styles",
+          "url": "https://uws-uk.libguides.com/c.php?g=727692&p=5297185",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-T",
+          "title": "University of Leeds, Leeds Harvard thesis or dissertation",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/548/thesis-or-dissertation",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ-T",
+          "title": "University of Reading, independent theses corroboration",
+          "url": "https://libguides.reading.ac.uk/food-research-project/citing",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "type": "conference_paper",
+      "input": {
+        "authors": [
+          {
+            "family": "Inch",
+            "given": "Dev"
+          }
+        ],
+        "year": 2025,
+        "title": "Asking better questions in training",
+        "publicationForm": "journal",
+        "meetingTitle": "Fictional Learning Methods Conference",
+        "meetingPlace": "Bristol, UK",
+        "meetingDatesDisplay": "11–12 June",
+        "journal": "Fictional Conference Studies",
+        "volume": "9",
+        "issue": "2",
+        "pages": "10–16",
+        "doi": "10.55555/psk-fictional.f01",
+        "medium": "online"
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Inch, D. (2025) ‘Asking better questions in training’ (from the Fictional Learning Methods Conference, Bristol, UK, 11–12 June), Fictional Conference Studies, 9(2), pp. 10–16. Available at: https://doi.org/10.55555/psk-fictional.f01.",
+        "referenceMarkdown": "Inch, D. (2025) ‘Asking better questions in training’ (from the Fictional Learning Methods Conference, Bristol, UK, 11–12 June), *Fictional Conference Studies*, 9(2), pp. 10–16. Available at: https://doi.org/10.55555/psk-fictional.f01.",
+        "referenceItalicSpans": [
+          "Fictional Conference Studies"
+        ],
+        "parentheticalCitation": "(Inch, 2025)",
+        "parentheticalCitationMarkdown": "(Inch, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.f01",
+        "warningCodes": [
+          "CONFIRM_MODULE_CONFERENCE_PROFILE",
+          "NEWCASTLE_CONFERENCE_JOURNAL_PROFILE_ONLY"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 190,
+          "endExclusiveCodePoints": 232,
+          "href": "https://doi.org/10.55555/psk-fictional.f01"
+        }
+      },
+      "leedsDifference": "Newcastle journal-published conference template includes event context; Leeds has proceedings/online conventions. GCU may prefer ordinary journal template.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "GCU",
+          "title": "Glasgow Caledonian University, public type and journal notes",
+          "url": "https://gcu.libguides.com/referencing/CTRHarvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-F",
+          "title": "University of Leeds, Leeds Harvard conference paper",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/86/conference-paper-or-conference-proceedings",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Jay",
+            "given": "Nico"
+          }
+        ],
+        "year": 2025,
+        "title": "Arranging study groups",
+        "journal": "Fictional Learning Series",
+        "volume": "1",
+        "pages": "1–7",
+        "medium": "print",
+        "recordId": "d01",
+        "listGroup": "d1"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Jay, N. (2025a) ‘Arranging study groups’, Fictional Learning Series, 1, pp. 1–7.",
+        "referenceMarkdown": "Jay, N. (2025a) ‘Arranging study groups’, *Fictional Learning Series*, 1, pp. 1–7.",
+        "referenceItalicSpans": [
+          "Fictional Learning Series"
+        ],
+        "parentheticalCitation": "(Jay, 2025a)",
+        "parentheticalCitationMarkdown": "(Jay, 2025a)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "SUFFIX_SELECTED_LIST"
+        ],
+        "exportStatus": "allowed_with_list_context_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Both carry letters through, but use local ordering/placement. Fixture D02 must precede D01 in input.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-ORDER",
+          "title": "University of Wolverhampton, public reference-list ordering FAQ",
+          "url": "https://wlv.libanswers.com/faq/265372",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL-SUFFIX",
+          "title": "Newcastle University 2025, Harvard Style Sheet, same-author suffix section",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf#page=5",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Jay",
+            "given": "Nico"
+          }
+        ],
+        "year": 2025,
+        "title": "Building a tutorial plan",
+        "journal": "Fictional Learning Series",
+        "volume": "3",
+        "pages": "3–7",
+        "medium": "print",
+        "recordId": "d02",
+        "listGroup": "d1"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Jay, N. (2025b) ‘Building a tutorial plan’, Fictional Learning Series, 3, pp. 3–7.",
+        "referenceMarkdown": "Jay, N. (2025b) ‘Building a tutorial plan’, *Fictional Learning Series*, 3, pp. 3–7.",
+        "referenceItalicSpans": [
+          "Fictional Learning Series"
+        ],
+        "parentheticalCitation": "(Jay, 2025b)",
+        "parentheticalCitationMarkdown": "(Jay, 2025b)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "SUFFIX_SELECTED_LIST"
+        ],
+        "exportStatus": "allowed_with_list_context_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Suffix depends on full assignment; duplicate IDs or ambiguous author identity shouldn't produce arbitrary letters.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-ORDER",
+          "title": "University of Wolverhampton, public reference-list ordering FAQ",
+          "url": "https://wlv.libanswers.com/faq/265372",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL-SUFFIX",
+          "title": "Newcastle University 2025, Harvard Style Sheet, same-author suffix section",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf#page=5",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Evidence Unit",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Building discussion prompts",
+        "publisher": "Fictional Evidence Unit",
+        "recordId": "d03",
+        "listGroup": "d2",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Evidence Unit (2025b) Building discussion prompts. Fictional Evidence Unit.",
+        "referenceMarkdown": "Fictional Evidence Unit (2025b) *Building discussion prompts*. Fictional Evidence Unit.",
+        "referenceItalicSpans": [
+          "Building discussion prompts"
+        ],
+        "parentheticalCitation": "(Fictional Evidence Unit, 2025b)",
+        "parentheticalCitationMarkdown": "(Fictional Evidence Unit, 2025b)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "SUFFIX_SELECTED_LIST"
+        ],
+        "exportStatus": "allowed_with_list_context_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Corporate byline groups by full name or known stable identity; book publisher remains distinct metadata even if label identical.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-ORDER",
+          "title": "University of Wolverhampton, public reference-list ordering FAQ",
+          "url": "https://wlv.libanswers.com/faq/265372",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL-SUFFIX",
+          "title": "Newcastle University 2025, Harvard Style Sheet, same-author suffix section",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf#page=5",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Evidence Unit",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Arranging small-group discussions",
+        "publisher": "Fictional Evidence Unit",
+        "recordId": "d04",
+        "listGroup": "d2",
+        "medium": "print"
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Fictional Evidence Unit (2025a) Arranging small-group discussions. Fictional Evidence Unit.",
+        "referenceMarkdown": "Fictional Evidence Unit (2025a) *Arranging small-group discussions*. Fictional Evidence Unit.",
+        "referenceItalicSpans": [
+          "Arranging small-group discussions"
+        ],
+        "parentheticalCitation": "(Fictional Evidence Unit, 2025a)",
+        "parentheticalCitationMarkdown": "(Fictional Evidence Unit, 2025a)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "SUFFIX_SELECTED_LIST"
+        ],
+        "exportStatus": "allowed_with_list_context_warning",
+        "academicExportEligible": true,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Corporate sorting does not use a guessed acronym; alternate group fixture places b before a in input.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-ORDER",
+          "title": "University of Wolverhampton, public reference-list ordering FAQ",
+          "url": "https://wlv.libanswers.com/faq/265372",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL-SUFFIX",
+          "title": "Newcastle University 2025, Harvard Style Sheet, same-author suffix section",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf#page=5",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Lane",
+            "given": "Rae"
+          }
+        ],
+        "year": 2024,
+        "title": "Testing a workshop scale",
+        "journal": "Fictional Learning Series",
+        "volume": "8",
+        "pages": "10–18",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.r01",
+        "notices": [
+          {
+            "kind": "retraction",
+            "doi": "10.55555/psk-fictional.r02"
+          }
+        ],
+        "userExplicitlyRetainsFlaggedSource": true
+      },
+      "evidenceStatus": "product_safety",
+      "expected": {
+        "reference": "Lane, R. (2024) ‘Testing a workshop scale’ [Retracted article], Fictional Learning Series, 8, pp. 10–18. Available at: https://doi.org/10.55555/psk-fictional.r01.",
+        "referenceMarkdown": "Lane, R. (2024) ‘Testing a workshop scale’ [Retracted article], *Fictional Learning Series*, 8, pp. 10–18. Available at: https://doi.org/10.55555/psk-fictional.r01.",
+        "referenceItalicSpans": [
+          "Fictional Learning Series"
+        ],
+        "parentheticalCitation": "(Lane, 2024)",
+        "parentheticalCitationMarkdown": "(Lane, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.r01",
+        "warningCodes": [
+          "RETRACTED",
+          "OFFER_EXCLUDE",
+          "SEPARATE_NOTICE_REPORT",
+          "CONFIRM_RETENTION_IN_DRAFT"
+        ],
+        "exportStatus": "only_if_explicit_retention_and_safe",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 119,
+          "endExclusiveCodePoints": 161,
+          "href": "https://doi.org/10.55555/psk-fictional.r01"
+        }
+      },
+      "leedsDifference": "App safety label is not claimed as a 13th-edition or Leeds formatting rule; both should preserve retraction awareness.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "COPE",
+          "title": "COPE retraction guidelines v3, not a citation template",
+          "url": "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf#page=13",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Learning Series Editors",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Retraction notice: testing a workshop scale",
+        "journal": "Fictional Learning Series",
+        "volume": "9",
+        "issue": "1",
+        "articleNumber": "e19",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.r02",
+        "noticeFor": "10.55555/psk-fictional.r01",
+        "noticeRelationshipVerified": true
+      },
+      "evidenceStatus": "product_safety",
+      "expected": {
+        "reference": "Fictional Learning Series Editors (2025) ‘Retraction notice: testing a workshop scale’, Fictional Learning Series, 9(1), article e19. Available at: https://doi.org/10.55555/psk-fictional.r02.",
+        "referenceMarkdown": "Fictional Learning Series Editors (2025) ‘Retraction notice: testing a workshop scale’, *Fictional Learning Series*, 9(1), article e19. Available at: https://doi.org/10.55555/psk-fictional.r02.",
+        "referenceItalicSpans": [
+          "Fictional Learning Series"
+        ],
+        "parentheticalCitation": "(Fictional Learning Series Editors, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional Learning Series Editors, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.r02",
+        "warningCodes": [
+          "NOTICE_LINKED_TO_ORIGINAL"
+        ],
+        "exportStatus": "allowed_with_link_notice",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 148,
+          "endExclusiveCodePoints": 190,
+          "href": "https://doi.org/10.55555/psk-fictional.r02"
+        }
+      },
+      "leedsDifference": "Notice is a separate publication, not the original and not itself automatically retracted.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "COPE",
+          "title": "COPE retraction guidelines v3, not a citation template",
+          "url": "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf#page=13",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-AN",
+          "title": "De Montfort University, 13th-edition article locator",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/269571",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "type": "webpage",
+      "input": {
+        "authors": [
+          {
+            "family": "Moss",
+            "given": "Rae"
+          }
+        ],
+        "year": 2025,
+        "title": "Preparing a fictional workbook",
+        "url": "https://study.example.org/workbook",
+        "accessDate": null
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Moss, 2025)",
+        "parentheticalCitationMarkdown": "(Moss, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "ACTUAL_ACCESS_DATE_REQUIRED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Never export a fake date; date requirements differ on DOI journals, not this URL-only page.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Nett",
+            "given": "Sol"
+          }
+        ],
+        "year": 2024,
+        "title": "Sorting study cards",
+        "journal": "Fictional Tutorial Letters",
+        "volume": "1",
+        "pages": "27–35",
+        "medium": "online",
+        "url": "https://journal.example.org/cards",
+        "accessDate": "2025-02-29"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Nett, 2024)",
+        "parentheticalCitationMarkdown": "(Nett, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "INVALID_ACCESS_DATE"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Same calendar guard in both; genuine leap day J07 is the positive comparator.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Glen",
+            "given": "Mina"
+          }
+        ],
+        "year": 2024,
+        "title": "A report with an unsafe locator",
+        "journal": "Fictional Tutorial Letters",
+        "volume": "1",
+        "pages": "2–7",
+        "medium": "online",
+        "url": "javascript:alert(1)",
+        "accessDate": "2026-04-04"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Glen, 2024)",
+        "parentheticalCitationMarkdown": "(Glen, 2024)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "UNSAFE_LOCATOR",
+          "SAFE_SOURCE_REQUIRED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Never render the unsafe URL or mark a known online-only record as print silently.",
+      "sources": [
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "type": "preprint",
+      "input": {
+        "authors": [
+          {
+            "family": "Oak",
+            "given": "Tia"
+          }
+        ],
+        "year": 2026,
+        "title": "A draft about placing practice breaks",
+        "repository": "Fictional Research Preprints",
+        "version": "2",
+        "doi": "10.55555/psk-fictional.x04",
+        "url": "https://preprints.example.org/oak",
+        "intendedJournal": null,
+        "accessDate": "2026-12-11",
+        "reviewStatus": "not_peer_reviewed"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Oak, 2026)",
+        "parentheticalCitationMarkdown": "(Oak, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "PREPRINT_NOT_PEER_REVIEWED",
+          "CTR13_TEMPLATE_UNCONFIRMED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Neither Leeds nor CTR should infer a target journal, a final version or peer review. Keep version/metadata in style-neutral RIS.",
+      "sources": [
+        {
+          "key": "DMU-P",
+          "title": "De Montfort University, older repository guidance, not standalone 13th proof",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241708",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "CTR-REPO",
+          "title": "Publisher repositories template page, subscription required; access status only",
+          "url": "https://www.citethemrightonline.com/sourcetype?docid=b-9781350927964&tocid=b-9781350927964-d2e18740",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "type": "conference_paper",
+      "input": {
+        "authors": [
+          {
+            "family": "Pax",
+            "given": "Jo"
+          }
+        ],
+        "year": 2025,
+        "title": "A short talk about programme design",
+        "publicationForm": "oral_only",
+        "meetingTitle": "Fictional Methods Day",
+        "meetingPlace": "Chester, UK",
+        "meetingDatesDisplay": "6 June"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Pax, 2025)",
+        "parentheticalCitationMarkdown": "(Pax, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "NO_VERIFIED_ORAL_CONFERENCE_TEMPLATE"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Leeds has a separate conference-presentation template; the ordinary proceedings and journal templates do not apply. Generic CTR oral-only not verified.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-F",
+          "title": "University of Leeds, Leeds Harvard conference paper",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/86/conference-paper-or-conference-proceedings",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "CTR-CONF",
+          "title": "Publisher conference template page, subscription required; access status only",
+          "url": "https://www.citethemrightonline.com/sourcetype?docid=b-9781350927964&tocid=b-9781350927964-137",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-PRES",
+          "title": "University of Leeds, Conference presentation",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/87/conference-presentation",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Quince",
+            "given": "Kim"
+          }
+        ],
+        "authorsTruncated": true,
+        "year": 2026,
+        "title": "Learning with an incomplete byline",
+        "journal": "Fictional Tutorial Letters",
+        "volume": "1",
+        "pages": "9–13",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.x06"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": null,
+        "parentheticalCitationMarkdown": null,
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "BYLINE_TRUNCATED",
+          "CITATION_IDENTITY_UNCERTAIN"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Neither style may treat a partial provider list as the full byline or use it to resolve suffixes.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "type": "government_publication",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Department for Learning Records",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Annual training-stock report",
+        "publisher": "Fictional Department for Learning Records",
+        "publisherPlace": "York",
+        "medium": "print",
+        "subtype": "departmental_report"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Fictional Department for Learning Records, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional Department for Learning Records, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "DEPARTMENTAL_PRINT_TEMPLATE_CONFLICT"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Reading and Cumbria show inconsistent place/publisher policy for this subtype; do not conflate with ordinary book.",
+      "sources": [
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "CUM-G",
+          "title": "University of Cumbria, legal and government subtypes",
+          "url": "https://my.cumbria.ac.uk/media/MyCumbria/Documents/Library/QuickGuideCTRLegalGovernmentReferencing.pdf#page=4",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-R",
+          "title": "University of Leeds, Leeds Harvard reports",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/598/report",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X08",
+      "type": "report",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Education Audit Office",
+            "kind": "organisation"
+          }
+        ],
+        "year": 2025,
+        "title": "Files in a teaching archive",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.x08",
+        "accessDate": null
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Fictional Education Audit Office, 2025)",
+        "parentheticalCitationMarkdown": "(Fictional Education Audit Office, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "REPORT_DOI_ACCESS_POLICY_UNCONFIRMED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Do not borrow the ordinary-journal DOI exemption for all reports.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "CUM-G",
+          "title": "University of Cumbria, legal and government subtypes",
+          "url": "https://my.cumbria.ac.uk/media/MyCumbria/Documents/Library/QuickGuideCTRLegalGovernmentReferencing.pdf#page=4",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X09",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Reed",
+            "given": "Caz"
+          }
+        ],
+        "year": 2025,
+        "title": "A fictional original with conflicting notices",
+        "journal": "Fictional Tutorial Letters",
+        "volume": "4",
+        "pages": "1–9",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.x09",
+        "notices": [
+          {
+            "kind": "retraction",
+            "doi": "10.55555/psk-fictional.x09r"
+          },
+          {
+            "kind": "reinstatement",
+            "doi": "10.55555/psk-fictional.x09i"
+          }
+        ],
+        "noticeReviewDecision": null
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Reed, 2025)",
+        "parentheticalCitationMarkdown": "(Reed, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "CONFLICTING_PUBLICATION_NOTICES",
+          "HUMAN_REVIEW_REQUIRED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Proposed CTR integrity gate for unresolved contradictory status; do not change existing Leeds/other UX in this change.",
+      "sources": [
+        {
+          "key": "COPE",
+          "title": "COPE retraction guidelines v3, not a citation template",
+          "url": "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf#page=13",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X10",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Sedge",
+            "given": "Ari"
+          }
+        ],
+        "year": 2026,
+        "title": "A forthcoming article without issue data",
+        "journal": "Fictional Tutorial Letters",
+        "publicationForm": "accepted_manuscript_ahead_of_print",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.x10"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Sedge, 2026)",
+        "parentheticalCitationMarkdown": "(Sedge, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "PUBLICATION_VERSION_LABEL_UNCONFIRMED",
+          "ACTUAL_ACCESS_DATE_NEEDED_IF_MUTABLE"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Do not classify an accepted online-first manuscript as preprint or invent final issue and pages.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-P",
+          "title": "De Montfort University, older repository guidance, not standalone 13th proof",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/241708",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-AOP",
+          "title": "University of Wolverhampton, online-first and in-press versions, 3 August 2026",
+          "url": "https://wlv.libanswers.com/faq/248650",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "type": "conference_paper",
+      "input": {
+        "authors": [
+          {
+            "family": "Pollen",
+            "given": "Alba"
+          }
+        ],
+        "year": 2025,
+        "title": "Choosing a timetable for skill practice",
+        "publicationForm": "print_proceedings",
+        "meetingTitle": "Proceedings of the Fictional Learning Design Meeting",
+        "meetingPlace": "York, UK",
+        "meetingDatesDisplay": "4–5 July",
+        "publisher": "Workshop Proceedings Press",
+        "pages": "31–38",
+        "medium": "print"
+      },
+      "evidenceStatus": "research_preview",
+      "expected": {
+        "reference": "Pollen, A. (2025) ‘Choosing a timetable for skill practice’, Proceedings of the Fictional Learning Design Meeting. York, UK, 4–5 July. Workshop Proceedings Press. pp. 31–38.",
+        "referenceMarkdown": "Pollen, A. (2025) ‘Choosing a timetable for skill practice’, *Proceedings of the Fictional Learning Design Meeting*. York, UK, 4–5 July. Workshop Proceedings Press. pp. 31–38.",
+        "referenceItalicSpans": [
+          "Proceedings of the Fictional Learning Design Meeting"
+        ],
+        "parentheticalCitation": "(Pollen, 2025)",
+        "parentheticalCitationMarkdown": "(Pollen, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "PROCEEDINGS_PUNCTUATION_REVIEW",
+          "PREVIEW_ONLY"
+        ],
+        "exportStatus": "preview_only",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Reading-based draft only; Leeds uses In: and a separate publisher place. No production authorisation for this subtype.",
+      "sources": [
+        {
+          "key": "READ",
+          "title": "University of Reading, proceedings and other reference examples",
+          "url": "https://libguides.reading.ac.uk/citing-references/citationexamples",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-F",
+          "title": "University of Leeds, Leeds Harvard conference paper",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/86/conference-paper-or-conference-proceedings",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X11",
+      "type": "book",
+      "input": {
+        "authors": [
+          {
+            "family": "Tallow",
+            "given": "Ori"
+          }
+        ],
+        "year": 2025,
+        "title": "A workbook without an imprint",
+        "publisher": null,
+        "medium": "print"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Tallow, 2025)",
+        "parentheticalCitationMarkdown": "(Tallow, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "MISSING_PUBLISHER"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "CTR removes publication place but still needs a verified publisher here. No guessed publisher or placeholder in academic list.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-B",
+          "title": "University of Leeds, Leeds Harvard book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/73/book",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X12",
+      "type": "clinical_guideline",
+      "input": {
+        "authors": [
+          {
+            "name": "Fictional Practice Board",
+            "kind": "organisation"
+          }
+        ],
+        "originalYear": 2020,
+        "year": null,
+        "revisedYear": 2026,
+        "learnerVersionConfirmed": false,
+        "title": "Fictional skills-club supervision guidance",
+        "seriesId": "PSK-X12",
+        "url": "https://board.example.org/guidance",
+        "accessDate": "2026-11-24",
+        "medium": "online"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": null,
+        "parentheticalCitationMarkdown": null,
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "GUIDELINE_VERSION_UNRESOLVED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "No substitution of access date or newest code for the actual guideline edition cited.",
+      "sources": [
+        {
+          "key": "DUN",
+          "title": "University of Dundee, clinical guideline and organisations",
+          "url": "https://libguides.dundee.ac.uk/referencing/harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "DMU-G",
+          "title": "De Montfort University, guideline 13th edition",
+          "url": "https://dmu-ac-uk.libanswers.com/ref/faq/242709",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "PSK",
+          "title": "PhysioSidekick working specification, product safety not a citation standard",
+          "url": "https://github.com/Scouseandy2-0/evidence-physio-pal/blob/c1fc95a4a952a5fc6239bda84ebb46a780e7ab2d/sidekick/web/references.js",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-G",
+          "title": "University of Leeds, Leeds Harvard guidelines",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/79/clinical-guidelines",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X13",
+      "type": "chapter",
+      "input": {
+        "authors": [
+          {
+            "family": "Venn",
+            "given": "Paz"
+          }
+        ],
+        "editors": [],
+        "year": 2025,
+        "title": "Testing a reading intervention",
+        "container": "Fictional notes on prompts",
+        "publisher": "Lantern Fictional Press",
+        "medium": "print",
+        "pages": "8–15"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": "(Venn, 2025)",
+        "parentheticalCitationMarkdown": "(Venn, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "CHAPTER_EDITORS_MISSING"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Neither profile may promote the chapter author to whole-book editor.",
+      "sources": [
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-H",
+          "title": "University of Leeds, Leeds Harvard chapter in an edited book",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/74/book-chapter-in-an-edited-book",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "X14",
+      "type": "webpage",
+      "input": {
+        "authors": [],
+        "year": 2026,
+        "title": "An unsigned practice index",
+        "authorAbsenceConfirmed": false,
+        "url": "https://example.org/unknown",
+        "accessDate": "2026-05-10"
+      },
+      "evidenceStatus": "blocked",
+      "expected": {
+        "reference": null,
+        "referenceMarkdown": null,
+        "referenceItalicSpans": [],
+        "parentheticalCitation": null,
+        "parentheticalCitationMarkdown": null,
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "BYLINE_ABSENCE_NOT_CONFIRMED"
+        ],
+        "exportStatus": "blocked",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Contrast W03: unchecked absence is not grounds to generate Anon or fallback title automatically.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "UWE",
+          "title": "UWE Bristol, 13th edition including omitted author/date",
+          "url": "https://www.uwe.ac.uk/study/study-support/study-skills/referencing/cite-them-right-harvard",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-C",
+          "title": "University of Leeds, general Leeds Harvard issues",
+          "url": "https://library.leeds.ac.uk/info/1402/referencing/50/leeds-harvard-introduction/3",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J11",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Ávila-Sheg",
+            "given": "Ana-Mae"
+          },
+          {
+            "family": "O’Fenn",
+            "given": "Eli"
+          }
+        ],
+        "year": 2026,
+        "title": "A small study of the NHS teaching timetable",
+        "journal": "Fictional Research and Learning",
+        "volume": "3",
+        "issue": "S1",
+        "pages": "S09–S16",
+        "medium": "print"
+      },
+      "evidenceStatus": "research_preview",
+      "expected": {
+        "reference": "Ávila-Sheg, A.-M. and O’Fenn, E. (2026) ‘A small study of the NHS teaching timetable’, Fictional Research and Learning, 3(S1), pp. S09–S16.",
+        "referenceMarkdown": "Ávila-Sheg, A.-M. and O’Fenn, E. (2026) ‘A small study of the NHS teaching timetable’, *Fictional Research and Learning*, 3(S1), pp. S09–S16.",
+        "referenceItalicSpans": [
+          "Fictional Research and Learning"
+        ],
+        "parentheticalCitation": "(Ávila-Sheg and O’Fenn, 2026)",
+        "parentheticalCitationMarkdown": "(Ávila-Sheg and O’Fenn, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": null,
+        "warningCodes": [
+          "HYPHENATED_INITIALS_SUPPLEMENT_PROFILE_UNCONFIRMED",
+          "PREVIEW_ONLY"
+        ],
+        "exportStatus": "preview_only",
+        "academicExportEligible": false,
+        "hyperlinkSpan": null
+      },
+      "leedsDifference": "Preserve Unicode, authoritative journal casing and publisher supplement tokens. Hyphenated initials are a pinned rendering choice.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "NCL",
+          "title": "Newcastle University, 2025 Cite Them Right Harvard style sheet",
+          "url": "https://www.ncl.ac.uk/mediav8/academic-skills-kit/file-downloads/manage-info/2025%20Cite%20Them%20Right%20Harvard%20Style%20Sheet.pdf",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "J12",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Tide",
+            "given": "Ena"
+          }
+        ],
+        "year": 2025,
+        "title": "Checking an unpaginated published article",
+        "journal": "Fictional Journal of Practice",
+        "volume": "7",
+        "issue": "2",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.j12",
+        "publicationForm": "version_of_record",
+        "locatorAbsenceConfirmed": true
+      },
+      "evidenceStatus": "verified_pattern",
+      "expected": {
+        "reference": "Tide, E. (2025) ‘Checking an unpaginated published article’, Fictional Journal of Practice, 7(2). Available at: https://doi.org/10.55555/psk-fictional.j12.",
+        "referenceMarkdown": "Tide, E. (2025) ‘Checking an unpaginated published article’, *Fictional Journal of Practice*, 7(2). Available at: https://doi.org/10.55555/psk-fictional.j12.",
+        "referenceItalicSpans": [
+          "Fictional Journal of Practice"
+        ],
+        "parentheticalCitation": "(Tide, 2025)",
+        "parentheticalCitationMarkdown": "(Tide, 2025)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.j12",
+        "warningCodes": [],
+        "exportStatus": "allowed",
+        "academicExportEligible": true,
+        "hyperlinkSpan": {
+          "startCodePoints": 112,
+          "endExclusiveCodePoints": 154,
+          "href": "https://doi.org/10.55555/psk-fictional.j12"
+        }
+      },
+      "leedsDifference": "Leeds has a distinct verified [no pagination] pattern; CTR in this documented case omits both page and article labels.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-PAGES",
+          "title": "University of Wolverhampton, true absence of page and article locators",
+          "url": "https://wlv.libanswers.com/faq/242160",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "type": "journal",
+      "input": {
+        "authors": [
+          {
+            "family": "Rill",
+            "given": "Eda"
+          }
+        ],
+        "year": 2026,
+        "title": "Teaching version labels in a fictional seminar",
+        "journal": "Fictional Teaching Quarterly",
+        "medium": "online",
+        "doi": "10.55555/psk-fictional.a01",
+        "publicationForm": "accepted_author_manuscript",
+        "versionLabel": "Accepted author manuscript",
+        "forthcomingJournalExplicitlyStated": true,
+        "versionMayChange": true,
+        "accessDate": "2026-11-24"
+      },
+      "evidenceStatus": "profile_choice",
+      "expected": {
+        "reference": "Rill, E. (2026) ‘Teaching version labels in a fictional seminar’. To be published in Fictional Teaching Quarterly [Accepted author manuscript]. Available at: https://doi.org/10.55555/psk-fictional.a01 (Accessed: 24 November 2026).",
+        "referenceMarkdown": "Rill, E. (2026) ‘Teaching version labels in a fictional seminar’. To be published in *Fictional Teaching Quarterly* [Accepted author manuscript]. Available at: https://doi.org/10.55555/psk-fictional.a01 (Accessed: 24 November 2026).",
+        "referenceItalicSpans": [
+          "Fictional Teaching Quarterly"
+        ],
+        "parentheticalCitation": "(Rill, 2026)",
+        "parentheticalCitationMarkdown": "(Rill, 2026)",
+        "citationItalicSpans": [],
+        "hyperlink": "https://doi.org/10.55555/psk-fictional.a01",
+        "warningCodes": [
+          "WOLVERHAMPTON_MUTABLE_MANUSCRIPT_PROFILE_ONLY"
+        ],
+        "exportStatus": "allowed_only_if_profile_reviewed",
+        "academicExportEligible": null,
+        "hyperlinkSpan": {
+          "startCodePoints": 158,
+          "endExclusiveCodePoints": 200,
+          "href": "https://doi.org/10.55555/psk-fictional.a01"
+        }
+      },
+      "leedsDifference": "Use verified online-first Leeds conventions, not this Wolverhampton variant. Do not reuse the ordinary CTR journal DOI exemption for this mutable manuscript.",
+      "sources": [
+        {
+          "key": "OU",
+          "title": "Open University, current public Cite Them Right Harvard guide",
+          "url": "https://university.open.ac.uk/library/library/referencing-and-plagiarism/quick-guide-to-harvard-referencing-cite-them-right",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV",
+          "title": "University of Wolverhampton, 13th edition books/journal/web FAQ updated 10 December 2026",
+          "url": "https://wlv.libanswers.com/faq/230402",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "L-J",
+          "title": "University of Leeds, Leeds Harvard journal articles",
+          "url": "https://library.leeds.ac.uk/referencing-examples/9/leeds-harvard/11/journal-article",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "key": "WLV-AOP",
+          "title": "University of Wolverhampton, online-first and in-press versions, 3 August 2026",
+          "url": "https://wlv.libanswers.com/faq/248650",
+          "checkedOn": "2026-12-12"
+        }
+      ]
+    }
+  ],
+  "listAndRenderingChecks": [
+    {
+      "id": "order-person-suffix",
+      "inputFixtureIds": [
+        "D02",
+        "D01"
+      ],
+      "expectedOrder": [
+        "D01",
+        "D02"
+      ],
+      "expectedYearSuffixes": {
+        "D01": "a",
+        "D02": "b"
+      },
+      "expectedWarnings": [
+        "SUFFIX_SELECTED_LIST"
+      ]
+    },
+    {
+      "id": "order-corporate-suffix",
+      "inputFixtureIds": [
+        "D03",
+        "D04"
+      ],
+      "expectedOrder": [
+        "D04",
+        "D03"
+      ],
+      "expectedYearSuffixes": {
+        "D04": "a",
+        "D03": "b"
+      },
+      "expectedWarnings": [
+        "SUFFIX_SELECTED_LIST"
+      ]
+    },
+    {
+      "id": "no-duplicate-new-suffix",
+      "inputFixtureIds": [
+        "D01",
+        "D01"
+      ],
+      "expectedOrder": [
+        "D01"
+      ],
+      "expectedYearSuffixes": {
+        "D01": ""
+      },
+      "expectedWarnings": [
+        "DUPLICATE_RECORD_REVIEW"
+      ]
+    },
+    {
+      "id": "filter-with-known-assignment-map",
+      "inputFixtureIds": [
+        "D02"
+      ],
+      "suppliedAssignments": {
+        "d01": "a",
+        "d02": "b"
+      },
+      "expectedOrder": [
+        "D02"
+      ],
+      "expectedYearSuffixes": {
+        "D02": "b"
+      },
+      "expectedWarnings": [
+        "PRESERVE_ASSIGNMENT_SUFFIX"
+      ]
+    },
+    {
+      "id": "author-list-ambiguity",
+      "inputFixtureIds": [
+        "J06",
+        "X06"
+      ],
+      "expectedPolicy": "Do not use a truncated byline to generate a joined suffix or to present a complete source."
+    },
+    {
+      "id": "omit-flagged-original",
+      "inputFixtureIds": [
+        "R01",
+        "R02"
+      ],
+      "excludedFixtureIds": [
+        "R01"
+      ],
+      "expectedOrder": [
+        "R02"
+      ],
+      "expectedWarningInVerificationReport": "RETRACTED_EXCLUDED_FROM_REFERENCE_LIST"
+    },
+    {
+      "id": "narrative-and-pinpoint",
+      "inputFixtureIds": [
+        "J05",
+        "C01",
+        "W01"
+      ],
+      "expectedNarrativeByFixture": {
+        "J05": "Fenn, Gable and Holt (2026, p. 5)",
+        "C01": "Vale (2024, pp. 9–10)",
+        "W01": "Crane (2023, para. 3)"
+      }
+    },
+    {
+      "id": "scope-of-style-id",
+      "inputFixtureIds": [
+        "J02",
+        "J03",
+        "B01"
+      ],
+      "expectedPolicy": "Switch Leeds→CTR→Leeds without changing date values or the legacy stored harvard identity. CTR J02 does not render the date; Leeds does."
+    },
+    {
+      "id": "ctr-links-actual-destinations",
+      "inputFixtureIds": [
+        "J09",
+        "J03",
+        "A01",
+        "X03"
+      ],
+      "expectedPolicy": "PDF link annotation, Word hyperlink relationship and rich HTML anchor point to the exact permitted link, and punctuation/date remains outside it. Unsafe X03 generates none. Plain text is still usable; native-app autolinking is not proof."
+    },
+    {
+      "id": "confirmed-absent-vs-unverified-locator",
+      "inputFixtureIds": [
+        "J12",
+        "X10",
+        "A01"
+      ],
+      "expectedPolicy": "Omit both locator tokens for J12 only because exact artefact proves absence. Do not turn X10 into published journal. A01 actual date renders under explicitly approved mutable profile."
+    }
+  ],
+  "previousDatasetSHA256": "0504d25a749f67fced63022a0be478f7f21ff50d410f3cac8de7ee61b8b79be7",
+  "originalCaseChanges": {
+    "C01": "Unqualified exact punctuation downgraded: Newcastle and OU demonstrably differ around role punctuation.",
+    "C03": "Unqualified exact punctuation downgraded: Newcastle and OU demonstrably differ around role punctuation.",
+    "C02": "Existing profile warning was absent from expected machine-readable warnings despite conflicting editor punctuation.",
+    "C04": "OU no-date worked DOI example is a reference-work article; Newcastle and Abertay imply a date. Generic DOI-only chapter is preview only, not an approved academic export.",
+    "J11": "Exact initials/supplement combination was not verified sufficiently for a canonical output; retained only as a draft proposal.",
+    "W03": "Anonymous title used in text is italic title case, while the reference-list title stays sentence case.",
+    "G03": "Restrict this number placement to a confirmed reference number in the Newcastle profile; Reading treats generic series differently.",
+    "T01": "Clarified missing year/organisation semantics: reference uses submission year and awarding body. No displayed text change.",
+    "T02": "Clarified missing year/organisation semantics: reference uses submission year and awarding body. No displayed text change.",
+    "F01": "Machine gate now explicitly selects Newcastle conference-in-journal subtype; GCU uses the general journal route.",
+    "R01": "Move product retraction warning outside real title quotation; do not change original bibliographic metadata.",
+    "R02": "Added explicit provenance boolean: presence of a noticeFor string alone was not a verified relationship.",
+    "X05": "Added the directly applicable Leeds conference-presentation comparison without implying Canterbury-style proceedings serves oral-only talks.",
+    "X10": "Wolverhampton documents a version-specific path. The fixture remains blocked for missing exact version/unknown mutability; original unknown-template warning was inaccurate."
+  }
+}

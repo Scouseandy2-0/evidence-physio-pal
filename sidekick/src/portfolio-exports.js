@@ -1,3 +1,4 @@
+import {ctrWebLink} from '../web/harvard-ctr.js';
 // Loaded only when a portfolio PDF or Word document is requested. No remote conversion.
 import {doiURL} from '../web/research.js';
 import {academicReferenceLayout} from '../web/references.js';
@@ -54,8 +55,9 @@ export function portfolioSections(workspace,filters={},now=new Date()) {
 }
 // Accept only canonical HTTPS DOI targets; a run cannot create arbitrary links.
 function doiTarget(link){try{const u=new URL(link);return u.origin==='https://doi.org'&&!u.search&&!u.hash&&doiURL(decodeURIComponent(u.pathname.slice(1)))===link?link:undefined;}catch{return undefined;}}
-const pdfReferenceRun=r=>({text:r.text,italics:r.italic===true,...(doiTarget(r.link)?{link:r.link,color:'#000000',decoration:[]}: {})});
-const wordReferenceRun=(r,defaults={})=>{const child=new TextRun({...defaults,text:r.text,italics:r.italic===true,...(doiTarget(r.link)?{color:'000000',underline:{type:'none'}}:{})});return doiTarget(r.link)?new ExternalHyperlink({link:r.link,children:[child]}):child;};
+const referenceTarget=(link,style)=>doiTarget(link)||(style==='harvard-ctr'?ctrWebLink(link):undefined);
+const pdfReferenceRun=(r,style)=>({text:r.text,italics:r.italic===true,...(referenceTarget(r.link,style)?{link:r.link,color:'#000000',decoration:[]}: {})});
+const wordReferenceRun=(r,defaults={},style)=>{const child=new TextRun({...defaults,text:r.text,italics:r.italic===true,...(referenceTarget(r.link,style)?{color:'000000',underline:{type:'none'}}:{})});return referenceTarget(r.link,style)?new ExternalHyperlink({link:r.link,children:[child]}):child;};
 export async function documentPDF(sections,title) {
  if(sections[0]?.academicStyle)return academicPDF(sections,title);
  // Like Word's keepNext, keep a heading/field label with the first line
@@ -67,7 +69,7 @@ export async function documentPDF(sections,title) {
   // exceeds a whole page, allow it to flow from the top rather than clipping it.
   pageBreakBefore:(node,container)=>node.headlineLevel===1&&container.getFollowingNodesOnPage().length===0
    ||node.headlineLevel===2&&node.pageNumbers.length>1&&node.startPosition.top>49,
-  content:sections.map(s=>({text:s.runs?.map(pdfReferenceRun)||s.text,
+  content:sections.map(s=>({text:s.runs?.map(r=>pdfReferenceRun(r,sections[0]?.referenceStyle))||s.text,
    ...(['heading','label'].includes(s.kind)?{headlineLevel:1}:s.kind==='reference'?{headlineLevel:2}:{}),
    ...(s.kind==='title'?{fontSize:23,bold:true,margin:[0,0,0,14]}:s.kind==='heading'?{fontSize:15,bold:true,margin:[0,16,0,8]}:s.kind==='label'?{bold:true,margin:[0,9,0,4]}:{margin:[0,0,0,8]}),
    ...(s.id?{id:s.id}:{}),
@@ -85,7 +87,7 @@ export async function documentWord(sections,title) {
   children:s.url?[new ExternalHyperlink({link:s.url,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.jump?[new InternalHyperlink({anchor:s.jump,children:[new TextRun({text:line,style:'Hyperlink'})]})]
    :s.id&&index===0?[new Bookmark({id:s.id,children:[new TextRun(line)]})]
-   :s.runs?s.runs.map(r=>wordReferenceRun(r)):[new TextRun({text:line,bold:s.kind==='label'})]
+   :s.runs?s.runs.map(r=>wordReferenceRun(r,{},sections[0]?.referenceStyle)):[new TextRun({text:line,bold:s.kind==='label'})]
  })));
  const document=new Document({title,creator:'PhysioSidekick',description:'Selected personal learning records and linked evidence',styles:{default:{document:{run:{font:'Calibri',size:22,color:'173550'},paragraph:{spacing:{after:100,line:280}}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1000,right:1000,bottom:1000,left:1000}}},footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun('PhysioSidekick · '),new TextRun({children:[PageNumber.CURRENT]})]})]})},children}]});
  return new Uint8Array(await Packer.toArrayBuffer(document));
@@ -103,7 +105,7 @@ export function academicDocumentDefinition(sections,title='References'){
  const layout=academicReferenceLayout(sections[0].academicStyle,sections.length-1);
  const content=sections.map(s=>{
   if(s.kind==='title')return {text:s.text,fontSize:layout.titleSize,bold:true,alignment:layout.titleAlignment,headlineLevel:1,margin:[0,0,0,layout.spaceAfter]};
-  const runs=(s.runs||[{text:s.text}]).map(pdfReferenceRun);
+  const runs=(s.runs||[{text:s.text}]).map(r=>pdfReferenceRun(r,sections[0].academicStyle));
   return layout.numeric?{columns:[{width:layout.numberIndent,text:s.number+'.'},{width:595.28-2*layout.margin-layout.numberIndent,text:runs}],columnGap:0,headlineLevel:2,margin:[0,0,0,layout.spaceAfter]}
    :{text:runs,leadingIndent:-layout.hanging,headlineLevel:2,margin:[layout.hanging,0,0,layout.spaceAfter]};
  });
@@ -119,7 +121,7 @@ async function academicWord(sections,title){
   ...paragraph,keepLines:true,keepNext:s.kind==='title',
   ...(s.kind==='title'?{heading:HeadingLevel.HEADING_1,alignment:layout.titleAlignment=== 'center'?AlignmentType.CENTER:AlignmentType.LEFT}:
    {indent:{left:Math.round((layout.numeric?layout.numberIndent:layout.hanging)*20),hanging:Math.round((layout.numeric?layout.numberIndent:layout.hanging)*20)},...(layout.numeric?{tabStops:[{type:TabStopType.LEFT,position:Math.round(layout.numberIndent*20)}]}:{})}),
-  children:s.kind==='title'?[new TextRun({...run,text:s.text,bold:true,size:layout.titleSize*2})]:[...(layout.numeric?[new TextRun({...run,text:s.number+'.\t'})]:[]),...(s.runs||[{text:s.text}]).map(r=>wordReferenceRun(r,run))]
+  children:s.kind==='title'?[new TextRun({...run,text:s.text,bold:true,size:layout.titleSize*2})]:[...(layout.numeric?[new TextRun({...run,text:s.number+'.\t'})]:[]),...(s.runs||[{text:s.text}]).map(r=>wordReferenceRun(r,run,sections[0].academicStyle))]
  }));
  const doc=new Document({title,creator:'PhysioSidekick',description:'Academic reference list; detailed checks are supplied separately',fonts:academicWordFonts(),styles:{default:{document:{run,paragraph}},paragraphStyles:[{id:'Heading1',name:'heading 1',basedOn:'Normal',next:'Normal',run:{...run,bold:true,size:layout.titleSize*2},paragraph:{...paragraph,keepNext:true}}]},
   sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1440,right:1440,bottom:1440,left:1440,header:720}}},headers:{default:new Header({children:[new Paragraph({alignment:AlignmentType.RIGHT,spacing:{before:0,after:0,line:240},children:[new TextRun({...run,children:[PageNumber.CURRENT]})]})]})},children}]});

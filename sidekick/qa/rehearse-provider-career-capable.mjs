@@ -11,7 +11,7 @@ import {emptyWorkspace,validateWorkspace} from '../web/workspace-data.js';
 
 assert.equal(process.version,'v24.22.3');assert.equal(process.argv.length,3,'Specify the new local premium artifact');
 const pkg=resolve(process.argv[2]),record=JSON.parse(await readFile(join(pkg,'release.json')));
-assert.equal(record.kind,'protected-premium-provider-career-capable-review');
+assert.ok(['protected-premium-provider-career-capable-review','protected-private-ctr-provider-career-review'].includes(record.kind));
 const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');
 const statement=(query,args=[])=>({bind:(...a)=>statement(query,a),
  first:async()=>sql.prepare(query).get(...args)??null,
@@ -90,12 +90,12 @@ try{
   }else assert.equal(digest(served),spec.sha256,p);
   assert.equal((await send(1,p,'HEAD')).status,200,p+' HEAD');
  }
- checks.push('Both ordinary sign-in layers; five anonymous/forged-identity denials; all 38 signed-in overlay hashes and HEAD responses.');
+ checks.push(`Both ordinary sign-in layers; five anonymous/forged-identity denials; all ${Object.keys(record.overlays).length} signed-in overlay hashes and HEAD responses.`);
  const query=(provider,term='shoulder',cursor='*')=>send(1,'/api/research','POST',{provider,term,cursor});
  assert.equal((await send(1,'/api/career-preference')).status,503);
  assert.equal((await query('openalex')).status,503);assert.equal((await query('crossref-doi-status','10.1234/fictional')).status,503);assert.equal(calls.length,0);
  assert.equal((await send(1,'/api/research','POST',{term:'shoulder'})).status,200);
- checks.push('Both sign-in layers and all 38 protected assets; defaults keep every optional off; ordinary Europe PMC dispatcher preserved.');
+ checks.push('Both sign-in layers and all protected overlay assets; defaults keep every optional off; ordinary Europe PMC dispatcher preserved.');
  env.OPENALEX_PILOT='true';env.OPENALEX_REQUIRE_KEY='false';
  const beforeMissing=calls.length;assert.equal((await query('openalex')).status,503);assert.equal(calls.length,beforeMissing);
  env.OPENALEX_API_KEY=fixtureKey;env.CROSSREF_DOI_STATUS='true';
@@ -139,6 +139,6 @@ try{
  assert.deepEqual(await(await send(1,'/api/workspace')).json(),expectedFloor);
  const exported=await(await send(1,'/api/account/export')).json();assert.deepEqual(exported.workspace,workspace);assert.equal(exported.preferences.careerPathway,'advanced');assert.ok(!JSON.stringify(exported).includes(fixtureKey));
  checks.push('New candidate entry with unchanged approved local schema: one fictional career choice; foreign/stale writes refused. New floor pins every optional off even with true flags while preserving same-SQLite workspace and career export. No closed hosted pilot repeated.');
- const proof={date:'2026-12-12',kind:'provider-career-capable-exact-module-local',releaseRecordSHA256:digest(await readFile(join(pkg,'release.json'))),source:record.source,checks,overlaysVerified:38,interceptedFictionalRequests:calls.reduce((a,h)=>(a[h]=(a[h]||0)+1,a),{}),realProviderRequests:0,cloudWrites:0,localVerified:true,hostedVerified:false,nativeAcceptance:false,previousCareerApprovalTransferred:false,additionalSpendGBP:0};
+ const proof={date:'2026-12-12',kind:'provider-career-capable-exact-module-local',releaseRecordSHA256:digest(await readFile(join(pkg,'release.json'))),source:record.source,checks,overlaysVerified:Object.keys(record.overlays).length,interceptedFictionalRequests:calls.reduce((a,h)=>(a[h]=(a[h]||0)+1,a),{}),realProviderRequests:0,cloudWrites:0,localVerified:true,hostedVerified:false,nativeAcceptance:false,previousCareerApprovalTransferred:false,additionalSpendGBP:0};
  await writeFile(join(pkg,'local-runtime.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx',mode:0o600});console.log(JSON.stringify(proof));
 }finally{globalThis.fetch=oldFetch;Date.now=oldNow;sql.close();}

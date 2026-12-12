@@ -1,5 +1,20 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Private Cite Them Right continuation · 12 December 2026
+
+Remote R5 checkpoint `04e2cf2335717bcac37e677bb10c38c744bf1305` was independently confirmed after the owner's verified Mac transfer. Preserve R4's 979 accepted passes and R5's exact sealed package; this continuation does not replace their evidence.
+
+The owner-authorised private fifth style uses `harvard-ctr`; existing `harvard` remains Leeds, with no default/preference migration. The normal source HTML retains four visible styles. Only the separately prepared protected private review candidate receives the fifth-style marker. This is a review UI latch, not an entitlement or authentication boundary. No public naming/licensing clearance or feature activation is implied.
+
+The final 56-case independent research dataset is pinned in QA only: 31 verified patterns, six conditional university profiles, two product-safety cases, three research previews and 14 blocked cases. Seventeen remain held. Conditional profiles need explicit export-time acceptance; held references cannot enter academic lists or clipboard output. Source edits, actual dates and author/editor confirmations are export-only. Unresolved bylines, suffix identities and publication notices stay visible; exclusion retains retraction identification in the separate report. Structured RIS remains available. No proprietary source prose, logos or research fixtures enter the application bundle.
+
+[Progress evidence](../qa/evidence/ctr-private-progress-2026-12-12.json) retains failed initial checks, 110 passing focused checks and eight local browser checks with zero saved-workspace writes or outbound requests. Preliminary five-style Word/PDF measurements pass; the exact final candidate renderer still needs its final output receipt and native owner acceptance. A justified consolidated non-anatomy source run and exact-module check follow assembly; no clean integrated completion is claimed here.
+
+Cloudflare's [4 September 2026 official change](https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/) removes its compressed Worker ceiling and documents 64 MiB **uncompressed** on Free and Paid. The project's **3 MiB compressed upper-bound guard remains unchanged**. Historical records calling it a Free-tier limit are retained as recorded evidence, not current provider policy. [Runtime limits](https://developers.cloudflare.com/workers/platform/limits/) remain separate: documented Free CPU 10 ms/request, 128 MB isolate memory and one-second startup. No live account/plan or deployment API limit has been established, and this does not resolve Work's authentication/network-policy restriction.
+
+The new local assembly must reconcile latest R5/CTR assets with the existing provider-capable entry, keep all proposed server opt-ins false, retain the exact approved career SQL and compatible rollback, and receive its own approvals. Existing career package/staging approval does not transfer. Genuine hosted OpenAlex/Crossref functionality remains mandatory and unfulfilled. No Cloudflare login attempt, hosted resource, database execution, staging, promotion, activation, auth change or extra spend is authorised by this source checkpoint.
+
+
 ## R5 targeted academic audit corrections complete locally · 12 December 2026
 
 The independently inspected R4 layout, all 12 references per file and four-pair

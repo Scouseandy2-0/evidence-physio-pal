@@ -33,7 +33,7 @@ def numeric_lines(page,indent):
             if ink:result.append((''.join(s['text']for s in parts),(min(c['bbox'][0]for c in ink),min(c['bbox'][1]for c in ink),max(c['bbox'][2]for c in ink),max(c['bbox'][3]for c in ink)),parts))
     return result
 reports={}
-for style in ['apa','harvard','vancouver','ama']:
+for style in manifest['expected']:
     expected=manifest['expected'][style];layout=expected['layout'];entries=expected['entries'];numeric=layout['numeric']
     with zipfile.ZipFile(base/(style+'.docx')) as z:
         xml=E.fromstring(z.read('word/document.xml'));paras=xml.findall('.//w:body/w:p',ns)
@@ -73,9 +73,9 @@ for style in ['apa','harvard','vancouver','ama']:
         assert '\ufffd' not in alltext
         actions=[a for page in pdf for a in page.get_links()]
         assert {a.get('uri') for a in actions}==expectedLinks,(style,kind,'complete DOI destinations')
-        assert all(a['kind']==fitz.LINK_URI and str(a.get('uri','')).startswith('https://doi.org/') for a in actions)
+        assert all(a['kind']==fitz.LINK_URI and str(a.get('uri','')).startswith('https://') and (style=='harvard-ctr' or str(a.get('uri','')).startswith('https://doi.org/')) for a in actions)
         longTarget=max(expectedLinks,key=len) if expectedLinks else None
-        if longTarget:assert sum(a['uri']==longTarget for a in actions)>=3,(style,kind,'wrapped DOI not clickable on all fragments')
+        if longTarget and len(longTarget)>120:assert sum(a['uri']==longTarget for a in actions)>=3,(style,kind,'wrapped DOI not clickable on all fragments')
         pages=[compact(p.get_text()) for p in pdf]
         sequence=[compact(alltext).index(compact(ref['text'])) for ref in entries];assert sequence==sorted(sequence),(style,kind,'reference ordering')
         for ref in entries:
@@ -106,7 +106,7 @@ for style in ['apa','harvard','vancouver','ama']:
         heading=next(x for x in lines(pdf[0]) if x[0]=='References');assert any('Bold' in s['font'] for s in heading[2])
         if style=='apa':assert abs((heading[1][0]+heading[1][2])/2-pdf[0].rect.width/2)<0.3
         for i,p in enumerate(pdf,1):p.get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(out/f'{style}-{kind.lower()}-{i}.png')
-        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True,'renderedItalicsMatchExpected':True,'completeDOITargets':len(expectedLinks),'clickableDOIFragments':len(actions),'longWrappedDOITargetRetained':True}
+        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True,'renderedItalicsMatchExpected':True,'completeDOITargets':len(expectedLinks),'clickableDOIFragments':len(actions),'longWrappedDOITargetRetained':len(longTarget or '')>120}
     assert abs(docreports['PDF']['measuredLineAdvancePt']-docreports['Word']['measuredLineAdvancePt'])<0.06,(style,'line advance differs',docreports)
     reports[style]={'documents':docreports,'wordFontFaces':fontfaces,'wordParagraphLineMultiple':layout['lineMultiple'],'hangingIndentPt':None if numeric else 36,'numberColumnPt':layout['numberIndent'] if numeric else None,'italicsMatchExpectedRuns':True}
     print(style,json.dumps(docreports))

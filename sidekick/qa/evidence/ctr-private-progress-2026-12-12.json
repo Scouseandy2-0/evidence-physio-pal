@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-12",
+  "scope": "Private CTR adapter and shared export integration; original final research fixtures, not renderer-generated expected outputs. All 56 cases and 10 dataset policies covered by formatter/integration/browser/document checks. No full integrated source claim at this checkpoint.",
+  "preservedRemoteR5": "04e2cf2335717bcac37e677bb10c38c744bf1305",
+  "finalResearchZipSHA256": "355c10be0f890c4849e657d2dd57632aecea9c529ff884d03cab17734c7e8eaf",
+  "researchManifestHashesVerified": 8,
+  "fixtures": {
+    "verifiedPatterns": 31,
+    "conditionalProfiles": 6,
+    "researchPreviews": 3,
+    "productSafety": 2,
+    "blockedMetadataOrFormat": 14,
+    "total": 56,
+    "held": 17
+  },
+  "initialRunsRetained": true,
+  "sourceInputs": {
+    "web/app.js": "34f33ce4780ea230b88fe48a8e0a08cdfe32b148563dd9038077b4a028d96f02",
+    "web/help.js": "78d07bc542cd9959e88a4240006e4b068e71bb00767136fac266da7831248b00",
+    "web/references.js": "4ded8b5c90888c5244afa982a9a6dead112c0f117fafe597fd226bc25b4d7d5a",
+    "web/harvard-ctr.js": "d487013363c81682ba8ec3232869e5f97e898935b546ca1a3bd25f88cec5df1d",
+    "web/reference-safety.js": "4100063d036cbbd9f62d564e29208f1e4ca58560f2650e9f6e6015670a64602b",
+    "web/reference-source-review.js": "af9f67f311f19d0a24c095f42564ccf768f99af0d3fce2934dc5838baf37aace",
+    "src/portfolio-exports.js": "276073d1d66c7f401dc8f9c6b44b27129c0ba5c702c3ac96ca4937205fe65fb6",
+    "web/portfolio-exports.js": "4061e2e65ae190b375af7b4b66e8cd85fa27d253804c115cdd972afb667f8ba3",
+    "qa/fixtures/ctr13-final-2026-12-12.json": "ddb34e1dfef9ceec99b645a6626f566b90a2799ba487fb57320e82196bfde845"
+  },
+  "logs": {
+    "ctr-initial-fixture-2026-12-12.log.gz": "bc2e86b25d67c1f59eca37dc276ce22f729472755d6c20f3702ed1034917225e",
+    "ctr-first-affected-2026-12-12.log.gz": "69286e7ee94483ba80bb4b100711c439fab241aa82ad93eb90e8248a339ab6f5",
+    "ctr-targeted-2026-12-12.log.gz": "3e2621758e0e723cec9393b1e7c5763e1f7fe10036f33825fc4c03b15f2ad1d1"
+  },
+  "localBrowser": {
+    "checks": [
+      "Normal HTML keeps four-style catalogue and Leeds default",
+      "Incomplete imported metadata remains held despite acknowledgement",
+      "Source fields resolve held metadata without guessing creators or medium; keyboard focus returns",
+      "Reviewed source produces separate academic and verification downloads",
+      "Changing selection invalidates file links and acknowledgement; a new incomplete source blocks export",
+      "Private source form reflows at 390 pixels without horizontal overflow",
+      "Export-only corrections transfer through structured RIS without an academic eligibility gate",
+      "No saved-workspace writes or browser exceptions; outbound network denied"
+    ],
+    "errors": [],
+    "writes": [],
+    "realProviderRequests": 0,
+    "hostedVerified": false
+  },
+  "documentMeasurements": {
+    "apa": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.59765625,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 103,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 27.5999755859375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 17,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 2,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "harvard": {
+      "documents": {
+        "PDF": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.6982421875,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 103,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 2,
+          "measuredLineAdvancePt": 20.70001220703125,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 16,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.5,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "vancouver": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 91,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 14,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "ama": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.86865234375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 91,
+          "longWrappedDOITargetRetained": true
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 15.85003662109375,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 12,
+          "clickableDOIFragments": 16,
+          "longWrappedDOITargetRetained": true
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.15,
+      "hangingIndentPt": null,
+      "numberColumnPt": 24,
+      "italicsMatchExpectedRuns": true
+    },
+    "harvard-ctr": {
+      "documents": {
+        "PDF": {
+          "pages": 1,
+          "measuredLineAdvancePt": 20.6982421875,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 8,
+          "clickableDOIFragments": 32,
+          "longWrappedDOITargetRetained": false
+        },
+        "Word": {
+          "pages": 1,
+          "measuredLineAdvancePt": 20.70001220703125,
+          "blackAcademicFont": true,
+          "marginAndAlignmentChecked": true,
+          "allReferencesWholeAndPresent": true,
+          "renderedItalicsMatchExpected": true,
+          "completeDOITargets": 8,
+          "clickableDOIFragments": 8,
+          "longWrappedDOITargetRetained": false
+        }
+      },
+      "wordFontFaces": [
+        {
+          "face": "embedRegular",
+          "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBold",
+          "sha256": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedItalic",
+          "sha256": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+          "embeddingRestrictions": 0
+        },
+        {
+          "face": "embedBoldItalic",
+          "sha256": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+          "embeddingRestrictions": 0
+        }
+      ],
+      "wordParagraphLineMultiple": 1.5,
+      "hangingIndentPt": 36,
+      "numberColumnPt": null,
+      "italicsMatchExpectedRuns": true
+    },
+    "scope": "Actual Word OOXML/font deobfuscation and LibreOffice rendering versus generated PDF. Not native Microsoft Word/Safari acceptance, an independent style-expert sign-off or a submission-readiness certificate."
+  },
+  "safetyReview": "Ambiguous year-suffix groups are held. Duplicate notices are monotonic; correction acknowledgement is source-specific; concern, withdrawal, unresolved reinstatement and incomplete status metadata remain held.",
+  "hostedVerified": false,
+  "nativeFiveStyleAcceptance": false,
+  "cloudflareLoginAttempts": 0,
+  "additionalSpendGBP": 0,
+  "focusedCounts": {
+    "tests": 110,
+    "pass": 110,
+    "fail": 0,
+    "skipped": 0
+  },
+  "documentRendererSHA256": "4061e2e65ae190b375af7b4b66e8cd85fa27d253804c115cdd972afb667f8ba3",
+  "finalCandidateRendererRerenderPending": true
+}
