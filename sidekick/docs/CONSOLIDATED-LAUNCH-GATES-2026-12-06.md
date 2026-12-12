@@ -1,5 +1,37 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Final premium source regression and offline release integration · 12 December 2026
+
+Preserve premium implementation checkpoints `a61634b` and `340a848`. One final
+non-anatomy source regression was justified by the changed providers, exports and
+navigation: 176 files, 948 reported checks, 936 passed, two skipped, eight failing
+leaf interactions plus two failed aggregate parents. All failures shared one new
+information-navigation helper processing unrelated hash links with partial DOM
+location fixtures. The helper now ignores hash/empty links and safely ignores
+malformed unrelated URLs without cancelling navigation. The five affected files,
+including a new regression for that original condition, pass all 64 checks. The
+successful unaffected evidence is retained; no clean full rerun is claimed.
+[Exact local regression receipt and raw logs](../qa/evidence/premium-final-regression-2026-12-12.json).
+
+The separate offline premium release builder retains the sealed corrected core,
+changes only its embedded asset map and existing authenticated research dispatch,
+and proves byte-for-byte reversal to the sealed core. It excludes authentication
+source from the new research bundle. Career sync, OpenAlex and Crossref are forced
+off even with hostile inherited flags; existing DB/authentication bindings and DOI
+compatibility remain inherited. It preserves all 64 accepted backing files and
+adds only four local frontend assets; the changed learning-document helper must
+be overlaid too. The existing approved career schema/candidate is untouched.
+Package hashes, reproducibility and exact-module rehearsal must pass before this
+new candidate is proposed for its own hosted verification; no upload, schema,
+activation or traffic action is authorised by preparing it.
+
+Latest owner screenshot shows 100% remaining for both limits; the cause/reset
+cannot be inferred and live usage remains unavailable. Continue efficiently.
+Cloudflare's recorded policy blocker remains closed pending supported recovery;
+no more OAuth attempts. Native visual/export/accessibility acceptance, independent
+clinical/educational/security/style review and commercial/privacy decisions remain
+separate. No anatomy development, live billing, public access or additional spend.
+
 ## Continued premium refinement · local verified delta · 11 December 2026
 
 Checkpoint `a61634b` preserves the first 97 local browser checks and artifacts.

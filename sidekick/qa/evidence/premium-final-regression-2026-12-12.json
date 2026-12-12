@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local Node 24.22.3 source regression. No hosted or physical-device acceptance.",
+  "fullRun": {
+    "testFiles": 176,
+    "anatomyFilesExcluded": 11,
+    "tests": 948,
+    "passed": 936,
+    "failed": 10,
+    "skipped": 2,
+    "exitCode": 1
+  },
+  "cause": "Eight failing leaf interactions and two aggregate parents share ERR_INVALID_URL: the new same-tab information helper processed unrelated hash links in partial-location DOM fixtures.",
+  "correction": "Ignore empty/hash hrefs before URL parsing; catch malformed unrelated URLs. Do not cancel native navigation or weaken browser security.",
+  "originalFailureVerification": {
+    "testFiles": [
+      "internal-information-navigation.test.js",
+      "paper-pages-ui.test.js",
+      "readiness-ui.test.js",
+      "record-workflows-round20-ui.test.js",
+      "workspace-library-r8-ui.test.js"
+    ],
+    "tests": 64,
+    "passed": 64,
+    "failed": 0,
+    "exitCode": 0,
+    "includesNewMalformedAndHashRegression": true
+  },
+  "fullCleanRerunClaimed": false,
+  "successfulUnaffectedEvidencePreserved": true,
+  "accepted938SuiteRepeatedForItsOwnSake": false,
+  "materialJustification": "New provider handling, reference formats, document exports and app-wide navigation/styles require one final integrated source run. Only original affected files were rerun after correction.",
+  "logs": {
+    "premium-final-nonanatomy-regression-20261211.log": {
+      "sha256": "840717bfa0afb57983fd65c80e36751deac8506d78a267d12936b68b958d8bb7",
+      "bytes": 114073
+    },
+    "premium-navigation-regression-corrected-20261211.log": {
+      "sha256": "7341df1cb2b464b6909cabf5208ee7adb8a84048ad847979fade2c01a5279a33",
+      "bytes": 7338
+    }
+  }
+}

@@ -4,3 +4,8 @@ test('same-tab help navigation announces loading without cancelling navigation o
  const click=id=>{const e=new window.Event('click',{bubbles:true,cancelable:true});Object.assign(e,{button:0});document.getElementById(id).dispatchEvent(e);return e;};
  click('source');assert.equal(document.getElementById('information-navigation-status'),null);const event=click('help');assert.equal(event.defaultPrevented,false);assert.match(document.getElementById('information-navigation-status').textContent,/Opening Help centre/);assert.equal(document.getElementById('information-navigation-status').getAttribute('role'),'status');later();assert.match(document.getElementById('information-navigation-status').textContent,/taking longer/);remove();assert.equal(document.getElementById('information-navigation-status'),null);
 });
+test('hash navigation and malformed unrelated links never enter or break information-page loading',()=>{
+ const {document,window}=parseHTML('<html><body><a id="hash" href="#paper/123">Paper</a><a id="bad" href="http://[">Malformed source</a></body></html>');const fake={location:{hash:'#home'},setTimeout(){throw Error('No timer for these links');},clearTimeout(){},addEventListener(){},removeEventListener(){}};const remove=installInformationNavigation(document,fake);
+ for(const id of ['hash','bad']){const e=new window.Event('click',{bubbles:true,cancelable:true});Object.assign(e,{button:0});assert.doesNotThrow(()=>document.getElementById(id).dispatchEvent(e));assert.equal(e.defaultPrevented,false);}
+ assert.equal(document.getElementById('information-navigation-status'),null);remove();
+});
