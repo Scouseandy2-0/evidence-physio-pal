@@ -1,3 +1,24 @@
+# Current native document sample target · R3 · 12 December 2026
+
+The owner has confirmed allowance is available again. R3 exact-module verification
+passed locally, including 38 assets, both sign-ins, flags-off, isolation/stale writes,
+save/export and same-SQLite floor continuity. Two builds retain 144 matching files.
+Release SHA-256 `3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057`.
+This is not a serving or promotion result; R2 and all earlier evidence are retained.
+
+For the existing document case, the offline fictional R3 pack is ready. Open
+`apa.docx` in Word and `apa.pdf` in Preview, compare with `apa.txt`, then inspect
+the final reference in `vancouver.pdf` or `ama.pdf`. The other styles are included.
+Import the RIS into a new temporary collection in the chosen reference manager:
+expect six fictional records (three journal articles, two books, one chapter),
+with editor/edition/article-number and retraction/truncation notes. Do not enable
+extra lookup for dummy DOIs. Report application versions, layout/import passed or
+specific filename/page issue, then remove only the temporary collection. Ordinary
+Word editing is supported; the file does not provide live citation-manager fields.
+This is file compatibility/layout acceptance only. Browser copying, online export,
+filtered portfolio and physical accessibility remain scoped to their other cases.
+No provider call, schema/record write, hosted fixture or enrollment is required.
+
 # Acceptance hold for discovered PDF pagination · 12 December 2026
 
 The approved Git transfer is complete at remote `165844a`. Preparing native R2

@@ -1,5 +1,28 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Resumed R3 exact-module and native-file verification · 12 December 2026
+
+Owner confirmed allowance is available again; the earlier reported pause is
+historical. Remote still independently reads `165844a`; later verified development
+commits are authorised for normal pushes through supported existing authentication.
+Work `gh auth status` has no login; do not repeat the policy-blocked device flow.
+There is no connected Mac shell surface, so a consolidated owner-run transfer is
+still needed to preserve exact commit IDs remotely.
+
+[R3 verification](../qa/evidence/premium-pagination-successor-r3-prepared-2026-12-12.json)
+now includes exact-module sign-in/forged identity, all 38 protected asset hashes,
+hostile optionals-off, account/stale-write isolation, one fictional save/export,
+and same-SQLite exact-floor continuity. Zero real provider calls or hosted writes.
+The sealed record remains `3cfef8a1…ac057`; its bytes were not edited to mark tests.
+Native samples use that exact protected renderer. All four actual PDF/DOCX lists
+agree with TXT after only known DOI line-wrap normalisation; Word has six hanging
+indents per style, no macros/embeddings. Six Word pages were rendered and inspected;
+eight PDF pages match previously inspected corrected raster images byte for byte.
+No native owner or reference-manager acceptance is claimed. Use the existing
+[device document case](MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md), not a new checklist.
+No complete-source rerun is warranted for these QA/metadata-only changes; the
+971-pass source result at `67fea20` remains the relevant changed-source run.
+
 ## Permanent GitHub protocol and allowance boundary · 12 December 2026
 
 Latest owner continuation authorises ordinary non-destructive commits and pushes

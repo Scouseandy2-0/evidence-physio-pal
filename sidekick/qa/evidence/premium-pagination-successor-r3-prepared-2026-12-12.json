@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "status": "prepared local successor; verification incomplete; not a replacement for accepted R2",
+  "status": "locally verified exact-module successor; native/hosted/staging/promotion pending",
   "source": "e5be137dbc5dc25e3d6c0ca0e8005f055920a108",
   "testedApplicationSource": "67fea2044317d9f833604bf44757a59279a473f7",
   "releaseRecordSHA256": "3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057",
@@ -185,11 +185,215 @@
     "sourceRendererIdentical": true,
     "scope": "Full source run at stated commit; later QA-only packaging tools do not alter tested application inputs."
   },
-  "exactModuleRuntimeVerified": false,
+  "exactModuleRuntimeVerified": true,
   "nativeAcceptance": false,
   "hostedVerified": false,
   "staged": false,
   "promoted": false,
   "optionalActivation": false,
-  "next": "Run exact-module local rehearsal against this new package, verify final renderer output and prepare native samples; do not repeat completed closed provider/career/Stripe pilots."
+  "next": "Owner native Word/PDF and reference-manager sample review; supported Cloudflare route then separate exact-candidate hosted approval. No repeated closed pilot or full-source run for QA-only changes.",
+  "exactModuleRuntime": {
+    "date": "2026-12-12",
+    "kind": "premium-exact-module-local-rehearsal",
+    "releaseManifestSHA256": "3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057",
+    "source": "e5be137dbc5dc25e3d6c0ca0e8005f055920a108",
+    "modules": {
+      "candidate": {
+        "mainModule": "index.mjs",
+        "modules": {
+          "index.mjs": {
+            "bytes": 337,
+            "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+          },
+          "protected-core.mjs": {
+            "bytes": 2721853,
+            "sha256": "780481ab484b73f96e16568d5b5c917949e9c1a4ad3f24a4d97eb4cec81cbe58"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        }
+      },
+      "rollback": {
+        "mainModule": "index.mjs",
+        "modules": {
+          "index.mjs": {
+            "bytes": 270,
+            "sha256": "316d84265402e3635e0125067f71510e02d71c9e99c240d75d193569c5a2cee9"
+          },
+          "protected-core.mjs": {
+            "bytes": 2663044,
+            "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+          },
+          "career-api.mjs": {
+            "bytes": 5032,
+            "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+          }
+        }
+      }
+    },
+    "checks": [
+      "Both ordinary sign-in layers; five anonymous/forged-identity denials; all 38 signed-in overlay hashes and HEAD responses.",
+      "Hostile true flags cannot activate career/OpenAlex/Crossref; normal search traverses the existing protected dispatcher, new adapter and account budget with one intercepted fictional response.",
+      "One fictional typed record save/export; foreign account and stale writes refused; exact existing rollback preserves same-SQLite record and export without an additive table."
+    ],
+    "overlaysVerified": 38,
+    "interceptedFictionalProviderCalls": 1,
+    "realNetworkRequests": 0,
+    "localVerified": true,
+    "hostedVerified": false,
+    "physicalDeviceEvidence": false,
+    "temporaryHostedResources": 0,
+    "inMemoryDatabaseClosed": true
+  },
+  "nativeFiles": {
+    "manifest": {
+      "date": "2026-12-12",
+      "source": "e5be137dbc5dc25e3d6c0ca0e8005f055920a108",
+      "releaseRecordSHA256": "3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057",
+      "exactProtectedAssets": {
+        "portfolio-exports.js": "4abd2ad4576f35940ec21642e8114c7fd017f603bf3a902339434170079ce0d0",
+        "references.js": "899f4be6a70b2b77c5fb4508838275b954515b27a18dd68473f9154cd760a012",
+        "research.js": "453de91d031b39366894b3a49d92c3827692b0a9553df745e952984b50039499"
+      },
+      "fixture": {
+        "records": 6,
+        "journalArticles": 3,
+        "books": 2,
+        "bookChapters": 1,
+        "allFictional": true,
+        "selectedIDs": [
+          "chapter",
+          "later-byline",
+          "same-year-z",
+          "edited-book",
+          "same-year-a",
+          "book"
+        ],
+        "expectedAlphabetical": [
+          "same-year-a",
+          "same-year-z",
+          "later-byline",
+          "chapter",
+          "book",
+          "edited-book"
+        ]
+      },
+      "files": {
+        "harvard.txt": {
+          "bytes": 4528,
+          "sha256": "cdede16ec5cadbc621c5b11cb9faba657f82d40a500f0db5dc37da735af465c0"
+        },
+        "harvard.pdf": {
+          "bytes": 35364,
+          "sha256": "1bec96fab6e19ee082d616e3796e09fe63f8fe94acc313a06d8cd53e30609238"
+        },
+        "harvard.docx": {
+          "bytes": 11752,
+          "sha256": "87d0a30f981828d569679744157ba913d910b38f9d255cc87f5ec7265328cca6"
+        },
+        "apa.txt": {
+          "bytes": 4130,
+          "sha256": "3af1ffda8e2065d295de5309834118eee446e62a06313293a83e66fd3c1813cc"
+        },
+        "apa.pdf": {
+          "bytes": 34793,
+          "sha256": "1a4e9ffb53334159a523ea1d28adcb9f0e28893792261fa53161fdf227599495"
+        },
+        "apa.docx": {
+          "bytes": 11675,
+          "sha256": "5273971946f5b4c712e15359c6b23102e04028c553d6dc70c57305e487627438"
+        },
+        "vancouver.txt": {
+          "bytes": 2602,
+          "sha256": "d0464b755194436a17b0beddd5c69347c1be41f3698924747f143c3318644fa8"
+        },
+        "vancouver.pdf": {
+          "bytes": 24798,
+          "sha256": "b01db1d4c64123514c604af3f8c62eb47722b88424dfc2e86d6b865526506774"
+        },
+        "vancouver.docx": {
+          "bytes": 11554,
+          "sha256": "7af003e2331d37cc00c90eb4dc83ce0525a4f8e186bcfbae1160139f5033e1d1"
+        },
+        "ama.txt": {
+          "bytes": 2540,
+          "sha256": "5d1e48cab099b798f229ae86ee2ad14d2bd0af48b8ed0f728d3186212f2424e1"
+        },
+        "ama.pdf": {
+          "bytes": 32028,
+          "sha256": "e742ffa290339c6c9e346a9dde718782d53f228cb4201b8af3e7867d36001197"
+        },
+        "ama.docx": {
+          "bytes": 11548,
+          "sha256": "34dcf051d2744453c6f3d9d1db39576a471d819efa856597e9a8864a39d8e9a2"
+        },
+        "fictional-references.ris": {
+          "bytes": 2051,
+          "sha256": "35b3a7464b2e9329fbb45f5729555d51146629b3c2fbd37d249614863fd30e9c"
+        },
+        "README.txt": {
+          "bytes": 1725,
+          "sha256": "3e78ee5921abc18e5d211f1159a1b8aa547b2ce11bb2a483ad6f31227772701e"
+        }
+      },
+      "checks": [
+        "Exact release and three protected asset SHA-256 pins",
+        "All four styles use the same section text for TXT/Word/PDF",
+        "Same-first-author complete-byline ordering and same-year title ordering",
+        "Visible same-year, case, access-date and abbreviation limits",
+        "Retraction and truncated-author warnings in document sections and RIS",
+        "Book punctuation, edition and editor-role fixtures"
+      ],
+      "networkRequests": 0,
+      "hostedVerification": false,
+      "nativeOwnerAcceptance": false,
+      "independentReferenceReview": false
+    },
+    "actualFileChecks": {
+      "apa": {
+        "pdfPages": 2,
+        "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+        "wordHangingIndents": 6,
+        "macrosOrEmbeddings": false,
+        "pdfWithinPageBounds": true,
+        "docxRenderedPages": 2
+      },
+      "harvard": {
+        "pdfPages": 2,
+        "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+        "wordHangingIndents": 6,
+        "macrosOrEmbeddings": false,
+        "pdfWithinPageBounds": true,
+        "docxRenderedPages": 2
+      },
+      "vancouver": {
+        "pdfPages": 2,
+        "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+        "wordHangingIndents": 6,
+        "macrosOrEmbeddings": false,
+        "pdfWithinPageBounds": true,
+        "docxRenderedPages": 1
+      },
+      "ama": {
+        "pdfPages": 2,
+        "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+        "wordHangingIndents": 6,
+        "macrosOrEmbeddings": false,
+        "pdfWithinPageBounds": true,
+        "docxRenderedPages": 1
+      },
+      "scope": "Offline actual files only. Initial strict PDF text comparison exposed line-wrap spaces within dummy DOIs; those exact known identifiers alone are normalised. No application bytes changed. Native Word/Preview and RIS manager import remain pending.",
+      "verifiedManifestFiles": 14
+    },
+    "visualInspection": {
+      "wordRenderedPagesInspected": 6,
+      "pdfRenderedPages": 8,
+      "pdfRasterByteIdenticalToPreviouslyInspectedCorrectedPages": true,
+      "layout": "No clipping/overlap observed; reference paragraph split corrected. Warning text can continue over page breaks.",
+      "renderer": "LibreOffice and local PDF rasterisation; not native Microsoft Word/Preview acceptance."
+    },
+    "ownerAcceptance": "pending"
+  }
 }

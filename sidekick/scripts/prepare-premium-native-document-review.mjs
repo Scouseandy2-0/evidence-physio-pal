@@ -1,15 +1,18 @@
-// Offline native review samples from the exact sealed R2 export assets.
+// Offline native review samples from an explicitly selected sealed R2 or R3 package.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const [packageArg,outArg]=process.argv.slice(2);
-assert.ok(packageArg&&outArg,'Usage: node prepare-premium-native-document-review.mjs EXACT_R2_PACKAGE OUTPUT');
+const [packageArg,outArg,revision='--r2']=process.argv.slice(2);
+assert.ok(['--r2','--r3'].includes(revision),'Explicitly choose --r2 or --r3');
+const label=revision==='--r3'?'R3':'R2';
+const expectedRelease=revision==='--r3'?'3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057':'d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2';
+assert.ok(packageArg&&outArg,'Usage: node prepare-premium-native-document-review.mjs EXACT_PACKAGE OUTPUT [--r2|--r3]');
 const pkg=resolve(packageArg),out=resolve(outArg);
 const releaseBytes=await readFile(join(pkg,'release.json'));
-assert.equal(sha(releaseBytes),'d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2');
+assert.equal(sha(releaseBytes),expectedRelease,'Wrong exact release for selected revision');
 const release=JSON.parse(releaseBytes),assets=join(pkg,'candidate-assets'),inputs={};
 for(const name of ['portfolio-exports.js','references.js','research.js']){
  const bytes=await readFile(join(assets,name));
@@ -52,8 +55,8 @@ for(const style of Object.keys(referenceStyles)){
  if(style==='harvard')assert.ok(txt.includes('[Accessed: date required]'));
  if(['vancouver','ama'].includes(style))assert.ok(txt.includes('Journal abbreviation has not been verified'));
  await save(style+'.txt',txt+'\n');
- await save(style+'.pdf',await documentPDF(sections,'FICTIONAL R2 reference list'));
- await save(style+'.docx',await documentWord(sections,'FICTIONAL R2 reference list'));
+ await save(style+'.pdf',await documentPDF(sections,'FICTIONAL '+label+' reference list'));
+ await save(style+'.docx',await documentWord(sections,'FICTIONAL '+label+' reference list'));
 }
 const records=referenceManagerRecords(papers,metadata),ris=toRIS(records);
 assert.equal((ris.match(/^TY  - /gm)||[]).length,6);
@@ -61,7 +64,7 @@ for(const type of ['BOOK','CHAP','JOUR'])assert.ok(ris.includes('TY  - '+type));
 assert.ok(ris.includes('N1  - WARNING: Retraction notice indexed by Crossref'));
 assert.ok(ris.includes('N1  - Author list may be incomplete'));
 await save('fictional-references.ris',ris);
-await save('README.txt',`PhysioSidekick R2 native document review\n\nThese are six FICTIONAL records, exported offline by the exact R2 application renderer. No real research or clinical claims are made. The 10.0000 DOI identifiers are dummy metadata; do not follow them or treat the examples as submission-ready references. No provider lookup took place.\n\nStart with apa.docx in Microsoft Word and apa.pdf in Preview. Compare the references and visible warnings with apa.txt. Check legible text, italics, Word hanging indents, margins, page breaks and footers. The other three styles are included for the same checks when convenient.\n\nFor reference-manager compatibility, import fictional-references.ris into a NEW temporary collection in Zotero or your chosen manager. Expect six records: three journal articles, two books (one edited) and one book chapter. Inspect author/editor roles, book editions, article numbers and retraction/truncation notes. Some managers may map edited-book roles differently; record the observed result. Delete only the temporary fictional collection afterwards. Do not enable extra lookup or enrichment for these dummy identifiers.\n\nUse the existing MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md document case. Report Word/PDF layout and RIS import passed/issues, application versions and any affected filename/page. This checks native file compatibility, not hosted functionality, browser clipboard, full institutional style compliance or independent academic review. Same-author/year letter assignment and automatic journal-abbreviation verification remain unsupported and visibly flagged.\n\nSource: ${release.source}\nRelease SHA-256: ${sha(releaseBytes)}\n`);
+await save('README.txt',`PhysioSidekick ${label} native document review\n\nThese are six FICTIONAL records, exported offline by the exact ${label} application renderer. No real research or clinical claims are made. The 10.0000 DOI identifiers are dummy metadata; do not follow them or treat the examples as submission-ready references. No provider lookup took place.\n\nStart with apa.docx in Microsoft Word and apa.pdf in Preview. Compare the references and visible warnings with apa.txt. Check legible text, italics, Word hanging indents, margins, page breaks and footers. The other three styles are included for the same checks when convenient.\n\nFor reference-manager compatibility, import fictional-references.ris into a NEW temporary collection in Zotero or your chosen manager. Expect six records: three journal articles, two books (one edited) and one book chapter. Inspect author/editor roles, book editions, article numbers and retraction/truncation notes. Some managers may map edited-book roles differently; record the observed result. Delete only the temporary fictional collection afterwards. Do not enable extra lookup or enrichment for these dummy identifiers.\n\nUse the existing MAC-IPHONE-PRIVATE-ACCEPTANCE-2026-12-06.md document case. Report Word/PDF layout and RIS import passed/issues, application versions and any affected filename/page. This checks native file compatibility, not hosted functionality, browser clipboard, full institutional style compliance or independent academic review. Same-author/year letter assignment and automatic journal-abbreviation verification remain unsupported and visibly flagged.\n\nSource: ${release.source}\nRelease SHA-256: ${sha(releaseBytes)}\n`);
 const receipt={date:'2026-12-12',source:release.source,releaseRecordSHA256:sha(releaseBytes),exactProtectedAssets:inputs,fixture:{records:6,journalArticles:3,books:2,bookChapters:1,allFictional:true,selectedIDs:papers.map(p=>p.id),expectedAlphabetical},files,checks:['Exact release and three protected asset SHA-256 pins','All four styles use the same section text for TXT/Word/PDF','Same-first-author complete-byline ordering and same-year title ordering','Visible same-year, case, access-date and abbreviation limits','Retraction and truncated-author warnings in document sections and RIS','Book punctuation, edition and editor-role fixtures'],networkRequests:0,hostedVerification:false,nativeOwnerAcceptance:false,independentReferenceReview:false};
 await writeFile(join(out,'manifest.json'),JSON.stringify(receipt,null,2)+'\n');
 await writeFile(join(out,'section-fixture.json'),JSON.stringify(sectionFixtures,null,2)+'\n');
