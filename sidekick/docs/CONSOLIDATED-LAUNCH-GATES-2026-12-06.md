@@ -1,5 +1,30 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Git checkpoint saved; native-document pagination correction · 12 December 2026
+
+The owner’s guarded Mac transfer pushed the four approved commits, and the
+connected GitHub API independently confirms branch head
+`165844a3c80c698b9a11762d003a4b16bfaffc8f`. No deployment, feature activation or
+Cloudflare login followed. Later QA/access preparation remains local.
+
+Preparing the existing native document case exposed a new R2 layout defect:
+Vancouver/AMA reference 6 could leave just its last DOI fragment on a new page.
+[Actual-file reproduction and correction](../qa/evidence/reference-pagination-local-2026-12-12.json)
+retain the original PDFs and exact section text/italics. The source renderer moves
+an ordinary split reference to a new page and allows an oversized reference to
+flow across pages without clipping. Four styles retain every reference on one
+page in the supplied fixture; the oversized control retains its full text over
+four pages. Twelve targeted export tests pass. Full integrated verification of
+this new source is pending; earlier 971-pass evidence remains tied to its source.
+No sealed R2 or previous package was edited. The native review pack is withheld
+until the corrected renderer has an exact successor pin; do not ask the owner to
+accept the known defective R2 pagination or claim this source fix is already hosted.
+
+Next local work: complete the changed-source integrated run, then pin a narrowly
+derived successor preserving R2 authentication, provider/career-off guards,
+backing inventory and the exact rollback. Supported hosted access, native file
+acceptance, new hosted fixtures, staging and promotion remain separate gates.
+
 ## MacBook availability and supported-access check · 12 December 2026
 
 MacBook availability resumes desktop acceptance opportunities; it does not change
@@ -10,7 +35,7 @@ commits. Automatic approval review previously rejected two push attempts; after
 explicit approval the Git transport instead reported no authenticated GitHub
 credential. Preserve their exact hashes; do not silently recreate them through a
 connector that cannot set original commit metadata. Secure GitHub authentication
-remains the checkpoint blocker. The owner completed one official GitHub CLI
+was blocked in Work. The owner completed one official GitHub CLI
 device approval with passkey, but Work was blocked by network policy contacting
 `https://api.github.com:443` to finish authentication; no credential was saved.
 Do not repeat this flow or treat browser success as Git transport success. The
@@ -28,7 +53,11 @@ No checkout, dependency installation, global Git settings or application executi
 [Eight local checks](../qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json)
 use real local Git remotes with mocked account responses: success, already saved,
 changed/concurrent remote, missing login, wrong account and damaged/missing bundle.
-The owner-run Mac transfer is still pending; no push or hosted proof is claimed.
+The owner-run Mac transfer succeeded at exact tip
+`165844a3c80c698b9a11762d003a4b16bfaffc8f`; connected GitHub API independently
+confirmed the same branch head. Those four source/evidence commits are saved.
+Later local QA/access-preparation commits remain local; no hosted proof, deployment
+or activation follows from the checkpoint push.
 That approval does not cover uploading newly prepared hosted-fixture code without
 an appropriate checkpoint decision.
 
@@ -65,8 +94,8 @@ or a new source regression. R2 application bytes and the earlier 971-pass/two-sk
 source evidence are unchanged. The token-header fixture is automated acceptance
 only; it is not a ready Safari/Chrome owner walkthrough or a native acceptance pass.
 
-**Next:** complete secure Git transport for the four approved commits. Keep the
-new hosted runner local pending its own review/approval. Once a supported execution
+**Next:** the approved Git checkpoint is complete. Keep the newer local hosted
+runner/access-preparation work pending its own review/approval. Once a supported execution
 route exists, seek one precise hosted verification decision for R2 (one Worker/D1,
 fictional data, no main write), followed separately by any inactive staging,
 promotion, provider/career/sync activation or authentication decision. Current R2
@@ -166,12 +195,13 @@ configuration was used. Shared authentication/publication-budget source is uncha
 The 64 accepted core backing files and complete rollback modules match their old
 pins. The new package separately updates three later-added backing assets:
 `information.css`, `installation.html`, `references.js`; it does not overwrite the
-old premium package. Source/evidence are local commits; automatic approval review
-rejected the requested GitHub push by interpreting “no new uploads” as repository
-uploads. Read-only remote ref still reports `64dd3379…`. Do not claim a remote
-checkpoint until the owner explicitly approves that push and it succeeds. Do not
-route around the rejection through the connector, another branch or an indirect
-upload. No new permission for deployment follows from a GitHub checkpoint.
+old premium package. The four approved source/evidence commits through `165844a` are now on the
+existing development branch, independently confirmed through the connected API.
+Automatic approval review earlier rejected the push before the owner's explicit
+four-commit approval. Work authentication then hit a network-policy block; the
+owner's guarded Mac transfer succeeded without changing commit IDs. Later local
+preparation is not covered by that four-commit approval. No new permission for
+deployment follows from a GitHub checkpoint.
 
 **Safest consolidated release sequence (reviewed locally; no cloud action):**
 
@@ -206,9 +236,10 @@ upload. No new permission for deployment follows from a GitHub checkpoint.
    independent security review and compatible rollback before an auth-change decision.
    None is replaced by the premium/provider fixture; no enrollment/activation occurred.
 
-**Owner action now:** approve only publishing the completed local Git checkpoints
-to the specified existing development branch if desired. No token, pairing code,
-Terminal command, desktop task or hosted approval is requested now. Independent
+**Owner action now:** the four-commit Git transfer is completed and independently
+confirmed; no repeat login or transfer is needed. Later local preparation needs
+its own checkpoint decision before upload. No Cloudflare pairing, token or hosted
+approval is requested while supported execution access remains unresolved. Independent
 clinical/educational, reference-format, security/privacy and accessibility reviews;
 commercial/IP, support/privacy-mailbox and provider permissions; native acceptance
 and explicit activation/promotion remain separate gates. £0 additional spend,

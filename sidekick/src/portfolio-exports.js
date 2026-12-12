@@ -54,9 +54,12 @@ export async function documentPDF(sections,title) {
  const definition={
   pageSize:'A4',pageMargins:[45,48,45,48],info:{title,author:'',creator:'PhysioSidekick'},
   defaultStyle:{font:'Roboto',fontSize:11,lineHeight:1.25,color:'#173550'},
-  pageBreakBefore:(node,container)=>Boolean(node.headlineLevel)&&container.getFollowingNodesOnPage().length===0,
+  // Move an ordinary split reference to the next page. If a reference itself
+  // exceeds a whole page, allow it to flow from the top rather than clipping it.
+  pageBreakBefore:(node,container)=>node.headlineLevel===1&&container.getFollowingNodesOnPage().length===0
+   ||node.headlineLevel===2&&node.pageNumbers.length>1&&node.startPosition.top>49,
   content:sections.map(s=>({text:s.runs?.map(r=>({text:r.text,italics:r.italic===true}))||s.text,
-   ...(['heading','label'].includes(s.kind)?{headlineLevel:1}:{}),
+   ...(['heading','label'].includes(s.kind)?{headlineLevel:1}:s.kind==='reference'?{headlineLevel:2}:{}),
    ...(s.kind==='title'?{fontSize:23,bold:true,margin:[0,0,0,14]}:s.kind==='heading'?{fontSize:15,bold:true,margin:[0,16,0,8]}:s.kind==='label'?{bold:true,margin:[0,9,0,4]}:{margin:[0,0,0,8]}),
    ...(s.id?{id:s.id}:{}),
    ...(s.url?{link:s.url,color:'#175ca4',decoration:'underline'}:s.jump?{linkToDestination:s.jump,color:'#175ca4',decoration:'underline'}:{})})),

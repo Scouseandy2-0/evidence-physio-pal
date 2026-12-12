@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-12",
+  "baselineRemote": "165844a3c80c698b9a11762d003a4b16bfaffc8f",
+  "sealedR2ReleaseSHA256": "d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2",
+  "originalFailureReproduced": "Vancouver and AMA reference 6 split across pages, leaving only final dummy DOI fragment and notes on page 2.",
+  "correction": "Move a split reference paragraph to the next page when it begins below the top margin; allow a reference longer than a page to flow without clipping. Heading protections retained.",
+  "sourceRendererSHA256": "7feb82ed8354710547a5e2f2bd3e1a60eea92993aead9374e9a2056cd4368a5b",
+  "targetedNodeTests": {
+    "files": 4,
+    "passed": 12,
+    "failed": 0
+  },
+  "actualFileChecks": {
+    "apa": {
+      "original": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "48011f022c446df0772994552ab3838e31a892a5bfeebb86d254966d99236d86"
+      },
+      "correctedSource": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "5dd006fe922ed0e74de1688bd33355f731947961a4df6b968093aaddfdaf9e2c"
+      }
+    },
+    "harvard": {
+      "original": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "3a1bc173f1c2d01154616e25798b44c2f919a3a6abbca3644802efa88d0460ed"
+      },
+      "correctedSource": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "0e094ac55dfba1e55b237d7968dd05dfc465b23dda10f4a6f5282e21aaa53c44"
+      }
+    },
+    "vancouver": {
+      "original": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [
+          6
+        ],
+        "sha256": "2e6973a2e1dc05ad1026011a86b741ee5be282c63d0c73e7b5dda707faa1d2e6"
+      },
+      "correctedSource": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "d0e3651f2776305da0f039521d4538e7cb0f331b0148ffa26e7cf52574e8d668"
+      }
+    },
+    "ama": {
+      "original": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [
+          6
+        ],
+        "sha256": "5ba94027dcad3b711a45a7234a118908f2fdeab77984864a195631177a2ce17b"
+      },
+      "correctedSource": {
+        "pages": 2,
+        "referencesSplitAcrossPages": [],
+        "sha256": "6d5e89b627daf57849592e542a73bbf755f984b4da6e62f5c4c4a603c2b12ca2"
+      }
+    },
+    "oversizedReference": {
+      "pages": 4,
+      "completeTextAndFinalControlRetained": true,
+      "allowsFlowInsteadOfClipping": true
+    }
+  },
+  "structuralR2Checks": {
+    "apa": {
+      "pdfPages": 2,
+      "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+      "wordHangingIndents": 6,
+      "macrosOrEmbeddings": false,
+      "pdfWithinPageBounds": true,
+      "docxRenderedPages": 2
+    },
+    "harvard": {
+      "pdfPages": 2,
+      "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+      "wordHangingIndents": 6,
+      "macrosOrEmbeddings": false,
+      "pdfWithinPageBounds": true,
+      "docxRenderedPages": 2
+    },
+    "vancouver": {
+      "pdfPages": 2,
+      "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+      "wordHangingIndents": 6,
+      "macrosOrEmbeddings": false,
+      "pdfWithinPageBounds": true,
+      "docxRenderedPages": 1
+    },
+    "ama": {
+      "pdfPages": 2,
+      "actualPDFAndDOCXTextMatchTXTAfterKnownDOIWrapNormalisation": true,
+      "wordHangingIndents": 6,
+      "macrosOrEmbeddings": false,
+      "pdfWithinPageBounds": true,
+      "docxRenderedPages": 1
+    },
+    "scope": "Offline actual files only. Initial strict PDF text comparison exposed line-wrap spaces within dummy DOIs; those exact known identifiers alone are normalised. No application bytes changed. Native Word/Preview and RIS manager import remain pending.",
+    "verifiedManifestFiles": 14
+  },
+  "limitations": [
+    "No R2 package alteration or replacement; R2 remains sealed with original pagination behaviour.",
+    "Corrected renderer is source-only until a separately pinned successor is assembled and verified.",
+    "No owner native acceptance, reference-manager import, hosted functionality or independent reference-format approval claimed.",
+    "Visible checks remain beside references; some warning paragraphs may continue over page breaks."
+  ],
+  "fullIntegrated": "pending after this source checkpoint",
+  "networkRequests": 0,
+  "cloudWrites": 0,
+  "additionalSpendGBP": 0,
+  "retainedFiles": {
+    "r2-ama.pdf": "5ba94027dcad3b711a45a7234a118908f2fdeab77984864a195631177a2ce17b",
+    "r2-apa.pdf": "48011f022c446df0772994552ab3838e31a892a5bfeebb86d254966d99236d86",
+    "r2-harvard.pdf": "3a1bc173f1c2d01154616e25798b44c2f919a3a6abbca3644802efa88d0460ed",
+    "r2-vancouver.pdf": "2e6973a2e1dc05ad1026011a86b741ee5be282c63d0c73e7b5dda707faa1d2e6",
+    "section-fixture.json": "a658350243e73317a43a57f74d490ee5b4dad1bebd0126e28562097782c29ee8",
+    "source-ama.pdf": "6d5e89b627daf57849592e542a73bbf755f984b4da6e62f5c4c4a603c2b12ca2",
+    "source-apa.pdf": "5dd006fe922ed0e74de1688bd33355f731947961a4df6b968093aaddfdaf9e2c",
+    "source-harvard.pdf": "0e094ac55dfba1e55b237d7968dd05dfc465b23dda10f4a6f5282e21aaa53c44",
+    "source-oversized.pdf": "4b281c092e9da0ff8f4732c3f6762d7d71c9866cd7d8e22635d0e6b213d096a1",
+    "source-vancouver.pdf": "d0e3651f2776305da0f039521d4538e7cb0f331b0148ffa26e7cf52574e8d668"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "harvard": [
+    {
+      "kind": "title",
+      "text": "My reference list"
+    },
+    {
+      "kind": "text",
+      "text": "PhysioSidekick · Harvard · Leeds variant"
+    },
+    {
+      "kind": "text",
+      "text": "Check original metadata and your institution’s requirements before submission. Missing information is not invented. Numeric reference order must match your document."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A. and Brown, B. 2025. FICTIONAL Alpha learning study. Fictional Learning Journal. [Online]. 7(1), article no: e1001 [no pagination]. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-alpha",
+      "runs": [
+        {
+          "text": "Anderson, A. and Brown, B. 2025. FICTIONAL Alpha learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". [Online]."
+        },
+        {
+          "text": " 7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ", article no: e1001 [no pagination]"
+        },
+        {
+          "text": ". [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-alpha"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary. This uses the Leeds journal pattern."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A. and Brown, B. 2025. FICTIONAL Zulu learning study. Fictional Learning Journal. [Online]. 7(1), pp.31-40. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-zulu",
+      "runs": [
+        {
+          "text": "Anderson, A. and Brown, B. 2025. FICTIONAL Zulu learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". [Online]."
+        },
+        {
+          "text": " 7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ", pp.31-40"
+        },
+        {
+          "text": ". [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-zulu"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: This source is marked retracted by a research index; check the notice before using it."
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: Retraction notice indexed by Crossref: https://doi.org/10.0000/psk-fictional-notice. Review the notice and publisher record."
+    },
+    {
+      "kind": "text",
+      "text": "Check: The author list is truncated or may be incomplete. OpenAlex saves at most eight names here; retrieve the complete byline before submitting."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary. This uses the Leeds journal pattern."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A. and Clark, B. 2023. FICTIONAL UK education: CPD in practice. Fictional Learning Journal. [Online]. 5(2), article no: e1002 [no pagination]. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-clark",
+      "runs": [
+        {
+          "text": "Anderson, A. and Clark, B. 2023. FICTIONAL UK education: CPD in practice. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". [Online]."
+        },
+        {
+          "text": " 5"
+        },
+        {
+          "text": "(2)"
+        },
+        {
+          "text": ", article no: e1002 [no pagination]"
+        },
+        {
+          "text": ". [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-clark"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary. This uses the Leeds journal pattern."
+    },
+    {
+      "kind": "reference",
+      "text": "Brown, L. 2024. FICTIONAL CPD and NHS learning. In: Smart, P. and Wise, J. eds. FICTIONAL learning handbook. 2nd ed. Test City: Fictional Press, pp.31-48. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-chapter",
+      "runs": [
+        {
+          "text": "Brown, L. 2024. "
+        },
+        {
+          "text": "FICTIONAL CPD and NHS learning. In: Smart, P. and Wise, J. eds. "
+        },
+        {
+          "text": "FICTIONAL learning handbook.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press, pp.31-48."
+        },
+        {
+          "text": " [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-chapter"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check that this is a chapter in an edited book. For a chapter of a wholly authored book, follow the whole-book convention."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary; this uses the Leeds pattern."
+    },
+    {
+      "kind": "reference",
+      "text": "O’Connor, A.-M. 2025. FICTIONAL clinical education. 2nd ed. Test City: Fictional Press. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-book",
+      "runs": [
+        {
+          "text": "O’Connor, A.-M. 2025. "
+        },
+        {
+          "text": "FICTIONAL clinical education.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press."
+        },
+        {
+          "text": " [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-book"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary; this uses the Leeds pattern."
+    },
+    {
+      "kind": "reference",
+      "text": "Patel, S. and Jones, A. eds. 2026. FICTIONAL professional learning. 3rd ed. Test City: Fictional Press. [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-editors",
+      "runs": [
+        {
+          "text": "Patel, S. and Jones, A. eds. 2026. "
+        },
+        {
+          "text": "FICTIONAL professional learning.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "3rd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press."
+        },
+        {
+          "text": " [Accessed: date required]. Available from: https://doi.org/10.0000/psk-fictional-editors"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: For an online Leeds Harvard reference, enter the date you actually accessed the source; the app does not infer it from retrieval or export time."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Harvard conventions vary; this uses the Leeds pattern."
+    }
+  ],
+  "apa": [
+    {
+      "kind": "title",
+      "text": "My reference list"
+    },
+    {
+      "kind": "text",
+      "text": "PhysioSidekick · APA 7th edition"
+    },
+    {
+      "kind": "text",
+      "text": "Check original metadata and your institution’s requirements before submission. Missing information is not invented. Numeric reference order must match your document."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A., & Brown, B. (2025). FICTIONAL Alpha learning study. Fictional Learning Journal, 7(1), Article e1001. https://doi.org/10.0000/psk-fictional-alpha",
+      "runs": [
+        {
+          "text": "Anderson, A., & Brown, B. (2025). FICTIONAL Alpha learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "7",
+          "italic": true
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ", Article e1001"
+        },
+        {
+          "text": ". https://doi.org/10.0000/psk-fictional-alpha"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A., & Brown, B. (2025). FICTIONAL Zulu learning study. Fictional Learning Journal, 7(1), 31-40. https://doi.org/10.0000/psk-fictional-zulu",
+      "runs": [
+        {
+          "text": "Anderson, A., & Brown, B. (2025). FICTIONAL Zulu learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "7",
+          "italic": true
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ", 31-40"
+        },
+        {
+          "text": ". https://doi.org/10.0000/psk-fictional-zulu"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: This source is marked retracted by a research index; check the notice before using it."
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: Retraction notice indexed by Crossref: https://doi.org/10.0000/psk-fictional-notice. Review the notice and publisher record."
+    },
+    {
+      "kind": "text",
+      "text": "Check: The author list is truncated or may be incomplete. OpenAlex saves at most eight names here; retrieve the complete byline before submitting."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "reference",
+      "text": "Anderson, A., & Clark, B. (2023). FICTIONAL UK education: CPD in practice. Fictional Learning Journal, 5(2), Article e1002. https://doi.org/10.0000/psk-fictional-clark",
+      "runs": [
+        {
+          "text": "Anderson, A., & Clark, B. (2023). FICTIONAL UK education: CPD in practice. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "5",
+          "italic": true
+        },
+        {
+          "text": "(2)"
+        },
+        {
+          "text": ", Article e1002"
+        },
+        {
+          "text": ". https://doi.org/10.0000/psk-fictional-clark"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "reference",
+      "text": "Brown, L. (2024). FICTIONAL CPD and NHS learning. In P. Smart, & J. Wise (Eds.), FICTIONAL learning handbook (2nd ed., pp. 31-48). Fictional Press. https://doi.org/10.0000/psk-fictional-chapter",
+      "runs": [
+        {
+          "text": "Brown, L. (2024). "
+        },
+        {
+          "text": "FICTIONAL CPD and NHS learning. In "
+        },
+        {
+          "text": "P. Smart, & J. Wise (Eds.), "
+        },
+        {
+          "text": "FICTIONAL learning handbook",
+          "italic": true
+        },
+        {
+          "text": " (2nd ed., pp. 31-48)"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Fictional Press. https://doi.org/10.0000/psk-fictional-chapter"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check that this is a chapter in an edited book. For a chapter of a wholly authored book, follow the whole-book convention."
+    },
+    {
+      "kind": "reference",
+      "text": "O’Connor, A.-M. (2025). FICTIONAL clinical education (2nd ed.). Fictional Press. https://doi.org/10.0000/psk-fictional-book",
+      "runs": [
+        {
+          "text": "O’Connor, A.-M. (2025). "
+        },
+        {
+          "text": "FICTIONAL clinical education",
+          "italic": true
+        },
+        {
+          "text": " (2nd ed.)"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Fictional Press. https://doi.org/10.0000/psk-fictional-book"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "reference",
+      "text": "Patel, S., & Jones, A. (Eds.). (2026). FICTIONAL professional learning (3rd ed.). Fictional Press. https://doi.org/10.0000/psk-fictional-editors",
+      "runs": [
+        {
+          "text": "Patel, S., & Jones, A. (Eds.). (2026). "
+        },
+        {
+          "text": "FICTIONAL professional learning",
+          "italic": true
+        },
+        {
+          "text": " (3rd ed.)"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Fictional Press. https://doi.org/10.0000/psk-fictional-editors"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check APA sentence case: retain proper nouns and abbreviations, and capitalise the first word of the title and subtitle. Indexed capitalisation is preserved because proper nouns cannot be inferred safely."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Same-author/same-year letters and ambiguous et al. citations are not assigned by this tool. Resolve them across your complete document in a reference manager."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    }
+  ],
+  "vancouver": [
+    {
+      "kind": "title",
+      "text": "My reference list"
+    },
+    {
+      "kind": "text",
+      "text": "PhysioSidekick · Vancouver · six-author variant"
+    },
+    {
+      "kind": "text",
+      "text": "Check original metadata and your institution’s requirements before submission. Missing information is not invented. Numeric reference order must match your document."
+    },
+    {
+      "kind": "reference",
+      "text": "1. Brown L. FICTIONAL CPD and NHS learning. In: Smart P, Wise J, editors. FICTIONAL learning handbook. 2nd ed. Test City: Fictional Press; 2024. p. 31-48. doi: 10.0000/psk-fictional-chapter",
+      "runs": [
+        {
+          "text": "1. "
+        },
+        {
+          "text": "Brown L. FICTIONAL CPD and NHS learning. "
+        },
+        {
+          "text": "In: Smart P, Wise J, editors. FICTIONAL learning handbook. "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press; 2024."
+        },
+        {
+          "text": " p. 31-48."
+        },
+        {
+          "text": " doi: 10.0000/psk-fictional-chapter"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check that this is a chapter in an edited book. For a chapter of a wholly authored book, follow the whole-book convention."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "2. Anderson A, Clark B. FICTIONAL UK education: CPD in practice. Fictional Learning Journal. 2023;5(2):e1002. doi: 10.0000/psk-fictional-clark",
+      "runs": [
+        {
+          "text": "2. "
+        },
+        {
+          "text": "Anderson A, Clark B. FICTIONAL UK education: CPD in practice. "
+        },
+        {
+          "text": "Fictional Learning Journal"
+        },
+        {
+          "text": ". 2023"
+        },
+        {
+          "text": ";5"
+        },
+        {
+          "text": "(2)"
+        },
+        {
+          "text": ":e1002"
+        },
+        {
+          "text": ". doi: 10.0000/psk-fictional-clark"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "3. Anderson A, Brown B. FICTIONAL Zulu learning study. Fictional Learning Journal. 2025;7(1):31-40. doi: 10.0000/psk-fictional-zulu",
+      "runs": [
+        {
+          "text": "3. "
+        },
+        {
+          "text": "Anderson A, Brown B. FICTIONAL Zulu learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal"
+        },
+        {
+          "text": ". 2025"
+        },
+        {
+          "text": ";7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ":31-40"
+        },
+        {
+          "text": ". doi: 10.0000/psk-fictional-zulu"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: This source is marked retracted by a research index; check the notice before using it."
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: Retraction notice indexed by Crossref: https://doi.org/10.0000/psk-fictional-notice. Review the notice and publisher record."
+    },
+    {
+      "kind": "text",
+      "text": "Check: The author list is truncated or may be incomplete. OpenAlex saves at most eight names here; retrieve the complete byline before submitting."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "4. Patel S, Jones A, editors. FICTIONAL professional learning. 3rd ed. Test City: Fictional Press; 2026. doi: 10.0000/psk-fictional-editors",
+      "runs": [
+        {
+          "text": "4. "
+        },
+        {
+          "text": "Patel S, Jones A, editors. FICTIONAL professional learning. "
+        },
+        {
+          "text": "3rd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press; 2026."
+        },
+        {
+          "text": " doi: 10.0000/psk-fictional-editors"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "5. Anderson A, Brown B. FICTIONAL Alpha learning study. Fictional Learning Journal. 2025;7(1):e1001. doi: 10.0000/psk-fictional-alpha",
+      "runs": [
+        {
+          "text": "5. "
+        },
+        {
+          "text": "Anderson A, Brown B. FICTIONAL Alpha learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal"
+        },
+        {
+          "text": ". 2025"
+        },
+        {
+          "text": ";7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ":e1001"
+        },
+        {
+          "text": ". doi: 10.0000/psk-fictional-alpha"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "6. O’Connor AM. FICTIONAL clinical education. 2nd ed. Test City: Fictional Press; 2025. doi: 10.0000/psk-fictional-book",
+      "runs": [
+        {
+          "text": "6. "
+        },
+        {
+          "text": "O’Connor AM. FICTIONAL clinical education. "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Test City: Fictional Press; 2025."
+        },
+        {
+          "text": " doi: 10.0000/psk-fictional-book"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    }
+  ],
+  "ama": [
+    {
+      "kind": "title",
+      "text": "My reference list"
+    },
+    {
+      "kind": "text",
+      "text": "PhysioSidekick · AMA 11th edition"
+    },
+    {
+      "kind": "text",
+      "text": "Check original metadata and your institution’s requirements before submission. Missing information is not invented. Numeric reference order must match your document."
+    },
+    {
+      "kind": "reference",
+      "text": "1. Brown L. FICTIONAL CPD and NHS learning. In: Smart P, Wise J, eds. FICTIONAL learning handbook. 2nd ed. Fictional Press; 2024:31-48. doi:10.0000/psk-fictional-chapter",
+      "runs": [
+        {
+          "text": "1. "
+        },
+        {
+          "text": "Brown L. "
+        },
+        {
+          "text": "FICTIONAL CPD and NHS learning. In: Smart P, Wise J, eds. "
+        },
+        {
+          "text": "FICTIONAL learning handbook.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Fictional Press; 2024:31-48. doi:10.0000/psk-fictional-chapter"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check that this is a chapter in an edited book. For a chapter of a wholly authored book, follow the whole-book convention."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "2. Anderson A, Clark B. FICTIONAL UK education: CPD in practice. Fictional Learning Journal. 2023;5(2):e1002. doi:10.0000/psk-fictional-clark",
+      "runs": [
+        {
+          "text": "2. "
+        },
+        {
+          "text": "Anderson A, Clark B. FICTIONAL UK education: CPD in practice. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". 2023"
+        },
+        {
+          "text": ";5"
+        },
+        {
+          "text": "(2)"
+        },
+        {
+          "text": ":e1002"
+        },
+        {
+          "text": ". doi:10.0000/psk-fictional-clark"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "3. Anderson A, Brown B. FICTIONAL Zulu learning study. Fictional Learning Journal. 2025;7(1):31-40. doi:10.0000/psk-fictional-zulu",
+      "runs": [
+        {
+          "text": "3. "
+        },
+        {
+          "text": "Anderson A, Brown B. FICTIONAL Zulu learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". 2025"
+        },
+        {
+          "text": ";7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ":31-40"
+        },
+        {
+          "text": ". doi:10.0000/psk-fictional-zulu"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: This source is marked retracted by a research index; check the notice before using it."
+    },
+    {
+      "kind": "text",
+      "text": "Check: WARNING: Retraction notice indexed by Crossref: https://doi.org/10.0000/psk-fictional-notice. Review the notice and publisher record."
+    },
+    {
+      "kind": "text",
+      "text": "Check: The author list is truncated or may be incomplete. OpenAlex saves at most eight names here; retrieve the complete byline before submitting."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "4. Patel S, Jones A, editors. FICTIONAL professional learning. 3rd ed. Fictional Press; 2026. doi:10.0000/psk-fictional-editors",
+      "runs": [
+        {
+          "text": "4. "
+        },
+        {
+          "text": "Patel S, Jones A, editors. "
+        },
+        {
+          "text": "FICTIONAL professional learning.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "3rd ed. "
+        },
+        {
+          "text": "Fictional Press; 2026. doi:10.0000/psk-fictional-editors"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "5. Anderson A, Brown B. FICTIONAL Alpha learning study. Fictional Learning Journal. 2025;7(1):e1001. doi:10.0000/psk-fictional-alpha",
+      "runs": [
+        {
+          "text": "5. "
+        },
+        {
+          "text": "Anderson A, Brown B. FICTIONAL Alpha learning study. "
+        },
+        {
+          "text": "Fictional Learning Journal",
+          "italic": true
+        },
+        {
+          "text": ". 2025"
+        },
+        {
+          "text": ";7"
+        },
+        {
+          "text": "(1)"
+        },
+        {
+          "text": ":e1001"
+        },
+        {
+          "text": ". doi:10.0000/psk-fictional-alpha"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match this number to the first-citation order in your document."
+    },
+    {
+      "kind": "reference",
+      "text": "6. O’Connor AM. FICTIONAL clinical education. 2nd ed. Fictional Press; 2025. doi:10.0000/psk-fictional-book",
+      "runs": [
+        {
+          "text": "6. "
+        },
+        {
+          "text": "O’Connor AM. "
+        },
+        {
+          "text": "FICTIONAL clinical education.",
+          "italic": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "2nd ed. "
+        },
+        {
+          "text": "Fictional Press; 2025. doi:10.0000/psk-fictional-book"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Check: Check the edition and year against the book’s title/copyright page."
+    },
+    {
+      "kind": "text",
+      "text": "Check: Match the citation number to first-citation order in your document."
+    }
+  ]
+}

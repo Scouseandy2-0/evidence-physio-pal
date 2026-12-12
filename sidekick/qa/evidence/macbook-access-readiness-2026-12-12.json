@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "localCheckpointBeforeNewPreparation": "165844a",
-  "remoteHeadLastRead": "64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb",
+  "remoteHeadLastRead": "165844a3c80c698b9a11762d003a4b16bfaffc8f",
   "checkpointPushExplicitlyApproved": [
     "3498f2a",
     "6d20cce",
@@ -9,7 +9,7 @@
     "165844a"
   ],
   "automaticApprovalRejections": 2,
-  "postApprovalGitTransport": "Owner completed one official GitHub CLI device browser approval using passkey. Workspace device-flow completion failed because network policy blocked https://api.github.com:443. Local gh auth status remains not logged in. No push occurred; do not repeat this login.",
+  "postApprovalGitTransport": "Workspace authentication remains blocked by policy to https://api.github.com:443. Owner Mac existing gh sign-in successfully pushed only the approved four commits. No new workspace credential, deployment or activation.",
   "connectedGitHubAPILimitation": "Available commit writer cannot set the original author/committer timestamps, so it cannot preserve the four existing commit hashes. No replacement commit history uploaded.",
   "cloudflareBrowser": {
     "existingSignedInSessionUsable": true,
@@ -45,7 +45,7 @@
   "newHostedResources": 0,
   "mainWrites": 0,
   "additionalSpendGBP": 0,
-  "remoteHeadReadMethod": "Connected GitHub API, after owner reported device authorisation complete.",
+  "remoteHeadReadMethod": "Connected GitHub API independently confirmed after successful owner Mac push and exact full-SHA readback.",
   "approvedCommitTransfer": {
     "filename": "PhysioSidekick-approved-checkpoint-165844a.bundle",
     "sha256": "87ca1d956306b2e1ac59e8e12facee70f29ed0e0cbb0fa5cd0a9659fdd81e4a1",
@@ -59,9 +59,10 @@
       "git fsck --no-reflogs --full"
     ],
     "containsLaterHostedPreparation": false,
-    "pushed": false,
+    "pushed": true,
     "ownerMacToolAvailability": "Owner read-only command found GitHub CLI at /opt/homebrew/bin/gh; no GitHub Desktop installation reported.",
     "guardedMacHelper": "sidekick/scripts/push-approved-checkpoint-mac-2026-12-12.sh",
-    "helperVerificationReceipt": "sidekick/qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json"
+    "helperVerificationReceipt": "sidekick/qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json",
+    "ownerMacResult": "VERIFIED: four approved commits saved at exact tip; no deployment or activation."
   }
 }
