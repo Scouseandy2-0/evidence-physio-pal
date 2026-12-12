@@ -31,7 +31,7 @@ const manifest=await readFile(join(base,'manifest-plan.json'));await writeFile(j
 const record=structuredClone(parent);record.source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();record.parentReleaseRecordSHA256=parentSHA;record.academicReferenceRefinement=true;
 record.deltaScope='Only effective app.js, help.js, references.js, styles.css, portfolio-exports.js and font/export notices change. All backing assets, other overlays, authentication/API modules and complete rollback retained from R3.';
 record.integratedRegression=JSON.parse(await readFile('qa/evidence/academic-integrated-final-2026-12-12.json'));assert.equal(record.integratedRegression.exitCode,0);assert.equal(record.integratedRegression.counts.fail,0);assert.equal(record.integratedRegression.testFiles,183);
-for(const path of changedSources.filter(p=>p!=='scripts/prepare-academic-reference-successor.mjs'))assert.deepEqual(await readFile(path),execFileSync('git',['show',record.integratedRegression.source+':sidekick/'+path]),'Changed application input after regression: '+path);
+for(const path of changedSources.filter(p=>p!=='scripts/prepare-academic-reference-successor.mjs'))assert.deepEqual(await readFile(path),execFileSync('git',['show',record.integratedRegression.source+':sidekick/'+path],{maxBuffer:16*1024*1024}),'Changed application input after regression: '+path);
 for(const p of changedSources)record.sourceSHA256[p]=digest(await readFile(p));
 for(const [path,spec]of Object.entries(changes)){record.overlays[path]=spec;record.effectiveCandidate[path]={bytes:spec.bytes,sha256:spec.sha256};}
 record.variants.candidate.modules['protected-core.mjs']={bytes:core.length,sha256:digest(core)};record.compressedModuleUpperBoundBytes=gzipModuleBytes;
