@@ -10,7 +10,22 @@ visit, without rewriting saved records; account change/sign-out/reload clears th
 The exact clear → citation → RIS case and reload scope pass in local Chromium.
 The revised source again completes all 182 non-anatomy files: 973 reported checks,
 971 passed, zero failed, two optional planning checks skipped. The first local
-successor below is retained; a separate R2 package is being pinned. No previous
+successor below is retained. The [separately pinned R2 package](../release/premium-audit-successor-2026-12-12-r2/release.json)
+is the current local review target; [verification](../qa/evidence/premium-audit-successor-r2-local-2026-12-12.json)
+confirms two matching 144-file builds, matching tested document renderer, all 38
+protected overrides, both sign-in layers, hostile optional flags forced off,
+fictional save/export/isolation/stale-write rejection and exact same-SQLite floor
+continuity. Its source is `07026697c274018fd9bb6572542ca8bd59cc90c7`.
+
+| Current R2 pin | Exact value |
+| --- | --- |
+| Release record SHA-256 | `d8d3a02e21e5dfd17a0885392cd75e766c306b1802d3e6f861993327149e00c2` |
+| Manifest SHA-256 | `247d203a1a8bae23da38786c073e0367428a8eb3be2f6571c672751732d294f6` |
+| Candidate core SHA-256 | `ae9e6edea21a48274fd667b8a8385809c4cb235401cd2af40d1760c8be4e9101` |
+
+R2 is local only. Hosted verification, inactive staging, promotion and each optional
+activation require separate decisions after supported access returns. The sequence
+below now applies to R2; no approval for an older artifact is transferred. No previous
 accepted evidence or approved candidate is replaced.
 
 Resumed at remote branch head `64dd3379bdad07ab07cae5feec21d3d7a5cf7ffb`;
