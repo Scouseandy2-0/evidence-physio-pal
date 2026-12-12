@@ -19,7 +19,16 @@ Git bundle preserves exactly the four approved commits beyond that checkpoint;
 independent clone, exact tip/range and full object checks passed. Its SHA-256 is
 `87ca1d956306b2e1ac59e8e12facee70f29ed0e0cbb0fa5cd0a9659fdd81e4a1`.
 The bundle excludes later hosted preparation and is a transfer safeguard, not an
-upload result. Establish the Mac's existing tools before asking for any installation.
+upload result. The owner's read-only Mac check found `/opt/homebrew/bin/gh`.
+The [guarded Mac helper](../scripts/push-approved-checkpoint-mac-2026-12-12.sh)
+uses that existing CLI login without starting authentication. It pins bundle hash,
+exact tip and ordered four-commit range, checks account `Scouseandy2-0`, refuses a
+changed remote, uses a normal fast-forward push and reads back the exact tip.
+No checkout, dependency installation, global Git settings or application execution.
+[Eight local checks](../qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json)
+use real local Git remotes with mocked account responses: success, already saved,
+changed/concurrent remote, missing login, wrong account and damaged/missing bundle.
+The owner-run Mac transfer is still pending; no push or hosted proof is claimed.
 That approval does not cover uploading newly prepared hosted-fixture code without
 an appropriate checkpoint decision.
 

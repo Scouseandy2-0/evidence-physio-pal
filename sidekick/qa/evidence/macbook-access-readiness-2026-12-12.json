@@ -60,6 +60,8 @@
     ],
     "containsLaterHostedPreparation": false,
     "pushed": false,
-    "ownerMacToolAvailability": "Owner unsure; read-only local tool check needed before selecting Mac route."
+    "ownerMacToolAvailability": "Owner read-only command found GitHub CLI at /opt/homebrew/bin/gh; no GitHub Desktop installation reported.",
+    "guardedMacHelper": "sidekick/scripts/push-approved-checkpoint-mac-2026-12-12.sh",
+    "helperVerificationReceipt": "sidekick/qa/evidence/mac-github-checkpoint-transfer-local-2026-12-12.json"
   }
 }

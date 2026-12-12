@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-12",
+  "scope": "Mac transfer helper; real local Git repositories and bundle, mocked gh responses and remote URL. No real network or GitHub writes.",
+  "scriptSHA256": "caacd94b77c2eb393438197feb293e8800026a51f1dd252a38e0baef6bb60038",
+  "bundleSHA256": "87ca1d956306b2e1ac59e8e12facee70f29ed0e0cbb0fa5cd0a9659fdd81e4a1",
+  "tests": [
+    {
+      "case": "success",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "already_saved",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "changed_remote",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "concurrent_change",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "not_signed_in",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "wrong_account",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "tampered_bundle",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    },
+    {
+      "case": "missing_bundle",
+      "passed": true,
+      "remotePreservedOrExactApprovedTip": true
+    }
+  ],
+  "cloudWrites": 0,
+  "authenticationFlowsStarted": 0
+}
