@@ -1,0 +1,119 @@
+{
+  "kind": "fictional-billing-additive-migration-review",
+  "name": "0013_billing_reliability.sql",
+  "sqlSHA256": "44db9a61b1c5f070bb2466baa85638d8ab73653fcfe2cca75045c5235456136c",
+  "baseline": [
+    {
+      "name": "0000_good_kate_bishop.sql",
+      "sha256": "1303dcf2b4b04af27d9673914b60a10618310a3736f3830a79de0358925788f7"
+    },
+    {
+      "name": "0001_clean_lilith.sql",
+      "sha256": "0d74e03011a869a03837f311fc80336bd2445b393fce306ff392df60077d3e59"
+    },
+    {
+      "name": "0002_goofy_ken_ellis.sql",
+      "sha256": "d257bec5031f2078a7f613f47ef006abf22ee214344fb0ce943f233ebb29a11d"
+    },
+    {
+      "name": "0003_accounts.sql",
+      "sha256": "1e8a630838a11bbe0fefc2b015f2c185c1c8f6c1de36d08ee7dd9d7c600a39a2"
+    },
+    {
+      "name": "0004_owner_guards.sql",
+      "sha256": "5967cfb7356212980dbdb0de55e672e7fd7c5d518b4912d0696c8f41ba7dcc37"
+    },
+    {
+      "name": "0005_owner_recovery.sql",
+      "sha256": "abb0aa4ffe7a75c5c8a1d1bcb5e22bebae9b8025300ebd010a572d157e3ac0d5"
+    },
+    {
+      "name": "0006_owner_email_recovery.sql",
+      "sha256": "1d6091861d0a0450ad75c5bffec1c718aaa3649ca21326f5a9d2120e78bb10e6"
+    },
+    {
+      "name": "0007_account_login_budgets.sql",
+      "sha256": "32c9f88f69bde2da245edcfcd3c105ed61466a52d4ab56bb7ad5ca6680200fc1"
+    },
+    {
+      "name": "0008_publication_budgets.sql",
+      "sha256": "3687f8c7471667d9a33fc241fc35d62c907ae44345fe50450eb794080c8f5d50"
+    },
+    {
+      "name": "0010_passkey_candidate.sql",
+      "sha256": "00047f7f5539cdc31503130199ce31e30d8dbaad1bfc243e177304f394fb02b2"
+    },
+    {
+      "name": "0011_passkey_recovery_resume.sql",
+      "sha256": "56575fdcd4668556c2bba0eb462ac31d3f74343d4adf88f69443f25c79576fa1"
+    }
+  ],
+  "before": [
+    {
+      "type": "index",
+      "name": "memberships_stripe_customer_id_unique",
+      "tbl_name": "memberships",
+      "sql": "CREATE UNIQUE INDEX `memberships_stripe_customer_id_unique` ON `memberships` (`stripe_customer_id`)"
+    },
+    {
+      "type": "table",
+      "name": "memberships",
+      "tbl_name": "memberships",
+      "sql": "CREATE TABLE `memberships` (\n\t`owner_id` text PRIMARY KEY NOT NULL,\n\t`trial_started_at` integer,\n\t`trial_ends_at` integer,\n\t`stripe_customer_id` text,\n\t`paid_until` integer,\n\t`risk_hold` integer DEFAULT 0 NOT NULL,\n\t`checked_at` integer DEFAULT 0 NOT NULL,\n\t`checkout_session_id` text,\n\t`checkout_until` integer\n)"
+    },
+    {
+      "type": "table",
+      "name": "billing_events",
+      "tbl_name": "billing_events",
+      "sql": "CREATE TABLE `billing_events` (\n\t`event_id` text PRIMARY KEY NOT NULL,\n\t`received_at` integer NOT NULL\n)"
+    }
+  ],
+  "after": [
+    {
+      "type": "index",
+      "name": "memberships_stripe_customer_id_unique",
+      "tbl_name": "memberships",
+      "sql": "CREATE UNIQUE INDEX `memberships_stripe_customer_id_unique` ON `memberships` (`stripe_customer_id`)"
+    },
+    {
+      "type": "table",
+      "name": "memberships",
+      "tbl_name": "memberships",
+      "sql": "CREATE TABLE `memberships` (\n\t`owner_id` text PRIMARY KEY NOT NULL,\n\t`trial_started_at` integer,\n\t`trial_ends_at` integer,\n\t`stripe_customer_id` text,\n\t`paid_until` integer,\n\t`risk_hold` integer DEFAULT 0 NOT NULL,\n\t`checked_at` integer DEFAULT 0 NOT NULL,\n\t`checkout_session_id` text,\n\t`checkout_until` integer\n, `reconciliation_revision` integer DEFAULT 0 NOT NULL)"
+    },
+    {
+      "type": "table",
+      "name": "billing_events",
+      "tbl_name": "billing_events",
+      "sql": "CREATE TABLE `billing_events` (\n\t`event_id` text PRIMARY KEY NOT NULL,\n\t`received_at` integer NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "billing_event_claims",
+      "tbl_name": "billing_event_claims",
+      "sql": "CREATE TABLE `billing_event_claims` (\n\t`event_id` text PRIMARY KEY NOT NULL,\n\t`claimed_at` integer NOT NULL,\n\t`claim_token` text NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "billing_reconciliation_state",
+      "tbl_name": "billing_reconciliation_state",
+      "sql": "CREATE TABLE `billing_reconciliation_state` (\n\t`job_id` text PRIMARY KEY NOT NULL,\n\t`cursor_customer` text DEFAULT '' NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`lease_token` text,\n\t`lease_until` integer DEFAULT 0 NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "billing_schema_migrations",
+      "tbl_name": "billing_schema_migrations",
+      "sql": "CREATE TABLE billing_schema_migrations (name TEXT PRIMARY KEY NOT NULL, sha256 TEXT NOT NULL, applied_at INTEGER NOT NULL)"
+    }
+  ],
+  "statements": [
+    "ALTER TABLE `memberships` ADD `reconciliation_revision` integer DEFAULT 0 NOT NULL;",
+    "CREATE TABLE `billing_event_claims` (\n\t`event_id` text PRIMARY KEY NOT NULL,\n\t`claimed_at` integer NOT NULL,\n\t`claim_token` text NOT NULL\n);",
+    "CREATE TABLE `billing_reconciliation_state` (\n\t`job_id` text PRIMARY KEY NOT NULL,\n\t`cursor_customer` text DEFAULT '' NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`lease_token` text,\n\t`lease_until` integer DEFAULT 0 NOT NULL\n);",
+    "INSERT OR IGNORE INTO `billing_reconciliation_state` (`job_id`,`cursor_customer`,`updated_at`) VALUES ('billing-expired-reconciliation','',0);",
+    "CREATE TABLE billing_schema_migrations (name TEXT PRIMARY KEY NOT NULL, sha256 TEXT NOT NULL, applied_at INTEGER NOT NULL)"
+  ],
+  "ledgerDDL": "CREATE TABLE billing_schema_migrations (name TEXT PRIMARY KEY NOT NULL, sha256 TEXT NOT NULL, applied_at INTEGER NOT NULL)",
+  "forbiddenMigration": "0009_password_rehash.sql",
+  "hostedApplyAllowed": false
+}

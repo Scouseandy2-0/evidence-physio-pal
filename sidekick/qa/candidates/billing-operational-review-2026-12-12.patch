@@ -1,0 +1,621 @@
+diff --git a/sidekick/qa/stripe-clock-handler-local.mjs b/sidekick/qa/stripe-clock-handler-local.mjs
+index 7da2b02..c60596b 100644
+--- a/sidekick/qa/stripe-clock-handler-local.mjs
++++ b/sidekick/qa/stripe-clock-handler-local.mjs
+@@ -16,8 +16,13 @@ export async function createStripeClockHandler({stripe,key,run,approval,webhookS
+  assertClockTransport(stripe,key);assert.match(run??'',/^[a-f0-9]{24}$/);
+  const cliOAuth=isSandboxCliTransport(stripe);
+  assert.ok(['synthetic-local','stripe-cli-forwarded'].includes(eventSource));
+- const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../drizzle/0001_clean_lilith.sql',import.meta.url),'utf8'));
+- const DB={prepare:query=>({bind:(...args)=>({first:async()=>sql.prepare(query).get(...args)??null})})};
++ const sql=new DatabaseSync(':memory:');
++ for(const file of ['0001_clean_lilith.sql','0013_billing_reliability.sql'])sql.exec(readFileSync(new URL('../drizzle/'+file,import.meta.url),'utf8'));
++ const DB={prepare:query=>({bind:(...args)=>({
++  first:async()=>sql.prepare(query).get(...args)??null,
++  run:async()=>{const result=sql.prepare(query).run(...args);return{success:true,meta:{changes:result.changes}}},
++  all:async()=>({results:sql.prepare(query).all(...args)})
++ })})};
+  let secret=null,bound=null,stopped=false,queue=Promise.resolve();const deliveries=new Map();
+  const setSigningSecret=value=>{assert.equal(secret,null);assert.match(value??'',/^whsec_[A-Za-z0-9_]{1,240}$/);secret=value;};
+  if(webhookSecret)setSigningSecret(webhookSecret);
+diff --git a/sidekick/scripts/build.mjs b/sidekick/scripts/build.mjs
+index b73f473..fb1954f 100644
+--- a/sidekick/scripts/build.mjs
++++ b/sidekick/scripts/build.mjs
+@@ -15,7 +15,7 @@ import { recordServiceFailure } from './worker/operations.js';
+ import { workspaceAPI } from './worker/api.js';
+ import { privacyAPI } from './worker/privacy.js';
+ import { membershipAPI,anatomyAccess,protectedAnatomyAssets } from './worker/membership.js';
+-import { billingAPI } from './worker/billing.js';
++import { billingAPI,reconcileScheduledBilling } from './worker/billing.js';
+ import { learningLibraryAPI } from './worker/learning-library.js';
+ import { researchAPI } from './worker/research.js';
+ import { paperAPI } from './worker/paper.js';
+@@ -36,7 +36,12 @@ async function handleRequest(request, env) {
+   if(!asset)return new Response('Not found',{status:404});
+   return new Response(request.method==='HEAD'?null:asset.binary?Uint8Array.from(atob(asset.body),c=>c.charCodeAt(0)):asset.body,{headers:{'content-type':asset.type+(asset.binary?'':'; charset=utf-8'),'cache-control':'no-store, private','vary':'Cookie','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
+ }
+-export default { async fetch(request,env) { return withSecurityHeaders(recordServiceFailure(request,await handleRequest(request,env))); } };`;
++export default {
++ async fetch(request,env) { return withSecurityHeaders(recordServiceFailure(request,await handleRequest(request,env))); },
++ async scheduled(event,env,ctx) {
++  return reconcileScheduledBilling(env);
++ }
++};`;
+ await build({ stdin: { contents: entry, resolveDir: process.cwd(), sourcefile: 'generated-worker.js' }, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', outfile: 'dist/server/index.js' });
+ writeFileSync('dist/.openai/hosting.json', readFileSync('.openai/hosting.json'));
+ console.log('Built Worker with account API and embedded app assets.');
+diff --git a/sidekick/worker/billing.js b/sidekick/worker/billing.js
+index 9113071..8e2c8e5 100644
+--- a/sidekick/worker/billing.js
++++ b/sidekick/worker/billing.js
+@@ -3,54 +3,113 @@ import {billingReady,billingConfigured,memberJSON,signedOwner,sameOrigin,memberR
+ import {plusPrices} from '../web/plans.js';
+ import {captureCancellationNotice} from './billing-cancellation-notices.js';
+ const idOf=x=>typeof x==='string'?x:x?.id;
+-const stripeClient=env=>new Stripe(env.STRIPE_SECRET_KEY,{apiVersion:'2026-11-18.endive',httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:1,timeout:10000});
++export const stripeClient=env=>new Stripe(env.STRIPE_SECRET_KEY,{apiVersion:'2026-11-18.endive',httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:1,timeout:10000});
+ async function verifyStripeAccount(stripe,env){const account=await stripe.accounts.retrieve();if(account.id!==env.STRIPE_ACCOUNT_ID)throw Error('Stripe account does not match this app.');}
+ const acceptedTypes=new Set(['checkout.session.completed','checkout.session.async_payment_succeeded','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','customer.subscription.paused','customer.subscription.resumed','invoice.paid','invoice.payment_failed','charge.dispute.created','charge.refunded','radar.early_fraud_warning.created']);
+ async function fingerprint(text){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(x=>x.toString(16).padStart(2,'0')).join('');}
+ async function readBounded(request,limit){const reader=request.body?.getReader();if(!reader)throw Error('Missing body');let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw Error('Request too large');}chunks.push(value);}const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}return new TextDecoder().decode(bytes);}
+-export async function reconcileCustomer(stripe,env,customer,event){
+- const checked=Date.now(),row=await env.DB.prepare('SELECT * FROM memberships WHERE stripe_customer_id = ?').bind(customer).first();if(!row)return {hasSubscription:false};
+- const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100,expand:['data.latest_invoice']});
+- if(subscriptions.has_more!==false||!Array.isArray(subscriptions.data)||subscriptions.data.length>100)throw Error('Unexpected subscription volume');
+- let until=0,hasSubscription=false;
+- for(const sub of subscriptions.data){
+-  if(!sub||!Array.isArray(sub.items?.data)||sub.items.has_more===true||
+-     (sub.customer!=null&&idOf(sub.customer)!==customer)||
+-     (typeof sub.livemode==='boolean'&&sub.livemode!==(env.STRIPE_MODE==='live')))
+-   throw Error('Subscription readback was incomplete or did not match.');
+-  const relevant=(sub.items?.data||[]).some(item=>[env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)));
+-  if(relevant&&!['canceled','incomplete_expired'].includes(sub.status))hasSubscription=true;
+-  if(sub.status!=='active'||sub.pause_collection)continue;
+-  const invoice=sub.latest_invoice;
+-  // Do not grant from the return URL, unpaid/incomplete Checkout or an active
+-  // status without a paid invoice for the configured product/price.
+-  if(!invoice||typeof invoice==='string'||invoice.status!=='paid')continue;
+-  for(const item of sub.items?.data||[]){
+-   if(![env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)))continue;
+-   const periodEnd=item.current_period_end??sub.current_period_end;
+-   if(!Number.isSafeInteger(periodEnd)||periodEnd<=0||!Number.isSafeInteger(periodEnd*1000))
+-    throw Error('Stripe did not confirm a valid paid period.');
+-   until=Math.max(until,periodEnd*1000);
++const claimLeaseMs=5*60*1000;
++const claimCondition=claim=>claim?.jobId?'SELECT 1 FROM billing_reconciliation_state WHERE job_id=? AND lease_token=? AND lease_until>?':'SELECT 1 FROM billing_event_claims WHERE event_id=? AND claim_token=? AND claimed_at>?';
++const claimBindings=claim=>claim?.jobId?[claim.jobId,claim.token,Date.now()]:[claim.eventId,claim.token,Date.now()-claimLeaseMs];
++async function assertClaimOwner(env,claim){
++ if(!claim)return;
++ const owned=await env.DB.prepare(claimCondition(claim)).bind(...claimBindings(claim)).first();
++ if(!owned)throw Error('Billing event or job ownership expired or changed. Retry processing.');
++}
++export async function reconcileScheduledBilling(env,clientFactory=stripeClient){
++ if(env.BILLING_RECONCILIATION_SCHEDULED!=='true'||!billingConfigured(env))return {checked:0,failed:0};
++ const stripe=clientFactory(env);await verifyStripeAccount(stripe,env);
++ return reconcileExpiredCustomers(stripe,env,{limit:3,staleAfterMs:6*60*60*1000});
++}
++export async function reconcileCustomer(stripe,env,customer,event,claim){
++ for(let attempt=0;attempt<3;attempt++){
++  await assertClaimOwner(env,claim);
++  const row=await env.DB.prepare('SELECT * FROM memberships WHERE stripe_customer_id = ?').bind(customer).first();if(!row)return {hasSubscription:false};
++  const revision=Number(row.reconciliation_revision||0);
++  const subscriptions=await stripe.subscriptions.list({customer,status:'all',limit:100,expand:['data.latest_invoice']});
++  if(subscriptions.has_more!==false||!Array.isArray(subscriptions.data)||subscriptions.data.length>100)throw Error('Unexpected subscription volume');
++  let until=0,hasSubscription=false;
++  for(const sub of subscriptions.data){
++   if(!sub||!Array.isArray(sub.items?.data)||sub.items.has_more===true||
++      idOf(sub.customer)!==customer||
++      sub.livemode!==(env.STRIPE_MODE==='live'))
++    throw Error('Subscription readback was incomplete or did not match.');
++   const relevant=(sub.items?.data||[]).some(item=>[env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)));
++   if(relevant&&!['canceled','incomplete_expired'].includes(sub.status))hasSubscription=true;
++   if(sub.status!=='active'||sub.pause_collection)continue;
++   const invoice=sub.latest_invoice;
++   // Do not grant from the return URL, unpaid/incomplete Checkout or an active
++   // status without a paid invoice for the configured product/price.
++   if(!invoice||typeof invoice==='string'||invoice.status!=='paid')continue;
++   for(const item of sub.items?.data||[]){
++    if(![env.STRIPE_PLUS_MONTHLY_PRICE,env.STRIPE_PLUS_ANNUAL_PRICE].includes(idOf(item.price)))continue;
++    const periodEnd=item.current_period_end??sub.current_period_end;
++    if(!Number.isSafeInteger(periodEnd)||periodEnd<=0||!Number.isSafeInteger(periodEnd*1000))
++     throw Error('Stripe did not confirm a valid paid period.');
++    until=Math.max(until,periodEnd*1000);
++   }
+   }
++  await assertClaimOwner(env,claim);
++  const checked=Math.max(Date.now(),Number(row.checked_at||0)+1);
++  const updated=await env.DB.prepare('UPDATE memberships SET paid_until = ?, checked_at = ?, reconciliation_revision = reconciliation_revision + 1 WHERE owner_id = ? AND stripe_customer_id = ? AND reconciliation_revision = ? AND risk_hold = 0'+(claim?' AND EXISTS ('+claimCondition(claim)+')':'')+' RETURNING owner_id')
++   .bind(until,checked,row.owner_id,customer,revision,...(claim?claimBindings(claim):[])).first();
++  if(updated){
++   if(event)await captureCancellationNotice(env,event,row,customer,subscriptions.data,checked,claim?{...claim,validAfter:Date.now()-claimLeaseMs}:undefined);
++   return {hasSubscription};
++  }
++  if(row.risk_hold)return {hasSubscription};
+  }
+- await env.DB.prepare('UPDATE memberships SET paid_until = ?, checked_at = ? WHERE owner_id = ? AND stripe_customer_id = ? AND risk_hold = 0 AND checked_at <= ? RETURNING owner_id').bind(until,checked,row.owner_id,customer,checked).first();
+- if(event)await captureCancellationNotice(env,event,row,customer,subscriptions.data,checked);
+- return {hasSubscription};
++ throw Error('Entitlement reconciliation conflicted repeatedly. Retry processing.');
++}
++
++export async function reconcileExpiredCustomers(stripe,env,{limit=3,staleAfterMs=6*60*60*1000,now=Date.now()}={}){
++ const bounded=Math.max(1,Math.min(3,Math.trunc(Number(limit)||3))),jobId='billing-expired-reconciliation',job={jobId,token:crypto.randomUUID()};
++ const acquired=await env.DB.prepare('UPDATE billing_reconciliation_state SET lease_token=?,lease_until=? WHERE job_id=? AND lease_until<=? RETURNING cursor_customer').bind(job.token,now+claimLeaseMs,jobId,now).first();
++ if(!acquired)return {checked:0,failed:0,skipped:'leased'};
++ try{
++  const staleBefore=now-staleAfterMs;let cursor=String(acquired.cursor_customer||'');
++  const read=async after=>(await env.DB.prepare('SELECT DISTINCT stripe_customer_id AS customer FROM memberships WHERE stripe_customer_id IS NOT NULL AND (COALESCE(paid_until,0)<=? OR COALESCE(checked_at,0)<=?) AND stripe_customer_id>? ORDER BY stripe_customer_id LIMIT ?').bind(now,staleBefore,after,bounded).all()).results;
++  let rows=await read(cursor);if(!rows.length&&cursor){cursor='';rows=await read(cursor);}
++  let checked=0,failed=0,last=cursor;
++  for(const row of rows){
++   if(!row?.customer)continue;await assertClaimOwner(env,job);last=row.customer;
++   try{await reconcileCustomer(stripe,env,row.customer,undefined,job);checked++;}catch{failed++;await assertClaimOwner(env,job);}
++  }
++  const updated=await env.DB.prepare('UPDATE billing_reconciliation_state SET cursor_customer=?,updated_at=? WHERE job_id=? AND lease_token=? AND lease_until>? RETURNING job_id').bind(last,Date.now(),jobId,job.token,Date.now()).first();
++  if(!updated)throw Error('Billing reconciliation job lost ownership. Retry later.');return {checked,failed};
++ }finally{await env.DB.prepare('UPDATE billing_reconciliation_state SET lease_token=NULL,lease_until=0 WHERE job_id=? AND lease_token=?').bind(jobId,job.token).run();}
+ }
+ export async function processBillingEvent(event,stripe,env){
+  if(!acceptedTypes.has(event.type))return;
+- const seen=await env.DB.prepare('SELECT event_id FROM billing_events WHERE event_id = ?').bind(event.id).first();if(seen)return;
+- const object=event.data.object;let customer=idOf(object.customer);
+- if(['charge.dispute.created','radar.early_fraud_warning.created'].includes(event.type)){
+-  const charge=await stripe.charges.retrieve(idOf(object.charge));customer=idOf(charge.customer);
++ const seen=await env.DB.prepare('SELECT event_id FROM billing_events WHERE event_id=?').bind(event.id).first();
++ if(seen)return;
++ const now=Date.now(),claim={eventId:event.id,token:crypto.randomUUID()};
++ const reserved=await env.DB.prepare('INSERT INTO billing_event_claims (event_id,claimed_at,claim_token) VALUES (?,?,?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id').bind(event.id,now,claim.token).first();
++ if(!reserved){
++  const previous=await env.DB.prepare('SELECT claimed_at,claim_token FROM billing_event_claims WHERE event_id=?').bind(event.id).first();
++  if(!previous||Number(previous.claimed_at)+claimLeaseMs>now)throw Error('Billing event is already being processed.');
++  const reclaimed=await env.DB.prepare('UPDATE billing_event_claims SET claimed_at=?,claim_token=? WHERE event_id=? AND claimed_at=? AND claim_token=? RETURNING event_id').bind(now,claim.token,event.id,previous.claimed_at,previous.claim_token).first();
++  if(!reclaimed)throw Error('Billing event claim changed. Retry delivery.');
+  }
+- if(customer){
+-  const hold=event.type==='charge.dispute.created'||event.type==='radar.early_fraud_warning.created'||(event.type==='charge.refunded'&&object.refunded===true);
+-  if(hold)await env.DB.prepare('UPDATE memberships SET risk_hold = 1, paid_until = 0 WHERE stripe_customer_id = ? RETURNING owner_id').bind(customer).first();
+-  else await reconcileCustomer(stripe,env,customer,event);
++ try{
++  const object=event.data.object;let customer=idOf(object.customer);
++  if(['charge.dispute.created','radar.early_fraud_warning.created'].includes(event.type)){
++   const chargeId=idOf(object.charge),charge=await stripe.charges.retrieve(chargeId);
++   if(charge.id!==chargeId||charge.livemode!==(env.STRIPE_MODE==='live')||!idOf(charge.customer))throw Error('Charge identity or mode did not match.');
++   customer=idOf(charge.customer);
++  }
++  if(customer){
++   const hold=event.type==='charge.dispute.created'||event.type==='radar.early_fraud_warning.created'||(event.type==='charge.refunded'&&object.refunded===true);
++   if(hold){await assertClaimOwner(env,claim);await env.DB.prepare('UPDATE memberships SET risk_hold = 1, paid_until = 0 WHERE stripe_customer_id = ? AND EXISTS (SELECT 1 FROM billing_event_claims WHERE event_id=? AND claim_token=? AND claimed_at>?) RETURNING owner_id').bind(customer,claim.eventId,claim.token,Date.now()-claimLeaseMs).first();}
++   else await reconcileCustomer(stripe,env,customer,event,claim);
++  }
++  const completed=await env.DB.prepare('INSERT INTO billing_events (event_id,received_at) SELECT ?,? WHERE EXISTS (SELECT 1 FROM billing_event_claims WHERE event_id=? AND claim_token=? AND claimed_at>?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id').bind(event.id,Date.now(),claim.eventId,claim.token,Date.now()-claimLeaseMs).first();
++  if(!completed)throw Error('Billing event completion lost ownership. Retry delivery.');
++  await env.DB.prepare('DELETE FROM billing_event_claims WHERE event_id=? AND claim_token=? RETURNING event_id').bind(event.id,claim.token).first();
++ }catch(error){
++  await env.DB.prepare('DELETE FROM billing_event_claims WHERE event_id=? AND claim_token=? RETURNING event_id').bind(event.id,claim.token).first();
++  throw error;
+  }
+- // Only event ID/time are retained, never payment/card or complete event data.
+- await env.DB.prepare('INSERT INTO billing_events (event_id, received_at) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id').bind(event.id,Date.now()).first();
+ }
+ // Stripe requires expiry at least 30 minutes after its server creates the session.
+ const checkoutLifetimeSeconds=35*60;
+@@ -126,7 +185,9 @@ export async function billingAPI(request,env,clientFactory=stripeClient,qa={}){
+    if(event.livemode!==(env.STRIPE_MODE==='live'))return memberJSON({error:'Billing mode mismatch'},400);
+    await verifyStripeAccount(stripe,env);
+    await processBillingEvent(event,stripe,env);return memberJSON({received:true});
+-  }catch{return memberJSON({error:'Billing event could not be verified or processed. Retry delivery.'},400);}
++  }catch{
++   console.warn('billing_webhook_failed',JSON.stringify({category:'webhook_processing_failed'}));
++   return memberJSON({error:'Billing event could not be verified or processed. Retry delivery.'},400);}
+  }
+  const owner=signedOwner(request);if(!owner)return memberJSON({error:'Sign in before managing a subscription.'},401);
+  if(!sameOrigin(request))return memberJSON({error:'Request origin does not match.'},403);
+diff --git a/sidekick/worker/billing-cancellation-notices.js b/sidekick/worker/billing-cancellation-notices.js
+index 20451fc..016a5cb 100644
+--- a/sidekick/worker/billing-cancellation-notices.js
++++ b/sidekick/worker/billing-cancellation-notices.js
+@@ -37,7 +37,7 @@ function scheduledEnd(sub, env) {
+   return undefined; // An early cancellation is not the notice described by this flow.
+ }
+ 
+-export async function captureCancellationNotice(env, event, membership, customer, subscriptions, now = Date.now()) {
++export async function captureCancellationNotice(env, event, membership, customer, subscriptions, now = Date.now(), claim) {
+   const run = qaRun(env);
+   if (!run || event?.type !== 'customer.subscription.updated' || event.livemode !== false ||
+       !isId(event.id, 'evt_') || !validSeconds(event.created) || event.created > Math.floor(now / 1000) + 300 ||
+@@ -60,12 +60,12 @@ export async function captureCancellationNotice(env, event, membership, customer
+   await env.DB.prepare(
+     `INSERT INTO billing_cancel_notice_state
+       (fixture_run, subscription_id, source_event_id, provider_revision, scheduled_end)
+-      VALUES (?, ?, ?, ?, ?) ON CONFLICT(fixture_run, subscription_id) DO UPDATE SET
++      ${claim?'SELECT ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM billing_event_claims WHERE event_id=? AND claim_token=? AND claimed_at>?)':'VALUES (?, ?, ?, ?, ?)'} ON CONFLICT(fixture_run, subscription_id) DO UPDATE SET
+         source_event_id = excluded.source_event_id, provider_revision = excluded.provider_revision,
+         scheduled_end = excluded.scheduled_end
+       WHERE excluded.provider_revision > billing_cancel_notice_state.provider_revision
+       RETURNING source_event_id`
+-  ).bind(run, observed.id, event.id, event.created, fromProvider).first();
++  ).bind(run, observed.id, event.id, event.created, fromProvider,...(claim?[claim.eventId,claim.token,claim.validAfter]:[])).first();
+ }
+ 
+ export async function verifyPendingCancellationNotices(env, now = Date.now()) {
+diff --git a/sidekick/worker/operations.js b/sidekick/worker/operations.js
+index 69a0789..2da4802 100644
+--- a/sidekick/worker/operations.js
++++ b/sidekick/worker/operations.js
+@@ -24,13 +24,14 @@ const learningRoutes=new Set([
+ ]);
+ 
+ export function serviceFailure(request, response) {
+-  if (response.status < 500) return null;
++  if (response.status < 400 || (response.status < 500 && new URL(request.url).pathname !== '/api/billing/webhook')) return null;
+   const path = new URL(request.url).pathname;
+   const service = path === '/api/workspace' ? 'workspace'
+     : ['/api/research','/api/paper'].includes(path) ? 'publications'
+     : accountRoutes.has(path) ? 'accounts'
+     : ['/api/privacy-requests','/api/privacy-admin'].includes(path) ? 'privacy'
+     : ['/api/membership','/api/membership/trial'].includes(path) ? 'membership'
++    : path === '/api/billing/webhook' ? 'billing'
+     : request.method === 'GET' && learningRoutes.has(path) ? 'learning'
+     : path === '/__preview/login' ? 'preview_gate' : null;
+   // Disabled preview billing, arbitrary asset misses and user input failures are
+diff --git a/sidekick/db/schema.ts b/sidekick/db/schema.ts
+index 64a14c1..25f0763 100644
+--- a/sidekick/db/schema.ts
++++ b/sidekick/db/schema.ts
+@@ -14,13 +14,26 @@ export const memberships = sqliteTable('memberships', {
+   riskHold: integer('risk_hold').notNull().default(0),
+   checkedAt: integer('checked_at').notNull().default(0),
+   checkoutSessionId: text('checkout_session_id'),
+-  checkoutUntil: integer('checkout_until')
++  checkoutUntil: integer('checkout_until'),
++  reconciliationRevision: integer('reconciliation_revision').notNull().default(0)
+ });
+ export const billingEvents = sqliteTable('billing_events', {
+   eventId: text('event_id').primaryKey(),
+   receivedAt: integer('received_at').notNull()
+ });
+ 
++// Proposed billing reliability tables; ordinary mixed migrations remain prohibited.
++export const billingEventClaims = sqliteTable('billing_event_claims', {
++  eventId: text('event_id').primaryKey(), claimedAt: integer('claimed_at').notNull(), claimToken: text('claim_token').notNull()
++});
++export const billingReconciliationState = sqliteTable('billing_reconciliation_state', {
++  jobId: text('job_id').primaryKey(), cursorCustomer: text('cursor_customer').notNull().default(''),
++  updatedAt: integer('updated_at').notNull(), leaseToken: text('lease_token'), leaseUntil: integer('lease_until').notNull().default(0)
++});
++export const billingSchemaMigrations = sqliteTable('billing_schema_migrations', {
++  name: text('name').primaryKey(), sha256: text('sha256').notNull(), appliedAt: integer('applied_at').notNull()
++});
++
+ export const privacyRequests = sqliteTable('privacy_requests', {
+   id: text('id').primaryKey(),
+   ownerId: text('owner_id').notNull(),
+diff --git a/sidekick/drizzle/0013_billing_reliability.sql b/sidekick/drizzle/0013_billing_reliability.sql
+new file mode 100644
+index 0000000..e358351
+--- /dev/null
++++ b/sidekick/drizzle/0013_billing_reliability.sql
+@@ -0,0 +1,18 @@
++ALTER TABLE `memberships` ADD `reconciliation_revision` integer DEFAULT 0 NOT NULL;
++--> statement-breakpoint
++CREATE TABLE `billing_event_claims` (
++	`event_id` text PRIMARY KEY NOT NULL,
++	`claimed_at` integer NOT NULL,
++	`claim_token` text NOT NULL
++);
++--> statement-breakpoint
++CREATE TABLE `billing_reconciliation_state` (
++	`job_id` text PRIMARY KEY NOT NULL,
++	`cursor_customer` text DEFAULT '' NOT NULL,
++	`updated_at` integer NOT NULL,
++	`lease_token` text,
++	`lease_until` integer DEFAULT 0 NOT NULL
++);
++--> statement-breakpoint
++INSERT OR IGNORE INTO `billing_reconciliation_state` (`job_id`,`cursor_customer`,`updated_at`) VALUES ('billing-expired-reconciliation','',0);
++--> statement-breakpoint
+diff --git a/sidekick/tests/billing-reliability-candidate.test.js b/sidekick/tests/billing-reliability-candidate.test.js
+new file mode 100644
+index 0000000..237c45d
+--- /dev/null
++++ b/sidekick/tests/billing-reliability-candidate.test.js
+@@ -0,0 +1,277 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {DatabaseSync} from 'node:sqlite';
++import {readFileSync,readdirSync} from 'node:fs';
++import {processBillingEvent,reconcileCustomer,reconcileExpiredCustomers,reconcileScheduledBilling} from '../worker/billing.js';
++import {captureCancellationNotice} from '../worker/billing-cancellation-notices.js';
++import {membershipFor} from '../worker/membership.js';
++import {serviceFailure} from '../worker/operations.js';
++
++function db(){
++ const sqlite=new DatabaseSync(':memory:');
++ for(const f of ['0001_clean_lilith.sql','0013_billing_reliability.sql'])sqlite.exec(readFileSync(`drizzle/${f}`,'utf8'));
++ return {prepare(sql){
++  return {bind(...args){
++   return {
++    async first(){return sqlite.prepare(sql).get(...args)||null;},
++    async run(){const r=sqlite.prepare(sql).run(...args);return{success:true,meta:{changes:r.changes}}},
++    async all(){return{results:sqlite.prepare(sql).all(...args)};}
++   };
++  }};
++ }};
++}
++const envFor=DB=>({DB,STRIPE_MODE:'test',STRIPE_ACCOUNT_ID:'acct_test',STRIPE_SECRET_KEY:'rk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_PLUS_MONTHLY_PRICE:'price_month',STRIPE_PLUS_ANNUAL_PRICE:'price_year',PLUS_BILLING_ENABLED:'true',PLUS_MERCHANT_READY:'true'});
++const req=()=>new Request('https://candidate.example/api/membership',{headers:{'oai-authenticated-user-id':'a','oai-authenticated-user-email':'a@example.invalid'}});
++const paid=(periodEnd)=>({status:'active',customer:'cus_candidate',livemode:false,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:periodEnd}]},latest_invoice:{status:'paid'}});
++const stale=()=>({status:'past_due',customer:'cus_candidate',livemode:false,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:1}]},latest_invoice:{status:'open'}});
++
++test('CORRECTED: stale snapshot cannot overwrite newer paid state even with equal timestamps',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_candidate',0,100).run();
++ let releasesPaid,paidFinished=new Promise(r=>releasesPaid=r),call=0;
++ const stripe={subscriptions:{list:async()=>{
++  call++;
++  if(call===1){await paidFinished;return{has_more:false,data:[stale()]};}
++  return{has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]};
++ }}};
++ const fixed=1_790_000_000_000;
++ const originalNow=Date.now;Date.now=()=>fixed;
++ try{
++  const staleRecon=reconcileCustomer(stripe,env,'cus_candidate');
++  await new Promise(r=>setTimeout(r,0));
++  await reconcileCustomer(stripe,env,'cus_candidate');
++  releasesPaid();
++  await staleRecon;
++ }finally{Date.now=originalNow;}
++ const row=await DB.prepare('SELECT paid_until,checked_at FROM memberships WHERE owner_id=?').bind('a').first();
++ assert.ok(row.checked_at>=fixed,'Candidate advances reconciliation state monotonically');
++ assert.ok(row.paid_until>fixed,'Newer paid state remains authoritative');
++});
++
++test('ORIGINAL: permanently missed renewal leaves stale Free entitlement until reconciliation',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_candidate',Date.now()-1,1).run();
++ assert.equal((await membershipFor(req(),env)).kind,'free');
++ const period=Math.floor(Date.now()/1000)+86400;
++ await reconcileCustomer({subscriptions:{list:async()=>({has_more:false,data:[paid(period)]})}},env,'cus_candidate');
++ assert.equal((await membershipFor(req(),env)).kind,'paid','Explicit reconciliation repairs stale state');
++});
++
++test('CORRECTED: concurrent duplicate events reserve one journal entry and perform one provider read',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind('a','cus_candidate').run();
++ let reads=0;
++ const stripe={subscriptions:{list:async()=>{reads++;return{has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]};}}};
++ const event={id:'evt_concurrent_duplicate',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}};
++ const outcomes=await Promise.allSettled([
++  processBillingEvent(event,stripe,env),
++  processBillingEvent(event,stripe,env)
++ ]);
++ assert.equal(reads,1);
++ assert.equal(outcomes.filter(x=>x.status==='fulfilled').length,1);
++ assert.equal(outcomes.filter(x=>x.status==='rejected').length,1);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind(event.id).first()).n,1);
++});
++
++test('CORRECTED: failed reconciliation does not journal success and scheduled repair is bounded',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_candidate',0,1).run();
++ const failing={subscriptions:{list:async()=>{throw Error('fictional temporary provider failure');}}};
++ await assert.rejects(processBillingEvent({id:'evt_failed_reconcile',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},failing,env));
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind('evt_failed_reconcile').first()).n,0);
++
++ const period=Math.floor(Date.now()/1000)+86400;
++ const repairing={subscriptions:{list:async()=>({has_more:false,data:[paid(period)]})}};
++ const result=await reconcileExpiredCustomers(repairing,env,{limit:50,staleAfterMs:3600000,now:Date.now()});
++ assert.equal(result.checked,1);
++ assert.equal(result.failed,0);
++ assert.equal((await membershipFor(req(),env)).kind,'paid');
++});
++
++test('ADVERSARIAL: abandoned claim is reclaimed after the lease expires',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind('a','cus_candidate').run();
++ await DB.prepare('INSERT INTO billing_event_claims(event_id,claimed_at,claim_token) VALUES(?,?,?)').bind('evt_abandoned',1,'abandoned-fixture-token').run();
++ const period=Math.floor(Date.now()/1000)+86400;
++ let reads=0;
++ const stripe={subscriptions:{list:async()=>{reads++;return{has_more:false,data:[paid(period)]};}}};
++ await processBillingEvent({id:'evt_abandoned',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},stripe,env);
++ assert.equal(reads,1);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind('evt_abandoned').first()).n,1);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_event_claims WHERE event_id=?').bind('evt_abandoned').first()).n,0);
++});
++
++test('ADVERSARIAL: unfinished reservation blocks duplicate until lease recovery',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind('a','cus_candidate').run();
++ await DB.prepare('INSERT INTO billing_event_claims(event_id,claimed_at,claim_token) VALUES(?,?,?)').bind('evt_live',Date.now(),'live-fixture-token').run();
++ let reads=0;
++ const stripe={subscriptions:{list:async()=>{reads++;return{has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]};}}};
++ await assert.rejects(processBillingEvent({id:'evt_live',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},stripe,env),/already being processed/);
++ assert.equal(reads,0);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind('evt_live').first()).n,0);
++});
++
++test('ADVERSARIAL: entitlement update before journal completion is safely redelivered',async()=>{
++ const DB=db(),env=envFor(DB);
++ const period=Math.floor(Date.now()/1000)+86400;
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_candidate',period*1000,1).run();
++ await DB.prepare('INSERT INTO billing_event_claims(event_id,claimed_at,claim_token) VALUES(?,?,?)').bind('evt_partial',1,'partial-fixture-token').run();
++ let reads=0;
++ const stripe={subscriptions:{list:async()=>{reads++;return{has_more:false,data:[paid(period)]};}}};
++ await processBillingEvent({id:'evt_partial',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},stripe,env);
++ assert.equal(reads,1);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind('evt_partial').first()).n,1);
++ assert.equal((await membershipFor(req(),env)).kind,'paid');
++});
++
++test('ADVERSARIAL: reconciliation conflict exhaustion fails closed and does not journal',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind('a','cus_candidate').run();
++ let reads=0;
++ const stripe={subscriptions:{list:async()=>{reads++;return{has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]};}}};
++ const base=DB.prepare.bind(DB);
++ DB.prepare=(sql)=>{
++  const wrapped=base(sql);
++  if(sql.includes('reconciliation_revision = ?')){
++   return {bind(...args){return{async first(){return null;}};}};
++  }
++  return wrapped;
++ };
++ await assert.rejects(processBillingEvent({id:'evt_conflict',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},stripe,env),/conflicted repeatedly/);
++ assert.equal(reads,3);
++ assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events WHERE event_id=?').bind('evt_conflict').first()).n,0);
++});
++
++test('ADVERSARIAL: stale reconciliation cannot reverse refund or dispute hold',async()=>{
++ for(const type of ['charge.refunded','charge.dispute.created','radar.early_fraud_warning.created']){
++  const DB=db(),env=envFor(DB);
++  await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,risk_hold,paid_until) VALUES(?,?,?,?)').bind('a','cus_candidate',1,0).run();
++  const chargeStripe={charges:{retrieve:async id=>({id,customer:'cus_candidate',livemode:false})},subscriptions:{list:async()=>({has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]})}};
++  await processBillingEvent({id:'evt_hold_'+type,type,data:{object:{customer:'cus_candidate',charge:'ch_fixture',refunded:true}}},chargeStripe,env);
++  await processBillingEvent({id:'evt_stale_'+type,type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},chargeStripe,env);
++  const row=await DB.prepare('SELECT risk_hold,paid_until FROM memberships WHERE owner_id=?').bind('a').first();
++  assert.equal(row.risk_hold,1);
++  assert.equal(row.paid_until,0);
++ }
++});
++
++test('ADVERSARIAL: incomplete and failed provider responses preserve local entitlement and remove claim',async()=>{
++ for(const response of [
++  {has_more:true,data:[]},
++  {has_more:false,data:[{status:'active',customer:'other_customer',livemode:false,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:1}]},latest_invoice:{status:'paid'}}]}
++ ]){
++  const DB=db(),env=envFor(DB);
++  const period=Math.floor(Date.now()/1000)+86400;
++  await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_candidate',period*1000,Date.now()).run();
++  await assert.rejects(processBillingEvent({id:'evt_incomplete_'+Math.random(),type:'invoice.paid',data:{object:{customer:'cus_candidate'}}},{subscriptions:{list:async()=>response}},env));
++  const row=await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('a').first();
++  assert.equal(row.paid_until,period*1000);
++ }
++});
++
++test('ADVERSARIAL: batch reconciliation rotates across more than 50 fictional subscribers',async()=>{
++ const DB=db(),env=envFor(DB);
++ for(let i=1;i<=120;i++)await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('u'+i,'cus_'+String(i).padStart(3,'0'),0,1).run();
++ const seen=[];
++ const period=Math.floor(Date.now()/1000)+86400;
++ const stripe={subscriptions:{list:async({customer})=>{seen.push(customer);return{has_more:false,data:[{status:'active',customer,livemode:false,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:period}]},latest_invoice:{status:'paid'}}]};}}};
++ const first=await reconcileExpiredCustomers(stripe,env,{limit:50,staleAfterMs:3600000,now:Date.now()});
++ const second=await reconcileExpiredCustomers(stripe,env,{limit:50,staleAfterMs:3600000,now:Date.now()});
++ assert.equal(first.checked,3);
++ assert.equal(second.checked,3);
++ assert.equal(new Set(seen).size,6);
++ assert.equal(seen.filter(c=>c==='cus_001').length,1);
++ assert.equal(seen.filter(c=>c==='cus_004').length,1);
++});
++
++test('ADVERSARIAL: concurrent webhook and scheduled reconciliation preserve isolation and paid state',async()=>{
++ const DB=db(),env=envFor(DB);
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('a','cus_a',0,1).run();
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').bind('b','cus_b',0,1).run();
++ const period=Math.floor(Date.now()/1000)+86400;
++ const stripe={subscriptions:{list:async({customer})=>({has_more:false,data:[{status:'active',customer,livemode:false,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:period}]},latest_invoice:{status:'paid'}}]})}};
++ await Promise.all([
++  processBillingEvent({id:'evt_a',type:'invoice.paid',data:{object:{customer:'cus_a'}}},stripe,env),
++  reconcileExpiredCustomers(stripe,env,{limit:50,staleAfterMs:3600000,now:Date.now()})
++ ]);
++ const a=await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('a').first();
++ const b=await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('b').first();
++ assert.equal(a.paid_until,period*1000);
++ assert.equal(b.paid_until,period*1000);
++});
++
++test('LIMITED: additive schema preserves legacy SQL semantics; exact older Worker rollback remains unverified',async()=>{
++ const DB=db(),env=envFor(DB);
++ const period=Math.floor(Date.now()/1000)+86400;
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,reconciliation_revision) VALUES(?,?,?,?)').bind('a','cus_candidate',period*1000,7).run();
++ await DB.prepare('INSERT INTO billing_event_claims(event_id,claimed_at,claim_token) VALUES(?,?,?)').bind('evt_rollover',1,'rollover-fixture-token').run();
++ await DB.prepare('INSERT INTO billing_events(event_id,received_at) VALUES(?,?)').bind('evt_original_worker',Date.now()).run();
++ await DB.prepare('DELETE FROM billing_event_claims WHERE event_id=?').bind('evt_rollover').run();
++ const row=await DB.prepare('SELECT paid_until,reconciliation_revision FROM memberships WHERE owner_id=?').bind('a').first();
++ assert.equal(row.paid_until,period*1000);
++ assert.equal(row.reconciliation_revision,7);
++});
++
++test('ADVERSARIAL: monthly and annual periods remain exact and cross-customer data stays isolated',async()=>{
++ const DB=db(),env=envFor(DB);
++ for(const [owner,customer,price] of [['a','cus_a','price_month'],['b','cus_b','price_year']])await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind(owner,customer).run();
++ const month=Math.floor(Date.now()/1000)+30*86400,year=Math.floor(Date.now()/1000)+365*86400;
++ const stripe={subscriptions:{list:async({customer})=>({has_more:false,data:[{status:'active',customer,livemode:false,items:{has_more:false,data:[{price:{id:customer==='cus_a'?'price_month':'price_year'},current_period_end:customer==='cus_a'?month:year}]},latest_invoice:{status:'paid'}}]})}};
++ await reconcileCustomer(stripe,env,'cus_a');
++ await reconcileCustomer(stripe,env,'cus_b');
++ const a=await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('a').first();
++ const b=await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('b').first();
++ assert.equal(a.paid_until,month*1000);
++ assert.equal(b.paid_until,year*1000);
++ assert.notEqual(a.paid_until,b.paid_until);
++});
++
++test('ADVERSARIAL: billing failure monitoring emits a fixed billing signal without PII',async()=>{
++ const request=new Request('https://candidate.example/api/billing/webhook',{method:'POST',headers:{'x-customer-email':'private@example.invalid'}});
++ const response=new Response(JSON.stringify({error:'Billing event could not be verified or processed. Retry delivery.'}),{status:400});
++ assert.deepEqual(serviceFailure(request,response),{service:'billing',status:400});
++});
++
++for(const outcome of ['success','failure'])test('FENCED: expired invocation '+outcome+' cannot delete a replacement claim or write entitlement',async()=>{
++ const DB=db(),env=envFor(DB),event={id:'evt_overlap_'+outcome,type:'invoice.paid',data:{object:{customer:'cus_candidate'}}};
++ await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until) VALUES(?,?,?)').bind('a','cus_candidate',0).run();
++ let enterFirst,enterSecond,releaseFirst,releaseSecond;const enteredFirst=new Promise(r=>enterFirst=r),enteredSecond=new Promise(r=>enterSecond=r),firstGate=new Promise(r=>releaseFirst=r),secondGate=new Promise(r=>releaseSecond=r);let reads=0;
++ const stripe={subscriptions:{list:async()=>{if(++reads===1){enterFirst();await firstGate;if(outcome==='failure')throw Error('Fictional old provider failure');}else{enterSecond();await secondGate;}return {has_more:false,data:[paid(Math.floor(Date.now()/1000)+86400)]};}}};
++ const originalNow=Date.now;let now=1_790_000_000_000;Date.now=()=>now;
++ try{
++  const old=processBillingEvent(event,stripe,env),oldOutcome=old.then(()=>null,e=>e);await enteredFirst;const first=await DB.prepare('SELECT claim_token FROM billing_event_claims WHERE event_id=?').bind(event.id).first();now+=5*60*1000+1;
++  const replacement=processBillingEvent(event,stripe,env);await enteredSecond;const current=await DB.prepare('SELECT claim_token FROM billing_event_claims WHERE event_id=?').bind(event.id).first();assert.notEqual(first.claim_token,current.claim_token);
++  releaseFirst();assert.ok(await oldOutcome instanceof Error);assert.equal((await DB.prepare('SELECT claim_token FROM billing_event_claims WHERE event_id=?').bind(event.id).first()).claim_token,current.claim_token);assert.equal((await DB.prepare('SELECT paid_until FROM memberships WHERE owner_id=?').bind('a').first()).paid_until,0);assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events').bind().first()).n,0);
++  releaseSecond();await replacement;assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events').bind().first()).n,1);assert.equal((await DB.prepare('SELECT count(*) n FROM billing_event_claims').bind().first()).n,0);
++ }finally{Date.now=originalNow;releaseFirst();releaseSecond();}
++});
++
++test('FENCED: ownership change between entitlement update and journal commit cannot journal success',async()=>{
++ const DB=db(),env=envFor(DB),event={id:'evt_commit_overlap',type:'invoice.paid',data:{object:{customer:'cus_candidate'}}};await DB.prepare('INSERT INTO memberships(owner_id,stripe_customer_id) VALUES(?,?)').bind('a','cus_candidate').run();
++ let enterCommit,releaseCommit;const entered=new Promise(r=>enterCommit=r),gate=new Promise(r=>releaseCommit=r);let paused=false;
++ env.DB={prepare(query){const stmt=DB.prepare(query);return {bind(...args){const bound=stmt.bind(...args);return {...bound,async first(){if(query.startsWith('INSERT INTO billing_events')&&!paused){paused=true;enterCommit();await gate;}return bound.first();}};}};}};
++ const originalNow=Date.now;let now=1_790_000_000_000;Date.now=()=>now;
++ try{
++  const stripe={subscriptions:{list:async()=>({has_more:false,data:[paid(Math.floor(now/1000)+86400)]})}},old=processBillingEvent(event,stripe,env),oldOutcome=old.then(()=>null,e=>e);await entered;now+=5*60*1000+1;
++  await DB.prepare('UPDATE billing_event_claims SET claim_token=?,claimed_at=? WHERE event_id=?').bind('replacement-fixture-token',now,event.id).run();releaseCommit();assert.ok(await oldOutcome instanceof Error);assert.equal((await DB.prepare('SELECT count(*) n FROM billing_events').bind().first()).n,0);assert.equal((await DB.prepare('SELECT claim_token FROM billing_event_claims WHERE event_id=?').bind(event.id).first()).claim_token,'replacement-fixture-token');
++ }finally{Date.now=originalNow;releaseCommit();}
++});
++
++test('FENCED: scheduled reconciliation validates Stripe account before reading membership state',async()=>{
++ const env={...envFor({prepare(){assert.fail('No database access before account validation');}}),STRIPE_PORTAL_CONFIGURATION:'bpc_fixture',BILLING_RECONCILIATION_SCHEDULED:'true'};let providerReads=0;
++ const client=()=>({accounts:{retrieve:async()=>({id:'acct_wrong'})},subscriptions:{list:async()=>{providerReads++;}}});await assert.rejects(reconcileScheduledBilling(env,client),/account does not match/);assert.equal(providerReads,0);
++ env.BILLING_RECONCILIATION_SCHEDULED='false';assert.deepEqual(await reconcileScheduledBilling(env,()=>assert.fail('Disabled handler must not create Stripe client')),{checked:0,failed:0});
++});
++
++test('FENCED: generated scheduled entry delegates only to guarded account validation path',()=>{
++ const source=readFileSync('scripts/build.mjs','utf8');assert.match(source,/async scheduled\(event,env,ctx\)\s*\{\s*return reconcileScheduledBilling\(env\)/);assert.doesNotMatch(source,/reconcileExpiredCustomers\(stripeClient\(env\)/);
++});
++
++test('FENCED: lost event ownership cannot create a QA cancellation outbox entry',async()=>{
++ const sqlite=new DatabaseSync(':memory:');for(const file of ['drizzle/0001_clean_lilith.sql','drizzle/0013_billing_reliability.sql','qa/billing-cancellation-notice-schema.sql'])sqlite.exec(readFileSync(file,'utf8'));
++ const DB={prepare:q=>({bind:(...args)=>({first:async()=>sqlite.prepare(q).get(...args)})})},run='a'.repeat(24),now=Date.now(),end=Math.floor(now/1000)+86400,customer='cus_fixture';
++ const env={DB,STRIPE_MODE:'test',STRIPE_BILLING_NOTICE_QA:'true',STRIPE_BILLING_NOTICE_QA_RUN:run,STRIPE_PLUS_MONTHLY_PRICE:'price_month',STRIPE_PLUS_ANNUAL_PRICE:'price_year'},row={owner_id:'billing-qa-'+run,stripe_customer_id:customer,risk_hold:0},sub={id:'sub_fixture',customer,livemode:false,metadata:{sidekick_qa_run:run},status:'active',cancel_at_period_end:true,items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:end}]},latest_invoice:{status:'paid'}},event={id:'evt_notice_fence',type:'customer.subscription.updated',created:Math.floor(now/1000),livemode:false,data:{object:sub}};
++ sqlite.prepare('INSERT INTO billing_event_claims(event_id,claimed_at,claim_token) VALUES(?,?,?)').run(event.id,now,'replacement-token');
++ try{await captureCancellationNotice(env,event,row,customer,[sub],now,{eventId:event.id,token:'old-token',validAfter:now-300000});assert.equal(sqlite.prepare('SELECT count(*) n FROM billing_cancel_notices').get().n,0);await captureCancellationNotice(env,event,row,customer,[sub],now,{eventId:event.id,token:'replacement-token',validAfter:now-300000});assert.equal(sqlite.prepare('SELECT count(*) n FROM billing_cancel_notices').get().n,1);}finally{sqlite.close();}
++});
+diff --git a/sidekick/tests/billing-operational-candidate.test.js b/sidekick/tests/billing-operational-candidate.test.js
+new file mode 100644
+index 0000000..f6856bd
+--- /dev/null
++++ b/sidekick/tests/billing-operational-candidate.test.js
+@@ -0,0 +1,15 @@
++import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';
++import {reconcileCustomer,reconcileExpiredCustomers,reconcileScheduledBilling,processBillingEvent,stripeClient} from '../worker/billing.js';
++const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
++function fixture(count=1){const sql=new DatabaseSync(':memory:');for(const p of ['drizzle/0001_clean_lilith.sql','drizzle/0013_billing_reliability.sql'])sql.exec(readFileSync(p,'utf8'));const counters={db:0,provider:0};const prepare=(q,args=[])=>({bind:(...a)=>prepare(q,a),first:async()=>{counters.db++;return sql.prepare(q).get(...args)||null;},all:async()=>{counters.db++;return {results:sql.prepare(q).all(...args)};},run:async()=>{counters.db++;return{meta:{changes:sql.prepare(q).run(...args).changes}};}});const DB={prepare};for(let i=1;i<=count;i++)sql.prepare('INSERT INTO memberships(owner_id,stripe_customer_id,paid_until,checked_at) VALUES(?,?,?,?)').run('member-'+i,'cus_'+String(i).padStart(3,'0'),0,1);const env={DB,STRIPE_MODE:'test',STRIPE_ACCOUNT_ID:'acct_fictional',STRIPE_SECRET_KEY:'rk_test_fictional',STRIPE_WEBHOOK_SECRET:'whsec_fictional',STRIPE_PLUS_MONTHLY_PRICE:'price_month',STRIPE_PLUS_ANNUAL_PRICE:'price_year',STRIPE_PORTAL_CONFIGURATION:'bpc_fictional',BILLING_RECONCILIATION_SCHEDULED:'true',PLUS_BILLING_ENABLED:'false',PLUS_MERCHANT_READY:'false'},paid=customer=>({id:'sub_fictional',customer,livemode:false,status:'active',items:{has_more:false,data:[{price:{id:'price_month'},current_period_end:Math.floor(Date.now()/1000)+86400}]},latest_invoice:{status:'paid'}});const stripe={accounts:{retrieve:async()=>({id:env.STRIPE_ACCOUNT_ID})},subscriptions:{list:async({customer})=>{counters.provider++;return{has_more:false,data:[paid(customer)]};}}};return{sql,DB,env,paid,stripe,counters};}
++for(const [label,mutate]of [['missing mode',s=>delete s.livemode],['wrong mode',s=>s.livemode=true],['missing customer',s=>delete s.customer],['different customer',s=>s.customer='cus_other']])test('Strict subscription provenance: '+label,async t=>{const f=fixture();t.after(()=>f.sql.close());const before=f.sql.prepare('SELECT * FROM memberships').all();f.stripe.subscriptions.list=async()=>{const s=f.paid('cus_001');mutate(s);return{has_more:false,data:[s]};};await assert.rejects(reconcileCustomer(f.stripe,f.env,'cus_001'),/incomplete|match/);assert.deepEqual(f.sql.prepare('SELECT * FROM memberships').all(),before);});
++test('Scheduling is independently off by default and does not depend on opening new sales',async t=>{const f=fixture(5);t.after(()=>f.sql.close());delete f.env.BILLING_RECONCILIATION_SCHEDULED;assert.deepEqual(await reconcileScheduledBilling(f.env,()=>assert.fail('No client when scheduling off')),{checked:0,failed:0});f.env.BILLING_RECONCILIATION_SCHEDULED='true';assert.deepEqual(await reconcileScheduledBilling(f.env,()=>f.stripe),{checked:3,failed:0});assert.equal(f.counters.provider,3);assert.equal(f.sql.prepare('SELECT count(*) n FROM memberships WHERE paid_until>0').get().n,3);});
++test('Oversized requested sweep stays at three and cursor rotation reaches 120 customers once',async t=>{const f=fixture(120);t.after(()=>f.sql.close());const seen=[];f.stripe.subscriptions.list=async({customer})=>{seen.push(customer);return{has_more:false,data:[f.paid(customer)]};};for(let i=0;i<40;i++)assert.equal((await reconcileExpiredCustomers(f.stripe,f.env,{limit:10000})).checked,3);assert.equal(seen.length,120);assert.equal(new Set(seen).size,120);});
++test('Concurrent scheduled invocations serialize before subscription reads',async t=>{const f=fixture(2);t.after(()=>f.sql.close());const entered=deferred(),release=deferred();f.stripe.subscriptions.list=async({customer})=>{f.counters.provider++;entered.resolve();await release.promise;return{has_more:false,data:[f.paid(customer)]};};const one=reconcileScheduledBilling(f.env,()=>f.stripe);await entered.promise;assert.deepEqual(await reconcileScheduledBilling(f.env,()=>f.stripe),{checked:0,failed:0,skipped:'leased'});assert.equal(f.counters.provider,1);release.resolve();assert.equal((await one).checked,2);assert.equal(f.sql.prepare('SELECT lease_token,lease_until FROM billing_reconciliation_state').get().lease_token,null);});
++test('Expired scheduled run cannot write entitlement, regress cursor or clear replacement ownership',async t=>{const f=fixture();t.after(()=>f.sql.close());const originalNow=Date.now;let now=originalNow();Date.now=()=>now;t.after(()=>Date.now=originalNow);const firstEnter=deferred(),secondEnter=deferred(),firstRelease=deferred(),secondRelease=deferred();let calls=0;f.stripe.subscriptions.list=async({customer})=>{if(++calls===1){firstEnter.resolve();await firstRelease.promise;}else{secondEnter.resolve();await secondRelease.promise;}return{has_more:false,data:[f.paid(customer)]};};const old=reconcileExpiredCustomers(f.stripe,f.env).then(v=>v,e=>e);await firstEnter.promise;now+=300001;const current=reconcileExpiredCustomers(f.stripe,f.env);await secondEnter.promise;const token=f.sql.prepare('SELECT lease_token FROM billing_reconciliation_state').get().lease_token;firstRelease.resolve();assert.ok(await old instanceof Error);assert.equal(f.sql.prepare('SELECT lease_token FROM billing_reconciliation_state').get().lease_token,token);assert.equal(f.sql.prepare('SELECT paid_until FROM memberships').get().paid_until,0);secondRelease.resolve();assert.equal((await current).checked,1);});
++test('CAS conflict exhaustion stays within explicit database and external request bounds',async t=>{const f=fixture(3);t.after(()=>f.sql.close());const original=f.DB.prepare;f.DB.prepare=(q,...rest)=>{const s=original(q,...rest);return{...s,bind(...a){const b=s.bind(...a);return q.startsWith('UPDATE memberships SET paid_until')?{...b,first:async()=>{f.counters.db++;return null;}}:b;}};};const result=await reconcileScheduledBilling(f.env,()=>f.stripe);assert.deepEqual(result,{checked:0,failed:3});assert.equal(f.counters.provider,9);assert.ok(f.counters.db<=47);assert.equal(2+f.counters.provider*2,20);t.diagnostic(JSON.stringify({worstConflictD1Calls:f.counters.db,subscriptionReads:f.counters.provider,maxExternalRequestsWithConfiguredRetries:20,customerLimit:3}));assert.equal(f.sql.prepare('SELECT count(*) n FROM memberships WHERE paid_until>0').get().n,0);});
++test('Failed scheduled customer does not starve later customers; later rotation can repair it',async t=>{const f=fixture(5);t.after(()=>f.sql.close());let failing=true;f.stripe.subscriptions.list=async({customer})=>{if(customer==='cus_001'&&failing)throw Error('Fictional provider outage');return{has_more:false,data:[f.paid(customer)]};};assert.deepEqual(await reconcileExpiredCustomers(f.stripe,f.env),{checked:2,failed:1});assert.deepEqual(await reconcileExpiredCustomers(f.stripe,f.env),{checked:2,failed:0});failing=false;assert.deepEqual(await reconcileExpiredCustomers(f.stripe,f.env),{checked:1,failed:0});});
++test('Real pinned Stripe SDK uses one bounded retry on a synthetic read-only response',async t=>{const f=fixture();t.after(()=>f.sql.close());const original=globalThis.fetch;let calls=0;globalThis.fetch=async(input,options)=>{const u=new URL(typeof input==='string'?input:input.url);assert.equal(u.hostname,'api.stripe.com');assert.equal(u.pathname,'/v1/account');assert.equal((options?.method||'GET'),'GET');return ++calls===1?Response.json({error:{message:'Fictional retry'}},{status:500}):Response.json({id:'acct_fictional'});};try{const stripe=stripeClient(f.env);assert.equal((await stripe.accounts.retrieve()).id,'acct_fictional');assert.equal(calls,2);}finally{globalThis.fetch=original;}});
++test('Mismatched test/live key configuration cannot start scheduled reads',async t=>{const f=fixture();t.after(()=>f.sql.close());f.env.STRIPE_MODE='live';assert.deepEqual(await reconcileScheduledBilling(f.env,()=>assert.fail('Mismatched mode client creation')),{checked:0,failed:0});});
++for(const bad of ['mode','identity'])test('Charge readback requires correct '+bad,async t=>{const f=fixture();t.after(()=>f.sql.close());const event={id:'evt_bad_'+bad,type:'charge.dispute.created',data:{object:{charge:'ch_fictional'}}};f.stripe.charges={retrieve:async()=>({id:bad==='identity'?'ch_other':'ch_fictional',customer:'cus_001',livemode:bad==='mode'})};await assert.rejects(processBillingEvent(event,f.stripe,f.env),/identity or mode/);assert.equal(f.sql.prepare('SELECT risk_hold FROM memberships').get().risk_hold,0);assert.equal(f.sql.prepare('SELECT count(*) n FROM billing_events').get().n,0);});
++test('Lost cancellation outbox response redelivers without duplicate side effects',async t=>{const f=fixture();t.after(()=>f.sql.close());f.sql.exec(readFileSync('qa/billing-cancellation-notice-schema.sql','utf8'));const run='b'.repeat(24);f.sql.prepare('UPDATE memberships SET owner_id=?').run('billing-qa-'+run);Object.assign(f.env,{STRIPE_BILLING_NOTICE_QA:'true',STRIPE_BILLING_NOTICE_QA_RUN:run});const sub={...f.paid('cus_001'),metadata:{sidekick_qa_run:run},cancel_at_period_end:true};const event={id:'evt_lost_notice',type:'customer.subscription.updated',created:Math.floor(Date.now()/1000),livemode:false,data:{object:sub}};f.stripe.subscriptions.list=async()=>({has_more:false,data:[sub]});const original=f.DB.prepare;let lost=false;f.DB.prepare=(q,...rest)=>{const s=original(q,...rest);return{...s,bind(...a){const b=s.bind(...a);return q.includes('INSERT INTO billing_cancel_notice_state')?{...b,first:async()=>{const r=await b.first();if(!lost){lost=true;throw Error('Fictional lost outbox response');}return r;}}:b;}};};await assert.rejects(processBillingEvent(event,f.stripe,f.env),/lost outbox/);assert.equal(f.sql.prepare('SELECT count(*) n FROM billing_events').get().n,0);await processBillingEvent(event,f.stripe,f.env);await processBillingEvent(event,f.stripe,f.env);assert.equal(f.sql.prepare('SELECT count(*) n FROM billing_cancel_notices').get().n,1);assert.equal(f.sql.prepare('SELECT count(*) n FROM billing_events').get().n,1);});
