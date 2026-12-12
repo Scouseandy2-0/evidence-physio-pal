@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "source": "8f8c5eddac62376fa0d17c1e3a3e54acec41c2d2",
+  "node": "v24.22.3",
+  "counts": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "skipped": 0
+  },
+  "testFiles": [
+    "academic-audit-followup.test.js",
+    "academic-reference-export.test.js",
+    "audit-reference-corrections.test.js",
+    "book-reference-formats.test.js",
+    "reference-exports.test.js",
+    "portfolio-exports.test.js"
+  ],
+  "expectedOutputSources": "Primary APA, Leeds, NLM and JAMA examples recorded in the continuity document and literal external test fixtures",
+  "scope": "Focused changed reference templates and Word/PDF hyperlink outputs, publication warnings, RIS guidance, typography contract and unchanged portfolio rendering API. Not a fresh full 183-file source run.",
+  "acceptedR4RegressionRetained": {
+    "pass": 979,
+    "fail": 0,
+    "skipped": 2,
+    "receipt": "academic-integrated-final-2026-12-12.json"
+  },
+  "integratedRerun": false,
+  "logSHA256": "fd522b2dca91db83780cf44fcafdfcd71066ccce01b44b1caa71068613b583d4",
+  "initialHarnessCorrections": [
+    "Independent DOI expectation corrected: encodeURIComponent preserves literal parentheses; destination still decodes to the original full DOI.",
+    "New uppercase-DOI fixture metadata/access-date maps now use the existing lowercase reference-key contract.",
+    "Old AMA title-order assertion explicitly expects Z Title under the newly required book title case."
+  ],
+  "authChanges": false,
+  "schemaChanges": false,
+  "realProviderRequests": 0,
+  "additionalSpendGBP": 0
+}

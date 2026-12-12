@@ -45,11 +45,17 @@ for style in ['apa','harvard','vancouver','ama']:
             indent=p.find('w:pPr/w:ind',ns);target=layout['numberIndent'] if numeric else 36
             assert int(indent.get(W+'hanging'))==int(target*20) and int(indent.get(W+'left'))==int(target*20)
             spacing=p.find('w:pPr/w:spacing',ns);assert int(spacing.get(W+'line'))==round(240*layout['lineMultiple']) and spacing.get(W+'lineRule')=='auto'
-            for run in p.findall('w:r',ns):
+            for run in p.findall('.//w:r',ns):
                 assert run.find('w:rPr/w:color',ns).get(W+'val')=='000000'
                 assert int(run.find('w:rPr/w:sz',ns).get(W+'val'))==24
-            italics=''.join(''.join(t.text or '' for t in run.findall('.//w:t',ns)) for run in p.findall('w:r',ns) if (run.find('w:rPr/w:i',ns) is not None and run.find('w:rPr/w:i',ns).get(W+'val')!='false'))
+            italics=''.join(''.join(t.text or '' for t in run.findall('.//w:t',ns)) for run in p.findall('.//w:r',ns) if (run.find('w:rPr/w:i',ns) is not None and run.find('w:rPr/w:i',ns).get(W+'val')!='false'))
             assert compact(italics)==compact(''.join(r['text'] for r in entries[i]['runs'] if r.get('italic'))),(style,i,'Word italics')
+        expectedLinks={r['link'] for ref in entries for r in ref['runs'] if r.get('link')}
+        documentRels=E.fromstring(z.read('word/_rels/document.xml.rels'));linkTargets={n.get('Id'):n.get('Target') for n in documentRels if n.get('Type','').endswith('/hyperlink')}
+        assert set(linkTargets.values())==expectedLinks,(style,'Word DOI targets')
+        for h in xml.findall('.//w:hyperlink',ns):
+            assert linkTargets[h.get(R+'id')] in expectedLinks
+            for r in h.findall('.//w:r',ns):assert r.find('w:rPr/w:color',ns).get(W+'val')=='000000' and r.find('w:rPr/w:u',ns).get(W+'val')=='none'
         margins=xml.find('.//w:pgMar',ns);assert all(margins.get(W+k)=='1440' for k in ['top','right','bottom','left'])
         ft=E.fromstring(z.read('word/fontTable.xml'));rels=E.fromstring(z.read('word/_rels/fontTable.xml.rels'));targets={n.get('Id'):n.get('Target') for n in rels};fontfaces=[]
         family=next(f for f in ft if f.get(W+'name')=='Liberation Serif')
@@ -65,6 +71,11 @@ for style in ['apa','harvard','vancouver','ama']:
     for kind,path in [('PDF',base/(style+'.pdf')),('Word',next((render/style).glob('*.pdf')))]:
         pdf=fitz.open(path);alltext='\n'.join(p.get_text() for p in pdf);assert not re.search(r'PhysioSidekick|Check:|WARNING:|Numeric reference order',alltext)
         assert '\ufffd' not in alltext
+        actions=[a for page in pdf for a in page.get_links()]
+        assert {a.get('uri') for a in actions}==expectedLinks,(style,kind,'complete DOI destinations')
+        assert all(a['kind']==fitz.LINK_URI and str(a.get('uri','')).startswith('https://doi.org/') for a in actions)
+        longTarget=max(expectedLinks,key=len) if expectedLinks else None
+        if longTarget:assert sum(a['uri']==longTarget for a in actions)>=3,(style,kind,'wrapped DOI not clickable on all fragments')
         pages=[compact(p.get_text()) for p in pdf]
         sequence=[compact(alltext).index(compact(ref['text'])) for ref in entries];assert sequence==sorted(sequence),(style,kind,'reference ordering')
         for ref in entries:
@@ -95,7 +106,7 @@ for style in ['apa','harvard','vancouver','ama']:
         heading=next(x for x in lines(pdf[0]) if x[0]=='References');assert any('Bold' in s['font'] for s in heading[2])
         if style=='apa':assert abs((heading[1][0]+heading[1][2])/2-pdf[0].rect.width/2)<0.3
         for i,p in enumerate(pdf,1):p.get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(out/f'{style}-{kind.lower()}-{i}.png')
-        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True,'renderedItalicsMatchExpected':True}
+        docreports[kind]={'pages':len(pdf),'measuredLineAdvancePt':baseline,'blackAcademicFont':True,'marginAndAlignmentChecked':True,'allReferencesWholeAndPresent':True,'renderedItalicsMatchExpected':True,'completeDOITargets':len(expectedLinks),'clickableDOIFragments':len(actions),'longWrappedDOITargetRetained':True}
     assert abs(docreports['PDF']['measuredLineAdvancePt']-docreports['Word']['measuredLineAdvancePt'])<0.06,(style,'line advance differs',docreports)
     reports[style]={'documents':docreports,'wordFontFaces':fontfaces,'wordParagraphLineMultiple':layout['lineMultiple'],'hangingIndentPt':None if numeric else 36,'numberColumnPt':layout['numberIndent'] if numeric else None,'italicsMatchExpectedRuns':True}
     print(style,json.dumps(docreports))
