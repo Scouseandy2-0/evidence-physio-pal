@@ -9,7 +9,7 @@
     "165844a"
   ],
   "automaticApprovalRejections": 2,
-  "postApprovalGitTransport": "No authenticated GitHub Git transport in the new environment; gh auth status confirms not logged in. No remote mutation succeeded.",
+  "postApprovalGitTransport": "Owner completed one official GitHub CLI device browser approval using passkey. Workspace device-flow completion failed because network policy blocked https://api.github.com:443. Local gh auth status remains not logged in. No push occurred; do not repeat this login.",
   "connectedGitHubAPILimitation": "Available commit writer cannot set the original author/committer timestamps, so it cannot preserve the four existing commit hashes. No replacement commit history uploaded.",
   "cloudflareBrowser": {
     "existingSignedInSessionUsable": true,
@@ -44,5 +44,22 @@
   },
   "newHostedResources": 0,
   "mainWrites": 0,
-  "additionalSpendGBP": 0
+  "additionalSpendGBP": 0,
+  "remoteHeadReadMethod": "Connected GitHub API, after owner reported device authorisation complete.",
+  "approvedCommitTransfer": {
+    "filename": "PhysioSidekick-approved-checkpoint-165844a.bundle",
+    "sha256": "87ca1d956306b2e1ac59e8e12facee70f29ed0e0cbb0fa5cd0a9659fdd81e4a1",
+    "bytes": 16185792,
+    "tip": "165844a3c80c698b9a11762d003a4b16bfaffc8f",
+    "commitsBeyondRemote": 4,
+    "checks": [
+      "git bundle verify",
+      "Independent fresh clone at explicit bundled branch",
+      "Exact tip and four-commit range",
+      "git fsck --no-reflogs --full"
+    ],
+    "containsLaterHostedPreparation": false,
+    "pushed": false,
+    "ownerMacToolAvailability": "Owner unsure; read-only local tool check needed before selecting Mac route."
+  }
 }

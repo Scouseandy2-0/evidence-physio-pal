@@ -10,8 +10,18 @@ commits. Automatic approval review previously rejected two push attempts; after
 explicit approval the Git transport instead reported no authenticated GitHub
 credential. Preserve their exact hashes; do not silently recreate them through a
 connector that cannot set original commit metadata. Secure GitHub authentication
-is now the checkpoint blocker. That approval does not cover uploading newly
-prepared hosted-fixture code without an appropriate checkpoint decision.
+remains the checkpoint blocker. The owner completed one official GitHub CLI
+device approval with passkey, but Work was blocked by network policy contacting
+`https://api.github.com:443` to finish authentication; no credential was saved.
+Do not repeat this flow or treat browser success as Git transport success. The
+connected API freshly confirms remote `64dd3379…`. A self-contained 16,185,792-byte
+Git bundle preserves exactly the four approved commits beyond that checkpoint;
+independent clone, exact tip/range and full object checks passed. Its SHA-256 is
+`87ca1d956306b2e1ac59e8e12facee70f29ed0e0cbb0fa5cd0a9659fdd81e4a1`.
+The bundle excludes later hosted preparation and is a transfer safeguard, not an
+upload result. Establish the Mac's existing tools before asking for any installation.
+That approval does not cover uploading newly prepared hosted-fixture code without
+an appropriate checkpoint decision.
 
 The existing Cloudflare browser session works. Its deployments UI shows prefix
 `8e5e9152` at 100% and retained floor prefix `8a1c5c2e`; this is a fresh dashboard
