@@ -1,3 +1,15 @@
+# Acceptance hold for discovered PDF pagination · 12 December 2026
+
+The approved Git transfer is complete at remote `165844a`. Preparing native R2
+samples reproduced a split final reference/DOI in Vancouver and AMA PDFs. The
+source fix passed targeted and full source tests, and a new R3 package is prepared,
+but its exact-module runtime and final native sample checks are unfinished.
+Do not ask the owner to approve the defective R2 sample layout or interpret the
+new source as already deployed. Keep the existing document case below; resume
+with exact R3 verification, then supply one consolidated native review pack.
+No owner action is required while the reported allowance is exhausted. Cloudflare
+login retries remain stopped. All previous physical results retain their scope.
+
 # Current acceptance target · MacBook now available · 12 December 2026
 
 Mac/Safari/Chrome, native Word/PDF and reference-manager tests can now be arranged.

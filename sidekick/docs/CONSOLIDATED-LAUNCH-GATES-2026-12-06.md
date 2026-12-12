@@ -1,5 +1,65 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Permanent GitHub protocol and allowance boundary · 12 December 2026
+
+Latest owner continuation authorises ordinary non-destructive commits and pushes
+of verified PhysioSidekick development work to this existing development branch.
+No further four-commit-only approval limit applies to later verified development
+checkpoints. This does not authorise force pushes, deletion, merging to main,
+deployment, hosted resources, schema changes or feature/authentication activation.
+Use existing authenticated connections first; check repository/branch/worktree
+and current remote head. The owner’s Mac already has authenticated `gh` at
+`/opt/homebrew/bin/gh`. Where a supported local Mac execution surface exists,
+check `gh auth status` and reuse that login; do not log out, replace, revoke or
+expose it. Work is a separate machine and does not inherit the Mac credentials.
+Work completion of GitHub device authorisation was policy-blocked at
+`https://api.github.com:443`; do not repeat device codes, browser login or token
+creation. A guarded owner-run transfer previously succeeded and remains the
+supported fallback when no local execution surface is available. Local execution
+must not circumvent platform restrictions. Consolidate any necessary Mac commands.
+
+The latest supplied programme reports the five-hour allowance exhausted and
+requests continuation after reset; current live/weekly usage is unknown. At this
+boundary stop new development/testing/authentication, preserve the verified local
+checkpoint, and resume only within actual available allowance. No live usage
+percentage or background execution is claimed.
+
+## Prepared pagination successor and billing handover reconciliation · 12 December 2026
+
+Remote independently remains `165844a3c80c698b9a11762d003a4b16bfaffc8f`.
+Local source through `e5be137dbc5dc25e3d6c0ca0e8005f055920a108` includes the PDF
+reference pagination correction and its full changed-source regression. The
+[R3 preparation receipt](../qa/evidence/premium-pagination-successor-r3-prepared-2026-12-12.json)
+pins two matching 144-file builds, release SHA-256
+`3cfef8a1c11f859f8a6dee4fa0ea65f4bcae081b5029820c0db43ff1a76ac057`.
+Only the effective renderer, its embedded copy and release record differ from R2;
+all backing, remaining overlays, auth/entry/API, manifest and rollback are retained.
+R3 is **not yet exact-module runtime verified**, native accepted, hosted verified,
+staged or promoted. Accepted R2 and the original premium package are unchanged.
+Do not transfer an R2 fixture or staging decision to R3 implicitly.
+
+The supplied billing ZIP is review-only, with original base `165844a`, archive
+SHA-256 `3493d11616bb04580a9e8d2b0f0175d9d6a419194e696528ae06d697c7c48b43`
+and verified 34,942-byte patch SHA-256
+`52a597c6ea0c423d928f24bf60f631bbf0350b5f502ea6505df9d72423b38104`.
+It was read and checksummed, **not applied or executed**. Its reported tests and
+static review are not independently reproduced. Before any integration approval,
+review claim-token fencing/conditional completion and cleanup, post-acquisition
+journal races, scheduled account/mode validation and resource budgets, real old/new
+rollback and migration numbering. No cron, migration, Stripe call or external alert
+was added. Keep it separate from this renderer-only successor and preserve the
+closed sandbox lifecycle evidence for its unchanged scope.
+
+Resume with the exact R3 local module rehearsal and final document rendering;
+then prepare native samples for the existing device case. Do not repeat the
+completed full source suite for QA-only metadata changes. Next priorities remain
+a separately reviewed provider-capable consolidated candidate, supported Cloudflare
+access and precise hosted approvals, exact career-schema/candidate reconciliation,
+then separately gated sync/passkey/recovery continuity. Persistent publication
+warning storage needs a proposed schema/retention/isolation/rollback review first;
+no durable schema or saved record overwrite is implemented. Provider permission
+clarification may be drafted for approval; no supplier contact is authorised.
+
 ## Git checkpoint saved; native-document pagination correction · 12 December 2026
 
 The owner’s guarded Mac transfer pushed the four approved commits, and the
