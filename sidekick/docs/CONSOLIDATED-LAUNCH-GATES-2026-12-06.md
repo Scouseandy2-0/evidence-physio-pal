@@ -1,5 +1,14 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Genuine one-GET receipt identifies envelope mismatch; corrected candidate held · 13 December 2026
+
+Remote `c6ac8f20da1e64cdd6ef7895d3ce7f2c9d700b01` independently confirmed. Owner-approved diagnostic completed **one GET / HTTP 200 / explicit success / zero mutations**. Its [exact sanitised receipt and compatibility review](../qa/evidence/r6-owner-envelope-compatibility-review-2026-12-13.json) record null errors/messages, empty results, count/total-count zero and omitted total-pages. The original executor reproducibly holds on this shape; the discarded first response is not claimed identical. Diagnostic approval is consumed. No Worker creation or ongoing live approval follows.
+
+A [separate corrected owner candidate](R6-ENVELOPE-COMPATIBILITY-DECISION-2026-12-13.md) accepts explicit null/empty notifications and omitted optional total-pages while preserving success, mandatory complete counts, strict metadata/identity and all no-retry protections. **34 new focused offline checks pass / zero failures**, zero real provider calls. Original source/launcher are frozen; the accepted 112/46 suites and full app regression were not repeated. Its local preflight requires the exact old opened-only journal with no mutation intent, no lock and expired old creation authority; it never edits/deletes/resets old state. A separately source-bound journal and **fresh explicit 15-minute/30-minute operation approval** are required. Native Mac corrected-candidate/predecessor check and fresh live approval remain outstanding.
+
+The same account/name/tag/body and successful-Worker retention plan are preserved. Existing owner token-retention amendment and current expiry/scopes remain in force; no new credential/login or privilege. All R6/floor/assets, 1,065/0/2 app evidence, 222 earlier successful executions and both 247-call rehearsals remain untouched; zero added Worker bytes, no rebuild, no resources/activation/expense. Subsequent gates remain separate; £0.
+
+
 ## First dark bootstrap stopped before creation; one read-only diagnostic prepared · 13 December 2026
 
 Remote `71e9816e4adc635303bead735dfb496e7b5fb0f5` independently confirmed. Owner Mac package check passed; credential/create/recovery approvals and accepted successful-Worker retention arrangement are recorded. The first owner run stopped at **inventory / PROVIDER_ENVELOPE_HOLD / zero mutation attempts**; no create POST or accepted inventory/ownership occurred. Original deadlines 16:28:06.135 GMT creation and 16:43:06.135 GMT recovery remain unchanged. [Exact receipt and owner retention amendment](../qa/evidence/r6-owner-dark-inventory-stop-2026-12-13.json) preserve the failure and limitations. The owner explicitly retains the existing private write token for ongoing troubleshooting until its existing expiry today; immediate revocation is superseded, with no extension, scope change, new login or automatic use.

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "owner-diagnostic-receipt-and-separate-envelope-compatibility-candidate",
+  "startingRemoteVerified": "c6ac8f20da1e64cdd6ef7895d3ce7f2c9d700b01",
+  "ownerApproval": "approve one diagnostic GET",
+  "exactOwnerReceipt": {
+    "kind": "owner-only-r6-inventory-envelope-shape",
+    "account": "09bd718f25630e02eba101377080432a",
+    "outcome": "diagnostic_shape_only",
+    "stage": "complete",
+    "providerReadAttempts": 1,
+    "providerMutationAttempts": 0,
+    "credentialsIncluded": false,
+    "rawResponseIncluded": false,
+    "creationAuthorised": false,
+    "httpStatus": 200,
+    "shape": {
+      "rootType": "object",
+      "checks": {
+        "rootObject": true,
+        "successTrue": true,
+        "errorsEmpty": false,
+        "messagesEmpty": false,
+        "resultPresent": true,
+        "knownTopLevelOnly": true
+      },
+      "successType": "boolean",
+      "errorsShape": "null",
+      "messagesShape": "null",
+      "resultShape": "empty_array",
+      "paginationType": "object",
+      "pagination": {
+        "page": "one",
+        "per_page": "hundred",
+        "count": "zero",
+        "total_count": "zero",
+        "total_pages": "undefined"
+      },
+      "matchesOriginalEnvelopePredicate": false
+    },
+    "httpSuccessful": true,
+    "accountEmptyVerified": false
+  },
+  "diagnosticPreparationExpiresAt": 1797180249331,
+  "diagnosticPreparationExpiresAtUTC": "2026-12-13T16:44:09.331Z",
+  "liveDiagnosticApprovalConsumed": true,
+  "interpretation": {
+    "newResponseHasExplicitSuccess": true,
+    "notificationsAreExplicitNullNotArrays": true,
+    "totalPagesOmitted": true,
+    "resultAndMandatoryCountsZero": true,
+    "originalParserReproducesFailureOnThisShape": true,
+    "firstDiscardedResponseProvenIdentical": false,
+    "workerCreated": false,
+    "freshCreationAuthority": false
+  },
+  "correction": {
+    "candidate": "separate owner bootstrap, not an R6 application release",
+    "notificationRule": "At fixed endpoints, require explicit success true and OWN errors/messages properties. Each must be exactly null or an empty array. Missing fields, nonempty arrays, strings/objects and false success remain holds.",
+    "paginationRule": "Still require page 1, per_page 100, result array length <=1, numeric total_count and count equal the actual array length. Omitted optional total_pages is accepted only with these complete-cardinality checks; explicit total_pages must still be consistent (empty 0/1, one row 1). Missing total_count/count or contradictory pages remain holds.",
+    "identityAndDarkGuardsChanged": false,
+    "targetNameTagBodyChanged": false,
+    "canonicalCreateBodySHA256": "0d619a2be68ea7d1f8a57c124c3451bcffa3ff7aa71f957fb09bb31b197e8d8d",
+    "originalSourceAndLauncherFrozen": true,
+    "noAutomaticRetryOrResume": true,
+    "sourcePins": {
+      "sidekick/scripts/r6-owner-dark-worker-compat.mjs": "2b1fc6bc745e374c2134f8b58a4ebc227030aef1970a31d4c30c6591e22838c1",
+      "sidekick/scripts/r6-owner-dark-worker-compat.sh": "b587e31a6b50000352432f441affb535a01eab707c479c8ea655f18c1d8352d7",
+      "sidekick/qa/r6-envelope-compat-offline.mjs": "7431c2cfcf1edb21cec3357960aa9d8a3630da0e2be8866c1029d0b0b8eb4b39"
+    }
+  },
+  "freshOperationBoundary": {
+    "approved": false,
+    "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "account": "09bd718f25630e02eba101377080432a",
+    "tag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+    "oldJournal": "$HOME/PhysioSidekick-R6-Private/dark-worker-1a81541c7dbce790/operation.jsonl",
+    "oldJournalExactSHA256": "4460e33df47c6acf8614f88426d1833361a85d6a0a1672d8a08e092c5aee7223",
+    "oldJournalReadOnly": true,
+    "oldJournalMustContainExactly": "one original opened event; no baseline/create intent/ACK/ownership/delete events",
+    "oldCreationMustAlreadyBeExpired": true,
+    "oldLockMustBeAbsent": true,
+    "newJournal": "$HOME/PhysioSidekick-R6-Private/dark-worker-1a81541c7dbce790-envelope-compat/operation.jsonl",
+    "normalMs": 900000,
+    "recoveryMs": 1800000,
+    "absoluteCutoffUTC": "2026-12-13T23:59:00.000Z",
+    "authoritySource": "fresh explicit owner approval of this exact separately pinned candidate and new bounded operation; never a renewed old window",
+    "initialInventory": "fresh complete GET required before POST; diagnostic is not used as a current-inventory shortcut",
+    "credential": "same retained owner-local User API token; existing scope/expiry unchanged, no new credential or OAuth",
+    "onSuccess": "retain same dark empty Worker; review handover within 24 hours; no automatic delete/recreate. Existing owner token-retention amendment remains in force.",
+    "afterWindowCleanup": "fresh narrow approval/procedure required"
+  },
+  "verification": {
+    "newFocusedPass": 34,
+    "newFocusedFail": 0,
+    "realProviderCalls": 0,
+    "fictionalCredentialsOnly": true,
+    "old112Repeated": false,
+    "diagnostic46Repeated": false,
+    "fullApplicationRegressionRepeated": false,
+    "nativeMacCandidateVerification": false,
+    "linuxNodePathFixtureOnly": true,
+    "predecessorFixture": "Generated by the actual unchanged original journal writer with the owner-reported original timestamp; fingerprint matched and bytes remained unchanged after validation."
+  },
+  "documentationLimits": "Official list schema documents optional total_pages, but currently displays errors/messages as arrays. Explicit null acceptance is a narrowly reviewed compatibility choice based on genuine owner-operated response evidence, not a claim that the published schema declares nullable notifications. Other endpoint metadata remains unverified and strict.",
+  "officialListContract": "https://developers.cloudflare.com/api/workers/methods/list/",
+  "preserved": {
+    "applicationPass": 1065,
+    "applicationFail": 0,
+    "existingSkips": 2,
+    "originalBootstrapFocusedPass": 112,
+    "diagnosticFocusedPass": 46,
+    "earlierFocusedExecutions": 222,
+    "rehearsalCallsEach": [
+      247,
+      247
+    ],
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "backingFiles": 68,
+    "protectedOverlays": 41,
+    "r6Rebuilt": false,
+    "workerBytesAdded": 0,
+    "isolatedFixtureConservativeBound": 2786099,
+    "internalHeadroom": 359629
+  },
+  "workLiveCloudflareCalls": 0,
+  "newCredentialOrPermissions": false,
+  "additionalSpendGBP": 0
+}

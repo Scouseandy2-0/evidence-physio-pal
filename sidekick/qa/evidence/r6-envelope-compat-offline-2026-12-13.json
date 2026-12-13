@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "kind": "r6-observed-envelope-compatibility-offline",
+  "runAt": "2026-12-13T16:44:40.928Z",
+  "pass": 34,
+  "fail": 0,
+  "actualNetworkAttempts": 0,
+  "original112ChecksRepeated": false,
+  "diagnostic46ChecksRepeated": false,
+  "applicationRegressionRepeated": false,
+  "nativeMacSuccessorChecked": false,
+  "linuxRuntimePathFixtureOnly": true,
+  "results": [
+    {
+      "name": "unchanged original reproduces actual diagnostic shape hold before POST",
+      "pass": true
+    },
+    {
+      "name": "actual observed null notifications and omitted total_pages pass complete empty inventory",
+      "pass": true
+    },
+    {
+      "name": "documented empty arrays and explicit pages remain compatible",
+      "pass": true
+    },
+    {
+      "name": "nullable DELETE acknowledgement is followed by exact absence and is not automatic on create",
+      "pass": true
+    },
+    {
+      "name": "false success still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "missing errors still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "missing messages still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "error object still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "nonempty errors still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "nonempty messages still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "unknown field still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "null result still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "absent total count still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "wrong total count still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "wrong count still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "wrong page still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "wrong page size still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "explicit extra pages still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "null pages still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "null pagination still blocks before POST",
+      "pass": true
+    },
+    {
+      "name": "collision is still a hold and cannot be adopted",
+      "pass": true
+    },
+    {
+      "name": "wrong independent provider ID remains a hold",
+      "pass": true
+    },
+    {
+      "name": "nonzero fractional timestamp differences remain a hold",
+      "pass": true
+    },
+    {
+      "name": "unexpected public URL is held without automatic deletion",
+      "pass": true
+    },
+    {
+      "name": "actual frozen old writer produces the exact pre-create predecessor fingerprint",
+      "pass": true
+    },
+    {
+      "name": "unexpired original creation authority blocks a new operation",
+      "pass": true
+    },
+    {
+      "name": "additional old event or unknown mutation intent blocks the successor",
+      "pass": true
+    },
+    {
+      "name": "old active/stale lock cannot be removed or bypassed",
+      "pass": true
+    },
+    {
+      "name": "permissive predecessor file blocked",
+      "pass": true
+    },
+    {
+      "name": "symlink predecessor directory blocked",
+      "pass": true
+    },
+    {
+      "name": "new entry syntax and package/predecessor verification pass in Linux runtime-path fixture without opening successor",
+      "pass": true
+    },
+    {
+      "name": "NODE_OPTIONS blocked before runtime and prompt",
+      "pass": true
+    },
+    {
+      "name": "missing predecessor prevents CLI creation preparation before token or new journal",
+      "pass": true
+    },
+    {
+      "name": "all tests used inert providers, no real network",
+      "pass": true
+    }
+  ]
+}
