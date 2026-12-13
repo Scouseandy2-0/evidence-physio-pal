@@ -1,5 +1,10 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Gate A account creation/inspection accepted · 13 December 2026
+
+Owner created and confirms Free/empty account **PhysioSidekick R6 Disposable QA**, ID `09bd718f25630e02eba101377080432a`. Existing displayed suffix `physiosidekick-r6-disposable-qa.workers.dev` is captured without an edit. [Evidence receipt](../qa/evidence/r6-gate-a-owner-inspection-2026-12-13.json) distinguishes dashboard-proven no projects/domains and usage 0/100,000 requests, 0/200,000 displayed events from owner-attested remaining emptiness. Explicit D1 quotas, complete provider coverage and CPU/telemetry entitlement are still unverified. [Next decision draft](R6-GATE-A-RECEIPT-AND-NEXT-DECISION-2026-12-13.md) is held pending the exact owner-only dark-bootstrap/recovery procedure; no further approval, token, resource, logging, test or Work Cloudflare access follows from Gate A. No runtime source/pin activation or previous evidence changes. Preserve `31552e2d92e856faae871539a689d5c4ae3cf4c3`, existing account/deployment and £0 boundary.
+
+
 ## R6 isolated-account offline engineering integrated · 13 December 2026
 
 Remote baseline independently confirmed at `f38d73302e10da13aef3c42bb0336b296969debb`; legitimate unfinished Work was preserved and reconciled with Dot's two supplied packages. All seven practical package manifest hashes match; its 28 tests were independently reproduced and pass after selective integration. The native REST transport now refuses all writes/upload credentials. New closed isolated-controller stages, approval/scope binding, private plan and journal, original D1 timestamp, cleanup-only restart, separate UTC/monotonic windows and after-fsync deadline checks are implemented. Owner deletion handoffs are durable; uncertain results permit readback only, never repeated deletion/recreation. No broad shared-account write route or native live executor is supplied.

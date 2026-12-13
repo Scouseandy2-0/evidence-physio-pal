@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "owner-assisted-Gate-A-inspection",
+  "status": "accepted-at-owner-dashboard-attestation-level",
+  "accountName": "PhysioSidekick R6 Disposable QA",
+  "accountId": "09bd718f25630e02eba101377080432a",
+  "existingWorkersDevSubdomain": "physiosidekick-r6-disposable-qa.workers.dev",
+  "plan": {
+    "value": "Workers Free",
+    "evidence": "owner confirmation; screenshot request ceiling is consistent, not separate plan proof"
+  },
+  "workerAndPagesProjects": {
+    "value": 0,
+    "evidence": "dashboard screenshot: No projects found"
+  },
+  "domains": {
+    "value": 0,
+    "evidence": "dashboard screenshot: No data available"
+  },
+  "requestsToday": {
+    "used": 0,
+    "displayedCeiling": 100000,
+    "evidence": "dashboard screenshot"
+  },
+  "observabilityEventsToday": {
+    "used": 0,
+    "displayedCeiling": 200000,
+    "evidence": "dashboard screenshot; do not substitute the published GB-based allowance"
+  },
+  "otherResourceInventory": {
+    "evidence": "owner stated account is all empty",
+    "independentProviderCensus": false
+  },
+  "notYetVerified": [
+    "D1 per-day row/storage headroom as explicit dashboard counters",
+    "complete provider dependency/namespace coverage",
+    "precise Observability account entitlement and SQL projection",
+    "read permissions or future runtime/CPU capability"
+  ],
+  "sources": [
+    {
+      "image": "Screenshot 2026-12-13 at 14.40.05.png",
+      "libraryFileId": "libfile_1dae0c485eec81918b6237beeefb2766"
+    },
+    {
+      "image": "Screenshot 2026-12-13 at 14.44.56.png",
+      "libraryFileId": "libfile_6b0845c3cd308191a3df1055537d656f"
+    },
+    {
+      "image": "Screenshot 2026-12-13 at 14.47.09.png",
+      "libraryFileId": "libfile_d3fa049221ac8191b2d4e2639696291f"
+    },
+    {
+      "image": "Screenshot 2026-12-13 at 14.48.40.png",
+      "libraryFileId": "libfile_95705ac23ac88191b91cadf9a4f1c80b"
+    }
+  ],
+  "accountCreatedByOwner": true,
+  "cloudflareActionsByWork": 0,
+  "credentialsCreatedOrRequested": false,
+  "resourcesCreatedAfterAccount": false,
+  "subdomainChangeRequestedOrPerformedByWork": false,
+  "additionalSpendGBP": 0,
+  "preservedGitHubCheckpoint": "31552e2d92e856faae871539a689d5c4ae3cf4c3",
+  "gateAImpliesFurtherApproval": false
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "kind": "next-decision-draft-not-executable",
+  "status": "held-before-credential-and-resource-approvals",
+  "accountId": "09bd718f25630e02eba101377080432a",
+  "accountName": "PhysioSidekick R6 Disposable QA",
+  "workersDevSuffix": "physiosidekick-r6-disposable-qa.workers.dev",
+  "proposedWorker": "physiosidekick-r6-qa-1a81541c7dbce790",
+  "prospectiveFixtureHostname": "physiosidekick-r6-qa-1a81541c7dbce790.physiosidekick-r6-disposable-qa.workers.dev",
+  "existingSharedAccountExplicitlyForbidden": "671951196d158c64338d275cbf853653",
+  "ownerOnlyCreateIntent": {
+    "method": "POST",
+    "origin": "https://api.cloudflare.com",
+    "path": "/client/v4/accounts/09bd718f25630e02eba101377080432a/workers/workers",
+    "body": {
+      "name": "physiosidekick-r6-qa-1a81541c7dbce790",
+      "tags": [
+        "psk-r6-dcc9140c363b371dd6a19697ed32a993"
+      ],
+      "subdomain": {
+        "enabled": false,
+        "previews_enabled": false
+      },
+      "observability": {
+        "enabled": false
+      },
+      "logpush": false,
+      "tail_consumers": []
+    },
+    "bodySHA256": "0d619a2be68ea7d1f8a57c124c3451bcffa3ff7aa71f957fb09bb31b197e8d8d"
+  },
+  "separateDecisionsRequired": [
+    "owner-local short-lived Workers Scripts Write restricted only to this isolated account if needed; no credential transfer to Work",
+    "one dark empty Worker only, no application modules or deployment",
+    "exact bounded operation/cleanup window and owner-only recovery procedure"
+  ],
+  "excluded": [
+    "D1 creation",
+    "schema execution",
+    "asset session or upload",
+    "application/fixture version upload",
+    "Worker or preview URL enablement",
+    "logging/telemetry activation",
+    "live testing",
+    "other accounts or projects"
+  ],
+  "approvalReady": false,
+  "holds": [
+    "review exact create-only owner procedure before requesting credential creation or resource execution approval",
+    "agree normal and cleanup deadlines and verify exact identity/absence readback authority"
+  ],
+  "publicRoutePermitted": false,
+  "databasePermitted": false,
+  "nativeAdapterMutationsRemainBlocked": true,
+  "additionalSpendGBP": 0
+}
