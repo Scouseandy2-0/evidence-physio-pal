@@ -11,13 +11,13 @@
     "approvedLifecycleState": "retained-dark-empty-awaiting-separate-stage",
     "reviewByUTC": "2026-12-14T16:54:00.000Z",
     "acceptedReceipt": "sidekick/qa/evidence/r6-owner-dark-worker-verified-2026-12-13.json",
-    "newLiveReadPerformed": false
+    "newLiveReadPerformed": true
   },
   "forbiddenSharedAccount": "671951196d158c64338d275cbf853653",
   "database": {
     "name": "physiosidekick-r6-db-1a81541c7dbce790",
-    "uuid": null,
-    "originalCreatedAt": null,
+    "uuid": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+    "originalCreatedAt": "2026-12-13T20:35:16.300Z",
     "createMethod": "POST",
     "createPath": "/accounts/09bd718f25630e02eba101377080432a/d1/database",
     "createBody": {
@@ -25,15 +25,22 @@
       "primary_location_hint": "weur"
     },
     "permission": "D1 Write restricted to isolated account only; underlying authority covers all D1 there",
-    "created": false,
+    "created": true,
     "schemaExecuted": false,
     "bound": false,
     "normalWindowMs": 900000,
     "totalRecoveryWindowMs": 1800000,
-    "windowsOpened": false,
+    "windowsOpened": true,
     "identityProof": "ACK original UUID/name/full timestamp + independent same-account UUID GET; no name adoption, lost-ACK retry or shared-ID binding",
     "executionScript": "sidekick/scripts/r6-owner-d1-create.mjs",
-    "latestReadbackUTC": "2026-12-13T23:59:00.000Z"
+    "latestReadbackUTC": "2026-12-13T23:59:00.000Z",
+    "originalWindow": {
+      "startedAt": 1797193659116,
+      "normalUntil": 1797194559116,
+      "readbackUntil": 1797195459116
+    },
+    "identityIndependentlyVerified": true,
+    "acceptedReceipt": "sidekick/qa/evidence/r6-owner-d1-verified-2026-12-13.json"
   },
   "schema": {
     "manifestPath": "sidekick/qa/candidates/r6-retained-d1-2026-12-13/schema-manifest.json",
@@ -135,8 +142,8 @@
   },
   "stages": {
     "A": {
-      "preparation": "exact retained handover contract tested",
-      "liveApproved": false,
+      "preparation": "Fresh retained original identity/dark/zero-version verification passed during owner D1 operation.",
+      "liveApproved": true,
       "expectedReceipt": [
         "exactAccount",
         "originalWorkerId/name/tag/time",
@@ -144,7 +151,8 @@
         "freshReadContext",
         "oldWindowsRenewed=false"
       ],
-      "stop": "Any mismatch, unknown state or expiry."
+      "stop": "Any mismatch, unknown state or expiry.",
+      "readbackCompleted": true
     },
     "B": {
       "preparation": "primary-source operation matrix complete; no grant request",
@@ -155,7 +163,10 @@
         "actualExpiry",
         "noSecretIncluded"
       ],
-      "stop": "Unsupported minimum scope, broader summary or failed role capability; no escalation."
+      "stop": "Unsupported minimum scope, broader summary or failed role capability; no escalation.",
+      "d1PurposeApproved": true,
+      "observedRequiredRequestCapability": true,
+      "individualWorkerRolesStillUntested": true
     },
     "C": {
       "preparation": "Completed owner dashboard inspection: 0/10 DB; 0/5M reads; 0/100k writes; 0 B/5 GB; owner confirms Free.",
@@ -174,8 +185,8 @@
       "evidence": "sidekick/qa/evidence/r6-d1-dashboard-capacity-2026-12-13.json"
     },
     "D": {
-      "preparation": "Minimal owner-local closed creation/readback executor prepared; Mac package check and separate credential/create/retention/readback approvals outstanding",
-      "liveApproved": false,
+      "preparation": "Owner created exact original UUID, then independently read it back and verified complete matching inventory. No schema or binding.",
+      "liveApproved": true,
       "expectedReceipt": [
         "newOriginalUuid",
         "originalCreatedAt",
@@ -185,7 +196,9 @@
         "mutationAttempts",
         "noCredentials"
       ],
-      "stop": "Capacity unverified, collision, missing ACK/time, partial/changed identity; no blind retry/adopt/delete."
+      "stop": "Capacity unverified, collision, missing ACK/time, partial/changed identity; no blind retry/adopt/delete.",
+      "completed": true,
+      "expectedReceiptReceived": true
     },
     "E": {
       "preparation": "public SQL/source/expected metadata hashes ready; private seed hash remains unresolved",
@@ -233,15 +246,20 @@
   "credentials": {
     "requested": false,
     "created": false,
-    "used": false,
+    "used": true,
     "bootstrapRetainedByOwner": true,
     "bootstrapScopeExpiryChanged": false,
     "bootstrapExpiryDate": "2026-12-13",
     "revocationConfirmed": false,
-    "recommendation": "Owner revocation when its separately approved troubleshooting purpose ends; do not auto revoke or touch other tokens/OAuth."
+    "recommendation": "Owner revocation when its separately approved troubleshooting purpose ends; do not auto revoke or touch other tokens/OAuth.",
+    "ownerMacOnly": true,
+    "ownerReportsExistingTokenUpdated": true,
+    "temporaryD1WriteRemovalConfirmed": false,
+    "temporaryD1WriteRemovalRequested": true
   },
   "liveExecutorProvided": true,
-  "allNewLiveApprovalsOutstanding": true,
+  "allNewLiveApprovalsOutstanding": false,
   "additionalSpendGBP": 0,
-  "allNewLiveApprovalsMeaning": "All post-capacity new grant/resource/readback approvals remain outstanding; accepted read-only dashboard Gate C consumed."
+  "allNewLiveApprovalsMeaning": "D1 A/B/C approved and resource creation/identity completed. All later schema/binding/upload/deployment/logging/activation gates remain separate and unapproved.",
+  "allLaterSchemaAndHostedGatesOutstanding": true
 }

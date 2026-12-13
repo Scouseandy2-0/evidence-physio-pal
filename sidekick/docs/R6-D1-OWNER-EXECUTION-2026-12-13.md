@@ -2,6 +2,12 @@
 
 13 December 2026. Starting verified GitHub head **b3f7a0e9ab6d805b8079a97def772c3036733dcd**. No live execution or credential creation is authorised by this document. The accepted dark Worker, exact R6/floor and all earlier evidence remain unchanged.
 
+**COMPLETED — do not rerun the commands below.** Owner approved D1 A/B/C and completed the exact procedure successfully. Database UUID **0df2b1a3-a97c-48b8-972d-d5f5e228b332**, original creation **2026-12-13T20:35:16.300Z**, five management reads/one creation, independent identity verified; same Worker remains dark/empty. [Accepted receipt](../qa/evidence/r6-owner-d1-verified-2026-12-13.json). Commands and proposed approvals below preserve the original package record, not renewed execution authority.
+
+The owner reported updating the retained QA token rather than creating a separate D1 credential, then followed the hidden-input flow. Consequently close-out is **remove temporary D1 Write only**, retaining original Workers permission and expiry; do not delete the retained combined token. Removal is unconfirmed. The 30-minute purpose limit runs from that update, not from token rolling or script completion. No secret is needed in Work.
+
+Retain the acknowledged DB unbound with the same Worker for manual review **14 December 16:54 GMT**. All later schema, bindings, upload, deployment, logging and cleanup remain unapproved. Original operation cutoffs **13 December 20:42:39.116 / 20:57:39.116 GMT** are not renewed. This successful stage requires no further Cloudflare command.
+
 ## 1. Completed Gate C — no repeat inspection
 
 Correct account **PhysioSidekick R6 Disposable QA**, ID **09bd718f25630e02eba101377080432a**. Your 19:35 GMT D1 screenshot shows **0/10 DB; 0/5M daily reads; 0/100k daily writes; 0 B/5 GB storage**, with no mandatory payment notice visible. You separately confirmed Free. This is accepted capacity evidence, not a complete dependency inventory or successful creation admission. The original account's historic 7/10 leaves three in that historical context; plan conservatively for only **one** new DB and do not treat the new account display as extra cross-account entitlement.

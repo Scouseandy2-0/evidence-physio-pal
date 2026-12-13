@@ -2,6 +2,8 @@
 
 13 December 2026. **Offline preparation only. No live approval is implied.** Starting remote independently confirmed at `a79e4ee98bafff2fdd6c7b899fe0fc1f45392c0d`; the accepted Worker creation is not reopened. This supports the existing 32-section programme and does not replace it.
 
+**Subsequent owner execution completed:** [Exact receipt/review](../qa/evidence/r6-owner-d1-verified-2026-12-13.json), source checkpoint **5bf7ad38f70da0a6022bcf4ccc8ea22306815e7e**. D1 **0df2b1a3-a97c-48b8-972d-d5f5e228b332**, original time **2026-12-13T20:35:16.300Z**, five reads/one create, independent UUID identity and final inventory passed; same Worker dark/versionless. Retain D1 unbound with the Worker for **14 December 16:54 GMT** review. No schema/binding/upload/deployment/logging/cleanup approval follows. Temporary D1 permission removal is requested but unconfirmed. Original preparation/held proposal descriptions below are historical where superseded by this accepted receipt; do not rerun creation.
+
 ## A — Retained Worker handover
 
 Account **PhysioSidekick R6 Disposable QA**, `09bd718f25630e02eba101377080432a`; Worker **physiosidekick-r6-qa-1a81541c7dbce790**, immutable ID **cdc2d1a425e9463581aaaa04bdcc4d42**; tag `psk-r6-dcc9140c363b371dd6a19697ed32a993`; original creation **2026-12-13T16:54:12.141504Z**. Accepted lifecycle: **retained dark/empty, awaiting separately approved next stage**. Manual retention/handover review remains **14 December 2026, 16:54 GMT**. No automatic deletion/recreation or monitoring task.
@@ -109,7 +111,7 @@ CPU work is limited to binding the known Worker ID/name into the existing confid
 | A handover | Exact accepted live identity; new offline retained-resource projection tested | Fresh reads only as part of an approved future stage; identity mismatch stops. |
 | B permissions | Operation-specific primary-source matrix complete; actual individual-role capability untested | No credential creation/request now; unsupported role or cross-resource failure stops. |
 | C capacity | Completed owner inspection; screenshot counters and Free confirmation recorded | Inspection approval consumed. No resource/query/token/payment approval follows. |
-| D D1 creation | Exact minimal owner launcher/executor and ACK/readback sequence tested; no DB created | Mac package check plus separate credential/create/retention/readback approvals; no lost-ACK retry or automatic deletion. |
+| D D1 creation | Owner approved/completed; original UUID/time independently verified, final inventory matched | Retain exact unbound DB; permission close-out pending. No new creation/readback/deletion is requested. |
 | E initialization | Exact public SQL/metadata/hash package tested; private seed hash absent | Separate UUID/seed/schema approval; any partial/unknown state stops. |
 | F assets/binding | Closed UUID binding and minimum session-role/lifetime assessment | Separate session/upload/version/deployment permissions; secrets or manifest mismatch stops. |
 | G hosted R6 | Existing sealed candidate/floor, modules, 68/41 assets and local evidence preserved | Live controller adaptation, confidential CPU capability/calibration and hosted acceptance remain held. |
