@@ -1,5 +1,14 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Genuine dark empty Worker verified; retained for next separately approved stage · 13 December 2026
+
+Remote `9a914d996c8e59d57c2bca01b4ba02c2c5dbdaf7` independently confirmed. Owner approved and completed the fresh corrected run after the exact original pre-create journal passed locally unchanged. [Exact sanitised receipt](../qa/evidence/r6-owner-dark-worker-verified-2026-12-13.json) and [retained handover boundary](R6-DARK-WORKER-VERIFIED-HANDOVER-2026-12-13.md) record **dark_empty_worker_verified**, isolated account `09bd718f25630e02eba101377080432a`, Worker `physiosidekick-r6-qa-1a81541c7dbce790`, immutable ID **cdc2d1a425e9463581aaaa04bdcc4d42**, original provider time **2026-12-13T16:54:12.141504Z**. One mutation attempt; independent exact-ID/name/tag/full-time readback and complete inventory/version/dark metadata guards passed. No versions, public/preview URL, observability, Logpush, tails, application upload or deployment. No additional Work Cloudflare request was made.
+
+Retain this same Worker dark/empty; no automatic delete/recreate. Manual retention/handover review **by 14 December, 16:54 GMT** (conservative creation-minute deadline; exact verifiedAt is not captured). New creation/recovery limits are 17:09:03.086 / 17:24:03.086 GMT today; no old clock reset. Later cleanup requires fresh narrow approval. The owner explicitly retains the existing temporary bootstrap token privately until its existing expiry today for troubleshooting; no revocation is claimed, no renewal/scope/default-OAuth/unrelated-token change. No new monitoring task.
+
+**Current live stage stops here.** This is genuine empty resource management, not R6 hosted/runtime/provider acceptance. D1/schema/assets/resource-scoped grants/protected exposure/CPU privacy calibration/R6-floor verification and later staging/promotion/activation remain separate gates. Preserve all R6/floor/pins/assets, 1,065/0/2 app evidence, accepted 112/46/34 checks, 222 earlier executions and both 247-call rehearsals. Receipt recording only: no tests repeated, source changes, R6 rebuild or added Worker application bytes. Existing package bounds/headroom, main deployment and unrelated projects remain unchanged; £0.
+
+
 ## Genuine one-GET receipt identifies envelope mismatch; corrected candidate held · 13 December 2026
 
 Remote `c6ac8f20da1e64cdd6ef7895d3ce7f2c9d700b01` independently confirmed. Owner-approved diagnostic completed **one GET / HTTP 200 / explicit success / zero mutations**. Its [exact sanitised receipt and compatibility review](../qa/evidence/r6-owner-envelope-compatibility-review-2026-12-13.json) record null errors/messages, empty results, count/total-count zero and omitted total-pages. The original executor reproducibly holds on this shape; the discarded first response is not claimed identical. Diagnostic approval is consumed. No Worker creation or ongoing live approval follows.

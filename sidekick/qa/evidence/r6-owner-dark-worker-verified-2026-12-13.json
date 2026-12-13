@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "owner-operated-dark-worker-success-and-handover-receipt",
+  "status": "accepted-dark-empty-management-resource-only",
+  "sourceCheckpoint": "9a914d996c8e59d57c2bca01b4ba02c2c5dbdaf7",
+  "remoteIndependentlyConfirmedBeforeRecording": "9a914d996c8e59d57c2bca01b4ba02c2c5dbdaf7",
+  "sourcePins": {
+    "core": "2b1fc6bc745e374c2134f8b58a4ebc227030aef1970a31d4c30c6591e22838c1",
+    "launcher": "b587e31a6b50000352432f441affb535a01eab707c479c8ea655f18c1d8352d7"
+  },
+  "ownerApproval": "approve corrected timed run",
+  "ownerLocalPredecessorCheck": {
+    "outcome": "predecessor_precreate_hold_verified",
+    "fingerprint": "4460e33df47c6acf8614f88426d1833361a85d6a0a1672d8a08e092c5aee7223",
+    "originalJournalModified": false,
+    "credentialsRequested": false,
+    "networkRequests": 0,
+    "newOperationOpened": false
+  },
+  "exactOwnerReceipt": {
+    "kind": "owner-only-dark-worker-bootstrap",
+    "account": "09bd718f25630e02eba101377080432a",
+    "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "outcome": "dark_empty_worker_verified",
+    "stage": "complete",
+    "credentialsIncluded": false,
+    "oauthChanged": false,
+    "providerMutationAttempts": 1,
+    "normalUntil": 1797181743086,
+    "cleanupUntil": 1797182643086,
+    "workerId": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "createdOn": "2026-12-13T16:54:12.141504Z",
+    "emptyVersions": 0,
+    "workerURL": false,
+    "previewURLs": false,
+    "observability": false,
+    "logpush": false,
+    "tails": 0,
+    "applicationUploaded": false,
+    "deployed": false
+  },
+  "resource": {
+    "accountName": "PhysioSidekick R6 Disposable QA",
+    "accountId": "09bd718f25630e02eba101377080432a",
+    "workerName": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "workerId": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "originalProviderCreatedOn": "2026-12-13T16:54:12.141504Z",
+    "expectedTag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+    "prospectiveDisabledHostname": "physiosidekick-r6-qa-1a81541c7dbce790.physiosidekick-r6-disposable-qa.workers.dev",
+    "canonicalCreateBodySHA256": "0d619a2be68ea7d1f8a57c124c3451bcffa3ff7aa71f957fb09bb31b197e8d8d"
+  },
+  "review": {
+    "basis": "Owner-executed live receipt independently reviewed against the exact pinned success path; no extra Work Cloudflare read.",
+    "successPathSourceDerived": [
+      "complete empty initial Worker inventory before creation",
+      "durable create intent and provider-issued original identity ACK",
+      "independent exact-ID GET matches name, sole ownership tag and complete original fractional timestamp",
+      "durable owned record before dark/empty acceptance",
+      "complete account Worker inventory matches the one owned ID/name",
+      "complete zero-version inventory",
+      "explicit Worker/preview URLs and observability/Logpush disabled, no tails",
+      "all returned reverse references empty, no deployment timestamp or preview bindings/integrations",
+      "durable dark_verified record before receipt is returned"
+    ],
+    "receiptDoesNotExpose": "token, binding values, raw response, account-user records or CLI logs",
+    "mutationCountInterpretation": "One provider mutation attempt reported; successful identity readback confirms creation. No deletion/upload/version/deployment operation exists on this create path.",
+    "actualReadCountInReceipt": null,
+    "normalSuccessPathReadsSourceDerived": 4,
+    "completeProviderDependencyCensus": false,
+    "nativeMacCorrectedSourceAndPredecessorCheckPassed": true,
+    "r6ApplicationHostedAcceptance": false,
+    "providerActivationOrEntitlementAcceptance": false
+  },
+  "windowsUTC": {
+    "openedAt": "2026-12-13T16:54:03.086Z",
+    "creationUntil": "2026-12-13T17:09:03.086Z",
+    "recoveryUntil": "2026-12-13T17:24:03.086Z",
+    "oldOperationRenewedOrModified": false
+  },
+  "retentionAndCredentialState": {
+    "workerDisposition": "Retain this exact verified ID dark and empty for the next separately approved stage. No automatic deletion or recreation.",
+    "manualReviewByUTC": "2026-12-14T16:54:00.000Z",
+    "reviewTimeBasis": "Conservative deadline based on provider creation minute, earlier than 24 hours after the subsequent successful verification. The receipt does not carry an exact verifiedAt timestamp.",
+    "automaticMonitoringOrReminderCreated": false,
+    "cleanupWithinApprovedWindow": "Owner-selected original-ID cleanup only under the corrected bounded approval; success does not trigger it.",
+    "cleanupAfterWindow": "Requires fresh narrowly scoped approval/procedure, not a clock reset.",
+    "credentialDisposition": "Owner explicitly retained existing temporary bootstrap token for ongoing troubleshooting; that later instruction supersedes immediate revocation/30-minute disposal. No revocation claimed or performed.",
+    "credentialExpiryDate": "2026-12-13",
+    "credentialScopeOrExpiryChanged": false,
+    "credentialValueIncluded": false,
+    "credentialTransferredToWork": false,
+    "defaultOAuthChanged": false,
+    "otherTokensTouched": false
+  },
+  "nextStage": "Held. Resource-scoped role/asset-session permissions, actual D1 capacity and separate disposable D1/schema approval, protected exposure/CPU privacy calibration, exact R6 modules/assets/runtime/floor acceptance and verified cleanup remain separate decisions. No further live operation requested or performed here.",
+  "preserved": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "applicationPass": 1065,
+    "applicationFail": 0,
+    "existingSkips": 2,
+    "originalBootstrapPass": 112,
+    "diagnosticPass": 46,
+    "compatibilityPass": 34,
+    "earlierFocusedExecutions": 222,
+    "localRehearsalCallsEach": [
+      247,
+      247
+    ],
+    "backingFiles": 68,
+    "protectedOverlays": 41,
+    "r6Rebuilt": false,
+    "workerApplicationBytesAdded": 0,
+    "isolatedFixtureConservativeBound": 2786099,
+    "internalHeadroom": 359629,
+    "testsRepeatedForReceiptRecording": false
+  },
+  "workLiveCloudflareCalls": 0,
+  "additionalSpendGBP": 0
+}
