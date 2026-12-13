@@ -28,6 +28,7 @@ await test('existing 30-minute recovery bound allows only review, never an execu
 await test('cleanup needs dependency review and stops when the original cleanup bound expires',()=>{assert.throws(()=>cleanupReview({proof:proof(),readback:envelope(database()),window,now,dependencyReview:true}));assert.throws(()=>cleanupReview({proof:proof(),readback:envelope(database()),window,now:window.cleanupUntil,dependencyReview:'separate-reviewed-coverage-required'}));});
 await test('all public SQL artifacts match their exact independent manifest pins',()=>assert.equal(verifySchemaArtifacts(bytes,files).baseline.length,11));
 await test('changed schema file or manifest fails before initialization',()=>{assert.throws(()=>verifySchemaArtifacts(bytes,{...files,'01-schema.sql':Buffer.concat([files['01-schema.sql'],Buffer.from('\n-- drift')])}));assert.throws(()=>verifySchemaArtifacts(Buffer.concat([bytes,Buffer.from(' ')]),files));});
+await test('direct initialization classification rejects an altered schema manifest',()=>{const altered=structuredClone(manifest);altered.privateSeedParametersCreated=true;assert.throws(()=>classifyInitialization({manifest:altered,schemaRows:[],ledgerRows:[],accounts:[]}),e=>e.safeCode==='SCHEMA_MANIFEST_PIN_MISMATCH');});
 const sql=new DatabaseSync(':memory:');
 try{
  const rows=()=>sql.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY type,name").all();

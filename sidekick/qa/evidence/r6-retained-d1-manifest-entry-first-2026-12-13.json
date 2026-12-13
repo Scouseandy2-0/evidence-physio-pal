@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained-worker-and-disposable-d1-preparation-offline",
+  "runAt": "2026-12-13T19:17:05.700Z",
+  "pass": 34,
+  "fail": 1,
+  "realNetworkAttempts": 0,
+  "prior414ChecksRepeated": false,
+  "applicationRegressionRepeated": false,
+  "r6Rebuilt": false,
+  "results": [
+    {
+      "name": "retained original Worker predates the new window and remains valid",
+      "pass": true
+    },
+    {
+      "name": "wrong ID rejects retained handover",
+      "pass": true
+    },
+    {
+      "name": "wrong name rejects retained handover",
+      "pass": true
+    },
+    {
+      "name": "wrong tag rejects retained handover",
+      "pass": true
+    },
+    {
+      "name": "changed fractional time rejects retained handover",
+      "pass": true
+    },
+    {
+      "name": "public URL rejects retained handover",
+      "pass": true
+    },
+    {
+      "name": "shared account cannot be a handover target",
+      "pass": true
+    },
+    {
+      "name": "versioned Worker is not silently treated as still empty",
+      "pass": true
+    },
+    {
+      "name": "empty complete D1 inventory prepares only the exact deterministic descriptor",
+      "pass": true
+    },
+    {
+      "name": "wrong account cannot receive a D1 create descriptor",
+      "pass": true
+    },
+    {
+      "name": "existing database collision stops preparation",
+      "pass": true
+    },
+    {
+      "name": "incomplete pagination cannot prove empty database inventory",
+      "pass": true
+    },
+    {
+      "name": "missing create ACK cannot grant readback/binding or cleanup",
+      "pass": true
+    },
+    {
+      "name": "provider ACK alone never grants independently verified binding",
+      "pass": true
+    },
+    {
+      "name": "independent original UUID/name/full creation time yields only closed DB binding preparation",
+      "pass": true
+    },
+    {
+      "name": "wrong UUID denies independent D1 identity",
+      "pass": true
+    },
+    {
+      "name": "wrong DB name denies independent D1 identity",
+      "pass": true
+    },
+    {
+      "name": "fractional original creation changed denies independent D1 identity",
+      "pass": true
+    },
+    {
+      "name": "old/shared database UUID denied even with the proposed name",
+      "pass": true
+    },
+    {
+      "name": "pre-existing creation timestamp cannot establish new ownership",
+      "pass": true
+    },
+    {
+      "name": "credential-like extra fields cannot pass into a proof/receipt",
+      "pass": true
+    },
+    {
+      "name": "expired normal approval blocks handover and D1 creation descriptors",
+      "pass": true
+    },
+    {
+      "name": "existing 30-minute recovery bound allows only review, never an executable delete",
+      "pass": true
+    },
+    {
+      "name": "cleanup needs dependency review and stops when the original cleanup bound expires",
+      "pass": true
+    },
+    {
+      "name": "all public SQL artifacts match their exact independent manifest pins",
+      "pass": true
+    },
+    {
+      "name": "changed schema file or manifest fails before initialization",
+      "pass": true
+    },
+    {
+      "name": "direct initialization classification rejects an altered schema manifest",
+      "pass": false,
+      "error": "ERR_ASSERTION",
+      "message": "Missing expected exception."
+    },
+    {
+      "name": "genuinely empty projected input is not initialization authority",
+      "pass": true
+    },
+    {
+      "name": "public final-DDL projection creates exact 14 baseline tables and 12 explicit indexes locally",
+      "pass": true
+    },
+    {
+      "name": "baseline-only ledger preserves 11-source order and adds no optional migration",
+      "pass": true
+    },
+    {
+      "name": "partial fictional initialization holds without blind resume",
+      "pass": true
+    },
+    {
+      "name": "only exact two fictional accounts complete the schema evidence; no hosted acceptance",
+      "pass": true
+    },
+    {
+      "name": "unknown provider/internal object is held, not silently hidden",
+      "pass": true
+    },
+    {
+      "name": "no API/credential execution route is supplied",
+      "pass": true
+    },
+    {
+      "name": "all new preparation used local/inert evidence only",
+      "pass": true
+    }
+  ]
+}

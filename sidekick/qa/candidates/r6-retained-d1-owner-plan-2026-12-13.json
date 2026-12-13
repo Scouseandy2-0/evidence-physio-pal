@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained-worker-disposable-d1-offline-decision-package",
+  "startingRemote": "a79e4ee98bafff2fdd6c7b899fe0fc1f45392c0d",
+  "worker": {
+    "account": "09bd718f25630e02eba101377080432a",
+    "name": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "id": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "tag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+    "created_on": "2026-12-13T16:54:12.141504Z",
+    "approvedLifecycleState": "retained-dark-empty-awaiting-separate-stage",
+    "reviewByUTC": "2026-12-14T16:54:00.000Z",
+    "acceptedReceipt": "sidekick/qa/evidence/r6-owner-dark-worker-verified-2026-12-13.json",
+    "newLiveReadPerformed": false
+  },
+  "forbiddenSharedAccount": "671951196d158c64338d275cbf853653",
+  "database": {
+    "name": "physiosidekick-r6-db-1a81541c7dbce790",
+    "uuid": null,
+    "originalCreatedAt": null,
+    "createMethod": "POST",
+    "createPath": "/accounts/09bd718f25630e02eba101377080432a/d1/database",
+    "createBody": {
+      "name": "physiosidekick-r6-db-1a81541c7dbce790",
+      "primary_location_hint": "weur"
+    },
+    "permission": "D1 Write restricted to isolated account only; underlying authority covers all D1 there",
+    "created": false,
+    "schemaExecuted": false,
+    "bound": false,
+    "normalWindowMs": 900000,
+    "totalRecoveryWindowMs": 1800000,
+    "windowsOpened": false,
+    "identityProof": "ACK original UUID/name/full timestamp + independent same-account UUID GET; no name adoption, lost-ACK retry or shared-ID binding"
+  },
+  "schema": {
+    "manifestPath": "sidekick/qa/candidates/r6-retained-d1-2026-12-13/schema-manifest.json",
+    "manifestFileSHA256": "7242c5534afe0207075f433bf57f3eb5ed5d0a2a5c3942975096a5f3b2fecd18",
+    "files": {
+      "01-schema.sql": {
+        "bytes": 7615,
+        "sha256": "741b103ebd52d098fd08f34508f7439d0637f2a74d7e107a950b96bf76591ae3"
+      },
+      "02-baseline-ledger.sql": {
+        "bytes": 1191,
+        "sha256": "e69f2e585b1dc6a36767c2b2cded5083723cec10b5a6e2c60382a5604a98e9e6"
+      },
+      "03-fictional-account.template.sql": {
+        "bytes": 146,
+        "sha256": "7f85382721fcacf6955a83aa82a3fc26ebac9d7e1a184a5dcb259cb66f8200c1"
+      },
+      "04-verify-schema.sql": {
+        "bytes": 120,
+        "sha256": "26a496eea74a94e808abbd0d804f39af57ee254310ad2daa3303dce8c576b500"
+      },
+      "05-verify-ledger.sql": {
+        "bytes": 58,
+        "sha256": "2003a2953ca6c657d1c71b5e25fd261850d08d946e4b92b89b34c22969e74fea"
+      },
+      "06-verify-fictional-accounts.sql": {
+        "bytes": 68,
+        "sha256": "5164f3c41e97f6e868145e9553f9ffde46b3e4e4603c212f1f6c2d9a7f925e97"
+      }
+    },
+    "baselineSourceSHA256": "7f82ce0a8dfe4ad60ee62319c636a91c1ee83592c7d479394de83848c0c47623",
+    "sourceMigrations": [
+      {
+        "name": "0000_good_kate_bishop.sql",
+        "sha256": "1303dcf2b4b04af27d9673914b60a10618310a3736f3830a79de0358925788f7"
+      },
+      {
+        "name": "0001_clean_lilith.sql",
+        "sha256": "0d74e03011a869a03837f311fc80336bd2445b393fce306ff392df60077d3e59"
+      },
+      {
+        "name": "0002_goofy_ken_ellis.sql",
+        "sha256": "d257bec5031f2078a7f613f47ef006abf22ee214344fb0ce943f233ebb29a11d"
+      },
+      {
+        "name": "0003_accounts.sql",
+        "sha256": "1e8a630838a11bbe0fefc2b015f2c185c1c8f6c1de36d08ee7dd9d7c600a39a2"
+      },
+      {
+        "name": "0004_owner_guards.sql",
+        "sha256": "5967cfb7356212980dbdb0de55e672e7fd7c5d518b4912d0696c8f41ba7dcc37"
+      },
+      {
+        "name": "0005_owner_recovery.sql",
+        "sha256": "abb0aa4ffe7a75c5c8a1d1bcb5e22bebae9b8025300ebd010a572d157e3ac0d5"
+      },
+      {
+        "name": "0006_owner_email_recovery.sql",
+        "sha256": "1d6091861d0a0450ad75c5bffec1c718aaa3649ca21326f5a9d2120e78bb10e6"
+      },
+      {
+        "name": "0007_account_login_budgets.sql",
+        "sha256": "32c9f88f69bde2da245edcfcd3c105ed61466a52d4ab56bb7ad5ca6680200fc1"
+      },
+      {
+        "name": "0008_publication_budgets.sql",
+        "sha256": "3687f8c7471667d9a33fc241fc35d62c907ae44345fe50450eb794080c8f5d50"
+      },
+      {
+        "name": "0010_passkey_candidate.sql",
+        "sha256": "00047f7f5539cdc31503130199ce31e30d8dbaad1bfc243e177304f394fb02b2"
+      },
+      {
+        "name": "0011_passkey_recovery_resume.sql",
+        "sha256": "56575fdcd4668556c2bba0eb462ac31d3f74343d4adf88f69443f25c79576fa1"
+      }
+    ],
+    "userTables": 14,
+    "explicitIndexes": 12,
+    "privateSeedParametersGenerated": false,
+    "privateExpandedSeedHash": null,
+    "schemaApprovalReceived": false,
+    "hostedSchemaCompatibilityClaimed": false
+  },
+  "assets": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "manifestBodySHA256": "247d203a1a8bae23da38786c073e0367428a8eb3be2f6571c672751732d294f6",
+    "backingFiles": 68,
+    "protectedResponses": 41,
+    "sessionInitiated": false,
+    "uploaded": false,
+    "jwtIncluded": false
+  },
+  "permissionMatrix": {
+    "file": "sidekick/qa/candidates/r6-retained-d1-permissions-2026-12-13.json",
+    "sha256": "266f7e762ca0361b66abf0aa63bf8e76c4f2c3e8bb93234a2f9e74d0296eb517",
+    "individualRoleLiveCompatibilityVerified": false
+  },
+  "stages": {
+    "A": {
+      "preparation": "exact retained handover contract tested",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "exactAccount",
+        "originalWorkerId/name/tag/time",
+        "darkEmptyState",
+        "freshReadContext",
+        "oldWindowsRenewed=false"
+      ],
+      "stop": "Any mismatch, unknown state or expiry."
+    },
+    "B": {
+      "preparation": "primary-source operation matrix complete; no grant request",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "permission",
+        "resourceRestriction",
+        "actualExpiry",
+        "noSecretIncluded"
+      ],
+      "stop": "Unsupported minimum scope, broader summary or failed role capability; no escalation."
+    },
+    "C": {
+      "preparation": "owner-dashboard capacity procedure ready",
+      "liveApproved": false,
+      "nextDecision": true,
+      "expectedReceipt": [
+        "selectedAccount",
+        "actualPlan",
+        "actualD1Count",
+        "shownStorageAndReadWriteUsageOrNotDisplayed",
+        "billingEligibilityNotices",
+        "ownerEvidenceLimits"
+      ],
+      "stop": "Wrong account, unexpected resources, paid/trial/card requirement, unclear eligibility; absent counters stay unknown."
+    },
+    "D": {
+      "preparation": "exact descriptor and ACK/identity/recovery contracts tested; live owner executor not provided",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "newOriginalUuid",
+        "originalCreatedAt",
+        "independentIdentityMatches",
+        "schemaExecuted=false",
+        "bound=false",
+        "mutationAttempts",
+        "noCredentials"
+      ],
+      "stop": "Capacity unverified, collision, missing ACK/time, partial/changed identity; no blind retry/adopt/delete."
+    },
+    "E": {
+      "preparation": "public SQL/source/expected metadata hashes ready; private seed hash remains unresolved",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "ownedUuid",
+        "approvedSqlAndPrivateSeedHashes",
+        "schema/ledger/accountMatches",
+        "optionalSchemasAbsent",
+        "noSecretValues"
+      ],
+      "stop": "Missing exact private seed approval, altered manifest/SQL, unknown internal object or partial initialization; no automatic resume."
+    },
+    "F": {
+      "preparation": "closed DB binding and asset-session permission/expiry review; no live capabilities exercised",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "exactWorkerAndDatabaseIdentity",
+        "manifestMatch",
+        "boundedBucketCounts",
+        "completionTokenReceivedBoolean",
+        "pinnedVersionAssociation",
+        "noJWT"
+      ],
+      "stop": "Unverified individual-role support, JWT lifetime/privacy, wrong manifest/UUID/version; no arbitrary bind/upload."
+    },
+    "G": {
+      "preparation": "accepted sealed fixtures/CPU protocol preserved; retained-controller integration and private provider projection remain held",
+      "liveApproved": false,
+      "expectedReceipt": [
+        "exactVersion/asset/startup/individualCPU",
+        "strictRayCorrelation",
+        "sameD1FloorRoundtrip",
+        "cleanupEvidence"
+      ],
+      "stop": "Missing privacy/calibration, provider individual CPU or exact retained-resource support; no substitute timing/aggregate or paid upgrade."
+    }
+  },
+  "legacyIntegrationHolds": [
+    "r6-isolated-contract.validateWorker assumes original creation >= current scope start; retained identity needs the new anchor, never a backdated start.",
+    "Old isolated envelope helper requires empty arrays while genuine responses have explicit null; apply only the reviewed compatibility rule before any live integration.",
+    "Old cleanup orders Worker deletion first; do not invoke it unchanged for an unbound D1 while retaining this Worker.",
+    "Legacy transports are inert-only and native mutation block remains intact; pure projections are not a provider provenance or execution grant."
+  ],
+  "credentials": {
+    "requested": false,
+    "created": false,
+    "used": false,
+    "bootstrapRetainedByOwner": true,
+    "bootstrapScopeExpiryChanged": false,
+    "bootstrapExpiryDate": "2026-12-13",
+    "revocationConfirmed": false,
+    "recommendation": "Owner revocation when its separately approved troubleshooting purpose ends; do not auto revoke or touch other tokens/OAuth."
+  },
+  "liveExecutorProvided": false,
+  "allNewLiveApprovalsOutstanding": true,
+  "additionalSpendGBP": 0
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "documented-minimum-permissions-not-a-grant",
+  "account": "09bd718f25630e02eba101377080432a",
+  "workerId": "cdc2d1a425e9463581aaaa04bdcc4d42",
+  "workerName": "physiosidekick-r6-qa-1a81541c7dbce790",
+  "workerCreationTimestamp": "2026-12-13T16:54:12.141504Z",
+  "operationMatrix": [
+    {
+      "operation": "Worker identity/dark settings read",
+      "method": "GET",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/workers/cdc2d1a425e9463581aaaa04bdcc4d42",
+      "minimumDocumentedPermission": "Individual Workers Metadata Read-Only",
+      "resourceRestriction": "Only the existing Worker in the isolated account",
+      "residualAuthority": "Metadata/settings read, no code or mutation.",
+      "source": "https://developers.cloudflare.com/api/workers/methods/get/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true
+    },
+    {
+      "operation": "Version list / module-inclusive version read",
+      "method": "GET",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/workers/cdc2d1a425e9463581aaaa04bdcc4d42/versions[/{pinned_version_uuid}?include=modules]",
+      "minimumDocumentedPermission": "Individual Workers Content Read-Only",
+      "resourceRestriction": "Only the existing Worker",
+      "residualAuthority": "Reads code and configuration for this Worker; version IDs must come from approved upload ACK/readback.",
+      "source": "https://developers.cloudflare.com/api/workers/versions/methods/get/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "note": "GET identity accepts metadata-only; version GET permission list does not include that role. No existing versions to read now."
+    },
+    {
+      "operation": "Inactive code/config/D1 binding version upload",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/workers/cdc2d1a425e9463581aaaa04bdcc4d42/versions?deploy=false",
+      "minimumDocumentedPermission": "Individual Workers Editor",
+      "resourceRestriction": "Only the existing Worker",
+      "residualAuthority": "Can change code, bindings and settings of this Worker, including exposure/logging; tool policies restrict authorised use, not bearer authority.",
+      "source": "https://developers.cloudflare.com/api/workers/versions/methods/create/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "bindingFormat": {
+        "type": "d1",
+        "name": "DB",
+        "database_id": "must come from acknowledged and independently verified future D1 proof"
+      },
+      "minimumFreshCheck": "Once separately authorised, first required dark upload/readback using exact sealed floor; no throwaway publish or permission probe now."
+    },
+    {
+      "operation": "Deploy pinned version / roll back traffic",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/scripts/physiosidekick-r6-qa-1a81541c7dbce790/deployments",
+      "minimumDocumentedPermission": "Individual Workers Editor",
+      "resourceRestriction": "Only the existing Worker; fixed script name bridged to fresh exact-ID identity read",
+      "residualAuthority": "Can switch live traffic within this Worker. No DB restoration is a rollback.",
+      "source": "https://developers.cloudflare.com/api/workers/deployments/methods/create/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "strategy": "percentage",
+      "percent": 100
+    },
+    {
+      "operation": "Temporary workers.dev URL switch",
+      "method": "PATCH",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/workers/cdc2d1a425e9463581aaaa04bdcc4d42",
+      "minimumDocumentedPermission": "Individual Workers Editor",
+      "resourceRestriction": "Only the existing Worker",
+      "residualAuthority": "Can enable its public workers.dev URL/settings; separately approved protection and privacy required before true.",
+      "source": "https://developers.cloudflare.com/api/workers/methods/edit/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "bodyExample": {
+        "subdomain": {
+          "enabled": "explicit separately approved boolean",
+          "previews_enabled": false
+        }
+      },
+      "note": "Partial PATCH preserves omitted settings; do not use complete-replacement PUT. No zone/custom-domain route proposed."
+    },
+    {
+      "operation": "Eventual exact Worker deletion",
+      "method": "DELETE",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/workers/cdc2d1a425e9463581aaaa04bdcc4d42",
+      "minimumDocumentedPermission": "Individual Workers Admin",
+      "resourceRestriction": "Only the original Worker ID",
+      "residualAuthority": "Can permanently delete that Worker and versions; use only under fresh narrow cleanup approval.",
+      "source": "https://developers.cloudflare.com/api/workers/methods/delete/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "requestedNow": false,
+      "preferredAlternative": "Owner dashboard under separate cleanup approval; verify ID/name/tag/original time, not name alone; no new API grant merely to delete manually."
+    },
+    {
+      "operation": "Initiate exact 68-file asset session",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/scripts/physiosidekick-r6-qa-1a81541c7dbce790/assets-upload-session",
+      "minimumDocumentedPermission": "Workers Scripts Write",
+      "resourceRestriction": "Isolated account only; no documented individual-Worker role is listed for this endpoint",
+      "residualAuthority": "Broad Workers read/write/code/settings/deletion authority across this isolated account. Individual Admin is not a documented substitute here.",
+      "source": "https://developers.cloudflare.com/api/workers/assets/upload/methods/create-session/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "accountWideDocumented": true,
+      "minimumFreshCheck": "After separate approval only, one session-init POST for exact sealed manifest; keep returned JWT private; no upload/version/deployment implied."
+    },
+    {
+      "operation": "Upload asset buckets / obtain completion token",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/workers/assets/upload?base64=true",
+      "minimumDocumentedPermission": "Provider-issued asset-session JWT",
+      "resourceRestriction": "Provider session/manifest; true scope/expiry enforced by provider, not an arbitrary account token substitution",
+      "residualAuthority": "Upload-session bearer; not safe to give to Work/checker. One-hour provider expiry may outlast local operation.",
+      "source": "https://developers.cloudflare.com/workers/static-assets/direct-upload/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "requestFormat": "multipart/form-data; exact hash-keyed base64 parts and approved Content-Types",
+      "tokenLifetimeSeconds": 3600,
+      "completionTokenLifetimeSeconds": 3600,
+      "revocation": "No supported immediate revocation of upload/completion JWT established. Discard locally at purpose end; do not claim API-token revocation cancels JWTs."
+    },
+    {
+      "operation": "D1 list / exact database metadata",
+      "method": "GET",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/d1/database[/{original_uuid}]",
+      "minimumDocumentedPermission": "D1 Metadata Read",
+      "resourceRestriction": "Entire isolated account; no documented single-database restriction established",
+      "residualAuthority": "Metadata of every D1 in the isolated account. Dashboard inspection preferred now; no token requested.",
+      "source": "https://developers.cloudflare.com/api/d1/methods/get/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true
+    },
+    {
+      "operation": "Create exact disposable D1",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/d1/database",
+      "minimumDocumentedPermission": "D1 Write",
+      "resourceRestriction": "Entire isolated account only",
+      "residualAuthority": "Can create/read/modify/delete all D1 databases in that account, including any later unrelated database.",
+      "source": "https://developers.cloudflare.com/api/d1/methods/create/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "body": {
+        "name": "physiosidekick-r6-db-1a81541c7dbce790",
+        "primary_location_hint": "weur"
+      },
+      "note": "weur is a location hint, not an EU residency guarantee. No jurisdiction/replication change or paid requirement assumed."
+    },
+    {
+      "operation": "Exact UUID metadata/schema SELECT",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/d1/database/{original_uuid}/query",
+      "minimumDocumentedPermission": "D1 Read",
+      "resourceRestriction": "Entire isolated account; fixed UUID/query allowlist only in owner procedure",
+      "residualAuthority": "Can read rows from every D1 in isolated account; never original shared account. No record reads in this assignment.",
+      "source": "https://developers.cloudflare.com/api/d1/methods/query/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "note": "Metadata GET/list can use narrower D1 Metadata Read; SQL query needs Read. Existing D1 Write also includes needed operations, but is separately approved."
+    },
+    {
+      "operation": "Exact fictional schema/seed write",
+      "method": "POST",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/d1/database/{original_uuid}/query",
+      "minimumDocumentedPermission": "D1 Write",
+      "resourceRestriction": "Entire isolated account only; approved SQL hashes/UUID bind local behaviour",
+      "residualAuthority": "SQL writes/reads/deletion authority beyond this one DB; no database-only credential isolation claimed.",
+      "source": "https://developers.cloudflare.com/api/d1/methods/query/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true,
+      "note": "Creation approval never grants schema/seed execution. No application migrations/optionals."
+    },
+    {
+      "operation": "Delete owned disposable D1",
+      "method": "DELETE",
+      "path": "/accounts/09bd718f25630e02eba101377080432a/d1/database/{original_uuid}",
+      "minimumDocumentedPermission": "D1 Write",
+      "resourceRestriction": "Entire isolated account only",
+      "residualAuthority": "Permanently deletes DB/data. Exact original UUID/time/ACK and fresh reviewed dependency proof required.",
+      "source": "https://developers.cloudflare.com/api/d1/methods/delete/",
+      "liveCompatibilityVerified": false,
+      "ownerOnly": true
+    }
+  ],
+  "credentialPolicies": {
+    "newCredentialsRequestedOrCreated": false,
+    "currentBootstrapToken": "retained per owner, same existing expiry 13 December and isolated Workers Scripts Write scope; no reuse approved for these proposed operations",
+    "normalOperatorWindows": "D1 creation proposed 15 minutes normal / 30 minutes total, separate schema maximum 15 minutes; later fixture windows remain separately approved, bounded and source-pinned.",
+    "credentialExpiry": "Shortest supported explicit provider expiry sufficient for separately approved operation. If only date granularity, review and separately approve exact displayed expiry/residual exposure before creation; never silently choose 7 days/no expiration.",
+    "newCredentialRevocation": "Owner revokes each newly approved token as soon as its specific purpose ends. Do not revoke/modify unrelated tokens/default OAuth.",
+    "existingBootstrapRevocation": "Not confirmed; recommend owner revocation when its separately authorised troubleshooting purpose ends. Do not automatically revoke.",
+    "secrets": "Only owner-local hidden input/anonymous pipes/in-memory handlers. Never chat, Work, argv, environment variables, history, Git, diagnostic receipts or shared logs."
+  },
+  "limits": {
+    "documentedFreeDatabases": 10,
+    "documentedFreePerDBBytes": 500000000,
+    "documentedFreeAccountStorageBytes": 5000000000,
+    "documentedFreeRowsReadPerDay": 5000000,
+    "documentedFreeRowsWrittenPerDay": 100000,
+    "accountSpecificCountersVerified": false,
+    "sources": [
+      "https://developers.cloudflare.com/d1/platform/limits/",
+      "https://developers.cloudflare.com/d1/platform/pricing/"
+    ],
+    "units": "Provider docs label MB/GB; numeric byte fields are decimal reference conversions, not observed account counters."
+  },
+  "databaseSpecificIAMClaim": "No primary source reviewed establishes individual-D1 token scoping. Treat D1 permissions as account-wide; do not imply wrapper UUID validation narrows the credential itself.",
+  "allLiveApprovalsOutstanding": true
+}
