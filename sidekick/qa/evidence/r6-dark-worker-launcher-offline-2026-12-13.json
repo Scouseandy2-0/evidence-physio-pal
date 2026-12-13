@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "kind": "r6-dark-worker-launcher-offline",
+  "runAt": "2026-12-13T15:31:02.435Z",
+  "pass": 34,
+  "fail": 0,
+  "nativeMacExecution": false,
+  "linuxRuntimePathFixtureOnly": true,
+  "liveActions": 0,
+  "credentialsRequested": 0,
+  "results": [
+    {
+      "name": "Bash syntax valid",
+      "pass": true
+    },
+    {
+      "name": "NODE_OPTIONS rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "NODE_PATH rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "CLOUDFLARE_API_TOKEN rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "CF_API_TOKEN rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "WRANGLER_API_BASE_URL rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "DYLD_INSERT_LIBRARIES rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "LD_PRELOAD rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "PERL5OPT rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "PSK_R6_OVERRIDE rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "PSK_DARK_TOKEN rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "BASH_ENV rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "ENV rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "NODE_TLS_REJECT_UNAUTHORIZED rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "SSL_CERT_FILE rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "SSL_CERT_DIR rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "OPENSSL_CONF rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "OPENSSL_MODULES rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "SSLKEYLOGFILE rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "HTTP_PROXY rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "HTTPS_PROXY rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "ALL_PROXY rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "NO_PROXY rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "https_proxy rejected before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "non-privileged shell cannot invoke launcher",
+      "pass": true
+    },
+    {
+      "name": "unknown action denied without credential prompt",
+      "pass": true
+    },
+    {
+      "name": "missing adjacent core stops before runtime",
+      "pass": true
+    },
+    {
+      "name": "runtime-path fixture verifies exact source/syntax without opening state or network",
+      "pass": true
+    },
+    {
+      "name": "package-only check creates no operation journal",
+      "pass": true
+    },
+    {
+      "name": "source drift refused before runtime or prompt",
+      "pass": true
+    },
+    {
+      "name": "pre-existing home without operation cannot reconcile or request token",
+      "pass": true
+    },
+    {
+      "name": "no-TTY create performs local preparation only and never requests a credential",
+      "pass": true
+    },
+    {
+      "name": "entry avoids Bash 4-only variable test and expansion features",
+      "pass": true
+    },
+    {
+      "name": "secret transported by builtin pipe to clean environment, never argv/environment field",
+      "pass": true
+    }
+  ]
+}
