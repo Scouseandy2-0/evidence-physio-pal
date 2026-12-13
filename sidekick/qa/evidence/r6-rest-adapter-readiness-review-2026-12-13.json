@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-13",
+  "kind": "r6-adapter-offline-readiness-review",
+  "startingRemoteVerified": "4401336bf076ba5889da131e2a20ee8125ace1c4",
+  "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+  "sourceSHA256": {
+    "sidekick/scripts/r6-fixture-rest-adapter.mjs": "043c6b5407bba9c30fe3a3b8b294160ca75f3830d7fd4764b0efcec46a797a3d",
+    "sidekick/scripts/r6-cpu-projection.mjs": "6cc447a0d8936df1f1ac80d9762f98fded36340aac6bba75e6686d1d92a0905c",
+    "sidekick/scripts/r6-owner-fixture-held.sh": "e04e6c2bf043d3c6075bfa38c8c914bcfcacfce47bf0ee545443c55fd7054db7",
+    "sidekick/scripts/r6-fixture-operation-policy.mjs": "fec4092812f65825e456aa0fd61397ce6b1c9de303204693c32df42f6501961a",
+    "sidekick/scripts/prepare-r6-hosted-fixture.mjs": "58fcf9b1b781134b10c4999c6e71fe6bce1abfb8982460305c78dd115f112d88",
+    "sidekick/scripts/check-r6-hosted.mjs": "3d5a47c11878d35fd4f032a77fd301ab9c26d2d299c3080e3da4483c806eb36c",
+    "sidekick/scripts/r6-cloudflare-readonly-preflight.mjs": "17a360d647a3b71cba12229e34e2591d18ffe14306699ed1aae2b931f8992560",
+    "sidekick/scripts/r6-owner-product-readonly.sh": "d764733586b09c459fc0125e7e10d2f50a8c826c6018b72e0623032ba77b81df",
+    "sidekick/qa/check-r6-fixture-rest-adapter.mjs": "80e571c943fd0dba2c4fab1d5a0a980f0dcdadae9b4469c2035b703503dba935",
+    "sidekick/qa/check-r6-cpu-projection.mjs": "44e0adca422fb0632dc7d81d6d3c51b2274dc5e4ce045ca9bbd6b8b4fa0e3ab2"
+  },
+  "sealedModules": {
+    "candidate": {
+      "mainModule": "index.mjs",
+      "modules": {
+        "index.mjs": {
+          "bytes": 423,
+          "sha256": "f7bdf0485ae6f20ef65882eef484ac3cae57e4d067461b5d4b14143ce6dd5c11"
+        },
+        "protected-core.mjs": {
+          "bytes": 4177525,
+          "sha256": "01c6a019f727c65cbcf1ac1b3a6c2f1637ad91df031689266c9bf5a1d36bd3e5"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      }
+    },
+    "rollback": {
+      "mainModule": "index.mjs",
+      "modules": {
+        "index.mjs": {
+          "bytes": 337,
+          "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+        },
+        "protected-core.mjs": {
+          "bytes": 2663044,
+          "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+        },
+        "career-api.mjs": {
+          "bytes": 5032,
+          "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+        }
+      }
+    }
+  },
+  "backingFiles": 68,
+  "protectedOverlays": 41,
+  "compressedModuleUpperBoundBytes": 2783214,
+  "internalCompressedGuardBytes": 3145728,
+  "originalHeadroomBytes": 362514,
+  "adapterInWorkerPackage": false,
+  "applicationRebuilt": false,
+  "applicationRegressionRepeated": false,
+  "preservedApplicationRegression": {
+    "passed": 1065,
+    "failed": 0,
+    "skipped": 2
+  },
+  "focused": {
+    "adapter": {
+      "date": "2026-12-13",
+      "kind": "r6-rest-adapter-inert-integration",
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        "complete simulated adapter: floor/candidate traffic and same-DB callbacks, 68 assets, cleanup",
+        "read_not_approved",
+        "namespace_collision",
+        "wrong_account",
+        "worker_collision",
+        "database_collision",
+        "no_database_slot",
+        "storage_full",
+        "incomplete_inventory",
+        "schema_not_approved",
+        "resources_not_approved",
+        "live_transport_cannot_bypass_readiness",
+        "readiness_gate_no_mutations",
+        "existing_database_returned",
+        "seed_partial_failure",
+        "wrong_migration_journal",
+        "optional_table_present",
+        "unknown_asset_hash",
+        "asset_completion_lost",
+        "wrong_version_database",
+        "wrong_stored_code",
+        "optional_capability_activation",
+        "logging_changed",
+        "asset_attachment_missing",
+        "startup_missing",
+        "startup_over_limit",
+        "wrong_active_version",
+        "split_traffic",
+        "expired_after_inventory",
+        "expired_after_db_create",
+        "worker_create_lost_ack",
+        "database_create_lost_ack",
+        "partial_asset_upload",
+        "failed_floor_upload",
+        "failed_candidate_upload",
+        "traffic_ack_lost",
+        "credential_expires",
+        "terminal_interrupt",
+        "network_interrupt",
+        "provider_malformed",
+        "ambiguous worker deletion can reconcile absence without repeating DELETE",
+        "ambiguous DB deletion can reconcile absence without repeating DELETE",
+        "worker_still_present",
+        "database_still_present",
+        "remaining_dependency",
+        "cleanup_not_approved",
+        "lookalike names do not confer ownership or deletion rights",
+        "hash corruption in copied asset fails before module upload",
+        "copied module corruption fails exact pin",
+        "wrong release rejected before provider request",
+        "journal rejects secret-bearing extra fields and survives reopen",
+        "torn journal is a manual hold, not a new run",
+        "modified journal hash cannot be silently accepted",
+        "world-readable journal is refused",
+        "REST credentials stay in correct headers; no redirect or URL tokens",
+        "REST endpoint/account and product overrides denied before fetch",
+        "native transport rejects all main/lookalike writes and arbitrary SQL before fetch",
+        "native transport binds acknowledged IDs, exact SQL, and refuses replay",
+        "REST raw provider errors never escape, 403 not retried",
+        "REST response output bounded",
+        "REST timeout aborts instead of retrying",
+        "REST malformed JSON is bounded STOP",
+        "no real network or child process attempts"
+      ],
+      "failures": [],
+      "networkAttempts": 0,
+      "cliAttempts": 0,
+      "realCloudflareExecuted": false,
+      "liveExecutionReady": false,
+      "applicationRegressionRepeated": false,
+      "scope": "Complete implemented management sequence with inert provider responses and simulated journey callbacks. Not independent human/security review, real API compatibility, actual hosted CPU or HTTP acceptance."
+    },
+    "cpuProjection": {
+      "date": "2026-12-13",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        "individual CPU 0 is valid rounded-under-1ms, both exact versions correlated",
+        "raw_headers",
+        "raw_url",
+        "client_ip",
+        "wall_time_substitution",
+        "percentile_substitution",
+        "wrong_worker",
+        "wrong_version",
+        "missing_sample",
+        "duplicate_sample",
+        "cpu_limit_exceeded",
+        "negative_cpu",
+        "non_numeric_cpu",
+        "failed_invocation"
+      ],
+      "failures": [],
+      "networkRequests": 0,
+      "scope": "Pure field-projection validator; no provider log collection, logging enablement, hosted CPU or approval claimed."
+    },
+    "heldLauncher": {
+      "date": "2026-12-13",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        "Clean startup emits only a held receipt; no secret prompt or runtime starts",
+        "NODE_OPTIONS rejected before any secret or Node/CLI execution",
+        "NODE_PATH rejected before any secret or Node/CLI execution",
+        "BASH_ENV rejected before any secret or Node/CLI execution",
+        "ENV rejected before any secret or Node/CLI execution",
+        "CLOUDFLARE_API_TOKEN rejected before any secret or Node/CLI execution",
+        "CF_API_BASE_URL rejected before any secret or Node/CLI execution",
+        "SSL_CERT_FILE rejected before any secret or Node/CLI execution",
+        "Unprivileged startup refused"
+      ],
+      "networkRequests": 0,
+      "credentialsEntered": false,
+      "scope": "Held launcher only; not a write-capable secret-entry launcher or proof against a compromised OS/Terminal."
+    },
+    "existingPolicy": {
+      "date": "2026-12-13",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        "wrong release",
+        "main Worker",
+        "unrelated Worker",
+        "existing Worker collision",
+        "incomplete inventory",
+        "unverified capacity",
+        "no database slot",
+        "expired plan",
+        "over-hour plan",
+        "wrong immutable module set",
+        "resource and schema approvals remain separate",
+        "arbitrary operations and a second create are refused",
+        "all existing DB IDs are rejected, not only main",
+        "wrong created name and wrong metadata block seeding",
+        "wrong schema bytes and foreign DB refused",
+        "upload requires verified fictional schema/identities",
+        "swapped wrapper/module pins, missing assets or main name cannot upload",
+        "wrong version identity and premature route refused",
+        "normal round trip requires observed exact active IDs",
+        "failure stops normal work; cleanup remains available after cutoff",
+        "cleanup cannot delete a Worker that was never attempted",
+        "lost create acknowledgement can recover only exact fresh DB, no create retry",
+        "plan mutation outside class cannot broaden captured target"
+      ],
+      "failures": [],
+      "realCLIInvoked": false,
+      "networkRequests": 0,
+      "scope": "Logical operation policy only; live adapter/integration/security acceptance remain open."
+    }
+  },
+  "firstRun": {
+    "passed": 56,
+    "failed": 2,
+    "skipped": 0,
+    "evidencePreserved": true,
+    "correction": "Repeated cleanup test expected first ambiguous-delete HOLD to persist after subsequent absence-only readback; assertions now require verified absence with no repeated DELETE."
+  },
+  "realCloudflareExecuted": false,
+  "oauthChanged": false,
+  "credentialsRequested": false,
+  "remoteMutations": 0,
+  "additionalSpendGBP": 0,
+  "liveExecutionReady": false,
+  "fullAssignmentComplete": false,
+  "heldBeforeCredentials": true,
+  "remaining": [
+    "Current Free plan/daily quotas and complete namespace/dependency coverage",
+    "Confidential individual hosted CPU collection route; no logging enablement",
+    "Independent security review and complete pinned live secret-entry launcher",
+    "Separate credentials/resources/schema/measurement/execution approvals"
+  ],
+  "workAllowanceAvailable": false
+}

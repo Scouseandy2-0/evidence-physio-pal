@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "Clean startup emits only a held receipt; no secret prompt or runtime starts",
+    "NODE_OPTIONS rejected before any secret or Node/CLI execution",
+    "NODE_PATH rejected before any secret or Node/CLI execution",
+    "BASH_ENV rejected before any secret or Node/CLI execution",
+    "ENV rejected before any secret or Node/CLI execution",
+    "CLOUDFLARE_API_TOKEN rejected before any secret or Node/CLI execution",
+    "CF_API_BASE_URL rejected before any secret or Node/CLI execution",
+    "SSL_CERT_FILE rejected before any secret or Node/CLI execution",
+    "Unprivileged startup refused"
+  ],
+  "networkRequests": 0,
+  "credentialsEntered": false,
+  "scope": "Held launcher only; not a write-capable secret-entry launcher or proof against a compromised OS/Terminal."
+}
