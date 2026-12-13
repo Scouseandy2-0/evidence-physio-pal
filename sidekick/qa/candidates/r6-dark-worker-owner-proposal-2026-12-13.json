@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "reviewed-dark-worker-owner-proposal-not-executed",
+  "implementationCommit": "58a82cd131229e2be2117646cfecfd549d846bee",
+  "sourcePins": {
+    "sidekick/scripts/r6-owner-dark-worker.mjs": "e6085b49a0c1b674856afd91b6b882646e53a4a9edeead3c7dbf56cfa39d326f",
+    "sidekick/scripts/r6-owner-dark-worker.sh": "eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0",
+    "sidekick/qa/r6-dark-worker-offline.mjs": "1cfb9cbc31b4ec0430d14acd0488fb319fa3843f76bc05ef8441b341e2114407",
+    "sidekick/qa/r6-dark-worker-launcher-offline.mjs": "81c705ef290aa9f99eeade808a43e6a6f7954118c3c8ae105638bba4e7004e07"
+  },
+  "accountId": "09bd718f25630e02eba101377080432a",
+  "accountName": "PhysioSidekick R6 Disposable QA",
+  "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+  "prospectiveHostname": "physiosidekick-r6-qa-1a81541c7dbce790.physiosidekick-r6-disposable-qa.workers.dev",
+  "create": {
+    "method": "POST",
+    "origin": "https://api.cloudflare.com",
+    "path": "/client/v4/accounts/09bd718f25630e02eba101377080432a/workers/workers",
+    "body": {
+      "name": "physiosidekick-r6-qa-1a81541c7dbce790",
+      "tags": [
+        "psk-r6-dcc9140c363b371dd6a19697ed32a993"
+      ],
+      "subdomain": {
+        "enabled": false,
+        "previews_enabled": false
+      },
+      "observability": {
+        "enabled": false
+      },
+      "logpush": false,
+      "tail_consumers": []
+    },
+    "bodySHA256": "0d619a2be68ea7d1f8a57c124c3451bcffa3ff7aa71f957fb09bb31b197e8d8d"
+  },
+  "credential": {
+    "type": "User API token, one Account policy",
+    "permissionAPIName": "Workers Scripts Write",
+    "legacyDashboardMapping": "Account > Workers Scripts > Edit",
+    "resources": "Include only account 09bd718f25630e02eba101377080432a",
+    "readbackVerifiedSeparately": true,
+    "deletePermissionVerifiedSeparately": true,
+    "residualAuthority": "All Workers within this isolated account, including content reads and upload/deployment/deletion/URL/logging configuration capability. The tool allowlist does not narrow the bearer itself. No resource-specific create grant exists before creation.",
+    "proposedExpiry": "Custom 13 December 2026, dashboard end-of-day GMT; revoke on purpose completion and no later than the original 30-minute lifecycle. No creation if expiry/restriction cannot be confirmed.",
+    "secretNeverToWork": true
+  },
+  "windows": {
+    "creationMs": 900000,
+    "reconcileCleanupMs": 1800000,
+    "absoluteExecutionCutoff": "2026-12-13T23:59:00.000Z",
+    "latestStartForWholeWindow": "2026-12-13T23:29:00.000Z",
+    "immutableFrom": "first local preparation before credential prompt",
+    "automaticCleanupOrRenewal": false
+  },
+  "approvalsReceived": {
+    "credential": false,
+    "create": false,
+    "cleanup": false
+  },
+  "liveExecuted": false,
+  "outOfScope": [
+    "D1 creation",
+    "schema execution",
+    "asset session or upload",
+    "application/fixture version upload",
+    "Worker or preview URL enablement",
+    "logging/telemetry activation",
+    "live testing",
+    "other accounts or projects"
+  ],
+  "ownerGuide": "R6-DARK-WORKER-OWNER-PROCEDURE-2026-12-13.md"
+}

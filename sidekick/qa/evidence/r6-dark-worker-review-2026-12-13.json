@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "targeted-owner-only-dark-bootstrap-review",
+  "status": "offline-reviewed-awaiting-separate-owner-approvals",
+  "remoteIndependentlyVerified": "31552e2d92e856faae871539a689d5c4ae3cf4c3",
+  "preservedGateACommit": "d624dde22fee89091e7e3c49f47a4993b8317243",
+  "implementationCommit": "58a82cd131229e2be2117646cfecfd549d846bee",
+  "pins": {
+    "sidekick/scripts/r6-owner-dark-worker.mjs": "e6085b49a0c1b674856afd91b6b882646e53a4a9edeead3c7dbf56cfa39d326f",
+    "sidekick/scripts/r6-owner-dark-worker.sh": "eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0",
+    "sidekick/qa/r6-dark-worker-offline.mjs": "1cfb9cbc31b4ec0430d14acd0488fb319fa3843f76bc05ef8441b341e2114407",
+    "sidekick/qa/r6-dark-worker-launcher-offline.mjs": "81c705ef290aa9f99eeade808a43e6a6f7954118c3c8ae105638bba4e7004e07"
+  },
+  "canonicalApprovedBodySHA256": "0d619a2be68ea7d1f8a57c124c3451bcffa3ff7aa71f957fb09bb31b197e8d8d",
+  "target": {
+    "account": "09bd718f25630e02eba101377080432a",
+    "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "tag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+    "sharedAccountForbidden": "671951196d158c64338d275cbf853653"
+  },
+  "verification": {
+    "coreScenarios": 78,
+    "launcherChecks": 34,
+    "finalFailures": 0,
+    "realProviderCalls": 0,
+    "fictionalCredentialsOnly": true,
+    "nativeMacExecution": false,
+    "launcherRuntimeFixture": "Only fixed Node search paths substituted in a temporary Linux fixture; owner launcher untouched. Actual source checks, startup guards, pins and syntax exercised. No credential prompt reached.",
+    "initialDevelopmentRun": "Initial development 69/0 retained. Independent fractional-identity challenge reproduced 77 pass / 1 fail on the first implementation; failing receipt retained. Corrected final core: 78 pass / 0 fail; launcher: 34 pass / 0 fail. No full application regression.",
+    "exploratoryHolds": [
+      "Relative launcher invocation refused before runtime as designed.",
+      "Clean-environment absolute package check held: this Work Node lives outside the permitted Mac installation paths; no dependency installed or path widened.",
+      "The Bash 4 variable-presence test was replaced before final launcher verification to retain Mac Bash 3 syntax compatibility; native Mac execution remains outstanding."
+    ]
+  },
+  "securityCorrections": [
+    "Verify DELETE acknowledgement using its documented envelope without requiring result. Uncertain ACK remains a stop; subsequent exact-ID readback only.",
+    "Guard against restart time preceding durable events; preserve UTC/monotonic deadlines.",
+    "Bind original journal to exact bootstrap source SHA as well as target/body/windows.",
+    "Reject unreviewed Worker fields rather than silently ignore possible integrations.",
+    "Abort unused 404 response bodies and bound the complete response deadline and size.",
+    "Reject runtime/credential/TLS/proxy overrides before external runtimes and hidden entry; token travels only via anonymous pipe.",
+    "Compare full fractional creation instants to nine digits; do not collapse distinct nanoseconds into JavaScript milliseconds. Keep raw provider timestamps.",
+    "If private finalisation fails after live execution may have begun, report unknown mutation count rather than false zero; print the final receipt only after journal finalisation."
+  ],
+  "ownerOnlyCredential": {
+    "type": "User API token, one Account policy",
+    "permissionAPIName": "Workers Scripts Write",
+    "legacyDashboardMapping": "Account > Workers Scripts > Edit",
+    "resources": "Include only account 09bd718f25630e02eba101377080432a",
+    "readbackVerifiedSeparately": true,
+    "deletePermissionVerifiedSeparately": true,
+    "residualAuthority": "All Workers within this isolated account, including content reads and upload/deployment/deletion/URL/logging configuration capability. The tool allowlist does not narrow the bearer itself. No resource-specific create grant exists before creation.",
+    "proposedExpiry": "Custom 13 December 2026, dashboard end-of-day GMT; revoke on purpose completion and no later than the original 30-minute lifecycle. No creation if expiry/restriction cannot be confirmed.",
+    "secretNeverToWork": true
+  },
+  "windows": {
+    "creationMs": 900000,
+    "reconcileCleanupMs": 1800000,
+    "absoluteExecutionCutoff": "2026-12-13T23:59:00.000Z",
+    "latestStartForWholeWindow": "2026-12-13T23:29:00.000Z",
+    "immutableFrom": "first local preparation before credential prompt",
+    "automaticCleanupOrRenewal": false
+  },
+  "evidenceLimits": [
+    "No genuine Cloudflare compatibility or permissions demonstrated by inert tests.",
+    "No atomic provider lock or complete reverse dependency inventory. Exclusive owner operation in the new account is an explicit assumption.",
+    "No versions plus null/absent deployed_on proves no runnable application at readback. No Cron mutation exists; separate schedule API/full namespace census is not represented as verified.",
+    "Readback requires explicit dark flags and all returned references empty; missing/unknown evidence stops.",
+    "Existing OS/installed Node and absence of a compromised same-user process are trusted. Node version/path/runtime stability checked, not external vendor binary attestation.",
+    "No actual allowance counters available. No usage values inferred."
+  ],
+  "preserved": {
+    "applicationPass": 1065,
+    "applicationFail": 0,
+    "applicationSkip": 2,
+    "priorFocusedSuccessfulExecutions": 222,
+    "localRehearsalCallsEach": [
+      247,
+      247
+    ],
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "backingAssets": 68,
+    "protectedOverlays": 41,
+    "rebuild": false,
+    "nativeRESTWriteBlockChanged": false,
+    "sourceGraphChanged": false,
+    "workerModuleBytesAdded": 0,
+    "sealedCompressedBound": 2783214,
+    "isolatedFixtureConservativeBound": 2786099,
+    "internalGuardBytes": 3145728,
+    "isolatedFixtureHeadroom": 359629
+  },
+  "actualActions": {
+    "credentialRequests": 0,
+    "credentialCreations": 0,
+    "liveCloudflareCalls": 0,
+    "resourceChanges": 0,
+    "deployments": 0,
+    "additionalSpendGBP": 0
+  },
+  "separateApprovals": [
+    "one isolated-account owner-local token with disclosed full residual authority and expiry",
+    "one exact dark empty Worker creation and independent readback",
+    "one bounded owner-only exact acknowledged-ID cleanup plus read-only reconciliation; no uncertain mutation retry"
+  ],
+  "officialSources": [
+    "https://developers.cloudflare.com/api/workers/methods/create/",
+    "https://developers.cloudflare.com/api/workers/methods/get/",
+    "https://developers.cloudflare.com/api/workers/methods/list/",
+    "https://developers.cloudflare.com/api/workers/versions/methods/list/",
+    "https://developers.cloudflare.com/api/workers/methods/delete/",
+    "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+    "https://developers.cloudflare.com/fundamentals/api/reference/permissions/"
+  ],
+  "wireBodySHA256": "09cb3d6641ab13527cfae02676e32b858572e31ab48f3cf42c3f234756722bc4",
+  "packageReview": {
+    "fourInvocationSyntaxChecks": true,
+    "entryAndCorePinsMatch": true,
+    "originalCanonicalBodyMatches": true,
+    "allApprovalFieldsFalse": true,
+    "existingNativeTransportAndReleaseGitDiffEmpty": true,
+    "verificationDoesNotExecuteLiveCommands": true
+  }
+}

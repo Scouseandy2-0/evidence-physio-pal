@@ -1,0 +1,58 @@
+PhysioSidekick R6 — definitive owner commands — 13 December 2026
+
+Read R6-DARK-WORKER-OWNER-PROCEDURE-2026-12-13.md.
+Only PACKAGE CHECK is offline. Do not run the other commands until their separate approvals are recorded.
+No token belongs in this file, shell command, chat, screenshot or environment variable.
+
+PACKAGE CHECK: local only, no network/token/private operation
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Dark-Worker-Preparation/Owner/r6-owner-dark-worker.sh" --check-package
+
+CREATE: HELD until separate credential, exact creation and lifecycle approvals
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Dark-Worker-Preparation/Owner/r6-owner-dark-worker.sh" --approved-create
+
+RECONCILE: HELD until approved; read-only original ID/window only
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Dark-Worker-Preparation/Owner/r6-owner-dark-worker.sh" --approved-reconcile
+
+CLEANUP: HELD until separately approved; one exact owned-ID delete only
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == eab62386e1edc8ac87ccafd1960f2f75bb5c3480ee649385c00484efa4036dd0 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Dark-Worker-Preparation/Owner/r6-owner-dark-worker.sh" --approved-cleanup
+
