@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-13",
+  "kind": "successful-owner-operated-management-access-independently-reconciled",
+  "checkpoint": "5672c2ec7b119252e7dc1b4eeeaa0bdfe13d9649",
+  "source": "Owner-pasted sanitised success object from separately approved corrected Mac run; Work did not execute Cloudflare or receive credentials",
+  "receiptPath": "qa/evidence/owner-preflight-success-receipt-2026-12-13.json",
+  "receiptFileSHA256": "a7b7f394dd23d7e125aae17b9d4a6dd5e31178ffbe173bf97ee6c94d3165333c",
+  "actualHostedRead": true,
+  "logicalStagesCompleted": [
+    "deployment_status",
+    "version_view",
+    "d1_schema"
+  ],
+  "deployment": {
+    "version": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+    "percentage": 100,
+    "matchesAcceptedIncumbent": true
+  },
+  "bindings": {
+    "pinnedDatabaseMatches": true,
+    "assetsBindingPresent": true,
+    "bothBillingFlagsFalse": true,
+    "fullBindingRuntimeInventoryRevalidatedByThisReceipt": false,
+    "historicalImmutableIncumbentEvidence": "qa/evidence/nonanatomy-core-protected-promotion-2026-12-11.json",
+    "notAssumed": "ASSETS binding presence is not a 68-file R6 upload or overlay inventory."
+  },
+  "schemaReconciliation": {
+    "expectedPlanPath": "qa/candidates/billing-operational-migration-plan-2026-12-12.json",
+    "expectedPlanSHA256": "7f82ce0a8dfe4ad60ee62319c636a91c1ee83592c7d479394de83848c0c47623",
+    "migrationNamesMatchExactAllowlistOrder": true,
+    "migrationNamesCount": 11,
+    "rejected0009AbsentFromJournal": true,
+    "matchingBillingSchemaObjects": [
+      {
+        "type": "index",
+        "name": "memberships_stripe_customer_id_unique",
+        "table": "memberships",
+        "sqlSHA256": "36e2f737421793b1883792f3c20d14e495d2712c75e2443a0f88671b869ebd2f"
+      },
+      {
+        "type": "table",
+        "name": "memberships",
+        "table": "memberships",
+        "sqlSHA256": "c5df82dea73ffa332a242563636cdd7fa27b34614d223a856fddaa8cbd556773"
+      },
+      {
+        "type": "table",
+        "name": "billing_events",
+        "table": "billing_events",
+        "sqlSHA256": "aa29cd82e0c1133431ad01a97e9ee2036cfc76fe115528a44a6e5f51882d1022"
+      }
+    ],
+    "exactDDLByteHashesMatch": true,
+    "hashNormalizationApplied": false,
+    "fullSchemaCompatibilityEstablished": false,
+    "limits": [
+      "Only migration names were read; migration-file content/checksum history is not verified by those names.",
+      "Only memberships/billing_events objects and index were included; other tables/triggers/constraints or career schema are not fully inventoried.",
+      "Matching this existing predecessor does not approve or apply proposed billing migration 0013, career SQL or warning/recovery schemas."
+    ]
+  },
+  "ownerApprovals": {
+    "twoTemporaryReadTokensProvisionedByOwner": true,
+    "correctedOneRunApprovedAndConsumed": true,
+    "tokensRetainedForTroubleshootingByExplicitOwnerInstruction": true,
+    "retainUntil": "2026-12-13 23:59 GMT",
+    "priorDeleteAfterFirstAttemptRequestSuperseded": true,
+    "automaticFurtherReadsOrRetriesApproved": false,
+    "newTokenCreationOrScopeChangesApproved": false
+  },
+  "R6": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "source": "c3ed39fb4380589f3733b6eed448df89f686faae",
+    "candidateModules": {
+      "index.mjs": {
+        "bytes": 423,
+        "sha256": "f7bdf0485ae6f20ef65882eef484ac3cae57e4d067461b5d4b14143ce6dd5c11"
+      },
+      "protected-core.mjs": {
+        "bytes": 4177525,
+        "sha256": "01c6a019f727c65cbcf1ac1b3a6c2f1637ad91df031689266c9bf5a1d36bd3e5"
+      },
+      "career-api.mjs": {
+        "bytes": 5032,
+        "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+      }
+    },
+    "compatibleFloorModules": {
+      "index.mjs": {
+        "bytes": 337,
+        "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+      },
+      "protected-core.mjs": {
+        "bytes": 2663044,
+        "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+      },
+      "career-api.mjs": {
+        "bytes": 5032,
+        "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+      }
+    },
+    "applicationRebuilt": false,
+    "compressedUpperBoundBytes": 2783214,
+    "internalGuardBytes": 3145728,
+    "headroomBytes": 362514,
+    "hostedAccepted": false,
+    "staged": false,
+    "promoted": false,
+    "activated": false,
+    "candidateFloorIsNotExistingCoreRollback": true
+  },
+  "remainingHostedProgramme": {
+    "sealedDecisionRef": "release/r6-hosted-verification-decision-2026-12-12.json",
+    "sealedDecisionSHA256": "aaeb1ab4e8a451bae1baf9be772e2f0a49f627fccaf51a8600575e2c0907f005",
+    "scopeUnchanged": {
+      "disposableWorkers": 1,
+      "disposableD1Databases": 1,
+      "maximumLifetimeMinutes": 60,
+      "backingFiles": 68,
+      "protectedOverlays": 41,
+      "fictionalAccounts": 2,
+      "mainMutations": 0
+    },
+    "requiredAcceptance": [
+      "Exact sealed candidate/floor modules and asset attachments, no application rebuild.",
+      "Current Free-capacity check before creation; historic 7/10 database count is not a reservation.",
+      "Default-off optional flags, both ordinary fictional sign-ins, account isolation and stale-write rejection.",
+      "Hosted startup/individual CPU and full protected HEAD/GET inventory.",
+      "Exact same-disposable-D1 candidate/floor continuity and fixture cleanup.",
+      "Career/provider phases, any schema use, staging, promotion and each activation require separate approvals."
+    ],
+    "currentOperationalBlocker": "The existing premium R2 fixture preparer/checker/controller is not R6-ready and cannot be executed unchanged.",
+    "controllerDifferences": [
+      "Old premium preparer pins R2 release d8d3a02e... and 38 overlays, not exact R6/41.",
+      "Old premium controller resolves npx and extracts an existing OAuth token using auth token; it does preserve that existing authentication during cleanup. It is not the explicit per-operation product-token route now in use.",
+      "The earlier core controller, separately, contains logout/revocation cleanup; do not copy that path or run it against the repaired default session.",
+      "Required next local work: adapt only the isolated R6 fixture controller and checker, preserving exact sealed modules; prove strict resource/credential/cleanup boundaries offline before requesting any mutation approval."
+    ],
+    "notRequestedNow": [
+      "New write credentials or broadened read-token scopes",
+      "Disposable resource creation/schema execution",
+      "Inactive staging or promotion",
+      "Provider/career/passkey/billing activation"
+    ]
+  },
+  "verificationReused": {
+    "applicationPasses": 1065,
+    "applicationFailures": 0,
+    "existingApplicationSkips": 2,
+    "fullRegressionRerun": false,
+    "acceptedHostedPilotsRepeated": false,
+    "nativePackRegenerated": false
+  },
+  "limitations": [
+    "Fresh management readback belongs to owner Mac route. Work network restriction is not proven resolved.",
+    "This is actual scoped provider readback, not R6 hosted runtime/CPU or end-to-end OpenAlex/Crossref functionality.",
+    "Receipt localCredentialRefreshPossible/localCLILogWritesPossible fields are conservative capability warnings, not observations of cache refresh or disk writes.",
+    "Read-only tokens are insufficient authority to provision the proposed isolated hosted resources."
+  ],
+  "deploymentOrDatabaseChanges": 0,
+  "featureActivations": 0,
+  "additionalExpenditureGBP": 0
+}

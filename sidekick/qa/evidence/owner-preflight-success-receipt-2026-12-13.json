@@ -1,0 +1,48 @@
+{
+  "kind": "owner-mac-read-only-r6-preflight",
+  "servingVersion": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+  "percentage": 100,
+  "databaseMatches": true,
+  "assetsBindingPresent": true,
+  "billingFlagsFalse": true,
+  "migrationNames": [
+    "0000_good_kate_bishop.sql",
+    "0001_clean_lilith.sql",
+    "0002_goofy_ken_ellis.sql",
+    "0003_accounts.sql",
+    "0004_owner_guards.sql",
+    "0005_owner_recovery.sql",
+    "0006_owner_email_recovery.sql",
+    "0007_account_login_budgets.sql",
+    "0008_publication_budgets.sql",
+    "0010_passkey_candidate.sql",
+    "0011_passkey_recovery_resume.sql"
+  ],
+  "billingSchemaObjects": [
+    {
+      "type": "index",
+      "name": "memberships_stripe_customer_id_unique",
+      "table": "memberships",
+      "sqlSHA256": "36e2f737421793b1883792f3c20d14e495d2712c75e2443a0f88671b869ebd2f"
+    },
+    {
+      "type": "table",
+      "name": "billing_events",
+      "table": "billing_events",
+      "sqlSHA256": "aa29cd82e0c1133431ad01a97e9ee2036cfc76fe115528a44a6e5f51882d1022"
+    },
+    {
+      "type": "table",
+      "name": "memberships",
+      "table": "memberships",
+      "sqlSHA256": "c5df82dea73ffa332a242563636cdd7fa27b34614d223a856fddaa8cbd556773"
+    }
+  ],
+  "credentialsIncluded": false,
+  "changes": 0,
+  "remoteMutations": 0,
+  "localCredentialRefreshPossible": true,
+  "localCLILogWritesPossible": true,
+  "loginStarted": false,
+  "remaining": "Structural snapshot only. Exact schema order/hashes, remaining bindings, hosted CPU/security, R6 floor and separate approvals remain required."
+}
