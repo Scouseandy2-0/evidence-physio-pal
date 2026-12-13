@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';import {readFile} from 'node:fs/promises';import {join} from 'node:path';import {pathToFileURL} from 'node:url';
 import {CLASSES,hash} from '../scripts/r6-isolated-contract.mjs';
 export async function inertHarness({scope,folder,approval,options={}}){
- const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');sql.exec(await readFile(join(folder,'seed.sql'),'utf8'));
+ const sql=options.database??new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');if(!options.database)sql.exec(await readFile(join(folder,'seed.sql'),'utf8'));
  const secrets=JSON.parse(await readFile(join(folder,'secrets.json'))),record=JSON.parse(await readFile(join(folder,'release.json')));
  const modules={};for(const phase of ['candidate','rollback'])modules[phase]=(await import(pathToFileURL(join(folder,phase,'worker.mjs')).href)).default;
  const statement=(query,args=[])=>({bind:(...next)=>statement(query,next),first:async()=>sql.prepare(query).get(...args)??null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>({meta:{changes:sql.prepare(query).run(...args).changes}})});
@@ -43,5 +43,5 @@ export async function inertHarness({scope,folder,approval,options={}}){
   return [name,{kind:'enumerated',pages:[{page:1,pages:1,total:rows.length,revision:'fictional-complete-snapshot',rows}]}];
  }))});
  const snapshot=async()=>({accounts:sql.prepare('SELECT id FROM accounts ORDER BY id').all(),optionalTables:sql.prepare("SELECT name FROM sqlite_master WHERE name IN ('account_career_preferences','account_library_preferences','account_learning_preferences') ORDER BY name").all(),workspaces:sql.prepare('SELECT owner_id,data,revision,updated_at FROM workspaces ORDER BY owner_id').all()});
- return {state,transport,fetcher,coverage,snapshot,env,modules,close:()=>sql.close()};
+ return {state,transport,fetcher,coverage,snapshot,env,modules,close:()=>{if(!options.database)sql.close();}};
 }

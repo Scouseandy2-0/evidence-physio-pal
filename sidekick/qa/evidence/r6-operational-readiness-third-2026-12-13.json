@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-13",
+  "kind": "retained-operational-readiness-inert",
+  "passed": 36,
+  "failed": 0,
+  "checks": [
+    "retained scope uses original immutable times, not a new resource window",
+    "shared account rejects before provider use",
+    "foreign database rejects before provider use",
+    "changed original Worker time rejects before provider use",
+    "changed original D1 time rejects before provider use",
+    "retention silently extended rejects before provider use",
+    "nullable notifications require explicit success and complete closed envelope",
+    "one complete inert retained-resource schema/assets/versions/protected journey/CPU/floor sequence",
+    "consolidated C-F dark profile executes exact seed once and never deploys or logs",
+    "wrong retained Worker ID prevents all writes without permission escalation",
+    "wrong retained database time prevents all writes without permission escalation",
+    "incomplete inventory prevents all writes without permission escalation",
+    "HTTP permission failure prevents all writes without permission escalation",
+    "unknown provider object stops initialization before any SQL write and reports only name/hash",
+    "lost SQL ACK stops later schema/assets; no schema replay on recovery",
+    "changed seed/private client hash stops before provider credentials can be used",
+    "lost asset-session ACK is not automatically retried and no version uploads follow",
+    "unknown hash or duplicate upload bucket is refused before file transfer",
+    "missing completion acknowledgement stops uploads without session restart",
+    "lost version ACK stops with one upload attempt and no deployment",
+    "native mutation capability is unavailable to imported callers",
+    "reviewed inactive versions reject wrong DB, altered bytes, startup excess and export destinations",
+    "asset multipart keys and base64 bytes match the sealed independent file oracle",
+    "nonempty inventory cannot claim zero pages",
+    "separate calibration canary is not the application gate and no real credential enters the private seed",
+    "lost deployment ACK performs read-only protection confirmation instead of repeating deployment",
+    "lost protective-close acknowledgement never sends a duplicate close PATCH",
+    "incomplete CPU rows allow only three bounded successful reads, not more invocations",
+    "failed redaction is an immediate stop, without polling unsafe data",
+    "CPU correlation does not strip a colo suffix or substitute latency",
+    "complete unbound dependency proof proposes DB-only cleanup, never deletes the Worker",
+    "retained offline controller uploads with deploy=false, preserves original anchors and stops before any route/deployment",
+    "CPU metadata absence, ambiguity, sampling and unsafe redaction do not become acceptance",
+    "CPU unsupported capability stops before schema and performs bounded protective closure",
+    "expired original operation does not open requests or renew a journal",
+    "no actual network attempts and prior application acceptance untouched"
+  ],
+  "failures": [],
+  "nativeNetworkAttempts": 0,
+  "newFullSequenceHTTPCalls": 251,
+  "reasonForChangedSequenceRehearsal": "New retained identities, UUID-bound SQL and owner runtime orchestration materially changed; two calibration + two anonymous-gate checks augment the pinned 247 journey. Two old 247-call rehearsals and historical app suites were not rerun.",
+  "sizes": {
+    "rollback": {
+      "compressedBytes": 1655976,
+      "conservativeUpperBoundBytes": 1660072,
+      "headroomBytes": 1485656
+    },
+    "candidate": {
+      "compressedBytes": 2782018,
+      "conservativeUpperBoundBytes": 2786114,
+      "headroomBytes": 359614
+    }
+  },
+  "nominalReceipt": {
+    "kind": "r6-owner-operational",
+    "account": "09bd718f25630e02eba101377080432a",
+    "workerId": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "databaseId": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+    "outcome": "inert_full_sequence_verified",
+    "stage": "complete",
+    "execution": "inert",
+    "hostedAcceptance": false,
+    "credentialsIncluded": false,
+    "rawLogsIncluded": false,
+    "oauthChanged": false,
+    "resourcesRecreated": false,
+    "providerReadAttempts": 37,
+    "providerMutationAttempts": 18,
+    "sqlWriteAttempts": 3,
+    "cleanupAuthorised": false,
+    "oldWindowsRenewed": false,
+    "cpuCalibrationVerified": true,
+    "schemaVerified": true,
+    "assetManifestAcknowledged": true,
+    "versions": {
+      "rollback": "33333333-3333-4333-8333-333333333333",
+      "candidate": "44444444-4444-4444-8444-444444444444"
+    },
+    "backingAssets": 68,
+    "protectedOverlays": 41,
+    "individualCPU": {
+      "candidate": {
+        "count": 243,
+        "maxCPUms": 1
+      },
+      "rollback": {
+        "count": 6,
+        "maxCPUms": 1
+      }
+    },
+    "candidateFloorCandidate": true,
+    "sameDatabase": true,
+    "routeEnabled": false,
+    "observabilityEnabled": false,
+    "disposition": "retain-exact-resource-IDs"
+  },
+  "hostedAcceptance": false
+}

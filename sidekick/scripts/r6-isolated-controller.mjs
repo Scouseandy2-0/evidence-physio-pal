@@ -8,6 +8,10 @@ import {bounded,closed,requireProof as need,digest} from './r6-operational-io.mj
 import {validateIsolatedScope,validateApproval,validateWorker,validateDatabase,envelope,coverageDigest,bindingIds,reviewIsolatedHistory,hash,UUID} from './r6-isolated-contract.mjs';
 import {verifyR6Package} from './prepare-r6-hosted-fixture.mjs';
 import {checkR6Hosted} from './check-r6-hosted.mjs';
+import {verifyR6Version} from './r6-version-verification.mjs';
+import {completeR6Page} from './r6-provider-envelope.mjs';
+import {darkMetadata} from './r6-owner-dark-worker-compat.mjs';
+import {reviewRetainedCleanup,verifyRetainedPresence} from './r6-retained-cleanup.mjs';
 const paths=Object.freeze({account:'',worker:'worker',database:'database',route:'route'});
 export async function loadIsolatedPayloads({sealed,folder,scope}){
  validateIsolatedScope(scope);const record=await verifyR6Package(sealed),raw=await readFile(join(folder,'fixture-manifest.json'));need(digest(raw)===scope.fixtureHash,'GENERATED_FIXTURE_PIN_MISMATCH');const fixture=JSON.parse(raw);
@@ -38,6 +42,7 @@ export class IsolatedR6Controller{
  #descriptor(op){
   const s=this.#scope,base='/accounts/'+s.account,worker=base+'/workers/workers/'+s.workerId,script=base+'/workers/scripts/'+s.worker;
   const fixed={read_account:['GET',base,'owner-metadata',undefined],read_worker:['GET',worker,'individual-worker-read',undefined],read_database:['GET',base+'/d1/database/'+s.database.id,'owner-d1-read',undefined],read_route:['GET',script+'/subdomain','individual-worker-read',undefined],close_route:['POST',script+'/subdomain','individual-worker-editor',{enabled:false,previews_enabled:false}],open_route:['POST',script+'/subdomain','individual-worker-editor',{enabled:true,previews_enabled:false}],read_traffic:['GET',script+'/deployments','individual-worker-read',undefined]};
+  if(s.schemaVersion===3){fixed.read_route=['GET',worker,'individual-worker-read',undefined];fixed.read_versions=['GET',worker+'/versions?page=1&per_page=100','individual-worker-read',undefined];for(const op of ['open_route','close_route'])fixed[op]=['PATCH',worker,'individual-worker-editor',{subdomain:{enabled:op==='open_route',previews_enabled:false}}];}
   if(op in fixed){const [method,path,credentialSlot,body]=fixed[op];return Object.freeze({op,method,path,credentialSlot,...(body===undefined?{}:{body}),account:s.account,scopeHash:hash(s)});}
   const role={upload_floor:'rollback',upload_candidate:'candidate',deploy_candidate:'candidate',deploy_floor:'rollback',return_candidate:'candidate'}[op];need(role,'CLOSED_OPERATION_REQUIRED');
   if(op.startsWith('upload_')){
@@ -46,7 +51,7 @@ export class IsolatedR6Controller{
    // The fixture's generated secret bindings are supplied owner-locally only.
    need(Array.isArray(h.secretBindings)&&h.secretBindings.length===3&&new Set(h.secretBindings.map(b=>b.name)).size===3,'FIXTURE_SECRET_BINDINGS_REQUIRED');
    for(const b of h.secretBindings){closed(b,['name','type','text']);need(['PREVIEW_PASSWORD','PREVIEW_SESSION_SECRET','QA_RUN_TOKEN'].includes(b.name)&&b.type==='secret_text'&&typeof b.text==='string'&&/^[A-Za-z0-9_-]{43}$/.test(b.text),'FIXTURE_SECRET_BINDINGS_REQUIRED');}
-   body.bindings.push(...structuredClone(h.secretBindings));return {op,method:'POST',path:worker+'/versions',credentialSlot:'individual-worker-editor',body,account:s.account,scopeHash:hash(s)};
+   body.bindings.push(...structuredClone(h.secretBindings));return {op,method:'POST',path:worker+'/versions'+(s.schemaVersion===3?'?deploy=false':''),credentialSlot:'individual-worker-editor',body,account:s.account,scopeHash:hash(s)};
   }
   need(UUID.test(this.#versions[role]??''),'PINNED_VERSION_REQUIRED');
   return {op,method:'POST',path:script+'/deployments',credentialSlot:'individual-worker-editor',body:{strategy:'percentage',versions:[{version_id:this.#versions[role],percentage:100}]},account:s.account,scopeHash:hash(s)};
@@ -56,7 +61,7 @@ export class IsolatedR6Controller{
   const r=await bounded(this.#transport(structuredClone(expected)),Math.min(15000,(cleanup?this.#scope.cleanupUntil:this.#scope.normalUntil)-this.#wall()));
   this.#window(cleanup);need(Buffer.byteLength(JSON.stringify(r))<=12000000,'PROVIDER_RESPONSE_CAP');closed(r,['status','json']);
   if(allowAbsent&&r.status===404)return {absent:true};
-  need(r.status>=200&&r.status<300,'PROVIDER_RESPONSE_HOLD');return envelope(r.json);
+  need(r.status>=200&&r.status<300,'PROVIDER_RESPONSE_HOLD');if(op==='read_versions')return completeR6Page(r.json);const value=envelope(r.json);return this.#scope.schemaVersion===3&&op==='read_route'?value?.subdomain:value;
  }
  async #mutate(op,{cleanup=false}={}){
   // No caller body/endpoint/operation identifier reaches the transport.
@@ -77,22 +82,20 @@ export class IsolatedR6Controller{
   // Independent ID-addressed readback; no upload response grants capability.
   const descriptor={op:'read_version',method:'GET',path:'/accounts/'+this.#scope.account+'/workers/workers/'+this.#scope.workerId+'/versions/'+made.result.id+'?include=modules',credentialSlot:'individual-worker-read',account:this.#scope.account,scopeHash:hash(this.#scope)};
   this.#window();const raw=await bounded(this.#transport(descriptor),15000);this.#window();closed(raw,['status','json']);need(raw.status===200,'VERSION_READBACK_FAILED');const v=envelope(raw.json),expected=this.#payloads.roles[role];
-  need(v.id===made.result.id&&v.main_module==='worker.mjs'&&v.compatibility_date==='2026-11-30'&&JSON.stringify(v.compatibility_flags??[])==='[]'&&v.observability?.enabled===false&&v.assets?.config?.run_worker_first===true&&Number.isFinite(v.startup_time_ms)&&v.startup_time_ms>=0&&v.startup_time_ms<=1000,'VERSION_READBACK_MISMATCH');
-  const actualBindings=bindingIds(v.bindings),expectedBindings=bindingIds([...expected.bindings,...this.#assets[role].secretBindings]);need(hash(actualBindings)===hash(expectedBindings),'VERSION_BINDING_MISMATCH');
-  const limiter=v.bindings.find(b=>b.type==='ratelimit');need(limiter?.simple?.limit===5&&limiter.simple.period===60,'LIMITER_MISMATCH');
-  need(v.modules?.length===4&&new Set(v.modules.map(m=>m.name)).size===4,'VERSION_MODULES_MISSING');
-  for(const m of expected.modules){const got=v.modules.find(x=>x.name===m.name);need(got?.content_type===m.content_type&&typeof got.content_base64==='string'&&digest(Buffer.from(got.content_base64,'base64'))===digest(Buffer.from(m.content_base64,'base64')),'EXACT_MODULE_MISMATCH');}
+  verifyR6Version(v,{...expected,bindings:[...expected.bindings,...this.#assets[role].secretBindings]},made.result.id);
   this.#window();await this.#journal.append(op,'ack',{id:v.id,descriptorHash:made.descriptorHash});this.#versions[role]=v.id;
  }
  async #transition(op,role){const sent=await this.#mutate(op);await this.#active(role);await this.#journal.append(op,'ack',{descriptorHash:sent.descriptorHash});}
- async run({folder,snapshot,coverage}={}){
+ async run({folder,snapshot,coverage,stopAfterInactive=false}={}){
   need(!this.#busy,'CONTROLLER_BUSY');this.#busy=true;
   try{
    const account=await this.#request('read_account');need(account?.id===this.#scope.account,'EXACT_ACCOUNT_MISMATCH');
    const proof=await bounded(coverage(),15000);coverageDigest(proof,this.#scope);need(proof.observedAt>=this.#scope.start&&proof.observedAt<=this.#wall(),'COVERAGE_NOT_FRESH');
+   if(this.#scope.schemaVersion===3)verifyRetainedPresence(proof);
    await this.#identity('owner_worker');await this.#identity('owner_database');
    const route=await this.#request('read_route');need(route?.enabled===false&&route.previews_enabled===false,'DARK_BOOTSTRAP_REQUIRED');
-   await this.#upload('upload_floor');await this.#upload('upload_candidate');await this.#transition('deploy_candidate','candidate');
+   if(this.#scope.schemaVersion===3){darkMetadata(await this.#request('read_worker'));need((await this.#request('read_versions')).length===0,'EXPECTED_RETAINED_EMPTY_WORKER');}
+   await this.#upload('upload_floor');await this.#upload('upload_candidate');if(stopAfterInactive)return {outcome:'offline_inactive_versions_verified',versions:{...this.#versions},hostedAcceptance:false};await this.#transition('deploy_candidate','candidate');
    const opened=await this.#mutate('open_route');const activeRoute=await this.#request('read_route');need(activeRoute?.enabled===true&&activeRoute.previews_enabled===false,'ROUTE_READBACK_MISMATCH');await this.#journal.append('open_route','ack',{descriptorHash:opened.descriptorHash});
    // Pinned checker only: no checker/success-summary injection seam. Transport
    // injection exists only in this offline controller, always labelled inert.
@@ -110,6 +113,7 @@ export class IsolatedR6Controller{
    need(h.done.owner_worker&&h.done.owner_database,'ORIGINAL_DURABLE_OWNERSHIP_MISSING');
    const a=await this.#request('read_account',{cleanup:true});need(a.id===this.#scope.account,'EXACT_ACCOUNT_MISMATCH');
    const w=await this.#request('read_worker',{cleanup:true,allowAbsent:true});
+   if(this.#scope.schemaVersion===3){const db=await this.#request('read_database',{cleanup:true,allowAbsent:true}),first=await bounded(coverage(),15000),second=await bounded(coverage(),15000);return {outcome:'retained_cleanup_review_required',...reviewRetainedCleanup({scope:this.#scope,worker:w,database:db,first,second,now:this.#wall(),workerAbsent:Boolean(w.absent),databaseAbsent:Boolean(db.absent),deletionAcknowledgementUnknown:h.attempted.some(x=>x.startsWith('owner_delete_'))}),hostedAcceptance:false};}
    if(!w.absent){const identity=validateWorker(w,this.#scope);need(identity.created_on===h.done.owner_worker.created_on,'WORKER_ORIGINAL_TIME_MISMATCH');
     const route=await this.#request('read_route',{cleanup:true});
     if(h.attempted.includes('close_route')){

@@ -7,8 +7,7 @@ import {isAbsolute,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {reviewIsolatedHistory,cleanupOperations} from './r6-isolated-contract.mjs';
 import {reviewR6Recovery} from './r6-offline-recovery-contract.mjs';
-const reject=code=>{throw new Error(code);};
-const MAX=65536;
+const reject=code=>{throw Object.assign(new Error(code),{safeCode:code});};
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const privateFile=s=>s.isFile()&&s.uid===process.getuid()&&(s.mode&0o777)===0o600&&s.nlink===1;
 const validRead=out=>['FRESH_READBACK_AND_APPROVAL_REQUIRED','LOST_CREATE_ACK_NO_ADOPT_OR_RECREATE','LOST_DELETE_ACK_NO_REPEAT'].includes(out.reason);
@@ -17,7 +16,9 @@ export async function withR6PrivateJournal({folder,scope,now,mode},callback){
  if(typeof folder!=='string'||!isAbsolute(folder)||!['create','reopen'].includes(mode)||typeof now!=='function'
     ||typeof callback!=='function'||!C.O_NOFOLLOW||typeof process.getuid!=='function')reject('LOCAL_JOURNAL_SCOPE_HOLD');
  scope=structuredClone(scope);
- const acceptable=events=>{if(scope.schemaVersion===2){try{reviewIsolatedHistory({scope,events,now:now()});return true;}catch{return false;}}return validRead(reviewR6Recovery({scope,events,now:now()}));};
+ const MAX=scope.schemaVersion===3?131072:65536;
+ const isolated=[2,3].includes(scope.schemaVersion);
+ const acceptable=events=>{if(isolated){try{reviewIsolatedHistory({scope,events,now:now()});return true;}catch{return false;}}return validRead(reviewR6Recovery({scope,events,now:now()}));};
  const ds=await lstat(folder);
  if(await realpath(folder)!==folder||!ds.isDirectory()||ds.uid!==process.getuid()||(ds.mode&0o777)!==0o700)
   reject('LOCAL_JOURNAL_DIRECTORY_HOLD');
@@ -55,14 +56,14 @@ export async function withR6PrivateJournal({folder,scope,now,mode},callback){
    await file.sync();events=next;
   };
   if(mode==='create'){
-   await add('bind_scope','ack',sha(JSON.stringify(scope)),scope.schemaVersion===2?scope.start:scope.openedAt);
+   await add('bind_scope','ack',sha(JSON.stringify(scope)),isolated?scope.start:scope.openedAt);
    await directory.sync();
   }
   active=true;
   return await callback(Object.freeze({
    snapshot:()=>structuredClone(events),
    append:async(operation,stage,identity)=>{
-    if(!active||busy||broken||mode==='reopen'&&!(scope.schemaVersion===2?cleanupOperations.includes(operation):['delete_worker','delete_database'].includes(operation)))reject('LOCAL_JOURNAL_APPEND_HOLD');
+    if(!active||busy||broken||mode==='reopen'&&!(isolated?cleanupOperations.includes(operation):['delete_worker','delete_database'].includes(operation)))reject('LOCAL_JOURNAL_APPEND_HOLD');
     busy=true;try{await add(operation,stage,structuredClone(identity),now());}
     catch(e){broken=true;throw e;}finally{busy=false;}
    }

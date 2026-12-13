@@ -1,0 +1,2 @@
+// Accepted provider identities, never reconstructed from a caller's names.
+export const RETAINED=Object.freeze({account:'09bd718f25630e02eba101377080432a',worker:'physiosidekick-r6-qa-1a81541c7dbce790',workerId:'cdc2d1a425e9463581aaaa04bdcc4d42',tag:'psk-r6-dcc9140c363b371dd6a19697ed32a993',workerCreatedOn:'2026-12-13T16:54:12.141504Z',databaseId:'0df2b1a3-a97c-48b8-972d-d5f5e228b332',databaseName:'physiosidekick-r6-db-1a81541c7dbce790',databaseCreatedAt:'2026-12-13T20:35:16.300Z',reviewBy:1797267240000});
