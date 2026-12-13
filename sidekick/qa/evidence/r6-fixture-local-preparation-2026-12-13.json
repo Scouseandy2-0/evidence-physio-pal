@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-13",
+  "kind": "R6 exact-module local fixture/controller-policy preparation",
+  "startingRemoteCheckpoint": "d26432e28594951b28122b54f762ebd8611cbeea",
+  "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+  "applicationSource": "c3ed39fb4380589f3733b6eed448df89f686faae",
+  "appRebuilt": false,
+  "scope": "A local fixture generator, protected HTTP checker and logical controller policy. Not a complete live execution adapter.",
+  "sourceSHA256": {
+    "scripts/prepare-r6-hosted-fixture.mjs": "58fcf9b1b781134b10c4999c6e71fe6bce1abfb8982460305c78dd115f112d88",
+    "scripts/check-r6-hosted.mjs": "3d5a47c11878d35fd4f032a77fd301ab9c26d2d299c3080e3da4483c806eb36c",
+    "scripts/r6-fixture-operation-policy.mjs": "fec4092812f65825e456aa0fd61397ce6b1c9de303204693c32df42f6501961a",
+    "qa/rehearse-r6-hosted-fixture.mjs": "d42d085b8d362ba5dee1b56eb7e6e9cfbf6885a1e725db4ea1110af570ed9f46",
+    "qa/check-r6-fixture-operation-policy.mjs": "26d8704ff67afc071456294a8de7fb6e3a6832017cb584772020fe7d8b78fcea"
+  },
+  "verification": {
+    "fixtureJourneyGroups": 5,
+    "badTargetArtifactExpiryGuardsDenied": 6,
+    "localHTTPCalls": 247,
+    "logicalOperationPolicyCasesPassed": 23,
+    "finalFailures": 0,
+    "skips": 0,
+    "realProviderOrCloudflareRequests": 0,
+    "observedApplicationSignIns": "Two fictional local accounts only",
+    "sameLocalDatabaseRoundTrip": true,
+    "exactSealedModulesMatched": 6,
+    "backingFiles": 68,
+    "protectedOverlays": 41,
+    "nativeDeviceOrHostedAcceptance": false,
+    "initialFailuresPreservedInEvidence": true,
+    "acceptedApplicationPassesPreserved": 1065,
+    "acceptedApplicationFailures": 0,
+    "acceptedApplicationSkips": 2,
+    "fullRegressionRerun": false,
+    "hostileOuterFlagsInjectedAndClampedOff": true
+  },
+  "securityBoundaries": [
+    "Only exact R6 candidate/floor files are copied; no app renderer/build/bundle operation.",
+    "All optionals are explicitly false; no real OpenAlex/Crossref call, billing, career sync or passkey operation.",
+    "Fresh private local directory, fictional accounts only, temporary secrets excluded from Git/checkpoint packs.",
+    "Baseline SQL is the exact hash-pinned 11-file allowlist; 0009 rejected; no optional career/billing reliability/warning tables.",
+    "Fixture requires exact host, high-entropy transient header and at-most-one-hour cutoff. Authentication and account isolation remain the sealed implementations.",
+    "Logical policy rejects main/unrelated names, all inventoried DB IDs, expired plans, unapproved schema, altered module sets, out-of-order operations and wrong version/DB identities.",
+    "Failure blocks subsequent normal logical operations; only owned-resource cleanup remains permitted. DB deletion waits for confirmed Worker absence; mutation retries are refused.",
+    "Policy has no network/CLI/env/auth access; it does not change the authority of any underlying credential.",
+    "Application CLI auth, logout, installs and new grants are absent from these new helpers."
+  ],
+  "packageSize": {
+    "existingR6CompressedUpperBoundBytes": 2783214,
+    "measuredFixtureModuleGzipSumBytes": {
+      "candidate": 2781980,
+      "rollback": 1655939
+    },
+    "wrapperCompressedBytes": {
+      "candidate": 2426,
+      "rollback": 2425
+    },
+    "conservativeCandidateUpperBoundBytes": 2785640,
+    "internalGuardBytes": 3145728,
+    "conservativeHeadroomBytes": 360088,
+    "isHostedProviderMeasurement": false
+  },
+  "existingCareerApprovalTransferred": false,
+  "currentTokens": {
+    "keepPrivateAndAvailable": true,
+    "ownerApprovedExpiry": "2026-12-13 23:59 GMT",
+    "writeScopeAdded": false,
+    "usedInThisWork": false
+  },
+  "nextReviewBeforeAnyLiveAdapter": [
+    "Select and independently review a minimum-permission fixture-creation/cleanup route; current read tokens cannot authorise writes. No wider permissions are requested by this preparation.",
+    "Bind every real read/write to the policy and exact generated package. Complete inventory/capacity assertions must come from actual scoped responses, never a caller-supplied success boolean.",
+    "Prove ownership/recovery on lost acknowledgements, exact uploaded code/asset attachment, version readback and cleanup interruption with a simulated transport.",
+    "Verify unused rate-limit namespace allocation against approved evidence; the current local helper rejects the known main namespace but is not global namespace ownership proof.",
+    "Protect live adapter launch/import graph before Node startup and secret entry, with explicit per-stage credential selection and no auth-token extraction/default-OAuth mutation.",
+    "Bound API response/time/stream parsing and redact every failure; no raw binding/secret payloads or file credentials.",
+    "Review exact provider CPU/startup measurement method and account Free capacity before any fixture creation."
+  ],
+  "remainingApprovals": [
+    "Independent security/credential-route review of the complete future adapter",
+    "New disposable hosted resource verification",
+    "Any schema execution on the new fictional target",
+    "Separate optional-provider/career phases",
+    "Inactive staging and exact traffic promotion",
+    "Each feature/authentication/commercial activation"
+  ],
+  "liveTransportImplemented": false,
+  "liveExecutionReady": false,
+  "hostedResourcesCreated": 0,
+  "databaseOrDeploymentChanges": 0,
+  "additionalSpendGBP": 0,
+  "allowance": "No live Work allowance readout is available. Work was bounded to the changed fixture and policy; no full app regression or accepted release rebuild."
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "passed": 20,
+  "failed": 3,
+  "skipped": 0,
+  "checks": [
+    "wrong release",
+    "main Worker",
+    "unrelated Worker",
+    "existing Worker collision",
+    "incomplete inventory",
+    "unverified capacity",
+    "no database slot",
+    "expired plan",
+    "over-hour plan",
+    "wrong immutable module set",
+    "resource and schema approvals remain separate",
+    "arbitrary operations and a second create are refused",
+    "all existing DB IDs are rejected, not only main",
+    "wrong created name and wrong metadata block seeding",
+    "wrong schema bytes and foreign DB refused",
+    "upload requires verified fictional schema/identities",
+    "swapped wrapper/module pins, missing assets or main name cannot upload",
+    "cleanup cannot delete a Worker that was never attempted",
+    "lost create acknowledgement can recover only exact fresh DB, no create retry",
+    "plan mutation outside class cannot broaden captured target"
+  ],
+  "failures": [
+    "wrong version identity and premature route refused",
+    "normal round trip requires observed exact active IDs",
+    "failure stops normal work; cleanup remains available after cutoff"
+  ],
+  "realCLIInvoked": false,
+  "networkRequests": 0,
+  "scope": "Logical operation policy only; live adapter/integration/security acceptance remain open."
+}

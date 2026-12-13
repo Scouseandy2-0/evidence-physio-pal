@@ -1,0 +1,65 @@
+{
+  "compressedFixtureModules": {
+    "candidate": 2781980,
+    "rollback": 1655939
+  },
+  "date": "2026-12-13",
+  "scope": "Offline exact-module rehearsal of new R6 hosted wrapper and HTTP checker",
+  "releasePin": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "guardCasesDenied": 6,
+  "anonymousRawAndWrongOriginDenied": true,
+  "expiryDenied": true,
+  "exactApplicationModulesUnchanged": true,
+  "checks": [
+    "Both ordinary fictional sign-ins; anonymous/forged-identity resource denials.",
+    "All 68 backing assets and 41 protected overlays match R6; exact existing index script insertion accounted for.",
+    "Hostile optional flags stay off; one fictional write/export; foreign-account and stale writes denied.",
+    "Exact existing floor serves and preserves the same temporary D1 records/export without optional tables.",
+    "Exact candidate returns on the same fictional database with prior records/export intact."
+  ],
+  "localHTTPCalls": 247,
+  "realNetworkRequests": 0,
+  "optionalTablesCreated": false,
+  "hostedVerified": false,
+  "nativeBrowserAcceptance": false,
+  "authenticationChanges": false,
+  "additionalSpendGBP": 0,
+  "node": "v24.24.0",
+  "backingPaths": 68,
+  "overlays": 41,
+  "sameDatabaseRoundTrip": true,
+  "phaseAfter": "candidate",
+  "providerCalls": 0,
+  "migrationNamesCount": 11,
+  "sourceSHA256": {
+    "scripts/prepare-r6-hosted-fixture.mjs": "58fcf9b1b781134b10c4999c6e71fe6bce1abfb8982460305c78dd115f112d88",
+    "scripts/check-r6-hosted.mjs": "3d5a47c11878d35fd4f032a77fd301ab9c26d2d299c3080e3da4483c806eb36c",
+    "scripts/r6-fixture-operation-policy.mjs": "fec4092812f65825e456aa0fd61397ce6b1c9de303204693c32df42f6501961a",
+    "qa/rehearse-r6-hosted-fixture.mjs": "d42d085b8d362ba5dee1b56eb7e6e9cfbf6885a1e725db4ea1110af570ed9f46",
+    "qa/check-r6-fixture-operation-policy.mjs": "26d8704ff67afc071456294a8de7fb6e3a6832017cb584772020fe7d8b78fcea"
+  },
+  "initialIssues": [
+    {
+      "scope": "Local fixture whitelist only",
+      "failure": "Three R6-only protected overlay routes absent from the inherited R2 backing-only allowlist returned 404.",
+      "correction": "Union the 68 backing paths with all 41 protected overlay paths; sealed application bytes unchanged."
+    },
+    {
+      "scope": "New logical policy only",
+      "failure": "First run had three policy groups fail because two active-version assertions were outside their conditional blocks.",
+      "correction": "Correct conditional blocks and defer state updates until validation passes; final 23 groups pass.",
+      "firstReceipt": "qa/evidence/r6-fixture-operation-policy-first-2026-12-13.json"
+    }
+  ],
+  "additionalWrapperCompressedBytes": {
+    "candidate": 2426,
+    "rollback": 2425
+  },
+  "conservativeCandidateCompressedUpperBoundBytes": 2785640,
+  "internalGuardBytes": 3145728,
+  "conservativeHeadroomBytes": 360088,
+  "sealedReleaseUnchanged": true,
+  "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+  "notIncludedInApplicationRegressionTotal": true,
+  "hostileOuterFlagsInjected": true
+}
