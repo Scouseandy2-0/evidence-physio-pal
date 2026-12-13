@@ -5,6 +5,6 @@ stop(){ builtin printf "%s\n" "STOP: launcher verification failed; no credential
 for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}"; do [[ -z "$key" ]] || stop; done
 [[ ${BASH_ENV+x} != x && ${ENV+x} != x && ${SSL_CERT_FILE+x} != x && ${SSL_CERT_DIR+x} != x && ${OPENSSL_CONF+x} != x && ${OPENSSL_MODULES+x} != x ]] || stop
 h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
-[[ ${h%% *} == 34f11f8874bf0fb6c03ee8944c526a66266ec93c595bb0df222139e9985561b6 ]] || stop
+[[ ${h%% *} == d764733586b09c459fc0125e7e10d2f50a8c826c6018b72e0623032ba77b81df ]] || stop
 exec /bin/bash --noprofile --norc -p "$1" --approved-read-only
-' psk "$HOME/Downloads/PhysioSidekick-R6-Controlled-Access/Owner/r6-owner-product-readonly.sh"
+' psk "$HOME/Downloads/PhysioSidekick-R6-JSON-Output-Correction/Owner/r6-owner-product-readonly.sh"

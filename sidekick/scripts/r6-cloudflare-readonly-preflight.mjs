@@ -190,7 +190,7 @@ export function childEnvironment(env,mode,stage){
  if(mode==='oauth'&&(workerToken!==undefined||d1Token!==undefined))guard();
  if(mode==='product-tokens'&&(!bounded(workerToken,8192)||!workerToken.trim()||!bounded(d1Token,8192)||!d1Token.trim()||workerToken===d1Token||/[\r\n\0]/.test(workerToken+d1Token)))guard();
  const child={};for(const k of ['HOME','PATH','TMPDIR','USERPROFILE','SystemRoot','LANG','LC_ALL','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY','http_proxy','https_proxy','all_proxy','no_proxy'])if(typeof env[k]==='string')child[k]=env[k];
- Object.assign(child,{CI:'true',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',CLOUDFLARE_ACCOUNT_ID:PIN.accountId,WRANGLER_LOG:'error',WRANGLER_LOG_SANITIZE:'true'});
+ Object.assign(child,{CI:'true',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',CLOUDFLARE_ACCOUNT_ID:PIN.accountId,WRANGLER_LOG:'log',WRANGLER_WRITE_LOGS:'false',WRANGLER_LOG_SANITIZE:'true'});
  if(mode==='product-tokens')child.CLOUDFLARE_API_TOKEN=stage==='d1_schema'?d1Token:workerToken;
  else child.CLOUDFLARE_AUTH_PROFILE='default';
  return child;

@@ -20,7 +20,7 @@ root=$(builtin cd -P -- "${0%/*}" && builtin pwd -P)
 script="$root/r6-cloudflare-readonly-preflight.mjs"
 [[ -f "$script" ]] || fail
 actual=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$script" 2>/dev/null); actual=${actual%% *}
-[[ "$actual" == 42e356dc52d0575528dcaef68ff9ac97a91fefd459db3ea5b087491d36f07c73 ]] || fail
+[[ "$actual" == 17a360d647a3b71cba12229e34e2591d18ffe14306699ed1aae2b931f8992560 ]] || fail
 # Fixed existing Node locations; never PATH aliases/functions or an installation.
 node=''
 for candidate in /opt/homebrew/bin/node /usr/local/bin/node; do

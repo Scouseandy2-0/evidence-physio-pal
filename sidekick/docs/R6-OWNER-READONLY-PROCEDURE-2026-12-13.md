@@ -1,5 +1,9 @@
 # R6 controlled owner-Mac access — definitive procedure
 
+**Latest status, 13 December:** the owner approved and completed one attempt at checkpoint `77e98c52…`. It stopped at deployment_status with MALFORMED_SUCCESS_JSON, exit 0; later version and D1 stages were not invoked. A wrapper defect set WRANGLER_LOG=error, suppressing the pinned CLI's successful JSON. This has been reproduced offline using the actual pinned vendor handlers/logger and corrected to log, with standard disk logging disabled by WRANGLER_WRITE_LOGS=false. Strict JSON parsing, redaction, fixed commands and first-failure stopping are unchanged. No genuine resource readback is yet validated. The previous execution approval is consumed; another read and any fresh token creation need separate approval. The two used tokens should be deleted as previously approved; completion is not yet confirmed. No login or automatic retry.
+
+The owner has now confirmed the exact Worker-only role and account D1 Read are available in the actual account UI, with expiry stated as 23:59 GMT today. D1's broader exposure remains unchanged. The following procedure is prepared for a newly approved attempt only.
+
 13 December 2026. Replaces the previous launcher instructions after checkpoint `26526f779f960627cdc25fe13ebbed4c41dc6740`. Existing R6, floor and prior accepted evidence are unchanged. **Preparation is authorised; token creation and the live read each need separate owner approval.** Do not run an older launcher or repeat OAuth login.
 
 The confirmed weakness was before the JavaScript guard: Node preloads could run during local pin verification, and normal Bash could consume BASH_ENV before entering the launcher. The corrected invocation starts absolute `/bin/bash` in privileged, non-login mode, rejects inherited runtime/credential/TLS overrides using builtins, verifies the launcher hash, then runs it. The launcher similarly guards before external commands, checks its adjacent wrapper, uses only fixed existing `/opt/homebrew/bin/node` or `/usr/local/bin/node`, removes unrelated exports and checks cached package pins before hidden prompts. It never installs a runtime. `-p` here disables inherited shell startup; it does not request root or sudo.
@@ -10,8 +14,8 @@ Save and independently verify the correction checkpoint first using the pack's s
 
 | File | SHA-256 |
 | --- | --- |
-| r6-cloudflare-readonly-preflight.mjs | `42e356dc52d0575528dcaef68ff9ac97a91fefd459db3ea5b087491d36f07c73` |
-| r6-owner-product-readonly.sh | `34f11f8874bf0fb6c03ee8944c526a66266ec93c595bb0df222139e9985561b6` |
+| r6-cloudflare-readonly-preflight.mjs | `17a360d647a3b71cba12229e34e2591d18ffe14306699ed1aae2b931f8992560` |
+| r6-owner-product-readonly.sh | `d764733586b09c459fc0125e7e10d2f50a8c826c6018b72e0623032ba77b81df` |
 
 Wrangler remains **4.169.1**. Existing auth-function `85bef58053f84f81fed33e51b94335521671a14142be7fa18e0351a89cc725c6` and complete CLI-source `02d03426bd6d29cd940d16b609974857e1727eaf801233751f6a2a5d096aa8c1` remain pinned. Added checks bind package.json `a73d379f587c640bf00d1b9c8e9df6423acc51d9d85212364727e1b0581a6721` and the **executed** bin/wrangler.js `d35986bcb0dc16bf6b9515fd2ba0d431b5705c80730702b764f0286a3b825414`. Before requesting tokens, cache-local resolution and exact versions of cloudflare, undici, esbuild, miniflare and workerd are checked without loading their code. A missing/wrong cache stops, with no installation or search after a pin failure.
 
@@ -36,11 +40,11 @@ After Approval A only:
 4. **Review token**. Confirm only the named Worker and read-only role, with the agreed expiry. Only the separate provisioning approval permits **Create token**. Keep its one-time secret page open privately in one tab; do not save it in a text/project file or send a screenshot/value to chat.
 5. In a second tab repeat for the D1 token: **Entire Account**, only the selected intended account, **D1 / Read**, same expiry policy and no other permissions. Keep that one-time page open too. If D1 Read or the account restriction is missing, stop.
 
-Official documentation says account tokens and per-Worker roles are generally available, including Free accounts, subject to the member's provisioning role. **Availability in Andrew's actual account UI is not yet observed.** Before creation, Andrew can confirm the policy labels/resource names in text only; this is the smallest outstanding account-specific check. No screenshots of secret pages are needed.
+Official documentation says account tokens and per-Worker roles are generally available, including Free accounts, subject to the member's provisioning role. The actual Worker-only and D1 Read policies have now been observed in Andrew's review screens. The next token creation still needs fresh approval after disposal of the used grants. No screenshots of secret pages are needed.
 
 ## Approval B — one owner-operated read-only execution
 
-After the checkpoint is verified, Approval A is complete and Approval B explicitly names this one three-stage run, unzip **PhysioSidekick-R6-Controlled-Access** directly into Downloads. Close concurrent Wrangler operations. Copy the whole block below as one invocation; do not replace it with ordinary `bash script.sh` or a direct Node call.
+After the checkpoint is verified, Approval A is complete and Approval B explicitly names this one three-stage run, unzip **PhysioSidekick-R6-JSON-Output-Correction** directly into Downloads. Close concurrent Wrangler operations. Copy the whole block below as one invocation; do not replace it with ordinary `bash script.sh` or a direct Node call.
 
 ```bash
 /bin/bash --noprofile --norc -p -c '
@@ -50,16 +54,16 @@ stop(){ builtin printf "%s\n" "STOP: launcher verification failed; no credential
 for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}"; do [[ -z "$key" ]] || stop; done
 [[ ${BASH_ENV+x} != x && ${ENV+x} != x && ${SSL_CERT_FILE+x} != x && ${SSL_CERT_DIR+x} != x && ${OPENSSL_CONF+x} != x && ${OPENSSL_MODULES+x} != x ]] || stop
 h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
-[[ ${h%% *} == 34f11f8874bf0fb6c03ee8944c526a66266ec93c595bb0df222139e9985561b6 ]] || stop
+[[ ${h%% *} == d764733586b09c459fc0125e7e10d2f50a8c826c6018b72e0623032ba77b81df ]] || stop
 exec /bin/bash --noprofile --norc -p "$1" --approved-read-only
-' psk "$HOME/Downloads/PhysioSidekick-R6-Controlled-Access/Owner/r6-owner-product-readonly.sh"
+' psk "$HOME/Downloads/PhysioSidekick-R6-JSON-Output-Correction/Owner/r6-owner-product-readonly.sh"
 ```
 
 Copy the Worker secret from its private token tab into the first **hidden** Terminal prompt, then the D1 secret into the second. Neither is an argument, command-history entry, project file, receipt or Work message. Tokens live only in local process environment/memory; do not export them manually or enable shell tracing. Do not share credentials or full local logs. Existing proxy routing is preserved, with no TLS/network bypass.
 
 The approved order stays exactly: deployment status → incumbent version/bindings → D1 metadata. Fixed account above, Worker **physiosidekick-preview**, incumbent **8e5e9152-beda-46c1-8514-1da1b4c9df39** at numeric 100%, database **c8e0f027-6af8-420a-891d-5a6bd80b1fbd**. D1 uses only the unchanged two metadata SELECTs embedded in the wrapper. No user rows, schema mutations or alternate targets. Any failure/mismatch stops later stages; no wrapper retry, login, permission escalation or automatic REST fallback.
 
-Each child requests a 60-second timeout and a 4 MiB capture bound; diagnostic parsing caps each stream at 64 KiB. Synchronous termination is **not a proved absolute deadline**. Official CLI internal metadata/backoff calls and sanitised local logs remain possible. Share only the single STOP JSON or sanitised successful snapshot. A schema snapshot does not prove full compatibility, and management access does not establish R6 hosted acceptance.
+Each child requests a 60-second timeout and a 4 MiB capture bound; diagnostic parsing caps each stream at 64 KiB. Synchronous termination is **not a proved absolute deadline**. Official CLI internal metadata/backoff calls remain possible. Standard Wrangler disk logging is disabled; this does not attest to every possible library/cache side effect. Share only the single STOP JSON or sanitised successful snapshot. A schema snapshot does not prove full compatibility, and management access does not establish R6 hosted acceptance.
 
 ## Revocation and receipt review
 

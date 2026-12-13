@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-13",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "Reproduce old error-level suppression for deployment, version and D1 output",
+    "Actual pinned success writers emit whole JSON at corrected wrapper log level",
+    "Actual vendor-produced fictional transcript passes unchanged strict parser",
+    "Old suppression reproduces exact first-stage STOP and no later call",
+    "Noisy stdout still stops rather than extracting a JSON fragment",
+    "Standard disk logging disabled and per-stage credentials unchanged"
+  ],
+  "failures": [],
+  "pinnedCLISourceSHA256": "02d03426bd6d29cd940d16b609974857e1727eaf801233751f6a2a5d096aa8c1",
+  "extractedSourceSHA256": {
+    "logRaw": "d249712f34ae6a2c4e87b7640167872b6245823ce025ebba26ac3c2c765bb02f",
+    "loggerLevel": "89c41d578bbcc85dd92f3cb82fddd725393486d708652113994374e3a621cd99",
+    "diskPolicy": "843eb1c8691fc6b98a1f3591a0dfe47affcbe0b6bb96461d55a3e095734cff4b",
+    "Logger": "57e78da6764ab5895f19a85f82fd46a387c7c0aba2fd919ef192cf43c925b357",
+    "deploymentsStatusCommand = createCommand": "3608ec515dcf6402b85afd17973f4e3736d6c65e01a6299645671db4da82fad4",
+    "versionsViewCommand = createCommand": "7bc6c9c94e70759555560ba39ba698082a7fe15515ac87322aa07e1dcf87d99b",
+    "d1ExecuteCommand = createCommand": "a73558d56f8e1ecac5239e77a9d1d9bfbcc35158967a1b4abcfd9913583392f9"
+  },
+  "fictionalProviderStubCalls": 6,
+  "realCLIInvoked": false,
+  "vendorPackageImported": false,
+  "realNetworkRequests": 0,
+  "standardDiskLogsWritten": 0,
+  "ownerCause": "Log suppression deterministically reproduced from pinned source; owner raw stdout was not requested or inspected.",
+  "applicationRegressionRerun": false,
+  "wrapperSHA256": "17a360d647a3b71cba12229e34e2591d18ffe14306699ed1aae2b931f8992560"
+}

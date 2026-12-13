@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory(prefix='psk-launcher-fixtures-') as directory:
     assert hashlib.sha256(launcher.read_bytes()).hexdigest() in invocation
     target = root / 'outer-target.sh'
     target.write_text(f'printf executed > "{canary}"\n')
-    invocation = invocation.replace('"$HOME/Downloads/PhysioSidekick-R6-Controlled-Access/Owner/r6-owner-product-readonly.sh"', json.dumps(str(target)))
+    invocation = invocation.replace('"$HOME/Downloads/PhysioSidekick-R6-JSON-Output-Correction/Owner/r6-owner-product-readonly.sh"', json.dumps(str(target)))
     for name, additions in [('outer hash mismatch rejects altered launcher', {}),
                             ('outer privileged startup ignores and rejects BASH_ENV', {'BASH_ENV': str(evil)})]:
         canary.unlink(missing_ok=True)

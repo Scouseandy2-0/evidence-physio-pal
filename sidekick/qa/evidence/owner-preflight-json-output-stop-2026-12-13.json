@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-13",
+  "kind": "Owner-reported approved read-only attempt and local JSON output correction",
+  "attemptedCheckpoint": "77e98c52a3c98fac8e777f5de4e8b9a8c4c91cde",
+  "source": "Owner pasted sanitised receipt; no credentials/raw CLI streams requested or received",
+  "ownerApprovals": {
+    "provisioningTwoTemporaryReadTokens": true,
+    "deletionAfterAttempt": true,
+    "oneReadOnlyExecution": true,
+    "oneExecutionConsumed": true,
+    "anotherReadApproved": false,
+    "newCredentialCreationApproved": false
+  },
+  "accountUIObserved": {
+    "exactWorkerContentReadOnlyAvailable": true,
+    "workerName": "physiosidekick-preview",
+    "D1ReadAvailable": true,
+    "D1Scope": "Entire intended account; may read unrelated D1 databases",
+    "ownerStatedExpiry": "2026-12-13 23:59 GMT",
+    "credentialsReceivedByWork": false
+  },
+  "receipt": {
+    "schemaVersion": 1,
+    "outcome": "stop",
+    "stage": "deployment_status",
+    "classification": "MALFORMED_SUCCESS_JSON",
+    "exitStatus": 0,
+    "signal": null,
+    "spawnCode": null,
+    "httpStatus": null,
+    "providerCodes": [],
+    "timeout": false,
+    "outputLimit": false,
+    "causeUnconfirmed": false
+  },
+  "stageProgress": {
+    "deploymentStatusInvocations": 1,
+    "versionViewInvocations": 0,
+    "D1SchemaInvocations": 0,
+    "actualHTTPCallCountKnown": false
+  },
+  "genuineResourceReadbackVerified": false,
+  "defaultOAuthModified": false,
+  "deploymentOrDatabaseMutationRequested": false,
+  "tokenRevocation": "Requested after attempt; owner completion not yet confirmed",
+  "confirmedWrapperDefect": {
+    "previousSetting": "WRANGLER_LOG=error",
+    "sourceMechanism": "CLI middleware transfers logger level to logRaw. Deployment/version JSON uses logRaw gated at log. D1 restores the prior level then emits JSON via logger.log; error suppresses all three success outputs.",
+    "reproducedUsingPinnedVendorHandlersAndLogger": true,
+    "exactOwnerRawStdoutKnown": false,
+    "fix": "WRANGLER_LOG=log; WRANGLER_WRITE_LOGS=false; capture/redaction/strict JSON unchanged",
+    "notEvidenceOf": "No verified deployment/traffic, version, D1 compatibility, provider permission failure or network restriction resolution is inferred."
+  },
+  "currentHashes": {
+    "wrapper": "17a360d647a3b71cba12229e34e2591d18ffe14306699ed1aae2b931f8992560",
+    "launcher": "d764733586b09c459fc0125e7e10d2f50a8c826c6018b72e0623032ba77b81df",
+    "invocation": "877ca0139058d4000a32f8e1d4a841bbd6a6943d56f45126fa1d84bf29512d0b"
+  },
+  "verification": {
+    "actualPinnedOutputPathChecksPassed": 6,
+    "affectedBootstrapChecksPassed": 35,
+    "originalContractChecksPassed": 7,
+    "targetedAuditChecksPassed": 7,
+    "failures": 0,
+    "skips": 0,
+    "realCLIOrNetworkDuringOfflineTests": false,
+    "noFullAppRegressionOrReleaseRebuild": true,
+    "priorAppPassesPreserved": 1065,
+    "priorAppFailures": 0,
+    "priorAppSkips": 2
+  },
+  "R6": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "compressedUpperBoundBytes": 2783214,
+    "internalGuardBytes": 3145728,
+    "unchanged": true
+  },
+  "nextGate": "Save exact diagnostic checkpoint, confirm disposal of previous temporary tokens, separately approve any fresh provisioning and ONE further owner-Mac read. No login or automatic retry.",
+  "expenditureGBP": 0
+}
