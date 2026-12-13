@@ -1,0 +1,31 @@
+PhysioSidekick R6 — inventory envelope shape diagnostic — 13 December 2026
+
+The creation attempt is stopped. Keep its private state unchanged.
+Existing credential retained by explicit owner instruction; existing expiry and scope unchanged.
+No credential should be placed in this file, argv, shell history, environment variables or chat.
+
+LOCAL PACKAGE CHECK ONLY
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == 6a57341a9a0fa02506407b722f1b1f6eb1430e36b8c5061a658a238b56412493 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Inventory-Shape-Diagnostic/Owner/r6-owner-envelope-shape.sh" --check-package
+
+HELD: one live GET only, requires new explicit owner approval. Never creates/deletes/changes a Worker or resets the old window.
+
+/bin/bash --noprofile --norc -p -c '
+set +x +v
+set -eu
+stop(){ builtin printf "%s\n" "STOP: owner entry verification held; no credentials requested. Do not retry." >&2; exit 1; }
+for key in "${!NODE_@}" "${!CLOUDFLARE_@}" "${!CF_@}" "${!WRANGLER_@}" "${!DYLD_@}" "${!LD_@}" "${!PERL@}" "${!PSK_R6_@}" "${!PSK_DARK_@}"; do [[ -z "$key" ]] || stop; done
+for key in BASH_ENV ENV SSL_CERT_FILE SSL_CERT_DIR OPENSSL_CONF OPENSSL_MODULES SSLKEYLOGFILE CURL_CA_BUNDLE REQUESTS_CA_BUNDLE HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do [[ ${!key+x} != x ]] || stop; done
+h=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop
+[[ ${h%% *} == 6a57341a9a0fa02506407b722f1b1f6eb1430e36b8c5061a658a238b56412493 ]] || stop
+exec /bin/bash --noprofile --norc -p "$1" "$2"
+' psk "$HOME/Downloads/PhysioSidekick-R6-Inventory-Shape-Diagnostic/Owner/r6-owner-envelope-shape.sh" --approved-diagnostic

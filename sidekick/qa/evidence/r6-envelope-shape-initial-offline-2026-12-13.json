@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "kind": "r6-inventory-envelope-diagnostic-offline",
+  "runAt": "2026-12-13T16:19:12.058Z",
+  "sourceSHA256": "9c2de2ab7e68adf8e895f1052e51ed93d445dbccc0404bed8b226c7c8ccfe120",
+  "pass": 41,
+  "fail": 0,
+  "realNetworkAttempts": 0,
+  "creationExecutorChanged": false,
+  "accepted112ChecksRepeated": false,
+  "applicationRegressionsRepeated": false,
+  "results": [
+    {
+      "name": "documented canonical envelope matches original predicate without asserting emptiness",
+      "pass": true
+    },
+    {
+      "name": "messages omitted produces only a fixed mismatch flag",
+      "pass": true
+    },
+    {
+      "name": "errors null produces only a fixed mismatch flag",
+      "pass": true
+    },
+    {
+      "name": "success false produces only a fixed mismatch flag",
+      "pass": true
+    },
+    {
+      "name": "missing result produces only a fixed mismatch flag",
+      "pass": true
+    },
+    {
+      "name": "extra field produces only a fixed mismatch flag",
+      "pass": true
+    },
+    {
+      "name": "nonempty message/error arrays never expose contents",
+      "pass": true
+    },
+    {
+      "name": "root object/false cannot leak or match",
+      "pass": true
+    },
+    {
+      "name": "root object/true cannot leak or match",
+      "pass": true
+    },
+    {
+      "name": "root string/false cannot leak or match",
+      "pass": true
+    },
+    {
+      "name": "root number/false cannot leak or match",
+      "pass": true
+    },
+    {
+      "name": "root boolean/false cannot leak or match",
+      "pass": true
+    },
+    {
+      "name": "Worker names, IDs, binding values and arbitrary pagination values do not escape",
+      "pass": true
+    },
+    {
+      "name": "one exact GET only, with source-bound intent before network",
+      "pass": true
+    },
+    {
+      "name": "second attempt refused even on a matching envelope",
+      "pass": true
+    },
+    {
+      "name": "wrong source held before claim or GET",
+      "pass": true
+    },
+    {
+      "name": "shared account held before claim or GET",
+      "pass": true
+    },
+    {
+      "name": "invalid secret held before any persistent attempt",
+      "pass": true
+    },
+    {
+      "name": "expired diagnostic authority cannot be reset by a new run",
+      "pass": true
+    },
+    {
+      "name": "expiry after fsync/claim prevents GET",
+      "pass": true
+    },
+    {
+      "name": "HTTP 401 classified without a retry or message leak",
+      "pass": true
+    },
+    {
+      "name": "HTTP 403 classified without a retry or message leak",
+      "pass": true
+    },
+    {
+      "name": "HTTP 429 classified without a retry or message leak",
+      "pass": true
+    },
+    {
+      "name": "HTTP 503 classified without a retry or message leak",
+      "pass": true
+    },
+    {
+      "name": "malformed JSON safe hold preserves single read count",
+      "pass": true
+    },
+    {
+      "name": "oversized body held without raw output",
+      "pass": true
+    },
+    {
+      "name": "network error text never emitted",
+      "pass": true
+    },
+    {
+      "name": "timeout aborts exactly one request",
+      "pass": true
+    },
+    {
+      "name": "private source/window evidence persists across restart",
+      "pass": true
+    },
+    {
+      "name": "parallel claims cannot send two GETs",
+      "pass": true
+    },
+    {
+      "name": "private file source tampering cannot renew authority",
+      "pass": true
+    },
+    {
+      "name": "symlink parent denied",
+      "pass": true
+    },
+    {
+      "name": "permissive private directory denied",
+      "pass": true
+    },
+    {
+      "name": "CLI rejects creation flag before prompting or network",
+      "pass": true
+    },
+    {
+      "name": "new launcher syntax valid and mode allowlist contains no creation",
+      "pass": true
+    },
+    {
+      "name": "diagnostic launcher rejects NODE_OPTIONS before prompt/runtime",
+      "pass": true
+    },
+    {
+      "name": "diagnostic launcher rejects BASH_ENV before prompt/runtime",
+      "pass": true
+    },
+    {
+      "name": "diagnostic launcher rejects CLOUDFLARE_API_TOKEN before prompt/runtime",
+      "pass": true
+    },
+    {
+      "name": "diagnostic launcher rejects HTTPS_PROXY before prompt/runtime",
+      "pass": true
+    },
+    {
+      "name": "diagnostic launcher rejects PERL5OPT before prompt/runtime",
+      "pass": true
+    },
+    {
+      "name": "no real provider/network call attempted",
+      "pass": true
+    }
+  ]
+}

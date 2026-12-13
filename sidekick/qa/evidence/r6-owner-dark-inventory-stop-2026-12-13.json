@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "kind": "owner-dark-bootstrap-inventory-stop-and-readonly-diagnostic-preparation",
+  "verifiedRemoteBase": "71e9816e4adc635303bead735dfb496e7b5fb0f5",
+  "macPackageCheck": "owner supplied exact VERIFIED output; source pin and Node runtime/syntax guards passed; no network or journal opened by package-only check",
+  "approvalsForStoppedRun": {
+    "credential": true,
+    "oneDarkWorkerCreateReadback": true,
+    "boundedRecoveryCleanup": true,
+    "retention": "On success retain same dark/empty Worker for separately approved next stage; review within 24 hours; no automatic delete/recreate. No successful creation established."
+  },
+  "credentialReview": {
+    "type": "User API token",
+    "permission": "Workers Scripts: Edit (Workers Scripts Write)",
+    "scope": "Entire PhysioSidekick R6 Disposable QA account only",
+    "expiryDate": "2026-12-13",
+    "reviewScreenshotLibraryFileId": "libfile_6667019d8c908191beec455ef156e03b",
+    "createdSafelyOwnerConfirmed": true,
+    "retentionAmendment": "Owner explicitly refused immediate revocation and retained the existing credential for ongoing troubleshooting. Keep its existing expiry and permissions; no extension, recreation, transfer to Work or automatic reuse. Earlier immediate-revocation instruction is superseded.",
+    "credentialValueIncluded": false,
+    "revoked": false,
+    "defaultOAuthChanged": false
+  },
+  "exactOwnerReceipt": {
+    "kind": "owner-only-dark-worker-bootstrap",
+    "account": "09bd718f25630e02eba101377080432a",
+    "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "outcome": "hold",
+    "stage": "inventory",
+    "credentialsIncluded": false,
+    "oauthChanged": false,
+    "providerMutationAttempts": 0,
+    "normalUntil": 1797179286135,
+    "cleanupUntil": 1797180186135,
+    "reason": "PROVIDER_ENVELOPE_HOLD",
+    "recovery": "Do not rerun create or delete. Keep private state; reconcile exact acknowledged IDs within the original cleanup window. Unknown ownership requires manual review. Revoke only this new token when its approved purpose ends."
+  },
+  "windowTimesUTC": {
+    "openedAt": "2026-12-13T16:13:06.135Z",
+    "normalUntil": "2026-12-13T16:28:06.135Z",
+    "cleanupUntil": "2026-12-13T16:43:06.135Z"
+  },
+  "interpretation": {
+    "createPOSTReached": false,
+    "mutationAttempts": 0,
+    "accountEmptyVerifiedByThisRun": false,
+    "workerCreatedByThisRun": false,
+    "originalResponseRetainedByRunner": false,
+    "exactMismatchingFieldConfirmed": false,
+    "exactHTTPStatusCaptured": false,
+    "inferenceFromPinnedCode": "The inventory response was JSON decoded after a 2xx check, then failed the strict envelope predicate. This does not establish why, or independently verify current account inventory or resource permissions."
+  },
+  "offlineWork": {
+    "newIndependentChecksPass": 46,
+    "newIndependentChecksFail": 0,
+    "realProviderAttempts": 0,
+    "original112ChecksPreservedNotRepeated": true,
+    "originalCreationExecutorAndLauncherUnchanged": true,
+    "acceptancePredicateRelaxed": false,
+    "sourcePins": {
+      "sidekick/scripts/r6-owner-envelope-shape.mjs": "9c2de2ab7e68adf8e895f1052e51ed93d445dbccc0404bed8b226c7c8ccfe120",
+      "sidekick/scripts/r6-owner-envelope-shape.sh": "6a57341a9a0fa02506407b722f1b1f6eb1430e36b8c5061a658a238b56412493",
+      "sidekick/qa/r6-envelope-shape-offline.mjs": "621859f8f0ba297c265b68ef6cd5552c73c4575d852107c05e69b60a45d83db2"
+    },
+    "firstDiagnosticDevelopmentRun": "41/0 retained; final additional original-executor hold reproductions and runtime fixture checks 46/0. No failing run discarded.",
+    "nativeMacDiagnosticExecution": false,
+    "linuxRuntimePathFixtureOnly": true
+  },
+  "proposedLiveDiagnostic": {
+    "approved": false,
+    "method": "GET",
+    "url": "https://api.cloudflare.com/client/v4/accounts/09bd718f25630e02eba101377080432a/workers/workers?page=1&per_page=100",
+    "maximumProviderRequests": 1,
+    "maximumMutationRequests": 0,
+    "maximumHTTPDurationMs": 15000,
+    "maximumResponseBytes": 262144,
+    "executionWindowMs": 300000,
+    "absoluteCutoff": "2026-12-13T23:59:00.000Z",
+    "noRetry": true,
+    "existingRetainedOwnerTokenOnly": true,
+    "requestIntentDurableBeforeNetwork": true,
+    "privateState": "$HOME/PhysioSidekick-R6-Private/inventory-envelope-shape-20261213",
+    "oldCreationJournalUntouched": true,
+    "originalCreationDeadlineExtended": false,
+    "output": "Fixed field-type enums, success/empty-array/presence/known-key booleans, HTTP status and numeric pagination buckets only. Never raw field names outside the fixed allowlist, values, messages, headers, Worker identity, binding values or token. No account-empty or resource-success claim.",
+    "newResponseNotOriginal": "A fresh GET diagnoses its own response only; it cannot recover or prove the content of the discarded response from the failed attempt."
+  },
+  "preserved": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "applicationPass": 1065,
+    "applicationFail": 0,
+    "existingSkips": 2,
+    "darkBootstrapFocusedChecks": 112,
+    "earlierFocusedSuccessfulExecutions": 222,
+    "rehearsalCallsEach": [
+      247,
+      247
+    ],
+    "r6Rebuilt": false,
+    "workerBytesAdded": 0,
+    "isolatedFixtureCompressedBound": 2786099,
+    "internalHeadroom": 359629
+  },
+  "additionalSpendGBP": 0,
+  "cloudflareActionsByWork": 0,
+  "officialReference": "https://developers.cloudflare.com/api/workers/methods/list/"
+}
