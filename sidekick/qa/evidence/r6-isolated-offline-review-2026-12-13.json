@@ -22,13 +22,13 @@
     "passed": 28,
     "failed": 0,
     "skipped": 0,
-    "log": "r6-dot-candidate-independent-2026-12-13.log"
+    "receipt": "r6-dot-candidate-independent-2026-12-13.json"
   },
   "integratedCandidateTests": {
     "passed": 28,
     "failed": 0,
     "skipped": 0,
-    "log": "r6-dot-integrated-2026-12-13.log"
+    "receipt": "r6-dot-integrated-2026-12-13.json"
   },
   "newIntegration": {
     "date": "2026-12-13",
