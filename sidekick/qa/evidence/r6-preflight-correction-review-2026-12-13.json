@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-13",
+  "scope": "Offline diagnostic correction only; mandatory stop before hosted execution",
+  "remoteBefore": "3c702820eb2ead8c5b56196e1c168e894962bbf5",
+  "preservedLocalReceiptCommit": "05150f73990d1042fff701e7728cfeec66d621f5",
+  "originalWrapperSHA256": "cea003d29842c21f4c1eb3ac2227d254a39f9cc82f418eb7a23e9152caf63fb3",
+  "correctedWrapperSHA256": "2cc10894a2d5c35da509072e4a5585a78ef3cfb3f0660dfc455cd52990ed9c22",
+  "wranglerVersion": "4.169.1",
+  "authFunctionSHA256": "85bef58053f84f81fed33e51b94335521671a14142be7fa18e0351a89cc725c6",
+  "completeCLISourceSHA256": "02d03426bd6d29cd940d16b609974857e1727eaf801233751f6a2a5d096aa8c1",
+  "officialArchiveSHA256": "93107daf49419d6522698b929bb114f4ed167c34d4ce456b91d2aec10532e6bb",
+  "researchInputs": {
+    "recoveryPackageLibraryId": "libfile_e5363a93b6c88191abedc7d16f7a53e2",
+    "originalSpecificationLibraryId": "libfile_3c5cb02d29fc8191a47b40d30a1fdbec",
+    "fixtureCopiesByteUnchanged": true
+  },
+  "verified": {
+    "independentDiagnosticScenarios": 55,
+    "separateIdentityVectors": 4,
+    "additionalSafetyGroups": 16,
+    "noUnexpectedIOInvariant": 1,
+    "originalContractChecks": 7,
+    "targetedAuditChecks": 7,
+    "actualSTOPReceiptsSchemaValidated": 53,
+    "schemaNegativeChecks": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "securityFindings": [
+    "Only fixed three-stage argv and two unchanged metadata SELECTs; direct Node spawn with no shell/TTY; CI=true, metrics off; no login/install/pairing/wrapper retry.",
+    "First failure attributed to stage. Parent spawn, timeout, buffer and signal facts precede untrusted output.",
+    "Only bounded whole JSON envelopes or pinned one-line auth prefixes can classify provider errors; no free-text policy inference; allowlist 9106/10000 unchanged.",
+    "One closed v1 STOP; no raw streams/errors/environment/SQL/DDL/credentials. Cleanup cannot overwrite a first failure or leave a successful report after cleanup failure.",
+    "Executable adapter accepts only distinct explicitly supplied Worker/D1 read tokens and rejects credential/endpoint/runtime overrides. Per-stage child receives only its required token.",
+    "Default OAuth is neither read nor changed by offline tests. Product token path precedes cache in reviewed official source; cached auth ambiguity makes executable OAuth mode a hold.",
+    "Success is only a structural snapshot; unknown migration/schema equivalence and unreviewed bindings cannot be represented as ready for release."
+  ],
+  "permissionRoute": {
+    "worker": "Individual Workers Content Read-Only, exact Worker where available",
+    "database": "D1 Read, target account; broader than schema-only and not claimed database-specific",
+    "grantsCreated": false,
+    "liveProvisioningAndCompatibilityVerified": false,
+    "RESTFallback": "Not implemented or automatically invoked; separately reviewed only if a genuine pinned-CLI incompatibility is established"
+  },
+  "ownerMacAuthentication": {
+    "source": "owner-supplied sanitised observations in authorised brief and Dot report, not repeated here",
+    "before": {
+      "exit": 1,
+      "durationMs": 1626,
+      "expiredAndRejected": true
+    },
+    "after": {
+      "loginExit": 0,
+      "identityExit": 0,
+      "durationMs": 3090,
+      "expectedAccountPresent": true,
+      "expired": false,
+      "rejected": false
+    },
+    "scopes": [
+      "account:read",
+      "user:read",
+      "offline_access"
+    ],
+    "originalRefreshMechanismKnown": false,
+    "resourceAccessVerified": false,
+    "workNetworkRestrictionResolved": false
+  },
+  "limits": {
+    "childRequestedTimeoutMs": 60000,
+    "captureLimitBytes": 4194304,
+    "diagnosticPerStreamBytes": 65536,
+    "absoluteTerminationDeadlineVerified": false,
+    "wrapperRetries": 0,
+    "officialCLIInternalCallsOrRetriesPossible": true,
+    "officialLocalLogWritesPossible": true
+  },
+  "ownerProcedure": "docs/R6-OWNER-READONLY-PROCEDURE-2026-12-13.md",
+  "launcherSHA256": "ff5596372b91117d1fddf63e664614d0d0b2c3fd151a4c945277716ee25ed19e",
+  "realWranglerExecution": false,
+  "liveAuthenticationAttempts": 0,
+  "liveCloudflareQueries": 0,
+  "schemaOrDeploymentChanges": 0,
+  "featureActivations": 0,
+  "additionalExpenditureGBP": 0,
+  "subscription": "Workers Free retained; completed subscription investigation not repeated",
+  "allowance": "No tool exposing live five-hour/weekly allowance is available; no invented measurement. Bounded work, no full regression/rebuild/delegation.",
+  "held": [
+    "Provisioning of narrow read credentials requires separate owner approval.",
+    "One exact read-only run requires separate approval; not executed in this assignment.",
+    "R6 hosted CPU/startup/security/assets/same-database floor and cleanup acceptance, staging and activation remain separate.",
+    "No new identity-only adapter, REST transport, credential profile or grant is authorised."
+  ]
+}

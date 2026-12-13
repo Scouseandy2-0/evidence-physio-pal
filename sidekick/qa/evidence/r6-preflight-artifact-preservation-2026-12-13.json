@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "scope": "Hash preservation only; no rebuild or regression rerun",
+  "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+  "applicationSource": "c3ed39fb4380589f3733b6eed448df89f686faae",
+  "sourcePinsChecked": 34,
+  "sourceMismatches": [],
+  "matchingExistingBuildFiles": 148,
+  "modules": [
+    {
+      "variant": "candidate",
+      "file": "index.mjs",
+      "bytes": 423,
+      "sha256": "f7bdf0485ae6f20ef65882eef484ac3cae57e4d067461b5d4b14143ce6dd5c11"
+    },
+    {
+      "variant": "candidate",
+      "file": "protected-core.mjs",
+      "bytes": 4177525,
+      "sha256": "01c6a019f727c65cbcf1ac1b3a6c2f1637ad91df031689266c9bf5a1d36bd3e5"
+    },
+    {
+      "variant": "candidate",
+      "file": "career-api.mjs",
+      "bytes": 5032,
+      "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    },
+    {
+      "variant": "rollback",
+      "file": "index.mjs",
+      "bytes": 337,
+      "sha256": "1bfccb569daac207b5c07acf49c3af7fc2f6f9b18b6d93fe2337d890df2f3cca"
+    },
+    {
+      "variant": "rollback",
+      "file": "protected-core.mjs",
+      "bytes": 2663044,
+      "sha256": "b34d60b8f4ac7b36f80cf06749a2c8aa5b9105a4eb6d8dfc109ef42d861823c1"
+    },
+    {
+      "variant": "rollback",
+      "file": "career-api.mjs",
+      "bytes": 5032,
+      "sha256": "91c7d28c4e582ffd493bc244870aca07e3e0ec9f4e6f9d0725d6fda7d7c3c98a"
+    }
+  ],
+  "compressedUpperBoundBytes": 2783214,
+  "internalGuardBytes": 3145728,
+  "headroomBytes": 362514,
+  "acceptedIntegratedRegression": {
+    "passed": 1065,
+    "failed": 0,
+    "skipped": 2,
+    "rerun": false
+  },
+  "realCLIInvoked": false,
+  "hostedAccessVerified": false
+}

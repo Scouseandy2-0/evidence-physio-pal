@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "validator": "jsonschema Draft202012Validator",
+  "validatorVersion": "4.26.0",
+  "actualStopReceiptsPassed": 53,
+  "schemaNegativeChecksPassed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "schemaUnmodified": true,
+  "evidenceSHA256": "82036878f8b33a5d6c71f4983ce417c9db5937462c18ddde5d4b929212b044c7",
+  "noCLIOrNetworkUsed": true
+}

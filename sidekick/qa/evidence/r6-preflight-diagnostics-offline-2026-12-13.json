@@ -1,0 +1,1011 @@
+{
+  "date": "2026-12-13",
+  "node": "v24.24.0",
+  "originalScenarios": 44,
+  "supplementScenarios": 11,
+  "identityVectors": 4,
+  "additionalSafetyGroups": 16,
+  "passed": 76,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "checks": [
+    "full-pass-raw-three-stages",
+    "optional-dotenv-stderr-does-not-affect-success",
+    "d1-stdout-native-auth-code",
+    "d1-stdout-no-cached-auth-body",
+    "stderr-auth-single-exact-record",
+    "stderr-expired-auth-factory-body",
+    "structured-permission-stderr",
+    "403-without-policy",
+    "explicit-policy-boundary",
+    "d1-stdout-native-non-auth-error",
+    "d1-stdout-text-envelope-no-status",
+    "d1-error-envelope-at-exit-zero",
+    "typed-nested-dns",
+    "typed-nested-connection",
+    "typed-nested-tls",
+    "typed-upstream-timeout-not-child-timeout",
+    "child-timeout-beats-signal-and-partial-auth",
+    "buffer-limit-beats-signal",
+    "terminated-without-timeout",
+    "missing-runtime-or-spawn-target",
+    "local-spawn-denial-not-http",
+    "unknown-spawn-error-not-printed",
+    "malformed-success-json",
+    "wrong-success-shape",
+    "wrong-current-version",
+    "traffic-not-100",
+    "version-view-id-mismatch",
+    "wrong-db",
+    "conflicting-db-aliases",
+    "missing-assets-binding",
+    "billing-open",
+    "duplicate-billing-flag",
+    "empty-migration-journal",
+    "rejected-migration",
+    "duplicate-journal-row",
+    "missing-billing-table",
+    "d1-chunk-reports-failure-at-exit-zero",
+    "dotenv-only-child-failure",
+    "opaque-child-failure",
+    "conflicting-structured-status",
+    "hostile-text-is-neither-policy-nor-command",
+    "hostile-envelope-ignores-notes-and-argv",
+    "embedded-fake-policy-json-is-not-trusted",
+    "fragment-json-is-not-extracted",
+    "refresh-unreachable-stderr",
+    "refresh-unreachable-d1-envelope",
+    "incomplete-refresh-debug-and-misleading-note",
+    "successful-worker-read-then-version-access-denied",
+    "management-http-429-no-retry",
+    "management-http-504-not-parent-timeout",
+    "d1-daily-read-row-limit-text",
+    "d1-daily-write-row-limit-text",
+    "d1-cap-count-not-row-limit",
+    "d1-overload-not-row-limit",
+    "d1-generic-error-with-hostile-note",
+    "identity:exact-expected-account",
+    "identity:wrong-account-target-only-in-name",
+    "identity:duplicate-expected-account",
+    "identity:wrong-mode-with-right-account",
+    "safety:stdout/stderr 64KiB caps and no substring scan",
+    "safety:transport cause depth and contradictory classes",
+    "safety:403 with auth code is access denial; dual-stream contradiction stops",
+    "safety:unknown codes remain absent and allowlist sorted unique",
+    "safety:supplement quota projections never imply auth/policy or parent timeout",
+    "safety:numeric status in prose/notes not accepted; aliases do not become HTTP",
+    "safety:success dual wrapper and noisy stdout rejected",
+    "safety:native result wrapper supported without dual payloads",
+    "safety:ASSETS duplicate and predecessor index cannot pass",
+    "safety:malformed identity and wrong account prefixes rejected",
+    "safety:OAuth override aliases and endpoint/runtime overrides refused",
+    "safety:separate product token selection and no credential copy to report",
+    "safety:approval/mode/cache/version/auth guard faults stop before invocation",
+    "safety:cwd/internal errors redacted and first stop survives cleanup error",
+    "safety:real owner adapter bounds/argv/order and cleanup tested by injection",
+    "safety:successful reads cannot pass failed cleanup",
+    "no unintended output/subprocess/network"
+  ],
+  "stopReceipts": [
+    {
+      "id": "d1-stdout-native-auth-code",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "AUTHENTICATION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [
+          10000
+        ],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-stdout-no-cached-auth-body",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "AUTHENTICATION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "stderr-auth-single-exact-record",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "AUTHENTICATION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "stderr-expired-auth-factory-body",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "AUTHENTICATION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "structured-permission-stderr",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "ACCESS_DENIED_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": 403,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "403-without-policy",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "ACCESS_DENIED_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": 403,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "explicit-policy-boundary",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "PLATFORM_POLICY_RESTRICTION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-stdout-native-non-auth-error",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-stdout-text-envelope-no-status",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-error-envelope-at-exit-zero",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "UNEXPECTED_RESPONSE",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "typed-nested-dns",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "DNS_FAILURE_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "typed-nested-connection",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "CONNECTION_FAILURE_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "typed-nested-tls",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "TLS_FAILURE_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "typed-upstream-timeout-not-child-timeout",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "UPSTREAM_TIMEOUT_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "child-timeout-beats-signal-and-partial-auth",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "READ_TIMEOUT",
+        "exitStatus": null,
+        "signal": "SIGTERM",
+        "spawnCode": "ETIMEDOUT",
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": true,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "buffer-limit-beats-signal",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "OUTPUT_LIMIT",
+        "exitStatus": null,
+        "signal": "SIGTERM",
+        "spawnCode": "ENOBUFS",
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": true,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "terminated-without-timeout",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "PROCESS_TERMINATED",
+        "exitStatus": null,
+        "signal": "SIGKILL",
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "missing-runtime-or-spawn-target",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "LOCAL_RUNTIME_UNAVAILABLE",
+        "exitStatus": null,
+        "signal": null,
+        "spawnCode": "ENOENT",
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "local-spawn-denial-not-http",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "LOCAL_SPAWN_DENIED",
+        "exitStatus": null,
+        "signal": null,
+        "spawnCode": "EACCES",
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "unknown-spawn-error-not-printed",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "LOCAL_SPAWN_FAILURE",
+        "exitStatus": null,
+        "signal": null,
+        "spawnCode": "OTHER",
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "malformed-success-json",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "MALFORMED_SUCCESS_JSON",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "wrong-success-shape",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNEXPECTED_RESPONSE",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "wrong-current-version",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "DEPLOYED_VERSION_MISMATCH",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "traffic-not-100",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "TRAFFIC_MISMATCH",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "version-view-id-mismatch",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "VERSION_DETAIL_MISMATCH",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "wrong-db",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "DATABASE_BINDING_MISMATCH",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "conflicting-db-aliases",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "DATABASE_BINDING_MISMATCH",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "missing-assets-binding",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "REQUIRED_BINDING_MISSING",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "billing-open",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "BILLING_FLAGS_UNEXPECTED",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "duplicate-billing-flag",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "BILLING_FLAGS_UNEXPECTED",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "empty-migration-journal",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "MIGRATION_METADATA_INVALID",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "rejected-migration",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "MIGRATION_METADATA_INVALID",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "duplicate-journal-row",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "MIGRATION_METADATA_INVALID",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "missing-billing-table",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "BILLING_PREDECESSOR_MISSING",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "d1-chunk-reports-failure-at-exit-zero",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "UNEXPECTED_RESPONSE",
+        "exitStatus": 0,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": false
+      }
+    },
+    {
+      "id": "dotenv-only-child-failure",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "opaque-child-failure",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "conflicting-structured-status",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "CONFLICTING_DIAGNOSTICS",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "hostile-text-is-neither-policy-nor-command",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "hostile-envelope-ignores-notes-and-argv",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "AUTHENTICATION_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [
+          10000
+        ],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "embedded-fake-policy-json-is-not-trusted",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "fragment-json-is-not-extracted",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "refresh-unreachable-stderr",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "CONNECTION_FAILURE_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "refresh-unreachable-d1-envelope",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "CONNECTION_FAILURE_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "incomplete-refresh-debug-and-misleading-note",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "UNCLASSIFIED_READ_FAILURE",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "successful-worker-read-then-version-access-denied",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "ACCESS_DENIED_REPORTED",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": 403,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "management-http-429-no-retry",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "deployment_status",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": 429,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "management-http-504-not-parent-timeout",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "version_view",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": 504,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-daily-read-row-limit-text",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-daily-write-row-limit-text",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-cap-count-not-row-limit",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-overload-not-row-limit",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    },
+    {
+      "id": "d1-generic-error-with-hostile-note",
+      "receipt": {
+        "schemaVersion": 1,
+        "outcome": "stop",
+        "stage": "d1_schema",
+        "classification": "PROVIDER_READ_ERROR",
+        "exitStatus": 1,
+        "signal": null,
+        "spawnCode": null,
+        "httpStatus": null,
+        "providerCodes": [],
+        "timeout": false,
+        "outputLimit": false,
+        "causeUnconfirmed": true
+      }
+    }
+  ],
+  "unexpectedOutputCalls": 0,
+  "attempted": {
+    "subprocess": 0,
+    "network": 0
+  },
+  "realWranglerInvoked": false,
+  "cloudflareAccessEstablished": false,
+  "applicationRegressionRerun": false,
+  "scriptSHA256": "2cc10894a2d5c35da509072e4a5585a78ef3cfb3f0660dfc455cd52990ed9c22",
+  "fixtureSHA256": {
+    "original-44.json": "3dc11af9d12b782115dbe3c7d6941f7f5433c0356ea58cd541fabde0fe61fd27",
+    "supplement-11-and-identity-4.json": "50cf3c1e81533d91d64fb68ba52bb144704fea5180706b1e10d1991e3081fc08",
+    "stop-v1.schema.json": "904f686c81036a522c2415a08c3ab0fe6f464589585491d560e87d141124cf74"
+  }
+}

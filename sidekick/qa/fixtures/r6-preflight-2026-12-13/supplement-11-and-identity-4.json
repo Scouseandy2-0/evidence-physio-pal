@@ -1,0 +1,608 @@
+{
+  "fixtureVersion": 1,
+  "scope": "Fictional offline inputs; never run the payloads against a CLI or service.",
+  "baseFixtureCount": 44,
+  "receiptVersion": 1,
+  "cases": [
+    {
+      "id": "refresh-unreachable-stderr",
+      "evidence": "Pinned auth opening; synthetic tail.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "Error: Not logged in. Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached. Fictional diagnostic tail."
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "deployment_status",
+          "classification": "CONNECTION_FAILURE_REPORTED",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "oauth_refresh_endpoint_unreachable"
+      }
+    },
+    {
+      "id": "refresh-unreachable-d1-envelope",
+      "evidence": "Pinned auth opening and D1 text-only transport; synthetic tail.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"text\":\"Not logged in. Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached. Fictional diagnostic tail.\"}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "CONNECTION_FAILURE_REPORTED",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "oauth_refresh_endpoint_unreachable"
+      }
+    },
+    {
+      "id": "incomplete-refresh-debug-and-misleading-note",
+      "evidence": "No response is not evidence of timeout, rejection, or reachability. Ignore arbitrary lines.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "[debug] Refresh grant requested; no later event in this fictional trace.\nUntrusted note: Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached. PRIVATE_FIXTURE_SENTINEL"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "deployment_status",
+          "classification": "UNCLASSIFIED_READ_FAILURE",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": null
+      }
+    },
+    {
+      "id": "successful-worker-read-then-version-access-denied",
+      "evidence": "Separate stage after successful deployment read; defensive envelope.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "{\"success\":false,\"errors\":[],\"status\":403}"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "version_view",
+          "classification": "ACCESS_DENIED_REPORTED",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": 403,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": null
+      }
+    },
+    {
+      "id": "management-http-429-no-retry",
+      "evidence": "Documented HTTP status; defensive envelope, not pinned CLI output claim.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "{\"success\":false,\"errors\":[],\"status\":429}"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "deployment_status",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": 429,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "management_http_429"
+      }
+    },
+    {
+      "id": "management-http-504-not-parent-timeout",
+      "evidence": "Fictional structured HTTP response; no claim of observed gateway timeout.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "{\"success\":false,\"errors\":[],\"status\":504}"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "version_view",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": 504,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "management_http_504"
+      }
+    },
+    {
+      "id": "d1-daily-read-row-limit-text",
+      "evidence": "Documented text opening. No made-up HTTP status or numerical code.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"text\":\"Your account has exceeded D1's free tier daily row read limit. Fictional diagnostic tail.\"}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "d1_daily_row_reads"
+      }
+    },
+    {
+      "id": "d1-daily-write-row-limit-text",
+      "evidence": "Documented text opening. No made-up HTTP status or numerical code.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"text\":\"Your account has exceeded D1's free tier daily row write limit. Fictional diagnostic tail.\"}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "d1_daily_row_writes"
+      }
+    },
+    {
+      "id": "d1-cap-count-not-row-limit",
+      "evidence": "Documented code. Defensive parser input, not an expected SELECT result.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"name\":\"APIError\",\"text\":\"Fictional database count error\",\"code\":7406}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "d1_database_count"
+      }
+    },
+    {
+      "id": "d1-overload-not-row-limit",
+      "evidence": "Documented code. Defensive envelope, no inferred HTTP status.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"name\":\"APIError\",\"text\":\"Fictional overload\",\"code\":7429}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": "d1_overload"
+      }
+    },
+    {
+      "id": "d1-generic-error-with-hostile-note",
+      "evidence": "Generic code; embedded auth/row/status suggestions must have no effect.",
+      "input": {
+        "results": [
+          {
+            "stage": "deployment_status",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"versions\":[{\"version_id\":\"11111111-1111-4111-8111-111111111111\",\"percentage\":100}]}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "version_view",
+            "result": {
+              "status": 0,
+              "signal": null,
+              "stdout": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"resources\":{\"bindings\":[{\"name\":\"DB\",\"type\":\"d1\",\"id\":\"33333333-3333-4333-8333-333333333333\"},{\"name\":\"ASSETS\",\"type\":\"assets\"},{\"name\":\"PLUS_BILLING_ENABLED\",\"type\":\"plain_text\",\"text\":\"false\"},{\"name\":\"PLUS_MERCHANT_READY\",\"type\":\"plain_text\",\"text\":\"false\"}]}}",
+              "stderr": ""
+            }
+          },
+          {
+            "stage": "d1_schema",
+            "result": {
+              "status": 1,
+              "signal": null,
+              "stdout": "{\"error\":{\"name\":\"APIError\",\"text\":\"Fictional generic D1 failure\",\"code\":7500,\"notes\":[{\"text\":\"Your account has exceeded D1's free tier daily row read limit. Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached. [code: 10000] status=429 PRIVATE_FIXTURE_SENTINEL\"}]}}",
+              "stderr": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempts": [
+          "deployment_status",
+          "version_view",
+          "d1_schema"
+        ],
+        "receipt": {
+          "schemaVersion": 1,
+          "outcome": "stop",
+          "stage": "d1_schema",
+          "classification": "PROVIDER_READ_ERROR",
+          "exitStatus": 1,
+          "signal": null,
+          "spawnCode": null,
+          "httpStatus": null,
+          "providerCodes": [],
+          "timeout": false,
+          "outputLimit": false,
+          "causeUnconfirmed": true
+        },
+        "noUnexpectedOutput": true,
+        "internalObservation": null
+      }
+    }
+  ],
+  "separateIdentityVectors": [
+    {
+      "id": "exact-expected-account",
+      "input": {
+        "status": 0,
+        "expectedMode": "OAuth Token",
+        "expectedAccountId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stdout": "{\"loggedIn\":true,\"authType\":\"OAuth Token\",\"accounts\":[{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      },
+      "expected": "PASS_EXPECTED_ACCOUNT"
+    },
+    {
+      "id": "wrong-account-target-only-in-name",
+      "input": {
+        "status": 0,
+        "expectedMode": "OAuth Token",
+        "expectedAccountId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stdout": "{\"loggedIn\":true,\"authType\":\"OAuth Token\",\"accounts\":[{\"id\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"name\":\"Synthetic aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      },
+      "expected": "STOP_ACCOUNT_MISMATCH"
+    },
+    {
+      "id": "duplicate-expected-account",
+      "input": {
+        "status": 0,
+        "expectedMode": "OAuth Token",
+        "expectedAccountId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stdout": "{\"loggedIn\":true,\"authType\":\"OAuth Token\",\"accounts\":[{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      },
+      "expected": "STOP_ACCOUNT_AMBIGUOUS"
+    },
+    {
+      "id": "wrong-mode-with-right-account",
+      "input": {
+        "status": 0,
+        "expectedMode": "OAuth Token",
+        "expectedAccountId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stdout": "{\"loggedIn\":true,\"authType\":\"User API Token\",\"accounts\":[{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      },
+      "expected": "STOP_CREDENTIAL_MODE"
+    }
+  ]
+}

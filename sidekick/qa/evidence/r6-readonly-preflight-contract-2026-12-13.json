@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Only three fixed read-only commands; secret/plain binding values and DDL text omitted from report",
+    "Stops safely on changed-version with no fallback/auth attempt",
+    "Stops safely on wrong-DB with no fallback/auth attempt",
+    "Stops safely on billing-open with no fallback/auth attempt",
+    "Stops safely on missing-journal with no fallback/auth attempt",
+    "One failed credential/API read stops immediately; no repeated call",
+    "Owner runner requires separate approval and cached pinned Wrangler, sets CI and never installs or requests login"
+  ],
+  "cases": 7,
+  "contractFixturesOnly": true,
+  "realWranglerInvoked": false,
+  "credentialsRead": false,
+  "cloudflareRequests": 0,
+  "workRestrictionResolved": false
+}

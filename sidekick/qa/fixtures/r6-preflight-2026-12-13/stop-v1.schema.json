@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R6 preflight STOP receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "outcome",
+    "stage",
+    "classification",
+    "exitStatus",
+    "signal",
+    "spawnCode",
+    "httpStatus",
+    "providerCodes",
+    "timeout",
+    "outputLimit",
+    "causeUnconfirmed"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "outcome": {
+      "const": "stop"
+    },
+    "stage": {
+      "enum": [
+        "local_guard",
+        "deployment_status",
+        "version_view",
+        "d1_schema"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "READ_TIMEOUT",
+        "OUTPUT_LIMIT",
+        "PROCESS_TERMINATED",
+        "LOCAL_RUNTIME_UNAVAILABLE",
+        "LOCAL_SPAWN_DENIED",
+        "LOCAL_SPAWN_FAILURE",
+        "PLATFORM_POLICY_RESTRICTION_REPORTED",
+        "CONFLICTING_DIAGNOSTICS",
+        "AUTHENTICATION_REPORTED",
+        "ACCESS_DENIED_REPORTED",
+        "DNS_FAILURE_REPORTED",
+        "CONNECTION_FAILURE_REPORTED",
+        "TLS_FAILURE_REPORTED",
+        "UPSTREAM_TIMEOUT_REPORTED",
+        "PROVIDER_READ_ERROR",
+        "UNCLASSIFIED_READ_FAILURE",
+        "MALFORMED_SUCCESS_JSON",
+        "UNEXPECTED_RESPONSE",
+        "DEPLOYED_VERSION_MISMATCH",
+        "TRAFFIC_MISMATCH",
+        "VERSION_DETAIL_MISMATCH",
+        "DATABASE_BINDING_MISMATCH",
+        "REQUIRED_BINDING_MISSING",
+        "BILLING_FLAGS_UNEXPECTED",
+        "MIGRATION_METADATA_INVALID",
+        "BILLING_PREDECESSOR_MISSING",
+        "LOCAL_GUARD_STOP",
+        "LOCAL_INTERNAL_FAILURE"
+      ]
+    },
+    "exitStatus": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 255
+    },
+    "signal": {
+      "enum": [
+        null,
+        "SIGTERM",
+        "SIGKILL",
+        "SIGINT",
+        "SIGHUP",
+        "SIGABRT",
+        "SIGSEGV",
+        "SIGPIPE"
+      ]
+    },
+    "spawnCode": {
+      "enum": [
+        null,
+        "ETIMEDOUT",
+        "ENOBUFS",
+        "ENOENT",
+        "EACCES",
+        "EPERM",
+        "EAGAIN",
+        "EMFILE",
+        "ENOMEM",
+        "OTHER"
+      ]
+    },
+    "httpStatus": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 400,
+      "maximum": 599
+    },
+    "providerCodes": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          9106,
+          10000
+        ]
+      }
+    },
+    "timeout": {
+      "type": "boolean"
+    },
+    "outputLimit": {
+      "type": "boolean"
+    },
+    "causeUnconfirmed": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "local_guard"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "exitStatus": {
+            "type": "null"
+          },
+          "signal": {
+            "type": "null"
+          },
+          "spawnCode": {
+            "type": "null"
+          },
+          "httpStatus": {
+            "type": "null"
+          },
+          "providerCodes": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "READ_TIMEOUT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "timeout": {
+            "const": true
+          },
+          "spawnCode": {
+            "const": "ETIMEDOUT"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "OUTPUT_LIMIT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputLimit": {
+            "const": true
+          },
+          "spawnCode": {
+            "const": "ENOBUFS"
+          }
+        }
+      }
+    }
+  ]
+}
