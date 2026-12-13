@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "checks": [
+    "Official metadata/entrypoint/full CLI/auth fingerprints pass without code loading",
+    "Altered executed bin refused even when reviewed CLI is intact",
+    "Altered package metadata refused even with same version",
+    "All five startup dependency versions/resolution checked without requiring code",
+    "Wrong startup dependency version stops",
+    "Resolution outside selected cache rejected",
+    "Symlink escape rejected",
+    "Missing required dependency stops; no install or runtime require",
+    "New Node/loader/TLS aliases rejected by main wrapper too"
+  ],
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "realWranglerInvoked": false,
+  "credentialsRead": false,
+  "cloudflareRequests": 0,
+  "scope": "Startup version/resolution checks are not full byte-level dependency-tree attestation"
+}

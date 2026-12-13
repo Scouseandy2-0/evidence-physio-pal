@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-13",
+  "scope": "Bounded launcher startup security correction and owner access preparation",
+  "parentCheckpoint": "26526f779f960627cdc25fe13ebbed4c41dc6740",
+  "originalWrapperSHA256": "2cc10894a2d5c35da509072e4a5585a78ef3cfb3f0660dfc455cd52990ed9c22",
+  "originalLauncherSHA256": "ff5596372b91117d1fddf63e664614d0d0b2c3fd151a4c945277716ee25ed19e",
+  "correctedWrapperSHA256": "42e356dc52d0575528dcaef68ff9ac97a91fefd459db3ea5b087491d36f07c73",
+  "correctedLauncherSHA256": "34f11f8874bf0fb6c03ee8944c526a66266ec93c595bb0df222139e9985561b6",
+  "invocationSHA256": "c98dd3e51e724ef5e59392c7ce047be8bb1f310f5b61c4e2ca2918b67eca98a0",
+  "confirmedWeaknesses": [
+    "NODE_OPTIONS/NODE_PATH and other Node runtime inputs were inherited before the JavaScript guard could run.",
+    "Ordinary Bash processes BASH_ENV before script guards; changing the script body alone cannot repair the invocation.",
+    "PATH-resolved node/hash utilities and unpinned bin/wrangler.js/package metadata were additional execution assumptions."
+  ],
+  "correction": [
+    "Absolute privileged Bash startup in the hash-pinned invocation; builtins reject inherited overrides before external runtimes and before credential prompts.",
+    "Fixed absolute existing Mac Node locations, system hash utility under an empty environment, no installs; inherited shell functions ignored and unrelated exports removed.",
+    "Wrapper, launcher, official package metadata, executed Wrangler bin, complete CLI and auth function hashes checked before credentials.",
+    "Five startup package versions plus cache-local realpath resolution checked without executing those dependency modules.",
+    "Secret values remain local hidden-input/environment values, never env-command or Node argv; per-stage token separation retained."
+  ],
+  "trustLimits": [
+    "Mac OS, existing Node binary/native libraries and owner npm cache are trusted local installations, not fully byte-attested.",
+    "External/transitive dependency bytes are not exhaustively hash-pinned. Version/resolution verification is explicitly narrower.",
+    "No guarantee against already compromised host or concurrent file replacement.",
+    "Linux offline tests substitute only the fixed Mac Node location with an inert local stub; actual native Mac execution is pending.",
+    "Requested synchronous timeout is not a proved absolute wall-clock limit."
+  ],
+  "focusedVerification": {
+    "bootstrapChecksPassed": 35,
+    "entrypointAndDependencyChecksPassed": 9,
+    "originalContractChecksPassed": 7,
+    "targetedAuditChecksPassed": 7,
+    "finalFailures": 0,
+    "finalSkips": 0,
+    "initialHarnessIssue": "Allowlist initially omitted Bash-generated _; corrected safe environment-name oracle. First harness stopped there; final 35 checks all pass.",
+    "reusedNotRerun": {
+      "independentDiagnostics": 55,
+      "identityVectors": 4,
+      "additionalSafetyGroups": 16,
+      "validatedSTOPReceipts": 53,
+      "schemaNegatives": 5,
+      "applicationRegressionPasses": 1065,
+      "applicationRegressionFailures": 0,
+      "existingApplicationSkips": 2
+    }
+  },
+  "R6": {
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "manifestFileSHA256": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "rebuilt": false,
+    "compressedUpperBoundBytes": 2783214,
+    "internalGuardBytes": 3145728,
+    "headroomBytes": 362514
+  },
+  "permissions": {
+    "type": "Two separate temporary account-owned API tokens",
+    "worker": {
+      "scope": "Specified Workers; physiosidekick-preview only",
+      "permission": "Individual Workers / Content Read-only"
+    },
+    "D1": {
+      "scope": "Intended account only",
+      "permission": "D1 Read",
+      "residualExposure": "May read other D1 databases in that account, including unrelated Sherlock/OPSS resources. Wrapper UUID/SQL limits are not credential isolation."
+    },
+    "expiryProposal": "Custom ~2 hours if time supported; otherwise today only if still valid; hold if unavailable, no silent longer lifetime",
+    "revocation": "Delete only the two newly named account tokens after the one attempt, success or failure",
+    "actualAccountUIAvailabilityConfirmed": false,
+    "documentedGenerallyAvailable": true,
+    "creationApproved": false,
+    "executionApproved": false
+  },
+  "sources": [
+    "https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/",
+    "https://developers.cloudflare.com/workers/authorization/workers/",
+    "https://developers.cloudflare.com/api/d1/methods/query/",
+    "https://developers.cloudflare.com/workers/wrangler/commands/general/#logout",
+    "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+    "https://nodejs.org/api/cli.html#node_optionsoptions"
+  ],
+  "realWranglerExecution": false,
+  "realCloudflareRequests": 0,
+  "credentialsCreated": 0,
+  "defaultOAuthModified": false,
+  "schemaOrDeploymentChanges": 0,
+  "featureActivations": 0,
+  "additionalExpenditureGBP": 0,
+  "allowance": "No live Work allowance readout available; no invented usage figure, no broad regression or parallel work."
+}

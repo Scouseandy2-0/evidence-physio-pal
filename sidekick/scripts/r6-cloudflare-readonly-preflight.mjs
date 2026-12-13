@@ -1,10 +1,11 @@
 // Separately approved owner-Mac reads only. Importing this module performs no I/O.
-import {readFileSync,readdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,readdirSync,mkdtempSync,rmSync,realpathSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {homedir,tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
 
 const PIN=Object.freeze({versionId:'8e5e9152-beda-46c1-8514-1da1b4c9df39',databaseId:'c8e0f027-6af8-420a-891d-5a6bd80b1fbd',workerName:'physiosidekick-preview',accountId:'671951196d158c64338d275cbf853653'});
 const SQL="SELECT name AS migration_name FROM d1_migrations ORDER BY id; SELECT type AS object_type,name AS object_name,tbl_name AS table_name,sql AS ddl_text FROM sqlite_master WHERE tbl_name IN ('memberships','billing_events') AND sql IS NOT NULL ORDER BY type,name;";
@@ -156,17 +157,35 @@ export function verifyWranglerPin(packageRoot){
  if(start<0||end<=start||hash(text.slice(start,end))!=='85bef58053f84f81fed33e51b94335521671a14142be7fa18e0351a89cc725c6')throw new GuardError('WRANGLER_AUTH_GUARD_FINGERPRINT_MISMATCH');
  // Also bind the reviewed credential-selector/account paths, outside the auth fn.
  if(hash(text)!=='02d03426bd6d29cd940d16b609974857e1727eaf801233751f6a2a5d096aa8c1')throw new GuardError('WRANGLER_SOURCE_MISMATCH');
- return join(packageRoot,'bin','wrangler.js');
+ if(hash(readFileSync(join(packageRoot,'package.json')))!=='a73d379f587c640bf00d1b9c8e9df6423acc51d9d85212364727e1b0581a6721')throw new GuardError('WRANGLER_PACKAGE_METADATA_MISMATCH');
+ const bin=join(packageRoot,'bin','wrangler.js');
+ if(hash(readFileSync(bin))!=='d35986bcb0dc16bf6b9515fd2ba0d431b5705c80730702b764f0286a3b825414')throw new GuardError('WRANGLER_ENTRYPOINT_MISMATCH');
+ return bin;
+}
+// Check startup dependency versions/resolution without loading any external code.
+// This is not byte-level attestation of the installed Node/npm dependency tree.
+export function verifyWranglerDependencies(packageRoot,resolveModule=createRequire(join(packageRoot,'package.json')).resolve){
+ const cache=realpathSync(join(packageRoot,'..'))+'/';
+ for(const [name,version]of Object.entries({cloudflare:'5.2.0',undici:'7.30.2',esbuild:'0.28.2',miniflare:'5.20261127.1-beta',workerd:'1.20261127.1'})){
+  let entry=realpathSync(resolveModule(name));if(!entry.startsWith(cache))guard();
+  let dir=entry.slice(0,entry.lastIndexOf('/')),matched=false;
+  for(let depth=0;depth<8&&dir.startsWith(cache);depth++){
+   try{const p=JSON.parse(readFileSync(join(dir,'package.json'),'utf8'));if(p.name===name){if(p.version!==version)guard();matched=true;break;}}catch(error){if(error instanceof GuardError)throw error;}
+   dir=dir.slice(0,dir.lastIndexOf('/'));
+  }
+  if(!matched)guard();
+ }
+ return true;
 }
 export function verifyCachedWrangler(){
  const root=join(homedir(),'.npm','_npx');let caches=[];try{caches=readdirSync(root).sort();}catch{guard();}
- for(const dir of caches){const p=join(root,dir,'node_modules','wrangler');let v;try{v=JSON.parse(readFileSync(join(p,'package.json'),'utf8')).version;}catch{continue;}if(v==='4.169.1')return verifyWranglerPin(p);}
+ for(const dir of caches){const p=join(root,dir,'node_modules','wrangler');let v;try{v=JSON.parse(readFileSync(join(p,'package.json'),'utf8')).version;}catch{continue;}if(v==='4.169.1'){const cli=verifyWranglerPin(p);verifyWranglerDependencies(p);return cli;}}
  guard();
 }
 export function childEnvironment(env,mode,stage){
  if(!['oauth','product-tokens'].includes(mode))guard();
  // Refuse selectors/legacy aliases/endpoint or runtime injection, without values.
- for(const key of Object.keys(env))if((/^(CLOUDFLARE_|CF_|WRANGLER_)/.test(key)&&key!=='WRANGLER_SEND_METRICS')||['NODE_OPTIONS','NODE_PATH','NODE_TLS_REJECT_UNAUTHORIZED','NODE_EXTRA_CA_CERTS','SSL_CERT_FILE','SSL_CERT_DIR'].includes(key))guard();
+ for(const key of Object.keys(env))if((/^(CLOUDFLARE_|CF_|WRANGLER_|NODE_|DYLD_|LD_)/.test(key)&&key!=='WRANGLER_SEND_METRICS')||['NODE_OPTIONS','NODE_PATH','NODE_TLS_REJECT_UNAUTHORIZED','NODE_EXTRA_CA_CERTS','SSL_CERT_FILE','SSL_CERT_DIR','OPENSSL_CONF','OPENSSL_MODULES','BASH_ENV','ENV'].includes(key))guard();
  const workerToken=env.PSK_R6_WORKER_READ_TOKEN,d1Token=env.PSK_R6_D1_READ_TOKEN;
  if(mode==='oauth'&&(workerToken!==undefined||d1Token!==undefined))guard();
  if(mode==='product-tokens'&&(!bounded(workerToken,8192)||!workerToken.trim()||!bounded(d1Token,8192)||!d1Token.trim()||workerToken===d1Token||/[\r\n\0]/.test(workerToken+d1Token)))guard();

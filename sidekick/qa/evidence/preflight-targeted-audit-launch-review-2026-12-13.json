@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "UNCLASSIFIED_READ_FAILURE",
+    "UNCLASSIFIED_READ_FAILURE",
+    "UNCLASSIFIED_READ_FAILURE",
+    "UNCLASSIFIED_READ_FAILURE",
+    "READ_TIMEOUT",
+    "UNCLASSIFIED_READ_FAILURE",
+    "Version and actual vendor auth guard fingerprint both required"
+  ],
+  "cases": 7,
+  "realCLIExecuted": false,
+  "realCloudflareAccessEstablished": false,
+  "credentialRefreshImplication": "Official refresh can use/write an existing grant; CI is not a prohibition on credential-cache writes. No manual refresh, new login or pairing is attempted."
+}
