@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-d1-minimal-procedure-offline-review",
+  "date": "2026-12-13",
+  "startingRemote": "b3f7a0e9ab6d805b8079a97def772c3036733dcd",
+  "sourcePins": {
+    "sidekick/scripts/r6-owner-d1-create.mjs": "7a5cd897c1d9e1e47bb565e205e3127f60ca2548171843ae510011fbd0219c25",
+    "sidekick/scripts/r6-owner-d1-create.sh": "81d7b7f4e966f9b54a8ff9b055f6a4a2155ce34f8e89d724cd1f1d2676677b33",
+    "sidekick/scripts/r6-retained-worker-d1-contract.mjs": "6613741a46111fd1c9bc554005a470828a8258daa5396d671a3f9c47081e24f0",
+    "sidekick/scripts/r6-owner-dark-worker-compat.mjs": "2b1fc6bc745e374c2134f8b58a4ebc227030aef1970a31d4c30c6591e22838c1",
+    "sidekick/scripts/r6-operational-io.mjs": "fc6c6f6f3359bc9b18462179d82ae8071c5ba35f336188698b61cd058983e80f"
+  },
+  "newFocusedChecks": {
+    "pass": 42,
+    "fail": 0,
+    "realProviderAttempts": 0,
+    "first": "38 pass/3 fail: immediate identity stop and ACK-before-recovery ordering corrected",
+    "intermediate": "40 pass/1 fail: fictional ACK timestamp predated the intent; fixture corrected and an explicit pre-intent ACK rejection added",
+    "original35Repeated": false,
+    "fullApplicationTestsRepeated": false,
+    "old414Repeated": false
+  },
+  "reviewedBoundary": [
+    "four-file pinned ESM graph; Node built-ins only, no installs or OAuth",
+    "inherited runtime/TLS/proxy/credential overrides rejected before Node",
+    "hidden owner Bash inputs through anonymous pipe; separate per-product bearer only to fixed API origin/account",
+    "only five fixed paths, GET or one exact D1 POST; no SQL/bindings/assets/Worker mutations/delete",
+    "one durable exclusive execution admission and intent before POST, fsync then deadline guard",
+    "closed original ACK and full nanosecond-preserving readback; no name adoption, retries or lost-ACK deletion",
+    "one conditional owner-operated readback attempt within original 30 minutes, only when durable original ACK exists",
+    "0700 directory, O_EXCL/O_NOFOLLOW/0600 records, exact source/window binding; old Worker journals never opened"
+  ],
+  "residualLimits": [
+    "trusted owner OS and existing Node installation, not an attested Node distribution",
+    "local hidden prompts prevent intended persistence but cannot guarantee memory erasure from OS/JIT",
+    "D1 Write token is account-wide; local allowlist does not narrow underlying bearer",
+    "owner dashboard must confirm only D1 Write on isolated account and actual expiry before use",
+    "existing retained Workers Write token reused only for approved GETs; expiry not renewed",
+    "provider metadata and complete inventory shapes may still cause a safe hold; offline fakes do not prove hosted compatibility",
+    "no comprehensive dependency census or automatic deletion; ambiguous/expired state needs fresh narrow approval",
+    "Mac package check outstanding; inert Work launcher uses substituted absolute Work Node path only"
+  ],
+  "executionProposal": {
+    "normalRequestsMaximum": 6,
+    "normalReadsMaximum": 5,
+    "normalMutationAttemptsMaximum": 1,
+    "conditionalReadbackRequestsMaximum": 4,
+    "conditionalReadbackMutationAttempts": 0,
+    "normalMinutes": 15,
+    "readbackMinutesFromSameStart": 30,
+    "latestAbsoluteReadbackUTC": "2026-12-13T23:59:00.000Z",
+    "latestStartUTC": "2026-12-13T23:29:00.000Z",
+    "retentionReviewByUTC": "2026-12-14T16:54:00.000Z",
+    "automaticDeletion": false
+  },
+  "frozenEvidence": {
+    "applicationPass": 1065,
+    "applicationFail": 0,
+    "applicationSkip": 2,
+    "releaseSHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "floorModuleSetSHA256": "238c29356ea4c1c03da0fbcfe55983d80e9eb7c2be32d0a44de1797d49ce35ce",
+    "backingAssets": 68,
+    "protectedOverlays": 41,
+    "compressedWorkerBoundBytes": 2786099,
+    "internal3MiBHeadroomBytes": 359629,
+    "addedWorkerApplicationBytes": 0,
+    "rebuilt": false
+  },
+  "allNewLiveApprovalsOutstanding": true,
+  "additionalSpendGBP": 0,
+  "workAllowanceCounterAvailable": false
+}

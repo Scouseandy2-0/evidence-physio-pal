@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-dashboard-d1-capacity",
+  "date": "2026-12-13",
+  "account": "09bd718f25630e02eba101377080432a",
+  "accountName": "PhysioSidekick R6 Disposable QA",
+  "approval": "owner explicitly approved D1 dashboard inspection; no query, grant or creation",
+  "evidence": {
+    "imageLibraryId": "libfile_6f5621dfdb5c8191b62de09952358545",
+    "imageSHA256": "ae9a07f641e5bc1e39a89fc7136d00c8d681a6a29f2d652f475434e9be6ea832",
+    "screenshotDisplayedTimeGMT": "2026-12-13 19:35",
+    "freePlan": "confirmed separately by owner; screenshot does not show an explicit plan label",
+    "freeConfirmationTimestamp": "not recorded"
+  },
+  "observed": {
+    "databaseCount": 0,
+    "databaseLimit": 10,
+    "rowsReadToday": 0,
+    "rowsReadLimit": 5000000,
+    "rowsWrittenToday": 0,
+    "rowsWrittenLimit": 100000,
+    "storageBytes": 0,
+    "displayedStorageLimit": "5 GB",
+    "meteredStorage": "0 B-mo",
+    "mandatoryPaymentNoticeVisible": false
+  },
+  "notEstablished": [
+    "successful creation admission",
+    "complete dependency census",
+    "per-database size cap displayed",
+    "current original shared-account capacity"
+  ],
+  "ownerCapacityReminder": {
+    "remainingSlots": 3,
+    "treatment": "conservative planning constraint; propose one DB only, leaving two under that constraint",
+    "historicalSource": "owner-preflight-success-review-2026-12-13.json records historic 7/10, not a reservation or current count",
+    "newAccountDisplayDoesNotProveAdditionalCrossAccountEntitlement": true
+  },
+  "inspectionCompleted": true,
+  "credentialCreationApproved": false,
+  "databaseCreationApproved": false,
+  "schemaApproved": false,
+  "additionalSpendGBP": 0
+}

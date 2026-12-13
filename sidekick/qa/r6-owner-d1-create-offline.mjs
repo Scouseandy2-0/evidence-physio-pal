@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,readFile,writeFile,lstat,symlink,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';import {join,resolve} from 'node:path';import {spawnSync} from 'node:child_process';
+import {executeD1,newWindow,verifyWindow,d1Store,END,CREATE_BODY} from '../scripts/r6-owner-d1-create.mjs';
+import {HANDOVER} from '../scripts/r6-retained-worker-d1-contract.mjs';
+const results=[];async function test(name,fn){try{await fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.safeCode??e.code??e.name,message:e.message.slice(0,180)});}}
+let realNetworkAttempts=0;globalThis.fetch=()=>{realNetworkAttempts++;throw Error('REAL_NETWORK_FORBIDDEN');};
+const start=Date.parse('2026-12-13T20:00:00Z'),uuid='11111111-2222-4333-8444-555555555555';
+const tokenW='FICTIONAL_WORKER_TOKEN_ONLY_12345',tokenD='FICTIONAL_D1_TOKEN_ONLY_12345678';
+const env=result=>({success:true,errors:null,messages:null,result});
+const list=result=>({...env(result),result_info:{page:1,per_page:100,count:result.length,total_count:result.length}});
+const worker=()=>({id:HANDOVER.workerId,name:HANDOVER.worker,tags:[HANDOVER.tag],created_on:HANDOVER.created_on,deployed_on:null,subdomain:{enabled:false,previews_enabled:false},observability:{enabled:false},logpush:false,tail_consumers:[],references:{domains:[],workers:[],queues:[],durable_objects:[],dispatch_namespace_outbounds:[]}});
+const db=()=>({uuid,name:HANDOVER.databaseName,created_at:'2026-12-13T20:00:05.123456789Z'});
+function scenario(change={}){
+ const files=new Map([['window',newWindow(start)]]),calls=[];let time=start+5000,elapsed=0;
+ const store={read:async n=>{assert(files.has(n),'missing private '+n);return structuredClone(files.get(n));},write:async(n,v)=>{assert(!files.has(n),'no record overwrite');files.set(n,structuredClone(v));if(change.afterWrite)change.afterWrite(n,v,{files,setTime:t=>time=t,setElapsed:t=>elapsed=t});}};
+ const replies=[env(worker()),list([]),list([]),env(db()),env(db()),list([db()])];
+ const fetcher=async(url,init)=>{const i=calls.length;calls.push({url,method:init.method,token:init.headers.get('authorization'),body:init.body});if(init.method==='POST'){assert(files.has('intent'));assert(files.has('execution'));assert.equal(files.get('intent').at<files.get('window').normalUntil,true);}
+  if(change.throwAt===i)throw Error('network private '+tokenD);
+  const response=change.response?.(i,replies[i],{files,setTime:t=>time=t,setElapsed:t=>elapsed=t});
+  return response??new Response(JSON.stringify(replies[i]),{status:200});};
+ return {files,calls,store,setTime:t=>time=t,run:()=>executeD1({mode:'create',store,workerToken:tokenW,d1Token:tokenD,fetcher,now:()=>time,monotonic:()=>elapsed})};
+}
+await test('one exact POST follows fresh Worker, zero versions, complete empty D1 and durable intent; independent identity plus final inventory',async()=>{const s=scenario(),r=await s.run();assert.equal(r.outcome,'unbound_database_identity_verified');assert.equal(r.providerReadAttempts,5);assert.equal(r.providerMutationAttempts,1);assert.deepEqual(s.calls.map(c=>c.method),['GET','GET','GET','POST','GET','GET']);assert(s.calls.every(c=>c.url.startsWith('https://api.cloudflare.com/client/v4/accounts/'+HANDOVER.account+'/')));assert(s.calls.slice(0,2).every(c=>c.token==='Bearer '+tokenW));assert(s.calls.slice(2).every(c=>c.token==='Bearer '+tokenD));assert.deepEqual(JSON.parse(s.calls[3].body),CREATE_BODY);assert.equal(r.createdAt,db().created_at);assert.equal(s.files.get('verified').independentlyVerified,true);assert.equal(r.schemaExecuted,false);assert.equal(r.bound,false);assert.equal(r.deployed,false);assert.equal(r.cleanupAuthorised,false);assert(!JSON.stringify([...s.files.values(),r]).includes(tokenD));assert(!JSON.stringify([...s.files.values(),r]).includes(tokenW));});
+for(const [label,index,modify]of [
+ ['changed retained Worker time',0,j=>{j.result.created_on='2026-12-13T16:54:12.141505Z';}],
+ ['public Worker URL',0,j=>{j.result.subdomain.enabled=true;}],
+ ['Worker version exists',1,j=>{j.result=[{id:'fictional'}];j.result_info.count=1;j.result_info.total_count=1;}],
+ ['pre-existing D1 collision',2,j=>{j.result=[db()];j.result_info.count=1;j.result_info.total_count=1;}],
+ ['unknown inventory pagination',2,j=>{delete j.result_info.total_count;}],
+ ['provider message not silently ignored',2,j=>{j.messages=[{message:'fictional warning'}];}],
+ ['missing original D1 creation timestamp',3,j=>{delete j.result.created_at;}],
+ ['D1 creation predates durable intent',3,j=>{j.result.created_at='2026-12-13T20:00:01.123456789Z';}],
+ ['changed original D1 fractional timestamp',4,j=>{j.result.created_at='2026-12-13T20:00:05.123456788Z';}],
+ ['wrong independent UUID',4,j=>{j.result.uuid='99999999-2222-4333-8444-555555555555';}],
+ ['extra database in final inventory',5,j=>{j.result.push({...db(),uuid:'99999999-2222-4333-8444-555555555555'});j.result_info.count=2;j.result_info.total_count=2;}]
+])await test(label+' stops without later requests or mutation retry',async()=>{const s=scenario({response:(i,j)=>{if(i!==index)return;const v=structuredClone(j);modify(v);return new Response(JSON.stringify(v));}}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(s.calls.length,index+1);assert.equal(r.providerMutationAttempts,index<3?0:1);assert(!s.files.has('verified'));});
+for(const status of [301,401,403,429,500])await test('HTTP '+status+' stops with no credential/permission fallback',async()=>{const s=scenario({response:i=>i===0?new Response('{}',{status}):undefined}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(s.calls.length,1);assert.equal(r.providerMutationAttempts,0);assert(!JSON.stringify(r).includes(tokenW));});
+await test('oversize response is bounded before create',async()=>{const s=scenario({response:i=>i===0?new Response('x'.repeat(262145)):undefined}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(r.reason,'RESPONSE_BODY_CAP');assert.equal(s.calls.length,1);});
+await test('lost create ACK remains one unknown mutation; no GET-by-name adoption or delete',async()=>{const s=scenario({throwAt:3}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(r.providerMutationAttempts,1);assert.equal(s.calls.length,4);assert(s.files.has('intent'));assert(!s.files.has('ack'));assert(!JSON.stringify(r).includes(tokenD));});
+await test('repeat create is refused by immutable execution admission before any second request',async()=>{const s=scenario();await s.run();const before=s.calls.length,r=await s.run();assert.equal(r.outcome,'hold');assert.equal(s.calls.length,before);assert.equal(r.providerMutationAttempts,0);});
+await test('deadline after intent fsync blocks the POST',async()=>{const s=scenario({afterWrite:(n,_v,c)=>{if(n==='intent')c.setTime(start+900000);}}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(s.calls.length,3);assert.equal(r.providerMutationAttempts,0);assert(s.files.has('intent'));});
+await test('backwards wall clock versus monotonic time blocks the POST',async()=>{const s=scenario({afterWrite:(n,_v,c)=>{if(n==='intent')c.setElapsed(10000);}}),r=await s.run();assert.equal(r.outcome,'hold');assert.equal(r.reason,'CLOCK_OR_DEADLINE_HOLD');assert.equal(r.providerMutationAttempts,0);});
+await test('operation cannot extend credential sunset or original window/source',()=>{assert.throws(()=>newWindow(END-1799999));const w=newWindow(start);assert.throws(()=>verifyWindow({...w,normalUntil:w.normalUntil+1},start));assert.throws(()=>verifyWindow({...w,sourceSHA256:'0'.repeat(64)},start));assert.throws(()=>verifyWindow(w,start+1800000,true));});
+await test('a durable original ACK permits one separately approved readback only inside the original recovery window',async()=>{const s=scenario({throwAt:4});await s.run();s.setTime(start+1200000);const calls=[];const fetcher=async(url,init)=>{calls.push([url,init.method]);return new Response(JSON.stringify([env(worker()),list([]),env(db()),list([db()])][calls.length-1]));};const args={mode:'readback',store:s.store,workerToken:tokenW,d1Token:tokenD,fetcher,now:()=>start+1200000,monotonic:()=>0};const r=await executeD1(args);assert.equal(r.outcome,'unbound_database_identity_verified');assert.equal(r.providerMutationAttempts,0);assert.equal(calls.length,4);assert(calls.every(c=>c[1]==='GET'));assert(s.files.has('reconciled'));const repeat=await executeD1(args);assert.equal(repeat.outcome,'hold');assert.equal(calls.length,4);});
+await test('no original ACK means no recovery requests and no new create',async()=>{const s=scenario({throwAt:3});await s.run();let attempted=0;const r=await executeD1({mode:'readback',store:s.store,workerToken:tokenW,d1Token:tokenD,fetcher:async()=>{attempted++;throw Error();},now:()=>start+1200000,monotonic:()=>0});assert.equal(r.outcome,'hold');assert.equal(attempted,0);});
+const temp=await mkdtemp(join(tmpdir(),'psk-d1-offline-'));
+try{
+ const parent=join(temp,'private');await mkdir(parent,{mode:0o700});
+ await test('owner-local immutable files have 0700/0600 privacy and preserve the original window on restart',async()=>{const folder=join(parent,'stage'),store=await d1Store(folder,{prepare:true,now:()=>start});const w=await store.read('window');await store.write('execution',{public:true});await assert.rejects(()=>store.write('execution',{public:false}));await store.close();assert.equal((await lstat(folder)).mode&0o777,0o700);assert.equal((await lstat(join(folder,'window.json'))).mode&0o777,0o600);await assert.rejects(()=>d1Store(folder,{prepare:true,now:()=>start+10000}));const read=await d1Store(folder);assert.deepEqual(await read.read('window'),w);await read.close();});
+ await test('symlink private directory is refused',async()=>{await symlink(join(parent,'stage'),join(parent,'link'));await assert.rejects(()=>d1Store(join(parent,'link')));});
+ const source=resolve('sidekick/scripts'),owner=join(temp,'owner');await mkdir(owner);for(const f of ['r6-owner-d1-create.mjs','r6-retained-worker-d1-contract.mjs','r6-owner-dark-worker-compat.mjs','r6-operational-io.mjs'])await writeFile(join(owner,f),await readFile(join(source,f)));
+ const released=await readFile(join(source,'r6-owner-d1-create.sh'),'utf8'),launcher=join(owner,'r6-owner-d1-create.sh');
+ // Work has a different Node location. Only this inert launcher copy substitutes
+ // its absolute executable path; released Mac paths and all source pins stay fixed.
+ await writeFile(launcher,released.replace('for candidate in /opt/homebrew/bin/node /usr/local/bin/node /usr/bin/node;',`for candidate in ${process.execPath};`));
+ const run=(extra={})=>spawnSync('/bin/bash',['--noprofile','--norc','-p',launcher,'--check-package'],{env:{HOME:temp,PATH:'/usr/bin:/bin',...extra},encoding:'utf8'});
+ await test('actual launcher local check opens no journal/credential/network route',()=>{const r=run();assert.equal(r.status,0,r.stdout+r.stderr);assert(r.stdout.includes('local_package_only'));assert(r.stdout.includes('VERIFIED:'));});
+ for(const [key,value]of Object.entries({NODE_OPTIONS:'--require /no-preload',NODE_PATH:'/no-module',BASH_ENV:'/no-startup',ENV:'/no-startup',CF_API_TOKEN:'FICTIONAL_NO_READ',CLOUDFLARE_API_TOKEN:'FICTIONAL_NO_READ',WRANGLER_API_BASE_URL:'https://invalid.example',DYLD_INSERT_LIBRARIES:'/no-library',LD_PRELOAD:'/no-library',PSK_D1_OVERRIDE:'x',SSLKEYLOGFILE:'/no-keylog',NODE_TLS_REJECT_UNAUTHORIZED:'0',HTTPS_PROXY:'https://invalid.example'}))await test('launcher rejects inherited '+key+' before Node or prompts',()=>{const r=run({[key]:value});assert.notEqual(r.status,0);assert(!r.stdout.includes('local_package_only'));assert(!r.stderr.includes('token (hidden)'));});
+ await test('dependency tampering stops launcher before Node or credentials',async()=>{await writeFile(join(owner,'r6-operational-io.mjs'),'throw new Error("must not execute");');const r=run();assert.notEqual(r.status,0);assert(!r.stderr.includes('must not execute'));assert(!r.stdout.includes('local_package_only'));});
+}finally{await rm(temp,{recursive:true,force:true});}
+const pass=results.filter(x=>x.pass).length;console.log(JSON.stringify({kind:'r6-owner-d1-create-offline',date:'2026-12-13',pass,fail:results.length-pass,realNetworkAttempts,fixtures:'fictional inert transport and temporary local files only',old35ChecksRepeated:false,applicationRegressionRepeated:false,results},null,2));if(pass!==results.length||realNetworkAttempts)process.exitCode=1;

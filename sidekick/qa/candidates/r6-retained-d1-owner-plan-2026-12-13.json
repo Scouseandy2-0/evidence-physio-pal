@@ -31,7 +31,9 @@
     "normalWindowMs": 900000,
     "totalRecoveryWindowMs": 1800000,
     "windowsOpened": false,
-    "identityProof": "ACK original UUID/name/full timestamp + independent same-account UUID GET; no name adoption, lost-ACK retry or shared-ID binding"
+    "identityProof": "ACK original UUID/name/full timestamp + independent same-account UUID GET; no name adoption, lost-ACK retry or shared-ID binding",
+    "executionScript": "sidekick/scripts/r6-owner-d1-create.mjs",
+    "latestReadbackUTC": "2026-12-13T23:59:00.000Z"
   },
   "schema": {
     "manifestPath": "sidekick/qa/candidates/r6-retained-d1-2026-12-13/schema-manifest.json",
@@ -156,9 +158,9 @@
       "stop": "Unsupported minimum scope, broader summary or failed role capability; no escalation."
     },
     "C": {
-      "preparation": "owner-dashboard capacity procedure ready",
-      "liveApproved": false,
-      "nextDecision": true,
+      "preparation": "Completed owner dashboard inspection: 0/10 DB; 0/5M reads; 0/100k writes; 0 B/5 GB; owner confirms Free.",
+      "liveApproved": true,
+      "nextDecision": false,
       "expectedReceipt": [
         "selectedAccount",
         "actualPlan",
@@ -167,10 +169,12 @@
         "billingEligibilityNotices",
         "ownerEvidenceLimits"
       ],
-      "stop": "Wrong account, unexpected resources, paid/trial/card requirement, unclear eligibility; absent counters stay unknown."
+      "stop": "Wrong account, unexpected resources, paid/trial/card requirement, unclear eligibility; absent counters stay unknown.",
+      "inspectionCompleted": true,
+      "evidence": "sidekick/qa/evidence/r6-d1-dashboard-capacity-2026-12-13.json"
     },
     "D": {
-      "preparation": "exact descriptor and ACK/identity/recovery contracts tested; live owner executor not provided",
+      "preparation": "Minimal owner-local closed creation/readback executor prepared; Mac package check and separate credential/create/retention/readback approvals outstanding",
       "liveApproved": false,
       "expectedReceipt": [
         "newOriginalUuid",
@@ -236,7 +240,8 @@
     "revocationConfirmed": false,
     "recommendation": "Owner revocation when its separately approved troubleshooting purpose ends; do not auto revoke or touch other tokens/OAuth."
   },
-  "liveExecutorProvided": false,
+  "liveExecutorProvided": true,
   "allNewLiveApprovalsOutstanding": true,
-  "additionalSpendGBP": 0
+  "additionalSpendGBP": 0,
+  "allNewLiveApprovalsMeaning": "All post-capacity new grant/resource/readback approvals remain outstanding; accepted read-only dashboard Gate C consumed."
 }

@@ -1,0 +1,178 @@
+{
+  "kind": "r6-owner-d1-create-offline",
+  "date": "2026-12-13",
+  "pass": 40,
+  "fail": 1,
+  "realNetworkAttempts": 0,
+  "fixtures": "fictional inert transport and temporary local files only",
+  "old35ChecksRepeated": false,
+  "applicationRegressionRepeated": false,
+  "results": [
+    {
+      "name": "one exact POST follows fresh Worker, zero versions, complete empty D1 and durable intent; independent identity plus final inventory",
+      "pass": true
+    },
+    {
+      "name": "changed retained Worker time stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "public Worker URL stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "Worker version exists stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "pre-existing D1 collision stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "unknown inventory pagination stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "provider message not silently ignored stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "missing original D1 creation timestamp stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "changed original D1 fractional timestamp stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "wrong independent UUID stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "extra database in final inventory stops without later requests or mutation retry",
+      "pass": true
+    },
+    {
+      "name": "HTTP 301 stops with no credential/permission fallback",
+      "pass": true
+    },
+    {
+      "name": "HTTP 401 stops with no credential/permission fallback",
+      "pass": true
+    },
+    {
+      "name": "HTTP 403 stops with no credential/permission fallback",
+      "pass": true
+    },
+    {
+      "name": "HTTP 429 stops with no credential/permission fallback",
+      "pass": true
+    },
+    {
+      "name": "HTTP 500 stops with no credential/permission fallback",
+      "pass": true
+    },
+    {
+      "name": "oversize response is bounded before create",
+      "pass": true
+    },
+    {
+      "name": "lost create ACK remains one unknown mutation; no GET-by-name adoption or delete",
+      "pass": true
+    },
+    {
+      "name": "repeat create is refused by immutable execution admission before any second request",
+      "pass": true
+    },
+    {
+      "name": "deadline after intent fsync blocks the POST",
+      "pass": true
+    },
+    {
+      "name": "backwards wall clock versus monotonic time blocks the POST",
+      "pass": true
+    },
+    {
+      "name": "operation cannot extend credential sunset or original window/source",
+      "pass": true
+    },
+    {
+      "name": "a durable original ACK permits one separately approved readback only inside the original recovery window",
+      "pass": false,
+      "error": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'hold'\n- 'unbound_database_identity_verified'\n"
+    },
+    {
+      "name": "no original ACK means no recovery requests and no new create",
+      "pass": true
+    },
+    {
+      "name": "owner-local immutable files have 0700/0600 privacy and preserve the original window on restart",
+      "pass": true
+    },
+    {
+      "name": "symlink private directory is refused",
+      "pass": true
+    },
+    {
+      "name": "actual launcher local check opens no journal/credential/network route",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited NODE_OPTIONS before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited NODE_PATH before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited BASH_ENV before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited ENV before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited CF_API_TOKEN before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited CLOUDFLARE_API_TOKEN before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited WRANGLER_API_BASE_URL before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited DYLD_INSERT_LIBRARIES before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited LD_PRELOAD before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited PSK_D1_OVERRIDE before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited SSLKEYLOGFILE before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited NODE_TLS_REJECT_UNAUTHORIZED before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "launcher rejects inherited HTTPS_PROXY before Node or prompts",
+      "pass": true
+    },
+    {
+      "name": "dependency tampering stops launcher before Node or credentials",
+      "pass": true
+    }
+  ]
+}
