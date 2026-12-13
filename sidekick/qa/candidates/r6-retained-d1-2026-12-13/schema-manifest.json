@@ -1,0 +1,1265 @@
+{
+  "schemaVersion": 1,
+  "kind": "offline-only-fictional-baseline-schema-projection",
+  "sourceBaselineFile": "sidekick/qa/candidates/billing-operational-migration-plan-2026-12-12.json",
+  "sourceBaselineSHA256": "7f82ce0a8dfe4ad60ee62319c636a91c1ee83592c7d479394de83848c0c47623",
+  "baseline": [
+    {
+      "name": "0000_good_kate_bishop.sql",
+      "sha256": "1303dcf2b4b04af27d9673914b60a10618310a3736f3830a79de0358925788f7"
+    },
+    {
+      "name": "0001_clean_lilith.sql",
+      "sha256": "0d74e03011a869a03837f311fc80336bd2445b393fce306ff392df60077d3e59"
+    },
+    {
+      "name": "0002_goofy_ken_ellis.sql",
+      "sha256": "d257bec5031f2078a7f613f47ef006abf22ee214344fb0ce943f233ebb29a11d"
+    },
+    {
+      "name": "0003_accounts.sql",
+      "sha256": "1e8a630838a11bbe0fefc2b015f2c185c1c8f6c1de36d08ee7dd9d7c600a39a2"
+    },
+    {
+      "name": "0004_owner_guards.sql",
+      "sha256": "5967cfb7356212980dbdb0de55e672e7fd7c5d518b4912d0696c8f41ba7dcc37"
+    },
+    {
+      "name": "0005_owner_recovery.sql",
+      "sha256": "abb0aa4ffe7a75c5c8a1d1bcb5e22bebae9b8025300ebd010a572d157e3ac0d5"
+    },
+    {
+      "name": "0006_owner_email_recovery.sql",
+      "sha256": "1d6091861d0a0450ad75c5bffec1c718aaa3649ca21326f5a9d2120e78bb10e6"
+    },
+    {
+      "name": "0007_account_login_budgets.sql",
+      "sha256": "32c9f88f69bde2da245edcfcd3c105ed61466a52d4ab56bb7ad5ca6680200fc1"
+    },
+    {
+      "name": "0008_publication_budgets.sql",
+      "sha256": "3687f8c7471667d9a33fc241fc35d62c907ae44345fe50450eb794080c8f5d50"
+    },
+    {
+      "name": "0010_passkey_candidate.sql",
+      "sha256": "00047f7f5539cdc31503130199ce31e30d8dbaad1bfc243e177304f394fb02b2"
+    },
+    {
+      "name": "0011_passkey_recovery_resume.sql",
+      "sha256": "56575fdcd4668556c2bba0eb462ac31d3f74343d4adf88f69443f25c79576fa1"
+    }
+  ],
+  "migrationsExecutedLocallyForProjectionOnly": true,
+  "hostedApplicationMigrationsProposed": false,
+  "projectionMethod": "Exact reviewed fixture generator sqlite_master DDL projection plus unchanged fictional d1_migrations ledger; no raw application migration is run on a hosted target.",
+  "excludedMigrations": [
+    "0009_password_rehash.sql",
+    "0012_passkey_assistance.sql",
+    "0013_billing_reliability.sql"
+  ],
+  "optionalTablesAllowed": false,
+  "files": {
+    "01-schema.sql": {
+      "bytes": 7615,
+      "sha256": "741b103ebd52d098fd08f34508f7439d0637f2a74d7e107a950b96bf76591ae3"
+    },
+    "02-baseline-ledger.sql": {
+      "bytes": 1191,
+      "sha256": "e69f2e585b1dc6a36767c2b2cded5083723cec10b5a6e2c60382a5604a98e9e6"
+    },
+    "03-fictional-account.template.sql": {
+      "bytes": 146,
+      "sha256": "7f85382721fcacf6955a83aa82a3fc26ebac9d7e1a184a5dcb259cb66f8200c1"
+    },
+    "04-verify-schema.sql": {
+      "bytes": 120,
+      "sha256": "26a496eea74a94e808abbd0d804f39af57ee254310ad2daa3303dce8c576b500"
+    },
+    "05-verify-ledger.sql": {
+      "bytes": 58,
+      "sha256": "2003a2953ca6c657d1c71b5e25fd261850d08d946e4b92b89b34c22969e74fea"
+    },
+    "06-verify-fictional-accounts.sql": {
+      "bytes": 68,
+      "sha256": "5164f3c41e97f6e868145e9553f9ffde46b3e4e4603c212f1f6c2d9a7f925e97"
+    }
+  },
+  "objects": [
+    {
+      "type": "index",
+      "name": "account_invites_code_hash_unique",
+      "tbl_name": "account_invites",
+      "sql": "CREATE UNIQUE INDEX `account_invites_code_hash_unique` ON `account_invites` (`code_hash`)",
+      "sqlSHA256": "4e1813b54757797bded1f156c471ac39bb4a23a0e1205bd95f63b8a5298e4d21"
+    },
+    {
+      "type": "index",
+      "name": "account_invites_created",
+      "tbl_name": "account_invites",
+      "sql": "CREATE INDEX `account_invites_created` ON `account_invites` (`created_at`)",
+      "sqlSHA256": "19d6f4b6dd4f70211e304230901e02fad4db62cc52be17e08d2a4ece494538f8"
+    },
+    {
+      "type": "index",
+      "name": "account_login_budgets_expiry",
+      "tbl_name": "account_login_budgets",
+      "sql": "CREATE INDEX account_login_budgets_expiry ON account_login_budgets(window_started_at)",
+      "sqlSHA256": "df40559fbe2bcc4be38fda8e4001a23dff3d322c771092fd8d728135cbeae2eb"
+    },
+    {
+      "type": "index",
+      "name": "account_sessions_account",
+      "tbl_name": "account_sessions",
+      "sql": "CREATE INDEX `account_sessions_account` ON `account_sessions` (`account_id`,`expires_at`)",
+      "sqlSHA256": "7b44966cab07fa839b4463190c9b4142bc2c630ff4fd7ec2d64215a95a0fb189"
+    },
+    {
+      "type": "index",
+      "name": "accounts_email_unique",
+      "tbl_name": "accounts",
+      "sql": "CREATE UNIQUE INDEX `accounts_email_unique` ON `accounts` (`email`)",
+      "sqlSHA256": "4be59febaaf16ffbcd7f0307bc75f55675273e9354ae643858f9081ab243cf75"
+    },
+    {
+      "type": "index",
+      "name": "memberships_stripe_customer_id_unique",
+      "tbl_name": "memberships",
+      "sql": "CREATE UNIQUE INDEX `memberships_stripe_customer_id_unique` ON `memberships` (`stripe_customer_id`)",
+      "sqlSHA256": "36e2f737421793b1883792f3c20d14e495d2712c75e2443a0f88671b869ebd2f"
+    },
+    {
+      "type": "index",
+      "name": "passkey_challenges_expiry",
+      "tbl_name": "passkey_challenges",
+      "sql": "CREATE INDEX passkey_challenges_expiry ON passkey_challenges(expires_at)",
+      "sqlSHA256": "ff7892150ce897564300b8678ee6b2851c201c9d432b3291db7781ffa9fc681f"
+    },
+    {
+      "type": "index",
+      "name": "passkey_credentials_account",
+      "tbl_name": "passkey_credentials",
+      "sql": "CREATE INDEX passkey_credentials_account ON passkey_credentials(account_id)",
+      "sqlSHA256": "b83c5d50a451029fee1c67c4860f22f38bf3826209efd48d872d3e90ab233033"
+    },
+    {
+      "type": "index",
+      "name": "privacy_requests_open_key_unique",
+      "tbl_name": "privacy_requests",
+      "sql": "CREATE UNIQUE INDEX `privacy_requests_open_key_unique` ON `privacy_requests` (`open_key`)",
+      "sqlSHA256": "90e2721031efe4a811c5bf9b80f50a01c28e333c25754c0307e556559692a4a9"
+    },
+    {
+      "type": "index",
+      "name": "privacy_requests_owner",
+      "tbl_name": "privacy_requests",
+      "sql": "CREATE INDEX `privacy_requests_owner` ON `privacy_requests` (`owner_id`,`received_at`)",
+      "sqlSHA256": "ddfedfdbed53a97fe56f00d1094422acbb603cf3b715fc5414c981efaa99222a"
+    },
+    {
+      "type": "index",
+      "name": "privacy_requests_status",
+      "tbl_name": "privacy_requests",
+      "sql": "CREATE INDEX `privacy_requests_status` ON `privacy_requests` (`status`,`received_at`)",
+      "sqlSHA256": "9aa621bd4083f68e79705f20487fdc998d66153eaf400076358903c687c2f745"
+    },
+    {
+      "type": "index",
+      "name": "publication_budgets_expiry",
+      "tbl_name": "publication_budgets",
+      "sql": "CREATE INDEX publication_budgets_expiry ON publication_budgets(updated_at)",
+      "sqlSHA256": "b5b74d1198fcf76d328725b63a697fe1cff438d5bb33a5c6cbe0a7c803b8c1b7"
+    },
+    {
+      "type": "table",
+      "name": "account_invites",
+      "tbl_name": "account_invites",
+      "sql": "CREATE TABLE `account_invites` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`code_hash` text NOT NULL,\n\t`email` text,\n\t`role` text DEFAULT 'member' NOT NULL,\n\t`created_by` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`expires_at` integer NOT NULL,\n\t`used_at` integer,\n\t`used_by` text\n)",
+      "sqlSHA256": "cd9607332b5641feef9022efff1eee77970c60cee645edf99cfde12096554227"
+    },
+    {
+      "type": "table",
+      "name": "account_login_budgets",
+      "tbl_name": "account_login_budgets",
+      "sql": "CREATE TABLE account_login_budgets (\n identity_hash text PRIMARY KEY NOT NULL,\n window_started_at integer NOT NULL,\n attempts integer NOT NULL\n)",
+      "sqlSHA256": "531b5140bdfa246fd49e3bdcd81a03671b5e1349216801ec304c32177896696e"
+    },
+    {
+      "type": "table",
+      "name": "account_sessions",
+      "tbl_name": "account_sessions",
+      "sql": "CREATE TABLE `account_sessions` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`account_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`expires_at` integer NOT NULL,\n\t`last_seen_at` integer NOT NULL,\n\t`revoked_at` integer,\n\t`user_agent` text\n)",
+      "sqlSHA256": "c50eecef22a06e7cc2b350d021d18d762f7ad938a628d4c12d6183362da5c157"
+    },
+    {
+      "type": "table",
+      "name": "accounts",
+      "tbl_name": "accounts",
+      "sql": "CREATE TABLE `accounts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`email` text NOT NULL,\n\t`display_name` text NOT NULL,\n\t`role` text DEFAULT 'member' NOT NULL,\n\t`password_hash` text NOT NULL,\n\t`password_salt` text NOT NULL,\n\t`password_iterations` integer NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`disabled_at` integer\n, recovery_code_hash TEXT, email_reset_hash TEXT, email_reset_expires_at INTEGER, email_reset_sent_at INTEGER)",
+      "sqlSHA256": "1ff13cae47cd438aa78f34194396e85f8d1dd4c2d8ab8f579692961329ed9273"
+    },
+    {
+      "type": "table",
+      "name": "billing_events",
+      "tbl_name": "billing_events",
+      "sql": "CREATE TABLE `billing_events` (\n\t`event_id` text PRIMARY KEY NOT NULL,\n\t`received_at` integer NOT NULL\n)",
+      "sqlSHA256": "aa29cd82e0c1133431ad01a97e9ee2036cfc76fe115528a44a6e5f51882d1022"
+    },
+    {
+      "type": "table",
+      "name": "d1_migrations",
+      "tbl_name": "d1_migrations",
+      "sql": "CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, applied_at TEXT NOT NULL)",
+      "sqlSHA256": "7abb9e76b02fc80ddcb6e6be605c8809a28c82e2ed9b679c7b11acee64399259"
+    },
+    {
+      "type": "table",
+      "name": "memberships",
+      "tbl_name": "memberships",
+      "sql": "CREATE TABLE `memberships` (\n\t`owner_id` text PRIMARY KEY NOT NULL,\n\t`trial_started_at` integer,\n\t`trial_ends_at` integer,\n\t`stripe_customer_id` text,\n\t`paid_until` integer,\n\t`risk_hold` integer DEFAULT 0 NOT NULL,\n\t`checked_at` integer DEFAULT 0 NOT NULL,\n\t`checkout_session_id` text,\n\t`checkout_until` integer\n)",
+      "sqlSHA256": "c5df82dea73ffa332a242563636cdd7fa27b34614d223a856fddaa8cbd556773"
+    },
+    {
+      "type": "table",
+      "name": "passkey_accounts",
+      "tbl_name": "passkey_accounts",
+      "sql": "CREATE TABLE passkey_accounts (\n account_id TEXT PRIMARY KEY NOT NULL,\n user_handle TEXT NOT NULL UNIQUE,\n mode TEXT NOT NULL DEFAULT 'legacy' CHECK(mode IN ('legacy','passkey')),\n epoch INTEGER NOT NULL DEFAULT 0,\n recovery_hash TEXT,\n recovery_issued_at INTEGER,\n recovery_operation TEXT,\n created_at INTEGER NOT NULL\n, recovery_resume_hash TEXT, recovery_resume_until INTEGER)",
+      "sqlSHA256": "c049c79d2b080b72052783737ff73301eac315d7eecdc676f80802e574419f8e"
+    },
+    {
+      "type": "table",
+      "name": "passkey_challenges",
+      "tbl_name": "passkey_challenges",
+      "sql": "CREATE TABLE passkey_challenges (\n id TEXT PRIMARY KEY NOT NULL,\n challenge TEXT NOT NULL UNIQUE,\n purpose TEXT NOT NULL CHECK(purpose IN ('register','login','reauth','invite')),\n account_id TEXT,\n session_hash TEXT,\n browser_hash TEXT NOT NULL,\n origin TEXT NOT NULL,\n rp_id TEXT NOT NULL,\n epoch INTEGER,\n payload TEXT,\n expires_at INTEGER NOT NULL\n)",
+      "sqlSHA256": "e37b5404b5be84ede6508b22aebfb057d254d0d3adedda7beea828b51470bb96"
+    },
+    {
+      "type": "table",
+      "name": "passkey_credentials",
+      "tbl_name": "passkey_credentials",
+      "sql": "CREATE TABLE passkey_credentials (\n id TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n public_key TEXT NOT NULL,\n counter INTEGER NOT NULL CHECK(counter >= 0),\n device_type TEXT NOT NULL,\n backed_up INTEGER NOT NULL CHECK(backed_up IN (0,1)),\n transports TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n last_used_at INTEGER\n)",
+      "sqlSHA256": "22e56f4dc9fcfacb055ab2b1e21046f6837ed431099dc33931989f1a48ef09e6"
+    },
+    {
+      "type": "table",
+      "name": "passkey_sessions",
+      "tbl_name": "passkey_sessions",
+      "sql": "CREATE TABLE passkey_sessions (\n token_hash TEXT PRIMARY KEY NOT NULL,\n account_id TEXT NOT NULL,\n epoch INTEGER NOT NULL,\n level TEXT NOT NULL CHECK(level IN ('passkey','enroll','recover')),\n authenticated_at INTEGER NOT NULL,\n credential_id TEXT\n)",
+      "sqlSHA256": "130855c005d0a08592d7ec7cf6533caa5fe89f3b23b2bf49d34f843f7be6224a"
+    },
+    {
+      "type": "table",
+      "name": "privacy_requests",
+      "tbl_name": "privacy_requests",
+      "sql": "CREATE TABLE `privacy_requests` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`owner_id` text NOT NULL,\n\t`contact_email` text NOT NULL,\n\t`kind` text NOT NULL,\n\t`status` text DEFAULT 'received' NOT NULL,\n\t`received_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`closed_at` integer,\n\t`open_key` text\n)",
+      "sqlSHA256": "d248d0f32b57b25095421e02823f643ca8c0ad365cc96c54ea0d9e5f697abc30"
+    },
+    {
+      "type": "table",
+      "name": "publication_budgets",
+      "tbl_name": "publication_budgets",
+      "sql": "CREATE TABLE publication_budgets (\n subject_hash text PRIMARY KEY NOT NULL,\n minute_started_at integer NOT NULL,\n minute_requests integer NOT NULL,\n day_started_at integer NOT NULL,\n day_requests integer NOT NULL,\n updated_at integer NOT NULL\n)",
+      "sqlSHA256": "206116744e4c6da2680fc42d652c6610f534d8dd7500750020b9cebec08727f3"
+    },
+    {
+      "type": "table",
+      "name": "workspaces",
+      "tbl_name": "workspaces",
+      "sql": "CREATE TABLE `workspaces` (\n\t`owner_id` text PRIMARY KEY NOT NULL,\n\t`data` text NOT NULL,\n\t`revision` integer NOT NULL,\n\t`updated_at` text NOT NULL\n)",
+      "sqlSHA256": "24004e9a785699359bf8e1577b718bb2dc79e2e56ffdd6b8c609c9146d7cba43"
+    },
+    {
+      "type": "trigger",
+      "name": "accounts_invalidate_email_recovery",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER accounts_invalidate_email_recovery\nAFTER UPDATE OF password_hash, email, role, disabled_at ON accounts\nWHEN OLD.password_hash IS NOT NEW.password_hash\n OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role\n OR OLD.disabled_at IS NOT NEW.disabled_at\nBEGIN\n UPDATE accounts\n SET email_reset_hash = NULL,\n     email_reset_expires_at = NULL\n WHERE id = NEW.id;\nEND",
+      "sqlSHA256": "80119d8bd9e643e16c63b643aae9b3e456f7b6776f2d8d946d18a2b59543c3a8"
+    },
+    {
+      "type": "trigger",
+      "name": "accounts_keep_active_owner_delete",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER accounts_keep_active_owner_delete\nBEFORE DELETE ON accounts\nWHEN OLD.role = 'owner' AND OLD.disabled_at IS NULL\n AND NOT EXISTS (SELECT 1 FROM accounts WHERE role = 'owner' AND disabled_at IS NULL AND id != OLD.id)\nBEGIN\n SELECT RAISE(ABORT, 'PSK_LAST_ACTIVE_OWNER');\nEND",
+      "sqlSHA256": "da8bccbdcee4229f7b351a4bab410d0fc8518fc452e7c980397571b9ed3434d7"
+    },
+    {
+      "type": "trigger",
+      "name": "accounts_keep_active_owner_update",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER accounts_keep_active_owner_update\nBEFORE UPDATE OF role, disabled_at ON accounts\nWHEN OLD.role = 'owner' AND OLD.disabled_at IS NULL\n AND (NEW.role != 'owner' OR NEW.disabled_at IS NOT NULL)\n AND NOT EXISTS (SELECT 1 FROM accounts WHERE role = 'owner' AND disabled_at IS NULL AND id != OLD.id)\nBEGIN\n SELECT RAISE(ABORT, 'PSK_LAST_ACTIVE_OWNER');\nEND",
+      "sqlSHA256": "cb694f949aeaaf914add2a6fde729535fae91af32491bf02272525eeb71dfccb"
+    },
+    {
+      "type": "trigger",
+      "name": "accounts_revoke_sessions_on_password_change",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER accounts_revoke_sessions_on_password_change\nAFTER UPDATE OF password_hash ON accounts\nWHEN OLD.password_hash IS NOT NEW.password_hash\nBEGIN\n UPDATE account_sessions\n SET revoked_at = NEW.updated_at\n WHERE account_id = NEW.id AND revoked_at IS NULL;\n UPDATE accounts SET recovery_code_hash = NULL\n WHERE id = NEW.id AND recovery_code_hash IS NOT NULL;\nEND",
+      "sqlSHA256": "c99d1c92ae75be34dfa2ea3b534277b9495fdd2c6a3e4676d7f954537cc990ea"
+    },
+    {
+      "type": "trigger",
+      "name": "passkey_account_deleted",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER passkey_account_deleted AFTER DELETE ON accounts\nBEGIN\n DELETE FROM passkey_credentials WHERE account_id=OLD.id;\n DELETE FROM passkey_challenges WHERE account_id=OLD.id;\n DELETE FROM passkey_sessions WHERE account_id=OLD.id;\n DELETE FROM passkey_accounts WHERE account_id=OLD.id;\nEND",
+      "sqlSHA256": "2b5edc3f735192ee243febccdf41fe2c9c50dc23164f2a73e607a438cf6c4555"
+    },
+    {
+      "type": "trigger",
+      "name": "passkey_account_security_change",
+      "tbl_name": "accounts",
+      "sql": "CREATE TRIGGER passkey_account_security_change\nAFTER UPDATE OF password_hash,email,role,disabled_at ON accounts\nWHEN EXISTS(SELECT 1 FROM passkey_accounts WHERE account_id=NEW.id) AND\n (OLD.password_hash IS NOT NEW.password_hash OR OLD.email IS NOT NEW.email\n OR OLD.role IS NOT NEW.role OR OLD.disabled_at IS NOT NEW.disabled_at)\nBEGIN\n UPDATE passkey_accounts SET epoch=epoch+1,recovery_hash=NULL,recovery_issued_at=NULL,\n   recovery_resume_hash=NULL,recovery_resume_until=NULL WHERE account_id=NEW.id;\n UPDATE account_sessions SET revoked_at=NEW.updated_at WHERE account_id=NEW.id AND revoked_at IS NULL;\n DELETE FROM passkey_challenges WHERE account_id=NEW.id;\nEND",
+      "sqlSHA256": "e07d800aa460df125cc838d64034a33fbeeac07b181a48052307c25a5ad0f909"
+    },
+    {
+      "type": "trigger",
+      "name": "passkey_credentials_limit",
+      "tbl_name": "passkey_credentials",
+      "sql": "CREATE TRIGGER passkey_credentials_limit BEFORE INSERT ON passkey_credentials\nWHEN (SELECT COUNT(*) FROM passkey_credentials WHERE account_id=NEW.account_id) >= 8\nBEGIN SELECT RAISE(ABORT,'PSK_PASSKEY_LIMIT'); END",
+      "sqlSHA256": "edcb82119a4709a054d7ce407b7a1afe3c0b19234fb3f91543bf68a24f2581c2"
+    },
+    {
+      "type": "trigger",
+      "name": "passkey_no_password_downgrade",
+      "tbl_name": "passkey_accounts",
+      "sql": "CREATE TRIGGER passkey_no_password_downgrade BEFORE UPDATE OF mode ON passkey_accounts\nWHEN OLD.mode='passkey' AND NEW.mode!='passkey'\nBEGIN SELECT RAISE(ABORT,'PSK_NO_PASSWORD_DOWNGRADE'); END",
+      "sqlSHA256": "efa4430beb24f4b795c3e3f006122ea2539c8457a0c3b1a658ce9de286041409"
+    },
+    {
+      "type": "trigger",
+      "name": "passkey_session_deleted",
+      "tbl_name": "account_sessions",
+      "sql": "CREATE TRIGGER passkey_session_deleted AFTER DELETE ON account_sessions\nBEGIN DELETE FROM passkey_sessions WHERE token_hash=OLD.token_hash; END",
+      "sqlSHA256": "f7d63d5d4f22893cbd5802deeae1e07ccf6f0428a896bb807da564db35dba96f"
+    }
+  ],
+  "tables": [
+    {
+      "name": "account_invites",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "code_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'member'",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "created_by",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "created_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "expires_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "used_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "used_by",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "account_login_budgets",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "identity_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "window_started_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "attempts",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "account_sessions",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "token_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "account_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "created_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "expires_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "last_seen_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "revoked_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "user_agent",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "accounts",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "display_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'member'",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "password_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "password_salt",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "password_iterations",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "disabled_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "recovery_code_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "email_reset_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "email_reset_expires_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "email_reset_sent_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "billing_events",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "event_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "received_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "d1_migrations",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "applied_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "memberships",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "owner_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "trial_started_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "trial_ends_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "stripe_customer_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "paid_until",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "risk_hold",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "checked_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "checkout_session_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "checkout_until",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "passkey_accounts",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "account_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "user_handle",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "mode",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'legacy'",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "epoch",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "recovery_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "recovery_issued_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "recovery_operation",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "recovery_resume_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "recovery_resume_until",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "passkey_challenges",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "challenge",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "purpose",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "account_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "session_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "browser_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "origin",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "rp_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "epoch",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "payload",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "expires_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "passkey_credentials",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "account_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "public_key",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "counter",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "device_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "backed_up",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "transports",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "last_used_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "passkey_sessions",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "token_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "account_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "epoch",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "level",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "authenticated_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "credential_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "privacy_requests",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "owner_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "contact_email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'received'",
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "received_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "closed_at",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "open_key",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "publication_budgets",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "subject_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "minute_started_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "minute_requests",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "day_started_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "day_requests",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "workspaces",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "owner_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "data",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    }
+  ],
+  "fictionalAccounts": [
+    {
+      "id": "preview-owner",
+      "email": "r6-fictional-owner@example.invalid",
+      "role": "owner"
+    },
+    {
+      "id": "r6-fictional-member",
+      "email": "r6-fictional-member@example.invalid",
+      "role": "member"
+    }
+  ],
+  "privateSeedParametersCreated": false,
+  "privateExpandedSeedSHA256": null,
+  "credentialFieldsSelectedByVerification": false,
+  "hostedExecutionApproved": false,
+  "notes": [
+    "03 is one parameterized statement, executed separately for each reviewed fictional account after exact private parameters/seed hash are reviewed. Never print/store passwords in project artifacts.",
+    "Use unchanged reviewed fixture generator for fresh owner-local PBKDF2 salt/hash/password material at the separately approved stage. No credential generation is performed by this projection.",
+    "Strict success and exact UUID readback required before any separate schema execution approval.",
+    "Provider internal schema objects are not presumed absent or silently excluded. An unexpected object is a hold pending explicit classification.",
+    "Do not assume REST multi-statement atomicity. Unknown/partial step stops; no blind retry, DROP or automatic optional migration.",
+    "Baseline passkey tables from accepted 0010/0011 stay empty/inactive; 0012 assistance and authentication activation are not included."
+  ],
+  "optionalSchemaProposalsHeld": [
+    "career/library/learning preference schemas",
+    "billing reliability additive candidate",
+    "persistent publication warnings"
+  ]
+}
