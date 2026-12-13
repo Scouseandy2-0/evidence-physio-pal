@@ -1,6 +1,7 @@
 // OFFLINE-REVIEW CANDIDATE. No top-level execution, process env, OAuth, CLI or retries.
 // The owner entrypoint is held: individual CPU, capacity/plan attestation and
 // complete namespace/dependency discovery still require a reviewed live route.
+import {bounded} from './r6-operational-io.mjs';
 import {readFile,open,mkdir,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
@@ -57,40 +58,35 @@ function validateEvent(e){
 // redirect, echo provider errors, persist bodies or retry a failed request.
 // This is a real REST transport, deliberately not invoked by the held launcher.
 export function makeRESTTransport({workerToken,d1Token,inventoryToken,scope,fetcher=fetch,timeoutMs=20000,maxBytes=12000000}){
- need([workerToken,d1Token,inventoryToken].every(x=>typeof x==='string'&&x.length>=20),'MISSING_EXPLICIT_CREDENTIAL');
+ need([workerToken,d1Token,inventoryToken].every(x=>typeof x==='string'&&/^[A-Za-z0-9._~-]{20,1024}$/.test(x)),'MISSING_EXPLICIT_CREDENTIAL');
  const tokens={worker:workerToken,d1:d1Token,inventory:inventoryToken};
  need(scope&&/^physiosidekick-r6-qa-[a-f0-9]{16}$/.test(scope.worker)&&scope.databaseName==='physiosidekick-r6-db-'+scope.worker.slice(-16)&&/^psk-r6-[a-f0-9]{32}$/.test(scope.operation)&&/^[a-f0-9]{64}$/.test(scope.seedSQLSHA256),'TRANSPORT_SCOPE_REQUIRED');
- scope=Object.freeze(structuredClone(scope));let ownedWorkerId=null,ownedDatabaseId=null;const attempted=new Set();
+ // The retained real transport is read-only. A future live fixture needs a
+ // separately reviewed owner-local, typed executor. The inert driver below
+ // remains usable for tests with explicit synthetic transport.
+ scope=Object.freeze(structuredClone(scope));
  const transport=async ({product,path,method='GET',body,uploadToken,operation})=>{
   need(Object.hasOwn(tokens,product),'PRODUCT_REFUSED');
-  need(path===`/accounts/${ACCOUNT}`||path.startsWith(`/accounts/${ACCOUNT}/`)||path==='/graphql','ACCOUNT_OR_ENDPOINT_REFUSED');
+  need(path===`/accounts/${ACCOUNT}`||path.startsWith(`/accounts/${ACCOUNT}/`),'ACCOUNT_OR_ENDPOINT_REFUSED');
   need(!path.includes('..')&&!/[\s\\#]/.test(path),'PATH_REFUSED');
-  const p=path.slice(('/accounts/'+ACCOUNT).length),base=p.split('?')[0];
+  const p=path.slice(('/accounts/'+ACCOUNT).length);
   need(!path.includes('%'),'PATH_REFUSED');
-  if(method==='GET'){
-   const ok=product==='inventory'&&p===''||product==='worker'&&(/^\/workers\/workers(?:\?page=\d+&per_page=100)?$/.test(p)||/^\/workers\/workers\/[a-f0-9]{32}(?:\/versions(?:\?page=\d+&per_page=100|\/[a-f0-9-]{36}(?:\?include=modules)?))?$/.test(p))||product==='d1'&&(p.startsWith('/d1/database?page=')||ownedDatabaseId&&p==='/d1/database/'+ownedDatabaseId)||product==='worker'&&['/deployments','/subdomain'].some(end=>p==='/workers/scripts/'+scope.worker+end);
-   need(ok&&(!p.includes('include=modules')||p.startsWith('/workers/workers/'+ownedWorkerId+'/')),'TRANSPORT_READ_REFUSED');
-  }else{
-   need(typeof operation==='string'&&!attempted.has(operation),'TRANSPORT_MUTATION_RETRY_REFUSED');
-   let ok=false;
-   if(product==='worker'){
-    ok=method==='POST'&&p==='/workers/workers'&&operation==='create_worker'&&body?.name===scope.worker&&JSON.stringify(body.tags)===JSON.stringify([scope.operation])||ownedWorkerId&&(method==='POST'&&p==='/workers/workers/'+ownedWorkerId+'/versions'||method==='DELETE'&&p==='/workers/workers/'+ownedWorkerId)||ownedWorkerId&&method==='POST'&&p==='/workers/scripts/'+scope.worker+'/assets-upload-session'||ownedWorkerId&&method==='POST'&&p==='/workers/assets/upload?base64=true'&&typeof uploadToken==='string'||ownedWorkerId&&method==='POST'&&['/deployments','/subdomain'].some(end=>p==='/workers/scripts/'+scope.worker+end);
-   }else if(product==='d1'){
-    ok=method==='POST'&&p==='/d1/database'&&operation==='create_database'&&body?.name===scope.databaseName||ownedDatabaseId&&(method==='DELETE'&&p==='/d1/database/'+ownedDatabaseId||method==='POST'&&p==='/d1/database/'+ownedDatabaseId+'/query'&&typeof body?.sql==='string'&&[scope.seedSQLSHA256,sha(immutableSQL.seedCheck),sha(immutableSQL.snapshot)].includes(sha(body.sql)));
-   }
-   need(ok&&(!uploadToken||p==='/workers/assets/upload?base64=true'),'TRANSPORT_MUTATION_SCOPE_REFUSED');attempted.add(operation);
-  }
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+  need(method==='GET'&&body===undefined&&uploadToken===undefined&&operation===undefined,'REAL_TRANSPORT_READ_ONLY_HOLD');
+  const ok=product==='inventory'&&p===''||
+   product==='worker'&&(/^\/workers\/workers(?:\?page=[1-9]\d?&per_page=100)?$/.test(p)||
+    /^\/workers\/workers\/[a-f0-9]{32}(?:\/versions(?:\?page=[1-9]\d?&per_page=100|\/[a-f0-9-]{36}))?$/.test(p)||
+    ['/deployments','/subdomain'].some(end=>p==='/workers/scripts/'+scope.worker+end))||
+   product==='d1'&&/^\/d1\/database\?page=[1-9]\d?&per_page=100$/.test(p);
+  need(ok,'TRANSPORT_READ_REFUSED');
+  const controller=new AbortController(),deadline=Date.now()+timeoutMs,timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-   const r=await fetcher('https://api.cloudflare.com/client/v4'+path,{method,redirect:'error',signal:controller.signal,headers:{authorization:'Bearer '+(uploadToken??tokens[product]),...(body instanceof FormData?{}:body===undefined?{}:{'content-type':'application/json'})},body:body===undefined?undefined:body instanceof FormData?body:JSON.stringify(body)});
+   const r=await bounded(fetcher('https://api.cloudflare.com/client/v4'+path,{method,redirect:'error',signal:controller.signal,headers:{authorization:'Bearer '+tokens[product]}}),timeoutMs,()=>controller.abort());
    need(r.status>=200&&r.status<300,r.status===401||r.status===403?'PROVIDER_CREDENTIAL_REJECTED':r.status===429?'PROVIDER_QUOTA_STOP_NO_RETRY':'PROVIDER_HTTP_STOP_NO_RETRY');
    const reader=r.body?.getReader();need(reader,'PROVIDER_BODY_MISSING');let n=0;const chunks=[];
-   for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>maxBytes){await reader.cancel();fail('PROVIDER_OUTPUT_LIMIT');}chunks.push(value);}
-   let json;try{json=JSON.parse(Buffer.concat(chunks).toString());}catch{fail('PROVIDER_JSON_INVALID');}
-   if(json?.success===true&&method==='POST'&&p==='/workers/workers'){need(ID.test(json.result?.id??'')&&json.result.name===scope.worker&&json.result.tags?.includes(scope.operation),'TRANSPORT_WORKER_ACK_INVALID');ownedWorkerId=json.result.id;}
-   if(json?.success===true&&method==='POST'&&p==='/d1/database'){need(UUID.test(json.result?.uuid??'')&&!forbidden.has(json.result.uuid)&&json.result.name===scope.databaseName,'TRANSPORT_DATABASE_ACK_INVALID');ownedDatabaseId=json.result.uuid;}
+   for(;;){const {done,value}=await bounded(reader.read(),deadline-Date.now(),()=>{controller.abort();void reader.cancel().catch(()=>{});});if(done)break;n+=value.length;if(n>maxBytes){await reader.cancel();fail('PROVIDER_OUTPUT_LIMIT');}chunks.push(value);}
+   let json;need(Date.now()<deadline,'PROVIDER_TIMEOUT_NO_RETRY');try{json=JSON.parse(Buffer.concat(chunks).toString());}catch{fail('PROVIDER_JSON_INVALID');}need(Date.now()<deadline,'PROVIDER_TIMEOUT_NO_RETRY');
    return json;
-  }catch(e){if(e.safeCode)throw e;fail(controller.signal.aborted?'PROVIDER_TIMEOUT_NO_RETRY':'PROVIDER_NETWORK_STOP_NO_RETRY');}
+  }catch(e){if(e.safeCode==='IO_DEADLINE')fail('PROVIDER_TIMEOUT_NO_RETRY');if(e.safeCode)throw e;fail(controller.signal.aborted?'PROVIDER_TIMEOUT_NO_RETRY':'PROVIDER_NETWORK_STOP_NO_RETRY');}
   finally{clearTimeout(timer);}
  };
  Object.defineProperty(transport,'offline',{value:false,writable:false,configurable:false});return transport;
@@ -140,7 +136,7 @@ export class R6FixtureRESTAdapter{
   need(!workers.some(w=>w.name===this.#state.worker)&&!dbs.some(d=>d.name===this.#state.databaseName),'RESOURCE_COLLISION');
   need(workers.length<100&&dbs.length<10&&dbs.reduce((n,d)=>n+d.file_size,0)<4_900_000_000,'RESOURCE_CAPACITY_REFUSED');
   this.#existingDBs=dbs.map(d=>d.uuid);this.#baselineWorkers=workers;
-  const namespace=String(parseInt(this.#state.worker.slice(-8),16));need(namespace!=='76030191','MAIN_LIMITER_NAMESPACE_REFUSED');
+  const namespace=String(parseInt(this.#state.worker.slice(-8),16));need(namespace!=='0'&&namespace!=='76030191','MAIN_LIMITER_NAMESPACE_REFUSED');
   let versionCount=0;for(const w of workers){const versions=await this.#list('worker','/workers/workers/'+w.id+'/versions');for(const version of versions){need(++versionCount<=200&&UUID.test(version.id),'NAMESPACE_INVENTORY_LIMIT_HOLD');const v=(await this.#api('worker','/workers/workers/'+w.id+'/versions/'+version.id)).result;need(Array.isArray(v.bindings),'NAMESPACE_RESPONSE_INVALID');need(!v.bindings.some(b=>b.type==='ratelimit'&&String(b.namespace_id)===namespace),'LIMITER_NAMESPACE_COLLISION');}}
   await this.#journal.append({event:'inventory',workerDigest:sha(JSON.stringify(workers.map(w=>[w.id,w.name]).sort())),databaseDigest:sha(JSON.stringify(dbs.map(d=>[d.uuid,d.name]).sort()))});
   // Resource inventory proves slots/storage, NOT daily quota, subscription tier,

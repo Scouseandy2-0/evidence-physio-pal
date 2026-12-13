@@ -1,0 +1,34 @@
+{
+  "compressedFixtureModules": {
+    "candidate": 2781995,
+    "rollback": 1655953
+  },
+  "date": "2026-12-13",
+  "scope": "Offline exact-module rehearsal of new R6 hosted wrapper and HTTP checker",
+  "releasePin": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+  "guardCasesDenied": 6,
+  "anonymousRawAndWrongOriginDenied": true,
+  "expiryDenied": true,
+  "exactApplicationModulesUnchanged": true,
+  "checks": [
+    "Both ordinary fictional sign-ins; anonymous/forged-identity resource denials.",
+    "All 68 backing assets and 41 protected overlays match R6; exact existing index script insertion accounted for.",
+    "Hostile optional flags stay off; one fictional write/export; foreign-account and stale writes denied.",
+    "Exact existing floor serves and preserves the same temporary D1 records/export without optional tables.",
+    "Exact candidate returns on the same fictional database with prior records/export intact."
+  ],
+  "localHTTPCalls": 247,
+  "realNetworkRequests": 0,
+  "optionalTablesCreated": false,
+  "hostedVerified": false,
+  "nativeBrowserAcceptance": false,
+  "authenticationChanges": false,
+  "additionalSpendGBP": 0,
+  "node": "v24.24.0",
+  "backingPaths": 68,
+  "overlays": 41,
+  "sameDatabaseRoundTrip": true,
+  "phaseAfter": "candidate",
+  "providerCalls": 0,
+  "migrationNamesCount": 11
+}

@@ -16,3 +16,28 @@ export function verifyR6CPUProjection(rows,{worker,versions,requests}){
  if(!measured.candidate.length||!measured.rollback.length)reject();
  return {kind:'provider-individual-cpu-projection',invocations:rows.length,roles:Object.fromEntries(Object.entries(measured).map(([k,v])=>[k,{count:v.length,maxCPUms:Math.max(...v)}])),units:'Cloudflare cpuTimeMs; rounded down to whole ms, 0 means under 1 ms',rawLogsIncluded:false,hostedAcceptance:false};
 }
+
+// Join only byte-for-byte Ray values from a separately approved correlation
+// contract. The pure validator cannot establish provider provenance. If the
+// provider represents IDs differently, first independently prove and repin
+// an exact normalization; never silently strip a suffix.
+export function verifyR6CPURayProjection(rows,{worker,versions,responses}){
+ const reject=()=>{throw new Error('CPU_RAY_CORRELATION_HOLD');};
+ const keys=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===k;
+ const ray=/^[a-f0-9]{16}(?:-[A-Z]{3})?$/;
+ if(!Array.isArray(rows)||!Array.isArray(responses)||rows.length!==responses.length||!rows.length||rows.length>300)reject();
+ const byRay=new Map();
+ for(const r of responses){
+  if(!keys(r,'rayId,versionId')||typeof r.rayId!=='string'||!ray.test(r.rayId)||byRay.has(r.rayId))reject();
+  byRay.set(r.rayId,r.versionId);
+ }
+ const requests=[],projected=[];
+ for(const row of rows){
+  if(!keys(row,'cpuTimeMs,outcome,rayId,requestId,scriptName,versionId')||!byRay.has(row.rayId)
+   ||byRay.get(row.rayId)!==row.versionId||row.cpuTimeMs>=10)reject();
+  const {rayId,...clean}=row;
+  byRay.delete(rayId);projected.push(clean);requests.push({requestId:clean.requestId,versionId:clean.versionId});
+ }
+ if(byRay.size)reject();
+ return {...verifyR6CPUProjection(projected,{worker,versions,requests}),sourceProvenanceVerified:false};
+}

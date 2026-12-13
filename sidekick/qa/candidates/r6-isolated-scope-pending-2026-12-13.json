@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "unbound-not-executable",
+  "architecture": "isolated-owner-provisioned",
+  "prohibitedSharedAccount": "671951196d158c64338d275cbf853653",
+  "accountPin": null,
+  "workerPin": null,
+  "databasePin": null,
+  "hostnamePin": null,
+  "namespaceReservation": "1001",
+  "namespaceReservationRequiresEmptyAccountProof": true,
+  "normalWindowMaximumMs": 3600000,
+  "additionalCleanupWindowMaximumMs": 900000,
+  "defaultLogging": false,
+  "nativeMutations": "blocked",
+  "liveExecutorAvailable": false,
+  "ownerApprovalsRequired": ["separate-empty-Free-account-and-subdomain", "current-capacity-and-inception-window", "one-dark-Worker-one-D1", "exact-generated-fictional-seed", "owner-only-privileged-assets-and-D1", "exact-Worker-Editor-if-supported", "protected-temporary-route", "CPU-calibration-and-privacy", "bounded-owner-cleanup"],
+  "noCredentialValuesRequested": true,
+  "additionalSpendGBP": 0
+}

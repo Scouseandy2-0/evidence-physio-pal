@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-13",
+  "passed": 32,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "complete isolated exact-module 68/41 journey and same local D1 candidate-floor-candidate; executable restart cleanup",
+    "shared_account",
+    "wrong_host",
+    "zero_namespace",
+    "leading_namespace",
+    "wrong_manifest",
+    "missing_created_at",
+    "long_normal_window",
+    "approval binds exact account/hostname/resource/source/window pins",
+    "string_tag",
+    "errors_on_success",
+    "existing_id_from_other_scope",
+    "wrong_original_d1_time",
+    "lost_owner_worker_readback",
+    "lost_owner_database_readback",
+    "lost_floor_upload",
+    "wrong_version_binding",
+    "wrong_uploaded_bytes",
+    "false_traffic",
+    "unexpected_logs",
+    "malformed_envelope",
+    "lost bootstrap proof cannot grant cleanup ownership or repeat provisioning",
+    "caller invented checker success does not replace pinned checker",
+    "alias disagreement and unknown binding kinds hold",
+    "all dependency classes and zero-version Worker identity enter digest",
+    "unknown retained preview category is never zero dependencies",
+    "tampered original plan fails before transport",
+    "source graph mutation, extra path and symlink are refused; immutable copy verified",
+    "old QA header is denied; both header names stripped before sealed code",
+    "CPU literal Ray pairing rejects suffix guesses, duplicates and rounded boundary",
+    "expired normal/cleanup windows and arbitrary operation labels are rejected",
+    "no actual network attempts"
+  ],
+  "failures": [],
+  "localHTTPCalls": 247,
+  "compressedModuleSizes": {
+    "rollback": {
+      "compressedBytes": 1655962,
+      "conservativeUpperBoundBytes": 1660058,
+      "headroomBytes": 1485670
+    },
+    "candidate": {
+      "compressedBytes": 2782003,
+      "conservativeUpperBoundBytes": 2786099,
+      "headroomBytes": 359629
+    }
+  },
+  "networkAttempts": 0,
+  "hostedAcceptance": false,
+  "source": "Independent Work integration of reviewed Dot components and isolated controller; provider responses fictional, actual pinned local modules/SQLite",
+  "applicationRegressionRepeated": false
+}

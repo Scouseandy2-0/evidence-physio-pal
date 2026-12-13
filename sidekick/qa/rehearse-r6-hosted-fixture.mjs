@@ -15,7 +15,7 @@ const sealed=resolve(sealedArg),out=resolve(outArg),pkg=join(out,'package');awai
 const record=await verifyR6Package(sealed),worker='physiosidekick-r6-qa-1111111111111111',dbId='11111111-1111-4111-8111-111111111111';
 let denied=0;
 for(const args of [{worker:'physiosidekick-preview',dbId},{worker,dbId:forbiddenDBs[0]},{worker,dbId,cutoff:Date.now()-1},{worker,dbId,cutoff:Date.now()+7200000},{worker:'physiosidekick-r6-qa-00000000'+(76030191).toString(16).padStart(8,'0'),dbId}]){await assert.rejects(()=>prepareR6Fixture({sealed,output:pkg,...args}));denied++;}
-const tampered=join(out,'tampered');await mkdir(tampered);await writeFile(join(tampered,'release.json'),(await readFile(join(sealed,'release.json')))+' ');await assert.rejects(()=>verifyR6Package(tampered));denied++;
+const tampered=join(out,'tampered');await mkdir(tampered,{mode:0o700});await writeFile(join(tampered,'release.json'),(await readFile(join(sealed,'release.json')))+' ');await assert.rejects(()=>verifyR6Package(tampered));denied++;
 const manifest=await prepareR6Fixture({sealed,output:pkg,worker,dbId});
 assert.equal(manifest.applicationRebuilt,false);assert.equal(manifest.nativeBrowserAcceptanceEnabled,false);
 const client=JSON.parse(await readFile(join(pkg,'client.json'))),secrets=JSON.parse(await readFile(join(pkg,'secrets.json')));
@@ -27,8 +27,8 @@ let phase='candidate',calls=0,networkAttempts=0;const oldFetch=globalThis.fetch;
 const snapshot=async()=>({accounts:sql.prepare('SELECT id FROM accounts ORDER BY id').all(),optionalTables:sql.prepare("SELECT name FROM sqlite_master WHERE name IN ('account_career_preferences','account_library_preferences','account_learning_preferences') ORDER BY name").all(),workspaces:sql.prepare('SELECT owner_id,data,revision,updated_at FROM workspaces ORDER BY owner_id').all()});
 try{
  for(const path of ['/','/api/workspace','/__qa/r6-baseline/app.js'])assert.equal((await variants.candidate.fetch(new Request(client.host+path),env,{})).status,404);
- assert.equal((await variants.candidate.fetch(new Request('https://physiosidekick-preview.theconfidentphysio.workers.dev/',{headers:{'x-sidekick-qa':client.token}}),env,{})).status,404);
- const now=Date.now;Date.now=()=>manifest.cutoff+1;try{assert.equal((await variants.candidate.fetch(new Request(client.host+'/',{headers:{'x-sidekick-qa':client.token}}),env,{})).status,404);}finally{Date.now=now;}
+ assert.equal((await variants.candidate.fetch(new Request('https://physiosidekick-preview.theconfidentphysio.workers.dev/',{headers:{'x-sidekick-qa-token':client.token}}),env,{})).status,404);
+ const now=Date.now;Date.now=()=>manifest.cutoff+1;try{assert.equal((await variants.candidate.fetch(new Request(client.host+'/',{headers:{'x-sidekick-qa-token':client.token}}),env,{})).status,404);}finally{Date.now=now;}
  const proof=await checkR6Hosted(pkg,{snapshot,switchToFloor:async()=>{phase='rollback';},switchToCandidate:async()=>{phase='candidate';},fetcher:async(url,init)=>{calls++;assert.equal(new URL(url).origin,client.host);return variants[phase].fetch(new Request(url,init),env,{});}});
  assert.equal(networkAttempts,0);assert.equal(manifest.seedSQLSHA256,sha(await readFile(join(pkg,'seed.sql'))));
  assert.equal(sql.prepare('SELECT count(*) n FROM d1_migrations').get().n,11);assert.equal(sql.prepare("SELECT count(*) n FROM d1_migrations WHERE name='0009_password_rehash.sql'").get().n,0);

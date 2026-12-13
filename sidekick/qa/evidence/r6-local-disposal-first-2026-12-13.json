@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "outcome": "held",
+  "classification": "PRIVATE_DIRECTORY_REQUIRED",
+  "cause": "The negative-test tampered-artifact directory retained default 0755 under its private 0700 root. Strict disposal removed the actual fixture first and correctly held on this remaining public-artifact test directory.",
+  "credentialsExposed": false,
+  "realCloudflareExecuted": false,
+  "correction": "Reconcile and tighten only the owned test-directory mode before guarded local disposal; additionally make copied fixture modules/assets explicitly private using no-follow descriptors. No remote retry or release-byte changes."
+}

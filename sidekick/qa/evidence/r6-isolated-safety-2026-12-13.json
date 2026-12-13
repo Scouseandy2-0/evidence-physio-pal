@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "no native transport capability accepted",
+    "clock crossing after durable intent flush stops before send",
+    "separate cleanup cutoff expires before any transport",
+    "monotonic deadline prevents backwards-wall-clock extension",
+    "unresolved creation/readback identity is never upgraded from current metadata",
+    "legacy UUID-only durable identity rejected",
+    "expiry, role, scope and syntax bind asset completion handoff before upload",
+    "stable consumer scans still bind empty Worker IDs and full class inventory",
+    "duplicate page and conflicting revision hold coverage",
+    "inception exclusion is explicit owner assumption, not unknown provider empty",
+    "version-less consumer with exact D1 binding blocks deletion",
+    "ignored abort or never-resolving callback is bounded",
+    "calibration wrapper needs exact host and new token; no D1 or console path",
+    "no actual network attempts"
+  ],
+  "failures": [],
+  "networkAttempts": 0,
+  "realCloudflareExecuted": false
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "individual CPU 0 is valid rounded-under-1ms, both exact versions correlated",
+    "raw_headers",
+    "raw_url",
+    "client_ip",
+    "wall_time_substitution",
+    "percentile_substitution",
+    "wrong_worker",
+    "wrong_version",
+    "missing_sample",
+    "duplicate_sample",
+    "cpu_limit_exceeded",
+    "negative_cpu",
+    "non_numeric_cpu",
+    "failed_invocation"
+  ],
+  "failures": [],
+  "networkRequests": 0,
+  "scope": "Pure field-projection validator; no provider log collection, logging enablement, hosted CPU or approval claimed."
+}

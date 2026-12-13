@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "Clean held launcher either verifies source or holds missing fixed Mac runtime, with no prompts",
+    "NODE_OPTIONS refused before runtime/credential boundary",
+    "NODE_PATH refused before runtime/credential boundary",
+    "BASH_ENV refused before runtime/credential boundary",
+    "ENV refused before runtime/credential boundary",
+    "CLOUDFLARE_API_TOKEN refused before runtime/credential boundary",
+    "CF_API_BASE_URL refused before runtime/credential boundary",
+    "SSL_CERT_FILE refused before runtime/credential boundary",
+    "HTTP_PROXY refused before runtime/credential boundary",
+    "HTTPS_PROXY refused before runtime/credential boundary",
+    "ALL_PROXY refused before runtime/credential boundary",
+    "NO_PROXY refused before runtime/credential boundary",
+    "Complete 27-file source/data graph and private immutable snapshot verified",
+    "Wrong outer graph pin refused before source use",
+    "Changed imported helper refused despite unchanged launcher",
+    "Linked source refused without importing it",
+    "Unprivileged Bash entry refused"
+  ],
+  "failures": [],
+  "graphSHA256": "39d4c5b6d4d2f0da9d4868a303559bd87d821315c127083e9976c88025e67e1e",
+  "sourceFiles": 27,
+  "credentialsRequested": false,
+  "networkRequests": 0,
+  "scope": "Source/held-launcher verification only; OS and existing Node trust assumed, no live executor."
+}

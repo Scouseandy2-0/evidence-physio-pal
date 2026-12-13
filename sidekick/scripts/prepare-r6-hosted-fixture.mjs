@@ -1,6 +1,7 @@
 // Copy the exact pinned artifacts; never build, patch or bundle application code.
 import assert from 'node:assert/strict';
-import {readFile,writeFile,mkdir,readdir,cp} from 'node:fs/promises';
+import {constants as FILE} from 'node:fs';
+import {readFile,writeFile,mkdir,readdir,cp,open} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {randomBytes,pbkdf2Sync,createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
@@ -8,6 +9,7 @@ export const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const forbiddenDBs=['c8e0f027-6af8-420a-891d-5a6bd80b1fbd','4ba4483b-fd98-4b1b-84d6-269021c1d895'];
 const mappedAssetPath=path=>path==='/index.html'?'/':path.endsWith('.html')?path.slice(0,-5):path;
 export const r6Pin='983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914';
+async function tightenCopy(path,directory=false){const f=await open(path,FILE.O_RDONLY|FILE.O_NOFOLLOW|(directory?FILE.O_DIRECTORY:0));try{const s=await f.stat();assert.ok(directory?s.isDirectory():s.isFile()&&s.nlink===1);assert.equal(s.uid,process.getuid());await f.chmod(directory?0o700:0o600);}finally{await f.close();}}
 export const r6Modules=['index.mjs','protected-core.mjs','career-api.mjs'];
 export async function verifyR6Package(folder){
  const bytes=await readFile(join(folder,'release.json'));assert.equal(sha(bytes),r6Pin,'Unapproved R6 artifact');
@@ -27,11 +29,14 @@ export async function verifyR6Package(folder){
  }
  assert.equal(Object.keys(record.overlays).length,41);assert.equal(record.compressedModuleUpperBoundBytes,2783214);return record;
 }
-export async function prepareR6Fixture({sealed,output,worker,dbId,cutoff=Date.now()+3600000}){
+export async function prepareR6Fixture({sealed,output,worker,dbId,cutoff=Date.now()+3600000,isolatedScope}){
  assert.match(worker,/^physiosidekick-r6-qa-[a-f0-9]{16}$/);assert.match(dbId,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+ assert.ok(parseInt(worker.slice(-8),16)>0,'Zero limiter namespace refused');
  assert.notEqual(parseInt(worker.slice(-8),16),76030191,'Do not share the main login limiter namespace');
  assert.ok(!forbiddenDBs.includes(dbId));assert.ok(Number.isSafeInteger(cutoff)&&cutoff>Date.now()&&cutoff<=Date.now()+3600000);
- const record=await verifyR6Package(resolve(sealed)),folder=resolve(output),host='https://'+worker+'.theconfidentphysio.workers.dev';
+ let account='671951196d158c64338d275cbf853653',namespace=String(parseInt(worker.slice(-8),16)),host='https://'+worker+'.theconfidentphysio.workers.dev';
+ if(isolatedScope){const {validateIsolatedScope}=await import('./r6-isolated-contract.mjs');validateIsolatedScope(isolatedScope);assert.equal(worker,isolatedScope.worker);assert.equal(dbId,isolatedScope.database.id);account=isolatedScope.account;namespace=isolatedScope.namespace;host=isolatedScope.host;}
+ const record=await verifyR6Package(resolve(sealed)),folder=resolve(output);
  await mkdir(folder,{mode:0o700});
  const put=(file,value)=>writeFile(join(folder,file),typeof value==='string'||Buffer.isBuffer(value)?value:JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});
  const token=()=>randomBytes(32).toString('base64url');
@@ -50,14 +55,15 @@ export async function prepareR6Fixture({sealed,output,worker,dbId,cutoff=Date.no
   const journal=baseline.baseline.map((x,i)=>'INSERT INTO d1_migrations(id,name,applied_at) VALUES('+[i+1,x.name,'fictional-local-seed'].map(quote).join(',')+');');
   sql.exec(seed.join('\n'));await put('seed.sql',[...ddl,...journal,...seed].join('\n'));
  }finally{sql.close();}
- await put('secrets.json',secrets);await put('client.json',{host,token:secrets.QA_RUN_TOKEN,gate:secrets.PREVIEW_PASSWORD,accounts,cutoff});
+ await put('secrets.json',secrets);await put('client.json',{host,...(isolatedScope?{isolatedScope}:{}),token:secrets.QA_RUN_TOKEN,gate:secrets.PREVIEW_PASSWORD,accounts,cutoff});
  await cp(join(sealed,'full-assets'),join(folder,'assets'),{recursive:true,force:false,errorOnExist:true});
+ await tightenCopy(join(folder,'assets'),true);for(const name of await readdir(join(folder,'assets')))await tightenCopy(join(folder,'assets',name));
  const allowed=[...Object.keys(record.backing),...Object.keys(record.overlays),'/','/api/account','/api/account/export','/api/account/delete','/api/workspace','/api/career-preference','/api/research','/api/membership','/__preview/login','/__preview/account/login'];
  const raw=Object.fromEntries(Object.keys(record.backing).map(p=>['/__qa/r6-baseline'+p,mappedAssetPath(p)]));
  const wrapperHashes={};
  for(const phase of ['rollback','candidate']){
   await mkdir(join(folder,phase),{mode:0o700});
-  for(const file of r6Modules)await cp(join(sealed,phase,file),join(folder,phase,file),{force:false,errorOnExist:true});
+  for(const file of r6Modules){await cp(join(sealed,phase,file),join(folder,phase,file),{force:false,errorOnExist:true});await tightenCopy(join(folder,phase,file));}
   const code=`import exact from './index.mjs';
 const host=${JSON.stringify(host)},main='https://physiosidekick-preview.theconfidentphysio.workers.dev',phase=${JSON.stringify(phase)},cutoff=${cutoff};
 const allowed=new Set(${JSON.stringify(allowed)}),raw=${JSON.stringify(raw)};
@@ -65,12 +71,12 @@ const no=()=>new Response(null,{status:404,headers:{'cache-control':'no-store','
 function match(a,b){if(!/^[A-Za-z0-9_-]{43}$/.test(a)||!/^[A-Za-z0-9_-]{43}$/.test(b))return false;let v=0;for(let i=0;i<43;i++)v|=a.charCodeAt(i)^b.charCodeAt(i);return v===0;}
 export default {async fetch(req,env,ctx){
  const u=new URL(req.url),path=u.pathname;
- if(u.origin!==host||u.search||Date.now()>=cutoff||!match(req.headers.get('x-sidekick-qa')??'',env.QA_RUN_TOKEN??''))return no();
+ if(u.origin!==host||u.search||req.headers.has('x-sidekick-qa')||Date.now()>=cutoff||!match(req.headers.get('x-sidekick-qa-token')??'',env.QA_RUN_TOKEN??''))return no();
  if(Object.hasOwn(raw,path)&&['GET','HEAD'].includes(req.method)){
   const r=await env.ASSETS.fetch(new Request(host+raw[path],{method:req.method}));const h=new Headers(r.headers);h.set('cache-control','private, no-store');h.set('x-robots-tag','noindex, nofollow');h.set('x-sidekick-qa-phase',phase);return new Response(req.method==='HEAD'?null:r.body,{status:r.status,headers:h});
  }
  if(!allowed.has(path)||!(['GET','HEAD'].includes(req.method)||req.method==='PUT'&&['/api/workspace','/api/career-preference'].includes(path)||req.method==='POST'&&['/__preview/login','/__preview/account/login','/api/account/delete','/api/research'].includes(path)))return no();
- const h=new Headers(req.headers);h.delete('x-sidekick-qa');for(const k of [...h.keys()])if(k.startsWith('oai-authenticated-')||k==='authorization')h.delete(k);
+ const h=new Headers(req.headers);h.delete('x-sidekick-qa-token');h.delete('x-sidekick-qa');for(const k of [...h.keys()])if(k.startsWith('oai-authenticated-')||k==='authorization')h.delete(k);
  if(h.get('origin')===host)h.set('origin',main);
  const result=await exact.fetch(new Request(main+path,{method:req.method,headers:h,body:req.body,duplex:'half',redirect:'manual'}),{
  DB:env.DB,ASSETS:{fetch(r){const x=new URL(r.url);return env.ASSETS.fetch(new Request(host+x.pathname,r));}},
@@ -81,7 +87,7 @@ export default {async fetch(req,env,ctx){
  return new Response(req.method==='HEAD'?null:result.body,{status:result.status,statusText:result.statusText,headers});
 }};`;
   await put(phase+'/worker.mjs',code);wrapperHashes[phase]=sha(code);
-  await put(phase+'.json',{account_id:'671951196d158c64338d275cbf853653',name:worker,main:join(folder,phase,'worker.mjs'),base_dir:join(folder,phase),no_bundle:true,find_additional_modules:true,rules:[{type:'ESModule',globs:['*.mjs'],fallthrough:true}],compatibility_date:'2026-11-30',compatibility_flags:[],workers_dev:false,preview_urls:false,observability:{enabled:false},assets:{directory:join(folder,'assets'),binding:'ASSETS',run_worker_first:true},d1_databases:[{binding:'DB',database_name:'physiosidekick-r6-db-'+worker.slice(-16),database_id:dbId}],ratelimits:[{name:'PREVIEW_LOGIN_LIMITER',namespace_id:String(parseInt(worker.slice(-8),16)),simple:{limit:5,period:60}}]});
+  await put(phase+'.json',{account_id:account,name:worker,main:join(folder,phase,'worker.mjs'),base_dir:join(folder,phase),no_bundle:true,find_additional_modules:true,rules:[{type:'ESModule',globs:['*.mjs'],fallthrough:true}],compatibility_date:'2026-11-30',compatibility_flags:[],workers_dev:false,preview_urls:false,observability:{enabled:false},assets:{directory:join(folder,'assets'),binding:'ASSETS',run_worker_first:true},d1_databases:[{binding:'DB',database_name:'physiosidekick-r6-db-'+worker.slice(-16),database_id:dbId}],ratelimits:[{name:'PREVIEW_LOGIN_LIMITER',namespace_id:namespace,simple:{limit:5,period:60}}]});
  }
  await put('release.json',record);const fixture={moduleSetSHA256:Object.fromEntries(Object.entries(record.variants).map(([role,v])=>[role,sha(JSON.stringify(Object.entries(v.modules).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([name,x])=>[name,x.sha256,x.bytes])))])),seedSQLSHA256:sha(await readFile(join(folder,'seed.sql'))),kind:'pinned-flags-off-r6-fixture',releasePin:r6Pin,exactModules:Object.fromEntries(Object.entries(record.variants).map(([p,v])=>[p,v.modules])),wrapperHashes,cutoff,applicationRebuilt:false,scope:'Local preparation only; not a hosted execution approval',optionalCareerTableCreated:false,hostileFlagsCannotEnableCareerOrProviders:true,nativeBrowserAcceptanceEnabled:false};
  await put('fixture-manifest.json',fixture);return fixture;

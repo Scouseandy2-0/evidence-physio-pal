@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "sidekick/drizzle/0000_good_kate_bishop.sql": "1303dcf2b4b04af27d9673914b60a10618310a3736f3830a79de0358925788f7",
+    "sidekick/drizzle/0001_clean_lilith.sql": "0d74e03011a869a03837f311fc80336bd2445b393fce306ff392df60077d3e59",
+    "sidekick/drizzle/0002_goofy_ken_ellis.sql": "d257bec5031f2078a7f613f47ef006abf22ee214344fb0ce943f233ebb29a11d",
+    "sidekick/drizzle/0003_accounts.sql": "1e8a630838a11bbe0fefc2b015f2c185c1c8f6c1de36d08ee7dd9d7c600a39a2",
+    "sidekick/drizzle/0004_owner_guards.sql": "5967cfb7356212980dbdb0de55e672e7fd7c5d518b4912d0696c8f41ba7dcc37",
+    "sidekick/drizzle/0005_owner_recovery.sql": "abb0aa4ffe7a75c5c8a1d1bcb5e22bebae9b8025300ebd010a572d157e3ac0d5",
+    "sidekick/drizzle/0006_owner_email_recovery.sql": "1d6091861d0a0450ad75c5bffec1c718aaa3649ca21326f5a9d2120e78bb10e6",
+    "sidekick/drizzle/0007_account_login_budgets.sql": "32c9f88f69bde2da245edcfcd3c105ed61466a52d4ab56bb7ad5ca6680200fc1",
+    "sidekick/drizzle/0008_publication_budgets.sql": "3687f8c7471667d9a33fc241fc35d62c907ae44345fe50450eb794080c8f5d50",
+    "sidekick/drizzle/0010_passkey_candidate.sql": "00047f7f5539cdc31503130199ce31e30d8dbaad1bfc243e177304f394fb02b2",
+    "sidekick/drizzle/0011_passkey_recovery_resume.sql": "56575fdcd4668556c2bba0eb462ac31d3f74343d4adf88f69443f25c79576fa1",
+    "sidekick/qa/candidates/billing-operational-migration-plan-2026-12-12.json": "7f82ce0a8dfe4ad60ee62319c636a91c1ee83592c7d479394de83848c0c47623",
+    "sidekick/qa/candidates/r6-isolated-scope-pending-2026-12-13.json": "192341c40f8a36061d1cda45342c4a775ca1d6211f4526ad3a61fcd78a6ee697",
+    "sidekick/release/private-ctr-consolidated-2026-12-12-r6/manifest-plan.json": "8de9f66e516ab82f3c4a846fc298d638bd2e6aa9089c1238b44d2af878fbfbfc",
+    "sidekick/release/private-ctr-consolidated-2026-12-12-r6/release.json": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "sidekick/scripts/check-r6-hosted.mjs": "b5be83e3989a474c65a2e98554d8e726121fc8be9697e6c0b9cbfa196c261dc0",
+    "sidekick/scripts/prepare-r6-hosted-fixture.mjs": "f158256a26ccf41f9a185fd258e58c16cfcf1b3efce1148a380356506f818511",
+    "sidekick/scripts/r6-cpu-calibration-wrapper.mjs": "330afea69a6988f55a26cebe40602008fad960059532f166d566a47a5f011361",
+    "sidekick/scripts/r6-cpu-projection.mjs": "7a4e64ad9b57601f438ae0ec72b3b62e90a2856a4bc45c3c0831ca35fd536dd8",
+    "sidekick/scripts/r6-fixture-http-budget.mjs": "bf621b7dfdd362c4ce120dc30a973260fd8998c4ef74c0221077e38df572d70b",
+    "sidekick/scripts/r6-isolated-contract.mjs": "8e91a9022f45ba5139b5bd713f933e1cd781dde29ec6ccf73937a484e82f272e",
+    "sidekick/scripts/r6-isolated-controller.mjs": "3119e88a341610eed60119b300b07759ecd61bf7baf03e4e73b6f684f526c256",
+    "sidekick/scripts/r6-isolated-recovery.mjs": "240edbbe81bc7213b9033b3dca7ef726e1bf85aebf476fcc83f68cee68ad2c2e",
+    "sidekick/scripts/r6-offline-recovery-contract.mjs": "854be2fbd30748a76a0d4150ff0fec58b8c627934e2bdf2d7f3c7cc69ea612f8",
+    "sidekick/scripts/r6-operational-io.mjs": "fc6c6f6f3359bc9b18462179d82ae8071c5ba35f336188698b61cd058983e80f",
+    "sidekick/scripts/r6-private-recovery-journal.mjs": "363e11ae36a79bba2d8fcc82307946c08db731bdc7de56812767c9be2ec07616",
+    "sidekick/scripts/r6-source-preflight.mjs": "5fffb8c55127be9c6b5bf7da967f5287a93cfcdd8e2376fbc080368076c97c18"
+  }
+}

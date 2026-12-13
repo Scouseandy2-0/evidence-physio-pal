@@ -112,14 +112,16 @@ await run('native transport rejects all main/lookalike writes and arbitrary SQL 
  {product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database/'+existingDB+'/query',method:'POST',body:{sql:'SELECT * FROM accounts'},operation:'seed_database'},
  {product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers',method:'POST',body:{name:'physiosidekick-preview'},operation:'create_worker'}
  ])await assert.rejects(()=>t(req));assert.equal(count,0);});
-await run('native transport binds acknowledged IDs, exact SQL, and refuses replay',async()=>{const calls=[];const t=makeRESTTransport({...creds,fetcher:async(url,o)=>{calls.push([url,o.method]);return Response.json(envelope(url.endsWith('/workers/workers')?{id:W,name:identity.worker,tags:[identity.operation]}:url.endsWith('/d1/database')?{uuid:D,name:identity.databaseName}:{}));}});
- await t({product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers',method:'POST',body:{name:identity.worker,tags:[identity.operation]},operation:'create_worker'});
- await t({product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database',method:'POST',body:{name:identity.databaseName},operation:'create_database'});
- const seed=await readFile(join(folder,'seed.sql'),'utf8');await t({product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database/'+D+'/query',method:'POST',body:{sql:seed},operation:'seed_database'});
- const before=calls.length;await assert.rejects(()=>t({product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database/'+D+'/query',method:'POST',body:{sql:'SELECT * FROM accounts'},operation:'unauthorized_sql'}));
- await assert.rejects(()=>t({product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers',method:'POST',body:{name:identity.worker,tags:[identity.operation]},operation:'create_worker'}));assert.equal(calls.length,before);
- await t({product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers/'+W,method:'DELETE',operation:'cleanup_delete_worker'});
- await t({product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database/'+D,method:'DELETE',operation:'cleanup_delete_database'});
+await run('native transport refuses known fictional write shapes as well as arbitrary labels',async()=>{
+ const calls=[];const t=makeRESTTransport({...creds,fetcher:async(url,o)=>{calls.push([url,o.method]);}});
+ const reqs=[
+  {product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers',method:'POST',body:{name:identity.worker,tags:[identity.operation]},operation:'create_worker'},
+  {product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database',method:'POST',body:{name:identity.databaseName},operation:'create_database'},
+  {product:'worker',path:'/accounts/'+ACCOUNT+'/workers/workers/'+W,method:'DELETE',operation:'cleanup_delete_worker'},
+  {product:'d1',path:'/accounts/'+ACCOUNT+'/d1/database/'+D,method:'DELETE',operation:'arbitrary'}
+ ];
+ for(const req of reqs)await assert.rejects(()=>t(req),/REAL_TRANSPORT_READ_ONLY_HOLD/);
+ assert.equal(calls.length,0);
 });
 await run('REST raw provider errors never escape, 403 not retried',async()=>{let count=0;const t=makeRESTTransport({...creds,fetcher:async()=>{count++;return new Response(creds.workerToken,{status:403});}});await assert.rejects(()=>t({product:'inventory',path:'/accounts/'+ACCOUNT}),/PROVIDER_CREDENTIAL_REJECTED/);assert.equal(count,1);});
 await run('REST response output bounded',async()=>{const t=makeRESTTransport({...creds,maxBytes:10,fetcher:async()=>new Response('x'.repeat(100))});await assert.rejects(()=>t({product:'inventory',path:'/accounts/'+ACCOUNT}),/PROVIDER_OUTPUT_LIMIT/);});
