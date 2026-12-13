@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "r6-dark-worker-independent-offline",
-  "runAt": "2026-12-13T15:31:00.278Z",
-  "pass": 76,
+  "runAt": "2026-12-13T15:35:29.517Z",
+  "pass": 78,
   "fail": 0,
   "realNetworkAttempts": 0,
   "fictionalCredentialsOnly": true,
@@ -118,6 +118,14 @@
     },
     {
       "name": "GET original creation instant preserved across equivalent RFC3339 precision",
+      "pass": true
+    },
+    {
+      "name": "nonzero fractional timestamp differences are not equivalent original identities",
+      "pass": true
+    },
+    {
+      "name": "failed durable ACK write preserves a possible mutation rather than claim zero",
       "pass": true
     },
     {

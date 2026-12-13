@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "kind": "r6-dark-worker-independent-offline",
+  "runAt": "2026-12-13T15:35:02.022Z",
+  "pass": 77,
+  "fail": 1,
+  "realNetworkAttempts": 0,
+  "fictionalCredentialsOnly": true,
+  "applicationRegressionRepeated": false,
+  "results": [
+    {
+      "name": "official create template: exact fields and disabled exposure",
+      "pass": true
+    },
+    {
+      "name": "target body cannot be changed through exported nested objects",
+      "pass": true
+    },
+    {
+      "name": "positive independent identity/dark readback",
+      "pass": true
+    },
+    {
+      "name": "shared account rejected before network",
+      "pass": true
+    },
+    {
+      "name": "other account rejected before network",
+      "pass": true
+    },
+    {
+      "name": "wrong worker rejected before network",
+      "pass": true
+    },
+    {
+      "name": "wrong tag rejected before network",
+      "pass": true
+    },
+    {
+      "name": "window change rejected before network",
+      "pass": true
+    },
+    {
+      "name": "unexpected option rejected before network",
+      "pass": true
+    },
+    {
+      "name": "credential missing rejected locally",
+      "pass": true
+    },
+    {
+      "name": "credential short rejected locally",
+      "pass": true
+    },
+    {
+      "name": "credential newline rejected locally",
+      "pass": true
+    },
+    {
+      "name": "credential space rejected locally",
+      "pass": true
+    },
+    {
+      "name": "credential non-ASCII rejected locally",
+      "pass": true
+    },
+    {
+      "name": "credential oversize rejected locally",
+      "pass": true
+    },
+    {
+      "name": "unrecognised mode rejected locally",
+      "pass": true
+    },
+    {
+      "name": "any initial Worker prevents create, even different name",
+      "pass": true
+    },
+    {
+      "name": "multi-page inventory cannot be treated as empty",
+      "pass": true
+    },
+    {
+      "name": "lost create ACK is never retried or adopted by name",
+      "pass": true
+    },
+    {
+      "name": "create ACK wrong name held",
+      "pass": true
+    },
+    {
+      "name": "create ACK wrong tag held",
+      "pass": true
+    },
+    {
+      "name": "create ACK extra tag held",
+      "pass": true
+    },
+    {
+      "name": "create ACK invalid ID held",
+      "pass": true
+    },
+    {
+      "name": "create ACK old timestamp held",
+      "pass": true
+    },
+    {
+      "name": "create ACK future timestamp held",
+      "pass": true
+    },
+    {
+      "name": "create ACK invalid date held",
+      "pass": true
+    },
+    {
+      "name": "GET identity must equal original ACK",
+      "pass": true
+    },
+    {
+      "name": "GET original creation instant preserved across equivalent RFC3339 precision",
+      "pass": true
+    },
+    {
+      "name": "nonzero fractional timestamp differences are not equivalent original identities",
+      "pass": false,
+      "error": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'dark_empty_worker_verified'\n- 'hold'\n"
+    },
+    {
+      "name": "failed durable ACK write preserves a possible mutation rather than claim zero",
+      "pass": true
+    },
+    {
+      "name": "Worker URL readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "preview URL readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "missing URL state readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "observability readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "Logpush readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "tail readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "nested logs readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "deployment readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "D1 preview binding readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "dependency readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "unknown reference readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "missing references readback held, owner identity retained",
+      "pass": true
+    },
+    {
+      "name": "nonempty versions prevent acceptance and deletion",
+      "pass": true
+    },
+    {
+      "name": "HTTP 401 stops without retry",
+      "pass": true
+    },
+    {
+      "name": "HTTP 403 stops without retry",
+      "pass": true
+    },
+    {
+      "name": "HTTP 429 stops without retry",
+      "pass": true
+    },
+    {
+      "name": "HTTP 503 stops without retry",
+      "pass": true
+    },
+    {
+      "name": "malformed success JSON stops",
+      "pass": true
+    },
+    {
+      "name": "provider envelope messages are not accepted or echoed",
+      "pass": true
+    },
+    {
+      "name": "oversized output bounded and confidential",
+      "pass": true
+    },
+    {
+      "name": "expired normal authority sends nothing",
+      "pass": true
+    },
+    {
+      "name": "expiry after durable intent prevents POST",
+      "pass": true
+    },
+    {
+      "name": "clock reversal during request rejected",
+      "pass": true
+    },
+    {
+      "name": "read-only reconcile uses original window and no second POST",
+      "pass": true
+    },
+    {
+      "name": "cleanup requires an acknowledged original identity",
+      "pass": true
+    },
+    {
+      "name": "cleanup one exact DELETE followed by exact absence and empty inventory",
+      "pass": true
+    },
+    {
+      "name": "official DELETE success has no result member",
+      "pass": true
+    },
+    {
+      "name": "ambiguous DELETE success stops until separate readback",
+      "pass": true
+    },
+    {
+      "name": "lost DELETE ACK then absence: reconcile GET only",
+      "pass": true
+    },
+    {
+      "name": "lost DELETE ACK with resource still present: no second DELETE",
+      "pass": true
+    },
+    {
+      "name": "unexpected absence without delete intent cannot become cleanup success",
+      "pass": true
+    },
+    {
+      "name": "cleanup cannot delete replacement ID",
+      "pass": true
+    },
+    {
+      "name": "owned empty exposed Worker can only be removed through separately selected cleanup",
+      "pass": true
+    },
+    {
+      "name": "expired cleanup sends nothing and cannot renew original window",
+      "pass": true
+    },
+    {
+      "name": "restart before durable original time fails closed",
+      "pass": true
+    },
+    {
+      "name": "source revision drift cannot resume an old operation",
+      "pass": true
+    },
+    {
+      "name": "unknown Worker metadata cannot hide a new integration",
+      "pass": true
+    },
+    {
+      "name": "journal tampering fails before network",
+      "pass": true
+    },
+    {
+      "name": "only acknowledged ID and tag enter journal/receipt; token never does",
+      "pass": true
+    },
+    {
+      "name": "no new operation can extend beyond the proposed absolute sunset",
+      "pass": true
+    },
+    {
+      "name": "bounded request timeout cancels without retry",
+      "pass": true
+    },
+    {
+      "name": "private durable journal survives restart without renewed authority",
+      "pass": true
+    },
+    {
+      "name": "private journal rejects permissive directory",
+      "pass": true
+    },
+    {
+      "name": "private journal rejects symlink parent before creation",
+      "pass": true
+    },
+    {
+      "name": "concurrent or interrupted private operation cannot unlock itself",
+      "pass": true
+    },
+    {
+      "name": "torn durable receipt stops without silent repair",
+      "pass": true
+    },
+    {
+      "name": "CLI rejects unexpected flags without network or token disclosure",
+      "pass": true
+    },
+    {
+      "name": "all provider operations used injected inert transport only",
+      "pass": true
+    }
+  ]
+}

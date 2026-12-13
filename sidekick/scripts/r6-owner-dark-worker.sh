@@ -13,7 +13,7 @@ case "$1" in --check-package) action=check;; --approved-create) action=create;; 
 [[ ${BASH_SOURCE[0]} == /* && ! -L ${BASH_SOURCE[0]} && ${HOME:-} == /* ]] || stop
 folder=$(builtin cd -P -- "${BASH_SOURCE[0]%/*}" && builtin pwd -P) || stop
 core="$folder/r6-owner-dark-worker.mjs"
-core_pin=76b46e291718d4d9508aa01994fe9d714c431a54f80a165cf7d8f05e1e5f84e0
+core_pin=e6085b49a0c1b674856afd91b6b882646e53a4a9edeead3c7dbf56cfa39d326f
 checksum(){ local p; p=$(/usr/bin/env -i PATH=/usr/bin:/bin /usr/bin/shasum -a 256 "$1" 2>/dev/null) || stop; builtin printf '%s' "${p%% *}"; }
 verify_core(){ [[ -f "$core" && ! -L "$core" && $(checksum "$core") == "$core_pin" ]] || stop; }
 verify_core

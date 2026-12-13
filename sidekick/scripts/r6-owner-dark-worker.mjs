@@ -17,10 +17,11 @@ const PLAN_HASH=hash({plan:DARK_PLAN,body:CREATE_BODY});
 export function assertExactPlan(p){need(plain(p)&&p.account!=='671951196d158c64338d275cbf853653'&&hash(p)===hash(DARK_PLAN),'EXACT_ISOLATED_PLAN_REQUIRED');}
 export function validToken(token){need(typeof token==='string'&&/^[A-Za-z0-9._~-]{20,1024}$/.test(token),'CREDENTIAL_SYNTAX_HOLD');}
 function timestamp(s){need(typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(s),'TIMESTAMP_INVALID');const n=Date.parse(s);need(Number.isFinite(n)&&new Date(n).toISOString().slice(0,19)===s.slice(0,19),'TIMESTAMP_INVALID');return n;}
+function sameTimestamp(a,b){timestamp(a);timestamp(b);const key=s=>s.slice(0,19)+'.'+s.slice(19,-1).replace(/^\./,'').padEnd(9,'0');return key(a)===key(b);}
 export function workerIdentity(w,window,original){
  need(plain(w)&&ID.test(w.id)&&w.name===DARK_PLAN.worker&&Array.isArray(w.tags)&&w.tags.length===1&&w.tags[0]===DARK_PLAN.tag,'WORKER_IDENTITY_HOLD');
  const at=timestamp(w.created_on);need(at>=window.openedAt-1000&&at<=window.now+1000,'WORKER_TIME_HOLD');
- if(original)need(w.id===original.id&&at===timestamp(original.created_on),'ORIGINAL_IDENTITY_MISMATCH');
+ if(original)need(w.id===original.id&&sameTimestamp(w.created_on,original.created_on),'ORIGINAL_IDENTITY_MISMATCH');
  return {id:w.id,name:w.name,tag:DARK_PLAN.tag,created_on:w.created_on};
 }
 export function darkMetadata(w,{allowExposure=false}={}){
@@ -54,7 +55,7 @@ export function inspectJournal(events){
    if(e.kind==='baseline')need(e.data.count===0&&!state.create_intent,'BASELINE_NOT_EMPTY');
    if(e.kind==='create_intent')need(state.baseline&&e.data.bodyHash===hash(CREATE_BODY),'CREATE_NOT_PERMITTED');
    if(e.kind==='create_ack')need(state.create_intent&&ID.test(e.data.id)&&e.data.name===DARK_PLAN.worker&&e.data.tag===DARK_PLAN.tag&&timestamp(e.data.created_on)>=state.opened.openedAt-1000&&timestamp(e.data.created_on)<=e.at+1000,'CREATE_ACK_INVALID');
-   if(e.kind==='owned')need(state.create_ack&&e.data.id===state.create_ack.id&&e.data.name===state.create_ack.name&&e.data.tag===state.create_ack.tag&&timestamp(e.data.created_on)===timestamp(state.create_ack.created_on),'OWNERSHIP_NOT_GRANTED');
+   if(e.kind==='owned')need(state.create_ack&&e.data.id===state.create_ack.id&&e.data.name===state.create_ack.name&&e.data.tag===state.create_ack.tag&&sameTimestamp(e.data.created_on,state.create_ack.created_on),'OWNERSHIP_NOT_GRANTED');
    if(e.kind==='dark_verified')need(state.owned&&e.data.id===state.owned.id,'DARK_IDENTITY_HOLD');
    if(e.kind==='delete_intent')need(state.owned&&e.data.id===state.owned.id,'CLEANUP_OWNERSHIP_REQUIRED');
    if(e.kind==='deleted')need(state.delete_intent&&e.data.id===state.delete_intent.id,'DELETE_ACK_HOLD');
@@ -147,20 +148,21 @@ export async function executeDarkWorker({mode,journal,token,plan=DARK_PLAN,fetch
 // lookup happens during import. This file never invokes Wrangler or cached OAuth.
 const isMain=process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url;
 if(isMain){
- let token;
+ let token,liveStarted=false;
  try{
   const action=process.argv[2];need(process.argv.length===3&&['--prepare-create','--prepare-reconcile','--prepare-cleanup','--approved-create','--approved-reconcile','--approved-cleanup'].includes(action),'EXACT_MODE_REQUIRED');
   const mode=action.split('-').at(-1),prepare=action==='--prepare-create';
   need(/^v(?:22|24)\./.test(process.version),'REVIEWED_NODE_REQUIRED');
   const folder=join(homedir(),'PhysioSidekick-R6-Private','dark-worker-1a81541c7dbce790');
-  await withDarkJournal(folder,{prepare},async journal=>{
+  const result=await withDarkJournal(folder,{prepare},async journal=>{
    const s=inspectJournal(journal.events());need(Date.now()<(mode==='create'?s.opened.normalUntil:s.opened.cleanupUntil),'APPROVAL_EXPIRED_HOLD');
-   if(action.startsWith('--prepare-')){if(mode==='create')need(!s.create_intent,'CREATE_ALREADY_ATTEMPTED_NO_RETRY');console.log(JSON.stringify({outcome:'local_preflight_only',normalUntil:s.opened.normalUntil,cleanupUntil:s.opened.cleanupUntil,credentialsRequested:false,networkRequests:0}));return;}
+   if(action.startsWith('--prepare-')){if(mode==='create')need(!s.create_intent,'CREATE_ALREADY_ATTEMPTED_NO_RETRY');return {outcome:'local_preflight_only',normalUntil:s.opened.normalUntil,cleanupUntil:s.opened.cleanupUntil,credentialsRequested:false,networkRequests:0};}
    need(!process.stdin.isTTY,'HIDDEN_LAUNCHER_PIPE_REQUIRED');let size=0;const chunks=[];
    for await(const chunk of process.stdin){size+=chunk.length;need(size<=1025,'CREDENTIAL_SYNTAX_HOLD');chunks.push(chunk);}
    token=Buffer.concat(chunks).toString('utf8');need(token.endsWith('\n'),'HIDDEN_LAUNCHER_PIPE_REQUIRED');token=token.slice(0,-1);validToken(token);
-   const result=await executeDarkWorker({mode,journal,token});console.log(JSON.stringify(result));if(result.outcome==='hold')process.exitCode=2;
+   liveStarted=true;return await executeDarkWorker({mode,journal,token});
   });
- }catch(e){console.log(JSON.stringify({kind:'owner-only-dark-worker-bootstrap',outcome:'hold',stage:'local_guard',reason:/^[A-Z0-9_]{1,80}$/.test(e.safeCode??'')?e.safeCode:'PRIVATE_STATE_HOLD',credentialsIncluded:false,providerMutationAttempts:0}));process.exitCode=1;}
+  console.log(JSON.stringify(result));if(result.outcome==='hold')process.exitCode=2;
+ }catch(e){console.log(JSON.stringify({kind:'owner-only-dark-worker-bootstrap',outcome:'hold',stage:'local_guard',reason:/^[A-Z0-9_]{1,80}$/.test(e.safeCode??'')?e.safeCode:'PRIVATE_STATE_HOLD',credentialsIncluded:false,providerMutationAttempts:liveStarted?null:0,mutationStatus:liveStarted?'unknown_use_private_journal_and_readback':'no_provider_operation_started'}));process.exitCode=1;}
  finally{token=undefined;}
 }
