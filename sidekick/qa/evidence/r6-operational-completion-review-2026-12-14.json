@@ -243,5 +243,12 @@
     "Actual provider endpoint/asset/CPU SQL capability and strict redaction/correlation",
     "Genuine 68/41, individual CPU, auth/isolation and same-DB floor acceptance",
     "Separate native/security/governance/provider/DOI/career/sync/commercial gates"
-  ]
+  ],
+  "gitCheckpointRoute": {
+    "connectedRepositoryPermissionsPush": true,
+    "exactSourceBlobUploadVerified": true,
+    "branchRefChanged": false,
+    "limitation": "Connector create_commit exposes message, tree_sha, parent_sha and additional parents, but no author/committer date/identity; it cannot preserve the exact reviewed local commit IDs.",
+    "fallback": "Existing authenticated owner Mac gh exact-bundle non-force branch push, combined with no-Cloudflare local preparation; no new login."
+  }
 }
