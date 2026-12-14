@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "status": "PAUSED_OWNER_USAGE_RESTRICTION",
+  "ownerReportedWeeklyRemainingPercent": 4,
+  "remoteCheckpointIndependentlyVerified": "c9f23f3aa7ae8b46ce85ea492a0238e00852d2a7",
+  "ownerReceipt": {
+    "kind": "r6-owner-private-preparation",
+    "account": "09bd718f25630e02eba101377080432a",
+    "workerId": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "databaseId": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+    "planSHA256": "a3a3977077fd328b397305263298eda052a9cb428cd68ebeea6ea1a9209399de",
+    "privateSeedSHA256": "e1eadf14ab1b7f70a44e7368ca7e51590de6e7c2960e25c72b312f7468027714",
+    "normalUntil": "2026-12-14T01:29:19.977Z",
+    "recoveryUntil": "2026-12-14T01:44:19.977Z",
+    "sizes": {
+      "rollback": {
+        "uncompressedBytes": 2677327,
+        "publishedUncompressedLimitBytes": 67108864,
+        "compressedBytes": 1661604,
+        "conservativeUpperBoundBytes": 1665700,
+        "headroomBytes": 1480028
+      },
+      "candidate": {
+        "uncompressedBytes": 4191895,
+        "publishedUncompressedLimitBytes": 67108864,
+        "compressedBytes": 2794185,
+        "conservativeUpperBoundBytes": 2798281,
+        "headroomBytes": 347447
+      }
+    },
+    "credentialsRequested": false,
+    "networkRequests": 0,
+    "fixturePasswordsIncluded": false
+  },
+  "verification": "Resource IDs match accepted anchors; hash syntax and cutoffs match owner receipt; uncompressed sizes match prior fixture measurements; conservative values remain below 3000000 and internal 3145728. Receipt is owner-reported local evidence, not independent inspection of private files or hosted acceptance.",
+  "priorAtoJApproval": "Recorded, but later owner pause instruction prohibits execution/credential creation now. No automatic carry-forward to a replacement window.",
+  "newCredentialCreationReported": false,
+  "providerCredentialRevocationOrExpiryIndependentlyVerified": false,
+  "lastAcceptedResourceState": "Worker dark/empty; D1 unbound; last genuine receipt 13 December20:35. No fresh live inspection.",
+  "retentionReviewBy": "2026-12-14T16:54:00Z",
+  "retentionExtensionApproved": false,
+  "newTestsOrDevelopment": false,
+  "liveCloudflareCalls": 0,
+  "additionalSpendGBP": 0,
+  "sourceGraphSHA256": "f288b9fd8772fd05910e53a49b24b0a769dc5c6ed5a5a083ea1d74a0def924a1",
+  "launcherSHA256": "8c1c4804330937d791f83a2ae0f6807aa46a466a9e8a441a9256664f67a15548"
+}

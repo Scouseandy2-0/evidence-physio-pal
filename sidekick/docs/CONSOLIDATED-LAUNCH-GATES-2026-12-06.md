@@ -1,5 +1,10 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Owner usage pause — 4% weekly remaining · 14 December 2026
+
+**STOP after checkpointing.** [Verified resumable pause and exact next action](R6-PAUSED-CHECKPOINT-2026-12-14.md) and [owner private preparation receipt](../qa/evidence/r6-owner-preparation-and-pause-2026-12-14.json) supersede any immediate execution instruction below. GitHub c9f23f3 independently rechecked; local package/runtime preparation passed, no credential/network. Prior A–J approval is preserved but live execution and credential creation are now held by the newer owner instruction. Original normal/recovery cutoffs01:29:19.977/01:44:19.977 GMT are not extended; no replay/reset when expired. Exact next owner decision on resume: whether to retain both exact disposable Worker/D1 beyond14 December16:54 GMT and, if so, the new review deadline. No automatic extension, deletion or recreation. Existing32-section status, exact R6/floor and all accepted evidence remain unchanged; no new tests/development/live calls and £0.
+
+
 ## Retained R6 operational completion — offline checkpoint; live gates held · 14 December 2026
 
 This is the current reconciliation of the existing 32-section programme. [One operational handover/A–J decision package](R6-RETAINED-OPERATIONAL-HANDOVER-2026-12-13.md) contains the exact owner sequence, identities, original cutoffs, permission exposure, CPU privacy condition and recovery disposition. [Credential amendment](../qa/evidence/r6-owner-retention-amendment-2026-12-13.json) records the owner's explicit retention of the updated QA credential until its original 13 December23:59 GMT expiry; D1 authority removal/revocation/actual expiry remain unconfirmed. This supersedes the earlier pending-immediate-removal wording below without changing the original accepted receipt. No further use was authorised or performed. The reported 13 December sunset has now elapsed; treat that credential as unusable without claiming provider-confirmed expiry. Retention review remains today, 14 December16:54 GMT.
