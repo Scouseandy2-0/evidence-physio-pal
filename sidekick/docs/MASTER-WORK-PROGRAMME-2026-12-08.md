@@ -23,6 +23,8 @@ Act as principal software architect, senior full-stack engineer, release enginee
 
 ---
 
+Current 13 December retained-resource reconciliation and the one next owner action are recorded at the top of the [existing authoritative checklist](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md). Its original 32 sections, release/activation approvals and historical evidence remain in force.
+
 ## 1. Product vision
 
 Build a polished, secure, UK-first educational and professional development application for physiotherapists and students: one application, three selectable career pathways, two subscription options and five shared pillars:

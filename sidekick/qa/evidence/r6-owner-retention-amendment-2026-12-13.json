@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "kind": "owner-credential-retention-amendment",
+  "supersedesPendingActionIn": "r6-owner-d1-verified-2026-12-13.json",
+  "ownerStatement": "doesnt matter it runs out end of today",
+  "acceptedInterpretation": "Existing updated isolated QA Workers/D1 credential retained unchanged until its original owner-reported 2026-12-13T23:59:00Z expiry; retention does not authorise use.",
+  "D1WriteRemovalConfirmed": false,
+  "revocationConfirmed": false,
+  "providerExpiryIndependentlyVerified": false,
+  "oldOperationWindowsRenewed": false,
+  "defaultOAuthChanged": false,
+  "credentialsIncluded": false,
+  "resourceRetentionReviewBy": "2026-12-14T16:54:00Z",
+  "liveActionsPerformed": 0
+}

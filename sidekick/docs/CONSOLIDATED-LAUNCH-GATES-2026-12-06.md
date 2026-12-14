@@ -1,5 +1,49 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Retained R6 operational completion — offline checkpoint; live gates held · 14 December 2026
+
+This is the current reconciliation of the existing 32-section programme. [One operational handover/A–J decision package](R6-RETAINED-OPERATIONAL-HANDOVER-2026-12-13.md) contains the exact owner sequence, identities, original cutoffs, permission exposure, CPU privacy condition and recovery disposition. [Credential amendment](../qa/evidence/r6-owner-retention-amendment-2026-12-13.json) records the owner's explicit retention of the updated QA credential until its original 13 December23:59 GMT expiry; D1 authority removal/revocation/actual expiry remain unconfirmed. This supersedes the earlier pending-immediate-removal wording below without changing the original accepted receipt. No further use was authorised or performed. The reported 13 December sunset has now elapsed; treat that credential as unusable without claiming provider-confirmed expiry. Retention review remains today, 14 December16:54 GMT.
+
+The forty-file launcher graph and exact sealed copy are checked before Node/hidden prompts. One owner-only fixed runner now prepares the retained UUID schema, one asset session, inactive versions, separate no-op canary CPU/privacy calibration and protected same-DB journey/closure. Generic native adapters remain blocked. One hidden combined-purpose prompt replaces repeated secret entry. Actual provider compatibility and per-invocation Free CPU capability are conditional live gates; no mock or local file check closes them.
+
+| Original programme section | Current evidence / exact remaining gate |
+|---|---|
+| 1 Vision | Shared pathways/pillars and portable records preserved; no product expansion or launch claim. |
+| 2 Technical source | Remote 385af381 independently rechecked; new exact checkpoint transfer prepared, remote not assumed updated. |
+| 3 Completed development | 1,065/0/2 and 491 historical successful operational executions plus prior pilots retained; unchanged full suites not rerun. |
+| 4 Deployment architecture | Retained-resource controller/native owner entry now implemented offline. Exact ID/time, complete inventory, failure fencing and closure verified inertly; hosted gate open. |
+| 5 Assets | Exact 68 backing/41 overlays preserved; one-session protocol and version association verified offline. Actual served bytes remain I. |
+| 6 Rollback | Same-DB candidate/floor/candidate exercised through changed inert orchestration. Hosted floor/CPU acceptance open; no DB restore. |
+| 7 Reproduction | Initial 24/1 new orchestration failure retained; nested transition fencing corrected, 36/0 current operational scenarios. |
+| 8 Release engineering | R6/floor copied, never rebuilt. Forty-file owner graph pinned; 45 entry/local prep checks and 14 affected safety checks pass. |
+| 9 Preview promotion | Current preview version 8e5e9152-beda-46c1-8514-1da1b4c9df39 and rollback preserved. Existing-environment staging/promotion not approved by A–J. |
+| 10 Career pathways | Existing approved schema/inactive staging and hosted sync pilot preserved. Reconcile exact career capability before activation; no approval transfer. |
+| 11 Commercial architecture | Current entitlements/caps/£0 intact; live billing and commercial claims held. Billing-operational fallback still distinct from R6 floor. |
+| 12 Research workflow | Existing reading/appraisal/CPD/export preserved. DOI-only new-save inner-policy blocker remains a separately prepared source candidate/release decision. |
+| 13 Providers/DOI | OpenAlex and Crossref mandatory genuine hosted acceptance remains open; no API/key/activation in this batch. Capacity/cache/licensing and convergence decision recorded below. |
+| 14 Institutional access | Supported official external routes preserved; authenticated publisher access is not API permission or entitlement proof. Permission/library pilot held. |
+| 15 GetFTR | Optional, existing watch only; no new contact, watch or terms acceptance. |
+| 16 Appraisal | Accepted educational/reading-basis workflow retained; provider/DOI continuity and independent claim-level review remain scoped gates. |
+| 17 Education | Accepted revision/FCP/teaching tools and source crosswalk retained. No new clinical material or fabricated independent approval. |
+| 18 Portfolio | Existing five-style native pack verified present, archive CRC passes; no document regeneration. Pending native/CTR/RIS cases remain specific. |
+| 19 Stripe sandbox | Accepted sandbox lifecycle and 44 billing-candidate checks retained, not repeated. No Stripe requests; post-activation fallback plan is still not an integrated accepted Worker. |
+| 20 Sync/privacy | Career approval/pilot retained, later syncs separate. Warning ledger nine cases/64 KiB proposal held for transactional quota/link/privacy/retention/schema approval. |
+| 21 Premium UX | Accepted blue shared refinements/academic outputs retained. No sealed UI redesign or new feature detour. |
+| 22 Physical devices | Prior file-opening/layout/device evidence retained. New Mac launcher/runtime and remaining targeted native outputs are owner-only, not emulated passes. |
+| 23 Anatomy | Excluded from this assignment; no integration, development or supplier activity. |
+| 24 Governance | Independent clinical/educational/professional and commercial licensing/naming reviews remain genuine external gates. |
+| 25 Security/recovery | Eight recovery groups/16 affected passes retained. Verified-channel delivery lifecycle and account coverage, lost-device/RP/rollback and independent review remain next small security decision. |
+| 26 Finance/infrastructure | £0, no upgrade/credits/public launch/live billing. New native execution/credentials/logs/schema/versions remain unapproved; original shared account untouched. |
+| 27 Beta/commercial | No invitations or customer validation claimed. Bankruptcy/IP/legal, licensing/privacy/security and separate launch gates remain. |
+| 28 Retention/value | Preserve useful workflows and portability; no speculative features or repeated resource creation. Actual willingness-to-pay/retention still unmeasured. |
+| 29 Autonomy/usage | One verified checkpoint and local-only owner-prep action and A–J review package; no repeated auth/full regression/parallel thread. Work counters unavailable. |
+| 30 Evidence | 36 operational +45 entry/prep +14 repeated affected safety passes; initial failures retained. All simulated results labelled inert; no new hosted acceptance. |
+| 31 Approval sequence | A–J individually separable in one decision, exact local receipt first; H calibration precedes SQL. Main staging/promotion/optional activation/auth/billing remain later separate. |
+| 32 Handover | Exact source checkpoint is saved through authenticated GitHub where supported; next owner action is no-network private preparation. The existing Mac Git transfer remains fallback only. Retention review 14 Dec16:54; no auto extension, delete or recreation. |
+
+The exact release/floor/manifest and all accepted application evidence remain unchanged. The current full profile nominally makes 251 fictional HTTP calls; the original two 247-call rehearsals were not rerun. The local retained-host compressed bound is about2,786,114 bytes versus the unchanged internal3MiB guard, with an additional3,000,000-byte conservative operation cap. Current official Free size is64MiB uncompressed/no compressed cap; this does not establish hosted startup/CPU capacity. No Cloudflare execution, schema, logging, deployment, credential change or expenditure occurred in this offline assignment.
+
+
 ## Genuine disposable D1 identity verified; retained unbound with dark Worker · 13 December 2026
 
 Remote **5bf7ad38f70da0a6022bcf4ccc8ea22306815e7e** independently confirmed. Owner Mac package/runtime check passed without credentials/network/private operation. Owner separately approved **D1 A, B and C**, then reported updating the retained isolated credential; it was guided locally at both hidden prompts if it held the approved Workers Scripts Edit + temporary D1 Write union. No credential value, grant summary or token equality was observed from Work. [Exact live receipt and independent offline review](../qa/evidence/r6-owner-d1-verified-2026-12-13.json) establish **unbound_database_identity_verified**, **five GET attempts / one create attempt**, exact isolated account and original database **0df2b1a3-a97c-48b8-972d-d5f5e228b332**, name **physiosidekick-r6-db-1a81541c7dbce790**, original provider time **2026-12-13T20:35:16.300Z**. ACK then independent UUID/name/full-time readback and complete final matching D1 inventory passed. The retained original Worker again passed its exact ID/tag/time, dark metadata and zero-version guards.
