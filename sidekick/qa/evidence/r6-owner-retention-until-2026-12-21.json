@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-14",
+  "kind": "owner-retention-only-decision",
+  "verifiedPredecessorCheckpoint": "f8cbee01dcd3817d718a366e67ce8c13b55c20a2",
+  "previousRuntimeCheckpoint": "c9f23f3aa7ae8b46ce85ea492a0238e00852d2a7",
+  "account": "09bd718f25630e02eba101377080432a",
+  "worker": {
+    "name": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "id": "cdc2d1a425e9463581aaaa04bdcc4d42",
+    "createdOn": "2026-12-13T16:54:12.141504Z",
+    "ownershipTag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+    "requiredState": "inactive/dark"
+  },
+  "database": {
+    "name": "physiosidekick-r6-db-1a81541c7dbce790",
+    "id": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+    "createdAt": "2026-12-13T20:35:16.300Z",
+    "requiredState": "unbound"
+  },
+  "retainUntil": "2026-12-21T16:54:00Z",
+  "conditions": [
+    "Workers Free only",
+    "0 GBP additional expenditure"
+  ],
+  "previousRetentionDecisionResolved": true,
+  "allPreviousExecutionWindows": "closed; treat as expired, never extend/reset/replay",
+  "previousAtoJExecutionApproval": "held; requires newly approved execution window and reconciled state on owner-authorised resumption",
+  "newCredentialsOrExtensionsAuthorised": false,
+  "schemaAssetsDeploymentLoggingHostedVerificationAuthorised": false,
+  "recreationOrCleanupAuthorised": false,
+  "automaticRetentionExtension": false,
+  "newLiveInspectionPerformed": false,
+  "newTestsOrDevelopmentPerformed": false,
+  "liveCloudflareOperations": 0,
+  "additionalSpendGBP": 0,
+  "workStatus": "paused due to owner-reported 4% weekly allowance",
+  "nextOwnerAction": "When allowance is available, resume from verified saved checkpoint, reconcile exact retained-resource state under separately authorised access, and approve a new bounded execution window before live work.",
+  "preserve": "Exact R6 release, compatible floor/rollback, all accepted evidence and completed operational preparation."
+}

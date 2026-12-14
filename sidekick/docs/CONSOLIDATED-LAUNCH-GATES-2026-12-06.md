@@ -1,5 +1,12 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Owner retention amendment — 14 December 2026
+
+**Retention only is authorised until Monday, 21 December 2026, 16:54 GMT**, conditional on Workers Free and £0 additional expenditure. Keep the exact existing Worker inactive/dark and D1 unbound; do not recreate either. No new credentials, credential extensions, schema, assets, deployment, logging, hosted verification or live inspection are authorised. All previous execution windows are closed and must be treated as expired; no replay, reset or extension. Earlier A–J approval does not override this instruction. Work remains paused at the owner-reported 4% weekly allowance.
+
+**Next owner action after allowance becomes available:** resume from the verified saved checkpoint, reconcile the exact retained-resource state under separately authorised access, and approve a new bounded execution window before any live operation. No credential is required merely for retention. The old 14 December retention decision is resolved by this explicit extension; there is no automatic extension, deletion or recreation after the new 21 December deadline. Last verified resource state is historical, not freshly inspected. Exact R6/floor, runtime/source pins, operational preparation and all accepted evidence remain preserved. [Retention receipt](../qa/evidence/r6-owner-retention-until-2026-12-21.json). No new tests, development, Cloudflare operation or expenditure.
+
+
 ## Owner usage pause — 4% weekly remaining · 14 December 2026
 
 **STOP after checkpointing.** [Verified resumable pause and exact next action](R6-PAUSED-CHECKPOINT-2026-12-14.md) and [owner private preparation receipt](../qa/evidence/r6-owner-preparation-and-pause-2026-12-14.json) supersede any immediate execution instruction below. GitHub c9f23f3 independently rechecked; local package/runtime preparation passed, no credential/network. Prior A–J approval is preserved but live execution and credential creation are now held by the newer owner instruction. Original normal/recovery cutoffs01:29:19.977/01:44:19.977 GMT are not extended; no replay/reset when expired. Exact next owner decision on resume: whether to retain both exact disposable Worker/D1 beyond14 December16:54 GMT and, if so, the new review deadline. No automatic extension, deletion or recreation. Existing32-section status, exact R6/floor and all accepted evidence remain unchanged; no new tests/development/live calls and £0.
