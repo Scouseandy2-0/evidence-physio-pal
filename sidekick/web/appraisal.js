@@ -2,11 +2,11 @@ import { citation, paperReference, safeURL } from './research.js';
 export const basisLabels = { notRead: 'Not yet read', abstract: 'Abstract only', fullText: 'Full text' };
 export const appraisalFields = [
   ['question', 'Your question', 'Who or what are you investigating? Record the population, intervention or exposure, comparison and outcomes where relevant.'],
-  ['findings', 'Findings in your own words', 'Record the outcome, effect size and uncertainty if reported. Add page, table or figure references. Do not infer an effect from a p-value alone.'],
+  ['findings', 'Findings in your own words', 'Record the outcome, effect size and uncertainty if reported. Add page, table or figure references. State the comparison and time point. A nonsignificant superiority result does not establish equivalence. Do not infer an effect from a p-value alone.'],
   ['strengths', 'Methods and strengths', 'What makes the findings more trustworthy? Consider the design, recruitment, comparison, measurement and analysis.'],
   ['limitations', 'Limitations and possible bias', 'What could distort the findings? Note missing methods, confounding, missing data, selective reporting and funding or conflicts where relevant.'],
   ['applicability', 'Relevance to your question', 'How do the population, setting, outcomes and practical requirements compare with your question?'],
-  ['uncertainties', 'What remains uncertain?', 'What information, harms, follow-up or other evidence do you still need? Write “not reported” when appropriate.'],
+  ['uncertainties', 'What remains uncertain?', 'What information, harms, follow-up or other evidence do you still need? Separate missing information from evidence of no effect or no harm. State what further information could change your interpretation. Write “not reported” when appropriate.'],
   ['nextStep', 'Your next learning step', 'For example: read the full text, compare another study, discuss with a supervisor or check current guidance.']
 ];
 export function newAppraisal(paper, id = crypto.randomUUID(), now = new Date()) {

@@ -98,3 +98,7 @@ a whole clinical pack was reviewed.
 [checks]: https://casp-uk.net/casp-tools-checklists/
 [app]: https://casp-uk.net/what-is-critical-appraisal/
 [rct]: https://casp-uk.net/casp-checklists/CASP-checklist-randomised-controlled-trials-RCT-2024.pdf
+
+## Local candidate amendment — 15 December 2026
+
+Candidate inventory digest **9883a5b81503443c2d150b346684a8246c8204d484d79df754f178d26caf1095** supersedes the historical digest only for this local candidate. The original source comparison above remains historical and is not extended to approve revised content. Stable IDs and 38-item mapping retained. Revised find-concepts/results-relative/results-ci exercises are original fictional methods prompts checked against NLM PubMed help and Cochrane chapter 15 (15.3.1–3, 15.4.1), read 15 December; independent educational review remains pending. Diagnostic-uncertainty takeaways now ask for assessable outputs and peer challenge; its clinical assertions, source/check map and duration are retained, with professional review still pending. Modified unit/pack versions are 2026-12-15.1; saved copies are not rewritten. No anatomy content changed.

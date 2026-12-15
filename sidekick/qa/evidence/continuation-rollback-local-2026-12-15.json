@@ -1,0 +1,28 @@
+{
+  "kind": "continuation-exact-sealed-floor-local-compatibility",
+  "date": "2026-12-15",
+  "sealedR6BytesVerified": true,
+  "results": [
+    {
+      "phase": "sealed-floor",
+      "getStatus": 200,
+      "readPreservesWarning": true,
+      "putStatus": 200,
+      "knownWarningRetainedOnFreshEdit": false,
+      "revision": 2
+    },
+    {
+      "phase": "local-candidate",
+      "getStatus": 200,
+      "readPreservesWarning": true,
+      "putStatus": 200,
+      "knownWarningRetainedOnFreshEdit": true,
+      "revision": 2
+    }
+  ],
+  "scope": "MED-only fictional rows; no hosted/native acceptance or operational preparation",
+  "releaseHold": "Exact historical floor can clear a known MED learning warning on a fresh edit after source removal. Candidate fixes this, but a separately reviewed compatible rollback policy or successor is required before releasing this guarantee. Do not modify sealed floor.",
+  "realNetworkCalls": 0,
+  "realCredentialCreation": false,
+  "schemaChanges": false
+}

@@ -1,5 +1,11 @@
 # PhysioSidekick · 31-section completion audit
 
+
+## 15 December local successor delta
+
+See [current continuation handover](CONTINUATION-HANDOVER-2026-12-15.md) and [authoritative master amendment](MASTER-WORK-PROGRAMME-2026-12-08.md). Local integrity/capacity/UX/depth corrections implemented with 608 affected passes and 21 overlapping final refinement passes; no hosted or independent/native acceptance. Exact floor warning persistence limitation holds release. Existing 32-section status/history, R6, deployment/rollback, all original passes/skips, anatomy and approval gates are preserved. No price/quota/schema/billing/hosting change or expenditure. The older matrix remains historical where superseded by this dated amendment.
+
+
 Audited against the [owner's original 31-section programme](https://chatgpt.com/library?file_id=libfile_d0e214e9dfe481918343b4eb99940719&account_id=personal), numbered as written. Starting development commit: `5530145843ec95b5473a0af722cf898e6cff4c2f`. This is evidence for the development candidate, not new Cloudflare attestation. The last verified main protected version was `49165ebf` at 100%. The authoritative entry point and **single owner checklist** remain in [Consolidated launch gates](CONSOLIDATED-LAUNCH-GATES-2026-12-06.md).
 
 | # | Original section | Status | Implementation and remaining requirement |

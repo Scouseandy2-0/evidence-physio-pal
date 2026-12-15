@@ -1,0 +1,1189 @@
+{
+  "format": "physiosidekick-educational-proposed-fixtures-v1",
+  "sourceCommit": "8fdbe3c35c9eaa1008b39ffe2e245424e994d178",
+  "purpose": "Synthetic input and assertion catalogue for a future authorised Work cycle. Not an executed test suite or a production import/backup file.",
+  "instructions": [
+    "Resolve named fixtures under fixtures; clone before each test; use fixture IDs only in stubs, never resolve them over a network.",
+    "Fields setup/action describe explicit adapter operations, not executable code. Use the existing test runner/UI harness for the layer. Observe before/after JSON and artefact bodies separately where required.",
+    "Frozen times are synthetic; compare stable contents unless time is the explicit assertion. Do not introduce dates or IDs through product defaults when exact test identity matters. Never open a fixture in a real owner's account.",
+    "The base contains pre-existing historical typed DOI snapshots, not creation entitlement. For API tests seed mock existing persisted state first. Auth/revision/tier/activation gates must remain intact."
+  ],
+  "fixtures": {
+    "frozenTimes": {
+      "time": "2026-12-01T12:00:00.000Z",
+      "next": "2026-12-02T12:00:00.000Z"
+    },
+    "papers": {
+      "medA": {
+        "id": "MED:999990001",
+        "pmid": "999990001",
+        "doi": "",
+        "title": "Aster task observation",
+        "authors": "A. Example",
+        "authorList": [
+          "A. Example"
+        ],
+        "journal": "Journal of Fictional Tasks",
+        "year": "2024",
+        "volume": "8",
+        "issue": "2",
+        "pages": "31-37",
+        "retracted": false,
+        "savedAt": "2026-12-01T12:00:00.000Z",
+        "retrievedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "medB": {
+        "id": "MED:999990002",
+        "pmid": "999990002",
+        "doi": "",
+        "title": "Birch task observation",
+        "authors": "A. Example",
+        "authorList": [
+          "A. Example"
+        ],
+        "journal": "Journal of Fictional Tasks",
+        "year": "2024",
+        "volume": "8",
+        "issue": "2",
+        "pages": "31-37",
+        "retracted": false,
+        "savedAt": "2026-12-01T12:00:00.000Z",
+        "retrievedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "doiA": {
+        "id": "DOI:10.5555/psk-fiction-a",
+        "pmid": "",
+        "doi": "10.5555/psk-fiction-a",
+        "title": "Cedar task observation",
+        "authors": "A. Example",
+        "authorList": [
+          "A. Example"
+        ],
+        "journal": "Journal of Fictional Tasks",
+        "year": "2024",
+        "volume": "8",
+        "issue": "2",
+        "pages": "31-37",
+        "retracted": false,
+        "savedAt": "2026-12-01T12:00:00.000Z",
+        "retrievedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "doiB": {
+        "id": "DOI:10.5555/psk-fiction-a-more",
+        "pmid": "",
+        "doi": "10.5555/psk-fiction-a-more",
+        "title": "Cedar task observation",
+        "authors": "A. Example",
+        "authorList": [
+          "A. Example"
+        ],
+        "journal": "Journal of Fictional Tasks",
+        "year": "2024",
+        "volume": "8",
+        "issue": "2",
+        "pages": "31-37",
+        "retracted": false,
+        "savedAt": "2026-12-01T12:00:00.000Z",
+        "retrievedAt": "2026-12-01T12:00:00.000Z"
+      }
+    },
+    "sourceSnapshots": {
+      "medA": {
+        "pmid": "999990001",
+        "title": "Aster task observation",
+        "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "readingBasis": "abstract",
+        "retracted": false,
+        "attachedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "medB": {
+        "pmid": "999990002",
+        "title": "Birch task observation",
+        "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "readingBasis": "fullText",
+        "retracted": false,
+        "attachedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "doiA": {
+        "paperId": "DOI:10.5555/psk-fiction-a",
+        "title": "Cedar task observation",
+        "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "readingBasis": "notRecorded",
+        "retracted": false,
+        "attachedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "doiB": {
+        "paperId": "DOI:10.5555/psk-fiction-a-more",
+        "title": "Cedar task observation",
+        "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "readingBasis": "notRead",
+        "retracted": false,
+        "attachedAt": "2026-12-01T12:00:00.000Z"
+      }
+    },
+    "appraisals": {
+      "medA": {
+        "id": "app-med-a",
+        "paperId": "MED:999990001",
+        "pmid": "999990001",
+        "title": "Aster task observation",
+        "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "basis": "abstract",
+        "design": "Fictional observation",
+        "question": "What can be inferred?",
+        "findings": "ASTER_FINDING: an observation, not causal.",
+        "limitations": "ASTER_LIMIT: small selected sample.",
+        "uncertainties": "ASTER_UNCERTAINTY: typical use was not observed.",
+        "nextStep": "Check the original methods.",
+        "sourceRetracted": false,
+        "updatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "medB": {
+        "id": "app-med-b",
+        "paperId": "MED:999990002",
+        "pmid": "999990002",
+        "title": "Birch task observation",
+        "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "basis": "fullText",
+        "design": "Fictional observation",
+        "question": "What can be inferred?",
+        "findings": "BIRCH_FINDING: an observation, not causal.",
+        "limitations": "BIRCH_LIMIT: small selected sample.",
+        "uncertainties": "BIRCH_UNCERTAINTY: typical use was not observed.",
+        "nextStep": "Check the original methods.",
+        "sourceRetracted": false,
+        "updatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "doiA": {
+        "id": "app-doi-a",
+        "paperId": "DOI:10.5555/psk-fiction-a",
+        "pmid": "",
+        "title": "Cedar task observation",
+        "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "basis": "abstract",
+        "design": "Fictional observation",
+        "question": "What can be inferred?",
+        "findings": "CEDAR_FINDING: an observation, not causal.",
+        "limitations": "CEDAR_LIMIT: small selected sample.",
+        "uncertainties": "CEDAR_UNCERTAINTY: typical use was not observed.",
+        "nextStep": "Check the original methods.",
+        "sourceRetracted": false,
+        "updatedAt": "2026-12-01T12:00:00.000Z"
+      }
+    },
+    "linkedReflection": {
+      "id": "ref-med-a",
+      "date": "2026-12-01",
+      "minutes": 11,
+      "title": "Aster reflection",
+      "kind": "Research reading",
+      "learning": "My own reflection",
+      "action": "Check original limitations",
+      "source": "Fixture only",
+      "appraisalId": "app-med-a",
+      "paperId": "MED:999990001",
+      "basis": "abstract"
+    },
+    "base": {
+      "saved": [
+        {
+          "id": "MED:999990001",
+          "pmid": "999990001",
+          "doi": "",
+          "title": "Aster task observation",
+          "authors": "A. Example",
+          "authorList": [
+            "A. Example"
+          ],
+          "journal": "Journal of Fictional Tasks",
+          "year": "2024",
+          "volume": "8",
+          "issue": "2",
+          "pages": "31-37",
+          "retracted": false,
+          "savedAt": "2026-12-01T12:00:00.000Z",
+          "retrievedAt": "2026-12-01T12:00:00.000Z"
+        },
+        {
+          "id": "MED:999990002",
+          "pmid": "999990002",
+          "doi": "",
+          "title": "Birch task observation",
+          "authors": "A. Example",
+          "authorList": [
+            "A. Example"
+          ],
+          "journal": "Journal of Fictional Tasks",
+          "year": "2024",
+          "volume": "8",
+          "issue": "2",
+          "pages": "31-37",
+          "retracted": false,
+          "savedAt": "2026-12-01T12:00:00.000Z",
+          "retrievedAt": "2026-12-01T12:00:00.000Z"
+        },
+        {
+          "id": "DOI:10.5555/psk-fiction-a",
+          "pmid": "",
+          "doi": "10.5555/psk-fiction-a",
+          "title": "Cedar task observation",
+          "authors": "A. Example",
+          "authorList": [
+            "A. Example"
+          ],
+          "journal": "Journal of Fictional Tasks",
+          "year": "2024",
+          "volume": "8",
+          "issue": "2",
+          "pages": "31-37",
+          "retracted": false,
+          "savedAt": "2026-12-01T12:00:00.000Z",
+          "retrievedAt": "2026-12-01T12:00:00.000Z"
+        },
+        {
+          "id": "DOI:10.5555/psk-fiction-a-more",
+          "pmid": "",
+          "doi": "10.5555/psk-fiction-a-more",
+          "title": "Cedar task observation",
+          "authors": "A. Example",
+          "authorList": [
+            "A. Example"
+          ],
+          "journal": "Journal of Fictional Tasks",
+          "year": "2024",
+          "volume": "8",
+          "issue": "2",
+          "pages": "31-37",
+          "retracted": false,
+          "savedAt": "2026-12-01T12:00:00.000Z",
+          "retrievedAt": "2026-12-01T12:00:00.000Z"
+        }
+      ],
+      "reflections": [],
+      "searches": [],
+      "appraisals": [],
+      "teachingPlans": [
+        {
+          "id": "tp-1",
+          "title": "Fictional sources",
+          "minutes": 20,
+          "guidance": "Keep this original learner note.",
+          "sources": [
+            {
+              "pmid": "999990001",
+              "title": "Aster task observation",
+              "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+              "readingBasis": "abstract",
+              "retracted": false,
+              "attachedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "pmid": "999990002",
+              "title": "Birch task observation",
+              "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+              "readingBasis": "fullText",
+              "retracted": false,
+              "attachedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "paperId": "DOI:10.5555/psk-fiction-a",
+              "title": "Cedar task observation",
+              "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+              "readingBasis": "notRecorded",
+              "retracted": false,
+              "attachedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "paperId": "DOI:10.5555/psk-fiction-a-more",
+              "title": "Cedar task observation",
+              "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+              "readingBasis": "notRead",
+              "retracted": false,
+              "attachedAt": "2026-12-01T12:00:00.000Z"
+            }
+          ],
+          "updatedAt": "2026-12-01T12:00:00.000Z"
+        }
+      ],
+      "studySets": [
+        {
+          "id": "set-1",
+          "title": "Fictional revision",
+          "updatedAt": "2026-12-01T12:00:00.000Z",
+          "cards": [
+            {
+              "id": "card-medA",
+              "question": "What is the main limitation?",
+              "answer": "An original fictional answer.",
+              "rating": "recalled",
+              "reviewedAt": "2026-12-01T12:00:00.000Z",
+              "reviews": 3,
+              "source": {
+                "pmid": "999990001",
+                "title": "Aster task observation",
+                "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "abstract",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              "updatedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "id": "card-medB",
+              "question": "What is the main limitation?",
+              "answer": "An original fictional answer.",
+              "rating": "recalled",
+              "reviewedAt": "2026-12-01T12:00:00.000Z",
+              "reviews": 3,
+              "source": {
+                "pmid": "999990002",
+                "title": "Birch task observation",
+                "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "fullText",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              "updatedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "id": "card-doiA",
+              "question": "What is the main limitation?",
+              "answer": "An original fictional answer.",
+              "rating": "recalled",
+              "reviewedAt": "2026-12-01T12:00:00.000Z",
+              "reviews": 3,
+              "source": {
+                "paperId": "DOI:10.5555/psk-fiction-a",
+                "title": "Cedar task observation",
+                "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "notRecorded",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              "updatedAt": "2026-12-01T12:00:00.000Z"
+            },
+            {
+              "id": "card-doiB",
+              "question": "What is the main limitation?",
+              "answer": "An original fictional answer.",
+              "rating": "recalled",
+              "reviewedAt": "2026-12-01T12:00:00.000Z",
+              "reviews": 3,
+              "source": {
+                "paperId": "DOI:10.5555/psk-fiction-a-more",
+                "title": "Cedar task observation",
+                "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "notRead",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              "updatedAt": "2026-12-01T12:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "revisionDraftScene": {
+      "workspace": {
+        "saved": [
+          {
+            "id": "MED:999990001",
+            "pmid": "999990001",
+            "doi": "",
+            "title": "Aster task observation",
+            "authors": "A. Example",
+            "authorList": [
+              "A. Example"
+            ],
+            "journal": "Journal of Fictional Tasks",
+            "year": "2024",
+            "volume": "8",
+            "issue": "2",
+            "pages": "31-37",
+            "retracted": false,
+            "savedAt": "2026-12-01T12:00:00.000Z",
+            "retrievedAt": "2026-12-01T12:00:00.000Z"
+          },
+          {
+            "id": "MED:999990002",
+            "pmid": "999990002",
+            "doi": "",
+            "title": "Birch task observation",
+            "authors": "A. Example",
+            "authorList": [
+              "A. Example"
+            ],
+            "journal": "Journal of Fictional Tasks",
+            "year": "2024",
+            "volume": "8",
+            "issue": "2",
+            "pages": "31-37",
+            "retracted": false,
+            "savedAt": "2026-12-01T12:00:00.000Z",
+            "retrievedAt": "2026-12-01T12:00:00.000Z"
+          },
+          {
+            "id": "DOI:10.5555/psk-fiction-a",
+            "pmid": "",
+            "doi": "10.5555/psk-fiction-a",
+            "title": "Cedar task observation",
+            "authors": "A. Example",
+            "authorList": [
+              "A. Example"
+            ],
+            "journal": "Journal of Fictional Tasks",
+            "year": "2024",
+            "volume": "8",
+            "issue": "2",
+            "pages": "31-37",
+            "retracted": false,
+            "savedAt": "2026-12-01T12:00:00.000Z",
+            "retrievedAt": "2026-12-01T12:00:00.000Z"
+          },
+          {
+            "id": "DOI:10.5555/psk-fiction-a-more",
+            "pmid": "",
+            "doi": "10.5555/psk-fiction-a-more",
+            "title": "Cedar task observation",
+            "authors": "A. Example",
+            "authorList": [
+              "A. Example"
+            ],
+            "journal": "Journal of Fictional Tasks",
+            "year": "2024",
+            "volume": "8",
+            "issue": "2",
+            "pages": "31-37",
+            "retracted": false,
+            "savedAt": "2026-12-01T12:00:00.000Z",
+            "retrievedAt": "2026-12-01T12:00:00.000Z"
+          }
+        ],
+        "reflections": [],
+        "searches": [],
+        "appraisals": [
+          {
+            "id": "app-med-a",
+            "paperId": "MED:999990001",
+            "pmid": "999990001",
+            "title": "Aster task observation",
+            "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+            "basis": "abstract",
+            "design": "Fictional observation",
+            "question": "What can be inferred?",
+            "findings": "ASTER_FINDING: an observation, not causal.",
+            "limitations": "ASTER_LIMIT: small selected sample.",
+            "uncertainties": "ASTER_UNCERTAINTY: typical use was not observed.",
+            "nextStep": "Check the original methods.",
+            "sourceRetracted": false,
+            "updatedAt": "2026-12-01T12:00:00.000Z"
+          },
+          {
+            "id": "app-med-b",
+            "paperId": "MED:999990002",
+            "pmid": "999990002",
+            "title": "Birch task observation",
+            "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+            "basis": "fullText",
+            "design": "Fictional observation",
+            "question": "What can be inferred?",
+            "findings": "BIRCH_FINDING: an observation, not causal.",
+            "limitations": "BIRCH_LIMIT: small selected sample.",
+            "uncertainties": "BIRCH_UNCERTAINTY: typical use was not observed.",
+            "nextStep": "Check the original methods.",
+            "sourceRetracted": false,
+            "updatedAt": "2026-12-01T12:00:00.000Z"
+          }
+        ],
+        "teachingPlans": [
+          {
+            "id": "tp-1",
+            "title": "Fictional sources",
+            "minutes": 20,
+            "guidance": "Keep this original learner note.",
+            "sources": [
+              {
+                "pmid": "999990001",
+                "title": "Aster task observation",
+                "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "abstract",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "pmid": "999990002",
+                "title": "Birch task observation",
+                "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "fullText",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "paperId": "DOI:10.5555/psk-fiction-a",
+                "title": "Cedar task observation",
+                "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "notRecorded",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "paperId": "DOI:10.5555/psk-fiction-a-more",
+                "title": "Cedar task observation",
+                "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                "readingBasis": "notRead",
+                "retracted": false,
+                "attachedAt": "2026-12-01T12:00:00.000Z"
+              }
+            ],
+            "updatedAt": "2026-12-01T12:00:00.000Z"
+          }
+        ],
+        "studySets": [
+          {
+            "id": "set-1",
+            "title": "Fictional revision",
+            "updatedAt": "2026-12-01T12:00:00.000Z",
+            "cards": [
+              {
+                "id": "card-medA",
+                "question": "What is the main limitation?",
+                "answer": "An original fictional answer.",
+                "rating": "recalled",
+                "reviewedAt": "2026-12-01T12:00:00.000Z",
+                "reviews": 3,
+                "source": {
+                  "pmid": "999990001",
+                  "title": "Aster task observation",
+                  "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                  "readingBasis": "abstract",
+                  "retracted": false,
+                  "attachedAt": "2026-12-01T12:00:00.000Z"
+                },
+                "updatedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "id": "card-medB",
+                "question": "What is the main limitation?",
+                "answer": "An original fictional answer.",
+                "rating": "recalled",
+                "reviewedAt": "2026-12-01T12:00:00.000Z",
+                "reviews": 3,
+                "source": {
+                  "pmid": "999990002",
+                  "title": "Birch task observation",
+                  "citation": "Example A. Birch task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                  "readingBasis": "fullText",
+                  "retracted": false,
+                  "attachedAt": "2026-12-01T12:00:00.000Z"
+                },
+                "updatedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "id": "card-doiA",
+                "question": "What is the main limitation?",
+                "answer": "An original fictional answer.",
+                "rating": "recalled",
+                "reviewedAt": "2026-12-01T12:00:00.000Z",
+                "reviews": 3,
+                "source": {
+                  "paperId": "DOI:10.5555/psk-fiction-a",
+                  "title": "Cedar task observation",
+                  "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                  "readingBasis": "notRecorded",
+                  "retracted": false,
+                  "attachedAt": "2026-12-01T12:00:00.000Z"
+                },
+                "updatedAt": "2026-12-01T12:00:00.000Z"
+              },
+              {
+                "id": "card-doiB",
+                "question": "What is the main limitation?",
+                "answer": "An original fictional answer.",
+                "rating": "recalled",
+                "reviewedAt": "2026-12-01T12:00:00.000Z",
+                "reviews": 3,
+                "source": {
+                  "paperId": "DOI:10.5555/psk-fiction-a-more",
+                  "title": "Cedar task observation",
+                  "citation": "Example A. Cedar task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+                  "readingBasis": "notRead",
+                  "retracted": false,
+                  "attachedAt": "2026-12-01T12:00:00.000Z"
+                },
+                "updatedAt": "2026-12-01T12:00:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "activeSetId": "set-1",
+      "draft": {
+        "question": "",
+        "answer": "",
+        "sourceId": ""
+      },
+      "laterAppraisalA": {
+        "id": "app-med-a-newer",
+        "paperId": "MED:999990001",
+        "pmid": "999990001",
+        "title": "Aster task observation",
+        "citation": "Example A. Aster task observation. Journal of Fictional Tasks. 2024;8(2):31-37.",
+        "basis": "fullText",
+        "design": "Fictional observation",
+        "question": "What can be inferred?",
+        "findings": "NEW_A_FINDING must not replace old text.",
+        "limitations": "ASTER_LIMIT: small selected sample.",
+        "uncertainties": "ASTER_UNCERTAINTY: typical use was not observed.",
+        "nextStep": "Check the original methods.",
+        "sourceRetracted": true,
+        "updatedAt": "2026-12-02T12:00:00.000Z"
+      }
+    },
+    "ctrA": {
+      "recordId": "rb-a",
+      "type": "journal",
+      "medium": "online",
+      "publicationForm": "version_of_record",
+      "authors": [
+        {
+          "family": "Example",
+          "given": "Amira"
+        }
+      ],
+      "year": "2024",
+      "title": "A fictional citation for integrity tests",
+      "journal": "Journal of Fictional Tasks",
+      "volume": "8",
+      "issue": "2",
+      "pages": "31-37",
+      "doi": "10.5555/psk-edu03",
+      "publicationNoticesIncomplete": false
+    },
+    "guidanceMixed": {
+      "lf": "Keep my introductory note.\n\nPaper to check: Cedar task observation\nOriginal DOI: https://doi.org/10.5555/psk-fiction-a\nReading basis not recorded. Check current publication status before use.\n\nPaper to check: Cedar task observation\nOriginal DOI: https://doi.org/10.5555/psk-fiction-a-more\nReading basis not recorded. Check current publication status before use.\nWARNING: Source marked as retracted. Check the original notice before use.\n\nKeep my ordinary footer.",
+      "crlf": "Keep my introductory note.\r\n\r\nPaper to check: Cedar task observation\r\nOriginal DOI: https://doi.org/10.5555/psk-fiction-a\r\nReading basis not recorded. Check current publication status before use.\r\n\r\nPaper to check: Cedar task observation\r\nOriginal DOI: https://doi.org/10.5555/psk-fiction-a-more\r\nReading basis not recorded. Check current publication status before use.\r\nWARNING: Source marked as retracted. Check the original notice before use.\r\n\r\nKeep my ordinary footer.",
+      "exactA": "Original DOI: https://doi.org/10.5555/psk-fiction-a",
+      "exactB": "Original DOI: https://doi.org/10.5555/psk-fiction-a-more",
+      "basisLine": "Reading basis not recorded. Check current publication status before use.",
+      "warning": "WARNING: Source marked as retracted. Check the original notice before use.",
+      "canonicalInsertionForA": "Paper to check: Cedar task observation\nOriginal DOI: https://doi.org/10.5555/psk-fiction-a\nReading basis not recorded. Check current publication status before use.\nWARNING: Source marked as retracted. Check the original notice before use."
+    }
+  },
+  "cases": [
+    {
+      "id": "EDU-01-A",
+      "workItem": "EDU-01",
+      "layer": "pure",
+      "fixture": "base",
+      "setup": [
+        "clone base",
+        "mark saved medA true"
+      ],
+      "action": "validateWorkspace",
+      "expected": [
+        "teaching medA and card-medA retracted true",
+        "medB and both DOI markers unchanged",
+        "readingBasis/ID/attachedAt/author text unchanged"
+      ],
+      "negativeControl": "False/undefined saved flag is not a retraction",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-B",
+      "workItem": "EDU-01",
+      "layer": "pure",
+      "fixture": "base",
+      "setup": [
+        "clone base",
+        "insert app-med-a with sourceRetracted:true; no saved medA warning"
+      ],
+      "action": "validateWorkspace",
+      "expected": [
+        "No new records; matching MED snapshots only true",
+        "No inference from mixed PMID/DOI lookalike"
+      ],
+      "negativeControl": "Changing app-med-b status must not flag medA",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-C",
+      "workItem": "EDU-01",
+      "layer": "pure",
+      "fixture": "base",
+      "setup": [
+        "clone base",
+        "mark saved doiA true"
+      ],
+      "action": "validateWorkspace",
+      "expected": [
+        "existing teaching doiA and revision doiA true",
+        "prefix DOI doiB same title remains false"
+      ],
+      "negativeControl": "Old DOI carryover must still work",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-D",
+      "workItem": "EDU-01",
+      "layer": "composed-local",
+      "fixture": "base",
+      "setup": [
+        "starter contains typed DOI snapshots already present in prior state",
+        "saved doiA is true",
+        "no DOI A appraisal or reflection"
+      ],
+      "action": "unsave the matching stored DOI A through the current guarded removal route, persist via local stub and reopen",
+      "expected": [
+        "one queued update, removing only A from saved and retaining A warnings on both snapshots",
+        "same identity, read basis, text and titles; B untouched",
+        "extract MD/DOCX/PDF: A alone has its warning"
+      ],
+      "negativeControl": "A separate false/absent result cannot create or clear warning",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-E",
+      "workItem": "EDU-01",
+      "layer": "pure",
+      "fixture": "base",
+      "setup": [
+        "construct snapshot with paperId of doiA and pmid of medA"
+      ],
+      "action": "validateWorkspace",
+      "expected": [
+        "throws existing invalid source shape; no persisted or exported mixed identity"
+      ],
+      "negativeControl": "Separate lawful MED and DOI snapshots still pass existing structural validation",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-F",
+      "workItem": "EDU-01",
+      "layer": "pure",
+      "fixture": "base",
+      "setup": [
+        "apply known true once then repeat; simulate provider flag absent/false"
+      ],
+      "action": "retainSourceWarning",
+      "expected": [
+        "first true returns change if any source updated, repeat returns false",
+        "absence/false response never clears"
+      ],
+      "negativeControl": "wrong normalized paper ID must not update any record",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-G",
+      "workItem": "EDU-01",
+      "layer": "local-compatibility",
+      "fixture": "base",
+      "setup": [
+        "same owner prior with recorded MED warning, no surviving saved A/appraisal",
+        "supported older client sends retained same source with warning omitted/false"
+      ],
+      "action": "attempt write using authorized local API stub with fresh revision then inspect old reader/rollback",
+      "expected": [
+        "accept only if same-source known warning survives or payload is rejected without changing state",
+        "if current candidate cannot retain it, record gap and hold compatible release; do not alter server scope silently"
+      ],
+      "negativeControl": "Unrelated old warning and same-id card switched to different allowed source must not be carried by card ID alone",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-01-H",
+      "workItem": "EDU-01",
+      "layer": "local-compatibility",
+      "fixture": "base",
+      "setup": [
+        "use outdated revision, foreign account or no supported DOI learning version as separate variants"
+      ],
+      "action": "local API fixture save",
+      "expected": [
+        "existing 409/401 or equivalent owner/compatibility rejection remains; no write",
+        "pending local changes remain recoverable under original account"
+      ],
+      "negativeControl": "New typed DOI pairing still rejects with LEARNING_SOURCE_CREATION_PAUSED in authorized local gate fixture",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-A",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "open new blank card in existing set",
+        "select medA and invoke notes import"
+      ],
+      "action": "attempt to switch to medB then submit",
+      "expected": [
+        "visible lock and submit-time guard if control is forced",
+        "A marker, A citation, abstract reading basis and ASTER findings/limits remain",
+        "No persistent card with both ASTER text and B source"
+      ],
+      "negativeControl": "Manual no-import counterpart can switch A→B normally",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-B",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "import A abstract",
+        "add a newer A appraisal with fullText and changed findings",
+        "positive A retraction now available"
+      ],
+      "action": "edit wording in the draft then save",
+      "expected": [
+        "expected A citation/title remains the import snapshot",
+        "original abstract basis remains; do not use new A findings or downgrade warning",
+        "a true retraction appears in saved record, Markdown and true DOCX/PDF where supported",
+        "newly saved card unrated, reviews 0"
+      ],
+      "negativeControl": "B warning or newer unrelated appraisal never changes A",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-C",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "import A",
+        "type distinct additional words"
+      ],
+      "action": "decline discard, rerender, then accept discard and start a new B draft",
+      "expected": [
+        "declined discard/rerender retains A marker and typed text",
+        "accepted discard queues no save",
+        "new B import contains only B marker/BIRCH text and fullText"
+      ],
+      "negativeControl": "Existing saved cards unaffected, including old user-edited cards",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-D",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "import A and simulate local save/queue rejection"
+      ],
+      "action": "try save then download unsaved draft",
+      "expected": [
+        "same draft and marker retained; no saved-success claim",
+        "download shows A exact ID and abstract basis, not live selector",
+        "no linked B text/source"
+      ],
+      "negativeControl": "Correction must not bypass existing Free limits",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-E",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "import A, then delete source or change authenticated owner as separate variants"
+      ],
+      "action": "submit old editor",
+      "expected": [
+        "no save with B or incorrect owner",
+        "deleted-source path keeps recoverable correctly labelled draft via existing permitted safeguards",
+        "account change does not transfer text to new account"
+      ],
+      "negativeControl": "Do not rewrite already saved existing snapshot on this operation",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-F",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "revisionDraftScene",
+      "setup": [
+        "do not import; manually author card",
+        "select medA then medB"
+      ],
+      "action": "save and reopen",
+      "expected": [
+        "source medB and correct B link",
+        "only user-authored text, no origin marker persisted"
+      ],
+      "negativeControl": "DOI-only remains outside new revision-source selector",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-02-G",
+      "workItem": "EDU-02",
+      "layer": "local-editor",
+      "fixture": "base",
+      "setup": [
+        "edit existing same-source recalled card only in whitespace"
+      ],
+      "action": "save unchanged semantics",
+      "expected": [
+        "reviews stays 3; recall/rating unchanged if no actual learning edit",
+        "when meaningful edit occurs, rating reset follows existing rule"
+      ],
+      "negativeControl": "No draftOrigin added retroactively",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-A",
+      "workItem": "EDU-03",
+      "layer": "pure",
+      "fixture": "ctrA",
+      "setup": [
+        "clone ctrA to same DOI record B with publicationNoticesIncomplete:true"
+      ],
+      "action": "ctrReferenceList on both orders",
+      "expected": [
+        "one row, canExport false, complete false, exportStatus blocked, hyperlink null",
+        "PUBLICATION_NOTICE_METADATA_INCOMPLETE and DUPLICATE_RECORD_REVIEW",
+        "both orders agree on hold"
+      ],
+      "negativeControl": "Clean A alone and A+A do not become blocked",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-B",
+      "workItem": "EDU-03",
+      "layer": "local-artifact",
+      "fixture": "ctrA",
+      "setup": [
+        "duplicate as 03-A",
+        "set retainFlagged and reviewedNotice inputs true"
+      ],
+      "action": "through existing academic guard for private test only",
+      "expected": [
+        "still blocks academic artifact/copy that requires export eligibility, no clean downloadable document",
+        "separate verification output reports exact warning"
+      ],
+      "negativeControl": "Retraction retention permission is not permission to bypass incomplete notices",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-C",
+      "workItem": "EDU-03",
+      "layer": "pure",
+      "fixture": "ctrA",
+      "setup": [
+        "same DOI duplicate has editorsTruncated:true"
+      ],
+      "action": "ctrReferenceList on both orders",
+      "expected": [
+        "existing duplicate conflict still blocks",
+        "BYLINE_TRUNCATED diagnostic retained on both orders"
+      ],
+      "negativeControl": "Do not claim old behavior allowed export in this case",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-D",
+      "workItem": "EDU-03",
+      "layer": "pure",
+      "fixture": "ctrA",
+      "setup": [
+        "duplicate B uses distinct DOI and incomplete notice flag"
+      ],
+      "action": "ctrReferenceList",
+      "expected": [
+        "two rows, clean A allowed and B blocked",
+        "unrelated A link unchanged"
+      ],
+      "negativeControl": "No fuzzy DOI/title dedup",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-E",
+      "workItem": "EDU-03",
+      "layer": "pure",
+      "fixture": "ctrA",
+      "setup": [
+        "same DOI duplicate contains legacy non-empty non-boolean flag"
+      ],
+      "action": "ctrReferenceList on both orders",
+      "expected": [
+        "never returns a clean eligible publication for a truthy malformed blocker; explicit hold or existing agreed invalid-input rejection"
+      ],
+      "negativeControl": "Null/absent flags are not new evidence of a positive block by themselves",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-03-F",
+      "workItem": "EDU-03",
+      "layer": "local-compatibility",
+      "fixture": "ctrA",
+      "setup": [
+        "default private-review feature switch off"
+      ],
+      "action": "list available styles/export options through existing guard",
+      "expected": [
+        "no public CTR availability or altered style IDs",
+        "other styles render their existing fixtures unchanged"
+      ],
+      "negativeControl": "Do not enable hosted/provider feature to exercise private formatter cases",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-A",
+      "workItem": "EDU-04",
+      "layer": "pure",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "existing note A unflagged, note B independently flagged",
+        "p=doiA with retracted:true"
+      ],
+      "action": "teachingDOINote then invoke again with same input paper",
+      "expected": [
+        "canonical A note once, its warning once, canonical B and separate B warning untouched",
+        "handwritten prefix/footer and A existing basis text unchanged",
+        "repeat returns byte-identical string"
+      ],
+      "negativeControl": "Warning for prefix-lookalike doiB never suppresses A warning",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-B",
+      "workItem": "EDU-04",
+      "layer": "local-editor",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "saved A false",
+        "exact linked appraisal A true"
+      ],
+      "action": "reattach via existing guidance action then reopen and extract MD/DOCX/PDF",
+      "expected": [
+        "text is updated through current draft queue; one A DOI block; warning and basis retained after save",
+        "unchanged structured sources and no CPD minutes/reading upgrade"
+      ],
+      "negativeControl": "Only different B appraisal true does not change A",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-C",
+      "workItem": "EDU-04",
+      "layer": "pure",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "first make A warning known, then submit false/absent status"
+      ],
+      "action": "teachingDOINote",
+      "expected": [
+        "returns unchanged byte-for-byte; no clear"
+      ],
+      "negativeControl": "Unchanged/unknown input is not confirmation of current safety",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-D",
+      "workItem": "EDU-04",
+      "layer": "pure",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "use CRLF case, optional trailing newline, and multi-paragraph text"
+      ],
+      "action": "upgrade A warning",
+      "expected": [
+        "existing line bytes/ending form preserved apart from insertion",
+        "standard A basis remains and correct A note identified"
+      ],
+      "negativeControl": "An ordinary sentence containing DOI is not the complete canonical marker",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-E",
+      "workItem": "EDU-04",
+      "layer": "pure",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "two exact A DOI marker lines and known true flag"
+      ],
+      "action": "attempt upgrade",
+      "expected": [
+        "explicit ambiguity error and completely unchanged guidance"
+      ],
+      "negativeControl": "Exact A marker plus different B marker is normal",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-F",
+      "workItem": "EDU-04",
+      "layer": "pure",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "pad a recognized existing note with fictional plain text to make post-insert exactly 6000, and separately 6001 using its actual EOL length"
+      ],
+      "action": "upgrade same DOI",
+      "expected": [
+        "6000 accepted; 6001 throws and preserves original draft",
+        "no truncation, no second note"
+      ],
+      "negativeControl": "Paper with inconsistent id/doi or a PMID rejected before update",
+      "status": "not_executed"
+    },
+    {
+      "id": "EDU-04-G",
+      "workItem": "EDU-04",
+      "layer": "local-editor",
+      "fixture": "guidanceMixed",
+      "setup": [
+        "stub saveEditorFields rejection after adding a warning"
+      ],
+      "action": "attempt update then inspect editor and previous record",
+      "expected": [
+        "draft retained locally with warning, no saved-success claim, server fixture unchanged",
+        "no auto-enablement of structured DOI"
+      ],
+      "negativeControl": "New flagged DOI with no marker still creates one constrained note with warning using existing path",
+      "status": "not_executed"
+    }
+  ],
+  "nonPriorityWatchlist": [
+    {
+      "id": "EDU-05",
+      "expected": "teaching title labelled unlinked; two identical titles are not falsely resolved; no copied minutes or fictional clinical text",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-06",
+      "expected": "known >8 cap or explicit truncated flag → visible raw marker; unknown not conflated with verified complete; exact terminal DOI still recognised; existing academic rules unchanged",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-07",
+      "expected": "verified online URL-only Leeds includes [Online], actual date and safe link; online DOI equivalent; verified print/unknown controls",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-08",
+      "expected": "conflicting duplicate or ambiguous year carries consistent blocked state and no export link; genuine assignment suffix remains narrowly allowed",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-09",
+      "expected": "invalid name segments fail without undefined; legitimate accented names; hyphenated journal still under current preview restriction",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-10",
+      "expected": "two distinct shortened citations same displayed surname/year trigger review; genuine same-byline a/b, dedup and different years unchanged",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-11",
+      "expected": "feedback keyboard link points to exact trusted section for correct and incorrect responses; no new competence claim",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-11a",
+      "expected": "explicit copy not presented as cancellation fix; future transient branch leaves Free count unchanged on cancel and atomically saves first card",
+      "decision": "do not treat as included in priority implementation tranche"
+    },
+    {
+      "id": "EDU-12",
+      "expected": "one existing non-anatomy teaching pack maps original objective to assessable outcome, duration and caveats stay intact",
+      "decision": "do not treat as included in priority implementation tranche"
+    }
+  ]
+}

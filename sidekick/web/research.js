@@ -206,7 +206,7 @@ export function citation(p) {
   const volumeIssue = p.volume ? ', ' + p.volume + (p.issue ? '(' + p.issue + ')' : '') : p.issue ? ', issue ' + p.issue : '';
   const year = citationYear(p.year,p.date) || 'date unavailable';
   return authors + ' (' + year + '). ' + p.title + ' ' + (p.journal || '[Journal unavailable]') + volumeIssue +
-    (p.pages ? ', ' + p.pages : '') + '.' + (p.retracted===true ? ' ['+retractionNotice+']' : '') + (url ? ' ' + url : '');
+    (p.pages ? ', ' + p.pages : '') + '.' + (p.openAlexURL ? ' [Byline completeness unverified; check the original publication.]' : '') + (p.retracted===true ? ' ['+retractionNotice+']' : '') + (url ? ' ' + url : '');
 }
 // RIS record and field separators are emitted here, never from indexed or backup text.
 const risText = value => typeof value === 'string'

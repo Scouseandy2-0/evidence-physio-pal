@@ -1,0 +1,748 @@
+{
+  "date": "2026-12-15",
+  "kind": "local-consolidated-continuation-checkpoint",
+  "repository": "Scouseandy2-0/evidence-physio-pal",
+  "verifiedRemoteBranch": "fix/email-recovery-20261202-163755",
+  "verifiedRemoteHeadAtStartAndEnd": "8fdbe3c35c9eaa1008b39ffe2e245424e994d178",
+  "localBranch": "candidate/consolidated-20261215",
+  "candidateCommit": "Recorded by the containing Git commit and outer checkpoint manifest; no self-referential commit hash.",
+  "priorLocalCheckoutPreserved": true,
+  "remoteWriteOrPush": false,
+  "inputPackages": [
+    {
+      "name": "storage-scale-results.json",
+      "library_file_id": "libfile_6696abbf3b2c8191bc9b59fba38f52bd",
+      "version_id": "1",
+      "sha256": "c9e91d840133e1d48fe36eb863adf8a90c2c406398bd7bbbb5c1f94c1c25a4b4",
+      "bytes": 11820
+    },
+    {
+      "name": "storage-scale-model.py",
+      "library_file_id": "libfile_d659f31e69a481918d0a74a07657f730",
+      "version_id": "1",
+      "sha256": "b28bec7e5fe98d58a3be35b80b1e10d88d71c389b340842602e0ff81d753e732",
+      "bytes": 5635
+    },
+    {
+      "name": "storage-scalability-review.md",
+      "library_file_id": "libfile_8308a430640c81918f18e8bc97a146a9",
+      "version_id": null,
+      "sha256": "4f6e9e0cd46fcee2fde1a25ef3ffaf1732a897477a8a7b286ec306672350c3f9",
+      "bytes": 10071
+    },
+    {
+      "name": "subscription-policy-results.json",
+      "library_file_id": "libfile_b7fcad62a9308191ace9b163c4902c4f",
+      "version_id": "1",
+      "sha256": "68d4340d5fb05f1d09acd21331fbff70ada6125d1f5eb183a64e29b150737702",
+      "bytes": 3978
+    },
+    {
+      "name": "subscription-policy-check.mjs",
+      "library_file_id": "libfile_d594f24b71d8819182e2fdea250cad75",
+      "version_id": "1",
+      "sha256": "3cdab3d2ef01470c167d943805408a5d8a71dc4a99620cc6bfab69dc8ee96600",
+      "bytes": 4562
+    },
+    {
+      "name": "subscription-value-review.md",
+      "library_file_id": "libfile_887bdac92648819186a4cec93566e2d8",
+      "version_id": null,
+      "sha256": "170f62b4831d9860158249972aec6843b5f1654240ff658376eeb844f0915593",
+      "bytes": 6837
+    },
+    {
+      "name": "PhysioSidekick-Educational-Regression-Fixtures.json",
+      "library_file_id": "libfile_4fe026c2e68081919a83901c4d311b27",
+      "version_id": null,
+      "sha256": "a0c9e7754f63ac984601872f38926fca5a9ba4122cbade69d92d94427bca6930",
+      "bytes": 45842
+    },
+    {
+      "name": "PhysioSidekick-Educational-Corrections-Work-Specification.md",
+      "library_file_id": "libfile_19c65fe9ebdc8191aee8261173ed56eb",
+      "version_id": null,
+      "sha256": "720654b669cf2fe4876f8a93fcd7cd6831f1e9a856b03d9dd9bda1b8837c56d1",
+      "bytes": 20308
+    },
+    {
+      "name": "educational-depth-pilot.md",
+      "library_file_id": "libfile_da65b066c9e48191af1dd48f94d3833c",
+      "version_id": null,
+      "sha256": "a72e8baa3491d4fc14d293b6030e574305cd5e6b5499390c05d263542d0a3e95",
+      "bytes": 12944
+    },
+    {
+      "name": "homepage-source-reconciliation.md",
+      "library_file_id": "libfile_0cbed21c32f88191a89d4ed5de24ed21",
+      "version_id": null,
+      "sha256": "51e3311bbb7a39999cd0112b172bc22e28dbd7bba67e58bbd941b037d65256fa",
+      "bytes": 3680
+    },
+    {
+      "name": "extract-check-results.json",
+      "library_file_id": "libfile_5ced1d7461d081919f62e60a1f87d557",
+      "version_id": "1",
+      "sha256": "639a0ab56f2aa680f92cb306c2cf800033a38eb6ed890154008e4118905df7fd",
+      "bytes": 964
+    },
+    {
+      "name": "educational-integrity-extract-check.mjs",
+      "library_file_id": "libfile_7a9ff93dbc6881919c0872594b73dbf2",
+      "version_id": "1",
+      "sha256": "ce784b99b1733428e9faf1bf75e8d507d89dd3391df5a93a475168e16d6283db",
+      "bytes": 5762
+    },
+    {
+      "name": "PhysioSidekick-Educational-Correction-Register.md",
+      "library_file_id": "libfile_3108fbe5adcc81918efe40ccfe7f6aea",
+      "version_id": null,
+      "sha256": "51353f4fcf19f83751b3ca2978efcffbbe27d07f0cdd61cb730e740948eb32b5",
+      "bytes": 22352
+    },
+    {
+      "name": "PhysioSidekick-Educational-Quality-Audit.md",
+      "library_file_id": "libfile_94bd733cce34819186c4e0365251a6fb",
+      "version_id": null,
+      "sha256": "530937b9c4fe0106dd9fda14e3a78e20b7debc9fa796602014ebb69ce7532753",
+      "bytes": 14459
+    },
+    {
+      "name": "Sidekick-Next-Work-Handover.md",
+      "library_file_id": "libfile_e65d212302f48191b0a6674ac265d250",
+      "version_id": null,
+      "sha256": "290a05af223cf0f2de10b5903dfc1bc7de11a348198d39eb116287f1ac6e5a75",
+      "bytes": 2415
+    },
+    {
+      "name": "Sidekick-Long-Term-Strategy-and-Guardrails.md",
+      "library_file_id": "libfile_2a5c39876d5081919f62af148fc565fd",
+      "version_id": null,
+      "sha256": "d323d173afa6c52e4d51b3d3d35409e9f5ff681ba34d12ddbf293ff139370734",
+      "bytes": 15580
+    },
+    {
+      "name": "03-Commercial-Scenarios.md",
+      "library_file_id": "libfile_8d7de53ae164819195f2c0e96c71403d",
+      "version_id": null,
+      "sha256": "3390652060dce7b81f9fd4e67a4933f198079aa170a8c6632247b1c2331da51c",
+      "bytes": 8991
+    },
+    {
+      "name": "02-Profession-and-Competitor-Register.md",
+      "library_file_id": "libfile_baf5cbc521888191afadc4a78eefef8c",
+      "version_id": null,
+      "sha256": "9a295c2c91e4c349731624c7c6f5d2d19e1b19aacbcc240dd00b7e0467297c6e",
+      "bytes": 26229
+    },
+    {
+      "name": "01-Multidisciplinary-Feasibility.md",
+      "library_file_id": "libfile_b039fd5117cc8191a4c86be1b6890097",
+      "version_id": null,
+      "sha256": "ebfe61ad67238023254070492eee761b6d22ceb639dabf4431f8c0f797223597",
+      "bytes": 26816
+    },
+    {
+      "name": "03-Independent-Benchmark-Scorecard.json",
+      "library_file_id": "libfile_62c24118f29c8191aa015d1575224093",
+      "version_id": null,
+      "sha256": "1952cb2364460cc19cf04b8e59f0c72243f8ea9cc649e8dda25a063f7e9c0995",
+      "bytes": 8755
+    },
+    {
+      "name": "02-Work-Execution-and-Commercial-Gates.md",
+      "library_file_id": "libfile_eb0ab1258a5881918b9f52ae99f6501f",
+      "version_id": null,
+      "sha256": "ab8da097c308d1cc8b98556061ee23f2aea68d8e530de993b453ecfb7bf30dff",
+      "bytes": 17908
+    },
+    {
+      "name": "01-Independent-Benchmark-and-Answer-Key.md",
+      "library_file_id": "libfile_77059eda85ec8191a980fd8b85ed6891",
+      "version_id": null,
+      "sha256": "40b1380dae1992d2cb62655e119823d158d38e403f06d69a1b80af660322f339",
+      "bytes": 16527
+    },
+    {
+      "name": "PhysioSidekick-Competitor-Investigation-Phase-3.md",
+      "library_file_id": "libfile_ea7a261acd9081918e5349850edf9aff",
+      "version_id": "1",
+      "sha256": "4bd5d0baa17e377f1bcd3318bb5cc82e6147bc4b386062171307c24df71ac7c5",
+      "bytes": 28465
+    },
+    {
+      "name": "Dose-Response-Phase-3-Redacted-Export-Evidence.json",
+      "library_file_id": "libfile_7b7fdf514c04819198498431a861fc85",
+      "version_id": null,
+      "sha256": "1a38c50122d0710b0bfdc9895ae9197f58cd3b91b7dbb0624bad946d162d3e30",
+      "bytes": 978
+    },
+    {
+      "name": "PhysioSidekick-Competitor-Investigation-Phase-2.md",
+      "library_file_id": "libfile_207e0945f544819196661b8dbbb2f332",
+      "version_id": "1",
+      "sha256": "a9f9f7d858e8c17410cfba57cf8b2d198e1743ba7a0fad9a5acc00d0a398c246",
+      "bytes": 18040
+    },
+    {
+      "name": "PhysioSidekick-Independent-Competitor-Audit.md",
+      "library_file_id": "libfile_bc7b1ce868848191aa2c4b920b393bfa",
+      "version_id": null,
+      "sha256": "b3a05e1044ef661ab60f65bd07603f17f3223a5b94ccb0d5185fc25b53fd5534",
+      "bytes": 19500
+    }
+  ],
+  "priorityFixtureCatalogue": {
+    "sha256": "a0c9e7754f63ac984601872f38926fca5a9ba4122cbade69d92d94427bca6930",
+    "cases": [
+      {
+        "id": "EDU-01-A",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-B",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-C",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-D",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-E",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-F",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-01-G",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ],
+        "releaseStatus": "HOLD: sealed floor loses monotonic MED warning on subsequent edit; see exact floor receipt"
+      },
+      {
+        "id": "EDU-01-H",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-A",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-B",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-C",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-D",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-E",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-F",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-02-G",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js",
+          "tests/study-source-integrity.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-A",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-B",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-C",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-D",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-E",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-03-F",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/continuation-experience.test.js",
+          "tests/harvard-ctr-integration.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-A",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-B",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-C",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-D",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-E",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-F",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      },
+      {
+        "id": "EDU-04-G",
+        "candidateStatus": "executed-local-passed",
+        "evidenceTests": [
+          "tests/educational-corrections.test.js",
+          "tests/educational-editor-corrections.test.js",
+          "tests/educational-correction-artifacts.test.js"
+        ]
+      }
+    ],
+    "note": "Original specification status fields intentionally unchanged. This receipt records actual local adapters. Native/visual acceptance and sealed-floor warning guarantee are not passed."
+  },
+  "affectedSuite": {
+    "testFiles": [
+      "tests/academic-audit-followup.test.js",
+      "tests/academic-reference-export.test.js",
+      "tests/account-ui.test.js",
+      "tests/account.test.js",
+      "tests/accounts.test.js",
+      "tests/appraisal-reflection-portability.test.js",
+      "tests/appraisal.test.js",
+      "tests/audit-provider-corrections.test.js",
+      "tests/audit-reference-corrections.test.js",
+      "tests/backup-account-portability.test.js",
+      "tests/backup-record-integrity.test.js",
+      "tests/backup.test.js",
+      "tests/book-reference-formats.test.js",
+      "tests/career-pathways.test.js",
+      "tests/career-preference-sync.test.js",
+      "tests/clinical-review-intake.test.js",
+      "tests/collection-rename-cpd-outcome-ui.test.js",
+      "tests/continuation-experience.test.js",
+      "tests/cpd-filter-research-actions-r9-ui.test.js",
+      "tests/cpd-portfolio-practical.test.js",
+      "tests/cpd-save-library-download-ui.test.js",
+      "tests/doi-only-workspace.test.js",
+      "tests/doi-teaching-guidance.test.js",
+      "tests/education-source-crosswalk.test.js",
+      "tests/educational-correction-artifacts.test.js",
+      "tests/educational-corrections.test.js",
+      "tests/educational-editor-corrections.test.js",
+      "tests/filtered-portfolio.test.js",
+      "tests/harvard-ctr-integration.test.js",
+      "tests/harvard-ctr.test.js",
+      "tests/launch-plan-scope.test.js",
+      "tests/learning-backup-roundtrip.test.js",
+      "tests/learning-entitlement-boundary.test.js",
+      "tests/learning-outage-operations.test.js",
+      "tests/learning-packs.test.js",
+      "tests/learning-preferences-and-revision.test.js",
+      "tests/learning-record-quality.test.js",
+      "tests/learning-source-reader.test.js",
+      "tests/learning-ui.test.js",
+      "tests/learning-workflows.test.js",
+      "tests/library-support-ui.test.js",
+      "tests/lifecycle-saves.test.js",
+      "tests/membership.test.js",
+      "tests/openalex-pagination-refinement.test.js",
+      "tests/owner-privacy-ui.test.js",
+      "tests/paid-plan-preservation-contract.test.js",
+      "tests/paper-details.test.js",
+      "tests/paper-learning-progress.test.js",
+      "tests/paper-pages-ui.test.js",
+      "tests/portfolio-export-navigation.test.js",
+      "tests/portfolio-exports.test.js",
+      "tests/portfolio.test.js",
+      "tests/publication-access.test.js",
+      "tests/publication-budget.test.js",
+      "tests/readiness-ui.test.js",
+      "tests/record-controls.test.js",
+      "tests/record-workflows-round20-ui.test.js",
+      "tests/reference-manager-types.test.js",
+      "tests/references-refinement.test.js",
+      "tests/research-access-handoff.test.js",
+      "tests/research-discovery-edges.test.js",
+      "tests/research-integrity.test.js",
+      "tests/research-pagination-ui.test.js",
+      "tests/research-reading-quality.test.js",
+      "tests/research-recovery.test.js",
+      "tests/research-reference-continuity.test.js",
+      "tests/research-workspace-roundtrip.test.js",
+      "tests/research.test.js",
+      "tests/resource-document-exports.test.js",
+      "tests/review-date.test.js",
+      "tests/review-preview-source-delta.test.js",
+      "tests/ris-portability.test.js",
+      "tests/search-workflow.test.js",
+      "tests/stripe-cancel-refund-entitlements.test.js",
+      "tests/student-units.test.js",
+      "tests/study-source-integrity.test.js",
+      "tests/study.test.js",
+      "tests/support-ops-rehearsal.test.js",
+      "tests/sync-pending-provenance.test.js",
+      "tests/sync-session-storage-safety.test.js",
+      "tests/teaching-and-revision-practical.test.js",
+      "tests/teaching.test.js",
+      "tests/trial-ui.test.js",
+      "tests/trial.test.js",
+      "tests/usability-ui.test.js",
+      "tests/workspace-capacity.test.js",
+      "tests/workspace-combine-fidelity.test.js",
+      "tests/workspace-cpd-report-ui.test.js",
+      "tests/workspace-library-r8-ui.test.js",
+      "tests/workspace-reference-portability.test.js",
+      "tests/workspace-search-backup-continuity.test.js",
+      "tests/workspace-shell.test.js"
+    ],
+    "passed": 608,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test --test-reporter=tap <the 92 enumerated files>",
+    "timing": "Before final matching-appraisal-warning and pack version-metadata refinements; do not claim every test reran against those final bytes."
+  },
+  "finalRefinementVerification": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test tests/educational-editor-corrections.test.js tests/continuation-experience.test.js tests/learning-ui.test.js tests/study-source-integrity.test.js tests/student-units.test.js tests/learning-packs.test.js tests/resource-document-exports.test.js tests/education-source-crosswalk.test.js",
+    "reason": "Cover known warning from any matching appraisal even when newest appraisal has no flag; imported text/basis unchanged; teaching preparation version matches revised pack metadata.",
+    "overlapsAffectedSuite": true
+  },
+  "build": {
+    "command": "node scripts/build-core-preview.mjs",
+    "passed": true,
+    "noAnatomyPipeline": true,
+    "workerSHA256": "37f6d8f34909fe736601065df8b50dfa2d54f62b139e018f2eb0e9c5fd9abdc1",
+    "rendererSHA256": "e75c50952e449455882a169e6c12dd643066f7f6ce079effa2a26b5794e7fee4",
+    "promotionArtifact": false,
+    "newRequiredAsset": "/workspace-capacity.js"
+  },
+  "compatibility": {
+    "kind": "continuation-exact-sealed-floor-local-compatibility",
+    "date": "2026-12-15",
+    "sealedR6BytesVerified": true,
+    "results": [
+      {
+        "phase": "sealed-floor",
+        "getStatus": 200,
+        "readPreservesWarning": true,
+        "putStatus": 200,
+        "knownWarningRetainedOnFreshEdit": false,
+        "revision": 2
+      },
+      {
+        "phase": "local-candidate",
+        "getStatus": 200,
+        "readPreservesWarning": true,
+        "putStatus": 200,
+        "knownWarningRetainedOnFreshEdit": true,
+        "revision": 2
+      }
+    ],
+    "scope": "MED-only fictional rows; no hosted/native acceptance or operational preparation",
+    "releaseHold": "Exact historical floor can clear a known MED learning warning on a fresh edit after source removal. Candidate fixes this, but a separately reviewed compatible rollback policy or successor is required before releasing this guarantee. Do not modify sealed floor.",
+    "realNetworkCalls": 0,
+    "realCredentialCreation": false,
+    "schemaChanges": false
+  },
+  "historicalEvidencePreserved": {
+    "integratedPasses": 1065,
+    "existingSkips": 2,
+    "notAddedToNewCounts": true,
+    "sealedR6SHA256": "983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914",
+    "floorModuleSetSHA256": "238c29356ea4c1c03da0fbcfe55983d80e9eb7c2be32d0a44de1797d49ce35ce",
+    "sealedVerifier": "verifyR6Package; read-only manifest, modules and 68 backing hashes",
+    "incumbent": "8e5e9152-beda-46c1-8514-1da1b4c9df39",
+    "deployedRollback": "8a1c5c2e-549b-4434-9157-b684f9aaf0eb"
+  },
+  "capacity": {
+    "normalUTF8Limit": 1900000,
+    "requestLimit": 2097152,
+    "providerRowLimit": 2000000,
+    "legacyNonGrowingRecovery": true,
+    "schemaOrPolicyChange": false,
+    "sizingReceipt": "free-allowance-capacity-2026-12-15.json"
+  },
+  "educationReview": {
+    "independentProfessionalReview": "pending",
+    "reviewInventoryDigest": "9883a5b81503443c2d150b346684a8246c8204d484d79df754f178d26caf1095",
+    "newCompetenceOrClinicalDecisionClaims": false,
+    "countsAndStableIDsPreserved": true
+  },
+  "visualAndNative": {
+    "sourceDOMEvents": "executed in 92-file suite and final focused group",
+    "renderedVisual": "blocked; installed Chromium wrapper has no executable; cloud localhost refused and browser page authority blocked",
+    "MacBookRecheckAfterOwnerRequest": "Only Chrome cdp/cloud enumerated; local browser tool/session absent",
+    "nativeDeviceOrAT": "not executed",
+    "hosted": "not authorised/not executed"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "historicalProgrammeNode": "24.22.3",
+    "dependencyVersions": "13/13 declared direct versions match existing node_modules; no install",
+    "lockfileSHA256": "fb782cbab2ad93baf0b77666e7efcf8ec96b8d5b5741ca21bea4aa229f56562f"
+  },
+  "limits": {
+    "additionalSpendGBP": 0,
+    "hostedCalls": 0,
+    "realCredentialCreation": false,
+    "hostedSchemaOrMigration": false,
+    "localSQLite": "Existing schemas executed in isolated in-memory test fixtures only",
+    "deploymentOrLogging": false,
+    "anatomyDevelopment": false,
+    "pricingOrQuotaChanges": false,
+    "publicLaunch": false
+  },
+  "R6Retention": {
+    "until": "2026-12-21T16:54:00Z",
+    "conditional": "Free tier, GBP 0",
+    "worker": "physiosidekick-r6-qa-1a81541c7dbce790",
+    "databaseUUID": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+    "requiredState": "Worker dark; database unbound",
+    "freshInspection": false,
+    "oldExecutionWindows": "expired; not extended or replayed"
+  },
+  "codeSHA256": {
+    "sidekick/scripts/check-continuation-rollback-local.mjs": "3555fe3a658fd261baec66afbe2cede4ab20c799b109c7e16dc5ce57c6f96810",
+    "sidekick/scripts/size-free-allowance-proposal-local.mjs": "182ae6205c183bc099b57a1d6577318f687d63cf18cf39d5fb64c3cce1caf5fe",
+    "sidekick/tests/continuation-experience.test.js": "ea9360722c0428c4cf7e585c0f7e3ada79ace294cdbc2747862de01683abb33b",
+    "sidekick/tests/educational-correction-artifacts.test.js": "132c7df8e0e40ba2d71b3f96e53df456a0d4738849b535b888af7c9ff23ec330",
+    "sidekick/tests/educational-corrections.test.js": "2a1ea14f6c2ef04176af76578d7945c4504dcdb05a1ae6f9ba97941a7bfa0b64",
+    "sidekick/tests/educational-editor-corrections.test.js": "2c4515c122ac660bbf41933263147b3dd1bbd621b8769f834327fc76873d2e96",
+    "sidekick/tests/workspace-capacity.test.js": "e33d84e039ec763ca270dd69fab1e59427d04f09d508306baf2702722abbd3b7",
+    "sidekick/web/app.js": "1cbf38ce7114eea4acb12b6319e6e8e5cd379caaf76aec61aa4f8a6ac7b767b1",
+    "sidekick/web/appraisal.js": "3b2f1982b87fccc5c58a644b63543b258c16ca28311e2f2a3626959e8fb70132",
+    "sidekick/web/content.js": "b3ce5f2eedb9bbdfcb9743d3813d387b535c9e4f50d3dae5300cf7a960963172",
+    "sidekick/web/harvard-ctr.js": "fd29d75c693d88cc3d92323396a73c8d55c4b30e259b37c21c737507689ca4d6",
+    "sidekick/web/learning-library.js": "596d3a59b1b4a3d5927faffa3a74048c05182c1ab1c0069091ed5b4395f019e3",
+    "sidekick/web/learning-packs.js": "2e3a19c9b4e6addd4f8dc629254385b92baff2c459459547355ccc79e01a8214",
+    "sidekick/web/paper-details.js": "48b1d424ce81a6fa584c8b3dce823a3a3a9973aa53442f3f298eae3d5876d1f2",
+    "sidekick/web/research.js": "815d9060f5cf7621c43f57c999a3719ec83cce93c48478ded892859f9d26e852",
+    "sidekick/web/student-units.js": "1e08a39c79dab5a735058dfc659169fc6c5510aa1e1662a240259951f8cafb1e",
+    "sidekick/web/styles.css": "96742c9ece3473f984ada0847224801cd86a3e29f203a75f26ea948dbe642d8c",
+    "sidekick/web/sync.js": "b56c932e4a2b35340253857edef9fd927e6ba255a24a5e73ef458dfe5fe4e85d",
+    "sidekick/web/teaching.js": "8faa41ab6bc3c4653b6835dde73300301de8199eb3800ce7164563f305be4287",
+    "sidekick/web/workspace-capacity.js": "960b52794c12fccdc151ed09aec2b620969b004cd00d028bab2eb10521a1d921",
+    "sidekick/web/workspace-data.js": "53bac97f974671bc98d046f1409520a154164daad87da5b3c4c29eeb64266158",
+    "sidekick/worker/api.js": "1e91bec3ae101bb16da877fa39895d277a19892851d7a4636accd038adcdf0bd"
+  },
+  "logs": {
+    "integrity-first.log": {
+      "sha256": "c37a1424a11316ddb8a4593d59a6f8eb085d7b441e29e62dfa5d831781a740e6",
+      "bytes": 6600
+    },
+    "educational-new-first.log": {
+      "sha256": "e9825df5cbac10cccc70c16451f6362c530bf0144e897c88eb81816a2501b7ff",
+      "bytes": 2029
+    },
+    "second-focused.log": {
+      "sha256": "023256aafa1b810ef21ffc3c431a8bb9baf6f13eb8bc944fbc8e3cfba7b79464",
+      "bytes": 11687
+    },
+    "capacity-first.log": {
+      "sha256": "c952abc874c9f56ae1389dd24f9e2ad44d87e01745830d95bedb3b8319863861",
+      "bytes": 3413
+    },
+    "editor-first.log": {
+      "sha256": "beb51e7807d6f14e84fc32661b6532ba2524d9d83c51c25bb209bd2d6a66447e",
+      "bytes": 951
+    },
+    "third-focused.log": {
+      "sha256": "dcf59e3b1ae48e85f5ea167a656caee901c5d461c526f0c1fcc874fdc2769633",
+      "bytes": 3511
+    },
+    "experience-first.log": {
+      "sha256": "b9bba304f5103b082301229b1fadf8916c3bf252d82aa52a4b59140435194357",
+      "bytes": 902
+    },
+    "artifacts-first.log": {
+      "sha256": "610d29e0b2492244aa5aa3e0be79a5b4c9a4fd3a191359117f8d2aa76d1c0c8b",
+      "bytes": 484
+    },
+    "editor-composed-final.log": {
+      "sha256": "aba5dd993dd6582102696a4ab40835382f5709731b5d19aa4e2700e1afd3f39a",
+      "bytes": 229
+    },
+    "ux-depth-first.log": {
+      "sha256": "cd02f17a299d00a36f45728f6c31e7ffc011c1bc5c1018bc2b5756cb61eb0141",
+      "bytes": 866
+    },
+    "affected-first.log": {
+      "sha256": "b7916b84324a3aae3d0160e07df660af8f3161c163b2eb60c4d38871bd8b13c2",
+      "bytes": 19441
+    },
+    "affected-final.log": {
+      "sha256": "f628b9a0d85d3b660789c43178b0a2e29bdd6e4f5db4dcd9fdfe4eadd72f14ca",
+      "bytes": 150245
+    },
+    "editor-warning-final.log": {
+      "sha256": "7d0aa5e1b18c1bbac13be388726f37d688cf189c008a1fe732dc1222ad5f4952",
+      "bytes": 1451
+    },
+    "build-final.log": {
+      "sha256": "aef89bb78dcd1f7cedb1611fa1c0fd529f7fafe8b117420ee96811d9459011bc",
+      "bytes": 136
+    },
+    "rollback-first.log": {
+      "sha256": "f1d6da0b477d21e0f757158ae2fb458d9bbc3f0bfbaf4fa61bd0fb9d5433c545",
+      "bytes": 3112
+    },
+    "refinement-final.log": {
+      "sha256": "51b37f3dc7f4179f2fb4ffbdde708e33c57029ffff7bd4a7914e16374f6e8b00",
+      "bytes": 2499
+    }
+  },
+  "next": "Separate rollback guarantee solution/review; working visual/native route and independent content review. No deployment/credentials/schema/provider or billing activation. Reconcile retained resources under separately approved access/new bounded window before hosted work."
+}

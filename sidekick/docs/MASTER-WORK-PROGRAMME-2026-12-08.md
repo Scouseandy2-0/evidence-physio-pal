@@ -1,5 +1,22 @@
 # PhysioSidekick — definitive master Work programme
 
+## Local continuation amendment — 15 December 2026
+
+The owner's Consolidated Development Continuation Programme resumes **local development/testing only**, superseding the older allowance pause for that scope. All hosted, credential, schema, deployment, billing, public-launch and anatomy holds remain. The latest independently verified remote branch is `fix/email-recovery-20261202-163755` at `8fdbe3c35c9eaa1008b39ffe2e245424e994d178`; work is isolated on local `candidate/consolidated-20261215`. The 32 original numbered sections and accepted historical evidence below are retained.
+
+[Current resumable handover](CONTINUATION-HANDOVER-2026-12-15.md) records implementations, deferred decisions and actual evidence; [execution receipt](../qa/evidence/continuation-2026-12-15.json) records commands and fingerprints. EDU-01/04/02/03 are locally implemented; narrow educational/UX/capacity follow-ons and versioned draft exercise improvements are included. Affected regression: **608 pass / 0 fail / 0 skip**, followed by **21 overlapping focused passes** after the final warning/version refinements; local non-anatomy build passes. The historical **1,065 passes / two skips** remain historical rather than added to these counts.
+
+**Release HOLD:** the exact sealed floor reads a retained MED warning but can clear it on a fresh edit after producer removal; the local successor preserves it. [Exact local floor challenge](../qa/evidence/continuation-rollback-local-2026-12-15.json) is not an accepted rollback guarantee. Preserve sealed R6/floor and prepare a separately reviewed rollback solution before releasing that guarantee. Rendered/native acceptance remains unverified; a fresh MacBook Chrome-access check still exposed only cloud Chrome, as recorded in the handover. Independent educational review remains pending.
+
+The 1,900,000-byte normalized storage guard, legacy non-growing recovery and pending-data warnings are local corrections, not quota changes. [Migration/capacity proposal](STORAGE-MIGRATION-PROPOSAL-2026-12-15.md) includes preservation, isolation, consistency, exports, rollback and costs; no migration or infrastructure purchase. Current Free limits and prices, private CTR/DOI/provider gates, useful advertisement-free Free and downgrade exports remain intact. Competitor/Phase 4 and multidisciplinary strategy are preserved; no commercial superiority, paid retention, participant or new-profession claim.
+
+The protected deployment remains `8e5e9152-beda-46c1-8514-1da1b4c9df39`, its deployed rollback `8a1c5c2e-549b-4434-9157-b684f9aaf0eb`, with no fresh live inspection. Exact sealed R6 release SHA `983d3cab69900da6e5b1c4055ad9e74e03135c1c8aa851c65b37c81f7844c914` is unchanged. Existing exact disposable resources remain retention-only until **21 December 2026, 16:54 GMT**, conditional on Free/£0; Worker dark and D1 unbound. All previous operation windows remain expired. No token/resource recreation, schema, asset upload, logging, cleanup or deployment was performed. New live work requires separately approved access, reconciled state and a newly approved bounded window.
+
+Earlier dated status sections below are historical where this amendment provides newer evidence. £0 additional spend.
+
+---
+
+
 **Version 3.0 | 8 December 2026 | UK | Internal development and release assignment**
 
 **PhysioSidekick — Your lifelong physiotherapy companion.**  

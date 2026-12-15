@@ -1,3 +1,5 @@
+import {workspaceRequestLimit,storageWriteAllowed,capacityMessage} from '../web/workspace-capacity.js';
+import {learningSourceID} from '../web/research.js';
 import {careerPreferencesAPI,careerPreferencesEnabled} from './career-preferences.js';
 import {learningPreferencesAPI,learningPreferencesEnabled} from './learning-preferences.js';
 import {libraryPreferencesAPI} from './library-preferences.js';
@@ -25,11 +27,11 @@ export async function workspaceAPI(request, env) {
     }
     if (request.headers.get('origin') !== url.origin || request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Request origin does not match.' }, 403);
     if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Expected JSON.' }, 415);
-    const limit = 2 * 1024 * 1024;
-    if (Number(request.headers.get('content-length') || 0) > limit) return json({ error: 'Workspace exceeds the 2 MB prototype limit. Export it before reducing saved records.' }, 413);
+    const limit = workspaceRequestLimit;
+    if (Number(request.headers.get('content-length') || 0) > limit) return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413);
     const reader = request.body?.getReader(); if (!reader) return json({ error: 'Missing workspace.' }, 400);
     let bytes = 0; const chunks = [];
-    while (true) { const { done, value } = await reader.read(); if (done) break; bytes += value.byteLength; if (bytes > limit) { await reader.cancel(); return json({ error: 'Workspace exceeds the 2 MB prototype limit.' }, 413); } chunks.push(value); }
+    while (true) { const { done, value } = await reader.read(); if (done) break; bytes += value.byteLength; if (bytes > limit) { await reader.cancel(); return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413); } chunks.push(value); }
     const buffer = new Uint8Array(bytes); let at = 0; for (const chunk of chunks) { buffer.set(chunk, at); at += chunk.byteLength; }
     let body, workspace;
     try { body = JSON.parse(new TextDecoder().decode(buffer)); workspace = validateWorkspace(body.workspace); } catch (e) { return json({ error: e.message || 'Invalid workspace.' }, 400); }
@@ -75,6 +77,19 @@ export async function workspaceAPI(request, env) {
       if(!existingLearning.has(key))return json({error:'Adding DOI teaching and revision sources is paused. Existing records remain available.',code:'LEARNING_SOURCE_CREATION_PAUSED'},409);
       if(existingLearning.get(key).retracted===true)source.retracted=true;
     }
+    const priorWarnings=new Set();
+    for(const plan of prior?.teachingPlans||[])for(const source of plan.sources||[]){
+      const id=learningSourceID(source);
+      if(id?.startsWith('MED:')&&source.retracted===true)priorWarnings.add(JSON.stringify(['teaching',plan.id,id]));
+    }
+    for(const set of prior?.studySets||[])for(const card of set.cards||[]){
+      const id=learningSourceID(card.source);
+      if(id?.startsWith('MED:')&&card.source.retracted===true)priorWarnings.add(JSON.stringify(['revision',set.id,card.id,id]));
+    }
+    for(const plan of workspace.teachingPlans)for(const source of plan.sources)
+      if(priorWarnings.has(JSON.stringify(['teaching',plan.id,learningSourceID(source)])))source.retracted=true;
+    for(const set of workspace.studySets)for(const card of set.cards)
+      if(priorWarnings.has(JSON.stringify(['revision',set.id,card.id,learningSourceID(card.source)])))card.source.retracted=true;
     const membership=await membershipFor(request,env);
     const violation=plusAccess(membership)?'':freeWorkspaceViolation(workspace,prior||{});
     if(violation)return json({error:violation,code:'PLUS_REQUIRED'},402);
@@ -99,7 +114,7 @@ export async function workspaceAPI(request, env) {
       }
     }
     const data = JSON.stringify(workspace), updatedAt = new Date().toISOString();
-    if (new TextEncoder().encode(data).length > limit) return json({ error: 'Workspace exceeds the 2 MB prototype limit.' }, 413);
+    if (!storageWriteAllowed(data,current?.data,owner,updatedAt)) return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413);
     const result = body.revision === 0
       ? await (env.ACCOUNT_MODE==='multi'
         ? env.DB.prepare(`INSERT INTO workspaces (owner_id, data, revision, updated_at)

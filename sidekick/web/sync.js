@@ -43,7 +43,7 @@ export class WorkspaceSync {
     try {
       const response = await this.fetcher('/api/workspace', { method, signal: controller.signal, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(method==='PUT'?{...body,doiWorkspaceVersion:1,learningSourceVersion:1}:body) } : {}) });
       const data = await response.json();
-      if (!response.ok) { const error = new Error(data.error || 'Account storage is unavailable.'); error.status = response.status; throw error; }
+      if (!response.ok) { const error = new Error(data.error || 'Account storage is unavailable.'); error.status = response.status; error.code=data.code; throw error; }
       return data;
     } catch (e) { if (e.name === 'AbortError') throw new Error('Account storage took too long. Pending changes remain on this device.'); throw e; }
     finally { clearTimeout(timer); }
@@ -190,7 +190,7 @@ export class WorkspaceSync {
         if (this.invalidPending) { this.cache(); this.emit('error', 'This device has an invalid edit. Export it from Backups & privacy before correcting it.'); }
         else if (this.sequence === sequence) { this.pending = null; this.pendingBaseRevision=null; this.cache(); this.emit('saved'); }
         else { this.cache(); this.emit('pending'); }
-      } catch (e) { this.emit(e.status === 409 ? 'conflict' : 'offline', e.message); }
+      } catch (e) { this.emit(e.status === 409 ? 'conflict' : e.status===413&&e.code==='WORKSPACE_CAPACITY'?'capacity':'offline', e.message); }
       finally { this.inflight = null; }
     })();
     await this.inflight;

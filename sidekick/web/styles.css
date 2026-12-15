@@ -279,3 +279,17 @@ main:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
 #reference-number-field[hidden]{display:none}
 
 .reference-review-item{border-top:1px solid var(--border,#cbd5e1);padding-block:16px}.reference-review-item h3{font-size:1.05rem}.reference-review-item .reference-preview{padding:12px;line-height:1.6}.reference-review-item label,.reference-ack{display:block;line-height:1.6}.reference-issues{padding-left:24px}.reference-ack{margin-block:20px}.reference-review-item input[type="checkbox"],.reference-ack input{width:auto;margin-right:8px}
+
+/* Candidate experience refinements; touch targets and visible error states retained. */
+.career-cards { grid-template-columns:minmax(0,1fr); gap:0; }
+.career-cards > article:not(.career-lead) { padding:16px 20px; margin:0; border-radius:0; box-shadow:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 16px; }
+.career-cards > article:not(.career-lead) h2 { font-size:1.05rem; margin:0; }
+.career-cards > article:not(.career-lead) p { grid-column:1; margin:0; }
+.career-cards > article:not(.career-lead) button { grid-column:2; grid-row:1/3; }
+.completed-guide summary { min-height:44px; padding:12px 0; cursor:pointer; font-weight:600; }
+.more-destinations { display:grid; gap:12px; }
+.mobile-nav button { appearance:none; border:0; background:transparent; font:inherit; color:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:44px; }
+.mobile-nav button svg { width:22px; height:22px; }
+.mobile-nav button.active { color:var(--teal); }
+#sync-status[data-saved="true"] { padding-inline:12px; }
+@media(max-width:450px) { .career-cards > article:not(.career-lead) { grid-template-columns:minmax(0,1fr); } .career-cards > article:not(.career-lead) button { grid-column:1; grid-row:auto; justify-self:start; } }

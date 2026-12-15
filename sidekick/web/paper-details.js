@@ -1,4 +1,4 @@
-import {identifyPaper} from './research.js';
+import {identifyPaper, learningSourceID, paperReference, doiPaperID} from './research.js';
 export async function loadOriginalAbstract(pmid, { fetcher = (...args) => globalThis.fetch(...args), timeoutMs = 16000 } = {}) {
   if (!/^[1-9]\d{0,8}$/.test(pmid)) throw new Error('Invalid PMID.');
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -22,12 +22,15 @@ export function applyOriginalAbstract(paper, record) {
 }
 
 export function retainSourceWarning(workspace, paper) {
-  if (!paper.retracted) return false;
+  const ref=paperReference(paper?.id);
+  if(paper?.retracted!==true||!ref||(paper.pmid??'')!==ref.pmid||
+    (ref.pmid&&learningSourceID({pmid:ref.pmid})!==paper.id)||
+    (ref.doi&&doiPaperID(paper.doi)!==paper.id))return false;
   let changed = false;
   for (const appraisal of workspace.appraisals) if (appraisal.paperId === paper.id && !appraisal.sourceRetracted) { appraisal.sourceRetracted = true; changed = true; }
   for (const reflection of workspace.reflections || []) if (reflection.paperId === paper.id && !reflection.sourceRetracted) { reflection.sourceRetracted = true; changed = true; }
   const sources = [...workspace.teachingPlans.flatMap(plan => plan.sources), ...workspace.studySets.flatMap(set => set.cards.map(card => card.source))];
-  for (const source of sources) if (paper.pmid && source.pmid === paper.pmid && !source.retracted) { source.retracted = true; changed = true; }
+  for (const source of sources) if (learningSourceID(source) === paper.id && source.retracted !== true) { source.retracted = true; changed = true; }
   return changed;
 }
 

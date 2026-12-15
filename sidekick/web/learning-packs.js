@@ -290,6 +290,12 @@ for(const pack of learningPacks){
  pack.review.sourceCheck={kind:'developer-source-comparison',checkedAt,clinicalApproval:false,note:'Cited source locations compared with published primary material. Independent clinical review and applicable local-pathway checks remain open.'};
 }
 
+// A narrow educational-output revision; no clinical recommendation or automatic credit.
+const reasoningPilot=learningPacks.find(p=>p.id==='diagnostic-uncertainty');
+reasoningPilot.version='2026-12-15.1';
+reasoningPilot.preparation=reasoningPilot.preparation.replace('Draft version 2026-11-28.1.','Draft version 2026-12-15.1.');
+reasoningPilot.takeaways+='\nAssessable teaching output: produce one corrected fictional record, two unresolved questions and one next action with an owner. Ask a colleague to challenge which statements are observations and which are assumptions, then state what information would change the explanation. Self-check each output against the cited source sections; disagreement or missing information remains explicit. This is an educational exercise, not a competency assessment.';
+
 export function teachingFromPack(pack,id=crypto.randomUUID(),now=new Date()) {
  if(!learningPacks.includes(pack))throw new Error('Choose a supplied learning pack.');
  const base=newTeachingPlan({title:pack.title},id,now);

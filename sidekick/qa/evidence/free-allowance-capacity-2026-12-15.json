@@ -1,0 +1,58 @@
+{
+  "kind": "fictional-local-sizing-not-policy-approval",
+  "date": "2026-12-15",
+  "policies": {
+    "current": {
+      "saved": 10,
+      "appraisals": 3,
+      "reflections": 3,
+      "teachingPlans": 1,
+      "studySets": 1,
+      "cards": 10
+    },
+    "proposedNotApproved": {
+      "saved": 20,
+      "appraisals": 5,
+      "reflections": 10,
+      "teachingPlans": 1,
+      "studySets": 2,
+      "cards": 10
+    }
+  },
+  "rows": [
+    {
+      "policy": "current",
+      "scenario": "5000-ASCII-abstracts",
+      "bytes": 63201,
+      "limit": 1900000,
+      "level": "normal",
+      "percent": 4
+    },
+    {
+      "policy": "current",
+      "scenario": "max-fields-ASCII-stress",
+      "bytes": 1117391,
+      "limit": 1900000,
+      "level": "normal",
+      "percent": 59
+    },
+    {
+      "policy": "proposedNotApproved",
+      "scenario": "5000-ASCII-abstracts",
+      "bytes": 126463,
+      "limit": 1900000,
+      "level": "normal",
+      "percent": 7
+    },
+    {
+      "policy": "proposedNotApproved",
+      "scenario": "max-fields-ASCII-stress",
+      "bytes": 2269543,
+      "limit": 1900000,
+      "level": "full",
+      "percent": 120
+    }
+  ],
+  "limitations": "Not typical usage, traffic, conversion, retention, willingness to pay, physical D1 allocation or Free CPU proof. The stress case maximizes selected fields only. Count allowances cannot promise byte capacity. No pricing/allowance changes.",
+  "additionalSpendGBP": 0
+}
