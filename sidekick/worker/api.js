@@ -1,3 +1,4 @@
+import {retainWorkspaceSourceWarnings} from './source-warnings.js';
 import {workspaceRequestLimit,storageWriteAllowed,capacityMessage} from '../web/workspace-capacity.js';
 import {learningSourceID} from '../web/research.js';
 import {careerPreferencesAPI,careerPreferencesEnabled} from './career-preferences.js';
@@ -100,12 +101,12 @@ export async function workspaceAPI(request, env) {
       const raw = body.workspace.reflections.find(r => r.id === reflection.id);
       const old = prior?.reflections?.find(r => r.id === reflection.id);
       if (old?.followUpDate && !Object.hasOwn(raw,'followUpDate') && old.followUpDate < reflection.date) return json({ error: 'This activity has a newer follow-up record. Reload the app before changing its date.' }, 409);
-      if (old?.sourceRetracted || prior?.saved?.some(p => p.id === reflection.paperId && p.retracted) || prior?.appraisals?.some(a => a.id === reflection.appraisalId && a.sourceRetracted)) reflection.sourceRetracted = true;
+      if ((old?.paperId===reflection.paperId&&old?.sourceRetracted) || prior?.saved?.some(p => p.id === reflection.paperId && p.retracted) || prior?.appraisals?.some(a => a.id === reflection.appraisalId && a.paperId===reflection.paperId && a.sourceRetracted)) reflection.sourceRetracted = true;
       if (old) for (const key of ['outcome','followUpDate']) if (!Object.hasOwn(raw,key)) reflection[key] = old[key] || '';
     }
     // Retain historical source warnings when an older tab omits them or removes its library copy.
     for (const appraisal of workspace.appraisals) {
-      if (prior?.appraisals?.some(a => a.id === appraisal.id && a.sourceRetracted) || prior?.saved?.some(p => p.id === appraisal.paperId && p.retracted)) appraisal.sourceRetracted = true;
+      if (prior?.appraisals?.some(a => a.id === appraisal.id && a.paperId===appraisal.paperId && a.sourceRetracted) || prior?.saved?.some(p => p.id === appraisal.paperId && p.retracted)) appraisal.sourceRetracted = true;
     }
     for (const paper of workspace.saved) {
       const old = prior?.saved?.find(p => p.id === paper.id);
@@ -113,6 +114,7 @@ export async function workspaceAPI(request, env) {
         for (const key of ['abstractSource', 'abstractStatus', 'abstractRetrievedAt', 'abstractCopyright']) paper[key] = old[key];
       }
     }
+    retainWorkspaceSourceWarnings(workspace,prior);
     const data = JSON.stringify(workspace), updatedAt = new Date().toISOString();
     if (!storageWriteAllowed(data,current?.data,owner,updatedAt)) return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413);
     const result = body.revision === 0

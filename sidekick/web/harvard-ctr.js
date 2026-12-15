@@ -165,7 +165,7 @@ export function ctrReferenceList(sources,options={}){
  for(const group of groups.values())if(group.length>1){const unsafe=rows.some(r=>!identity(r.m)&&yearOf(r.m)===yearOf(group[0].m)&&str(people(r.m)?.[0]?.family||people(r.m)?.[0]?.name)===str(people(group[0].m)?.[0]?.family||people(group[0].m)?.[0]?.name))||new Set(group.map(r=>titleKey(r.m.title))).size!==group.length;if(unsafe)group.forEach(r=>r.yearAmbiguous=true);else group.forEach((r,i)=>r.suffix=suffixAt(i));}
  const assigned=new Map();
  for(const r of rows){const known=map instanceof Map?map.get(r.key)??map.get(r.m.recordId):map?.[r.key]??map?.[r.m.recordId];if(known!==undefined){if(!/^[a-z]{0,3}$/.test(known))throw Error('Invalid assignment suffix.');r.suffix=known;r.known=true;}if(r.suffix){const group=identity(r.m)+'|'+yearOf(r.m)+'|'+r.suffix;if(assigned.has(group)&&assigned.get(group)!==r.key)throw Error('Conflicting assignment suffixes.');assigned.set(group,r.key);}}
- return rows.map((r,i)=>{
+ const result=rows.map((r,i)=>{
   const hasDate=options.accessDates instanceof Map&&options.accessDates.has(r.key),formatted=formatCtrReference(r.m,{...options,retainFlagged:options.retainedKeys instanceof Set?options.retainedKeys.has(r.key):options.retainFlagged,reviewedNotice:options.reviewedNoticeKeys instanceof Set?options.reviewedNoticeKeys.has(r.key):options.reviewedNotice,yearSuffix:r.suffix||'',...(hasDate?{accessDate:options.accessDates.get(r.key)}:{})});
   if(r.yearAmbiguous&&!r.known){formatted.canExport=false;formatted.complete=false;formatted.warningCodes.push('YEAR_SUFFIX_IDENTITY_UNRESOLVED');formatted.notes.push('Year letters cannot be assigned safely with indistinguishable titles or potentially matching incomplete bylines. Resolve the complete assignment before exporting.');}
   if(r.duplicateConflict){formatted.canExport=false;formatted.complete=false;formatted.warningCodes.push('DUPLICATE_METADATA_CONFLICT');formatted.notes.push('Duplicate identifiers have conflicting bibliographic metadata. Resolve the conflict before exporting.');}
@@ -174,4 +174,7 @@ export function ctrReferenceList(sources,options={}){
   if(r.known){formatted.warningCodes.push('PRESERVE_ASSIGNMENT_SUFFIX');formatted.notes.push('Preserve this supplied complete-assignment suffix in every in-text citation.');}
   return {...formatted,key:r.key,inputIndex:r.inputIndex,number:i+1};
  });
+ const citations=new Map();for(const row of result)if(row.inText){const key=row.inText.normalize('NFC');if(!citations.has(key))citations.set(key,[]);citations.get(key).push(row);}
+ for(const group of citations.values())if(new Set(group.map(r=>r.key)).size>1)for(const row of group){row.warningCodes.push('SHORT_CITATION_AMBIGUOUS');row.notes.push('Different publications have the same shortened author/year citation. Resolve the distinction using your complete assignment and required style; no extra initials or suffix were invented.');}
+ return result;
 }

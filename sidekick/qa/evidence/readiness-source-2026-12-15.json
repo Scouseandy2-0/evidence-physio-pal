@@ -1,0 +1,42 @@
+{
+  "kind": "release-readiness-source-verification",
+  "date": "2026-12-15",
+  "sourceParent": "386c0f7e78601f8cec6fe35a1eefc4ff9c1090cc",
+  "remoteRechecked": "8fdbe3c35c9eaa1008b39ffe2e245424e994d178",
+  "branch": "candidate/release-readiness-20261215",
+  "node": "v24.24.0",
+  "command": "node --test --test-concurrency=4 --test-reporter=tap <194 files enumerated in readiness-nonanatomy-files-2026-12-15.json>",
+  "tests": 1104,
+  "passed": 1102,
+  "failed": 0,
+  "skipped": 2,
+  "durationMs": 40368.812335,
+  "skips": "Existing career-main-activation-plan tests require SIDEKICK_ACCEPTED_CAREER_PACKAGE; not supplied or rebuilt. Historical 1065/two skips retained without addition.",
+  "testLogSHA256": "0b8504e15259faa4a2c9f3fb99be4dc21b3d97b00c7181c7b08c68b7740e0169",
+  "sourceSHA256": {
+    "web/app.js": "140facc8dfc20e7471998580dbe845b3a4857d68b7670497bbb5341ffaf509e2",
+    "web/harvard-ctr.js": "53ec5a1299924656cb1b18228ef5602b7d6fbf887d5397fe4f59e68b960dfbee",
+    "web/references.js": "15b11eb0f16953284fcc257269f487dabb5bdbcfffe5f90b0b4013d5a0f9d547",
+    "web/teaching.js": "e884644747bb41af66c0aa865ef4a87bec5d2282b622f3e398067b90ff4e25b3",
+    "worker/api.js": "0855015ab75fcf416b59a4474b98ef481bb79a3b66c09f71073b8122ac524670",
+    "worker/source-warnings.js": "ea69eb4f5e6e41669f9447f9c3a918677e358ec340f0d64c2c8ba22df1f3d908",
+    "scripts/prepare-readiness-successor.mjs": "988fd12748c99d5b4cfb0a7e9b3a4c8131451fba93eb557a97ce40b7da059e46",
+    "scripts/verify-readiness-pair-local.mjs": "999a3a0bbb68d507901905f8ff412d07d354d10b03820418707c3df3067114e1",
+    "tests/readiness-educational-completion.test.js": "f41cf172e4dd5da80e15e90119213fb9fe0f72d79cab937ccb0050017c33ca94",
+    "tests/readiness-heavy-workspace.test.js": "7c83d31af7f92ad3e07568084496ff51e936f80e6f4b5f12bc588a70503043bd",
+    "tests/readiness-starter-atomic-ui.test.js": "eea52f583576d10bf444ea185b681bd087ef810ff2682019e0f603cd971b4897"
+  },
+  "buildCommands": [
+    "node scripts/build-core-preview.mjs",
+    "node scripts/build-document-renderer.mjs"
+  ],
+  "buildsPassed": true,
+  "packageVerification": "Run against clean pinned source after this receipt; see separate final pair receipt.",
+  "visualAcceptance": false,
+  "nativeAcceptance": false,
+  "hostedVerification": false,
+  "independentEducationalReview": false,
+  "schemaExecuted": false,
+  "billingEnabled": false,
+  "additionalSpendGBP": 0
+}

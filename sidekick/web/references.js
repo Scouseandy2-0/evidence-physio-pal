@@ -33,6 +33,7 @@ function referenceChecks(p,m,style) {
  return notes;
 }
 function onlineHarvard(m,notes) {
+ if(m.readingMedium==='print'||m.mediumDeclared&&!m.readingMedium)return '';
  const url=doiURL(m.doi)||(typeof m.url==='string'?safeURL(m.url):null);
  if(!url)return '';
  const date=actualAccessDate(m.accessDate);
@@ -46,13 +47,13 @@ export function formatReference(p,style='harvard',options={}){
  const result=baseFormatReference(p,style,options),m=matchedMetadata(p,options.metadata)?options.metadata:p;
  return linkReferenceDOI(identifyRetraction(result,p,m),m);
 }
-function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',accessDate}={}){
+function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',accessDate,readingMedium}={}){
  if(!Object.hasOwn(referenceStyles,style))throw Error('Choose a supported referencing style.');
  if(!Number.isInteger(number)||number<1||number>9999)throw Error('Use a reference number from 1 to 9999.');
  if(!/^[a-z]{0,3}$/.test(yearSuffix))throw Error('Invalid year suffix.');
  const verified=matchedMetadata(p,metadata);
  const sourceMetadata=verified?metadata:p;
- const m={...sourceMetadata,url:sourceMetadata.url||p.url||p.recordURL,accessDate:accessDate||'',yearSuffix}, indexedType=Array.isArray(p.types)?p.types.find(v=>/book|chapter|dataset|dissertation|proceeding|preprint/i.test(v)):'', type=text(m.type)||text(indexedType)||'journal-article', notes=referenceChecks(p,m,style);
+ const m={...sourceMetadata,url:sourceMetadata.url||p.url||p.recordURL,accessDate:accessDate||'',yearSuffix,mediumDeclared:readingMedium!==undefined,readingMedium:['online','print'].includes(readingMedium)?readingMedium:''}, indexedType=Array.isArray(p.types)?p.types.find(v=>/book|chapter|dataset|dissertation|proceeding|preprint/i.test(v)):'', type=text(m.type)||text(indexedType)||'journal-article', notes=referenceChecks(p,m,style);
  if(['book','monograph','edited-book','book-chapter','book-section'].includes(type))return formatBookReference(p,m,type,style,number,verified);
  const title=text(m.title), indexedJournal=text(m.journal).replace(/\.$/,''), journal=style==='apa'?apaJournalTitle(indexedJournal,m.year):indexedJournal, year=/^[1-9]\d{3}$/.test(String(m.year))?String(m.year)+(m.yearSuffix||''):'n.d.';
  const structured=verified&&Array.isArray(m.authors)&&m.authors.length>0&&m.authors.every(a=>a.name||a.family);
@@ -73,7 +74,7 @@ function baseFormatReference(p,style='harvard',{metadata,number=1,yearSuffix='',
  if(style==='apa'){
   add((authorText?sentence(authorText)+' ':'')+'('+year+'). '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);if(volume){add(', ');add(volume,true);}if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'Article ':'')+(m.pages?apaPageRange(pages):pages));add('.'+(doi?' '+doi:''));
  }else if(style==='harvard'){
-  add((authorText?authorText+' ':'')+year+'. '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);add('.'+(doi?' [Online].':''));if(volume)add(' '+volume);if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'article no: '+pages+' [no pagination]':(/[–-]/.test(pages)?'pp.':'p.')+pages));add('.'+onlineHarvard(m,notes));notes.push('Harvard conventions vary. This uses the Leeds journal pattern.');
+  add((authorText?authorText+' ':'')+year+'. '+sentence(title||'[Title unavailable]')+' ');add(journal||'[Journal unavailable]',true);add('.'+((m.readingMedium==='online'||!m.mediumDeclared&&doi)&&safeURL(m.url||doi)?' [Online].':''));if(!m.readingMedium)notes.push('Confirm whether you used the printed or online version; an indexed link does not establish what you read.');if(volume)add(' '+volume);if(issue)add('('+issue+')');if(pages)add(', '+(!m.pages&&m.articleNumber?'article no: '+pages+' [no pagination]':(/[–-]/.test(pages)?'pp.':'p.')+pages));add('.'+onlineHarvard(m,notes));notes.push('Harvard conventions vary. This uses the Leeds journal pattern.');
  }else{
   const shortened=verifiedJournalAbbreviation(m.journal,m.year)?.abbreviation||'';add((authorText?sentence(authorText)+' ':'')+sentence(title||'[Title unavailable]')+' ');add(shortened||journal||'[Journal unavailable]',style==='ama');add('. '+year);if(volume)add(';'+volume);if(issue)add('('+issue+')');if(pages)add(':'+pages);add('.'+(doi?(style==='ama'?' doi:'+m.doi:' doi: '+m.doi):''));if(!shortened)notes.push('Journal abbreviation has not been verified. The full indexed title is retained; check the NLM journal abbreviation.');
  }
@@ -191,24 +192,28 @@ export function referenceListEntries(papers,style,options={}) {
    else group.forEach(r=>r.issues.push('Year letters cannot be assigned safely to duplicate, indistinguishable or potentially matching incomplete bylines. Resolve these in the complete assignment.'));
   }
  }
- return rows.map((r,i)=>{
-  const date=options.accessDates?.get(r.key),formatted=formatReference(r.p,style,{metadata:options.metadata?.get(r.p.doi?.toLowerCase()),number:i+1,yearSuffix:r.suffix,accessDate:date});
+ const formattedRows=rows.map((r,i)=>{
+  const mediumApplicable=style==='harvard'&&!/book|chapter|dataset|dissertation|proceeding|preprint/i.test(r.m.type||r.p.types?.join(' ')||''),medium=options.readingMedia instanceof Map?(options.readingMedia.get(r.key)||''):undefined,mediumRequired=mediumApplicable&&options.readingMedia instanceof Map&&!['online','print'].includes(medium);
+  const date=options.accessDates?.get(r.key),formatted=formatReference(r.p,style,{metadata:options.metadata?.get(r.p.doi?.toLowerCase()),number:i+1,yearSuffix:r.suffix,accessDate:date,readingMedium:mediumApplicable?medium:undefined});
   const result=formatted;
-  return {number:i+1,key:r.key,inputIndex:r.index,yearSuffix:r.suffix,...result,notes:[...result.notes,...r.issues],journalVerification:['ama','vancouver'].includes(style)?verifiedJournalAbbreviation(r.m.journal,r.m.year):null,accessDateRequired:style==='harvard'&&Boolean(doiURL(r.m.doi)||safeURL(r.m.url||r.p.url||r.p.recordURL||''))&&!actualAccessDate(date)};
+  return {number:i+1,key:r.key,inputIndex:r.index,yearSuffix:r.suffix,mediumApplicable,mediumRequired,...result,notes:[...result.notes,...r.issues],journalVerification:['ama','vancouver'].includes(style)?verifiedJournalAbbreviation(r.m.journal,r.m.year):null,accessDateRequired:style==='harvard'&&!mediumRequired&&options.readingMedia?.get(r.key)!=='print'&&Boolean(doiURL(r.m.doi)||safeURL(r.m.url||r.p.url||r.p.recordURL||''))&&!actualAccessDate(date)};
  });
+ if(['harvard','apa'].includes(style)){const groups=new Map();for(const row of formattedRows)if(row.inText){const key=row.inText.normalize('NFC');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}for(const group of groups.values())if(new Set(group.map(r=>r.key)).size>1)for(const row of group)row.notes.push('Different publications have the same shortened author/year citation. Resolve this against the complete assignment; no disambiguation rule was invented.');}
+ return formattedRows;
 }
 const isGuidance=n=>/^(?:Check APA sentence case|Check AMA book title case|Same-author\/same-year|Harvard conventions|Match (?:this|the citation).*number|Check (?:that this|the edition))/.test(n);
 export function referenceReview(papers,style,options={}){
  let entries=referenceListEntries(papers,options.managerTransfer&&style==='harvard-ctr'?'harvard':style,options);
- if(options.managerTransfer)entries=entries.map(r=>({...r,text:text(effectiveMetadata(papers[r.inputIndex],options).title)||r.text,yearSuffix:'',inText:'',journalVerification:null,notes:r.notes.filter(n=>!isGuidance(n)&&n!==accessNote&&!n.startsWith('Journal abbreviation has not been verified')&&!n.includes('These journal templates do not format it')&&!n.startsWith('Year letters cannot be assigned safely')),accessDateRequired:false}));
+ if(options.managerTransfer)entries=entries.map(r=>({...r,text:text(effectiveMetadata(papers[r.inputIndex],options).title)||r.text,yearSuffix:'',inText:'',journalVerification:null,notes:r.notes.filter(n=>!isGuidance(n)&&n!==accessNote&&!n.startsWith('Journal abbreviation has not been verified')&&!n.includes('These journal templates do not format it')&&!n.startsWith('Year letters cannot be assigned safely')),accessDateRequired:false,mediumRequired:false}));
  const guidance=options.managerTransfer?['RIS transfers source metadata, not an assignment-ready citation style. Choose your style and resolve complete-assignment citations in Zotero, EndNote or Mendeley; check imported author/editor roles and notes.']:[...new Set(entries.flatMap(r=>r.notes.filter(isGuidance)))];
  if(!options.managerTransfer&&['apa','harvard','harvard-ctr'].includes(style))guidance.unshift('Year letters and in-text citations must match your complete assignment. Letters here apply only to this selected list; no assignment-wide citation fields are created.');
  if(style==='harvard-ctr'&&!options.managerTransfer)guidance.unshift('Private Cite Them Right review. Conditional university profiles require explicit acceptance; held formats cannot be exported. Check your assignment requirements.');
- return {style,entries:entries.map(r=>({...r,issues:r.notes.filter(n=>!isGuidance(n)),flagged:r.notes.some(n=>!isGuidance(n))})),guidance,missingAccessDates:entries.filter(r=>r.accessDateRequired).map(r=>r.key)};
+ return {style,entries:entries.map(r=>({...r,issues:r.notes.filter(n=>!isGuidance(n)),flagged:r.notes.some(n=>!isGuidance(n))})),guidance,missingReadingMedia:entries.filter(r=>r.mediumRequired).map(r=>r.key),missingAccessDates:entries.filter(r=>r.accessDateRequired).map(r=>r.key)};
 }
 export function referenceSections(papers,style,options={}) {
  const review=referenceReview(papers,style,options);
  if(style==='harvard-ctr'&&review.entries.some(r=>!r.canExport))throw Error('Resolve or exclude held references and explicitly review conditional profiles and publication notices before exporting.');
+ if(review.missingReadingMedia.length)throw Error('Confirm the printed or online version you actually used for every included Leeds Harvard journal source before exporting.');
  if(review.missingAccessDates.length)throw Error('Enter the actual access date for every included online Leeds Harvard source before exporting.');
  const sections=[{kind:'title',text:'References',academicStyle:style}];
  for(const r of review.entries)sections.push({kind:'reference',academicStyle:style,text:r.text,runs:r.runs,...(['ama','vancouver'].includes(style)?{number:r.number}:{})});
