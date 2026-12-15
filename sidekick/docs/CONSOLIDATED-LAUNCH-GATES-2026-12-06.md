@@ -1,5 +1,17 @@
 # PhysioSidekick · authoritative 32-section completion checklist
 
+## Release-readiness amendment — 15 December 2026
+
+The local completion programme is complete through the currently executable engineering/package work. **Release HOLD remains** for hosted execution, real rendering/native acceptance and independent educational review. The earlier EDU-01 rollback defect is locally resolved by a **separately versioned candidate/compatible rollback pair**, never by modifying sealed R6. Source checkpoint `7496622358cd3b097746f58fb3e98732ddfb74e7` on `candidate/release-readiness-20261215`, direct child of preserved `386c0f7`; remote still `8fdbe3c`. [Current handover](RELEASE-READINESS-HANDOVER-2026-12-15.md), [correction register](READINESS-CORRECTION-REGISTER-2026-12-15.md) and [executed source receipt](../qa/evidence/readiness-source-2026-12-15.json) are authoritative for this delta.
+
+Final consolidated non-anatomy suite: **1,102 passes / 0 failures / 2 original skips** across 194 files. Packaged pair: **14 passed groups, 125 local calls, zero external requests**, including four forward/backward transitions and actual DOCX/PDF warning retention. Complete manifest has **69 backing assets/42 overlays**, including workspace-capacity.js. Independent Git-bundle recovery reproduced all **221 package files byte for byte**. Candidate module-set `0cbbf62d2f1b8fc5478441d9a2c410c41f22888b9d71bba59fc20978541f55df`; compatible rollback `fe2d59ef659f13d71bb77cbd9d5312094a090c9756e3768319441a5f7ccdc070`. Package release hash `40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3`. Historical 1,065 passes/two skips remain preserved, never added to overlapping reruns.
+
+Small EDU-05/07/10/11a corrections are implemented; durable structured teaching/source/author-completeness/medium metadata is explicitly deferred without schema approval. Existing UX/depth/capacity corrections retained and locally checked. No dark theme implementation/acceptance is claimed. MacBook Chrome tabs remain unavailable here; cloud Chrome shows only the old protected sign-in page. No visual/native acceptance is inferred from DOM tests or that page.
+
+Original R6/floor, deployed versions, anatomy/MSK Map holds, billing/launch/profession restrictions and existing commercial evidence remain intact. £0; no migration, price/allowance change, credentials, resource creation, hosting, deployment or push. Existing disposable resources are retention-only until **21 December 2026 16:54 GMT**; previous execution windows stay expired. **Next Andrew action:** attach the actual MacBook Chrome tab for connection verification; separately approve reconciled, exact-scope private hosted QA only if that route is chosen. See handover for independent-review/device and schema/theme decisions. All older dated amendments below are historical where superseded here.
+
+---
+
 ## Local continuation amendment — 15 December 2026
 
 The owner's Consolidated Development Continuation Programme resumes **local development/testing only**, superseding the older allowance pause for that scope. All hosted, credential, schema, deployment, billing, public-launch and anatomy holds remain. The latest independently verified remote branch is `fix/email-recovery-20261202-163755` at `8fdbe3c35c9eaa1008b39ffe2e245424e994d178`; work is isolated on local `candidate/consolidated-20261215`. The 32 original numbered sections and accepted historical evidence below are retained.

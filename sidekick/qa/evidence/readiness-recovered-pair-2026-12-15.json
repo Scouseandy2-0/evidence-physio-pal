@@ -1,0 +1,106 @@
+{
+  "kind": "local-packaged-candidate-compatible-rollback",
+  "date": "2026-12-15",
+  "releaseSHA256": "40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3",
+  "moduleSets": {
+    "candidate": "0cbbf62d2f1b8fc5478441d9a2c410c41f22888b9d71bba59fc20978541f55df",
+    "rollback": "fe2d59ef659f13d71bb77cbd9d5312094a090c9756e3768319441a5f7ccdc070"
+  },
+  "checks": [
+    {
+      "name": "candidate → rollback → candidate → rollback preserves MED/DOI warnings after producer removal and subsequent edits/exports",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: actual packaged renderer DOCX/PDF retains MED/DOI warnings, source identities and reading basis",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: actual packaged renderer DOCX/PDF retains MED/DOI warnings, source identities and reading basis",
+      "result": "passed"
+    },
+    {
+      "name": "same identifiers in another account do not inherit warnings",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: reusing record IDs for another canonical publication does not transfer its warning",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: source changes, stale/account guards, anonymous/forged denial, canonical validation and DOI creation gates",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: legacy rows, newly created MED records and sealed account export",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: educational content remains gated by server membership",
+      "result": "passed"
+    },
+    {
+      "name": "candidate: every protected effective overlay matches its sealed successor hash",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: reusing record IDs for another canonical publication does not transfer its warning",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: source changes, stale/account guards, anonymous/forged denial, canonical validation and DOI creation gates",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: legacy rows, newly created MED records and sealed account export",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: educational content remains gated by server membership",
+      "result": "passed"
+    },
+    {
+      "name": "rollback: every protected effective overlay matches its sealed successor hash",
+      "result": "passed"
+    }
+  ],
+  "transitions": [
+    {
+      "phase": "candidate",
+      "revision": 2,
+      "medWarning": true,
+      "doiWarning": true,
+      "producersRemoved": true,
+      "normalEdit": true
+    },
+    {
+      "phase": "rollback",
+      "revision": 3,
+      "medWarning": true,
+      "doiWarning": true,
+      "producersRemoved": true,
+      "normalEdit": true
+    },
+    {
+      "phase": "candidate",
+      "revision": 4,
+      "medWarning": true,
+      "doiWarning": true,
+      "producersRemoved": true,
+      "normalEdit": true
+    },
+    {
+      "phase": "rollback",
+      "revision": 5,
+      "medWarning": true,
+      "doiWarning": true,
+      "producersRemoved": true,
+      "normalEdit": true
+    }
+  ],
+  "localWorkerInvocations": 125,
+  "realNetworkAttempts": 0,
+  "hosted": false,
+  "physicalDevice": false,
+  "originalR6Modified": false
+}

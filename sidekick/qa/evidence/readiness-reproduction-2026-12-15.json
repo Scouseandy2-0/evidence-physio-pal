@@ -1,0 +1,17 @@
+{
+  "kind": "independent-bundle-recovery-and-reproduction",
+  "date": "2026-12-15",
+  "sourceCommit": "7496622358cd3b097746f58fb3e98732ddfb74e7",
+  "sourceBundleCompleteHistory": true,
+  "clonedFromSavedBundleWithoutRemote": true,
+  "explicitCloneBranch": "candidate/release-readiness-20261215",
+  "rollbackSourceRecovered": "386c0f7e78601f8cec6fe35a1eefc4ff9c1090cc",
+  "independentBuildRoot": true,
+  "sameExistingDependenciesNoInstall": true,
+  "comparedFiles": 221,
+  "byteIdentical": true,
+  "releaseSHA256": "40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3",
+  "note": "Built from a separate recovered Git repository with logical source paths; dependency installation cache is reused and not included in the archive. Node v24.24.0 required.",
+  "providerCalls": 0,
+  "spendGBP": 0
+}

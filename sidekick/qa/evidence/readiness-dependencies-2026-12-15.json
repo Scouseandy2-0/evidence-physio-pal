@@ -1,0 +1,58 @@
+{
+  "node": "v24.24.0",
+  "versions": {
+    "@peculiar/asn1-ecc": {
+      "expected": "2.11.1",
+      "actual": "2.11.1"
+    },
+    "@peculiar/asn1-schema": {
+      "expected": "2.11.1",
+      "actual": "2.11.1"
+    },
+    "@simplewebauthn/browser": {
+      "expected": "14.0.0",
+      "actual": "14.0.0"
+    },
+    "@simplewebauthn/server": {
+      "expected": "14.1.0",
+      "actual": "14.1.0"
+    },
+    "docx": {
+      "expected": "9.16.1",
+      "actual": "9.16.1"
+    },
+    "drizzle-kit": {
+      "expected": "0.31.11",
+      "actual": "0.31.11"
+    },
+    "drizzle-orm": {
+      "expected": "0.45.4",
+      "actual": "0.45.4"
+    },
+    "esbuild": {
+      "expected": "0.28.2",
+      "actual": "0.28.2"
+    },
+    "fflate": {
+      "expected": "0.8.3",
+      "actual": "0.8.3"
+    },
+    "linkedom": {
+      "expected": "0.18.15",
+      "actual": "0.18.15"
+    },
+    "pdfmake": {
+      "expected": "0.3.15",
+      "actual": "0.3.15"
+    },
+    "stripe": {
+      "expected": "23.2.0",
+      "actual": "23.2.0"
+    },
+    "three": {
+      "expected": "0.186.0",
+      "actual": "0.186.0"
+    }
+  },
+  "installedOrChanged": false
+}
