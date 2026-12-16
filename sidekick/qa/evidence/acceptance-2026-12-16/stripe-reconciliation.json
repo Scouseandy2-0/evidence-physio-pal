@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-16",
+  "kind": "retained-stripe-evidence-reconciliation",
+  "account": "acct_1UgcxcJJqY1gvwew",
+  "providerRerun": false,
+  "providerRequests": 0,
+  "source": {
+    "worker/billing.js": {
+      "sha256": "408d4e9ca1e19303099cb62c8f968973c86325d6fa508187a2e4cc5cad4a8b7b",
+      "unchangedSinceAcceptedAnnual": true
+    },
+    "worker/membership.js": {
+      "sha256": "fc0a68be88622b78a4321d48d0a6f4dd4adacb0b3656c34e77ab82b2c8d72260",
+      "unchangedSinceAcceptedAnnual": true
+    },
+    "qa/stripe-clock-handler-local.mjs": {
+      "sha256": "a824ad915e143129aec82bb93dca010e420c79393a9b3ddf80381ec64f16e2ef",
+      "unchangedSinceAcceptedAnnual": true
+    },
+    "scripts/stripe-cli-sandbox-transport.mjs": {
+      "sha256": "33d602bed8c42db897428c815a278105b8daa5be28a2b6f866f928ae000b8d14",
+      "unchangedSinceAcceptedAnnual": true
+    }
+  },
+  "monthly": {
+    "receiptCompleted": false,
+    "retainedObservations": [
+      "firstPaid",
+      "renewedPaid",
+      "replayedRenewal",
+      "failedPayment",
+      "ended"
+    ],
+    "terminalObserved": false,
+    "receiptNotRewritten": true
+  },
+  "annual": {
+    "completed": true,
+    "observations": [
+      "firstPaid",
+      "renewedPaid",
+      "replayedRenewal",
+      "failedPayment",
+      "ended"
+    ],
+    "genuinePaymentRecovery": true,
+    "terminalReadback": true,
+    "fixtureCleanup": {
+      "handlerStopped": true,
+      "fixtureResourcesRemoved": true,
+      "liveUntouched": true
+    }
+  },
+  "acceptedScope": "Existing handoff explicitly accepts remaining authorised sandbox lifecycle complete through monthly observations plus annual renewal/recovery/terminal. No fresh monthly rerun required merely because original monthly receipt remains partial.",
+  "notProved": [
+    "Production billingAPI configuration/key gate in this successor deployment",
+    "Live billing readiness or activation",
+    "Provider-independent revocation of older lost OAuth refresh grant",
+    "New hosted/native acceptance or independent security review"
+  ],
+  "oldGrantOwnerReviewRequired": true,
+  "fencedReliabilityPatch": {
+    "existingFocusedChecks": 29,
+    "schemaMigration": "0013_billing_reliability.sql",
+    "integrated": false,
+    "integrationApproved": false,
+    "decision": "Deferred; no schema/billing integration authorised"
+  },
+  "sourceEntitlementIsolationDowngradeEvidence": "Reuse 1,102-pass source suite and existing Stripe/portfolio/downgrade tests; source unchanged",
+  "additionalSpendGBP": 0
+}

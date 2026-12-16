@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,readdir} from 'node:fs/promises';import {resolve}from'node:path';
 import {inspectSuccessor,proposedRequest,pins} from '../scripts/prepare-successor-acceptance-request.mjs';
 const folder=process.env.PSK_EXISTING_SUCCESSOR_PACKAGE;
 const retention=JSON.parse(await readFile('qa/evidence/r6-owner-retention-until-2026-12-21.json'));
@@ -23,3 +23,6 @@ test('actual existing successor package is verified without rebuilding or mutati
 test('tampered manifest, effective asset, or wrong role Worker cannot form a request',{skip:!folder},async()=>{
  for(const suffix of ['manifest-plan.json','candidate-assets/workspace-capacity.js','rollback/protected-core.mjs'])await assert.rejects(inspectSuccessor(folder,async p=>p.endsWith('/'+suffix)?Buffer.from('tampered'):readFile(p)));
 });
+
+test('closing a route or logging cannot be represented as restoring an unbound retained database',()=>{const r=proposedRequest(input());assert.equal(r.closure.routeClosureProvesUnbound,false);assert.equal(r.closure.separateBindingDispositionRequired,true);assert.equal(r.closure.deleteResources,false);assert.ok(r.executionHold.some(x=>x.includes('post-run binding disposition')));assert.equal(r.executable,false);});
+test('unexpected extra files cannot be admitted as the exact saved package',{skip:!folder},async()=>{await assert.rejects(inspectSuccessor(folder,readFile,async p=>p===resolve(folder)?[...await readdir(p),'unexpected.mjs']:readdir(p)));});

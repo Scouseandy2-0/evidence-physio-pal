@@ -1,0 +1,78 @@
+{
+  "schema": "sidekick-clinical-review-intake/v1",
+  "scope": "non-anatomy-supplied-learning",
+  "digest": "9883a5b81503443c2d150b346684a8246c8204d484d79df754f178d26caf1095",
+  "items": [
+    {
+      "kind": "fcp",
+      "id": "diagnostic-uncertainty",
+      "title": "Diagnostic uncertainty: revisiting an MSK explanation",
+      "version": "2026-12-15.1",
+      "draftHash": "417140ffa5d634b96d86523c6791593e7e92bba87152d962c7f3b138a8ab5d23"
+    },
+    {
+      "kind": "fcp",
+      "id": "inflammatory-presentations",
+      "title": "Possible inflammatory presentations: recognition and referral sources",
+      "version": "2026-11-28.1",
+      "draftHash": "2c4dca229479eaf8fb5a98acb85da1a0d6ce264b8706d15e14f6eee7cb7d6b35"
+    },
+    {
+      "kind": "fcp",
+      "id": "knee-oa-evidence",
+      "title": "Knee OA: an exercise and evidence discussion",
+      "version": "2026-12-05.1",
+      "draftHash": "37f1e68128c35cf7267110b51e38b0214eefea234dac7b1a030c52c1b9d29b7e"
+    },
+    {
+      "kind": "fcp",
+      "id": "low-back-pain-evidence",
+      "title": "Low back pain: reassessment and supported activity",
+      "version": "2026-11-28.1",
+      "draftHash": "87df0c56feb87e4d52838a01bc8cf6018ab7b0dbbd190f0b5deade9d072dfe93"
+    },
+    {
+      "kind": "fcp",
+      "id": "safety-netting-referral",
+      "title": "Safety-netting and referral: making follow-up explicit",
+      "version": "2026-11-28.1",
+      "draftHash": "72372ec3e86b3b40c31644c137a55f3c2fdbbb7bababe59937b73e0bf0dc483d"
+    },
+    {
+      "kind": "fcp",
+      "id": "shoulder-pain-reasoning",
+      "title": "Shoulder pain: source-led assessment and shared decisions",
+      "version": "2026-12-02.1",
+      "draftHash": "c84b2dc9b66bc6893301a7aa4308c384685545611ad6a5d05b33fb735eda82b1"
+    },
+    {
+      "kind": "student",
+      "id": "appraisal-uncertainty",
+      "title": "Appraisal and uncertainty",
+      "version": "2026-11-28.1",
+      "draftHash": "548041aeb60444eb2b3b4ac7cf4c08091778416e7ccbe5bdf13844d550265905"
+    },
+    {
+      "kind": "student",
+      "id": "finding-papers",
+      "title": "Finding real research papers",
+      "version": "2026-12-15.1",
+      "draftHash": "c9fef05d17c2348f5ea131093b2757ba5b508a1e27730e7b53cb4b1f746af350"
+    },
+    {
+      "kind": "student",
+      "id": "interpreting-results",
+      "title": "Interpreting results",
+      "version": "2026-12-15.1",
+      "draftHash": "48ac803496dfdd04461dfc5a90af19ebeb82aad98bc10c5079accd33e544dacf"
+    },
+    {
+      "kind": "student",
+      "id": "study-design",
+      "title": "Understanding study design",
+      "version": "2026-11-28.1",
+      "draftHash": "dc8edf0900804f9ef31cf75fb6cfc08f49e3adecb8266ec4ef1fa27227c13de7"
+    }
+  ],
+  "clinicalSignoff": "manual-review-required"
+}

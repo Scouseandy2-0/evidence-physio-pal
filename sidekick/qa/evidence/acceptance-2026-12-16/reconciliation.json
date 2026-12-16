@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "kind": "acceptance-preparation-reconciliation",
+  "sections": 32,
+  "classifications": {
+    "Complete and verified": 5,
+    "Explicitly deferred": 1,
+    "Implemented but awaiting acceptance": 10,
+    "Outstanding": 1,
+    "Owner-dependent": 8,
+    "Partially complete": 7
+  },
+  "originalNumberedProgrammeRetained": true,
+  "originalApplicationSourceFingerprintsUnchanged": true,
+  "successorRequestSHA256": "d53035ea1ec0326e9cc2af50689b3f7dd58fe7ed2b16d37868a254604e446a1a",
+  "requestExecutable": false,
+  "currentDraftInventoryDigest": "9883a5b81503443c2d150b346684a8246c8204d484d79df754f178d26caf1095",
+  "currentNonAnatomyDrafts": 10,
+  "narrowHumanPackets": 2,
+  "independentReviewsPerformed": 0,
+  "nativeAcceptancePerformed": false,
+  "hostedRequests": 0,
+  "remoteRead": {
+    "branch": "fix/email-recovery-20261202-163755",
+    "sha": "8fdbe3c35c9eaa1008b39ffe2e245424e994d178",
+    "isolatedTargetRefsObservedAbsent": true,
+    "pushPerformed": false
+  },
+  "additionalSpendGBP": 0
+}

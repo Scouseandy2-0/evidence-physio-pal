@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "kind": "successor-approval-guard-exact-directory-and-binding-disposition",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "priorSixAndSevenCaseRunsOverlap": true,
+  "notAddedToIntegrated1102": true,
+  "logSHA256": "4594904d90bd58b27b3b0c1acdbfa3c593189270633106b230b581506c5b510a",
+  "sourceSHA256": {
+    "scripts/prepare-successor-acceptance-request.mjs": "99e57281a827302de0052525671d5f59bbdc146ec77430f437c2d89a426b8731",
+    "tests/successor-acceptance-request.test.js": "a7cd5601b3e269f003b4abe3920027d9b817b1b6148672f0548cc4e37bf9821c"
+  },
+  "applicationSourceChanged": false,
+  "hostedRequests": 0,
+  "additionalSpendGBP": 0
+}

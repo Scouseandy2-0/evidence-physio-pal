@@ -1,5 +1,7 @@
 # PhysioSidekick · 31-section completion audit
 
+Current classification is maintained only in [the authoritative32-section status table](MASTER-WORK-PROGRAMME-2026-12-08.md#current-authoritative-32-section-status--16-december-2026). Earlier tables below are retained history. The current [owner decision brief](acceptance-2026-12-16/OWNER-DECISIONS.md) consolidates approvals; no old window or Chrome troubleshooting is reopened.
+
 ## Persistent recovery and owner scope — 16 December 2026
 
 The engineered source `7496622358cd3b097746f58fb3e98732ddfb74e7` and verification/documentation checkpoint `14216268b4f102500ade5d387e050cc99048eff5` survived workspace maintenance and are saved in a complete-history Library bundle. Only missing delivery artifacts were rebuilt. Exact release JSON remains `40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3`; all 221 package files match the recorded module/backing/overlay hashes and sealed R6 remains unchanged. Reuse the valid 1,102-pass/two-skip source receipt. The temporary raw TAP was pruned; no replacement full-suite run is claimed. Recovered packaged verification passed all 14 groups with 125 local calls and zero external requests.

@@ -1,5 +1,58 @@
 # PhysioSidekick — definitive master Work programme
 
+## Current authoritative 32-section status — 16 December 2026
+
+This is the **single current section-status record**. Older status tables/amendments below and the earlier matrix are historical where superseded. Status applies to the exact saved non-anatomy successor, not an invented composite of deployed, private-pilot and source-only evidence. The original numbered programme and Appendix A remain intact.
+
+The accepted application/pair is unchanged: engineered source `7496622358cd3b097746f58fb3e98732ddfb74e7`, candidate/evidence `14216268b4f102500ade5d387e050cc99048eff5`, preserved recovery checkpoint `391437f10791754b9e3271ce0d10ab06f49096e1`. New work is isolated on `candidate/acceptance-preparation-20261216`. Remote `fix/email-recovery-20261202-163755` was independently reread at `8fdbe3c35c9eaa1008b39ffe2e245424e994d178`; no push.
+
+| § | Programme section | Classification | Evidence and remaining boundary |
+|---|---|---|---|
+| 1 | Product vision | Partially complete | Shared educational pathways/workflows exist; anatomy is held and commercial/user acceptance is unproved. |
+| 2 | Authoritative technical starting point | Complete and verified | Remote read 8fdbe3c; saved 391437f/1421626/7496622 ancestry and exact package identities reconciled; isolated acceptance branch. |
+| 3 | Preserve completed development | Complete and verified | Original sealed R6/deployed pins, 1,102/0/2 source receipt and 14-group pair evidence retained; no application rebuild/change in this cycle. |
+| 4 | Deployment architecture | Implemented but awaiting acceptance | Successor uses sealed security plane and exact post-auth changes; current provider state/startup/CPU remain unverified. |
+| 5 | Complete asset baseline | Implemented but awaiting acceptance | Exact 69 backing/42 overlay manifest and 221 files verified locally. Genuine hosted serving/legacy protection still required. |
+| 6 | Recurring hosted rollback failure | Implemented but awaiting acceptance | EDU-01 local rollback defect resolved for new compatible pair; historical provider/routing failure and new same-D1 hosted transitions not passed. |
+| 7 | Reproduction and verification | Complete and verified | Source/build/pair/recovery receipts valid for pinned bytes; Node24.24.0 variance explicit. No redundant full regression. |
+| 8 | Permanent release engineering | Partially complete | Reproducible package and incremental Library recovery verified. Old R6 68/41 controller cannot accept new69/42 pair; successor execution adaptation still required. |
+| 9 | Protected preview promotion | Owner-dependent | No inactive main upload or traffic approval. Existing deployment and rollback unchanged; hosted core acceptance precedes separate staging/promotion. |
+| 10 | Three personalised pathways | Implemented but awaiting acceptance | General/Student/Professional/Advanced source/DOM behavior retained. Actual rendering, keyboard/native accessibility and learner acceptance pending. |
+| 11 | Subscriptions and commercial architecture | Owner-dependent | Current Free/Sidekick+ policy and downgrade access preserved. Revised allowances, willingness to pay, pricing/trial/live commercial decisions unapproved. |
+| 12 | Unified research experience | Implemented but awaiting acceptance | Research/appraisal/revision/teaching/CPD/export integrity verified locally. Exact-candidate real-user task completion and lawful live access need acceptance. |
+| 13 | Research providers and DOI-only records | Partially complete | Core MED and historical DOI snapshot safety verified. New DOI writes, OpenAlex/Crossref and their hosted/activation gates remain separately off. |
+| 14 | Institutional/OpenAthens access | Owner-dependent | Existing lawful handoff/preference retained; written commercial/library permissions and exact entitlement pilot not obtained. No credential proxy. |
+| 15 | GetFTR | Owner-dependent | Optional supplier/terms decision remains outside current evidence; preserve existing watch, no new outreach or entitlement claims. |
+| 16 | Critical appraisal | Implemented but awaiting acceptance | Reading-basis and source-bound authored appraisal continuity verified. Independent interpretation/content review still required. |
+| 17 | Education, revision and teaching | Partially complete | All13 audit findings reconciled in correction register; safe fixes retained. Typed provenance/completeness and some full-assignment rules deferred; independent review pending. |
+| 18 | Lifelong professional portfolio | Implemented but awaiting acceptance | Local CPD own-time/source/backup/export/downgrade protections retained; affected native workflow/output acceptance pending; no regulator-compliance promise. |
+| 19 | Stripe sandbox verification | Partially complete | Accepted monthly observations plus completed annual renewal/recovery/terminal satisfy saved sandbox scope; source unchanged. Production billingAPI gate and old lost-grant owner review remain; live billing off. |
+| 20 | Sync, backup and privacy | Implemented but awaiting acceptance | Capacity rejection/recovery/isolation and existing scope-specific hosted sync evidence retained. Optional sync stays off; newer native/hosted/privacy/security acceptance separate. |
+| 21 | Premium user experience | Implemented but awaiting acceptance | UX01–06 and current functional/DOM evidence retained; no confirmed new source defect found in reviewed deltas. No speculative redesign/dark-theme expansion; real rendering pending. |
+| 22 | Physical device acceptance | Owner-dependent | Preserve exact prior native passes; test only changed successor workflows when a permitted exact-build route exists. No Chrome troubleshooting or inferred Safari/VoiceOver/TalkBack result. |
+| 23 | Premium anatomy | Explicitly deferred | Owner development suspension/MSK Map NO-GO remain. Preserve hybrid strategy/accepted assets; no new generation, models or additional professional products. |
+| 24 | Clinical/educational governance | Owner-dependent | Source-pinned ten-item inventory and two narrow changed-draft packets ready. Genuine independent review/sign-off not received; no clinical decision support. |
+| 25 | Security/authentication | Implemented but awaiting acceptance | Sealed security plane/account safeguards retained and locally checked. New protected-host CPU/protection and independent security acceptance remain. |
+| 26 | Financial/infrastructure restrictions | Complete and verified | £0; no credentials/resources/migrations/providers/hosted changes or Actions dispatch. Existing retention-only deadline unchanged; no expiration reset. |
+| 27 | Private beta/commercial readiness | Owner-dependent | No tester access/invitations, public launch, live billing, legal/IP clearance or paid validation implied. May2027/September2027 objectives retained, not forecasts. |
+| 28 | Retention/product discipline | Partially complete | Competitor phases and Phase4 rubric preserved. Repeat use/time saved/willingness-to-pay and superiority remain unmeasured; no feature-count claims. |
+| 29 | Autonomous execution/checkpointing | Complete and verified | Meaningful local guard milestone and raw targeted TAP saved persistently. Existing full+increment recovery chain retained; no artificial reserve or repeated Chrome work. |
+| 30 | Completion evidence | Partially complete | Exact candidate/rollback/recovery/correction evidence ready; this status table, hosted approval request and reviewer addendum consolidate remaining requirements. Hosted/human results not supplied. |
+| 31 | Execution order/approval gates | Owner-dependent | Offline work can continue; remote Git backup and retained-resource read/write scopes need explicit separate decisions, never inferred from continue. |
+| 32 | Final execution instruction | Outstanding | Whole programme is not released/accepted. Continue safe local closure; request only consolidated genuine owner dependencies and preserve all boundaries. |
+
+### Release blockers and separate optional/commercial gates
+
+**Core successor HOLD:** (R1) a reviewed successor-specific execution adapter/owner runtime plan, retained-resource reconciliation and genuine same-D1 candidate/compatible-rollback/asset/protection verification; (R2) actual Free-account startup/individual CPU and safely bounded telemetry capability; (R3) affected real-rendering/native accessibility acceptance; (R4) required independent educational/security review. The offline request guard is not an executor and does not remove R1.
+
+Optional CTR/DOI/provider/preference activations remain separately held; they cannot be enabled through base release approval. Public launch adds commercial, privacy/legal/IP, licensing/approved anatomy scope, support, billing and participant/value gates. These are not secretly approved by a protected core preview pass.
+
+[One owner decision brief](acceptance-2026-12-16/OWNER-DECISIONS.md), [Stripe reconciliation](acceptance-2026-12-16/STRIPE-STATUS.md), [small independent/device review addendum](acceptance-2026-12-16/REVIEW-ADDENDUM.md), [all13 educational findings](READINESS-CORRECTION-REGISTER-2026-12-15.md), and [rolling handover](ROLLING-HANDOVER-2026-12-16.md) provide scoped details. Valid retained evidence is **1,102 passes/0 failures/2 original skips across194 files**, plus14 packaged groups/125 local calls/zero external requests and221 matching package files. The new approval guard has **8 targeted passes**, recorded separately, not added to an integrated total. No application source changed or full regression reran in this cycle.
+
+No further Chrome troubleshooting. Existing Worker/D1 retention ends **21 December2026 16:54GMT** on Free/£0; all old execution windows remain expired. No credentials, cloud request, schema, resource, asset upload, logging, staging, traffic, billing, launch or anatomy change is authorised by this record.
+
+---
+
 ## Persistent recovery and owner scope — 16 December 2026
 
 The engineered source `7496622358cd3b097746f58fb3e98732ddfb74e7` and verification/documentation checkpoint `14216268b4f102500ade5d387e050cc99048eff5` survived workspace maintenance and are saved in a complete-history Library bundle. Only missing delivery artifacts were rebuilt. Exact release JSON remains `40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3`; all 221 package files match the recorded module/backing/overlay hashes and sealed R6 remains unchanged. Reuse the valid 1,102-pass/two-skip source receipt. The temporary raw TAP was pruned; no replacement full-suite run is claimed. Recovered packaged verification passed all 14 groups with 125 local calls and zero external requests.

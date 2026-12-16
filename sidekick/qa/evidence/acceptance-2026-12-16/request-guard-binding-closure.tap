@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: approval preparation cannot grant execution, recreate resources, activate optional features or bypass old-runner mismatch
+ok 1 - approval preparation cannot grant execution, recreate resources, activate optional features or bypass old-runner mismatch
+  ---
+  duration_ms: 2.340419
+  type: 'test'
+  ...
+# Subtest: another account, same-name replacement, changed ownership timestamp/tag, or bound database is refused
+ok 2 - another account, same-name replacement, changed ownership timestamp/tag, or bound database is refused
+  ---
+  duration_ms: 2.790585
+  type: 'test'
+  ...
+# Subtest: expired/oversized execution windows and retention extensions cannot be manufactured
+ok 3 - expired/oversized execution windows and retention extensions cannot be manufactured
+  ---
+  duration_ms: 7.438924
+  type: 'test'
+  ...
+# Subtest: old sealed floor identity, failed/incomplete receipt or hosted substitution is refused
+ok 4 - old sealed floor identity, failed/incomplete receipt or hosted substitution is refused
+  ---
+  duration_ms: 2.438286
+  type: 'test'
+  ...
+# Subtest: actual existing successor package is verified without rebuilding or mutating it
+ok 5 - actual existing successor package is verified without rebuilding or mutating it
+  ---
+  duration_ms: 240.260461
+  type: 'test'
+  ...
+# Subtest: tampered manifest, effective asset, or wrong role Worker cannot form a request
+ok 6 - tampered manifest, effective asset, or wrong role Worker cannot form a request
+  ---
+  duration_ms: 170.96333
+  type: 'test'
+  ...
+# Subtest: closing a route or logging cannot be represented as restoring an unbound retained database
+ok 7 - closing a route or logging cannot be represented as restoring an unbound retained database
+  ---
+  duration_ms: 0.452451
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 564.575491

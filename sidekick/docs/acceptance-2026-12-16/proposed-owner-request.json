@@ -1,0 +1,93 @@
+{
+  "kind": "successor-acceptance-owner-request/v1",
+  "status": "proposed-only",
+  "executable": false,
+  "identity": {
+    "releaseSHA256": "40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3",
+    "source": "7496622358cd3b097746f58fb3e98732ddfb74e7",
+    "moduleSets": {
+      "candidate": "0cbbf62d2f1b8fc5478441d9a2c410c41f22888b9d71bba59fc20978541f55df",
+      "rollback": "fe2d59ef659f13d71bb77cbd9d5312094a090c9756e3768319441a5f7ccdc070"
+    },
+    "manifestSHA256": "c25506bfbca431320e9d1fb911a4a34bd67afbcae50068e0a338f61074ef1956",
+    "backing": 69,
+    "overlaysPerVariant": 42,
+    "filesChecked": 221
+  },
+  "resources": {
+    "account": "09bd718f25630e02eba101377080432a",
+    "worker": {
+      "name": "physiosidekick-r6-qa-1a81541c7dbce790",
+      "id": "cdc2d1a425e9463581aaaa04bdcc4d42",
+      "createdOn": "2026-12-13T16:54:12.141504Z",
+      "ownershipTag": "psk-r6-dcc9140c363b371dd6a19697ed32a993",
+      "requiredState": "inactive/dark"
+    },
+    "database": {
+      "name": "physiosidekick-r6-db-1a81541c7dbce790",
+      "id": "0df2b1a3-a97c-48b8-972d-d5f5e228b332",
+      "createdAt": "2026-12-13T20:35:16.300Z",
+      "requiredState": "unbound"
+    },
+    "observedCurrentState": null,
+    "retainUntil": "2026-12-21T16:54:00Z"
+  },
+  "window": {
+    "start": "2026-12-16T19:00:00Z",
+    "normalUntil": "2026-12-16T19:45:00Z",
+    "protectiveUntil": "2026-12-16T20:00:00Z",
+    "approved": false,
+    "oldWindowsExtended": false
+  },
+  "readOnlyReconciliation": {
+    "approved": false,
+    "scope": "Exact account/Worker ID/name/tag/timestamps, versions/routes/logging, D1 ID/name/timestamp/bindings and current Free capacity; metadata only, no user rows or schema writes"
+  },
+  "hostedAcceptance": {
+    "approved": false,
+    "fixtures": "Two fictional accounts, existing baseline schema only if empty and separately approved, canonical MED/DOI historical snapshots; no real user/patient data",
+    "checks": [
+      "69 backing assets and 42 effective overlays per variant",
+      "anonymous/forged denial, sealed authentication and entitlements",
+      "candidate → compatible rollback → candidate on the same D1",
+      "warning/basis retention after producer removal, edit and account export",
+      "canonical MED/DOI boundaries, new MED/legacy records, stale clients, account isolation",
+      "individual CPU/startup and strict sanitised telemetry under separate logging approval",
+      "protective route/log closure with independent readback"
+    ],
+    "mainPreviewChanges": false,
+    "optionalFeatureActivation": false,
+    "resourceCreation": false,
+    "resourceDeletion": false
+  },
+  "rollback": {
+    "originalSealedR6Unchanged": true,
+    "useOnlyCompatibleSuccessorRollback": true,
+    "databaseRestore": false
+  },
+  "executionHold": [
+    "No hosted action is authorised by this request",
+    "Existing R6 controller is sealed to old 68/41 artifacts and must not be reused or repinned by a caller",
+    "A separately reviewed successor controller/wrapper and owner-runtime/private-plan receipts are required before credentials or execution",
+    "Actual account capacity/endpoint/telemetry support is unverified; denial or changed state holds the run",
+    "Route/logging closure does not establish an unbound D1; approve and verify the exact post-run binding disposition before execution"
+  ],
+  "credentialPolicy": {
+    "requestedNow": false,
+    "existingExpiredCredentialsReusable": false,
+    "creationOrExtensionApproved": false,
+    "secretDelivery": "Owner-local hidden prompt only after separate approval; no chat, files, argv or logs",
+    "readScope": "Existing saved product-read matrix; verify current exact-account permissions before any new grant",
+    "writeScope": "Historical proposal: Workers Scripts Write, D1 Write, Account Analytics Read on isolated account only; residual account-wide powers need explicit approval, never silently broaden"
+  },
+  "closure": {
+    "deleteResources": false,
+    "restoreInactiveWorkerAndUnboundDBRequired": true,
+    "routeClosureProvesUnbound": false,
+    "separateBindingDispositionRequired": true,
+    "noAutomaticRetryOrRecreation": true,
+    "noAutomaticRetentionExtension": true,
+    "partialOrUnknownStateRequiresExactNewDisposition": true
+  },
+  "additionalSpendGBP": 0
+}

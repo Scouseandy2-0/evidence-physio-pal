@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-16",
+  "kind": "successor-approval-guard-binding-disposition",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "priorSixCasesOverlap": true,
+  "notAddedToIntegrated1102": true,
+  "command": "PSK_EXISTING_SUCCESSOR_PACKAGE=<existing exact package> node --test --test-reporter=tap tests/successor-acceptance-request.test.js",
+  "logSHA256": "ffa0762805a29899457e48181bab0817258e2e5a60358aa4d7c9f77856cf604d",
+  "sourceSHA256": {
+    "scripts/prepare-successor-acceptance-request.mjs": "a49058dac2eec0587fd2bcc85b154ca36b574c507330988481ed1109c78c2bc8",
+    "tests/successor-acceptance-request.test.js": "4e610b52387d0068772f1ade5e0d1ee809217758036b9bbab0ab5c00852784ff"
+  },
+  "requestSHA256": "d53035ea1ec0326e9cc2af50689b3f7dd58fe7ed2b16d37868a254604e446a1a",
+  "applicationSourceChanged": false,
+  "hostedRequests": 0,
+  "credentials": false,
+  "additionalSpendGBP": 0
+}

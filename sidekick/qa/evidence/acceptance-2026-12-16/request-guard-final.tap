@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: approval preparation cannot grant execution, recreate resources, activate optional features or bypass old-runner mismatch
+ok 1 - approval preparation cannot grant execution, recreate resources, activate optional features or bypass old-runner mismatch
+  ---
+  duration_ms: 1.897952
+  type: 'test'
+  ...
+# Subtest: another account, same-name replacement, changed ownership timestamp/tag, or bound database is refused
+ok 2 - another account, same-name replacement, changed ownership timestamp/tag, or bound database is refused
+  ---
+  duration_ms: 2.404574
+  type: 'test'
+  ...
+# Subtest: expired/oversized execution windows and retention extensions cannot be manufactured
+ok 3 - expired/oversized execution windows and retention extensions cannot be manufactured
+  ---
+  duration_ms: 7.209604
+  type: 'test'
+  ...
+# Subtest: old sealed floor identity, failed/incomplete receipt or hosted substitution is refused
+ok 4 - old sealed floor identity, failed/incomplete receipt or hosted substitution is refused
+  ---
+  duration_ms: 2.357854
+  type: 'test'
+  ...
+# Subtest: actual existing successor package is verified without rebuilding or mutating it
+ok 5 - actual existing successor package is verified without rebuilding or mutating it
+  ---
+  duration_ms: 221.455585
+  type: 'test'
+  ...
+# Subtest: tampered manifest, effective asset, or wrong role Worker cannot form a request
+ok 6 - tampered manifest, effective asset, or wrong role Worker cannot form a request
+  ---
+  duration_ms: 121.300919
+  type: 'test'
+  ...
+# Subtest: closing a route or logging cannot be represented as restoring an unbound retained database
+ok 7 - closing a route or logging cannot be represented as restoring an unbound retained database
+  ---
+  duration_ms: 0.560232
+  type: 'test'
+  ...
+# Subtest: unexpected extra files cannot be admitted as the exact saved package
+ok 8 - unexpected extra files cannot be admitted as the exact saved package
+  ---
+  duration_ms: 0.874895
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 485.445305
