@@ -1,5 +1,17 @@
 # PhysioSidekick rolling handover — 16 December 2026
 
+## Active acceptance-preparation milestone
+
+Latest owner continuation is saved in ACCEPTANCE-PROGRAMME-OWNER-2026-12-16.md. Work is isolated on `candidate/acceptance-preparation-20261216` from preserved `391437f10791754b9e3271ce0d10ab06f49096e1`. The exact application/release pair remains unchanged. Remote was independently rechecked at `8fdbe3c35c9eaa1008b39ffe2e245424e994d178`; no isolated candidate/acceptance remote branch exists and no push occurred.
+
+New offline approval-preparation guard: six focused passes, zero failures/skips; TAP and source hashes saved automatically under qa/evidence/acceptance-2026-12-16. It checks the 69/42 successor and exact retained resource identities/deadlines and explicitly rejects treating the old 68/41 R6 controller as successor acceptance. No host transport, credentials or execution. Preserve 1,102/0/2 and 14-group/125-call evidence without rerunning or adding overlapping totals.
+
+Stripe reconciliation found genuine completed annual/recovery/terminal evidence, with billing/reconciler/membership/transport source unchanged since that run. Monthly partial receipt remains partial; the saved handoff accepts the remaining authorised lifecycle complete via the annual run. Do not schedule a redundant provider rerun. Production billingAPI configuration, old lost OAuth grant review and separate live-billing/commercial approvals remain open.
+
+Next authorised work: finish a single 32-section status table; consolidate exact hosted/Stripe/Git approval requirements; prepare the smallest source-pinned human review/device addendum using existing packets. No Chrome troubleshooting, new resource or hosted operation.
+
+---
+
 **LOCAL PREPARATION COMPLETE; RELEASE HOLD. £0.** No further Chrome troubleshooting.
 
 - Final committed candidate/evidence checkpoint: `14216268b4f102500ade5d387e050cc99048eff5`.

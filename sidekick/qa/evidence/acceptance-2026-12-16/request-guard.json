@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "kind": "offline-successor-approval-preparation-guard",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "command": "PSK_EXISTING_SUCCESSOR_PACKAGE=<existing exact package> node --test --test-reporter=tap tests/successor-acceptance-request.test.js",
+  "logSHA256": "42ffbcf99c6e0f15f838f698442b3da6a34d38e8d50e2eb789b19c70e5d6dc86",
+  "sourceSHA256": {
+    "scripts/prepare-successor-acceptance-request.mjs": "397c510627676b0b11799ff7fb3dde13d1eb849b819ca6603758493280ce3d39",
+    "tests/successor-acceptance-request.test.js": "bdf5464d801a4933c4125cc76391fd9ae35493645251829d9d46698f002da3f4"
+  },
+  "existingApplicationEvidenceReused": {
+    "passed": 1102,
+    "failed": 0,
+    "skipped": 2,
+    "files": 194
+  },
+  "existingPackagedEvidenceReused": {
+    "groups": 14,
+    "localCalls": 125,
+    "externalRequests": 0
+  },
+  "applicationOrSealedPackageChanged": false,
+  "providerRequests": 0,
+  "credentialsCreated": false,
+  "additionalSpendGBP": 0,
+  "execution": false
+}
