@@ -1,0 +1,67 @@
+{
+  "runtime": "miniflare-workerd",
+  "release": "4481b85ecd66b7bcada4ac6aca85da560839399b1dd362707e06f7a0ab16950b",
+  "runtimeCases": 3,
+  "completedRuntimeCases": 3,
+  "pass": true,
+  "cases": [
+    {
+      "case": "traced_admission_valid",
+      "pass": true
+    },
+    {
+      "case": "altered_admission_form",
+      "pass": true
+    },
+    {
+      "case": "stale_admission_responder",
+      "pass": true
+    }
+  ],
+  "observedAt": "2026-12-16T16:55:47.071Z",
+  "deltaKind": "admission-provenance/v1",
+  "baseReceiptSHA256": "00004f0241ca2848a0b82510604ef586049d478e2d14c6afe1c0f07b252880df",
+  "nativeAdmissionProof": {
+    "kind": "native-admission-provenance-proof/v1",
+    "pass": true,
+    "tests": 3,
+    "rejectedFormAndHeaderCases": 8,
+    "bothRolesVerified": true,
+    "originalAdmissionModuleUnchanged": true,
+    "validTraceGrantsDiagnosticsOnly": true,
+    "invalidTraceDoesNotChangeNormalAdmission": true,
+    "normalAnonymousPageUnchanged": true,
+    "formValidationNotWeakened": true,
+    "providerCalls": 0,
+    "inputHashes": {
+      "native-admission-proof.mjs": "ea3023b6bc7b9c84b6ddf87a6ee35de266593dd7ee06d26f7cfd0e428e5273e6",
+      "traced-admission-source.mjs": "04b7f92c3b93c40d9ba7735df5bf23cf25c46dd088600e969637501787a41b8d",
+      "admission-assembly.mjs": "0be9a77b1547234b2f0c716d11a4f6736182ba07ad1c2433a3d80562a9d7b654",
+      "audit-wrapper.mjs": "38c385629c07220afc2d5039c6d56f05404feb3f53c63a2270fcd85e2403d7c3",
+      "asset-config.mjs": "0f60765751c03d21d88434d06c31a02ab7ee3a266a195c55fef9dd338cf9e95e",
+      "upstream/package-wiring.mjs": "e69ce74405257b42a441d74bc599840f955b7072677e1f090d9b067e66a63c3b",
+      "upstream/qa-lifecycle.mjs": "5051b33af29248cc94e6340a1d33c8265d8980a508e1ab29aff388d116b06929",
+      "upstream/release-helpers/safari-runtime-wrapper.mjs": "faca5e3ee8b8472f9742e8865679a37a9213d26d1cb17643a5c64f507a803772",
+      "upstream/release-helpers/prepare-successor-execution-fixture.mjs": "56d505ba1d993c5741272d5e2e7fcc023470d28337db3cf64dd32b1b074508a0",
+      "upstream/release-helpers/successor-execution-contract.mjs": "4b8eb53d19e68a27c9be2c5b73a2b9877d7cff47ee11490af2350a00304c9d0e",
+      "upstream/release-helpers/inspect-draft-recovery-pair.mjs": "059c11f984171ae55cc0aa1cf1ab2ee1d8f5874665e3d81e952211c1908bcd20",
+      "upstream/release-helpers/r6-operational-io.mjs": "fc6c6f6f3359bc9b18462179d82ae8071c5ba35f336188698b61cd058983e80f",
+      "upstream/release-helpers/r6-retained-anchors.mjs": "57be5b83470c9085b94fa0d8196be8d74c863abe8ad94dbb5205777725eb71f7"
+    }
+  },
+  "runtimeProof": {
+    "packageFile": "/Users/andrewlockhart/.npm/_npx/5b1755f15b6fdad9/package.json",
+    "binary": "/Users/andrewlockhart/.npm/_npx/5b1755f15b6fdad9/node_modules/@cloudflare/workerd-darwin-arm64/bin/workerd",
+    "miniflareVersion": "5.20261129.0-beta",
+    "workerdVersion": "1.20261129.1",
+    "binarySHA256": "762cc147437fa9463ba24f06bb33f7db4e9f62572fe7193eac96728588fab06f",
+    "miniflareSHA256": "278dd8ce88ad82b0c4d3d0c8c4cb04a1cbb128b5ab5efbf7202dd4de187c2e41"
+  },
+  "codeDigest": "fb2cdc2d74121bed84388aba20bcfc326dc686cd6deb766a29e78a0c0789cd6a",
+  "completedControllerChecks": 19,
+  "baselineRuntimeCasesPreserved": 9,
+  "hashAuditCasesPreserved": 6,
+  "completedBaselineTestsRerun": false,
+  "providerCalls": 0,
+  "hostedExecutionAuthorised": false
+}
