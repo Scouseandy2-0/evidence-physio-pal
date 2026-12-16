@@ -1,5 +1,15 @@
 # PhysioSidekick — release-readiness handover — 15 December 2026
 
+## Persistent recovery and owner scope — 16 December 2026
+
+The engineered source `7496622358cd3b097746f58fb3e98732ddfb74e7` and verification/documentation checkpoint `14216268b4f102500ade5d387e050cc99048eff5` survived workspace maintenance and are saved in a complete-history Library bundle. Only missing delivery artifacts were rebuilt. Exact release JSON remains `40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3`; all 221 package files match the recorded module/backing/overlay hashes and sealed R6 remains unchanged. Reuse the valid 1,102-pass/two-skip source receipt. The temporary raw TAP was pruned; no replacement full-suite run is claimed. Recovered packaged verification passed all 14 groups with 125 local calls and zero external requests.
+
+**Andrew explicitly prohibits further Chrome connection troubleshooting.** Any earlier next-action instruction to attach/troubleshoot Chrome below is superseded. The next release dependencies are independent educational review, real visual/native accessibility acceptance, and separate exact-scope resource reconciliation plus a fresh bounded hosted QA approval. No local success or browser state authorises hosting, credentials, schema, deployment, billing or launch. Dark-theme and typed provenance deferrals remain explicit.
+
+Use [the rolling handover](ROLLING-HANDOVER-2026-12-16.md). Save small incremental commit bundles, rolling handover and test receipts persistently after meaningful milestones, with explicit saved prerequisites and recovery checks. Do not rely on temporary workspace survival, repeat valid completed work without technical cause, deliberately stop early or reserve a usage percentage. £0, original R6, anatomy/MSK Map/public launch holds and the retention-only deadline of **21 December 2026 16:54 GMT** remain unchanged. Existing execution windows remain expired.
+
+---
+
 **Status: LOCAL PREPARATION COMPLETE; RELEASE HOLD. £0 additional spend.** The EDU-01 local rollback blocker is resolved for this separately versioned pair. This is not release approval. Hosted execution, actual rendering/device acceptance and independent professional review remain outstanding.
 
 ## Exact identity and preservation

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "kind": "post-maintenance-artifact-recovery",
+  "finalCommit": "14216268b4f102500ade5d387e050cc99048eff5",
+  "sourceCommit": "7496622358cd3b097746f58fb3e98732ddfb74e7",
+  "releaseSHA256": "40812da94a3e1d18c82ec6a5893432a15a4b8ab1b31e2ae91e96db438b1cf1c3",
+  "expectedFiles": 221,
+  "allExpectedHashesMatch": true,
+  "sealedR6Unchanged": true,
+  "sourceSuiteRerun": false,
+  "validSourceEvidenceReused": true,
+  "temporaryRawTAPPruned": true,
+  "additionalDevelopment": false,
+  "spendGBP": 0
+}
