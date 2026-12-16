@@ -1,0 +1,24 @@
+{
+  "kind": "accepted-build-review-delivery-delta/v1",
+  "pass": true,
+  "release": "4481b85ecd66b7bcada4ac6aca85da560839399b1dd362707e06f7a0ab16950b",
+  "applicationSource": "e7465128ba95e3f3fdcf90eff9323c509d7c9fbd",
+  "zipSHA256": "5f6079fbf1257f4eab4cd4784b3d9b107c15cbcac154d6060fa6fbf03ab929dd",
+  "zipBytes": 37397352,
+  "cases": [
+    {"case":"all_221_accepted_sealed_bytes_and_both_existing_verifiers","pass":true},
+    {"case":"modified_current_candidate_refused","pass":true},
+    {"case":"wrong_or_old_release_refused","pass":true},
+    {"case":"launcher_manifest_and_four_changed_overlays_bound_to_accepted_source","pass":true}
+  ],
+  "completedBaselineTestsRerun": false,
+  "hostedCalls": 0,
+  "browserOpened": false,
+  "renderedCases": 0,
+  "nativeAcceptance": "NOT RUN",
+  "applicationChanged": false,
+  "fixtureAPIs": "fictional-memory-only",
+  "actualSocketStartupTestedInThisDelta": false,
+  "actualMacLauncherTestedInThisDelta": false,
+  "spendGBP": 0
+}

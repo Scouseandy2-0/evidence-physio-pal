@@ -1,0 +1,15 @@
+PhysioSidekick — private visual acceptance
+
+1. Expand this ZIP on the Mac. Keep its folder together.
+2. Double-click Start-PhysioSidekick.command. It checks existing Python3.9+ and all included files, starts the normal fictional fixture, and asks macOS to open the local page in your default browser. No package reconstruction or path entry.
+3. In the launcher window choose N normal, E empty, R rejected writes, I optional iPhone, or Q/Return to stop. Export fictional work before changing mode: a fresh local address starts each session.
+
+The short checklist and non-sensitive diagnostics are saved automatically in this folder's Sessions directory. Fill OBSERVATIONS.md after reviewing the actual page; machine checks do not mark any visual/device row as passed. Close with Q, Return or Control-C. Closing the Terminal window also requests cleanup. Do not reuse a stopped session URL.
+
+iPhone mode asks for explicit YES on trusted private Wi-Fi, detects the Mac address where supported, then asks for the iPhone's private IPv4 from Settings > Wi-Fi > network details. Only the Mac and that iPhone are allowed. Share the printed page address from the Mac or enter it on the iPhone. No public binding, tunnel, router or firewall change. If access is denied, stop.
+
+Use only fictional information. Account saved is an in-memory fixture acknowledgement, not real cloud saving. No login, payment, external provider or hosted application is part of this kit. Browser opening uses the normal macOS default-browser mechanism, with no personal profile inspection, password access or browser attachment.
+
+If macOS blocks the launcher, existing Python is unavailable, or an installation prompt appears, stop/cancel and share the exact message. This package never installs software, changes security settings, asks for administrator rights or removes quarantine flags.
+
+This temporary route does not resolve the known Work Chromium provisioning dependency. No denied download is retried. Actual registration/installation, Safari/iPhone/VoiceOver/TalkBack, independent reviews and hosted acceptance remain separate. £0; anatomy/public launch/live billing holds remain.
