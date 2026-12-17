@@ -186,8 +186,6 @@ input[type="date"] { min-width:0; width:100%; max-width:100%; box-sizing:border-
 @media(max-width:650px){
  .topic-item{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start}
  .topic-item>button{grid-column:2;justify-self:start;margin-left:0}
- .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
- .mobile-nav a{min-width:0;text-align:center;overflow-wrap:anywhere}
  .mobile-brand{flex-wrap:wrap;min-width:0;max-width:100%}
 }
 .research-layout>*{min-width:0}
@@ -279,3 +277,86 @@ main:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
 #reference-number-field[hidden]{display:none}
 
 .reference-review-item{border-top:1px solid var(--border,#cbd5e1);padding-block:16px}.reference-review-item h3{font-size:1.05rem}.reference-review-item .reference-preview{padding:12px;line-height:1.6}.reference-review-item label,.reference-ack{display:block;line-height:1.6}.reference-issues{padding-left:24px}.reference-ack{margin-block:20px}.reference-review-item input[type="checkbox"],.reference-ack input{width:auto;margin-right:8px}
+
+/* Candidate experience refinements; touch targets and visible error states retained. */
+.career-cards { grid-template-columns:minmax(0,1fr); gap:0; }
+.career-cards > article:not(.career-lead) { padding:16px 20px; margin:0; border-radius:0; box-shadow:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 16px; }
+.career-cards > article:not(.career-lead) h2 { font-size:1.05rem; margin:0; }
+.career-cards > article:not(.career-lead) p { grid-column:1; margin:0; }
+.career-cards > article:not(.career-lead) button { grid-column:2; grid-row:1/3; }
+.completed-guide summary { min-height:44px; padding:12px 0; cursor:pointer; font-weight:600; }
+.more-destinations { display:grid; gap:12px; }
+.mobile-nav button { appearance:none; border:0; background:transparent; font:inherit; color:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:44px; }
+.mobile-nav button svg { width:22px; height:22px; }
+.mobile-nav button.active { color:var(--teal); }
+#sync-status[data-saved="true"] { padding-inline:12px; }
+@media(max-width:450px) { .career-cards > article:not(.career-lead) { grid-template-columns:minmax(0,1fr); } .career-cards > article:not(.career-lead) button { grid-column:1; grid-row:auto; justify-self:start; } }
+
+/* Owner Safari follow-up: retain visible focus on a compact route heading. */
+main .page-intro h1:focus-visible{outline:3px solid var(--focus);outline-offset:5px;border-radius:4px}
+.bookmark-availability{flex-basis:100%;font-size:.8125rem;line-height:1.5}
+.bookmark-availability[hidden]{display:none}
+button[data-bookmark]:disabled{cursor:not-allowed}
+.allowance-summary{padding:10px 12px;border-left:3px solid var(--teal);background:var(--soft);border-radius:4px}
+/* Compact supporting rhythm without hiding abstracts, warnings or provenance. */
+.paper-card .paper-abstract{margin:12px 0 16px}
+.paper-card .paper-meta{margin-bottom:0}
+.teaching-summary{gap:9px}
+
+
+/* AUD-05: size navigation tracks from the user's text, not viewport alone.
+   Preserve the same type size for links and More, and reserve the real
+   bar heights for keyboard scroll and the end of the document. */
+@media(max-width:650px){
+  .mobile-nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,3.65rem),1fr));gap:4px 2px}
+  .mobile-nav a,.mobile-nav button{font-size:.75rem;line-height:1.25;min-height:48px;min-width:0;padding:4px 2px;text-align:center;color:var(--muted)}
+  .mobile-nav a span,.mobile-nav button span{white-space:nowrap}
+  .mobile-nav a.active,.mobile-nav button.active{color:var(--teal);font-weight:700}
+  .mobile-nav a:focus-visible,.mobile-nav button:focus-visible{outline-offset:-3px}
+  html{scroll-padding-top:calc(var(--mobile-header-height,96px) + 8px);scroll-padding-bottom:calc(var(--mobile-nav-height,112px) + 8px)}
+  .app-footer{padding-bottom:calc(var(--mobile-nav-height,112px) + 18px)}
+  .hero{padding-inline:clamp(12px,4vw,22px)}
+  .page-intro h1{font-size:1.45rem;overflow-wrap:break-word;text-wrap:pretty}
+}
+/* At a short zoomed/landscape viewport, pinned bars would crowd the
+   reading area. Keep both at the beginning of the scrollable document. */
+@media(max-width:650px) and (max-height:500px){
+  .topbar,.mobile-nav{position:static}
+  html{scroll-padding-top:8px;scroll-padding-bottom:8px}
+  .app-footer{padding-bottom:18px}
+}
+/* A compact heading scale at the narrowest widths still doubles with the
+   reader's chosen root font size; it is not a scale-dependent override. */
+@media(max-width:350px){
+  .page-intro h1{font-size:1.3rem}
+}
+
+/* Owner feedback: keep desktop navigation words intact; place the preview
+   marker beneath its destination label instead of competing for width. */
+#desktop-nav .nav-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:2px}
+#desktop-nav .nav-item>svg{grid-column:1;grid-row:1;flex-shrink:0}
+#desktop-nav .nav-title{grid-column:2;min-width:0;overflow-wrap:normal;word-break:normal}
+#desktop-nav .nav-item:has(.premium){grid-template-columns:auto minmax(0,1fr)}
+#desktop-nav .nav-item .premium{grid-column:2;grid-row:2;margin-left:0;justify-self:start;white-space:normal}
+#desktop-nav .nav-item .count{grid-column:3}
+.autosave-cue{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;padding:10px 12px;background:var(--soft);border-left:3px solid var(--teal);border-radius:4px;color:var(--ink);font-size:.875rem;line-height:1.5}
+.autosave-cue [data-autosave-status]{color:var(--ink)}
+.autosave-cue[data-state="error"]{border-left-color:#a03f28;background:#ffe9e2}
+.autosave-cue[data-state="error"] [data-autosave-status]{color:#86321e}
+
+/* Preserve whole navigation words at enlarged text without widening the mobile layout. */
+@media(min-width:651px){.sidebar{width:clamp(217px,17.5rem,42vw)}.app-shell{margin-left:clamp(217px,17.5rem,42vw)}}
+@media(min-width:651px) and (max-width:1180px){.sidebar{width:clamp(217px,13.5625rem,42vw)}.app-shell{margin-left:clamp(217px,13.5625rem,42vw)}}
+
+/* Reflow inside the available workspace, including an enlarged desktop sidebar. */
+main{container-type:inline-size;container-name:workspace-content}
+.feature-card .mini-label{overflow-wrap:anywhere}
+.research-layout .empty>.button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+@container workspace-content (max-width:32rem){
+  .research-layout{grid-template-columns:minmax(0,1fr)}
+  .cards:has(.feature-card){grid-template-columns:minmax(0,1fr)}
+  .cards .feature-card:last-child{grid-column:auto}
+}
+.appraisal-checklists{margin-block:16px;padding:12px;border:1px solid var(--border,#d6dbe2);border-radius:8px}
+.appraisal-checklists>summary{font-weight:600;cursor:pointer;min-height:44px;line-height:1.5;padding-block:8px}
+.appraisal-checklists li{margin-block:8px}

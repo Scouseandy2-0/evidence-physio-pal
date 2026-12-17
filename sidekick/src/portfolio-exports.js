@@ -4,13 +4,15 @@ import {doiURL} from '../web/research.js';
 import {academicReferenceLayout} from '../web/references.js';
 import {academicFontName,academicFontFiles,academicWordFonts,academicFontLineHeightCorrection} from './academic-fonts.js';
 import {appraisalSourceURL} from '../web/appraisal.js';
-import pdfMake from 'pdfmake/build/pdfmake.js';
+import pdfMake from './vendor/pdfmake-patched.mjs';
 import virtualFonts from 'pdfmake/build/vfs_fonts.js';
 import {Document,Paragraph,TextRun,Bookmark,InternalHyperlink,ExternalHyperlink,HeadingLevel,Packer,Footer,Header,PageNumber,AlignmentType,TabStopType} from 'docx';
 import {filterReflections,portfolioSummary,portfolioEvidence,portfolioScope,portfolioActivityBreakdown,portfolioActivityLine,
  portfolioReviewChecklist,portfolioReviewLine,portfolioReviewNotice,portfolioSourceLink,portfolioReviewDate,portfolioAppraisalLabel} from '../web/portfolio.js';
 import {learningSections,learningTitles} from '../web/learning-documents.js';
 import {appraisalFields,basisLabels} from '../web/appraisal.js';
+// PDF assets are local, pinned fonts. Evidence URLs are annotations, not resources.
+pdfMake.setUrlAccessPolicy(() => false);
 pdfMake.addVirtualFileSystem({...virtualFonts,...academicFontFiles});
 pdfMake.addFonts({[academicFontName]:{normal:'LiberationSerif-Regular.ttf',bold:'LiberationSerif-Bold.ttf',italics:'LiberationSerif-Italic.ttf',bolditalics:'LiberationSerif-BoldItalic.ttf'}});
 const notice='Personal records and self-reported time. This export does not establish accreditation, regulatory approval or competence. Planned sessions and revision ratings are not counted as completed learning.';

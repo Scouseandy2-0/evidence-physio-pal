@@ -19,7 +19,7 @@ function learningSnapshot(source,label,retractedPapers) {
   return { ...(doi?{paperId:id}:{pmid:source.pmid}),
     title:str(source.title,4000,label+' title',true),citation:str(source.citation,20000,label+' citation',true),
     readingBasis:source.readingBasis,retracted:source.retracted===true||
-      (doi&&retractedPapers.has(id)),
+      retractedPapers.has(id),
     attachedAt:str(source.attachedAt,100,label+' attachment time') };
 }
 export function validateWorkspace(input) {

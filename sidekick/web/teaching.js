@@ -25,7 +25,24 @@ export function teachingDOINote(guidance,paper,{retracted=false}={}) {
   const ref=paperReference(paper?.id);
   if(!ref?.doi||paper.pmid||doiPaperID(paper.doi)!==paper.id)throw Error('Choose a saved DOI-only paper.');
   const line='Original DOI: '+ref.url;
-  if(guidance.split(/\r?\n/).some(value=>value.trim()===line))return guidance;
+  const basis='Reading basis not recorded. Check current publication status before use.';
+  const warning='WARNING: Source marked as retracted. Check the original notice before use.';
+  const flagged=paper.retracted===true||retracted===true;
+  // Keep original offsets and delimiters: guidance is learner-authored text.
+  const lines=[...guidance.matchAll(/([^\r\n]*)(\r\n|\r|\n|$)/g)].filter(m=>m[0]||m.index<guidance.length);
+  const matches=lines.map((m,i)=>m[1].trim()===line?i:-1).filter(i=>i>=0);
+  if(matches.length){
+    if(!flagged)return guidance;
+    if(matches.length!==1)throw Error('There are multiple notes for this DOI; review them before adding a warning.');
+    let index=matches[0];
+    if(lines[index+1]?.[1].trim()===basis)index++;
+    if(lines[index+1]?.[1].trim()===warning)return guidance;
+    const row=lines[index],eol=row[2]||lines.find(m=>m[2])?.[2]||'\n';
+    const end=row.index+row[0].length;
+    const next=guidance.slice(0,end)+(row[2]?'':eol)+warning+(row[2]?eol:'')+guidance.slice(end);
+    if(next.length>6000)throw Error('This citation will not fit. Shorten the existing guidance before adding it.');
+    return next;
+  }
   const safeTitle=String(paper.title||'').replace(/[\p{Cc}\p{Cf}\s]+/gu,' ').trim();
   if(!safeTitle)throw Error('This paper has no usable title.');
   const note=['Paper to check: '+safeTitle,line,'Reading basis not recorded. Check current publication status before use.',
@@ -68,4 +85,10 @@ export function teachingSourceCheck(sources) {
 }
 export function teachingMarkdown(plan) {
   return `# ${plan.title || 'Untitled teaching session'}\n\nDraft teaching plan; clinical content requires professional review before delivery.\nAudience: ${plan.audience || 'Not recorded'}\nPlanned duration: ${plan.minutes} minutes\nTiming check: ${teachingAgendaCheck(plan.minutes,plan.agenda)}\nLast edited: ${plan.updatedAt}\n\n## Learning objectives\n${plan.objectives || 'Not recorded'}\n\n## Agenda\n${plan.agenda || 'Not recorded'}\n\n## Fictional case / discussion\n${plan.discussion || 'Not recorded'}\n\n## Facilitator preparation\n${plan.preparation || 'Not recorded'}\n\n## Takeaways and next action\n${plan.takeaways || 'Not recorded'}\n\n## Guidance / other references to check\n${plan.guidance || 'Not recorded'}\n\n## Indexed paper references\n${teachingSourceCheck(plan.sources)}\n\n${plan.sources.length ? plan.sources.map((s,i) => `${i+1}. ${s.citation}\n   ${learningSourceURL(s)||'Original link unavailable'}\n   Reading basis: ${readingLabels[s.readingBasis]}\n   Attached: ${s.attachedAt}${s.retracted ? '\n   WARNING: marked as retracted in the attached index record. Investigate the retraction notice.' : ''}`).join('\n\n') : ''}\n\nReferences are saved snapshots; check the original record, its currency and any applicable local pathway before teaching. This plan provides no accreditation or competency sign-off.\n`;
+}
+
+// Text reference only: no new persisted relationship, ownership or schema field.
+export function teachingReflectionReference(plan){
+ if(!plan||!/^[a-zA-Z0-9_-]{1,100}$/.test(plan.id)||!Number.isFinite(Date.parse(plan.updatedAt)))throw Error('Reopen a saved teaching session before reflecting.');
+ return `Teaching session snapshot: ${String(plan.title||'Untitled teaching session').slice(0,180)} · ID ${plan.id} · last edited ${plan.updatedAt}. Not a live link; check the original evidence.${plan.sources?.some(s=>s.retracted===true)?' WARNING: an attached source is marked as retracted.':''}`;
 }

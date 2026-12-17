@@ -1,4 +1,4 @@
-import {identifyPaper} from './research.js';
+import {identifyPaper, learningSourceID, paperReference, doiPaperID} from './research.js';
 export async function loadOriginalAbstract(pmid, { fetcher = (...args) => globalThis.fetch(...args), timeoutMs = 16000 } = {}) {
   if (!/^[1-9]\d{0,8}$/.test(pmid)) throw new Error('Invalid PMID.');
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -22,13 +22,27 @@ export function applyOriginalAbstract(paper, record) {
 }
 
 export function retainSourceWarning(workspace, paper) {
-  if (!paper.retracted) return false;
+  const ref=paperReference(paper?.id);
+  if(paper?.retracted!==true||!ref||(paper.pmid??'')!==ref.pmid||
+    (ref.pmid&&learningSourceID({pmid:ref.pmid})!==paper.id)||
+    (ref.doi&&doiPaperID(paper.doi)!==paper.id))return false;
   let changed = false;
   for (const appraisal of workspace.appraisals) if (appraisal.paperId === paper.id && !appraisal.sourceRetracted) { appraisal.sourceRetracted = true; changed = true; }
   for (const reflection of workspace.reflections || []) if (reflection.paperId === paper.id && !reflection.sourceRetracted) { reflection.sourceRetracted = true; changed = true; }
   const sources = [...workspace.teachingPlans.flatMap(plan => plan.sources), ...workspace.studySets.flatMap(set => set.cards.map(card => card.source))];
-  for (const source of sources) if (paper.pmid && source.pmid === paper.pmid && !source.retracted) { source.retracted = true; changed = true; }
+  for (const source of sources) if (learningSourceID(source) === paper.id && source.retracted !== true) { source.retracted = true; changed = true; }
   return changed;
+}
+
+// Read positive evidence only from the explicitly supplied owner's workspace.
+// No mutation, provider lookup or interpretation of free-text references.
+export function hasSourceWarning(workspace,id){
+  const ref=paperReference(id);if(!ref)return false;
+  if((workspace?.saved||[]).some(p=>p.id===id&&(p.pmid??'')===ref.pmid&&(!ref.doi||doiPaperID(p.doi)===id)&&p.retracted===true))return true;
+  if((workspace?.appraisals||[]).some(a=>a.paperId===id&&(a.pmid??'')===ref.pmid&&a.sourceRetracted===true))return true;
+  if((workspace?.reflections||[]).some(r=>r.paperId===id&&r.sourceRetracted===true))return true;
+  return (workspace?.teachingPlans||[]).some(p=>(p.sources||[]).some(s=>learningSourceID(s)===id&&s.retracted===true))||
+    (workspace?.studySets||[]).some(s=>(s.cards||[]).some(c=>learningSourceID(c.source)===id&&c.source.retracted===true));
 }
 
 // Fixed institutional destinations; store no institution credentials or session data.

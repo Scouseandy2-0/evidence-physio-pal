@@ -1,5 +1,5 @@
 import {formatNavigationDiagnostics,navigationRoute} from './navigation-diagnostics.js';
-export const appRelease = '2026-12-12-private-ctr-consolidated-r6';
+export const appRelease = '2026-12-17-phase3-billing-off-successor';
 export const guideKey = 'physiosidekick.guide.hidden.v1';
 export function guideProgress(workspace = {}) {
   const has = key => Array.isArray(workspace?.[key]) && workspace[key].length > 0;
@@ -48,7 +48,7 @@ export const versionReviewSteps = [
  {title:'Follow a research question',route:'research',detail:'Search a topic or exact PMID/DOI, open the original record and abstract, then save a paper. Check that retry and Stop search are understandable.'},
  {title:'Connect appraisal and CPD',route:'appraisal',detail:'From a saved paper, record your reading basis and own appraisal notes. Create a reflection, enter actual learning time and choose a review date. Try PDF and Word exports.'},
  {title:'Explore student learning',route:'learn',detail:'Open a supplied unit, follow its sources and try a personal revision card. Check that draft material and your own answers stay distinct.'},
- {title:'Check reading and navigation',route:'home',detail:'From the Overview, open Reading & iPhone setup. Check that enlarged text reflows and focus stays visible when opening or closing a dialog. Note the exact device, browser and input you actually used.'},
+ {title:'Check reading and navigation',route:'home',detail:'From the Overview, open Reading & app installation. Check that enlarged text reflows and focus stays visible when opening or closing a dialog. Note the exact device, browser and input you actually used.'},
  {title:'Prepare a teaching session',route:'fcp',detail:'Read a supplied FCP draft, follow the source checkpoints and make an editable personal copy. Check attached references and export the plan.'},
  {title:'Check your saved work',route:'cpd',detail:'Wait for Account saved, reload, and check your reflection and review date. On another device, use the same account and Refresh from account. Export a backup from Your data & privacy.'}
 ];

@@ -1,3 +1,6 @@
+import {retainWorkspaceSourceWarnings} from './source-warnings.js';
+import {workspaceRequestLimit,storageWriteAllowed,capacityMessage} from '../web/workspace-capacity.js';
+import {learningSourceID} from '../web/research.js';
 import {careerPreferencesAPI,careerPreferencesEnabled} from './career-preferences.js';
 import {learningPreferencesAPI,learningPreferencesEnabled} from './learning-preferences.js';
 import {libraryPreferencesAPI} from './library-preferences.js';
@@ -25,11 +28,11 @@ export async function workspaceAPI(request, env) {
     }
     if (request.headers.get('origin') !== url.origin || request.headers.get('sec-fetch-site') === 'cross-site') return json({ error: 'Request origin does not match.' }, 403);
     if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Expected JSON.' }, 415);
-    const limit = 2 * 1024 * 1024;
-    if (Number(request.headers.get('content-length') || 0) > limit) return json({ error: 'Workspace exceeds the 2 MB prototype limit. Export it before reducing saved records.' }, 413);
+    const limit = workspaceRequestLimit;
+    if (Number(request.headers.get('content-length') || 0) > limit) return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413);
     const reader = request.body?.getReader(); if (!reader) return json({ error: 'Missing workspace.' }, 400);
     let bytes = 0; const chunks = [];
-    while (true) { const { done, value } = await reader.read(); if (done) break; bytes += value.byteLength; if (bytes > limit) { await reader.cancel(); return json({ error: 'Workspace exceeds the 2 MB prototype limit.' }, 413); } chunks.push(value); }
+    while (true) { const { done, value } = await reader.read(); if (done) break; bytes += value.byteLength; if (bytes > limit) { await reader.cancel(); return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413); } chunks.push(value); }
     const buffer = new Uint8Array(bytes); let at = 0; for (const chunk of chunks) { buffer.set(chunk, at); at += chunk.byteLength; }
     let body, workspace;
     try { body = JSON.parse(new TextDecoder().decode(buffer)); workspace = validateWorkspace(body.workspace); } catch (e) { return json({ error: e.message || 'Invalid workspace.' }, 400); }
@@ -75,9 +78,22 @@ export async function workspaceAPI(request, env) {
       if(!existingLearning.has(key))return json({error:'Adding DOI teaching and revision sources is paused. Existing records remain available.',code:'LEARNING_SOURCE_CREATION_PAUSED'},409);
       if(existingLearning.get(key).retracted===true)source.retracted=true;
     }
+    const priorWarnings=new Set();
+    for(const plan of prior?.teachingPlans||[])for(const source of plan.sources||[]){
+      const id=learningSourceID(source);
+      if(id?.startsWith('MED:')&&source.retracted===true)priorWarnings.add(JSON.stringify(['teaching',plan.id,id]));
+    }
+    for(const set of prior?.studySets||[])for(const card of set.cards||[]){
+      const id=learningSourceID(card.source);
+      if(id?.startsWith('MED:')&&card.source.retracted===true)priorWarnings.add(JSON.stringify(['revision',set.id,card.id,id]));
+    }
+    for(const plan of workspace.teachingPlans)for(const source of plan.sources)
+      if(priorWarnings.has(JSON.stringify(['teaching',plan.id,learningSourceID(source)])))source.retracted=true;
+    for(const set of workspace.studySets)for(const card of set.cards)
+      if(priorWarnings.has(JSON.stringify(['revision',set.id,card.id,learningSourceID(card.source)])))card.source.retracted=true;
     const membership=await membershipFor(request,env);
-    const violation=plusAccess(membership)?'':freeWorkspaceViolation(workspace,prior||{});
-    if(violation)return json({error:violation,code:'PLUS_REQUIRED'},402);
+    const violation=freeWorkspaceViolation(workspace,prior||{});
+    if(violation&&!plusAccess(membership))return json({error:violation,code:'PLUS_REQUIRED'},402);
     if (!Array.isArray(body.workspace.appraisals) && prior?.appraisals?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving appraisal records.' }, 409);
     if (!Array.isArray(body.workspace.teachingPlans) && prior?.teachingPlans?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving teaching plans.' }, 409);
     if (!Array.isArray(body.workspace.studySets) && prior?.studySets?.length) return json({ error: 'This app tab is out of date. Export pending changes, then reload before saving revision cards.' }, 409);
@@ -85,12 +101,12 @@ export async function workspaceAPI(request, env) {
       const raw = body.workspace.reflections.find(r => r.id === reflection.id);
       const old = prior?.reflections?.find(r => r.id === reflection.id);
       if (old?.followUpDate && !Object.hasOwn(raw,'followUpDate') && old.followUpDate < reflection.date) return json({ error: 'This activity has a newer follow-up record. Reload the app before changing its date.' }, 409);
-      if (old?.sourceRetracted || prior?.saved?.some(p => p.id === reflection.paperId && p.retracted) || prior?.appraisals?.some(a => a.id === reflection.appraisalId && a.sourceRetracted)) reflection.sourceRetracted = true;
+      if ((old?.paperId===reflection.paperId&&old?.sourceRetracted) || prior?.saved?.some(p => p.id === reflection.paperId && p.retracted) || prior?.appraisals?.some(a => a.id === reflection.appraisalId && a.paperId===reflection.paperId && a.sourceRetracted)) reflection.sourceRetracted = true;
       if (old) for (const key of ['outcome','followUpDate']) if (!Object.hasOwn(raw,key)) reflection[key] = old[key] || '';
     }
     // Retain historical source warnings when an older tab omits them or removes its library copy.
     for (const appraisal of workspace.appraisals) {
-      if (prior?.appraisals?.some(a => a.id === appraisal.id && a.sourceRetracted) || prior?.saved?.some(p => p.id === appraisal.paperId && p.retracted)) appraisal.sourceRetracted = true;
+      if (prior?.appraisals?.some(a => a.id === appraisal.id && a.paperId===appraisal.paperId && a.sourceRetracted) || prior?.saved?.some(p => p.id === appraisal.paperId && p.retracted)) appraisal.sourceRetracted = true;
     }
     for (const paper of workspace.saved) {
       const old = prior?.saved?.find(p => p.id === paper.id);
@@ -98,20 +114,31 @@ export async function workspaceAPI(request, env) {
         for (const key of ['abstractSource', 'abstractStatus', 'abstractRetrievedAt', 'abstractCopyright']) paper[key] = old[key];
       }
     }
+    retainWorkspaceSourceWarnings(workspace,prior);
     const data = JSON.stringify(workspace), updatedAt = new Date().toISOString();
-    if (new TextEncoder().encode(data).length > limit) return json({ error: 'Workspace exceeds the 2 MB prototype limit.' }, 413);
+    if (!storageWriteAllowed(data,current?.data,owner,updatedAt)) return json({ error: capacityMessage, code:'WORKSPACE_CAPACITY' }, 413);
+    // Over-cap new identities require live entitlement at the same database
+    // statement that creates/updates the workspace. Never rely on a stale
+    // asynchronous membership read or the worker clock for final admission.
+    // Existing records below or above the Free cap remain editable.
+    const livePlus=Boolean(violation&&membership.kind!=='owner');
+    const clock="CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER)";
+    const plusGuard=livePlus?` AND EXISTS (SELECT 1 FROM memberships WHERE owner_id=? AND risk_hold=0 AND (COALESCE(paid_until,0)>${clock} OR COALESCE(trial_ends_at,0)>${clock}))`:'';
+    const extra=livePlus?[owner]:[];
     const result = body.revision === 0
       ? await (env.ACCOUNT_MODE==='multi'
         ? env.DB.prepare(`INSERT INTO workspaces (owner_id, data, revision, updated_at)
-            SELECT id, ?, 1, ? FROM accounts WHERE id = ? AND disabled_at IS NULL
-            ON CONFLICT(owner_id) DO NOTHING RETURNING revision`).bind(data,updatedAt,owner)
-        : env.DB.prepare('INSERT INTO workspaces (owner_id, data, revision, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(owner_id) DO NOTHING RETURNING revision').bind(owner,data,updatedAt)).first()
+            SELECT id, ?, 1, ? FROM accounts WHERE id = ? AND disabled_at IS NULL${plusGuard}
+            ON CONFLICT(owner_id) DO NOTHING RETURNING revision`).bind(data,updatedAt,owner,...extra)
+        : livePlus
+          ? env.DB.prepare(`INSERT INTO workspaces (owner_id, data, revision, updated_at) SELECT ?, ?, 1, ? WHERE 1=1${plusGuard} ON CONFLICT(owner_id) DO NOTHING RETURNING revision`).bind(owner,data,updatedAt,...extra)
+          : env.DB.prepare('INSERT INTO workspaces (owner_id, data, revision, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(owner_id) DO NOTHING RETURNING revision').bind(owner,data,updatedAt)).first()
       : await (env.ACCOUNT_MODE==='multi'
         ? env.DB.prepare(`UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ?
-            AND EXISTS (SELECT 1 FROM accounts WHERE id = workspaces.owner_id AND disabled_at IS NULL) RETURNING revision`)
-        : env.DB.prepare('UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ? RETURNING revision'))
-        .bind(data,updatedAt,owner,body.revision).first();
-    if (!result) return json({ error: 'This workspace changed on another device. Your pending changes have been kept.' }, 409);
+            AND EXISTS (SELECT 1 FROM accounts WHERE id = workspaces.owner_id AND disabled_at IS NULL)${plusGuard} RETURNING revision`)
+        : env.DB.prepare(`UPDATE workspaces SET data = ?, revision = revision + 1, updated_at = ? WHERE owner_id = ? AND revision = ?${plusGuard} RETURNING revision`))
+        .bind(data,updatedAt,owner,body.revision,...extra).first();
+    if (!result) return json({ error: livePlus?'This workspace or membership changed. Your pending changes have been kept.':'This workspace changed on another device. Your pending changes have been kept.' }, 409);
     return json({ revision: result.revision, updatedAt });
   } catch { return json({ error: 'Account storage could not complete this request. Your local changes have been kept.' }, 503); }
 }

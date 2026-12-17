@@ -3,6 +3,16 @@ import {learningSourceID,learningSourceURL,paperReference} from './research.js';
 import {workspaceIdentifier} from './workspace-search.js';
 export const recallLabels = { again: 'Needs another look', recalled: 'Recalled (self-rated)', unrated: 'Not rated' };
 export const newStudySet = (id = crypto.randomUUID(), now = new Date()) => ({ id, title: 'Untitled study set', cards: [], updatedAt: now.toISOString() });
+export function studyCardDraftText({setTitle='',sourceId='',existingSource,origin,sourceRetracted=false,question='',answer=''}){
+  const id=paperReference(origin?.paperId)?origin.paperId:paperReference(sourceId)?sourceId:'';
+  const candidate=origin?origin.sourceSnapshot:existingSource;
+  const source=id&&learningSourceID(candidate)===id?candidate:null;
+  const lines=['Unsaved revision-card draft','This download does not save the set or card to your account.',`Study set: ${setTitle||'Untitled study set'}`,`Source: ${id||'Not selected'}`,`Reading basis: ${source?(readingLabels[source.readingBasis]||'Reading basis not recorded'):'Not pinned; choose and check the source before saving.'}`];
+  if(source){lines.push(`Source title: ${source.title}`,`Source citation: ${source.citation}`,learningSourceURL(source)||'Original source link unavailable');if(source.attachedAt)lines.push(`Source attached: ${source.attachedAt}`);}
+  if(source&&origin){lines.push(`Appraisal: ${origin.appraisalId||'Not recorded'}`);if(origin.appraisalUpdatedAt)lines.push(`Appraisal last edited: ${origin.appraisalUpdatedAt}`);}
+  if(source?.retracted===true||sourceRetracted===true)lines.push('WARNING: source marked as retracted in the saved source evidence. Investigate the original notice.');
+  return lines.join('\n')+`\n\nQuestion:\n${question}\n\nAnswer:\n${answer}`;
+}
 export function cardFromNotes(appraisal) {
   if (!appraisal?.findings?.trim()) throw new Error('Add your own findings to this paper’s appraisal first.');
   const answer = [`My findings:\n${appraisal.findings}`, ...(appraisal.limitations ? [`Limitations:\n${appraisal.limitations}`] : []), ...(appraisal.uncertainties ? [`Uncertainty:\n${appraisal.uncertainties}`] : [])].join('\n\n');

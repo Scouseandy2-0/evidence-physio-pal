@@ -8,7 +8,7 @@ import { withSecurityHeaders } from '../worker/security.js';
 import { recordServiceFailure } from '../worker/operations.js';
 import { workspaceAPI } from '../worker/api.js';
 import { privacyAPI } from '../worker/privacy.js';
-import { membershipAPI, anatomyAccess, protectedAnatomyAssets } from '../worker/membership.js';
+import { membershipAPI, protectedTrialLane, anatomyAccess, protectedAnatomyAssets } from '../worker/membership.js';
 import { learningLibraryAPI } from '../worker/learning-library.js';
 import { researchAPI } from '../worker/research.js';
 import { paperAPI } from '../worker/paper.js';
@@ -109,6 +109,7 @@ export default {
     // Force membership readiness off independently of dashboard configuration.
     const previewEnv = Object.create(env);
     Object.defineProperties(previewEnv, {
+      [protectedTrialLane]: {value:true},
       PLUS_BILLING_ENABLED: {value:'false', enumerable:true},
       PLUS_MERCHANT_READY: {value:'false', enumerable:true},
       STRIPE_MODE: {value:'', enumerable:true}

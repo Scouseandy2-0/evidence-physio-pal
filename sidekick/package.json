@@ -28,11 +28,14 @@
     "build:documents": "node scripts/build-document-renderer.mjs"
   },
   "devDependencies": {
+    "buffer": "6.0.3",
     "docx": "9.16.1",
     "drizzle-kit": "0.31.11",
     "drizzle-orm": "0.45.4",
     "esbuild": "0.28.2",
+    "events": "3.3.0",
     "fflate": "0.8.3",
+    "fontkit": "3.1.1",
     "linkedom": "0.18.15",
     "pdfmake": "0.3.15",
     "stripe": "23.2.0",

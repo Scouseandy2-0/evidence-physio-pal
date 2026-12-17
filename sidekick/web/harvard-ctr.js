@@ -15,7 +15,7 @@ const range=s=>str(s).replace(/(\d)\s*[-‐‑‒–]\s*(?=\d)/g,'$1–');
 const initials=s=>str(s).split(/\s+/u).filter(Boolean).map(w=>w.split('-').map(x=>[...x][0]?.toUpperCase()+'.').join('-')).join('');
 const person=(a,inverted=true)=>str(a.name)|| (inverted?str(a.family)+', '+initials(a.given):initials(a.given)+' '+str(a.family));
 const people=m=>m.type==='edited_book'?m.editors:m.authors;
-const goodPeople=xs=>Array.isArray(xs)&&xs.length>0&&xs.every(a=>a&&typeof a==='object'&&(str(a.name)&&a.kind==='organisation'||str(a.family)&&str(a.given)));
+const goodPeople=xs=>Array.isArray(xs)&&xs.length>0&&xs.every(a=>a&&typeof a==='object'&&(str(a.name)&&a.kind==='organisation'||str(a.family)&&str(a.given)&&str(a.given).split(/\s+/u).every(w=>w.split('-').every(part=>/\p{L}/u.test(part)))));
 const suffixAt=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(97+(i-1)%26)+s;return s;};
 const titleKey=v=>str(v).normalize('NFC').replace(/^(?:a|an|the)\s+/i,'');
 const yearOf=m=>/^[1-9]\d{3}$/.test(str(m.year))?str(m.year):m.publicationDateAbsentConfirmed===true?'no date':'';
@@ -157,7 +157,7 @@ function identity(m){const ps=people(m);return goodPeople(ps)&&!m.authorsTruncat
 export const ctrKey=m=>ctrDOI(m.doi)?.toLocaleLowerCase('en')||str(m.recordId)||str(m.id)||JSON.stringify([identity(m),m.year,m.title,m.type]);
 export function ctrReferenceList(sources,options={}){
  const seen=new Map(),duplicates=new Set(),rows=[];
- sources.forEach((p,index)=>{const m=ctrRecord(p),key=ctrKey(m);if(seen.has(key)){duplicates.add(key);const previous=seen.get(key),old=previous.m;previous.duplicateConflict||=JSON.stringify([identity(old),old.title,old.year,old.type])!==JSON.stringify([identity(m),m.title,m.year,m.type]);previous.m={...old,retracted:old.retracted===true||m.retracted===true,authorsTruncated:old.authorsTruncated===true||m.authorsTruncated===true,notices:[...(old.notices||[]),...(m.notices||[]),...(old.publicationNotices||[]),...(m.publicationNotices||[])]};return;}const row={m,key,inputIndex:index};seen.set(key,row);rows.push(row);});
+ sources.forEach((p,index)=>{const m=ctrRecord(p),key=ctrKey(m);if(seen.has(key)){duplicates.add(key);const previous=seen.get(key),old=previous.m;previous.duplicateConflict||=JSON.stringify([identity(old),old.title,old.year,old.type])!==JSON.stringify([identity(m),m.title,m.year,m.type]);previous.m={...old,publicationNoticesIncomplete:Boolean(old.publicationNoticesIncomplete||m.publicationNoticesIncomplete),editorsTruncated:Boolean(old.editorsTruncated||m.editorsTruncated),retracted:old.retracted===true||m.retracted===true,authorsTruncated:old.authorsTruncated===true||m.authorsTruncated===true,notices:[...(old.notices||[]),...(m.notices||[]),...(old.publicationNotices||[]),...(m.publicationNotices||[])]};return;}const row={m,key,inputIndex:index};seen.set(key,row);rows.push(row);});
  const collator=new Intl.Collator('en',{sensitivity:'variant'}),cmp=(a,b)=>collator.compare(a,b),sortNames=m=>(goodPeople(people(m))?people(m).map(a=>(str(a.name)||str(a.family))+' '+str(a.given)):[str(m.title)]);
  rows.sort((a,b)=>{const ax=sortNames(a.m),bx=sortNames(b.m);for(let i=0;i<Math.max(ax.length,bx.length);i++){if(i>=ax.length)return -1;if(i>=bx.length)return 1;const c=cmp(ax[i],bx[i]);if(c)return c;}return cmp(yearOf(a.m),yearOf(b.m))||cmp(titleKey(a.m.title),titleKey(b.m.title))||cmp(a.key,b.key);});
  const groups=new Map();for(const r of rows){const by=identity(r.m);if(!by||!yearOf(r.m))continue;const group=by+'|'+yearOf(r.m);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(r);}
@@ -165,12 +165,16 @@ export function ctrReferenceList(sources,options={}){
  for(const group of groups.values())if(group.length>1){const unsafe=rows.some(r=>!identity(r.m)&&yearOf(r.m)===yearOf(group[0].m)&&str(people(r.m)?.[0]?.family||people(r.m)?.[0]?.name)===str(people(group[0].m)?.[0]?.family||people(group[0].m)?.[0]?.name))||new Set(group.map(r=>titleKey(r.m.title))).size!==group.length;if(unsafe)group.forEach(r=>r.yearAmbiguous=true);else group.forEach((r,i)=>r.suffix=suffixAt(i));}
  const assigned=new Map();
  for(const r of rows){const known=map instanceof Map?map.get(r.key)??map.get(r.m.recordId):map?.[r.key]??map?.[r.m.recordId];if(known!==undefined){if(!/^[a-z]{0,3}$/.test(known))throw Error('Invalid assignment suffix.');r.suffix=known;r.known=true;}if(r.suffix){const group=identity(r.m)+'|'+yearOf(r.m)+'|'+r.suffix;if(assigned.has(group)&&assigned.get(group)!==r.key)throw Error('Conflicting assignment suffixes.');assigned.set(group,r.key);}}
- return rows.map((r,i)=>{
+ const result=rows.map((r,i)=>{
   const hasDate=options.accessDates instanceof Map&&options.accessDates.has(r.key),formatted=formatCtrReference(r.m,{...options,retainFlagged:options.retainedKeys instanceof Set?options.retainedKeys.has(r.key):options.retainFlagged,reviewedNotice:options.reviewedNoticeKeys instanceof Set?options.reviewedNoticeKeys.has(r.key):options.reviewedNotice,yearSuffix:r.suffix||'',...(hasDate?{accessDate:options.accessDates.get(r.key)}:{})});
   if(r.yearAmbiguous&&!r.known){formatted.canExport=false;formatted.complete=false;formatted.warningCodes.push('YEAR_SUFFIX_IDENTITY_UNRESOLVED');formatted.notes.push('Year letters cannot be assigned safely with indistinguishable titles or potentially matching incomplete bylines. Resolve the complete assignment before exporting.');}
   if(r.duplicateConflict){formatted.canExport=false;formatted.complete=false;formatted.warningCodes.push('DUPLICATE_METADATA_CONFLICT');formatted.notes.push('Duplicate identifiers have conflicting bibliographic metadata. Resolve the conflict before exporting.');}
+  if(!formatted.canExport&&(r.duplicateConflict||(r.yearAmbiguous&&!r.known))){formatted.complete=false;formatted.exportStatus='blocked';formatted.hyperlink=null;formatted.runs=formatted.runs.map(({link,...run})=>run);}
   if(duplicates.has(r.key)){formatted.warningCodes.push('DUPLICATE_RECORD_REVIEW');formatted.notes.push('Duplicate publication removed from this selected list. Check the retained metadata.');}
   if(r.known){formatted.warningCodes.push('PRESERVE_ASSIGNMENT_SUFFIX');formatted.notes.push('Preserve this supplied complete-assignment suffix in every in-text citation.');}
   return {...formatted,key:r.key,inputIndex:r.inputIndex,number:i+1};
  });
+ const citations=new Map();for(const row of result)if(row.inText){const key=row.inText.normalize('NFC');if(!citations.has(key))citations.set(key,[]);citations.get(key).push(row);}
+ for(const group of citations.values())if(new Set(group.map(r=>r.key)).size>1)for(const row of group){row.warningCodes.push('SHORT_CITATION_AMBIGUOUS');row.notes.push('Different publications have the same shortened author/year citation. Resolve the distinction using your complete assignment and required style; no extra initials or suffix were invented.');}
+ return result;
 }
